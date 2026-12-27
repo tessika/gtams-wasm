@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <title>GRIDLOCK '02</title>
+  <title>GTAms</title>
   <style>
     :root {
       --bg: #0f0d13;
@@ -277,7 +277,7 @@
       opacity: 1 !important;
     }
 
-    /* The top bar gets out of the way too, and leaves entirely while the mouse is captured */
+    /* The top bar gets out of the way while idle, and stays clickable while the mouse looks around */
     #top-rail {
       transition: opacity 180ms ease-out;
     }
@@ -298,8 +298,7 @@
     #stage.is-title #btn-more {
       display: none;
     }
-    #stage.is-map #top-rail,
-    #stage.is-locked #top-rail {
+    #stage.is-map #top-rail {
       opacity: 0;
       visibility: hidden;
     }
@@ -559,6 +558,18 @@
       letter-spacing: 0.04em;
       line-height: 1;
       color: var(--accent);
+    }
+
+    .boot-xxx {
+      width: 0.42em;
+      height: 1.05em;
+      flex: none;
+    }
+    .boot-xxx path {
+      fill: none;
+      stroke: #c4161c;
+      stroke-width: 3.2;
+      stroke-linecap: square;
     }
 
     .boot-brand span {
@@ -876,14 +887,14 @@
 </head>
 <body>
   <main id="stage">
-    <canvas id="canvas" aria-label="GRIDLOCK '02 game viewport"></canvas>
+    <canvas id="canvas" aria-label="GTAms game viewport"></canvas>
 
     <!-- Loading & Error Overlay -->
     <section id="boot-screen" aria-label="Game loader">
       <div class="boot-card">
-        <h1 class="boot-brand">GRIDLOCK <span>'02</span></h1>
+        <h1 class="boot-brand">GTAms <svg class="boot-xxx" viewBox="0 0 28 72" aria-hidden="true"><path d="M6 4 L22 20 M22 4 L6 20 M6 28 L22 44 M22 28 L6 44 M6 52 L22 68 M22 52 L6 68" /></svg></h1>
         <div class="checker-rule" aria-hidden="true"></div>
-        <p class="boot-sub">Manhattan and Al-Tahlia Saudi Drift District in WebGL2 and WebAssembly. Tap or click once ready to enable sound.</p>
+        <p class="boot-sub">Amsterdam Lifestyle Sim. Tap or click once ready to enable sound.</p>
 
         <div id="boot-progress-wrap">
           <div class="progress-row">
@@ -940,12 +951,12 @@
       <div>
         <p class="tool-group-title">Fast Travel</p>
         <div class="tool-row">
-          <button type="button" class="rail-btn" data-tp="0">Al-Tahlia Blvd</button>
-          <button type="button" class="rail-btn" data-tp="1">Hajwala Arena</button>
-          <button type="button" class="rail-btn" data-tp="2">Riyadh Driftway</button>
-          <button type="button" class="rail-btn" data-tp="3">Skate Block</button>
-          <button type="button" class="rail-btn" data-tp="4">Times Sq</button>
-          <button type="button" class="rail-btn" data-tp="5">Bridge</button>
+          <button type="button" class="rail-btn" data-tp="0">Nieuwmarkt</button>
+          <button type="button" class="rail-btn" data-tp="1">De Waag</button>
+          <button type="button" class="rail-btn" data-tp="2">Geldersekade</button>
+          <button type="button" class="rail-btn" data-tp="3">Kloveniersburgwal</button>
+          <button type="button" class="rail-btn" data-tp="6">Damstraat</button>
+          <button type="button" class="rail-btn" data-tp="7">Beursplein</button>
         </div>
       </div>
       <div>
@@ -1025,7 +1036,7 @@
           <button type="button" class="pad-btn is-hidden" id="pad-heel" data-key="6">Heel</button>
           <button type="button" class="pad-btn is-hidden" id="pad-shove" data-key="7">Shove</button>
           <button type="button" class="pad-btn is-hidden" id="pad-tre" data-key="8">Tre</button>
-          <button type="button" class="pad-btn is-hidden" id="pad-drift" data-key="4">Drift</button>
+          <button type="button" class="pad-btn is-hidden" id="pad-drift" data-key="40">Drift</button>
         </div>
 
         <div class="act-row" id="act-row-main">
@@ -1059,8 +1070,8 @@
         </div>
         <div class="contract-list" id="contract-list"></div>
         <div class="daily-foot">
-          <span id="daily-jackpot-label">Finish all 3 contracts for a $2,500 Jackpot and full arsenal restock.</span>
-          <button type="button" class="rail-btn" id="btn-daily-go">Jump to Al-Tahlia</button>
+          <span id="daily-jackpot-label">Finish all 3 contracts for a €2,500 Jackpot and full arsenal restock.</span>
+          <button type="button" class="rail-btn" id="btn-daily-go">Jump to Nieuwmarkt</button>
         </div>
       </div>
     </div>
@@ -1075,10 +1086,10 @@
         <div class="checker-rule" aria-hidden="true"></div>
         <div class="help-grid">
           <section class="help-section">
-            <h3>Touch and Saudi Drift</h3>
+            <h3>Touch and driving</h3>
             <ul class="help-list">
               <li><span>Move or steer</span><span class="kbd">Left stick</span></li>
-              <li><span>Look around</span><span class="kbd">Drag open screen</span></li>
+              <li><span>Look around</span><span class="kbd">Hold right mouse / drag</span></li>
               <li><span>Hide or show buttons</span><span class="kbd">Gamepad icon, top bar</span></li>
               <li><span>Nitro boost</span><span class="kbd">Nitro button / Shift</span></li>
               <li><span>Fast travel and rides</span><span class="kbd">Tools drawer</span></li>
@@ -1090,7 +1101,7 @@
               <li><span>Cycle arsenal</span><span class="kbd">Weap button / 1-8</span></li>
               <li><span>Shotgun / RPG</span><span class="kbd">5 / 6</span></li>
               <li><span>Pulse Cannon / Frag</span><span class="kbd">7 / 8</span></li>
-              <li><span>Fire / Aim</span><span class="kbd">Click / Right Click</span></li>
+              <li><span>Fire / Aim and look</span><span class="kbd">Click / Hold right mouse</span></li>
             </ul>
           </section>
           <section class="help-section">
@@ -1105,7 +1116,8 @@
           <section class="help-section">
             <h3>Vehicles and Toys</h3>
             <ul class="help-list">
-              <li><span>Drive / Drift / Nitro</span><span class="kbd">WASD / Space / Shift</span></li>
+              <li><span>Drive / Brake / Drift / Nitro</span><span class="kbd">WASD / Space / Alt / Shift</span></li>
+              <li><span>Reverse steering</span><span class="kbd">A D swap while backing up</span></li>
               <li><span>Slow-Mo Bullet-Time</span><span class="kbd">T</span></li>
               <li><span>Map / Camera / Radio</span><span class="kbd">M / C / B</span></li>
               <li><span>Replay / Pause</span><span class="kbd">Z / P or Esc</span></li>
@@ -1127,7 +1139,7 @@
         REPLAY: 14, CAM: 15, RESET: 16, MUSIC: 17, PAUSE: 18, FULL: 19, HELP: 20,
         ENTER: 21, BOARD: 22, HORN: 23, ACT: 24, Q: 25, X: 26, V: 27, T: 28,
         K1: 29, K2: 30, K3: 31, K4: 32, K5: 33, OK: 34, FIRE: 35, AIM: 36,
-        K6: 37, K7: 38, K8: 39
+        K6: 37, K7: 38, K8: 39, HOP: 40
       };
 
       const WP_TAGS = ['Fist', 'Bat', '9mm', 'SMG', 'Shot', 'RPG', 'Pulse', 'Frag'];
@@ -1149,6 +1161,7 @@
         KeyQ: K.Q, KeyX: K.X, KeyV: K.V, KeyT: K.T,
         Digit1: K.K1, Digit2: K.K2, Digit3: K.K3, Digit4: K.K4, Digit5: K.K5,
         Digit6: K.K6, Digit7: K.K7, Digit8: K.K8,
+        AltLeft: K.HOP, AltRight: K.HOP,
         Enter: K.OK, NumpadEnter: K.OK,
         ControlLeft: K.FIRE, ControlRight: K.FIRE
       };
@@ -1225,7 +1238,7 @@
       const coarseQuery = window.matchMedia('(pointer: coarse)');
       let engineReady = false;
       const touchDevice = coarseQuery.matches || navigator.maxTouchPoints > 0;
-      const UI_KEY = 'gridlock_ui_v1';
+      const UI_KEY = 'gtams_ui_v1';
       const IDLE_MS = 4000;
       let padMode = 'auto';                   // auto: follow whatever the player used last
       let padLook = 'soft';
@@ -1234,7 +1247,7 @@
       let lastTouchAt = 0;
       const padReleases = new Map();          // button -> lets go of it, so a hidden button is never stuck down
       try {
-        const ui = JSON.parse(localStorage.getItem(UI_KEY) || '{}') || {};
+        const ui = JSON.parse(localStorage.getItem(UI_KEY) || localStorage.getItem('gridlock_ui_v1') || '{}') || {};
         if (['auto', 'on', 'off'].includes(ui.pad)) padMode = ui.pad;
         if (['solid', 'soft', 'faint'].includes(ui.look)) padLook = ui.look;
       } catch (_) {}
@@ -1267,14 +1280,14 @@
 
       // Daily 15-Minute Contracts (date-seeded, persisted in localStorage)
       const CONTRACT_POOL = [
-        { id: 'drift_pts', title: 'Al-Tahlia Drifter', desc: 'Bank 4,000 Hajwala drift points.', stat: 0, goal: 4000, unit: 'pts', reward: 600 },
-        { id: 'top_kmh', title: 'Riyadh Speedster', desc: 'Reach 205 KM/H on any road or causeway.', stat: 2, goal: 205, unit: 'km/h', reward: 500 },
+        { id: 'drift_pts', title: 'Square Drift', desc: 'Bank 4,000 drift points on the Nieuwmarkt streets.', stat: 0, goal: 4000, unit: 'pts', reward: 600 },
+        { id: 'top_kmh', title: 'Canal Speed', desc: 'Reach 80 KM/H on any Amsterdam street.', stat: 2, goal: 80, unit: 'km/h', reward: 500 },
         { id: 'blasts', title: 'Blast Artist', desc: 'Land 4 RPG, Frag or Pulse Cannon blasts.', stat: 3, goal: 4, unit: 'blasts', reward: 550 },
         { id: 'crates', title: 'Golden Crate Hunter', desc: 'Collect 2 glowing Golden Supply Crates.', stat: 4, goal: 2, unit: 'crates', reward: 500 },
-        { id: 'best_combo', title: 'Tafheet Master', desc: 'Bank a single 1,500+ drift combo.', stat: 5, goal: 1500, unit: 'pts', reward: 650 },
-        { id: 'drift_m', title: 'Sideways Miles', desc: 'Slide sideways for 400 total meters.', stat: 1, goal: 400, unit: 'm', reward: 550 },
+        { id: 'best_combo', title: 'Nieuwmarkt Combo', desc: 'Bank a single 1,500+ drift combo.', stat: 5, goal: 1500, unit: 'pts', reward: 650 },
+        { id: 'drift_m', title: 'Sideways Metres', desc: 'Slide sideways for 400 total meters.', stat: 1, goal: 400, unit: 'm', reward: 550 },
         { id: 'air_m', title: 'Big Air Stunt', desc: 'Catch 50 meters of vehicle ramp airtime.', stat: 6, goal: 50, unit: 'm', reward: 500 },
-        { id: 'saher', title: 'Saher Rebel', desc: 'Trigger 2 Saher speed trap flashes.', stat: 8, goal: 2, unit: 'flashes', reward: 600 }
+        { id: 'saher', title: 'Bridge Flash', desc: 'Trigger 2 speed trap flashes.', stat: 8, goal: 2, unit: 'flashes', reward: 600 }
       ];
 
       function dayKey(d) {
@@ -1305,7 +1318,7 @@
         return out;
       }
 
-      const DAILY_KEY = 'gridlock_daily_v1';
+      const DAILY_KEY = 'gtams_daily_v1';
       let dailyState = null;
       let dailyContracts = [];
 
@@ -1313,7 +1326,7 @@
         const today = todayKey();
         dailyContracts = pickDailyContracts(today);
         let saved = null;
-        try { saved = JSON.parse(localStorage.getItem(DAILY_KEY) || 'null'); } catch (_) {}
+        try { saved = JSON.parse(localStorage.getItem(DAILY_KEY) || localStorage.getItem('gridlock_daily_v1') || 'null'); } catch (_) {}
         if (!saved || saved.day !== today) {
           const kept = saved && saved.jackpot && saved.day === yesterdayKey();
           dailyState = {
@@ -1382,7 +1395,7 @@
           card.innerHTML =
             '<div class="contract-top">' +
               '<span class="contract-title">' + c.title + '</span>' +
-              '<span class="contract-reward">' + (done ? 'DONE +$' + c.reward : '+$' + c.reward) + '</span>' +
+              '<span class="contract-reward">' + (done ? 'DONE +€' + c.reward : '+€' + c.reward) + '</span>' +
             '</div>' +
             '<p class="contract-desc">' + c.desc + '</p>' +
             '<div class="contract-bar-wrap">' +
@@ -1394,8 +1407,8 @@
         dailyBadge.textContent = doneCount + '/3';
         btnDaily.classList.toggle('is-ok', doneCount === 3);
         dailyJackpotLabel.textContent = dailyState.jackpot
-          ? 'Daily Jackpot claimed (+$2,500 and full arsenal restock). Come back tomorrow for new contracts.'
-          : 'Finish all 3 contracts for a $2,500 Jackpot and full arsenal restock.';
+          ? 'Daily Jackpot claimed (+€2,500 and full arsenal restock). Come back tomorrow for new contracts.'
+          : 'Finish all 3 contracts for a €2,500 Jackpot and full arsenal restock.';
       }
 
       // Web Audio bridge with automatic 44.1kHz -> device sample-rate resampling
@@ -1481,10 +1494,10 @@
       // Phones close a page that uses too much memory, without a word, and Safari then loads it again and again.
       // So each run leaves a note of how far it got. A note that was never closed means the last run was cut short:
       // the page then says so, waits for a tap, and goes easier on memory from there on.
-      const RUN_KEY = 'gridlock_run_v1';
+      const RUN_KEY = 'gtams_run_v1';
       const handheld = coarseQuery.matches || /iPhone|iPad|iPod|Android/.test(navigator.userAgent);
       let run = { open: false, cuts: 0, light: 0, stage: '' };
-      try { run = Object.assign(run, JSON.parse(localStorage.getItem(RUN_KEY) || '{}')); } catch (_) {}
+      try { run = Object.assign(run, JSON.parse(localStorage.getItem(RUN_KEY) || localStorage.getItem('gridlock_run_v1') || '{}')); } catch (_) {}
       function keepRun() {
         if (!handheld) return;
         try { localStorage.setItem(RUN_KEY, JSON.stringify(run)); } catch (_) {}
@@ -1495,12 +1508,12 @@
         keepRun();
       }
       function startEngine() {
-        window.gridlockLite = handheld ? (run.light ? 2 : 1) : 0;
+        window.gtamsLite = handheld ? (run.light ? 2 : 1) : 0;
         document.getElementById('boot-retry').classList.add('is-hidden');
         markRun('DOWNLOADING ENGINE');
         const s = document.createElement('script');
         s.async = true;
-        s.src = 'gridlock.js?v=10';
+        s.src = 'gtams.js?v=59';
         s.onerror = function () { showBootError('The game could not be downloaded. Check your connection and reload.'); };
         document.body.appendChild(s);
         let secs = 0;
@@ -1525,7 +1538,7 @@
         showBootError('The browser took the graphics memory back. Your progress is saved: reload to go on.');
       });
 
-      window.onGridlockLoad = function (pct, label) {
+      window.onGtamsLoad = function (pct, label) {
         if (pct < 0) {
           showBootError(label || 'WebGL2 could not start.');
           return;
@@ -1785,7 +1798,7 @@
             deferredInstallPrompt = null;
           });
         } else {
-          window.alert('To install GRIDLOCK \'02 offline: open your browser menu and tap "Install app" or "Add to Home screen". Once cached, it launches fullscreen without internet.');
+          window.alert('To install GTAms offline: open your browser menu and tap "Install app" or "Add to Home screen". Once cached, it launches fullscreen without internet.');
         }
       });
 
@@ -1822,7 +1835,7 @@
       // Holdable touch buttons (multi-touch safe)
       const holdButtons = document.querySelectorAll('.pad-btn[data-key]');
       holdButtons.forEach(function (btn) {
-        const keyCode = parseInt(btn.getAttribute('data-key'), 10);
+        let keyCode = parseInt(btn.getAttribute('data-key'), 10);
         let activePointer = null;
         btn.addEventListener('pointerdown', function (ev) {
           ev.preventDefault();
@@ -1830,6 +1843,7 @@
           initAudio();
           if (activePointer !== null) return;
           activePointer = ev.pointerId;
+          keyCode = parseInt(btn.getAttribute('data-key'), 10);
           try { btn.setPointerCapture(ev.pointerId); } catch (_) {}
           btn.classList.add('is-pressed');
           setKey(keyCode, true, 1);
@@ -1910,6 +1924,7 @@
       let lookPointerId = null;
       let lookLastX = 0;
       let lookLastY = 0;
+      let mouseLook = false;
       let pinchDist = 0;
 
       function canvasNorm(clientX, clientY) {
@@ -1933,13 +1948,16 @@
             const p = canvasNorm(ev.clientX, ev.clientY);
             Module._wasm_pointer(p.x, p.y, 1);
           } else if (currentGameMode === 1) {
-            if (document.pointerLockElement !== canvas) {
-              if (canvas.requestPointerLock) {
+            if (ev.button === 0) setKey(K.FIRE, true, 0);
+            if (ev.button === 2) {
+              setKey(K.AIM, true, 0);
+              mouseLook = true;
+              lookLastX = ev.clientX;
+              lookLastY = ev.clientY;
+              try { canvas.setPointerCapture(ev.pointerId); } catch (_) {}
+              if (document.pointerLockElement !== canvas && canvas.requestPointerLock) {
                 try { canvas.requestPointerLock(); } catch (_) {}
               }
-            } else {
-              if (ev.button === 0) setKey(K.FIRE, true, 0);
-              if (ev.button === 2) setKey(K.AIM, true, 0);
             }
           }
           return;
@@ -1973,8 +1991,14 @@
         const isMenu = (currentGameMode === 0 || currentGameMode === 3);
 
         if (ev.pointerType === 'mouse') {
-          if (document.pointerLockElement === canvas && currentGameMode === 1) {
-            Module._wasm_look(ev.movementX || 0, ev.movementY || 0);
+          if (mouseLook && currentGameMode === 1) {
+            if (document.pointerLockElement === canvas) {
+              Module._wasm_look(ev.movementX || 0, ev.movementY || 0);
+            } else {
+              Module._wasm_look((ev.clientX - lookLastX) * 1.15, (ev.clientY - lookLastY) * 1.15);
+              lookLastX = ev.clientX;
+              lookLastY = ev.clientY;
+            }
           } else if (isMenu) {
             const p = canvasNorm(ev.clientX, ev.clientY);
             Module._wasm_pointer(p.x, p.y, 0);
@@ -2014,7 +2038,11 @@
 
         if (ev.pointerType === 'mouse') {
           if (ev.button === 0) setKey(K.FIRE, false, 0);
-          if (ev.button === 2) setKey(K.AIM, false, 0);
+          if (ev.button === 2) {
+            setKey(K.AIM, false, 0);
+            mouseLook = false;
+            if (document.pointerLockElement === canvas && document.exitPointerLock) document.exitPointerLock();
+          }
           if (isMenu) {
             const p = canvasNorm(ev.clientX, ev.clientY);
             Module._wasm_pointer(p.x, p.y, cancelled ? 3 : 2);
@@ -2088,9 +2116,7 @@
 
       document.addEventListener('pointerlockchange', function () {
         stage.classList.toggle('is-locked', document.pointerLockElement === canvas);
-        if (document.pointerLockElement !== canvas && engineReady && Module._wasm_release_all) {
-          Module._wasm_release_all();
-        }
+        if (document.pointerLockElement !== canvas) mouseLook = false;
       });
 
       // Keeps the last minute of play when the tab is closed or the phone switches app
@@ -2105,6 +2131,7 @@
         if (engineReady && Module._wasm_release_all) Module._wasm_release_all();
         releasePads();
         lookPointerId = null;
+        mouseLook = false;
       });
 
       // Context-aware touch HUD updater
@@ -2235,6 +2262,7 @@
         padGas.textContent = isBike ? 'Pedal' : 'Gas';
         showEl(padJump, !inCar);
         padJump.textContent = onBoard ? 'Ollie' : onBike ? 'Hop' : 'Jump';
+        padJump.dataset.key = onBike ? '40' : '4';
 
         refreshOverlayVisibility();
       }
@@ -2257,7 +2285,7 @@
       window.Module = {
         canvas: canvas,
         locateFile: function (path) {
-          return path + '?v=10';
+          return path + '?v=59';
         },
         setStatus: function (text) {
           if (!text || engineReady) return;
@@ -2275,13 +2303,13 @@
           showBootError('Engine stopped: ' + String(what || 'unexpected error'));
         },
         printErr: function (text) {
-          console.error('[gridlock]', text);
+          console.error('[gtams]', text);
         }
       };
 
       window.addEventListener('error', function (ev) {
         if (!engineReady) {
-          showBootError(ev.message || 'Script error while loading GRIDLOCK \'02.');
+          showBootError(ev.message || 'Script error while loading GTAms.');
         }
       });
 

@@ -1,0 +1,14 @@
+{
+  "id": "relax-2",
+  "display_name": "Relax",
+  "sign_line": "Relax",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Granidastraat",
+  "facade_note": "Closed shop. Keep a historical sign only if a later district pass wants the old front. Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "closed",
+  "district": "Bos en Lommer",
+  "address": "Granidastraat 44, 1055HL Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "siberie",
+  "display_name": "Siberie",
+  "sign_line": "Siberie",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Brouwersgracht",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Grachtengordel",
+  "address": "Brouwersgracht 11-H, 1015GA Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

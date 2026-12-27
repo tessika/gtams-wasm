@@ -6,11 +6,11 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 
 build_wasm() {
   local EMXX="${EMXX:-em++}"
-  echo "Building WebAssembly bundle -> web/gridlock.js + web/gridlock.wasm ..."
+  echo "Building WebAssembly bundle -> web/gtams.js + web/gtams.wasm ..."
   # The extra pass option keeps functions apart that are called from one place. Without it the whole game loop becomes a
   # single function of half a megabyte, and Safari on a phone may close the page while it compiles that.
-  "$EMXX" -std=c++17 -O2 "$ROOT/src/gridlock.cpp" \
-    -o "$ROOT/web/gridlock.js" \
+  "$EMXX" -std=c++17 -O2 "$ROOT/src/gtams.cpp" \
+    -o "$ROOT/web/gtams.js" \
     -sUSE_WEBGL2=1 \
     -sFULL_ES3=1 \
     -sALLOW_MEMORY_GROWTH=1 \
@@ -21,20 +21,20 @@ build_wasm() {
     -sENVIRONMENT=web \
     -sBINARYEN_EXTRA_PASSES=--one-caller-inline-max-function-size=400 \
     -Wno-deprecated-declarations
-  ls -lh "$ROOT/web/gridlock.js" "$ROOT/web/gridlock.wasm"
+  ls -lh "$ROOT/web/gtams.js" "$ROOT/web/gtams.wasm"
 }
 
 build_macos() {
-  echo "Building native macOS binary -> ./gridlock ..."
-  clang++ -std=c++17 -O2 -Wno-deprecated-declarations "$ROOT/src/gridlock.cpp" \
-    -o "$ROOT/gridlock" \
+  echo "Building native macOS binary -> ./gtams ..."
+  clang++ -std=c++17 -O2 -Wno-deprecated-declarations "$ROOT/src/gtams.cpp" \
+    -o "$ROOT/gtams" \
     -framework Cocoa \
     -framework OpenGL \
     -framework AudioToolbox \
     -framework CoreText \
     -framework CoreGraphics \
     -framework CoreFoundation
-  ls -lh "$ROOT/gridlock"
+  ls -lh "$ROOT/gtams"
 }
 
 case "$TARGET" in

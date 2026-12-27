@@ -1,0 +1,16 @@
+{
+  "id": "rock-it",
+  "display_name": "Rock-It",
+  "sign_line": "Rock-It",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Nieuwmarkt",
+  "facade_note": "Nieuwmarkt front near De Waag.",
+  "status": "open",
+  "district": "Binnenstad",
+  "address": "Nieuwmarkt 12-H, 1012CR Amsterdam",
+  "reference_urls": [
+    "https://www.openstreetmap.org/node/251171043"
+  ],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

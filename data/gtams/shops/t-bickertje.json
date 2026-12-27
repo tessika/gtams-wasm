@@ -1,0 +1,14 @@
+{
+  "id": "t-bickertje",
+  "display_name": "'t Bickertje",
+  "sign_line": "'t Bickertje",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Grote Bickersstraat",
+  "facade_note": "Closed shop. Keep a historical sign only if a later district pass wants the old front. Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "closed",
+  "district": "Binnenstad",
+  "address": "Grote Bickersstraat 32, 1013KS Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "kadinsky-2",
+  "display_name": "Kadinsky 2",
+  "sign_line": "Kadinsky 2",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Zoutsteeg",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Binnenstad",
+  "address": "Zoutsteeg 14, 1012LX Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

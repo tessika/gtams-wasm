@@ -1,0 +1,2010 @@
+{
+  "count": 401,
+  "descriptors": [
+    {
+      "id": "t-bickertje",
+      "file": "t-bickertje.json",
+      "status": "closed"
+    },
+    {
+      "id": "t-bikkesementje",
+      "file": "t-bikkesementje.json",
+      "status": "closed"
+    },
+    {
+      "id": "t-eilandje",
+      "file": "t-eilandje.json",
+      "status": "closed"
+    },
+    {
+      "id": "420-cafe",
+      "file": "420-cafe.json",
+      "status": "open"
+    },
+    {
+      "id": "7th-heaven-2",
+      "file": "7th-heaven-2.json",
+      "status": "closed"
+    },
+    {
+      "id": "abraxas",
+      "file": "abraxas.json",
+      "status": "open"
+    },
+    {
+      "id": "abraxas-too",
+      "file": "abraxas-too.json",
+      "status": "closed"
+    },
+    {
+      "id": "aka",
+      "file": "aka.json",
+      "status": "closed"
+    },
+    {
+      "id": "amsterdam-genetics",
+      "file": "amsterdam-genetics.json",
+      "status": "open"
+    },
+    {
+      "id": "anyday",
+      "file": "anyday.json",
+      "status": "closed"
+    },
+    {
+      "id": "aroza",
+      "file": "aroza.json",
+      "status": "closed"
+    },
+    {
+      "id": "baba",
+      "file": "baba.json",
+      "status": "closed"
+    },
+    {
+      "id": "babylon",
+      "file": "babylon.json",
+      "status": "open"
+    },
+    {
+      "id": "bagheera",
+      "file": "bagheera.json",
+      "status": "open"
+    },
+    {
+      "id": "barney-s-coffeeshop",
+      "file": "barney-s-coffeeshop.json",
+      "status": "open"
+    },
+    {
+      "id": "barraka",
+      "file": "barraka.json",
+      "status": "open"
+    },
+    {
+      "id": "basjoe",
+      "file": "basjoe.json",
+      "status": "open"
+    },
+    {
+      "id": "belmondo-coffeeshop-cafe",
+      "file": "belmondo-coffeeshop-cafe.json",
+      "status": "closed"
+    },
+    {
+      "id": "ben",
+      "file": "ben.json",
+      "status": "closed"
+    },
+    {
+      "id": "betty-boop",
+      "file": "betty-boop.json",
+      "status": "closed"
+    },
+    {
+      "id": "bluebird",
+      "file": "bluebird.json",
+      "status": "open"
+    },
+    {
+      "id": "blues-brothers",
+      "file": "blues-brothers.json",
+      "status": "closed"
+    },
+    {
+      "id": "brain-storm",
+      "file": "brain-storm.json",
+      "status": "closed"
+    },
+    {
+      "id": "bukkie-ducky",
+      "file": "bukkie-ducky.json",
+      "status": "closed"
+    },
+    {
+      "id": "cafe-coffeeshop-t-smoesie",
+      "file": "cafe-coffeeshop-t-smoesie.json",
+      "status": "closed"
+    },
+    {
+      "id": "central",
+      "file": "central.json",
+      "status": "open"
+    },
+    {
+      "id": "chocolata",
+      "file": "chocolata.json",
+      "status": "closed"
+    },
+    {
+      "id": "choice-exact",
+      "file": "choice-exact.json",
+      "status": "closed"
+    },
+    {
+      "id": "city-dreams",
+      "file": "city-dreams.json",
+      "status": "closed"
+    },
+    {
+      "id": "city-hall",
+      "file": "city-hall.json",
+      "status": "open"
+    },
+    {
+      "id": "coffeeshop-36",
+      "file": "coffeeshop-36.json",
+      "status": "closed"
+    },
+    {
+      "id": "de-dampkring",
+      "file": "de-dampkring.json",
+      "status": "open"
+    },
+    {
+      "id": "de-grot",
+      "file": "de-grot.json",
+      "status": "closed"
+    },
+    {
+      "id": "de-grote-beer",
+      "file": "de-grote-beer.json",
+      "status": "closed"
+    },
+    {
+      "id": "de-kolk",
+      "file": "de-kolk.json",
+      "status": "closed"
+    },
+    {
+      "id": "de-oude-kerk-bushman",
+      "file": "de-oude-kerk-bushman.json",
+      "status": "closed"
+    },
+    {
+      "id": "de-overkant-hortus",
+      "file": "de-overkant-hortus.json",
+      "status": "open"
+    },
+    {
+      "id": "de-rivier",
+      "file": "de-rivier.json",
+      "status": "closed"
+    },
+    {
+      "id": "de-theeboot",
+      "file": "de-theeboot.json",
+      "status": "closed"
+    },
+    {
+      "id": "double-blond-bar",
+      "file": "double-blond-bar.json",
+      "status": "closed"
+    },
+    {
+      "id": "double-reggae",
+      "file": "double-reggae.json",
+      "status": "closed"
+    },
+    {
+      "id": "dread-rock",
+      "file": "dread-rock.json",
+      "status": "closed"
+    },
+    {
+      "id": "dutch-delight",
+      "file": "dutch-delight.json",
+      "status": "closed"
+    },
+    {
+      "id": "dutch-dream-opened-1st-april",
+      "file": "dutch-dream-opened-1st-april.json",
+      "status": "closed"
+    },
+    {
+      "id": "empire",
+      "file": "empire.json",
+      "status": "closed"
+    },
+    {
+      "id": "extase",
+      "file": "extase.json",
+      "status": "closed"
+    },
+    {
+      "id": "fancy-free",
+      "file": "fancy-free.json",
+      "status": "closed"
+    },
+    {
+      "id": "fancy-free-iii",
+      "file": "fancy-free-iii.json",
+      "status": "closed"
+    },
+    {
+      "id": "feels-good",
+      "file": "feels-good.json",
+      "status": "closed"
+    },
+    {
+      "id": "first-choice",
+      "file": "first-choice.json",
+      "status": "closed"
+    },
+    {
+      "id": "free-adam",
+      "file": "free-adam.json",
+      "status": "closed"
+    },
+    {
+      "id": "freeland",
+      "file": "freeland.json",
+      "status": "closed"
+    },
+    {
+      "id": "future",
+      "file": "future.json",
+      "status": "closed"
+    },
+    {
+      "id": "gaffa",
+      "file": "gaffa.json",
+      "status": "closed"
+    },
+    {
+      "id": "goa",
+      "file": "goa.json",
+      "status": "open"
+    },
+    {
+      "id": "grasshopper",
+      "file": "grasshopper.json",
+      "status": "closed"
+    },
+    {
+      "id": "green-place",
+      "file": "green-place.json",
+      "status": "open"
+    },
+    {
+      "id": "green-place-haarlemmerstraat",
+      "file": "green-place-haarlemmerstraat.json",
+      "status": "open"
+    },
+    {
+      "id": "greenhouse-centrum",
+      "file": "greenhouse-centrum.json",
+      "status": "open"
+    },
+    {
+      "id": "greenhouse-cookies",
+      "file": "greenhouse-cookies.json",
+      "status": "open"
+    },
+    {
+      "id": "greenhouse-namaste",
+      "file": "greenhouse-namaste.json",
+      "status": "open"
+    },
+    {
+      "id": "greenhouse-strain-hunters",
+      "file": "greenhouse-strain-hunters.json",
+      "status": "open"
+    },
+    {
+      "id": "hard-rock-coffeeshop",
+      "file": "hard-rock-coffeeshop.json",
+      "status": "closed"
+    },
+    {
+      "id": "het-gelderse",
+      "file": "het-gelderse.json",
+      "status": "open"
+    },
+    {
+      "id": "het-heilige-huisje",
+      "file": "het-heilige-huisje.json",
+      "status": "closed"
+    },
+    {
+      "id": "het-oerwoud",
+      "file": "het-oerwoud.json",
+      "status": "closed"
+    },
+    {
+      "id": "high-time",
+      "file": "high-time.json",
+      "status": "closed"
+    },
+    {
+      "id": "highlight",
+      "file": "highlight.json",
+      "status": "closed"
+    },
+    {
+      "id": "highway",
+      "file": "highway.json",
+      "status": "closed"
+    },
+    {
+      "id": "hollywood",
+      "file": "hollywood.json",
+      "status": "closed"
+    },
+    {
+      "id": "homegrown-fantasy",
+      "file": "homegrown-fantasy.json",
+      "status": "closed"
+    },
+    {
+      "id": "hunter-s-no-37",
+      "file": "hunter-s-no-37.json",
+      "status": "closed"
+    },
+    {
+      "id": "hunters-bar",
+      "file": "hunters-bar.json",
+      "status": "closed"
+    },
+    {
+      "id": "hustlers",
+      "file": "hustlers.json",
+      "status": "closed"
+    },
+    {
+      "id": "internet-cafe-freeworld",
+      "file": "internet-cafe-freeworld.json",
+      "status": "closed"
+    },
+    {
+      "id": "josephine-baker",
+      "file": "josephine-baker.json",
+      "status": "closed"
+    },
+    {
+      "id": "kadinsky",
+      "file": "kadinsky.json",
+      "status": "open"
+    },
+    {
+      "id": "kadinsky-2",
+      "file": "kadinsky-2.json",
+      "status": "open"
+    },
+    {
+      "id": "kadinsky-3",
+      "file": "kadinsky-3.json",
+      "status": "open"
+    },
+    {
+      "id": "karel-appel",
+      "file": "karel-appel.json",
+      "status": "closed"
+    },
+    {
+      "id": "karel-appel-ii",
+      "file": "karel-appel-ii.json",
+      "status": "closed"
+    },
+    {
+      "id": "kierewiet",
+      "file": "kierewiet.json",
+      "status": "closed"
+    },
+    {
+      "id": "king-cobra",
+      "file": "king-cobra.json",
+      "status": "closed"
+    },
+    {
+      "id": "la-canna",
+      "file": "la-canna.json",
+      "status": "closed"
+    },
+    {
+      "id": "la-rocka-1",
+      "file": "la-rocka-1.json",
+      "status": "closed"
+    },
+    {
+      "id": "la-rocka-2",
+      "file": "la-rocka-2.json",
+      "status": "closed"
+    },
+    {
+      "id": "la-rocka-3",
+      "file": "la-rocka-3.json",
+      "status": "closed"
+    },
+    {
+      "id": "la-stonato",
+      "file": "la-stonato.json",
+      "status": "closed"
+    },
+    {
+      "id": "last-waterhole",
+      "file": "last-waterhole.json",
+      "status": "closed"
+    },
+    {
+      "id": "le-bonheur",
+      "file": "le-bonheur.json",
+      "status": "closed"
+    },
+    {
+      "id": "mediterrane-drewissharing",
+      "file": "mediterrane-drewissharing.json",
+      "status": "open"
+    },
+    {
+      "id": "mike",
+      "file": "mike.json",
+      "status": "closed"
+    },
+    {
+      "id": "new-key-west",
+      "file": "new-key-west.json",
+      "status": "closed"
+    },
+    {
+      "id": "new-times",
+      "file": "new-times.json",
+      "status": "open"
+    },
+    {
+      "id": "no-problem",
+      "file": "no-problem.json",
+      "status": "closed"
+    },
+    {
+      "id": "old-style",
+      "file": "old-style.json",
+      "status": "closed"
+    },
+    {
+      "id": "paradise",
+      "file": "paradise.json",
+      "status": "closed"
+    },
+    {
+      "id": "picasso-gallery",
+      "file": "picasso-gallery.json",
+      "status": "closed"
+    },
+    {
+      "id": "pick-up-the-pieces",
+      "file": "pick-up-the-pieces.json",
+      "status": "closed"
+    },
+    {
+      "id": "popeye",
+      "file": "popeye.json",
+      "status": "open"
+    },
+    {
+      "id": "prix-d-ami",
+      "file": "prix-d-ami.json",
+      "status": "open"
+    },
+    {
+      "id": "prix-d-ami-3",
+      "file": "prix-d-ami-3.json",
+      "status": "closed"
+    },
+    {
+      "id": "prix-d-ami-4",
+      "file": "prix-d-ami-4.json",
+      "status": "closed"
+    },
+    {
+      "id": "rastababy",
+      "file": "rastababy.json",
+      "status": "closed"
+    },
+    {
+      "id": "reefer",
+      "file": "reefer.json",
+      "status": "open"
+    },
+    {
+      "id": "relax",
+      "file": "relax.json",
+      "status": "open"
+    },
+    {
+      "id": "resin",
+      "file": "resin.json",
+      "status": "open"
+    },
+    {
+      "id": "rick-s-coffeeshop",
+      "file": "rick-s-coffeeshop.json",
+      "status": "open"
+    },
+    {
+      "id": "ricky-s-coffee-en-broodjesshop",
+      "file": "ricky-s-coffee-en-broodjesshop.json",
+      "status": "closed"
+    },
+    {
+      "id": "rock-it",
+      "file": "rock-it.json",
+      "status": "open"
+    },
+    {
+      "id": "rokerij-ii",
+      "file": "rokerij-ii.json",
+      "status": "closed"
+    },
+    {
+      "id": "route-99",
+      "file": "route-99.json",
+      "status": "closed"
+    },
+    {
+      "id": "sacre-coeur",
+      "file": "sacre-coeur.json",
+      "status": "closed"
+    },
+    {
+      "id": "sativa",
+      "file": "sativa.json",
+      "status": "open"
+    },
+    {
+      "id": "scaramouche",
+      "file": "scaramouche.json",
+      "status": "closed"
+    },
+    {
+      "id": "sensi-museum-coffeeshop",
+      "file": "sensi-museum-coffeeshop.json",
+      "status": "closed"
+    },
+    {
+      "id": "sheeba",
+      "file": "sheeba.json",
+      "status": "closed"
+    },
+    {
+      "id": "sky-international",
+      "file": "sky-international.json",
+      "status": "closed"
+    },
+    {
+      "id": "smokey-2",
+      "file": "smokey-2.json",
+      "status": "closed"
+    },
+    {
+      "id": "smokey-bear-s",
+      "file": "smokey-bear-s.json",
+      "status": "closed"
+    },
+    {
+      "id": "soft-temple",
+      "file": "soft-temple.json",
+      "status": "closed"
+    },
+    {
+      "id": "solo",
+      "file": "solo.json",
+      "status": "open"
+    },
+    {
+      "id": "something-else",
+      "file": "something-else.json",
+      "status": "closed"
+    },
+    {
+      "id": "speak-easy",
+      "file": "speak-easy.json",
+      "status": "closed"
+    },
+    {
+      "id": "stone-s-corner",
+      "file": "stone-s-corner.json",
+      "status": "closed"
+    },
+    {
+      "id": "terminus",
+      "file": "terminus.json",
+      "status": "closed"
+    },
+    {
+      "id": "terps-army",
+      "file": "terps-army.json",
+      "status": "open"
+    },
+    {
+      "id": "tha-dogg-house-2",
+      "file": "tha-dogg-house-2.json",
+      "status": "open"
+    },
+    {
+      "id": "the-bassment",
+      "file": "the-bassment.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-bulldog-energy",
+      "file": "the-bulldog-energy.json",
+      "status": "open"
+    },
+    {
+      "id": "the-bulldog-lounge",
+      "file": "the-bulldog-lounge.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-bulldog-no-90",
+      "file": "the-bulldog-no-90.json",
+      "status": "open"
+    },
+    {
+      "id": "the-bulldog-rockshop",
+      "file": "the-bulldog-rockshop.json",
+      "status": "open"
+    },
+    {
+      "id": "the-coin",
+      "file": "the-coin.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-doors-palace",
+      "file": "the-doors-palace.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-greenhouse-effect",
+      "file": "the-greenhouse-effect.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-hit",
+      "file": "the-hit.json",
+      "status": "open"
+    },
+    {
+      "id": "the-jets",
+      "file": "the-jets.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-jolly-joker",
+      "file": "the-jolly-joker.json",
+      "status": "open"
+    },
+    {
+      "id": "the-other-place",
+      "file": "the-other-place.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-phantoms",
+      "file": "the-phantoms.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-plug-store",
+      "file": "the-plug-store.json",
+      "status": "open"
+    },
+    {
+      "id": "the-plug-utopia",
+      "file": "the-plug-utopia.json",
+      "status": "open"
+    },
+    {
+      "id": "the-wall",
+      "file": "the-wall.json",
+      "status": "closed"
+    },
+    {
+      "id": "tol",
+      "file": "tol.json",
+      "status": "closed"
+    },
+    {
+      "id": "transkei",
+      "file": "transkei.json",
+      "status": "closed"
+    },
+    {
+      "id": "tweede-kamer",
+      "file": "tweede-kamer.json",
+      "status": "open"
+    },
+    {
+      "id": "twilight-zone",
+      "file": "twilight-zone.json",
+      "status": "closed"
+    },
+    {
+      "id": "two-twenty-two",
+      "file": "two-twenty-two.json",
+      "status": "closed"
+    },
+    {
+      "id": "tyson-2-0",
+      "file": "tyson-2-0.json",
+      "status": "open"
+    },
+    {
+      "id": "tyson-2-0-nieuwmarkt",
+      "file": "tyson-2-0-nieuwmarkt.json",
+      "status": "open"
+    },
+    {
+      "id": "voyagers",
+      "file": "voyagers.json",
+      "status": "open"
+    },
+    {
+      "id": "wolkewietje",
+      "file": "wolkewietje.json",
+      "status": "closed"
+    },
+    {
+      "id": "no-man-s-land",
+      "file": "no-man-s-land.json",
+      "status": "closed"
+    },
+    {
+      "id": "relax-2",
+      "file": "relax-2.json",
+      "status": "closed"
+    },
+    {
+      "id": "risky-business",
+      "file": "risky-business.json",
+      "status": "open"
+    },
+    {
+      "id": "eastwood",
+      "file": "eastwood.json",
+      "status": "open"
+    },
+    {
+      "id": "genius",
+      "file": "genius.json",
+      "status": "closed"
+    },
+    {
+      "id": "happy-people",
+      "file": "happy-people.json",
+      "status": "open"
+    },
+    {
+      "id": "new-york",
+      "file": "new-york.json",
+      "status": "closed"
+    },
+    {
+      "id": "seven",
+      "file": "seven.json",
+      "status": "closed"
+    },
+    {
+      "id": "smoke-palace",
+      "file": "smoke-palace.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-happy-family-3",
+      "file": "the-happy-family-3.json",
+      "status": "closed"
+    },
+    {
+      "id": "trefpunt",
+      "file": "trefpunt.json",
+      "status": "open"
+    },
+    {
+      "id": "bij",
+      "file": "bij.json",
+      "status": "open"
+    },
+    {
+      "id": "boerejongens-west",
+      "file": "boerejongens-west.json",
+      "status": "open"
+    },
+    {
+      "id": "high-time-2",
+      "file": "high-time-2.json",
+      "status": "closed"
+    },
+    {
+      "id": "hunter-s-west",
+      "file": "hunter-s-west.json",
+      "status": "open"
+    },
+    {
+      "id": "loft",
+      "file": "loft.json",
+      "status": "open"
+    },
+    {
+      "id": "ncc-power-flower",
+      "file": "ncc-power-flower.json",
+      "status": "open"
+    },
+    {
+      "id": "the-challenger",
+      "file": "the-challenger.json",
+      "status": "closed"
+    },
+    {
+      "id": "blue-sea",
+      "file": "blue-sea.json",
+      "status": "open"
+    },
+    {
+      "id": "bom-shankar-chai-shop",
+      "file": "bom-shankar-chai-shop.json",
+      "status": "closed"
+    },
+    {
+      "id": "bovenkamer",
+      "file": "bovenkamer.json",
+      "status": "closed"
+    },
+    {
+      "id": "bulus",
+      "file": "bulus.json",
+      "status": "closed"
+    },
+    {
+      "id": "caracas",
+      "file": "caracas.json",
+      "status": "closed"
+    },
+    {
+      "id": "carmona",
+      "file": "carmona.json",
+      "status": "open"
+    },
+    {
+      "id": "centurion",
+      "file": "centurion.json",
+      "status": "closed"
+    },
+    {
+      "id": "club-media",
+      "file": "club-media.json",
+      "status": "open"
+    },
+    {
+      "id": "d-and-l",
+      "file": "d-and-l.json",
+      "status": "open"
+    },
+    {
+      "id": "de-appel",
+      "file": "de-appel.json",
+      "status": "closed"
+    },
+    {
+      "id": "djaktie",
+      "file": "djaktie.json",
+      "status": "closed"
+    },
+    {
+      "id": "everyday-people",
+      "file": "everyday-people.json",
+      "status": "closed"
+    },
+    {
+      "id": "fatal-flower",
+      "file": "fatal-flower.json",
+      "status": "closed"
+    },
+    {
+      "id": "friends",
+      "file": "friends.json",
+      "status": "closed"
+    },
+    {
+      "id": "geluk",
+      "file": "geluk.json",
+      "status": "closed"
+    },
+    {
+      "id": "good-bye",
+      "file": "good-bye.json",
+      "status": "closed"
+    },
+    {
+      "id": "greenhouse-tolstraat",
+      "file": "greenhouse-tolstraat.json",
+      "status": "open"
+    },
+    {
+      "id": "happy-at-night",
+      "file": "happy-at-night.json",
+      "status": "closed"
+    },
+    {
+      "id": "holiday",
+      "file": "holiday.json",
+      "status": "closed"
+    },
+    {
+      "id": "ibiza",
+      "file": "ibiza.json",
+      "status": "open"
+    },
+    {
+      "id": "katsu",
+      "file": "katsu.json",
+      "status": "open"
+    },
+    {
+      "id": "la-paz-no-1",
+      "file": "la-paz-no-1.json",
+      "status": "closed"
+    },
+    {
+      "id": "les-amis",
+      "file": "les-amis.json",
+      "status": "closed"
+    },
+    {
+      "id": "marimba",
+      "file": "marimba.json",
+      "status": "closed"
+    },
+    {
+      "id": "mickey-finn",
+      "file": "mickey-finn.json",
+      "status": "closed"
+    },
+    {
+      "id": "midnight-express",
+      "file": "midnight-express.json",
+      "status": "closed"
+    },
+    {
+      "id": "milk-bar",
+      "file": "milk-bar.json",
+      "status": "closed"
+    },
+    {
+      "id": "new-generation",
+      "file": "new-generation.json",
+      "status": "closed"
+    },
+    {
+      "id": "new-times-3",
+      "file": "new-times-3.json",
+      "status": "closed"
+    },
+    {
+      "id": "nice-place",
+      "file": "nice-place.json",
+      "status": "open"
+    },
+    {
+      "id": "ocean",
+      "file": "ocean.json",
+      "status": "closed"
+    },
+    {
+      "id": "panama",
+      "file": "panama.json",
+      "status": "closed"
+    },
+    {
+      "id": "papillon",
+      "file": "papillon.json",
+      "status": "open"
+    },
+    {
+      "id": "program",
+      "file": "program.json",
+      "status": "open"
+    },
+    {
+      "id": "roxy",
+      "file": "roxy.json",
+      "status": "open"
+    },
+    {
+      "id": "smokum",
+      "file": "smokum.json",
+      "status": "closed"
+    },
+    {
+      "id": "space-mountain",
+      "file": "space-mountain.json",
+      "status": "closed"
+    },
+    {
+      "id": "sportivo",
+      "file": "sportivo.json",
+      "status": "closed"
+    },
+    {
+      "id": "stones",
+      "file": "stones.json",
+      "status": "open"
+    },
+    {
+      "id": "superfly",
+      "file": "superfly.json",
+      "status": "open"
+    },
+    {
+      "id": "tetouan",
+      "file": "tetouan.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-happy-family-1",
+      "file": "the-happy-family-1.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-stafford",
+      "file": "the-stafford.json",
+      "status": "closed"
+    },
+    {
+      "id": "today",
+      "file": "today.json",
+      "status": "closed"
+    },
+    {
+      "id": "tomorrow-s-coffeeshop",
+      "file": "tomorrow-s-coffeeshop.json",
+      "status": "closed"
+    },
+    {
+      "id": "turtle",
+      "file": "turtle.json",
+      "status": "closed"
+    },
+    {
+      "id": "warda-1",
+      "file": "warda-1.json",
+      "status": "open"
+    },
+    {
+      "id": "yo-yo",
+      "file": "yo-yo.json",
+      "status": "open"
+    },
+    {
+      "id": "t-heerenhuys",
+      "file": "t-heerenhuys.json",
+      "status": "closed"
+    },
+    {
+      "id": "t-koffiekeldertje",
+      "file": "t-koffiekeldertje.json",
+      "status": "closed"
+    },
+    {
+      "id": "a-b-c",
+      "file": "a-b-c.json",
+      "status": "closed"
+    },
+    {
+      "id": "amnesia",
+      "file": "amnesia.json",
+      "status": "open"
+    },
+    {
+      "id": "arabica-lounge",
+      "file": "arabica-lounge.json",
+      "status": "closed"
+    },
+    {
+      "id": "balou",
+      "file": "balou.json",
+      "status": "open"
+    },
+    {
+      "id": "best-friends-centrum",
+      "file": "best-friends-centrum.json",
+      "status": "closed"
+    },
+    {
+      "id": "boerejongens-centre",
+      "file": "boerejongens-centre.json",
+      "status": "open"
+    },
+    {
+      "id": "borderline",
+      "file": "borderline.json",
+      "status": "closed"
+    },
+    {
+      "id": "crumbs",
+      "file": "crumbs.json",
+      "status": "closed"
+    },
+    {
+      "id": "de-rokerij",
+      "file": "de-rokerij.json",
+      "status": "closed"
+    },
+    {
+      "id": "de-runner",
+      "file": "de-runner.json",
+      "status": "closed"
+    },
+    {
+      "id": "de-waterval",
+      "file": "de-waterval.json",
+      "status": "closed"
+    },
+    {
+      "id": "down-under",
+      "file": "down-under.json",
+      "status": "closed"
+    },
+    {
+      "id": "easy-times",
+      "file": "easy-times.json",
+      "status": "open"
+    },
+    {
+      "id": "easy-times-2",
+      "file": "easy-times-2.json",
+      "status": "open"
+    },
+    {
+      "id": "el-tigre",
+      "file": "el-tigre.json",
+      "status": "closed"
+    },
+    {
+      "id": "extreme",
+      "file": "extreme.json",
+      "status": "closed"
+    },
+    {
+      "id": "family-first",
+      "file": "family-first.json",
+      "status": "open"
+    },
+    {
+      "id": "five-eight-five",
+      "file": "five-eight-five.json",
+      "status": "closed"
+    },
+    {
+      "id": "free-i",
+      "file": "free-i.json",
+      "status": "open"
+    },
+    {
+      "id": "get-down-to-it",
+      "file": "get-down-to-it.json",
+      "status": "open"
+    },
+    {
+      "id": "global-chillage-2",
+      "file": "global-chillage-2.json",
+      "status": "closed"
+    },
+    {
+      "id": "grey-area",
+      "file": "grey-area.json",
+      "status": "open"
+    },
+    {
+      "id": "happy-feelings",
+      "file": "happy-feelings.json",
+      "status": "open"
+    },
+    {
+      "id": "hard-rock-coffeeshop-2",
+      "file": "hard-rock-coffeeshop-2.json",
+      "status": "closed"
+    },
+    {
+      "id": "hashtag",
+      "file": "hashtag.json",
+      "status": "open"
+    },
+    {
+      "id": "haussmann",
+      "file": "haussmann.json",
+      "status": "closed"
+    },
+    {
+      "id": "haussmann-2",
+      "file": "haussmann-2.json",
+      "status": "closed"
+    },
+    {
+      "id": "het-kruydenhuys",
+      "file": "het-kruydenhuys.json",
+      "status": "closed"
+    },
+    {
+      "id": "het-wonder",
+      "file": "het-wonder.json",
+      "status": "closed"
+    },
+    {
+      "id": "hunter-s-downtown",
+      "file": "hunter-s-downtown.json",
+      "status": "open"
+    },
+    {
+      "id": "little",
+      "file": "little.json",
+      "status": "closed"
+    },
+    {
+      "id": "lucky-mothers",
+      "file": "lucky-mothers.json",
+      "status": "closed"
+    },
+    {
+      "id": "mellow-yellow",
+      "file": "mellow-yellow.json",
+      "status": "closed"
+    },
+    {
+      "id": "new-times-2",
+      "file": "new-times-2.json",
+      "status": "open"
+    },
+    {
+      "id": "old-church-2",
+      "file": "old-church-2.json",
+      "status": "open"
+    },
+    {
+      "id": "rockland",
+      "file": "rockland.json",
+      "status": "open"
+    },
+    {
+      "id": "siberie",
+      "file": "siberie.json",
+      "status": "open"
+    },
+    {
+      "id": "smokey",
+      "file": "smokey.json",
+      "status": "open"
+    },
+    {
+      "id": "so-fine",
+      "file": "so-fine.json",
+      "status": "closed"
+    },
+    {
+      "id": "ss-cornelia",
+      "file": "ss-cornelia.json",
+      "status": "closed"
+    },
+    {
+      "id": "superskunk-2",
+      "file": "superskunk-2.json",
+      "status": "open"
+    },
+    {
+      "id": "terps-army-2",
+      "file": "terps-army-2.json",
+      "status": "open"
+    },
+    {
+      "id": "the-balboa-family",
+      "file": "the-balboa-family.json",
+      "status": "open"
+    },
+    {
+      "id": "the-bulldog-palace",
+      "file": "the-bulldog-palace.json",
+      "status": "open"
+    },
+    {
+      "id": "the-bushdocter",
+      "file": "the-bushdocter.json",
+      "status": "open"
+    },
+    {
+      "id": "the-dolphins",
+      "file": "the-dolphins.json",
+      "status": "open"
+    },
+    {
+      "id": "the-otherside",
+      "file": "the-otherside.json",
+      "status": "open"
+    },
+    {
+      "id": "the-rookies",
+      "file": "the-rookies.json",
+      "status": "open"
+    },
+    {
+      "id": "the-saint",
+      "file": "the-saint.json",
+      "status": "open"
+    },
+    {
+      "id": "tranquillo",
+      "file": "tranquillo.json",
+      "status": "closed"
+    },
+    {
+      "id": "bullwackie",
+      "file": "bullwackie.json",
+      "status": "open"
+    },
+    {
+      "id": "de-prijs",
+      "file": "de-prijs.json",
+      "status": "open"
+    },
+    {
+      "id": "t-keteltje",
+      "file": "t-keteltje.json",
+      "status": "open"
+    },
+    {
+      "id": "1e-hulp",
+      "file": "1e-hulp.json",
+      "status": "open"
+    },
+    {
+      "id": "7th-heaven",
+      "file": "7th-heaven.json",
+      "status": "open"
+    },
+    {
+      "id": "african-black-star",
+      "file": "african-black-star.json",
+      "status": "open"
+    },
+    {
+      "id": "biba",
+      "file": "biba.json",
+      "status": "closed"
+    },
+    {
+      "id": "bronx",
+      "file": "bronx.json",
+      "status": "open"
+    },
+    {
+      "id": "club-237",
+      "file": "club-237.json",
+      "status": "closed"
+    },
+    {
+      "id": "cobra",
+      "file": "cobra.json",
+      "status": "closed"
+    },
+    {
+      "id": "crush",
+      "file": "crush.json",
+      "status": "open"
+    },
+    {
+      "id": "de-rookkamer",
+      "file": "de-rookkamer.json",
+      "status": "closed"
+    },
+    {
+      "id": "de-zoete-inval",
+      "file": "de-zoete-inval.json",
+      "status": "closed"
+    },
+    {
+      "id": "fairy-nuff",
+      "file": "fairy-nuff.json",
+      "status": "closed"
+    },
+    {
+      "id": "flower-power",
+      "file": "flower-power.json",
+      "status": "open"
+    },
+    {
+      "id": "free-city",
+      "file": "free-city.json",
+      "status": "closed"
+    },
+    {
+      "id": "johnny",
+      "file": "johnny.json",
+      "status": "open"
+    },
+    {
+      "id": "jollygood",
+      "file": "jollygood.json",
+      "status": "open"
+    },
+    {
+      "id": "kabouter",
+      "file": "kabouter.json",
+      "status": "closed"
+    },
+    {
+      "id": "la-tertulia",
+      "file": "la-tertulia.json",
+      "status": "open"
+    },
+    {
+      "id": "laurier",
+      "file": "laurier.json",
+      "status": "closed"
+    },
+    {
+      "id": "magic",
+      "file": "magic.json",
+      "status": "closed"
+    },
+    {
+      "id": "marilyn-monroe",
+      "file": "marilyn-monroe.json",
+      "status": "closed"
+    },
+    {
+      "id": "paradox",
+      "file": "paradox.json",
+      "status": "open"
+    },
+    {
+      "id": "pascha",
+      "file": "pascha.json",
+      "status": "closed"
+    },
+    {
+      "id": "pi-kunst-koffie",
+      "file": "pi-kunst-koffie.json",
+      "status": "closed"
+    },
+    {
+      "id": "real-thing-1",
+      "file": "real-thing-1.json",
+      "status": "closed"
+    },
+    {
+      "id": "real-thing-v",
+      "file": "real-thing-v.json",
+      "status": "closed"
+    },
+    {
+      "id": "real-thing-v-closed",
+      "file": "real-thing-v-closed.json",
+      "status": "closed"
+    },
+    {
+      "id": "rokerij-iv",
+      "file": "rokerij-iv.json",
+      "status": "closed"
+    },
+    {
+      "id": "spirit",
+      "file": "spirit.json",
+      "status": "open"
+    },
+    {
+      "id": "strange-fruit",
+      "file": "strange-fruit.json",
+      "status": "closed"
+    },
+    {
+      "id": "tha-dogg-house",
+      "file": "tha-dogg-house.json",
+      "status": "open"
+    },
+    {
+      "id": "the-indian",
+      "file": "the-indian.json",
+      "status": "closed"
+    },
+    {
+      "id": "zig-zag",
+      "file": "zig-zag.json",
+      "status": "closed"
+    },
+    {
+      "id": "glory-s-coffee-lounge",
+      "file": "glory-s-coffee-lounge.json",
+      "status": "closed"
+    },
+    {
+      "id": "pacific",
+      "file": "pacific.json",
+      "status": "open"
+    },
+    {
+      "id": "scarface",
+      "file": "scarface.json",
+      "status": "closed"
+    },
+    {
+      "id": "enjoy",
+      "file": "enjoy.json",
+      "status": "closed"
+    },
+    {
+      "id": "high-society",
+      "file": "high-society.json",
+      "status": "closed"
+    },
+    {
+      "id": "nogal-wiedes",
+      "file": "nogal-wiedes.json",
+      "status": "open"
+    },
+    {
+      "id": "number-eight",
+      "file": "number-eight.json",
+      "status": "closed"
+    },
+    {
+      "id": "touta",
+      "file": "touta.json",
+      "status": "closed"
+    },
+    {
+      "id": "atta",
+      "file": "atta.json",
+      "status": "closed"
+    },
+    {
+      "id": "bertoni",
+      "file": "bertoni.json",
+      "status": "closed"
+    },
+    {
+      "id": "california",
+      "file": "california.json",
+      "status": "closed"
+    },
+    {
+      "id": "crash-light",
+      "file": "crash-light.json",
+      "status": "open"
+    },
+    {
+      "id": "happyness",
+      "file": "happyness.json",
+      "status": "closed"
+    },
+    {
+      "id": "honky-tonky",
+      "file": "honky-tonky.json",
+      "status": "closed"
+    },
+    {
+      "id": "jella",
+      "file": "jella.json",
+      "status": "closed"
+    },
+    {
+      "id": "los-angeles",
+      "file": "los-angeles.json",
+      "status": "closed"
+    },
+    {
+      "id": "miami-hassan",
+      "file": "miami-hassan.json",
+      "status": "closed"
+    },
+    {
+      "id": "nachtegaal",
+      "file": "nachtegaal.json",
+      "status": "open"
+    },
+    {
+      "id": "oost",
+      "file": "oost.json",
+      "status": "open"
+    },
+    {
+      "id": "shabi",
+      "file": "shabi.json",
+      "status": "closed"
+    },
+    {
+      "id": "teahouse-mellow-yellow",
+      "file": "teahouse-mellow-yellow.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-plug-east",
+      "file": "the-plug-east.json",
+      "status": "open"
+    },
+    {
+      "id": "the-power",
+      "file": "the-power.json",
+      "status": "closed"
+    },
+    {
+      "id": "t-zonnetje",
+      "file": "t-zonnetje.json",
+      "status": "closed"
+    },
+    {
+      "id": "aktama-2",
+      "file": "aktama-2.json",
+      "status": "open"
+    },
+    {
+      "id": "blue-lagoon",
+      "file": "blue-lagoon.json",
+      "status": "open"
+    },
+    {
+      "id": "cheech-and-chong-s",
+      "file": "cheech-and-chong-s.json",
+      "status": "closed"
+    },
+    {
+      "id": "coffeeshop-west",
+      "file": "coffeeshop-west.json",
+      "status": "open"
+    },
+    {
+      "id": "costa-rica",
+      "file": "costa-rica.json",
+      "status": "closed"
+    },
+    {
+      "id": "custom",
+      "file": "custom.json",
+      "status": "closed"
+    },
+    {
+      "id": "el-marssa",
+      "file": "el-marssa.json",
+      "status": "open"
+    },
+    {
+      "id": "flashback",
+      "file": "flashback.json",
+      "status": "open"
+    },
+    {
+      "id": "gouden-boon",
+      "file": "gouden-boon.json",
+      "status": "closed"
+    },
+    {
+      "id": "kashmir-lounge-coffeeshop",
+      "file": "kashmir-lounge-coffeeshop.json",
+      "status": "open"
+    },
+    {
+      "id": "koffie-huis-baris",
+      "file": "koffie-huis-baris.json",
+      "status": "closed"
+    },
+    {
+      "id": "la-toya",
+      "file": "la-toya.json",
+      "status": "closed"
+    },
+    {
+      "id": "mallorca",
+      "file": "mallorca.json",
+      "status": "closed"
+    },
+    {
+      "id": "marhaba",
+      "file": "marhaba.json",
+      "status": "closed"
+    },
+    {
+      "id": "massawa",
+      "file": "massawa.json",
+      "status": "open"
+    },
+    {
+      "id": "melilla",
+      "file": "melilla.json",
+      "status": "closed"
+    },
+    {
+      "id": "millennium",
+      "file": "millennium.json",
+      "status": "open"
+    },
+    {
+      "id": "new-amsterdam",
+      "file": "new-amsterdam.json",
+      "status": "open"
+    },
+    {
+      "id": "ninetysix",
+      "file": "ninetysix.json",
+      "status": "open"
+    },
+    {
+      "id": "ruthless",
+      "file": "ruthless.json",
+      "status": "open"
+    },
+    {
+      "id": "screen",
+      "file": "screen.json",
+      "status": "closed"
+    },
+    {
+      "id": "second-generation",
+      "file": "second-generation.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-bronx",
+      "file": "the-bronx.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-dream",
+      "file": "the-dream.json",
+      "status": "open"
+    },
+    {
+      "id": "the-happy-family-2",
+      "file": "the-happy-family-2.json",
+      "status": "closed"
+    },
+    {
+      "id": "tomorrowland",
+      "file": "tomorrowland.json",
+      "status": "closed"
+    },
+    {
+      "id": "touche",
+      "file": "touche.json",
+      "status": "closed"
+    },
+    {
+      "id": "tweedy",
+      "file": "tweedy.json",
+      "status": "closed"
+    },
+    {
+      "id": "vondel",
+      "file": "vondel.json",
+      "status": "open"
+    },
+    {
+      "id": "goed-goed",
+      "file": "goed-goed.json",
+      "status": "closed"
+    },
+    {
+      "id": "happy-days",
+      "file": "happy-days.json",
+      "status": "open"
+    },
+    {
+      "id": "happy-feelings-1",
+      "file": "happy-feelings-1.json",
+      "status": "closed"
+    },
+    {
+      "id": "relax-zuid",
+      "file": "relax-zuid.json",
+      "status": "open"
+    },
+    {
+      "id": "scylas",
+      "file": "scylas.json",
+      "status": "closed"
+    },
+    {
+      "id": "smokerdam",
+      "file": "smokerdam.json",
+      "status": "open"
+    },
+    {
+      "id": "bergy-s",
+      "file": "bergy-s.json",
+      "status": "closed"
+    },
+    {
+      "id": "bla-bla",
+      "file": "bla-bla.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-corner",
+      "file": "the-corner.json",
+      "status": "open"
+    },
+    {
+      "id": "the-plug-westerdok",
+      "file": "the-plug-westerdok.json",
+      "status": "open"
+    },
+    {
+      "id": "yin-yang",
+      "file": "yin-yang.json",
+      "status": "open"
+    },
+    {
+      "id": "2e-cheech-and-chong-s",
+      "file": "2e-cheech-and-chong-s.json",
+      "status": "open"
+    },
+    {
+      "id": "catch-33",
+      "file": "catch-33.json",
+      "status": "open"
+    },
+    {
+      "id": "chapiteau",
+      "file": "chapiteau.json",
+      "status": "open"
+    },
+    {
+      "id": "de-overkant",
+      "file": "de-overkant.json",
+      "status": "closed"
+    },
+    {
+      "id": "de-republiek",
+      "file": "de-republiek.json",
+      "status": "open"
+    },
+    {
+      "id": "de-supermarkt",
+      "file": "de-supermarkt.json",
+      "status": "open"
+    },
+    {
+      "id": "dr-shoe-stichting",
+      "file": "dr-shoe-stichting.json",
+      "status": "closed"
+    },
+    {
+      "id": "dromenland",
+      "file": "dromenland.json",
+      "status": "closed"
+    },
+    {
+      "id": "freedom",
+      "file": "freedom.json",
+      "status": "open"
+    },
+    {
+      "id": "londen",
+      "file": "londen.json",
+      "status": "closed"
+    },
+    {
+      "id": "lucifera",
+      "file": "lucifera.json",
+      "status": "closed"
+    },
+    {
+      "id": "natty-culture",
+      "file": "natty-culture.json",
+      "status": "closed"
+    },
+    {
+      "id": "no-1-orfe",
+      "file": "no-1-orfe.json",
+      "status": "closed"
+    },
+    {
+      "id": "no-way-out",
+      "file": "no-way-out.json",
+      "status": "closed"
+    },
+    {
+      "id": "prefoeroe",
+      "file": "prefoeroe.json",
+      "status": "closed"
+    },
+    {
+      "id": "sensemillia",
+      "file": "sensemillia.json",
+      "status": "open"
+    },
+    {
+      "id": "shoarma-oran",
+      "file": "shoarma-oran.json",
+      "status": "closed"
+    },
+    {
+      "id": "superplus",
+      "file": "superplus.json",
+      "status": "closed"
+    },
+    {
+      "id": "the-plug-west",
+      "file": "the-plug-west.json",
+      "status": "open"
+    },
+    {
+      "id": "the-rockers",
+      "file": "the-rockers.json",
+      "status": "closed"
+    },
+    {
+      "id": "vibration",
+      "file": "vibration.json",
+      "status": "closed"
+    },
+    {
+      "id": "virgin",
+      "file": "virgin.json",
+      "status": "closed"
+    },
+    {
+      "id": "wie-egie-sanie",
+      "file": "wie-egie-sanie.json",
+      "status": "closed"
+    },
+    {
+      "id": "de-kade",
+      "file": "de-kade.json",
+      "status": "open"
+    },
+    {
+      "id": "dna",
+      "file": "dna.json",
+      "status": "open"
+    },
+    {
+      "id": "het-ballonnetje",
+      "file": "het-ballonnetje.json",
+      "status": "open"
+    },
+    {
+      "id": "the-power-2",
+      "file": "the-power-2.json",
+      "status": "closed"
+    },
+    {
+      "id": "trinity",
+      "file": "trinity.json",
+      "status": "closed"
+    },
+    {
+      "id": "best-friends-oud-zuid",
+      "file": "best-friends-oud-zuid.json",
+      "status": "open"
+    },
+    {
+      "id": "the-sandwichman",
+      "file": "the-sandwichman.json",
+      "status": "closed"
+    },
+    {
+      "id": "tootsie",
+      "file": "tootsie.json",
+      "status": "closed"
+    }
+  ]
+}

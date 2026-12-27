@@ -1,0 +1,14 @@
+{
+  "id": "the-otherside",
+  "display_name": "The Otherside",
+  "sign_line": "The Otherside",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Reguliersdwarsstraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Grachtengordel",
+  "address": "Reguliersdwarsstraat 6, 1017BM Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

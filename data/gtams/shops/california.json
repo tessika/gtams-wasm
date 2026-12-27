@@ -1,0 +1,14 @@
+{
+  "id": "california",
+  "display_name": "California",
+  "sign_line": "California",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Derde Oosterparkstraat",
+  "facade_note": "Closed shop. Keep a historical sign only if a later district pass wants the old front. Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "closed",
+  "district": "Oosterparkbuurt",
+  "address": "Derde Oosterparkstraat 142, 1092EC Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

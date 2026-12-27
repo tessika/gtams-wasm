@@ -1,0 +1,14 @@
+{
+  "id": "flashback",
+  "display_name": "Flashback",
+  "sign_line": "Flashback",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Hudsonstraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Oud-West",
+  "address": "Hudsonstraat 138-HS, 1057SR Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "double-reggae",
+  "display_name": "Double Reggae",
+  "sign_line": "Double Reggae",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Nieuwendijk",
+  "facade_note": "Closed shop. Keep a historical sign only if a later district pass wants the old front. Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "closed",
+  "district": "Binnenstad",
+  "address": "Nieuwendijk 32, 1012ML Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

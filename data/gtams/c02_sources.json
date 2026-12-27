@@ -1,0 +1,397 @@
+{
+  "unit": "C-02",
+  "part": 1,
+  "origin": {
+    "lat": 52.37273788629033,
+    "lon": 4.900350012096773,
+    "note": "De Waag OSM centroid, unchanged"
+  },
+  "osm_bbox_swne": [
+    52.3707,
+    4.8927,
+    52.375,
+    4.8964
+  ],
+  "strip": {
+    "x0": -470.0,
+    "x1": -380.0,
+    "z0": -230.0,
+    "z1": 180.0
+  },
+  "squares": {
+    "dam": 94756489,
+    "beursplein": 10503781
+  },
+  "landmarks": {
+    "bijenkorf": 23582490,
+    "damstraat_mouth": 323333427
+  },
+  "osm_way_ids": {
+    "streets_emitted": [
+      7371219,
+      7371220,
+      7371236,
+      7371266,
+      7371341,
+      7371382,
+      7371390,
+      7371708,
+      7371719,
+      92036864,
+      266934399,
+      266934400,
+      266934402,
+      266934404,
+      266934405,
+      311845532,
+      311918929,
+      316164458,
+      323333427,
+      323333436,
+      435827965,
+      524496154,
+      1231896008,
+      1314806595,
+      1583963832
+    ],
+    "bridges_emitted": [],
+    "waters_emitted": [],
+    "masses_emitted": [
+      23582490,
+      266639449,
+      266639454,
+      266639455,
+      266639464,
+      266639475,
+      266639480,
+      266639481,
+      266639488,
+      266639490,
+      266639491,
+      266639524,
+      266639528,
+      266639530,
+      266639533,
+      266639538,
+      266639553,
+      266639557,
+      266639560,
+      266639561,
+      266639563,
+      266639570,
+      266639573,
+      266639579,
+      266934413,
+      266934419,
+      266934428,
+      266934432,
+      266934438,
+      266934440,
+      266934443,
+      266934445,
+      266934449,
+      266934451,
+      266934453,
+      266934454,
+      266934459,
+      266934462,
+      266934463,
+      266934471,
+      266934474,
+      266934479,
+      266934480,
+      266934481,
+      266934492,
+      266934493,
+      266934506,
+      266934508,
+      266940912,
+      266940969,
+      266941103,
+      266941161,
+      266941179,
+      266941184,
+      266941186,
+      1153501053,
+      1153501054
+    ]
+  },
+  "skipped": [
+    {
+      "reason": "street-skip",
+      "id": 7371106,
+      "name": "Rokin"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371229,
+      "name": "Rokin"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371241,
+      "name": "Damstraat"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371245,
+      "name": "Rokin"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371256,
+      "name": "Pieter Jacobszstraat"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371359,
+      "name": "Steenhouwerssteeg"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371381,
+      "name": "Nieuwendijk"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371586,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371597,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371649,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-c01",
+      "id": 7371655,
+      "name": "Beursplein"
+    },
+    {
+      "reason": "street-square",
+      "id": 7371657,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371703,
+      "name": "Warmoesstraat"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371707,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371712,
+      "name": "Rokin"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371717,
+      "name": "Rokin"
+    },
+    {
+      "reason": "street-skip",
+      "id": 8113026,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-skip",
+      "id": 34203253,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-skip",
+      "id": 115846294,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-base",
+      "id": 115846300,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-skip",
+      "id": 115849157,
+      "name": "Rokin"
+    },
+    {
+      "reason": "street-skip",
+      "id": 167578012,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-square",
+      "id": 167578013,
+      "name": ""
+    },
+    {
+      "reason": "street-skip",
+      "id": 180117929,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-skip",
+      "id": 266639445,
+      "name": "Nieuwendijk"
+    },
+    {
+      "reason": "street-skip",
+      "id": 266639446,
+      "name": "Nieuwendijk"
+    },
+    {
+      "reason": "street-square",
+      "id": 266934397,
+      "name": "Beurspoortje"
+    },
+    {
+      "reason": "street-c01",
+      "id": 311845531,
+      "name": ""
+    },
+    {
+      "reason": "street-skip",
+      "id": 311918924,
+      "name": "Rokin"
+    },
+    {
+      "reason": "street-skip",
+      "id": 311918930,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-c01",
+      "id": 311918932,
+      "name": ""
+    },
+    {
+      "reason": "street-skip",
+      "id": 323333437,
+      "name": "Rokin"
+    },
+    {
+      "reason": "street-skip",
+      "id": 331158025,
+      "name": "Rokin"
+    },
+    {
+      "reason": "street-base",
+      "id": 451052615,
+      "name": ""
+    },
+    {
+      "reason": "water-prior",
+      "id": 455496957,
+      "name": ""
+    },
+    {
+      "reason": "street-skip",
+      "id": 457309599,
+      "name": "Beurspassage"
+    },
+    {
+      "reason": "street-skip",
+      "id": 457309601,
+      "name": "Beurspassage"
+    },
+    {
+      "reason": "street-skip",
+      "id": 457309602,
+      "name": "Beurspassage"
+    },
+    {
+      "reason": "street-base",
+      "id": 628496211,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-skip",
+      "id": 928014027,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-skip",
+      "id": 928014028,
+      "name": "Dam"
+    },
+    {
+      "reason": "building-square",
+      "id": 940729263,
+      "name": ""
+    },
+    {
+      "reason": "street-skip",
+      "id": 1078013553,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-skip",
+      "id": 1229082706,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-skip",
+      "id": 1231894486,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-c01",
+      "id": 1231916016,
+      "name": ""
+    },
+    {
+      "reason": "street-skip",
+      "id": 1231936574,
+      "name": "Dam"
+    },
+    {
+      "reason": "building-square",
+      "id": 1320477257,
+      "name": ""
+    },
+    {
+      "reason": "street-skip",
+      "id": 1331132171,
+      "name": "Rokin"
+    },
+    {
+      "reason": "street-square",
+      "id": 1563499306,
+      "name": ""
+    }
+  ],
+  "clearance_m": {
+    "Varkenssluis": [
+      2.06,
+      5.18
+    ],
+    "Sint-Jansbrug": [
+      2.68,
+      15.99
+    ],
+    "Sint Jansbrug": [
+      2.68,
+      15.99
+    ],
+    "Lommertbrug": [
+      1.94,
+      6.6
+    ]
+  },
+  "notes": [
+    "Ways already present in data/gtams/base_osm.json are not re-emitted; the baseline baker wrote full unclipped polylines.",
+    "C-01 streets are continued only west of the stitch line x=-396 so ribbons are not stacked twice.",
+    "Dam Square OSM way 94756489 is recorded and left unbuilt. Street segments whose midpoint sits inside that square are dropped.",
+    "Nieuwendijk is skipped so this part does not run that shopping street through Dam Square.",
+    "De Bijenkorf way 23582490 is emitted as a closed exterior shell.",
+    "No new canal polygon or bridge sits on this Dam mouth."
+  ]
+}

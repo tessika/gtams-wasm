@@ -1,0 +1,14 @@
+{
+  "id": "yo-yo",
+  "display_name": "Yo-Yo",
+  "sign_line": "Yo-Yo",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Tweede Jan van der Heijdenstraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "De Pijp",
+  "address": "Tweede Jan van der Heijdenstraat 79-H, 1074XS Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

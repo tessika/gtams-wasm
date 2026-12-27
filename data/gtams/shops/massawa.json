@@ -1,0 +1,14 @@
+{
+  "id": "massawa",
+  "display_name": "Massawa",
+  "sign_line": "Massawa",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Chasséstraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Oud-West",
+  "address": "Chasséstraat 4, 1057JD Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "coffeeshop-west",
+  "display_name": "Coffeeshop West",
+  "sign_line": "Coffeeshop West",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Balboastraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Oud-West",
+  "address": "Balboastraat 19-H, 1057VT Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

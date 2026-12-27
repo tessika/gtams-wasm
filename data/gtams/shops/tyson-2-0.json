@@ -1,0 +1,14 @@
+{
+  "id": "tyson-2-0",
+  "display_name": "Tyson 2.0",
+  "sign_line": "Tyson 2.0",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Spuistraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Binnenstad",
+  "address": "Spuistraat 222-H, 1012VT Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

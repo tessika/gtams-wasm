@@ -1,12 +1,12 @@
-const CACHE_NAME = 'gridlock-v10';
+const CACHE_NAME = 'gtams-v59';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './gridlock.js?v=10',
-  './gridlock.wasm?v=10'
+  './gtams.js?v=48',
+  './gtams.wasm?v=48'
 ];
 
 self.addEventListener('install', (event) => {
@@ -20,7 +20,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k.startsWith('gridlock-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => (k.startsWith('gridlock-') || k.startsWith('gtams-')) && k !== CACHE_NAME).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -34,7 +34,7 @@ self.addEventListener('fetch', (event) => {
   const isNav = event.request.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
   if (isNav) {
     event.respondWith(
-      fetch(event.request, { cache: 'no-cache' })  // always ask whether there is a newer page
+      fetch(event.request, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();

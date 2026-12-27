@@ -1,0 +1,14 @@
+{
+  "id": "terps-army",
+  "display_name": "Terps Army",
+  "sign_line": "Terps Army",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Nieuwe Nieuwstraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Binnenstad",
+  "address": "Nieuwe Nieuwstraat 32-C, 1012NH Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

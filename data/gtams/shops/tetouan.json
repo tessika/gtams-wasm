@@ -1,0 +1,14 @@
+{
+  "id": "tetouan",
+  "display_name": "Tetouan",
+  "sign_line": "Tetouan",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Govert Flinckstraat",
+  "facade_note": "Closed shop. Keep a historical sign only if a later district pass wants the old front. Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "closed",
+  "district": "De Pijp",
+  "address": "Govert Flinckstraat 122, 1072EM Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

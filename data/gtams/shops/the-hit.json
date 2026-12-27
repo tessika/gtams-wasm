@@ -1,0 +1,14 @@
+{
+  "id": "the-hit",
+  "display_name": "The Hit",
+  "sign_line": "The Hit",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Rusland",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Binnenstad",
+  "address": "Rusland 16, 1012CL Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

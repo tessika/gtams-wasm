@@ -1,0 +1,14 @@
+{
+  "id": "blue-lagoon",
+  "display_name": "Blue Lagoon",
+  "sign_line": "Blue Lagoon",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Overtoom",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Oud-West",
+  "address": "Overtoom 342-O, 1054JE Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

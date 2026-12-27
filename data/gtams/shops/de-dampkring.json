@@ -1,0 +1,14 @@
+{
+  "id": "de-dampkring",
+  "display_name": "De Dampkring",
+  "sign_line": "De Dampkring",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Handboogstraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Binnenstad",
+  "address": "Handboogstraat 29-H, 1012XM Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "loft",
+  "display_name": "Loft",
+  "sign_line": "Loft",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Jan van Galenstraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "De Baarsjes",
+  "address": "Jan van Galenstraat 285-H, 1056CA Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

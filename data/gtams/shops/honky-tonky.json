@@ -1,0 +1,14 @@
+{
+  "id": "honky-tonky",
+  "display_name": "Honky Tonky",
+  "sign_line": "Honky Tonky",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Ruyschstraat",
+  "facade_note": "Closed shop. Keep a historical sign only if a later district pass wants the old front. Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "closed",
+  "district": "Oosterparkbuurt",
+  "address": "Ruyschstraat 34, 1091CC Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

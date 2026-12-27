@@ -1,0 +1,14 @@
+{
+  "id": "family-first",
+  "display_name": "Family First",
+  "sign_line": "Family First",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Amstel",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Grachtengordel",
+  "address": "Amstel 36-H, 1017AB Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

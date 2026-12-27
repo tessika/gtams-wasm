@@ -1,0 +1,14 @@
+{
+  "id": "papillon",
+  "display_name": "Papillon",
+  "sign_line": "Papillon",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Van der Helstplein",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "De Pijp",
+  "address": "Van der Helstplein 8-H, 1072PH Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

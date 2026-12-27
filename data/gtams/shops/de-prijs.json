@@ -1,0 +1,14 @@
+{
+  "id": "de-prijs",
+  "display_name": "De Prijs",
+  "sign_line": "De Prijs",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Surinamestraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Hoofddorppleinbuurt",
+  "address": "Surinamestraat 7-H, 1058GJ Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

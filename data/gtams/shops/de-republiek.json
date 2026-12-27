@@ -1,0 +1,14 @@
+{
+  "id": "de-republiek",
+  "display_name": "de Republiek",
+  "sign_line": "de Republiek",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Tweede Nassaustraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Staatsliedenbuurt",
+  "address": "Tweede Nassaustraat 1-A, 1052BJ Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

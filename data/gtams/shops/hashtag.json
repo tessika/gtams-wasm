@@ -1,0 +1,14 @@
+{
+  "id": "hashtag",
+  "display_name": "Hashtag",
+  "sign_line": "Hashtag",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Reguliersgracht",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Grachtengordel",
+  "address": "Reguliersgracht 27-H, 1017LK Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

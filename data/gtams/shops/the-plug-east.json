@@ -1,0 +1,14 @@
+{
+  "id": "the-plug-east",
+  "display_name": "The Plug East",
+  "sign_line": "The Plug East",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Eerste Oosterparkstraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Oosterparkbuurt",
+  "address": "Eerste Oosterparkstraat 47, 1091GV Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

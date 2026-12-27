@@ -1,0 +1,14 @@
+{
+  "id": "the-corner",
+  "display_name": "The Corner",
+  "sign_line": "The Corner",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Spaarndammerdijk",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Spaarndammerbuurt-Westerdok",
+  "address": "Spaarndammerdijk 9, 1013ZM Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

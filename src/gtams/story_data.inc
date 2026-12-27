@@ -1,0 +1,39 @@
+// GTAMS story tables. Included after `struct Def`. Add a chapter by appending a job
+// and the stops it uses. Keep the padded rows so the engine job arrays stay the same length.
+static const int GTAMS_JOB_N = 2;
+static const vec3 GTAMS_PICKUP{-6.f, 1.f, 22.f};
+
+struct GtamsStop {
+  const char *shop;
+  vec3 at;
+};
+// Delivery points sit on the street side of real Nieuwmarkt-area coffeeshops.
+// OSM nodes: Rock-it 251171043, Green Place 4135965001, Solo 2725748640, Goa 2724826982.
+static const GtamsStop GTAMS_RUN0[] = {
+    {"ROCK-IT", {-28.5f, 1.f, -11.0f}},
+    {"GREEN PLACE", {-66.1f, 1.f, 67.9f}},
+    {"SOLO", {152.6f, 1.f, 94.5f}},
+};
+static const int GTAMS_RUN0_N = 3;
+static const GtamsStop GTAMS_RUN1[] = {
+    {"GOA", {-118.8f, 1.f, 163.7f}},
+    {"ROCK-IT", {-28.5f, 1.f, -11.0f}},
+    {"GREEN PLACE", {-66.1f, 1.f, 67.9f}},
+};
+static const int GTAMS_RUN1_N = 3;
+
+// Job rows. Unused slots stay closed because open() stops at GTAMS_JOB_N.
+#define GTAMS_JOB_ROWS                                                                 \
+  {"ROADIE RUN", C_MINA, GTAMS_PICKUP, -PI / 2, {-1, -1, -1}, 350, true, nullptr},       \
+  {"SECOND DROP", C_MINA, GTAMS_RUN1[0].at, PI, {0, -1, -1}, 550, true,                 \
+   "Second run. Same packs, further shops. Keep moving and do not get stopped."},       \
+  {"", C_MINA, {0, 1, 28}, 0, {1, -1, -1}, 0, true, nullptr},                           \
+  {"", C_MINA, {0, 1, 28}, 0, {1, -1, -1}, 0, true, nullptr},                           \
+  {"", C_MINA, {0, 1, 28}, 0, {1, -1, -1}, 0, true, nullptr},                           \
+  {"", C_MINA, {0, 1, 28}, 0, {1, -1, -1}, 0, true, nullptr},                           \
+  {"", C_MINA, {0, 1, 28}, 0, {1, -1, -1}, 0, true, nullptr},                           \
+  {"", C_MINA, {0, 1, 28}, 0, {1, -1, -1}, 0, true, nullptr},                           \
+  {"", C_MINA, {0, 1, 28}, 0, {1, -1, -1}, 0, true, nullptr},                           \
+  {"", C_MINA, {0, 1, 28}, 0, {1, -1, -1}, 0, true, nullptr},                           \
+  {"", C_MINA, {0, 1, 28}, 0, {1, -1, -1}, 0, true, nullptr},                           \
+  {"", C_MINA, {0, 1, 28}, 0, {1, -1, -1}, 0, true, nullptr}

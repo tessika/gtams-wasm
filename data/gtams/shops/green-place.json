@@ -1,0 +1,17 @@
+{
+  "id": "green-place",
+  "display_name": "Green Place",
+  "sign_line": "Green Place",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown; sticker-covered front reported",
+  "entrance_faces": "Kloveniersburgwal",
+  "facade_note": "Kloveniersburgwal front; a 2024 Wikipedia photo caption describes the exterior wall as entirely covered with stickers.",
+  "status": "open",
+  "district": "Binnenstad",
+  "address": "Kloveniersburgwal 4-A, 1012CT Amsterdam",
+  "reference_urls": [
+    "https://en.wikipedia.org/wiki/Coffeeshop_(Netherlands)",
+    "https://www.openstreetmap.org/node/4135965001"
+  ],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

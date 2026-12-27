@@ -1,0 +1,14 @@
+{
+  "id": "tha-dogg-house",
+  "display_name": "Tha Dogg House",
+  "sign_line": "Tha Dogg House",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Marnixstraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Jordaan",
+  "address": "Marnixstraat 333-H, 1016TC Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

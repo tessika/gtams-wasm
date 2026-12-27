@@ -1,0 +1,14 @@
+{
+  "id": "the-saint",
+  "display_name": "The Saint",
+  "sign_line": "The Saint",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Regulierssteeg",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Grachtengordel",
+  "address": "Regulierssteeg 2, 1017CP Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

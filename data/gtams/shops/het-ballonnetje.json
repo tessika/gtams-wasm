@@ -1,0 +1,14 @@
+{
+  "id": "het-ballonnetje",
+  "display_name": "Het Ballonnetje",
+  "sign_line": "Het Ballonnetje",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Roetersstraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Weesperbuurt-Plantage",
+  "address": "Roetersstraat 12-H, 1018WD Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

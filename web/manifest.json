@@ -1,7 +1,7 @@
 {
-  "name": "GRIDLOCK '02",
-  "short_name": "GRIDLOCK '02",
-  "description": "Open-world Manhattan and Al-Tahlia Saudi Drift District sandbox in WebAssembly and WebGL2.",
+  "name": "GTAms",
+  "short_name": "GTAms",
+  "description": "GTAms: Amsterdam Lifestyle Sim.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

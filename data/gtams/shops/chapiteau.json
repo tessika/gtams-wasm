@@ -1,0 +1,14 @@
+{
+  "id": "chapiteau",
+  "display_name": "Chapiteau",
+  "sign_line": "Chapiteau",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Van Boetzelaerstraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Staatsliedenbuurt",
+  "address": "Van Boetzelaerstraat 31-H, 1051CT Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

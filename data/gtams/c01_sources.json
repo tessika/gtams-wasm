@@ -1,0 +1,312 @@
+{
+  "unit": "C-01",
+  "part": 1,
+  "origin": {
+    "lat": 52.37273788629033,
+    "lon": 4.900350012096773,
+    "note": "De Waag OSM centroid, unchanged"
+  },
+  "osm_bbox_swne": [
+    52.3707,
+    4.8934,
+    52.375,
+    4.8964
+  ],
+  "strip": {
+    "x0": -400.0,
+    "x1": -300.0,
+    "z0": -230.0,
+    "z1": 180.0
+  },
+  "squares": {
+    "dam": 94756489,
+    "beursplein": 10503781
+  },
+  "osm_way_ids": {
+    "streets_emitted": [
+      7371220,
+      7371236,
+      7371256,
+      7371341,
+      7371359,
+      7371390,
+      7371655,
+      7371708,
+      7371722,
+      311845531,
+      311918929,
+      311918932,
+      316164458,
+      494416808,
+      494416811,
+      494878768,
+      494878769,
+      1231916016,
+      1231916017,
+      1314806595
+    ],
+    "bridges_emitted": [],
+    "waters_emitted": [],
+    "masses_emitted": [
+      266639452,
+      266934411,
+      266934415,
+      266934416,
+      266934417,
+      266934418,
+      266934421,
+      266934422,
+      266934424,
+      266934425,
+      266934426,
+      266934427,
+      266934429,
+      266934430,
+      266934431,
+      266934434,
+      266934435,
+      266934437,
+      266934439,
+      266934447,
+      266934448,
+      266934450,
+      266934455,
+      266934457,
+      266934458,
+      266934464,
+      266934465,
+      266934466,
+      266934467,
+      266934468,
+      266934472,
+      266934473,
+      266934475,
+      266934478,
+      266934483,
+      266934486,
+      266934489,
+      266934494,
+      266934495,
+      266934496,
+      266934498,
+      266934500,
+      266934502,
+      266934504,
+      266934507,
+      266940938,
+      266940963,
+      266940981,
+      266941020,
+      266941051,
+      266941059,
+      266941095,
+      266941113,
+      266941124
+    ]
+  },
+  "skipped": [
+    {
+      "reason": "street-base",
+      "id": 7371241,
+      "name": "Damstraat"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371257,
+      "name": "Oudezijds Voorburgwal"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371351,
+      "name": "Prinsenhofssteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371366,
+      "name": "Oude Doelenstraat"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371387,
+      "name": "Papenbrugsteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371466,
+      "name": "Beursplein"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371597,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371649,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371675,
+      "name": "Warmoesstraat"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371701,
+      "name": "Sint Jansstraat"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371703,
+      "name": "Warmoesstraat"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371704,
+      "name": "Oudezijds Voorburgwal"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371707,
+      "name": "Dam"
+    },
+    {
+      "reason": "bridge-base",
+      "id": 38314621,
+      "name": "Varkenssluis"
+    },
+    {
+      "reason": "street-base",
+      "id": 38314622,
+      "name": "Damstraat"
+    },
+    {
+      "reason": "water-base",
+      "id": 74079717,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 115846300,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-base",
+      "id": 124933457,
+      "name": "Leidekkerssteeg"
+    },
+    {
+      "reason": "building-street",
+      "id": 266940974,
+      "name": ""
+    },
+    {
+      "reason": "street-skip",
+      "id": 311918930,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-base",
+      "id": 331363791,
+      "name": "Servetsteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 331363938,
+      "name": "Duivensteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 451052615,
+      "name": ""
+    },
+    {
+      "reason": "water-base",
+      "id": 455496957,
+      "name": ""
+    },
+    {
+      "reason": "street-skip",
+      "id": 457309599,
+      "name": "Beurspassage"
+    },
+    {
+      "reason": "street-skip",
+      "id": 457309601,
+      "name": "Beurspassage"
+    },
+    {
+      "reason": "street-skip",
+      "id": 457309602,
+      "name": "Beurspassage"
+    },
+    {
+      "reason": "street-base",
+      "id": 494416809,
+      "name": "Pijlsteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 628496211,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-skip",
+      "id": 928014027,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-skip",
+      "id": 1229082706,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-base",
+      "id": 1231916014,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 1231916015,
+      "name": ""
+    },
+    {
+      "reason": "water-base",
+      "id": 1322995848,
+      "name": "Oudezijds Voorburgwal"
+    },
+    {
+      "reason": "street-base",
+      "id": 1386681638,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 1578216353,
+      "name": ""
+    }
+  ],
+  "clearance_m": {
+    "Varkenssluis": [
+      2.06,
+      5.18
+    ],
+    "Sint-Jansbrug": [
+      2.68,
+      15.99
+    ],
+    "Sint Jansbrug": [
+      2.68,
+      15.99
+    ],
+    "Lommertbrug": [
+      1.94,
+      6.6
+    ]
+  },
+  "notes": [
+    "Ways already present in data/gtams/base_osm.json and overlapping the live Nieuwmarkt map are not re-emitted.",
+    "Dam Square OSM way 94756489 is recorded and left unbuilt.",
+    "Varkenssluis and Sint-Jansbrug stay with the baseline bake."
+  ]
+}

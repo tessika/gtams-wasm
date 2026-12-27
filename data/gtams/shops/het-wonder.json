@@ -1,0 +1,14 @@
+{
+  "id": "het-wonder",
+  "display_name": "Het Wonder",
+  "sign_line": "Het Wonder",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Huidenstraat",
+  "facade_note": "Closed shop. Keep a historical sign only if a later district pass wants the old front. Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "closed",
+  "district": "Grachtengordel",
+  "address": "Huidenstraat 13-A, 1016ER Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

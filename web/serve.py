@@ -25,7 +25,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 port = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
 handler = functools.partial(Handler, directory=os.path.dirname(os.path.abspath(__file__)))
 with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
-    print(f"GRIDLOCK '02: http://127.0.0.1:{port}/  (Ctrl+C to stop)", flush=True)
+    print(f"GTAms: http://127.0.0.1:{port}/  (Ctrl+C to stop)", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

@@ -1,0 +1,14 @@
+{
+  "id": "central",
+  "display_name": "Central",
+  "sign_line": "Central",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Prins Hendrikkade",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Binnenstad",
+  "address": "Prins Hendrikkade 89, 1012AE Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

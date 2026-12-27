@@ -1,0 +1,14 @@
+{
+  "id": "superfly",
+  "display_name": "SuperFly",
+  "sign_line": "SuperFly",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Van Woustraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "De Pijp",
+  "address": "Van Woustraat 193-H, 1074AN Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

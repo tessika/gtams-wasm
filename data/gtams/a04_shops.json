@@ -1,0 +1,51 @@
+{
+  "unit": "A-02",
+  "bouwblok": "YA58",
+  "jolly_joker": {
+    "name": "The Jolly Joker",
+    "address_osm": "Nieuwmarkt 4-A",
+    "bag_addresses": ["Nieuwmarkt 4A-1", "Nieuwmarkt 4A-2", "Nieuwmarkt 4A-3", "Zeedijk 138"],
+    "pand": "0363100012177902",
+    "bouwjaar": 1805,
+    "bouwblok": "YA58",
+    "osm_node": 4487381615,
+    "osm_way": 267091451,
+    "osm_lat": 52.3730723,
+    "osm_lon": 4.9001146,
+    "local_xz": [-16.033, -37.212],
+    "bag_centroid_xz": [-11.878, -34.511],
+    "footprint_pts": 26,
+    "eave_nok_peak_m": [14.704, 17.498, 17.723],
+    "maaiveld_nap": 1.661,
+    "gebruiksdoel_zeedijk_138": "bijeenkomstfunctie",
+    "shop_mesh": "not placed; footprint is measured and recorded for the main session"
+  },
+  "not_on_this_block": {
+    "Rock-It": {
+      "address": "Nieuwmarkt 12",
+      "bouwblok": "YA61",
+      "osm_node": 251171043,
+      "local_xz": [-33.039, -14.100]
+    },
+    "Tyson_2.0": {
+      "claimed_address": "Nieuwmarkt 14",
+      "bouwblok": "YA61",
+      "bag_rd": [121810, 487328],
+      "osm_current_name_at_14H": "Greenhouse Effect",
+      "osm_node_14H": 2725661547,
+      "note": "OSM still names Nieuwmarkt 14-H Greenhouse Effect. Do not invent a Tyson facade on YA58."
+    },
+    "Voyagers": {
+      "address": "Geldersekade 2",
+      "osm_node": 3274483361,
+      "local_xz": [114.962, -406.279],
+      "note": "Far north on Geldersekade, outside YA58 and current MAP."
+    },
+    "Het Gelderse": {
+      "address": "Geldersekade 54-H",
+      "osm_node": 2725662864,
+      "local_xz": [63.638, -248.268],
+      "note": "North along Geldersekade, outside YA58 and current MAP."
+    }
+  }
+}

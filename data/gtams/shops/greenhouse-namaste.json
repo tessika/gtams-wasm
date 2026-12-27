@@ -1,0 +1,14 @@
+{
+  "id": "greenhouse-namaste",
+  "display_name": "Greenhouse Namaste",
+  "sign_line": "Greenhouse Namaste",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Waterlooplein",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Binnenstad",
+  "address": "Waterlooplein 345, 1011PG Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

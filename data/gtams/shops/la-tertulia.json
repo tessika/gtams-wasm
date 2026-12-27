@@ -1,0 +1,14 @@
+{
+  "id": "la-tertulia",
+  "display_name": "La Tertulia",
+  "sign_line": "La Tertulia",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Prinsengracht",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Jordaan",
+  "address": "Prinsengracht 312-H, 1016HX Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

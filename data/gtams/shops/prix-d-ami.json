@@ -1,0 +1,14 @@
+{
+  "id": "prix-d-ami",
+  "display_name": "Prix d'Ami",
+  "sign_line": "Prix d'Ami",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Haringpakkerssteeg",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Binnenstad",
+  "address": "Haringpakkerssteeg 3, 1012LR Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

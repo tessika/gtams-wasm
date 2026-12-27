@@ -533,7 +533,7 @@ EM_JS(char *, js_save_read, (), {
 
 // Loading progress & status callback into the web shell
 EM_JS(void, js_on_load_progress, (float pct, const char *label), {
-  if (window.onGridlockLoad) window.onGridlockLoad(pct, UTF8ToString(label));
+  if (window.onGtamsLoad) window.onGtamsLoad(pct, UTF8ToString(label));
 });
 
 #endif

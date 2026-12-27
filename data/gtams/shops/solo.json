@@ -1,0 +1,16 @@
+{
+  "id": "solo",
+  "display_name": "Solo",
+  "sign_line": "Solo",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Korte Koningsstraat",
+  "facade_note": "Korte Koningsstraat front just east of Nieuwmarkt.",
+  "status": "open",
+  "district": "Binnenstad",
+  "address": "Korte Koningsstraat 2, 1011GA Amsterdam",
+  "reference_urls": [
+    "https://www.openstreetmap.org/node/2725748640"
+  ],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

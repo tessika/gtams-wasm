@@ -1,0 +1,14 @@
+{
+  "id": "vondel",
+  "display_name": "Vondel",
+  "sign_line": "Vondel",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Overtoom",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Oud-West",
+  "address": "Overtoom 451-H, 1054KH Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

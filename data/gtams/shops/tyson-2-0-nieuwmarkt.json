@@ -1,0 +1,16 @@
+{
+  "id": "tyson-2-0-nieuwmarkt",
+  "display_name": "Tyson 2.0 Nieuwmarkt",
+  "sign_line": "Tyson 2.0 Nieuwmarkt",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Nieuwmarkt",
+  "facade_note": "Nieuwmarkt 14 front; municipal permit still uses the former name The Greenhouse Effect.",
+  "status": "open",
+  "district": "Binnenstad",
+  "address": "Nieuwmarkt 14-H, 1012CR Amsterdam",
+  "reference_urls": [
+    "https://www.coffeeshopdirect.com/atx-amsterdam.html"
+  ],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

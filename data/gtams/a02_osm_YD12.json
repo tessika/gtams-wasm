@@ -1,0 +1,4763 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.3.7",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-27T14:33:28Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 251165502,
+  "lat": 52.3728379,
+  "lon": 4.9011235,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "123",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "amenity": "pub",
+    "name": "Cafe Stevens",
+    "opening_hours": "Su-Th 09:00-01:00, Fr,Sa 09:00-03:00",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "toilets:wheelchair": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 251165503,
+  "lat": 52.3729910,
+  "lon": 4.9011953,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "117",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "amenity": "restaurant",
+    "cuisine": "chinese;cantonese",
+    "name": "Nam Kee",
+    "opening_hours": "Mo-Fr 16:00-23:30; Sa 14:30-23:30; Su 14:30-23:30",
+    "phone": "+31 20 639 2848",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://namkee.nl/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 251165505,
+  "lat": 52.3726299,
+  "lon": 4.9010196,
+  "tags": {
+    "amenity": "pub",
+    "name": "Cotton Club",
+    "toilets:wheelchair": "no",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 251187545,
+  "lat": 52.3725760,
+  "lon": 4.9010043,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "7",
+    "addr:postcode": "1012CR",
+    "addr:street": "Nieuwmarkt"
+  }
+},
+{
+  "type": "node",
+  "id": 863252929,
+  "lat": 52.3730389,
+  "lon": 4.9012139,
+  "tags": {
+    "name": "Kapsones",
+    "shop": "hairdresser",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746265,
+  "lat": 52.3728045,
+  "lon": 4.9017407,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746298,
+  "lat": 52.3727934,
+  "lon": 4.9012268,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1-1",
+    "addr:postcode": "1011ES",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746303,
+  "lat": 52.3726939,
+  "lon": 4.9010811,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1-1",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746311,
+  "lat": 52.3726940,
+  "lon": 4.9010813,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1-2",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746319,
+  "lat": 52.3726941,
+  "lon": 4.9010815,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1-3",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746324,
+  "lat": 52.3727936,
+  "lon": 4.9012269,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1-H",
+    "addr:postcode": "1011ES",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746326,
+  "lat": 52.3727374,
+  "lon": 4.9010865,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1-H",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "amenity": "cafe",
+    "name": "Spargo",
+    "opening_hours": "Mo-Th 15:00-01:00; Fr 15:00-03:00; Sa 12:00-03:00; Su 12:00-01:00",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://www.spargoamsterdam.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746358,
+  "lat": 52.3730285,
+  "lon": 4.9015767,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "10",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746505,
+  "lat": 52.3731980,
+  "lon": 4.9012811,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "109-1",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746507,
+  "lat": 52.3731980,
+  "lon": 4.9012813,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "109-2",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746509,
+  "lat": 52.3731980,
+  "lon": 4.9012815,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "109-3",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746511,
+  "lat": 52.3731981,
+  "lon": 4.9012817,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "109-H",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "amenity": "restaurant",
+    "cuisine": "regional",
+    "name": "'t Tuinfeest",
+    "opening_hours": "Mo off; Tu-Th 15:00-01:00; Fr-Sa 15:00-03:00; Su 15:00-01:00",
+    "opening_hours:url": "https://www.tuinfeestamsterdam.nl/contact",
+    "outdoor_seating": "yes",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://www.tuinfeestamsterdam.nl/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746530,
+  "lat": 52.3727867,
+  "lon": 4.9017849,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "11",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746596,
+  "lat": 52.3731441,
+  "lon": 4.9012670,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "111-1",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746601,
+  "lat": 52.3731441,
+  "lon": 4.9012672,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "111-2",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746634,
+  "lat": 52.3731441,
+  "lon": 4.9012674,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "111-H",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "amenity": "restaurant",
+    "cuisine": "mexican",
+    "name": "Los Pilones",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746665,
+  "lat": 52.3730631,
+  "lon": 4.9012386,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "113A",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746671,
+  "lat": 52.3730991,
+  "lon": 4.9012528,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "113B",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746677,
+  "lat": 52.3730990,
+  "lon": 4.9012530,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "113C",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746684,
+  "lat": 52.3730989,
+  "lon": 4.9012531,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "113D",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746689,
+  "lat": 52.3731082,
+  "lon": 4.9012821,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "113E",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746695,
+  "lat": 52.3730450,
+  "lon": 4.9012241,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "113F",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746721,
+  "lat": 52.3730631,
+  "lon": 4.9012532,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "115A",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746728,
+  "lat": 52.3730450,
+  "lon": 4.9012243,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "115B",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746734,
+  "lat": 52.3730450,
+  "lon": 4.9012245,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "115C",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746740,
+  "lat": 52.3730450,
+  "lon": 4.9012247,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "115D",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746744,
+  "lat": 52.3730540,
+  "lon": 4.9012240,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "115E",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746787,
+  "lat": 52.3729461,
+  "lon": 4.9012105,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "119A",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746788,
+  "lat": 52.3729371,
+  "lon": 4.9012106,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "119B",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746789,
+  "lat": 52.3729460,
+  "lon": 4.9012107,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "119C",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746814,
+  "lat": 52.3730018,
+  "lon": 4.9016357,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "12-1",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746819,
+  "lat": 52.3730018,
+  "lon": 4.9016359,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "12-2",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746823,
+  "lat": 52.3730018,
+  "lon": 4.9016361,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "12-3",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746827,
+  "lat": 52.3730017,
+  "lon": 4.9016363,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "12-H",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746841,
+  "lat": 52.3728741,
+  "lon": 4.9011819,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "121A",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746844,
+  "lat": 52.3728651,
+  "lon": 4.9011820,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "121B",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746846,
+  "lat": 52.3728921,
+  "lon": 4.9011817,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "121C",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746862,
+  "lat": 52.3728381,
+  "lon": 4.9011823,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "125",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746877,
+  "lat": 52.3728111,
+  "lon": 4.9011679,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "127",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746952,
+  "lat": 52.3727868,
+  "lon": 4.9017851,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "13",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725746969,
+  "lat": 52.3726238,
+  "lon": 4.9015224,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "13",
+    "addr:postcode": "1011ES",
+    "addr:street": "Koningsstraat",
+    "name": "Beauty-ME",
+    "shop": "beauty",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://beauty-me.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2725747568,
+  "lat": 52.3729571,
+  "lon": 4.9017096,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "14A",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725747584,
+  "lat": 52.3729751,
+  "lon": 4.9016947,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "14B",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725747604,
+  "lat": 52.3729660,
+  "lon": 4.9016802,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "14C",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725747623,
+  "lat": 52.3729571,
+  "lon": 4.9016949,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "14D",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725747641,
+  "lat": 52.3729573,
+  "lon": 4.9017537,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "14E",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725747679,
+  "lat": 52.3727778,
+  "lon": 4.9017997,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "15",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725747691,
+  "lat": 52.3725971,
+  "lon": 4.9015814,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "15",
+    "addr:postcode": "1011ES",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725747975,
+  "lat": 52.3728949,
+  "lon": 4.9018718,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "16A",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725748009,
+  "lat": 52.3728414,
+  "lon": 4.9019752,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "16B",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725748055,
+  "lat": 52.3727779,
+  "lon": 4.9017999,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "17",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725748066,
+  "lat": 52.3725614,
+  "lon": 4.9016405,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "17",
+    "addr:postcode": "1011ES",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725748377,
+  "lat": 52.3727788,
+  "lon": 4.9020493,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "18E",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725748378,
+  "lat": 52.3727698,
+  "lon": 4.9020494,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "18F",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725748408,
+  "lat": 52.3727688,
+  "lon": 4.9018145,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "19",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725748426,
+  "lat": 52.3725169,
+  "lon": 4.9017585,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "19",
+    "addr:postcode": "1011ET",
+    "addr:street": "Koningsstraat",
+    "amenity": "cafe",
+    "changing_table": "no",
+    "check_date": "2026-12-26",
+    "cuisine": "pizza",
+    "level": "0",
+    "name": "il Sogno",
+    "opening_hours": "Mo-Sa 12:00-22:00; Su 15:00-22:00",
+    "outdoor_seating": "yes",
+    "phone": "+31 20 237 4378",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "toilets": "yes",
+    "toilets:menstrual_products": "no",
+    "toilets:wheelchair": "no",
+    "website": "https://il-sogno.nl/koningsstraat/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2725748628,
+  "lat": 52.3728670,
+  "lon": 4.9016372,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "2",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725748739,
+  "lat": 52.3726583,
+  "lon": 4.9011549,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "2-1",
+    "addr:postcode": "1011EV",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725748777,
+  "lat": 52.3726583,
+  "lon": 4.9011551,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "2-H",
+    "addr:postcode": "1011EV",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725748877,
+  "lat": 52.3727690,
+  "lon": 4.9018146,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "21",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725748964,
+  "lat": 52.3725261,
+  "lon": 4.9018024,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "21A",
+    "addr:postcode": "1011ET",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725748989,
+  "lat": 52.3725260,
+  "lon": 4.9018026,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "21B",
+    "addr:postcode": "1011ET",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725749006,
+  "lat": 52.3725259,
+  "lon": 4.9018028,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "21C",
+    "addr:postcode": "1011ET",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725749292,
+  "lat": 52.3727232,
+  "lon": 4.9016534,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "23",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725749383,
+  "lat": 52.3725259,
+  "lon": 4.9018029,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "23A",
+    "addr:postcode": "1011ET",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725749397,
+  "lat": 52.3725258,
+  "lon": 4.9018031,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "23B",
+    "addr:postcode": "1011ET",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725749412,
+  "lat": 52.3725257,
+  "lon": 4.9018033,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "23C",
+    "addr:postcode": "1011ET",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725749442,
+  "lat": 52.3725245,
+  "lon": 4.9014207,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "24",
+    "addr:postcode": "1011EW",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725749600,
+  "lat": 52.3727504,
+  "lon": 4.9016972,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "25",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725749854,
+  "lat": 52.3727142,
+  "lon": 4.9016389,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "27",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725750193,
+  "lat": 52.3727323,
+  "lon": 4.9016680,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "29",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725750428,
+  "lat": 52.3728045,
+  "lon": 4.9017553,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "3",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725750468,
+  "lat": 52.3727666,
+  "lon": 4.9012712,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "3-1",
+    "addr:postcode": "1011ES",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725750482,
+  "lat": 52.3726669,
+  "lon": 4.9010667,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "3-1",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725750505,
+  "lat": 52.3726668,
+  "lon": 4.9010669,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "3-2",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725750536,
+  "lat": 52.3727668,
+  "lon": 4.9012711,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "3-H",
+    "addr:postcode": "1011ES",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725750554,
+  "lat": 52.3726667,
+  "lon": 4.9010670,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "3-H",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725750693,
+  "lat": 52.3727053,
+  "lon": 4.9016683,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "31",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725750895,
+  "lat": 52.3726963,
+  "lon": 4.9016684,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "33",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725751162,
+  "lat": 52.3727502,
+  "lon": 4.9016971,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "35",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725751547,
+  "lat": 52.3726961,
+  "lon": 4.9016683,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "37",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725751730,
+  "lat": 52.3726959,
+  "lon": 4.9016682,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "39",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725752050,
+  "lat": 52.3728217,
+  "lon": 4.9015496,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "4",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725752076,
+  "lat": 52.3726407,
+  "lon": 4.9012432,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "4",
+    "addr:postcode": "1011EV",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725752273,
+  "lat": 52.3727414,
+  "lon": 4.9016973,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "41",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725752414,
+  "lat": 52.3727412,
+  "lon": 4.9016972,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "43",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725752583,
+  "lat": 52.3727324,
+  "lon": 4.9016974,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "45",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725752724,
+  "lat": 52.3727233,
+  "lon": 4.9016828,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "47",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725752974,
+  "lat": 52.3731269,
+  "lon": 4.9014728,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "4A",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725753000,
+  "lat": 52.3731179,
+  "lon": 4.9014729,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "4B",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725753018,
+  "lat": 52.3731179,
+  "lon": 4.9014582,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "4C",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725753029,
+  "lat": 52.3731089,
+  "lon": 4.9014583,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "4D",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725753033,
+  "lat": 52.3730998,
+  "lon": 4.9014437,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "4E",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725753038,
+  "lat": 52.3727955,
+  "lon": 4.9017554,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "5",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725753121,
+  "lat": 52.3726218,
+  "lon": 4.9010378,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "5-1",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725753136,
+  "lat": 52.3726217,
+  "lon": 4.9010380,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "5-2",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725753168,
+  "lat": 52.3726216,
+  "lon": 4.9010381,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "5-H",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725753900,
+  "lat": 52.3727944,
+  "lon": 4.9014764,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "6",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754353,
+  "lat": 52.3726139,
+  "lon": 4.9013022,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "6A",
+    "addr:postcode": "1011EV",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754366,
+  "lat": 52.3730912,
+  "lon": 4.9015173,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "6A",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754374,
+  "lat": 52.3726050,
+  "lon": 4.9013170,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "6B",
+    "addr:postcode": "1011EV",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754388,
+  "lat": 52.3730912,
+  "lon": 4.9015171,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "6B",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754398,
+  "lat": 52.3730821,
+  "lon": 4.9015027,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "6C",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754406,
+  "lat": 52.3730823,
+  "lon": 4.9015028,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "6D",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754415,
+  "lat": 52.3730731,
+  "lon": 4.9014881,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "6E",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754419,
+  "lat": 52.3727956,
+  "lon": 4.9017701,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "7",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754685,
+  "lat": 52.3725678,
+  "lon": 4.9010090,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "7A",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754704,
+  "lat": 52.3725589,
+  "lon": 4.9010238,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "7B",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754729,
+  "lat": 52.3725499,
+  "lon": 4.9010239,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "7C",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754747,
+  "lat": 52.3725409,
+  "lon": 4.9010387,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "7D",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754752,
+  "lat": 52.3725320,
+  "lon": 4.9010535,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "7E",
+    "addr:postcode": "1011JP",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754770,
+  "lat": 52.3725782,
+  "lon": 4.9013613,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "8",
+    "addr:postcode": "1011EV",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754834,
+  "lat": 52.3730553,
+  "lon": 4.9015323,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "8-1",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725754896,
+  "lat": 52.3730553,
+  "lon": 4.9015325,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "8-H",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725755088,
+  "lat": 52.3727957,
+  "lon": 4.9017703,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "9",
+    "addr:postcode": "1011GN",
+    "addr:street": "Brandewijnsteeg",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725793183,
+  "lat": 52.3733970,
+  "lon": 4.9015726,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1-2",
+    "addr:postcode": "1011CR",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725793195,
+  "lat": 52.3733972,
+  "lon": 4.9015727,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1-H",
+    "addr:postcode": "1011CR",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725794808,
+  "lat": 52.3733792,
+  "lon": 4.9016316,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "3",
+    "addr:postcode": "1011CR",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725796938,
+  "lat": 52.3733614,
+  "lon": 4.9016758,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "5",
+    "addr:postcode": "1011CR",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725797342,
+  "lat": 52.3733169,
+  "lon": 4.9017644,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "7-1",
+    "addr:postcode": "1011CR",
+    "addr:street": "Recht Boomssloot",
+    "name": "Hamerslag & van Haren Advocaten",
+    "office": "lawyer",
+    "phone": "+31 20 5353 171",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://www.hvh-advocaten.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 2725797363,
+  "lat": 52.3733436,
+  "lon": 4.9017054,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "7-2",
+    "addr:postcode": "1011CR",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725797379,
+  "lat": 52.3733347,
+  "lon": 4.9017349,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "7-3",
+    "addr:postcode": "1011CR",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725797768,
+  "lat": 52.3732722,
+  "lon": 4.9018383,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "9-1",
+    "addr:postcode": "1011CR",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725797793,
+  "lat": 52.3732723,
+  "lon": 4.9018384,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "9-3",
+    "addr:postcode": "1011CR",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2725797813,
+  "lat": 52.3732964,
+  "lon": 4.9018625,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "9-H",
+    "addr:postcode": "1011CR",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 9036248793,
+  "lat": 52.3734131,
+  "lon": 4.9020327,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "12",
+    "addr:postcode": "1011CP",
+    "addr:street": "Nieuwe Ridderstraat",
+    "source": "BAG",
+    "source:date": "2021-08-08"
+  }
+},
+{
+  "type": "node",
+  "id": 9036344557,
+  "lat": 52.3729943,
+  "lon": 4.9012356,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "117A",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2021-08-08"
+  }
+},
+{
+  "type": "node",
+  "id": 9036344565,
+  "lat": 52.3731626,
+  "lon": 4.9014137,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "2",
+    "addr:postcode": "1011EA",
+    "addr:street": "Recht Boomssloot",
+    "source": "BAG",
+    "source:date": "2021-08-08"
+  }
+},
+{
+  "type": "node",
+  "id": 9036344570,
+  "lat": 52.3725189,
+  "lon": 4.9009733,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "9B",
+    "addr:postcode": "1011JR",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2021-08-08"
+  }
+},
+{
+  "type": "node",
+  "id": 9036344582,
+  "lat": 52.3727039,
+  "lon": 4.9013546,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "7B",
+    "addr:postcode": "1011ES",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2021-08-08"
+  }
+},
+{
+  "type": "node",
+  "id": 9036344589,
+  "lat": 52.3725251,
+  "lon": 4.9009663,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "9A",
+    "addr:postcode": "1011JR",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2021-08-08"
+  }
+},
+{
+  "type": "node",
+  "id": 9036344615,
+  "lat": 52.3725128,
+  "lon": 4.9009822,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "9C",
+    "addr:postcode": "1011JR",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2021-08-08"
+  }
+},
+{
+  "type": "node",
+  "id": 9036344619,
+  "lat": 52.3727085,
+  "lon": 4.9013450,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "7A",
+    "addr:postcode": "1011ES",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2021-08-08"
+  }
+},
+{
+  "type": "node",
+  "id": 9036344628,
+  "lat": 52.3725012,
+  "lon": 4.9009972,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "9E",
+    "addr:postcode": "1011JR",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2021-08-08"
+  }
+},
+{
+  "type": "node",
+  "id": 9036344632,
+  "lat": 52.3725065,
+  "lon": 4.9009898,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "9D",
+    "addr:postcode": "1011JR",
+    "addr:street": "Nieuwmarkt",
+    "source": "BAG",
+    "source:date": "2021-08-08"
+  }
+},
+{
+  "type": "node",
+  "id": 9036344635,
+  "lat": 52.3727398,
+  "lon": 4.9013009,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "5",
+    "addr:postcode": "1011ES",
+    "addr:street": "Koningsstraat",
+    "source": "BAG",
+    "source:date": "2021-08-08"
+  }
+},
+{
+  "type": "node",
+  "id": 10121263832,
+  "lat": 52.3729788,
+  "lon": 4.9012622,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "117C",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2022-10-22"
+  }
+},
+{
+  "type": "node",
+  "id": 10121263861,
+  "lat": 52.3729862,
+  "lon": 4.9012535,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "117B",
+    "addr:postcode": "1011EN",
+    "addr:street": "Geldersekade",
+    "source": "BAG",
+    "source:date": "2022-10-22"
+  }
+},
+{
+  "type": "node",
+  "id": 11107521837,
+  "lat": 52.3726668,
+  "lon": 4.9010627,
+  "tags": {
+    "addr:housenumber": "3",
+    "addr:street": "Nieuwmarkt",
+    "amenity": "cafe",
+    "check_date:opening_hours": "2026-11-06",
+    "contact:instagram": "https://www.instagram.com/cafecubaamsterdam/",
+    "cuisine": "cuban",
+    "name": "Café Cuba",
+    "opening_hours": "Mo-Th,Su 12:00-01:00; Fr-Sa 12:00-03:00",
+    "phone": "+31 20 627 4919",
+    "source:opening_hours": "website",
+    "website": "https://www.cafecuba.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 12431803368,
+  "lat": 52.3730169,
+  "lon": 4.9009430,
+  "tags": {
+    "amenity": "bench",
+    "backrest": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 13081433739,
+  "lat": 52.3726031,
+  "lon": 4.9009909,
+  "tags": {
+    "amenity": "atm",
+    "cash_in": "no",
+    "indoor": "no",
+    "operator": "GWK Travelex",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 13081433740,
+  "lat": 52.3725940,
+  "lon": 4.9009847,
+  "tags": {
+    "amenity": "atm",
+    "cash_in": "no",
+    "operator": "GWK Travelex",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 13189193593,
+  "lat": 52.3726531,
+  "lon": 4.9010526,
+  "tags": {
+    "amenity": "waste_basket",
+    "waste": "trash"
+  }
+},
+{
+  "type": "node",
+  "id": 13234201688,
+  "lat": 52.3732622,
+  "lon": 4.9016594,
+  "tags": {
+    "access": "yes",
+    "amenity": "bicycle_parking",
+    "covered": "no",
+    "fee": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 7370868,
+  "bounds": {
+    "minlat": 52.3725350,
+    "minlon": 4.9011936,
+    "maxlat": 52.3733299,
+    "maxlon": 4.9026702
+  },
+  "nodes": [
+    46394374,
+    836274974,
+    46392305,
+    46390816
+  ],
+  "geometry": [
+    { "lat": 52.3733299, "lon": 4.9011936 },
+    { "lat": 52.3732727, "lon": 4.9013404 },
+    { "lat": 52.3729692, "lon": 4.9018859 },
+    { "lat": 52.3725350, "lon": 4.9026702 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Recht Boomssloot",
+    "oneway": "yes",
+    "zone:maxspeed": "NL:30"
+  }
+},
+{
+  "type": "way",
+  "id": 7370895,
+  "bounds": {
+    "minlat": 52.3722485,
+    "minlon": 4.9019825,
+    "maxlat": 52.3725310,
+    "maxlon": 4.9025189
+  },
+  "nodes": [
+    46389118,
+    2725760847,
+    46390862
+  ],
+  "geometry": [
+    { "lat": 52.3722485, "lon": 4.9025189 },
+    { "lat": 52.3724193, "lon": 4.9021813 },
+    { "lat": 52.3725310, "lon": 4.9019825 }
+  ],
+  "tags": {
+    "bicycle": "permissive",
+    "highway": "pedestrian",
+    "motorcar": "destination",
+    "name": "Zakslootje",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 7371416,
+  "bounds": {
+    "minlat": 52.3729173,
+    "minlon": 4.9009803,
+    "maxlat": 52.3733691,
+    "maxlon": 4.9012124
+  },
+  "nodes": [
+    46392431,
+    3188673556,
+    14415920324,
+    46394374,
+    452388571
+  ],
+  "geometry": [
+    { "lat": 52.3729173, "lon": 4.9009803 },
+    { "lat": 52.3730979, "lon": 4.9010748 },
+    { "lat": 52.3732496, "lon": 4.9011525 },
+    { "lat": 52.3733299, "lon": 4.9011936 },
+    { "lat": 52.3733691, "lon": 4.9012124 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "residential",
+    "name": "Geldersekade",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "smoothness": "intermediate",
+    "surface": "paving_stones",
+    "zone:maxspeed": "NL:30"
+  }
+},
+{
+  "type": "way",
+  "id": 7371417,
+  "bounds": {
+    "minlat": 52.3733790,
+    "minlon": 4.9015157,
+    "maxlat": 52.3737354,
+    "maxlon": 4.9021596
+  },
+  "nodes": [
+    46394736,
+    14415920333
+  ],
+  "geometry": [
+    { "lat": 52.3733790, "lon": 4.9021596 },
+    { "lat": 52.3737354, "lon": 4.9015157 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "pedestrian",
+    "name": "Nieuwe Ridderstraat",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 7371589,
+  "bounds": {
+    "minlat": 52.3726373,
+    "minlon": 4.9013937,
+    "maxlat": 52.3729692,
+    "maxlon": 4.9018859
+  },
+  "nodes": [
+    46391242,
+    46392305
+  ],
+  "geometry": [
+    { "lat": 52.3726373, "lon": 4.9013937 },
+    { "lat": 52.3729692, "lon": 4.9018859 }
+  ],
+  "tags": {
+    "highway": "pedestrian",
+    "motor_vehicle": "no",
+    "name": "Brandewijnsteeg",
+    "surface": "paving_stones",
+    "traffic_sign": "NL:G7"
+  }
+},
+{
+  "type": "way",
+  "id": 30689796,
+  "bounds": {
+    "minlat": 52.3730576,
+    "minlon": 4.9019997,
+    "maxlat": 52.3730838,
+    "maxlon": 4.9020292
+  },
+  "nodes": [
+    339379902,
+    2314643561,
+    452388616
+  ],
+  "geometry": [
+    { "lat": 52.3730838, "lon": 4.9020292 },
+    { "lat": 52.3730661, "lon": 4.9020088 },
+    { "lat": 52.3730576, "lon": 4.9019997 }
+  ],
+  "tags": {
+    "foot": "yes",
+    "highway": "path"
+  }
+},
+{
+  "type": "way",
+  "id": 38316245,
+  "bounds": {
+    "minlat": 52.3733691,
+    "minlon": 4.9012124,
+    "maxlat": 52.3734394,
+    "maxlon": 4.9012514
+  },
+  "nodes": [
+    452388571,
+    452388573
+  ],
+  "geometry": [
+    { "lat": 52.3733691, "lon": 4.9012124 },
+    { "lat": 52.3734394, "lon": 4.9012514 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "highway": "residential",
+    "layer": "1",
+    "loc_ref": "297",
+    "maxweight:signed": "no",
+    "name": "Geldersekade",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "smoothness": "intermediate",
+    "surface": "paving_stones",
+    "zone:maxspeed": "NL:30"
+  }
+},
+{
+  "type": "way",
+  "id": 38316278,
+  "bounds": {
+    "minlat": 52.3729982,
+    "minlon": 4.9019132,
+    "maxlat": 52.3730576,
+    "maxlon": 4.9019997
+  },
+  "nodes": [
+    452388616,
+    8241249035,
+    452388614
+  ],
+  "geometry": [
+    { "lat": 52.3730576, "lon": 4.9019997 },
+    { "lat": 52.3730004, "lon": 4.9019164 },
+    { "lat": 52.3729982, "lon": 4.9019132 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "bridge": "yes",
+    "foot": "yes",
+    "highway": "path",
+    "layer": "1",
+    "motor_vehicle": "no",
+    "name": "Auke Bijlsmabrug",
+    "ref": "249",
+    "surface": "wood"
+  }
+},
+{
+  "type": "way",
+  "id": 38316279,
+  "bounds": {
+    "minlat": 52.3729692,
+    "minlon": 4.9018859,
+    "maxlat": 52.3729982,
+    "maxlon": 4.9019132
+  },
+  "nodes": [
+    452388614,
+    46392305
+  ],
+  "geometry": [
+    { "lat": 52.3729982, "lon": 4.9019132 },
+    { "lat": 52.3729692, "lon": 4.9018859 }
+  ],
+  "tags": {
+    "foot": "yes",
+    "highway": "path"
+  }
+},
+{
+  "type": "way",
+  "id": 48086252,
+  "bounds": {
+    "minlat": 52.3725097,
+    "minlon": 4.9019492,
+    "maxlat": 52.3725310,
+    "maxlon": 4.9019825
+  },
+  "nodes": [
+    46390862,
+    2725760939
+  ],
+  "geometry": [
+    { "lat": 52.3725310, "lon": 4.9019825 },
+    { "lat": 52.3725097, "lon": 4.9019492 }
+  ],
+  "tags": {
+    "bicycle": "permissive",
+    "highway": "pedestrian",
+    "name": "Zakslootje",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 57863895,
+  "bounds": {
+    "minlat": 52.3730547,
+    "minlon": 4.9018708,
+    "maxlat": 52.3732795,
+    "maxlon": 4.9024804
+  },
+  "nodes": [
+    2725799753,
+    2725799529,
+    717803145,
+    2725799709,
+    717801203,
+    2725799715,
+    2725799717,
+    2725799719,
+    2725799723,
+    2725799721,
+    2725799809,
+    717772605,
+    2725799767,
+    717739244,
+    717739040,
+    2725799777,
+    2725799733,
+    2725799729,
+    2725799687,
+    2725799731,
+    717770038,
+    2725799695,
+    2725799735,
+    2725799745,
+    2725799785,
+    717795262,
+    717834928,
+    2725799789,
+    717774133,
+    2725799822,
+    717732566,
+    2725799760,
+    2725799755,
+    2725799751,
+    2725799753
+  ],
+  "geometry": [
+    { "lat": 52.3732331, "lon": 4.9024770 },
+    { "lat": 52.3730558, "lon": 4.9022098 },
+    { "lat": 52.3730547, "lon": 4.9021640 },
+    { "lat": 52.3732181, "lon": 4.9018745 },
+    { "lat": 52.3732176, "lon": 4.9018736 },
+    { "lat": 52.3732191, "lon": 4.9018708 },
+    { "lat": 52.3732200, "lon": 4.9018721 },
+    { "lat": 52.3732207, "lon": 4.9018709 },
+    { "lat": 52.3732223, "lon": 4.9018734 },
+    { "lat": 52.3732219, "lon": 4.9018740 },
+    { "lat": 52.3732680, "lon": 4.9019435 },
+    { "lat": 52.3732685, "lon": 4.9019621 },
+    { "lat": 52.3732377, "lon": 4.9020166 },
+    { "lat": 52.3732599, "lon": 4.9020499 },
+    { "lat": 52.3732603, "lon": 4.9020686 },
+    { "lat": 52.3732402, "lon": 4.9021043 },
+    { "lat": 52.3732270, "lon": 4.9021052 },
+    { "lat": 52.3732253, "lon": 4.9021027 },
+    { "lat": 52.3732109, "lon": 4.9021281 },
+    { "lat": 52.3732254, "lon": 4.9021500 },
+    { "lat": 52.3732267, "lon": 4.9022016 },
+    { "lat": 52.3732130, "lon": 4.9022258 },
+    { "lat": 52.3732286, "lon": 4.9022493 },
+    { "lat": 52.3732304, "lon": 4.9022461 },
+    { "lat": 52.3732438, "lon": 4.9022452 },
+    { "lat": 52.3732657, "lon": 4.9022781 },
+    { "lat": 52.3732661, "lon": 4.9022968 },
+    { "lat": 52.3732455, "lon": 4.9023333 },
+    { "lat": 52.3732791, "lon": 4.9023838 },
+    { "lat": 52.3732795, "lon": 4.9024025 },
+    { "lat": 52.3732358, "lon": 4.9024800 },
+    { "lat": 52.3732352, "lon": 4.9024791 },
+    { "lat": 52.3732344, "lon": 4.9024804 },
+    { "lat": 52.3732326, "lon": 4.9024777 },
+    { "lat": 52.3732331, "lon": 4.9024770 }
+  ],
+  "tags": {
+    "building": "school",
+    "height": "13.6",
+    "ref:bag": "0363100012171760",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1988"
+  }
+},
+{
+  "type": "way",
+  "id": 94768363,
+  "bounds": {
+    "minlat": 52.3726373,
+    "minlon": 4.9009415,
+    "maxlat": 52.3728412,
+    "maxlon": 4.9013937
+  },
+  "nodes": [
+    46391242,
+    1100311481,
+    11418198733,
+    90098486
+  ],
+  "geometry": [
+    { "lat": 52.3726373, "lon": 4.9013937 },
+    { "lat": 52.3728035, "lon": 4.9010851 },
+    { "lat": 52.3728294, "lon": 4.9010047 },
+    { "lat": 52.3728412, "lon": 4.9009415 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Koningsstraat",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "oneway:mofa": "no",
+    "oneway:moped": "no",
+    "sidewalk": "both",
+    "smoothness": "intermediate",
+    "surface": "paving_stones",
+    "zone:maxspeed": "NL:30"
+  }
+},
+{
+  "type": "way",
+  "id": 123643489,
+  "bounds": {
+    "minlat": 52.3720871,
+    "minlon": 4.9004790,
+    "maxlat": 52.3728412,
+    "maxlon": 4.9009415
+  },
+  "nodes": [
+    46388344,
+    14415920326,
+    4416292576,
+    14415920325,
+    12431397701,
+    90098486
+  ],
+  "geometry": [
+    { "lat": 52.3720871, "lon": 4.9004790 },
+    { "lat": 52.3721725, "lon": 4.9005328 },
+    { "lat": 52.3724021, "lon": 4.9006723 },
+    { "lat": 52.3726054, "lon": 4.9007940 },
+    { "lat": 52.3727883, "lon": 4.9009104 },
+    { "lat": 52.3728412, "lon": 4.9009415 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "cycleway:both:lane": "pictogram",
+    "cycleway:left:oneway": "-1",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Nieuwmarkt",
+    "name:de": "Neumarkt",
+    "name:en": "New Market",
+    "name:nl": "Nieuwmarkt",
+    "name:zh": "新廣場",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "smoothness": "intermediate",
+    "source": "Bing",
+    "surface": "paving_stones",
+    "zone:maxspeed": "NL:30"
+  }
+},
+{
+  "type": "way",
+  "id": 267103174,
+  "bounds": {
+    "minlat": 52.3724093,
+    "minlon": 4.9017920,
+    "maxlat": 52.3724777,
+    "maxlon": 4.9018991
+  },
+  "nodes": [
+    2725760910,
+    611250180
+  ],
+  "geometry": [
+    { "lat": 52.3724777, "lon": 4.9018991 },
+    { "lat": 52.3724093, "lon": 4.9017920 }
+  ],
+  "tags": {
+    "bicycle": "permissive",
+    "cycleway:both": "no",
+    "highway": "pedestrian",
+    "name": "Zakslootje",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 267103177,
+  "bounds": {
+    "minlat": 52.3724777,
+    "minlon": 4.9018991,
+    "maxlat": 52.3725097,
+    "maxlon": 4.9019492
+  },
+  "nodes": [
+    2725760939,
+    2725760910
+  ],
+  "geometry": [
+    { "lat": 52.3725097, "lon": 4.9019492 },
+    { "lat": 52.3724777, "lon": 4.9018991 }
+  ],
+  "tags": {
+    "bicycle": "permissive",
+    "highway": "pedestrian",
+    "name": "Zakslootje",
+    "surface": "paving_stones",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 267103211,
+  "bounds": {
+    "minlat": 52.3726585,
+    "minlon": 4.9010439,
+    "maxlat": 52.3727558,
+    "maxlon": 4.9011989
+  },
+  "nodes": [
+    2725761035,
+    2725761011,
+    2725761010,
+    2725760990,
+    2725761015,
+    2725761030,
+    2725761029,
+    2725761028,
+    2725761032,
+    2725761033,
+    2725761035
+  ],
+  "geometry": [
+    { "lat": 52.3727558, "lon": 4.9010979 },
+    { "lat": 52.3727006, "lon": 4.9011986 },
+    { "lat": 52.3727000, "lon": 4.9011989 },
+    { "lat": 52.3726585, "lon": 4.9011382 },
+    { "lat": 52.3727102, "lon": 4.9010439 },
+    { "lat": 52.3727491, "lon": 4.9010625 },
+    { "lat": 52.3727483, "lon": 4.9010677 },
+    { "lat": 52.3727476, "lon": 4.9010680 },
+    { "lat": 52.3727527, "lon": 4.9010947 },
+    { "lat": 52.3727534, "lon": 4.9010943 },
+    { "lat": 52.3727558, "lon": 4.9010979 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "18.4",
+    "ref:bag": "0363100012182299",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1727"
+  }
+},
+{
+  "type": "way",
+  "id": 267103338,
+  "bounds": {
+    "minlat": 52.3727526,
+    "minlon": 4.9011472,
+    "maxlat": 52.3729991,
+    "maxlon": 4.9015521
+  },
+  "nodes": [
+    2725761063,
+    2725761050,
+    2725761049,
+    2725761047,
+    2725761031,
+    2725761039,
+    2725761053,
+    2725761056,
+    2725761076,
+    2725761082,
+    2725761098,
+    2725761099,
+    2725761194,
+    2725761063
+  ],
+  "geometry": [
+    { "lat": 52.3728295, "lon": 4.9014865 },
+    { "lat": 52.3727940, "lon": 4.9015521 },
+    { "lat": 52.3727931, "lon": 4.9015509 },
+    { "lat": 52.3727922, "lon": 4.9015520 },
+    { "lat": 52.3727526, "lon": 4.9014940 },
+    { "lat": 52.3727839, "lon": 4.9014370 },
+    { "lat": 52.3727993, "lon": 4.9014090 },
+    { "lat": 52.3728130, "lon": 4.9013842 },
+    { "lat": 52.3728488, "lon": 4.9013190 },
+    { "lat": 52.3728771, "lon": 4.9012674 },
+    { "lat": 52.3729432, "lon": 4.9011472 },
+    { "lat": 52.3729442, "lon": 4.9011481 },
+    { "lat": 52.3729991, "lon": 4.9011731 },
+    { "lat": 52.3728295, "lon": 4.9014865 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "21.2",
+    "ref:bag": "0363100012181812",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1615"
+  }
+},
+{
+  "type": "way",
+  "id": 267103373,
+  "bounds": {
+    "minlat": 52.3729197,
+    "minlon": 4.9011955,
+    "maxlat": 52.3731551,
+    "maxlon": 4.9015351
+  },
+  "nodes": [
+    2725761247,
+    2725761192,
+    2725761186,
+    2725761211,
+    2725761213,
+    2725761222,
+    2725761188,
+    2725761108,
+    2725761175,
+    2725761096,
+    2725761092,
+    2725761229,
+    2725761231,
+    2725761266,
+    2725761247
+  ],
+  "geometry": [
+    { "lat": 52.3730910, "lon": 4.9013594 },
+    { "lat": 52.3729931, "lon": 4.9015351 },
+    { "lat": 52.3729798, "lon": 4.9015159 },
+    { "lat": 52.3730218, "lon": 4.9014383 },
+    { "lat": 52.3730247, "lon": 4.9014424 },
+    { "lat": 52.3730342, "lon": 4.9014248 },
+    { "lat": 52.3729841, "lon": 4.9013525 },
+    { "lat": 52.3729746, "lon": 4.9013701 },
+    { "lat": 52.3729775, "lon": 4.9013743 },
+    { "lat": 52.3729355, "lon": 4.9014519 },
+    { "lat": 52.3729197, "lon": 4.9014291 },
+    { "lat": 52.3730480, "lon": 4.9011955 },
+    { "lat": 52.3730483, "lon": 4.9011964 },
+    { "lat": 52.3731551, "lon": 4.9012443 },
+    { "lat": 52.3730910, "lon": 4.9013594 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "20",
+    "ref:bag": "0363100012171485",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1905"
+  }
+},
+{
+  "type": "way",
+  "id": 267103411,
+  "bounds": {
+    "minlat": 52.3728967,
+    "minlon": 4.9016107,
+    "maxlat": 52.3730255,
+    "maxlon": 4.9018164
+  },
+  "nodes": [
+    2725761102,
+    2725761089,
+    2725761087,
+    2725761085,
+    2725761086,
+    2725761100,
+    2725761215,
+    2725761218,
+    2725761204,
+    2725761202,
+    2725761106,
+    2725761107,
+    2725761105,
+    2725761104,
+    2725761103,
+    2725761101,
+    2725761102
+  ],
+  "geometry": [
+    { "lat": 52.3729683, "lon": 4.9018123 },
+    { "lat": 52.3728993, "lon": 4.9017095 },
+    { "lat": 52.3728985, "lon": 4.9017109 },
+    { "lat": 52.3728967, "lon": 4.9017081 },
+    { "lat": 52.3728974, "lon": 4.9017067 },
+    { "lat": 52.3729509, "lon": 4.9016107 },
+    { "lat": 52.3730255, "lon": 4.9017180 },
+    { "lat": 52.3730255, "lon": 4.9017190 },
+    { "lat": 52.3730078, "lon": 4.9017504 },
+    { "lat": 52.3730071, "lon": 4.9017494 },
+    { "lat": 52.3729719, "lon": 4.9018120 },
+    { "lat": 52.3729726, "lon": 4.9018130 },
+    { "lat": 52.3729708, "lon": 4.9018161 },
+    { "lat": 52.3729702, "lon": 4.9018151 },
+    { "lat": 52.3729694, "lon": 4.9018164 },
+    { "lat": 52.3729675, "lon": 4.9018136 },
+    { "lat": 52.3729683, "lon": 4.9018123 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "20",
+    "ref:bag": "0363100012181809",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1889"
+  }
+},
+{
+  "type": "way",
+  "id": 267103422,
+  "bounds": {
+    "minlat": 52.3727244,
+    "minlon": 4.9016835,
+    "maxlat": 52.3729232,
+    "maxlon": 4.9020398
+  },
+  "nodes": [
+    2725761075,
+    2725761037,
+    2725761042,
+    2725761040,
+    2725761036,
+    2725761034,
+    2725761021,
+    2725761048,
+    2725761057,
+    2725761058,
+    2725761068,
+    2725761078,
+    2725761093,
+    2725761094,
+    2725761088,
+    2725761090,
+    2725761080,
+    2725761077,
+    2725761075
+  ],
+  "geometry": [
+    { "lat": 52.3728484, "lon": 4.9020356 },
+    { "lat": 52.3727741, "lon": 4.9019245 },
+    { "lat": 52.3727870, "lon": 4.9019016 },
+    { "lat": 52.3727862, "lon": 4.9018727 },
+    { "lat": 52.3727708, "lon": 4.9018497 },
+    { "lat": 52.3727543, "lon": 4.9018509 },
+    { "lat": 52.3727244, "lon": 4.9018063 },
+    { "lat": 52.3727930, "lon": 4.9016835 },
+    { "lat": 52.3728229, "lon": 4.9017283 },
+    { "lat": 52.3728237, "lon": 4.9017551 },
+    { "lat": 52.3728391, "lon": 4.9017781 },
+    { "lat": 52.3728556, "lon": 4.9017768 },
+    { "lat": 52.3729225, "lon": 4.9018765 },
+    { "lat": 52.3729232, "lon": 4.9019019 },
+    { "lat": 52.3728986, "lon": 4.9019458 },
+    { "lat": 52.3729072, "lon": 4.9019585 },
+    { "lat": 52.3728617, "lon": 4.9020398 },
+    { "lat": 52.3728532, "lon": 4.9020270 },
+    { "lat": 52.3728484, "lon": 4.9020356 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "15.3",
+    "ref:bag": "0363100012171480",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1985"
+  }
+},
+{
+  "type": "way",
+  "id": 267103426,
+  "bounds": {
+    "minlat": 52.3725261,
+    "minlon": 4.9014571,
+    "maxlat": 52.3727959,
+    "maxlon": 4.9018063
+  },
+  "nodes": [
+    2725761006,
+    2725760988,
+    2725760967,
+    2725760949,
+    2725760948,
+    2725760951,
+    2725760954,
+    2725760958,
+    2725760956,
+    2725760952,
+    2725760982,
+    2725761020,
+    2725761018,
+    2725761023,
+    2725761027,
+    2725761052,
+    2725761043,
+    2725761048,
+    2725761021,
+    2725761006
+  ],
+  "geometry": [
+    { "lat": 52.3726924, "lon": 4.9017586 },
+    { "lat": 52.3726510, "lon": 4.9016969 },
+    { "lat": 52.3725910, "lon": 4.9018041 },
+    { "lat": 52.3725284, "lon": 4.9017129 },
+    { "lat": 52.3725261, "lon": 4.9017098 },
+    { "lat": 52.3725318, "lon": 4.9016987 },
+    { "lat": 52.3725340, "lon": 4.9017018 },
+    { "lat": 52.3725482, "lon": 4.9016740 },
+    { "lat": 52.3725365, "lon": 4.9016583 },
+    { "lat": 52.3725321, "lon": 4.9016517 },
+    { "lat": 52.3726411, "lon": 4.9014571 },
+    { "lat": 52.3727194, "lon": 4.9015739 },
+    { "lat": 52.3727120, "lon": 4.9015870 },
+    { "lat": 52.3727287, "lon": 4.9016119 },
+    { "lat": 52.3727436, "lon": 4.9015852 },
+    { "lat": 52.3727959, "lon": 4.9016631 },
+    { "lat": 52.3727884, "lon": 4.9016766 },
+    { "lat": 52.3727930, "lon": 4.9016835 },
+    { "lat": 52.3727244, "lon": 4.9018063 },
+    { "lat": 52.3726924, "lon": 4.9017586 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "13.1",
+    "ref:bag": "0363100012182300",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1985"
+  }
+},
+{
+  "type": "way",
+  "id": 267103429,
+  "bounds": {
+    "minlat": 52.3727398,
+    "minlon": 4.9011010,
+    "maxlat": 52.3728898,
+    "maxlon": 4.9013842
+  },
+  "nodes": [
+    2725761076,
+    2725761056,
+    2725761044,
+    2725761025,
+    2725761045,
+    2725761046,
+    2725761064,
+    2725761065,
+    2725761066,
+    2725761067,
+    2725761070,
+    2725761071,
+    2725761073,
+    2725761074,
+    2725761083,
+    2725761084,
+    2725761061,
+    2725761069,
+    2725761059,
+    2725761076
+  ],
+  "geometry": [
+    { "lat": 52.3728488, "lon": 4.9013190 },
+    { "lat": 52.3728130, "lon": 4.9013842 },
+    { "lat": 52.3727889, "lon": 4.9013489 },
+    { "lat": 52.3727398, "lon": 4.9012769 },
+    { "lat": 52.3727899, "lon": 4.9011872 },
+    { "lat": 52.3727906, "lon": 4.9011866 },
+    { "lat": 52.3728325, "lon": 4.9011070 },
+    { "lat": 52.3728331, "lon": 4.9011079 },
+    { "lat": 52.3728353, "lon": 4.9011052 },
+    { "lat": 52.3728378, "lon": 4.9011032 },
+    { "lat": 52.3728404, "lon": 4.9011022 },
+    { "lat": 52.3728418, "lon": 4.9011020 },
+    { "lat": 52.3728446, "lon": 4.9011023 },
+    { "lat": 52.3728448, "lon": 4.9011010 },
+    { "lat": 52.3728897, "lon": 4.9011218 },
+    { "lat": 52.3728898, "lon": 4.9011230 },
+    { "lat": 52.3728259, "lon": 4.9012393 },
+    { "lat": 52.3728393, "lon": 4.9012589 },
+    { "lat": 52.3728253, "lon": 4.9012845 },
+    { "lat": 52.3728488, "lon": 4.9013190 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "14.5",
+    "ref:bag": "0363100012181807",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1728"
+  }
+},
+{
+  "type": "way",
+  "id": 267103454,
+  "bounds": {
+    "minlat": 52.3726677,
+    "minlon": 4.9019245,
+    "maxlat": 52.3728484,
+    "maxlon": 4.9022258
+  },
+  "nodes": [
+    2725761041,
+    2725761026,
+    2725760991,
+    2725761017,
+    2725761003,
+    2725761001,
+    2725760999,
+    2725760998,
+    2725761000,
+    2725761002,
+    2725761004,
+    2725761005,
+    2725761007,
+    2725761008,
+    2725761012,
+    2725761013,
+    2725761014,
+    2725761024,
+    2725761037,
+    2725761075,
+    2725761054,
+    2725761055,
+    2725761051,
+    2725761041
+  ],
+  "geometry": [
+    { "lat": 52.3727867, "lon": 4.9021458 },
+    { "lat": 52.3727419, "lon": 4.9022258 },
+    { "lat": 52.3726677, "lon": 4.9021145 },
+    { "lat": 52.3727117, "lon": 4.9020361 },
+    { "lat": 52.3726903, "lon": 4.9020041 },
+    { "lat": 52.3726878, "lon": 4.9019988 },
+    { "lat": 52.3726864, "lon": 4.9019927 },
+    { "lat": 52.3726862, "lon": 4.9019861 },
+    { "lat": 52.3726872, "lon": 4.9019797 },
+    { "lat": 52.3726893, "lon": 4.9019741 },
+    { "lat": 52.3726912, "lon": 4.9019710 },
+    { "lat": 52.3726923, "lon": 4.9019698 },
+    { "lat": 52.3726947, "lon": 4.9019678 },
+    { "lat": 52.3726973, "lon": 4.9019666 },
+    { "lat": 52.3727014, "lon": 4.9019665 },
+    { "lat": 52.3727052, "lon": 4.9019684 },
+    { "lat": 52.3727086, "lon": 4.9019721 },
+    { "lat": 52.3727298, "lon": 4.9020038 },
+    { "lat": 52.3727741, "lon": 4.9019245 },
+    { "lat": 52.3728484, "lon": 4.9020356 },
+    { "lat": 52.3728002, "lon": 4.9021218 },
+    { "lat": 52.3728087, "lon": 4.9021346 },
+    { "lat": 52.3727953, "lon": 4.9021586 },
+    { "lat": 52.3727867, "lon": 4.9021458 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "13.9",
+    "ref:bag": "0363100012182799",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1985"
+  }
+},
+{
+  "type": "way",
+  "id": 267103457,
+  "bounds": {
+    "minlat": 52.3723831,
+    "minlon": 4.9017129,
+    "maxlat": 52.3725910,
+    "maxlon": 4.9020575
+  },
+  "nodes": [
+    2725760936,
+    2725760901,
+    2725760900,
+    2725760828,
+    2725760829,
+    2725760846,
+    2725760872,
+    2725760907,
+    2725760910,
+    2725760916,
+    2725760906,
+    2725760915,
+    2725760909,
+    2725760911,
+    2725760912,
+    2725760925,
+    2725760919,
+    2725760933,
+    2725760934,
+    2725760949,
+    2725760967,
+    2725760939,
+    2725760935,
+    2725760937,
+    2725760936
+  ],
+  "geometry": [
+    { "lat": 52.3725042, "lon": 4.9019743 },
+    { "lat": 52.3724579, "lon": 4.9020575 },
+    { "lat": 52.3724573, "lon": 4.9020572 },
+    { "lat": 52.3723831, "lon": 4.9019181 },
+    { "lat": 52.3723836, "lon": 4.9019182 },
+    { "lat": 52.3724134, "lon": 4.9018645 },
+    { "lat": 52.3724388, "lon": 4.9018626 },
+    { "lat": 52.3724711, "lon": 4.9019108 },
+    { "lat": 52.3724777, "lon": 4.9018991 },
+    { "lat": 52.3724858, "lon": 4.9018846 },
+    { "lat": 52.3724706, "lon": 4.9018619 },
+    { "lat": 52.3724855, "lon": 4.9018325 },
+    { "lat": 52.3724726, "lon": 4.9018151 },
+    { "lat": 52.3724783, "lon": 4.9018040 },
+    { "lat": 52.3724806, "lon": 4.9018071 },
+    { "lat": 52.3724946, "lon": 4.9017794 },
+    { "lat": 52.3724923, "lon": 4.9017763 },
+    { "lat": 52.3724980, "lon": 4.9017652 },
+    { "lat": 52.3725002, "lon": 4.9017683 },
+    { "lat": 52.3725284, "lon": 4.9017129 },
+    { "lat": 52.3725910, "lon": 4.9018041 },
+    { "lat": 52.3725097, "lon": 4.9019492 },
+    { "lat": 52.3725038, "lon": 4.9019597 },
+    { "lat": 52.3725085, "lon": 4.9019667 },
+    { "lat": 52.3725042, "lon": 4.9019743 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "16.6",
+    "ref:bag": "0363100012165619",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1900"
+  }
+},
+{
+  "type": "way",
+  "id": 267103521,
+  "bounds": {
+    "minlat": 52.3726033,
+    "minlon": 4.9011884,
+    "maxlat": 52.3726723,
+    "maxlon": 4.9012993
+  },
+  "nodes": [
+    2725760986,
+    2725760970,
+    2725760979,
+    2725760995,
+    2725760986
+  ],
+  "geometry": [
+    { "lat": 52.3726446, "lon": 4.9012993 },
+    { "lat": 52.3726033, "lon": 4.9012388 },
+    { "lat": 52.3726309, "lon": 4.9011884 },
+    { "lat": 52.3726723, "lon": 4.9012489 },
+    { "lat": 52.3726446, "lon": 4.9012993 }
+  ],
+  "tags": {
+    "building": "house",
+    "height": "13",
+    "ref:bag": "0363100012182297",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1798"
+  }
+},
+{
+  "type": "way",
+  "id": 267103525,
+  "bounds": {
+    "minlat": 52.3726814,
+    "minlon": 4.9013299,
+    "maxlat": 52.3727839,
+    "maxlon": 4.9014940
+  },
+  "nodes": [
+    2725761031,
+    2725760997,
+    2725761016,
+    2725761039,
+    2725761031
+  ],
+  "geometry": [
+    { "lat": 52.3727526, "lon": 4.9014940 },
+    { "lat": 52.3726814, "lon": 4.9013866 },
+    { "lat": 52.3727109, "lon": 4.9013299 },
+    { "lat": 52.3727839, "lon": 4.9014370 },
+    { "lat": 52.3727526, "lon": 4.9014940 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "12.6",
+    "ref:bag": "0363100012181814",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1718"
+  }
+},
+{
+  "type": "way",
+  "id": 267103538,
+  "bounds": {
+    "minlat": 52.3727940,
+    "minlon": 4.9014865,
+    "maxlat": 52.3728622,
+    "maxlon": 4.9015999
+  },
+  "nodes": [
+    2725761081,
+    2725761062,
+    2725761050,
+    2725761063,
+    2725761081
+  ],
+  "geometry": [
+    { "lat": 52.3728622, "lon": 4.9015338 },
+    { "lat": 52.3728259, "lon": 4.9015999 },
+    { "lat": 52.3727940, "lon": 4.9015521 },
+    { "lat": 52.3728295, "lon": 4.9014865 },
+    { "lat": 52.3728622, "lon": 4.9015338 }
+  ],
+  "tags": {
+    "building": "house",
+    "height": "12.1",
+    "ref:bag": "0363100012181816",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1795"
+  }
+},
+{
+  "type": "way",
+  "id": 267103556,
+  "bounds": {
+    "minlat": 52.3724524,
+    "minlon": 4.9011585,
+    "maxlat": 52.3725209,
+    "maxlon": 4.9012617
+  },
+  "nodes": [
+    2725760945,
+    2725760914,
+    2725760897,
+    2725760931,
+    2725760945
+  ],
+  "geometry": [
+    { "lat": 52.3725209, "lon": 4.9011956 },
+    { "lat": 52.3724834, "lon": 4.9012617 },
+    { "lat": 52.3724524, "lon": 4.9012133 },
+    { "lat": 52.3724965, "lon": 4.9011585 },
+    { "lat": 52.3725209, "lon": 4.9011956 }
+  ],
+  "tags": {
+    "building": "house",
+    "height": "9",
+    "ref:bag": "0363100012181819",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1005"
+  }
+},
+{
+  "type": "way",
+  "id": 267103605,
+  "bounds": {
+    "minlat": 52.3726309,
+    "minlon": 4.9011382,
+    "maxlat": 52.3727000,
+    "maxlon": 4.9012489
+  },
+  "nodes": [
+    2725760995,
+    2725760979,
+    2725760990,
+    2725761010,
+    2725761009,
+    2725760995
+  ],
+  "geometry": [
+    { "lat": 52.3726723, "lon": 4.9012489 },
+    { "lat": 52.3726309, "lon": 4.9011884 },
+    { "lat": 52.3726585, "lon": 4.9011382 },
+    { "lat": 52.3727000, "lon": 4.9011989 },
+    { "lat": 52.3726994, "lon": 4.9011992 },
+    { "lat": 52.3726723, "lon": 4.9012489 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "12.2",
+    "ref:bag": "0363100012182298",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1905"
+  }
+},
+{
+  "type": "way",
+  "id": 267103671,
+  "bounds": {
+    "minlat": 52.3729509,
+    "minlon": 4.9015629,
+    "maxlat": 52.3730518,
+    "maxlon": 4.9017180
+  },
+  "nodes": [
+    2725761215,
+    2725761100,
+    2725761184,
+    2725761200,
+    2725761237,
+    2725761215
+  ],
+  "geometry": [
+    { "lat": 52.3730255, "lon": 4.9017180 },
+    { "lat": 52.3729509, "lon": 4.9016107 },
+    { "lat": 52.3729776, "lon": 4.9015629 },
+    { "lat": 52.3730011, "lon": 4.9015969 },
+    { "lat": 52.3730518, "lon": 4.9016701 },
+    { "lat": 52.3730255, "lon": 4.9017180 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "17.6",
+    "ref:bag": "0363100012171478",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1905"
+  }
+},
+{
+  "type": "way",
+  "id": 267103682,
+  "bounds": {
+    "minlat": 52.3723843,
+    "minlon": 4.9008974,
+    "maxlat": 52.3725111,
+    "maxlon": 4.9010566
+  },
+  "nodes": [
+    2725760943,
+    2725760836,
+    2725760832,
+    2725760902,
+    2725760903,
+    2725760943
+  ],
+  "geometry": [
+    { "lat": 52.3725111, "lon": 4.9009301 },
+    { "lat": 52.3723937, "lon": 4.9010566 },
+    { "lat": 52.3723843, "lon": 4.9010334 },
+    { "lat": 52.3724605, "lon": 4.9008981 },
+    { "lat": 52.3724607, "lon": 4.9008974 },
+    { "lat": 52.3725111, "lon": 4.9009301 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "15.1",
+    "ref:bag": "0363100012181818",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1745"
+  }
+},
+{
+  "type": "way",
+  "id": 267103694,
+  "bounds": {
+    "minlat": 52.3723413,
+    "minlon": 4.9009301,
+    "maxlat": 52.3725678,
+    "maxlon": 4.9011807
+  },
+  "nodes": [
+    2725760962,
+    2725760817,
+    2725760789,
+    2725760799,
+    2725760836,
+    2725760943,
+    2725760962
+  ],
+  "geometry": [
+    { "lat": 52.3725678, "lon": 4.9009666 },
+    { "lat": 52.3723730, "lon": 4.9011807 },
+    { "lat": 52.3723413, "lon": 4.9011136 },
+    { "lat": 52.3723539, "lon": 4.9010994 },
+    { "lat": 52.3723937, "lon": 4.9010566 },
+    { "lat": 52.3725111, "lon": 4.9009301 },
+    { "lat": 52.3725678, "lon": 4.9009666 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "17.1",
+    "ref:bag": "0363100012182303",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1686"
+  }
+},
+{
+  "type": "way",
+  "id": 267103737,
+  "bounds": {
+    "minlat": 52.3731129,
+    "minlon": 4.9013416,
+    "maxlat": 52.3731975,
+    "maxlon": 4.9014795
+  },
+  "nodes": [
+    2725761271,
+    2725761260,
+    2725761264,
+    2725761275,
+    2725761271
+  ],
+  "geometry": [
+    { "lat": 52.3731574, "lon": 4.9014795 },
+    { "lat": 52.3731129, "lon": 4.9014153 },
+    { "lat": 52.3731527, "lon": 4.9013416 },
+    { "lat": 52.3731975, "lon": 4.9014062 },
+    { "lat": 52.3731574, "lon": 4.9014795 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "17.8",
+    "ref:bag": "0363100012182404",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1895"
+  }
+},
+{
+  "type": "way",
+  "id": 267103748,
+  "bounds": {
+    "minlat": 52.3730515,
+    "minlon": 4.9014347,
+    "maxlat": 52.3731307,
+    "maxlon": 4.9015737
+  },
+  "nodes": [
+    2725761251,
+    2725761239,
+    2725761242,
+    2725761233,
+    2725761244,
+    2725761262,
+    2725761251
+  ],
+  "geometry": [
+    { "lat": 52.3731043, "lon": 4.9015737 },
+    { "lat": 52.3730534, "lon": 4.9015002 },
+    { "lat": 52.3730636, "lon": 4.9014814 },
+    { "lat": 52.3730515, "lon": 4.9014640 },
+    { "lat": 52.3730673, "lon": 4.9014347 },
+    { "lat": 52.3731307, "lon": 4.9015262 },
+    { "lat": 52.3731043, "lon": 4.9015737 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "ref:bag": "0363100012182402",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "start_date": "1755"
+  }
+},
+{
+  "type": "way",
+  "id": 267103751,
+  "bounds": {
+    "minlat": 52.3727109,
+    "minlon": 4.9012769,
+    "maxlat": 52.3727993,
+    "maxlon": 4.9014370
+  },
+  "nodes": [
+    2725761039,
+    2725761016,
+    2725761025,
+    2725761044,
+    2725761038,
+    2725761053,
+    2725761039
+  ],
+  "geometry": [
+    { "lat": 52.3727839, "lon": 4.9014370 },
+    { "lat": 52.3727109, "lon": 4.9013299 },
+    { "lat": 52.3727398, "lon": 4.9012769 },
+    { "lat": 52.3727889, "lon": 4.9013489 },
+    { "lat": 52.3727753, "lon": 4.9013737 },
+    { "lat": 52.3727993, "lon": 4.9014090 },
+    { "lat": 52.3727839, "lon": 4.9014370 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "14",
+    "ref:bag": "0363100012181815",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1733"
+  }
+},
+{
+  "type": "way",
+  "id": 267103819,
+  "bounds": {
+    "minlat": 52.3730152,
+    "minlon": 4.9015002,
+    "maxlat": 52.3731047,
+    "maxlon": 4.9016222
+  },
+  "nodes": [
+    2725761245,
+    2725761208,
+    2725761220,
+    2725761224,
+    2725761239,
+    2725761251,
+    2725761253,
+    2725761245
+  ],
+  "geometry": [
+    { "lat": 52.3730783, "lon": 4.9016222 },
+    { "lat": 52.3730152, "lon": 4.9015311 },
+    { "lat": 52.3730310, "lon": 4.9015018 },
+    { "lat": 52.3730431, "lon": 4.9015193 },
+    { "lat": 52.3730534, "lon": 4.9015002 },
+    { "lat": 52.3731043, "lon": 4.9015737 },
+    { "lat": 52.3731047, "lon": 4.9015742 },
+    { "lat": 52.3730783, "lon": 4.9016222 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "17.1",
+    "ref:bag": "0363100012171486",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1730"
+  }
+},
+{
+  "type": "way",
+  "id": 267103827,
+  "bounds": {
+    "minlat": 52.3724965,
+    "minlon": 4.9010029,
+    "maxlat": 52.3726561,
+    "maxlon": 4.9011956
+  },
+  "nodes": [
+    2725760989,
+    2725760961,
+    2725760957,
+    2725760945,
+    2725760931,
+    2725760976,
+    2725760978,
+    2725760989
+  ],
+  "geometry": [
+    { "lat": 52.3726561, "lon": 4.9010198 },
+    { "lat": 52.3725580, "lon": 4.9011924 },
+    { "lat": 52.3725391, "lon": 4.9011637 },
+    { "lat": 52.3725209, "lon": 4.9011956 },
+    { "lat": 52.3724965, "lon": 4.9011585 },
+    { "lat": 52.3726217, "lon": 4.9010029 },
+    { "lat": 52.3726230, "lon": 4.9010029 },
+    { "lat": 52.3726561, "lon": 4.9010198 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "11.9",
+    "ref:bag": "0363100012181820",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1702"
+  }
+},
+{
+  "type": "way",
+  "id": 267103828,
+  "bounds": {
+    "minlat": 52.3729993,
+    "minlon": 4.9015311,
+    "maxlat": 52.3730783,
+    "maxlon": 4.9016701
+  },
+  "nodes": [
+    2725761237,
+    2725761200,
+    2725761206,
+    2725761198,
+    2725761208,
+    2725761245,
+    2725761237
+  ],
+  "geometry": [
+    { "lat": 52.3730518, "lon": 4.9016701 },
+    { "lat": 52.3730011, "lon": 4.9015969 },
+    { "lat": 52.3730114, "lon": 4.9015778 },
+    { "lat": 52.3729993, "lon": 4.9015604 },
+    { "lat": 52.3730152, "lon": 4.9015311 },
+    { "lat": 52.3730783, "lon": 4.9016222 },
+    { "lat": 52.3730518, "lon": 4.9016701 }
+  ],
+  "tags": {
+    "building": "house",
+    "height": "17.3",
+    "ref:bag": "0363100012171484",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1828"
+  }
+},
+{
+  "type": "way",
+  "id": 267103851,
+  "bounds": {
+    "minlat": 52.3724963,
+    "minlon": 4.9020228,
+    "maxlat": 52.3726068,
+    "maxlon": 4.9021999
+  },
+  "nodes": [
+    2725760963,
+    2725760929,
+    2725760932,
+    2725760930,
+    2725760953,
+    2725760971,
+    2725760963
+  ],
+  "geometry": [
+    { "lat": 52.3725700, "lon": 4.9021999 },
+    { "lat": 52.3724963, "lon": 4.9020899 },
+    { "lat": 52.3724969, "lon": 4.9020889 },
+    { "lat": 52.3724964, "lon": 4.9020882 },
+    { "lat": 52.3725328, "lon": 4.9020228 },
+    { "lat": 52.3726068, "lon": 4.9021342 },
+    { "lat": 52.3725700, "lon": 4.9021999 }
+  ],
+  "tags": {
+    "building": "house",
+    "height": "11.8",
+    "ref:bag": "0363100012182965",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1985"
+  }
+},
+{
+  "type": "way",
+  "id": 267103863,
+  "bounds": {
+    "minlat": 52.3730673,
+    "minlon": 4.9014043,
+    "maxlat": 52.3731574,
+    "maxlon": 4.9015262
+  },
+  "nodes": [
+    2725761262,
+    2725761244,
+    2725761246,
+    2725761248,
+    2725761256,
+    2725761260,
+    2725761271,
+    2725761262
+  ],
+  "geometry": [
+    { "lat": 52.3731307, "lon": 4.9015262 },
+    { "lat": 52.3730673, "lon": 4.9014347 },
+    { "lat": 52.3730831, "lon": 4.9014054 },
+    { "lat": 52.3730952, "lon": 4.9014229 },
+    { "lat": 52.3731053, "lon": 4.9014043 },
+    { "lat": 52.3731129, "lon": 4.9014153 },
+    { "lat": 52.3731574, "lon": 4.9014795 },
+    { "lat": 52.3731307, "lon": 4.9015262 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "ref:bag": "0363100012182405",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "start_date": "1749"
+  }
+},
+{
+  "type": "way",
+  "id": 267103878,
+  "bounds": {
+    "minlat": 52.3721753,
+    "minlon": 4.9012388,
+    "maxlat": 52.3726451,
+    "maxlon": 4.9019480
+  },
+  "nodes": [
+    2725760965,
+    2725760808,
+    2725760807,
+    2725760805,
+    2725760803,
+    2725760800,
+    2725760796,
+    2725760792,
+    2725760788,
+    2725760787,
+    2725760784,
+    2725760775,
+    2725760770,
+    2725760772,
+    2725760747,
+    2725760703,
+    2725760702,
+    2725760682,
+    2725760698,
+    2725760709,
+    2725760726,
+    2725760750,
+    2725760746,
+    2725760743,
+    2725760744,
+    2725760749,
+    2725760751,
+    2725760753,
+    2725760756,
+    2725760757,
+    2725760758,
+    2725760760,
+    2725760763,
+    2725760765,
+    2725760766,
+    2725760777,
+    2725760786,
+    2725760791,
+    2725760822,
+    2725760820,
+    2725760819,
+    2725760821,
+    2725760825,
+    2725760826,
+    2725760830,
+    2725760833,
+    2725760834,
+    2725760835,
+    2725760837,
+    2725760838,
+    2725760840,
+    2725760841,
+    2725760854,
+    2725760852,
+    2725760853,
+    2725760856,
+    2725760859,
+    2725760861,
+    2725760869,
+    2725760876,
+    2725760882,
+    2725760889,
+    2725760893,
+    2725760898,
+    2725760904,
+    2725760946,
+    2725760955,
+    2725760960,
+    2725760970,
+    2725760986,
+    2725760987,
+    2725760965
+  ],
+  "geometry": [
+    { "lat": 52.3725756, "lon": 4.9014205 },
+    { "lat": 52.3723624, "lon": 4.9018002 },
+    { "lat": 52.3723618, "lon": 4.9018068 },
+    { "lat": 52.3723598, "lon": 4.9018164 },
+    { "lat": 52.3723579, "lon": 4.9018224 },
+    { "lat": 52.3723542, "lon": 4.9018304 },
+    { "lat": 52.3723496, "lon": 4.9018372 },
+    { "lat": 52.3723461, "lon": 4.9018408 },
+    { "lat": 52.3723404, "lon": 4.9018449 },
+    { "lat": 52.3723364, "lon": 4.9018465 },
+    { "lat": 52.3723265, "lon": 4.9018641 },
+    { "lat": 52.3723230, "lon": 4.9018610 },
+    { "lat": 52.3723187, "lon": 4.9018743 },
+    { "lat": 52.3723197, "lon": 4.9018759 },
+    { "lat": 52.3722796, "lon": 4.9019480 },
+    { "lat": 52.3722011, "lon": 4.9018128 },
+    { "lat": 52.3722005, "lon": 4.9018136 },
+    { "lat": 52.3721753, "lon": 4.9017685 },
+    { "lat": 52.3721961, "lon": 4.9017018 },
+    { "lat": 52.3722143, "lon": 4.9016913 },
+    { "lat": 52.3722616, "lon": 4.9017321 },
+    { "lat": 52.3722807, "lon": 4.9016729 },
+    { "lat": 52.3722796, "lon": 4.9016688 },
+    { "lat": 52.3722790, "lon": 4.9016623 },
+    { "lat": 52.3722793, "lon": 4.9016579 },
+    { "lat": 52.3722801, "lon": 4.9016537 },
+    { "lat": 52.3722814, "lon": 4.9016498 },
+    { "lat": 52.3722832, "lon": 4.9016465 },
+    { "lat": 52.3722853, "lon": 4.9016437 },
+    { "lat": 52.3722878, "lon": 4.9016416 },
+    { "lat": 52.3722920, "lon": 4.9016398 },
+    { "lat": 52.3722949, "lon": 4.9016398 },
+    { "lat": 52.3722978, "lon": 4.9016408 },
+    { "lat": 52.3723005, "lon": 4.9016426 },
+    { "lat": 52.3723040, "lon": 4.9016457 },
+    { "lat": 52.3723242, "lon": 4.9015841 },
+    { "lat": 52.3723341, "lon": 4.9015573 },
+    { "lat": 52.3723442, "lon": 4.9015673 },
+    { "lat": 52.3723785, "lon": 4.9014743 },
+    { "lat": 52.3723779, "lon": 4.9014698 },
+    { "lat": 52.3723778, "lon": 4.9014652 },
+    { "lat": 52.3723783, "lon": 4.9014606 },
+    { "lat": 52.3723801, "lon": 4.9014543 },
+    { "lat": 52.3723818, "lon": 4.9014506 },
+    { "lat": 52.3723840, "lon": 4.9014476 },
+    { "lat": 52.3723878, "lon": 4.9014446 },
+    { "lat": 52.3723906, "lon": 4.9014436 },
+    { "lat": 52.3723934, "lon": 4.9014435 },
+    { "lat": 52.3723962, "lon": 4.9014443 },
+    { "lat": 52.3723975, "lon": 4.9014450 },
+    { "lat": 52.3724001, "lon": 4.9014471 },
+    { "lat": 52.3724023, "lon": 4.9014500 },
+    { "lat": 52.3724288, "lon": 4.9013782 },
+    { "lat": 52.3724280, "lon": 4.9013714 },
+    { "lat": 52.3724285, "lon": 4.9013644 },
+    { "lat": 52.3724302, "lon": 4.9013580 },
+    { "lat": 52.3724330, "lon": 4.9013527 },
+    { "lat": 52.3724353, "lon": 4.9013500 },
+    { "lat": 52.3724379, "lon": 4.9013481 },
+    { "lat": 52.3724421, "lon": 4.9013469 },
+    { "lat": 52.3724449, "lon": 4.9013472 },
+    { "lat": 52.3724477, "lon": 4.9013485 },
+    { "lat": 52.3724502, "lon": 4.9013506 },
+    { "lat": 52.3724525, "lon": 4.9013535 },
+    { "lat": 52.3724610, "lon": 4.9013304 },
+    { "lat": 52.3725209, "lon": 4.9013895 },
+    { "lat": 52.3725359, "lon": 4.9013610 },
+    { "lat": 52.3725506, "lon": 4.9013348 },
+    { "lat": 52.3726033, "lon": 4.9012388 },
+    { "lat": 52.3726446, "lon": 4.9012993 },
+    { "lat": 52.3726451, "lon": 4.9013000 },
+    { "lat": 52.3725756, "lon": 4.9014205 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "ref:bag": "0363100012165620",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "start_date": "1983"
+  }
+},
+{
+  "type": "way",
+  "id": 267103905,
+  "bounds": {
+    "minlat": 52.3728295,
+    "minlon": 4.9011731,
+    "maxlat": 52.3730480,
+    "maxlon": 4.9015338
+  },
+  "nodes": [
+    2725761229,
+    2725761092,
+    2725761091,
+    2725761081,
+    2725761063,
+    2725761194,
+    2725761226,
+    2725761229
+  ],
+  "geometry": [
+    { "lat": 52.3730480, "lon": 4.9011955 },
+    { "lat": 52.3729197, "lon": 4.9014291 },
+    { "lat": 52.3729113, "lon": 4.9014443 },
+    { "lat": 52.3728622, "lon": 4.9015338 },
+    { "lat": 52.3728295, "lon": 4.9014865 },
+    { "lat": 52.3729991, "lon": 4.9011731 },
+    { "lat": 52.3730477, "lon": 4.9011946 },
+    { "lat": 52.3730480, "lon": 4.9011955 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "15.1",
+    "ref:bag": "0363100012171479",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1637"
+  }
+},
+{
+  "type": "way",
+  "id": 267103914,
+  "bounds": {
+    "minlat": 52.3728255,
+    "minlon": 4.9014443,
+    "maxlat": 52.3729846,
+    "maxlon": 4.9017067
+  },
+  "nodes": [
+    2725761100,
+    2725761086,
+    2725761060,
+    2725761062,
+    2725761081,
+    2725761091,
+    2725761190,
+    2725761184,
+    2725761100
+  ],
+  "geometry": [
+    { "lat": 52.3729509, "lon": 4.9016107 },
+    { "lat": 52.3728974, "lon": 4.9017067 },
+    { "lat": 52.3728255, "lon": 4.9016006 },
+    { "lat": 52.3728259, "lon": 4.9015999 },
+    { "lat": 52.3728622, "lon": 4.9015338 },
+    { "lat": 52.3729113, "lon": 4.9014443 },
+    { "lat": 52.3729846, "lon": 4.9015502 },
+    { "lat": 52.3729776, "lon": 4.9015629 },
+    { "lat": 52.3729509, "lon": 4.9016107 }
+  ],
+  "tags": {
+    "building": "industrial",
+    "height": "16.5",
+    "ref:bag": "0363100012181810",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1670"
+  }
+},
+{
+  "type": "way",
+  "id": 267103940,
+  "bounds": {
+    "minlat": 52.3725109,
+    "minlon": 4.9010198,
+    "maxlat": 52.3727102,
+    "maxlon": 4.9013348
+  },
+  "nodes": [
+    2725760990,
+    2725760979,
+    2725760970,
+    2725760960,
+    2725760942,
+    2725760961,
+    2725760989,
+    2725761015,
+    2725760990
+  ],
+  "geometry": [
+    { "lat": 52.3726585, "lon": 4.9011382 },
+    { "lat": 52.3726309, "lon": 4.9011884 },
+    { "lat": 52.3726033, "lon": 4.9012388 },
+    { "lat": 52.3725506, "lon": 4.9013348 },
+    { "lat": 52.3725109, "lon": 4.9012752 },
+    { "lat": 52.3725580, "lon": 4.9011924 },
+    { "lat": 52.3726561, "lon": 4.9010198 },
+    { "lat": 52.3727102, "lon": 4.9010439 },
+    { "lat": 52.3726585, "lon": 4.9011382 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "13.1",
+    "ref:bag": "0363100012182296",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1742"
+  }
+},
+{
+  "type": "way",
+  "id": 267103945,
+  "bounds": {
+    "minlat": 52.3731527,
+    "minlon": 4.9012625,
+    "maxlat": 52.3732514,
+    "maxlon": 4.9014062
+  },
+  "nodes": [
+    2725761280,
+    2725761275,
+    2725761264,
+    2725761273,
+    2725761279,
+    2725761285,
+    2725761287,
+    2725761282,
+    2725761280
+  ],
+  "geometry": [
+    { "lat": 52.3732333, "lon": 4.9013405 },
+    { "lat": 52.3731975, "lon": 4.9014062 },
+    { "lat": 52.3731527, "lon": 4.9013416 },
+    { "lat": 52.3731955, "lon": 4.9012625 },
+    { "lat": 52.3732065, "lon": 4.9012677 },
+    { "lat": 52.3732480, "lon": 4.9012853 },
+    { "lat": 52.3732514, "lon": 4.9013093 },
+    { "lat": 52.3732337, "lon": 4.9013410 },
+    { "lat": 52.3732333, "lon": 4.9013405 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "18",
+    "ref:bag": "0363100012182401",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1751"
+  }
+},
+{
+  "type": "way",
+  "id": 267103953,
+  "bounds": {
+    "minlat": 52.3730910,
+    "minlon": 4.9012443,
+    "maxlat": 52.3731955,
+    "maxlon": 4.9014153
+  },
+  "nodes": [
+    2725761264,
+    2725761260,
+    2725761256,
+    2725761249,
+    2725761258,
+    2725761247,
+    2725761266,
+    2725761273,
+    2725761264
+  ],
+  "geometry": [
+    { "lat": 52.3731527, "lon": 4.9013416 },
+    { "lat": 52.3731129, "lon": 4.9014153 },
+    { "lat": 52.3731053, "lon": 4.9014043 },
+    { "lat": 52.3731003, "lon": 4.9013971 },
+    { "lat": 52.3731077, "lon": 4.9013835 },
+    { "lat": 52.3730910, "lon": 4.9013594 },
+    { "lat": 52.3731551, "lon": 4.9012443 },
+    { "lat": 52.3731955, "lon": 4.9012625 },
+    { "lat": 52.3731527, "lon": 4.9013416 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "16.4",
+    "ref:bag": "0363100012182403",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1905"
+  }
+},
+{
+  "type": "way",
+  "id": 267103989,
+  "bounds": {
+    "minlat": 52.3723730,
+    "minlon": 4.9009666,
+    "maxlat": 52.3726217,
+    "maxlon": 4.9012631
+  },
+  "nodes": [
+    2725760976,
+    2725760931,
+    2725760897,
+    2725760896,
+    2725760845,
+    2725760844,
+    2725760817,
+    2725760962,
+    13081433740,
+    13081433739,
+    2725760975,
+    2725760976
+  ],
+  "geometry": [
+    { "lat": 52.3726217, "lon": 4.9010029 },
+    { "lat": 52.3724965, "lon": 4.9011585 },
+    { "lat": 52.3724524, "lon": 4.9012133 },
+    { "lat": 52.3724518, "lon": 4.9012124 },
+    { "lat": 52.3724119, "lon": 4.9012631 },
+    { "lat": 52.3724119, "lon": 4.9012621 },
+    { "lat": 52.3723730, "lon": 4.9011807 },
+    { "lat": 52.3725678, "lon": 4.9009666 },
+    { "lat": 52.3725940, "lon": 4.9009847 },
+    { "lat": 52.3726031, "lon": 4.9009909 },
+    { "lat": 52.3726204, "lon": 4.9010029 },
+    { "lat": 52.3726217, "lon": 4.9010029 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "16.5",
+    "ref:bag": "0363100012181817",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1670"
+  }
+},
+{
+  "type": "way",
+  "id": 267103995,
+  "bounds": {
+    "minlat": 52.3728259,
+    "minlon": 4.9011230,
+    "maxlat": 52.3729432,
+    "maxlon": 4.9012674
+  },
+  "nodes": [
+    2725761098,
+    2725761082,
+    2725761079,
+    2725761072,
+    2725761069,
+    2725761061,
+    2725761084,
+    2725761095,
+    2725761097,
+    2725761098
+  ],
+  "geometry": [
+    { "lat": 52.3729432, "lon": 4.9011472 },
+    { "lat": 52.3728771, "lon": 4.9012674 },
+    { "lat": 52.3728579, "lon": 4.9012392 },
+    { "lat": 52.3728436, "lon": 4.9012652 },
+    { "lat": 52.3728393, "lon": 4.9012589 },
+    { "lat": 52.3728259, "lon": 4.9012393 },
+    { "lat": 52.3728898, "lon": 4.9011230 },
+    { "lat": 52.3729236, "lon": 4.9011380 },
+    { "lat": 52.3729422, "lon": 4.9011465 },
+    { "lat": 52.3729432, "lon": 4.9011472 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "15.7",
+    "ref:bag": "0363100012181811",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1712"
+  }
+},
+{
+  "type": "way",
+  "id": 267104004,
+  "bounds": {
+    "minlat": 52.3718720,
+    "minlon": 4.9008121,
+    "maxlat": 52.3725106,
+    "maxlon": 4.9018624
+  },
+  "nodes": [
+    2725760644,
+    2725760669,
+    2725760653,
+    2725760642,
+    2725760623,
+    2725760605,
+    2725760597,
+    2725760626,
+    2725760618,
+    2725760611,
+    2725760610,
+    2725760612,
+    4073697565,
+    2725760670,
+    2725760679,
+    2725760676,
+    2725760678,
+    2725760692,
+    2725760695,
+    2725760697,
+    2725760700,
+    2725760734,
+    2725760795,
+    2725760802,
+    2725760940,
+    2725760880,
+    2725760810,
+    2725760785,
+    2725760740,
+    2725760737,
+    2725760691,
+    2725760652,
+    2725760608,
+    2725760646,
+    2725760598,
+    2725760621,
+    2725760505,
+    2725760534,
+    2725760637,
+    2725760613,
+    2725760643,
+    2725760651,
+    2725760644
+  ],
+  "geometry": [
+    { "lat": 52.3721161, "lon": 4.9011230 },
+    { "lat": 52.3721406, "lon": 4.9010781 },
+    { "lat": 52.3721186, "lon": 4.9010257 },
+    { "lat": 52.3721061, "lon": 4.9010397 },
+    { "lat": 52.3720979, "lon": 4.9010206 },
+    { "lat": 52.3720913, "lon": 4.9010276 },
+    { "lat": 52.3720758, "lon": 4.9009903 },
+    { "lat": 52.3720991, "lon": 4.9009644 },
+    { "lat": 52.3720925, "lon": 4.9009124 },
+    { "lat": 52.3720894, "lon": 4.9009135 },
+    { "lat": 52.3720865, "lon": 4.9008910 },
+    { "lat": 52.3720899, "lon": 4.9008307 },
+    { "lat": 52.3721187, "lon": 4.9008212 },
+    { "lat": 52.3721464, "lon": 4.9008121 },
+    { "lat": 52.3721680, "lon": 4.9009807 },
+    { "lat": 52.3721598, "lon": 4.9009835 },
+    { "lat": 52.3721615, "lon": 4.9009965 },
+    { "lat": 52.3721870, "lon": 4.9010540 },
+    { "lat": 52.3721944, "lon": 4.9011117 },
+    { "lat": 52.3721959, "lon": 4.9011165 },
+    { "lat": 52.3721978, "lon": 4.9011316 },
+    { "lat": 52.3722673, "lon": 4.9011779 },
+    { "lat": 52.3723493, "lon": 4.9013592 },
+    { "lat": 52.3723563, "lon": 4.9014966 },
+    { "lat": 52.3725106, "lon": 4.9016528 },
+    { "lat": 52.3724433, "lon": 4.9018616 },
+    { "lat": 52.3723639, "lon": 4.9017958 },
+    { "lat": 52.3723297, "lon": 4.9018624 },
+    { "lat": 52.3722720, "lon": 4.9018145 },
+    { "lat": 52.3722694, "lon": 4.9018230 },
+    { "lat": 52.3721860, "lon": 4.9017538 },
+    { "lat": 52.3721176, "lon": 4.9018336 },
+    { "lat": 52.3720840, "lon": 4.9018059 },
+    { "lat": 52.3721131, "lon": 4.9017096 },
+    { "lat": 52.3720776, "lon": 4.9016537 },
+    { "lat": 52.3720959, "lon": 4.9015850 },
+    { "lat": 52.3718720, "lon": 4.9014326 },
+    { "lat": 52.3719286, "lon": 4.9011554 },
+    { "lat": 52.3721045, "lon": 4.9012826 },
+    { "lat": 52.3720901, "lon": 4.9011703 },
+    { "lat": 52.3721104, "lon": 4.9011634 },
+    { "lat": 52.3721166, "lon": 4.9011512 },
+    { "lat": 52.3721161, "lon": 4.9011230 }
+  ],
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:postcode": "1011MB",
+    "alt_name": "Metrostation Nieuwmarkt",
+    "area": "yes",
+    "building": "transportation",
+    "layer": "-1",
+    "level": "-1",
+    "location": "underground",
+    "name": "Nieuwmarkt",
+    "ref:bag": "0363100012186096",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "start_date": "1980",
+    "subway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 267107893,
+  "bounds": {
+    "minlat": 52.3734085,
+    "minlon": 4.9013942,
+    "maxlat": 52.3735477,
+    "maxlon": 4.9015962
+  },
+  "nodes": [
+    2725800129,
+    2725800124,
+    2725800080,
+    2725800122,
+    2725800114,
+    2725800160,
+    2725800187,
+    2725800277,
+    2725800630,
+    2725800330,
+    2725800193,
+    2725800129
+  ],
+  "geometry": [
+    { "lat": 52.3734566, "lon": 4.9015886 },
+    { "lat": 52.3734524, "lon": 4.9015962 },
+    { "lat": 52.3734085, "lon": 4.9015320 },
+    { "lat": 52.3734508, "lon": 4.9014549 },
+    { "lat": 52.3734421, "lon": 4.9014422 },
+    { "lat": 52.3734667, "lon": 4.9013974 },
+    { "lat": 52.3734753, "lon": 4.9014100 },
+    { "lat": 52.3734840, "lon": 4.9013942 },
+    { "lat": 52.3735477, "lon": 4.9014238 },
+    { "lat": 52.3734933, "lon": 4.9015221 },
+    { "lat": 52.3734779, "lon": 4.9015501 },
+    { "lat": 52.3734566, "lon": 4.9015886 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "18.5",
+    "ref:bag": "0363100012182473",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1634"
+  }
+},
+{
+  "type": "way",
+  "id": 267107919,
+  "bounds": {
+    "minlat": 52.3732770,
+    "minlon": 4.9016286,
+    "maxlat": 52.3735665,
+    "maxlon": 4.9020783
+  },
+  "nodes": [
+    2725800702,
+    2725800075,
+    2725799965,
+    2725799948,
+    2725799871,
+    2725799896,
+    2725800016,
+    2725799817,
+    2725799950,
+    2725799960,
+    2725800142,
+    2725800289,
+    2725800414,
+    2725800522,
+    2725800702
+  ],
+  "geometry": [
+    { "lat": 52.3735665, "lon": 4.9017817 },
+    { "lat": 52.3734004, "lon": 4.9020783 },
+    { "lat": 52.3733564, "lon": 4.9020173 },
+    { "lat": 52.3733545, "lon": 4.9020207 },
+    { "lat": 52.3733284, "lon": 4.9019835 },
+    { "lat": 52.3733345, "lon": 4.9019723 },
+    { "lat": 52.3733707, "lon": 4.9019057 },
+    { "lat": 52.3732770, "lon": 4.9017696 },
+    { "lat": 52.3733550, "lon": 4.9016286 },
+    { "lat": 52.3733563, "lon": 4.9016304 },
+    { "lat": 52.3734636, "lon": 4.9017777 },
+    { "lat": 52.3734874, "lon": 4.9017349 },
+    { "lat": 52.3735108, "lon": 4.9017670 },
+    { "lat": 52.3735302, "lon": 4.9017319 },
+    { "lat": 52.3735665, "lon": 4.9017817 }
+  ],
+  "tags": {
+    "building": "yes",
+    "height": "17.9",
+    "ref:bag": "0363100012171482",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1965"
+  }
+},
+{
+  "type": "way",
+  "id": 267107942,
+  "bounds": {
+    "minlat": 52.3732350,
+    "minlon": 4.9017696,
+    "maxlat": 52.3733707,
+    "maxlon": 4.9019723
+  },
+  "nodes": [
+    2725799896,
+    2725799758,
+    2725799817,
+    2725800016,
+    2725799896
+  ],
+  "geometry": [
+    { "lat": 52.3733345, "lon": 4.9019723 },
+    { "lat": 52.3732350, "lon": 4.9018431 },
+    { "lat": 52.3732770, "lon": 4.9017696 },
+    { "lat": 52.3733707, "lon": 4.9019057 },
+    { "lat": 52.3733345, "lon": 4.9019723 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "18.4",
+    "ref:bag": "0363100012171483",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1937"
+  }
+},
+{
+  "type": "way",
+  "id": 267108036,
+  "bounds": {
+    "minlat": 52.3733732,
+    "minlon": 4.9015320,
+    "maxlat": 52.3734524,
+    "maxlon": 4.9016258
+  },
+  "nodes": [
+    2725800109,
+    2725800023,
+    2725800020,
+    2725800080,
+    2725800124,
+    2725800109
+  ],
+  "geometry": [
+    { "lat": 52.3734360, "lon": 4.9016258 },
+    { "lat": 52.3733742, "lon": 4.9015979 },
+    { "lat": 52.3733732, "lon": 4.9015964 },
+    { "lat": 52.3734085, "lon": 4.9015320 },
+    { "lat": 52.3734524, "lon": 4.9015962 },
+    { "lat": 52.3734360, "lon": 4.9016258 }
+  ],
+  "tags": {
+    "building": "apartments",
+    "height": "19.1",
+    "ref:bag": "0363100012182406",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1905"
+  }
+},
+{
+  "type": "way",
+  "id": 267108221,
+  "bounds": {
+    "minlat": 52.3733563,
+    "minlon": 4.9015886,
+    "maxlat": 52.3734902,
+    "maxlon": 4.9017777
+  },
+  "nodes": [
+    2725800142,
+    2725799960,
+    2725800023,
+    2725800109,
+    2725800124,
+    2725800129,
+    2725800311,
+    2725800131,
+    2725800289,
+    2725800142
+  ],
+  "geometry": [
+    { "lat": 52.3734636, "lon": 4.9017777 },
+    { "lat": 52.3733563, "lon": 4.9016304 },
+    { "lat": 52.3733742, "lon": 4.9015979 },
+    { "lat": 52.3734360, "lon": 4.9016258 },
+    { "lat": 52.3734524, "lon": 4.9015962 },
+    { "lat": 52.3734566, "lon": 4.9015886 },
+    { "lat": 52.3734902, "lon": 4.9016348 },
+    { "lat": 52.3734575, "lon": 4.9016940 },
+    { "lat": 52.3734874, "lon": 4.9017349 },
+    { "lat": 52.3734636, "lon": 4.9017777 }
+  ],
+  "tags": {
+    "building": "house",
+    "ref:bag": "0363100012182408",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "start_date": "1992"
+  }
+},
+{
+  "type": "way",
+  "id": 318305860,
+  "bounds": {
+    "minlat": 52.3728412,
+    "minlon": 4.9009415,
+    "maxlat": 52.3729173,
+    "maxlon": 4.9009803
+  },
+  "nodes": [
+    90098486,
+    46392431
+  ],
+  "geometry": [
+    { "lat": 52.3728412, "lon": 4.9009415 },
+    { "lat": 52.3729173, "lon": 4.9009803 }
+  ],
+  "tags": {
+    "cycleway:both": "shared_lane",
+    "highway": "residential",
+    "lane_markings": "no",
+    "maxspeed": "30",
+    "name": "Geldersekade",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "smoothness": "intermediate",
+    "source": "Bing",
+    "surface": "paving_stones",
+    "zone:maxspeed": "NL:30"
+  }
+},
+{
+  "type": "way",
+  "id": 318337137,
+  "bounds": {
+    "minlat": 52.3720645,
+    "minlon": 4.9013937,
+    "maxlat": 52.3726373,
+    "maxlon": 4.9024164
+  },
+  "nodes": [
+    46388186,
+    611250180,
+    46391242
+  ],
+  "geometry": [
+    { "lat": 52.3720645, "lon": 4.9024164 },
+    { "lat": 52.3724093, "lon": 4.9017920 },
+    { "lat": 52.3726373, "lon": 4.9013937 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Koningsstraat",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "oneway:mofa": "no",
+    "oneway:moped": "no",
+    "sidewalk": "both",
+    "smoothness": "intermediate",
+    "surface": "paving_stones",
+    "zone:maxspeed": "NL:30"
+  }
+},
+{
+  "type": "way",
+  "id": 318337138,
+  "bounds": {
+    "minlat": 52.3730838,
+    "minlon": 4.9012771,
+    "maxlat": 52.3734954,
+    "maxlon": 4.9020292
+  },
+  "nodes": [
+    339379902,
+    12566336764,
+    46395233
+  ],
+  "geometry": [
+    { "lat": 52.3730838, "lon": 4.9020292 },
+    { "lat": 52.3734382, "lon": 4.9013969 },
+    { "lat": 52.3734954, "lon": 4.9012771 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Recht Boomssloot",
+    "oneway": "yes",
+    "surface": "paving_stones",
+    "zone:maxspeed": "NL:30"
+  }
+},
+{
+  "type": "way",
+  "id": 318337139,
+  "bounds": {
+    "minlat": 52.3730009,
+    "minlon": 4.9020292,
+    "maxlat": 52.3730838,
+    "maxlon": 4.9021760
+  },
+  "nodes": [
+    339379898,
+    339379902
+  ],
+  "geometry": [
+    { "lat": 52.3730009, "lon": 4.9021760 },
+    { "lat": 52.3730838, "lon": 4.9020292 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Recht Boomssloot",
+    "oneway": "yes",
+    "zone:maxspeed": "NL:30"
+  }
+},
+{
+  "type": "way",
+  "id": 886305089,
+  "bounds": {
+    "minlat": 52.3734394,
+    "minlon": 4.9012514,
+    "maxlat": 52.3760462,
+    "maxlon": 4.9025573
+  },
+  "nodes": [
+    452388573,
+    46395233,
+    46396665,
+    14415920323,
+    46397623,
+    46398069,
+    46399188,
+    14415920321,
+    46400515,
+    14415920322,
+    13096527044,
+    1028640996,
+    13828202322,
+    3190234893,
+    297498377
+  ],
+  "geometry": [
+    { "lat": 52.3734394, "lon": 4.9012514 },
+    { "lat": 52.3734954, "lon": 4.9012771 },
+    { "lat": 52.3737576, "lon": 4.9014043 },
+    { "lat": 52.3738059, "lon": 4.9014267 },
+    { "lat": 52.3739424, "lon": 4.9014941 },
+    { "lat": 52.3740708, "lon": 4.9015582 },
+    { "lat": 52.3742887, "lon": 4.9016651 },
+    { "lat": 52.3745479, "lon": 4.9017927 },
+    { "lat": 52.3745849, "lon": 4.9018128 },
+    { "lat": 52.3752018, "lon": 4.9021171 },
+    { "lat": 52.3754669, "lon": 4.9022479 },
+    { "lat": 52.3759841, "lon": 4.9025031 },
+    { "lat": 52.3760013, "lon": 4.9025135 },
+    { "lat": 52.3760148, "lon": 4.9025244 },
+    { "lat": 52.3760462, "lon": 4.9025573 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "cycleway:left": "lane",
+    "cycleway:right": "shared_lane",
+    "highway": "residential",
+    "lane_markings": "no",
+    "lanes": "1",
+    "lit": "yes",
+    "maxspeed": "30",
+    "name": "Geldersekade",
+    "oneway": "yes",
+    "oneway:bicycle": "no",
+    "sidewalk": "both",
+    "smoothness": "intermediate",
+    "surface": "paving_stones",
+    "zone:maxspeed": "NL:30"
+  }
+},
+{
+  "type": "way",
+  "id": 1343545513,
+  "bounds": {
+    "minlat": 52.3728412,
+    "minlon": 4.9004191,
+    "maxlat": 52.3730487,
+    "maxlon": 4.9009415
+  },
+  "nodes": [
+    90204588,
+    14415920347,
+    14415920348,
+    90098486
+  ],
+  "geometry": [
+    { "lat": 52.3730487, "lon": 4.9004191 },
+    { "lat": 52.3730400, "lon": 4.9004411 },
+    { "lat": 52.3728688, "lon": 4.9008720 },
+    { "lat": 52.3728412, "lon": 4.9009415 }
+  ],
+  "tags": {
+    "bicycle": "yes",
+    "highway": "pedestrian",
+    "noname": "yes",
+    "surface": "paving_stones"
+  }
+}
+
+  ]
+}

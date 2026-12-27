@@ -1,0 +1,14 @@
+{
+  "id": "ncc-power-flower",
+  "display_name": "NCC Power Flower",
+  "sign_line": "NCC Power Flower",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Admiraal de Ruijterweg",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "De Baarsjes",
+  "address": "Admiraal de Ruijterweg 104-H, 1056GP Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}

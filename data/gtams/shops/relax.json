@@ -1,0 +1,14 @@
+{
+  "id": "relax",
+  "display_name": "Relax",
+  "sign_line": "Relax",
+  "sign_language_note": "Game UI stays English; the shop sign may keep the Dutch or brand name.",
+  "colours": "unknown",
+  "entrance_faces": "Binnen Oranjestraat",
+  "facade_note": "Street-facing shop front on the named address. Colours are unconfirmed.",
+  "status": "open",
+  "district": "Binnenstad",
+  "address": "Binnen Oranjestraat 9-H, 1013HZ Amsterdam",
+  "reference_urls": [],
+  "photo_policy": "No copyrighted photos are stored in the repo."
+}
