@@ -4972,6 +4972,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c02_data.inc"
 #include "gtams/c03_data.inc"
 #include "gtams/c05_data.inc"
+#include "gtams/greens_data.inc"
 #include "gtams/street_data.inc"
 #include "gtams/shops.inc"
 #include "gtams/retail.inc"
@@ -30633,6 +30634,7 @@ struct Kit {
 #include "gtams/c02_kit.inc"
 #include "gtams/c03_kit.inc"
 #include "gtams/c05_kit.inc"
+#include "gtams/greens_kit.inc"
 #include "gtams/a02_kit.inc"
 #include "gtams/a03_kit.inc"
 #endif
@@ -31014,6 +31016,9 @@ struct World {
           gAudit.msC02 += ts[3] - ts[2];
           gAudit.msC03 += ts[4] - ts[3];
           gAudit.msC05 += ts[5] - ts[4];
+          // G-01 greens: flat caps and rim props, drawn after the street passes so the
+          // turf sits on top of the ground plane. No timing slot: it is a fraction of a ms.
+          k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         }
 #else
         k.gtamsNear(t.x0, t.x1, t.z0, t.z1);
@@ -31021,6 +31026,7 @@ struct World {
         k.gtamsC02Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC03Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC05Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
 #endif
         break;
       default:
@@ -31065,6 +31071,7 @@ struct World {
         k.gtamsC02Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC03Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC05Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         break;
       case TK_WATER:
         k.waterFar();
@@ -33973,13 +33980,11 @@ static const PoseKey CK_SHAKE[] = {
     {{.8f, 0, .932f, 0, .08f, -.08f, -.1f, .1f, .04f, 0, .08f, 0, .02f, .12f, .16f, -.5f, .08f, -.46f, .12f, .10f, -.44f, .10f, -.35f}},
     {{1.1f, 0, .932f, 0, .08f, -.08f, .1f, -.1f, .04f, 0, .08f, 0, .16f, .14f, .12f, .3f, .08f, -.46f, .12f, .10f, -.44f, .10f, -.30f}},
     {{1.7f, 0, .950f, 0, .05f, 0, 0, 0, .04f, 0, .10f, 0, -.03f, 0, .11f, 0, .06f, -.50f, .06f, .06f, -.50f, .06f, -.05f}}};
-// Standing and smoking: the right hand lifts a cigarette to the mouth, holds, drops again. Loops.
+// Standing and smoking: a neutral idle pose; the lift to the mouth is driven per-frame on the left
+// arm, the same way NPC smokers do it (the right hand stays free, board strapped to the back).
 static const PoseKey CK_SMOKE[] = {
     {{0, 0, .950f, 0, .05f, 0, 0, 0, .04f, 0, .10f, 0, -.03f, 0, .11f, 0, .06f, -.50f, .06f, .06f, -.50f, .06f, -.05f}},
-    {{.9f, 0, .948f, 0, .06f, 0, 0, 0, .04f, 0, .10f, 0, -.03f, 0, .11f, 0, .07f, -.48f, .06f, .13f, .30f, -.01f, -.02f}},
-    {{1.6f, 0, .948f, 0, .06f, 0, 0, 0, .04f, 0, .10f, 0, -.03f, 0, .11f, 0, .07f, -.48f, .06f, .13f, .34f, -.02f, -.02f}},
-    {{2.1f, 0, .949f, 0, .05f, 0, 0, 0, .04f, 0, .10f, 0, -.03f, 0, .11f, 0, .07f, -.49f, .06f, .10f, .16f, .00f, -.04f}},
-    {{3.4f, 0, .950f, 0, .05f, 0, 0, 0, .04f, 0, .10f, 0, -.03f, 0, .11f, 0, .06f, -.50f, .06f, .06f, -.50f, .06f, -.05f}}};
+};
 #define CLIP(a) \
   Clip { a, (int)(sizeof(a) / sizeof(a[0])) }
 static const Clip CL_JAB = CLIP(CK_JAB), CL_CROSS = CLIP(CK_CROSS), CL_HOOK = CLIP(CK_HOOK), CL_KICK = CLIP(CK_KICK), CL_BAT = CLIP(CK_BAT),
@@ -62191,12 +62196,13 @@ struct Player {
     if (idleClip >= 0 && act == A_MOVE) return poseBody(b, hero.yaw, keyAt(idler(), actT), look, grip);
 #if GTAMS
     if (smoking && act == A_MOVE && ground) {
-      // Standing and smoking: idle pose, the right hand lifts a cigarette to the mouth on a slow cycle.
-      BodyIn o = poseBody(b, hero.yaw, keyAt(CL_WATCH, fmodf(actT, CL_WATCH.len())), look);
-      float u = fmodf(smokeT * .16f + .37f, 1.f), up = smooth(0, .12f, u) * smooth(.38f, .26f, u);  // the same cadence the NPC smokers use
+      // Standing and smoking: neutral idle pose, the RIGHT hand lifts a cigarette to the mouth on the
+      // same slow cycle NPC smokers use. The board keeps its normal under-the-left-arm carry.
+      BodyIn o = poseBody(b, hero.yaw, CL_SMOKE.k[0], look);
+      float u = fmodf(smokeT * .16f + .37f, 1.f), up = smooth(0, .12f, u) * smooth(.38f, .26f, u);
       vec3 Rt{-F.z, 0, F.x};
-      vec3 rest = o.haR, mou = o.pelvis + o.spine * .5f + o.look * .125f + F * .125f - Rt * .02f - U * .085f;
-      reachTo(o, 1, lerp(rest, mou, up), -U - Rt * .5f, 1, F * -.07f);
+      vec3 rest = o.haR, mou = o.pelvis + o.spine * .50f + F * .125f + Rt * .02f - U * .06f;
+      reachTo(o, 1, lerp(rest, mou, up), Rt * .7f - U * .8f, 1, F * -.07f);  // elbow swings out to the right, as on NPC smokers
       o.look = norm(o.look - U * .15f * up);
       return o;
     }
@@ -62375,14 +62381,19 @@ struct Player {
     const vec3 *j = sk.j;
     vec3 up = norm(j[J_CHEST] - j[J_PELVIS]), rt = norm(j[J_SHR] - j[J_SHL]), f = norm(cross(up, rt));
     vec3 a = norm(f + up * .12f), lie = cross(norm(j[J_ELL] - j[J_HAL]), a), n = norm(projPlane((dot(lie, rt) < 0 ? lie : -lie) - rt * .30f - up * .03f, a)),
-         p0 = j[J_HAL] + vec3{0, .105f, 0} + n * .058f + f * .02f - n * DECK_Y;  // flat against the outside of the forearm
+         // tucked between the forearm and the body: shifted inboard along the torso toward the right shoulder
+         p0 = j[J_HAL] + vec3{0, .105f, 0} + n * .058f + f * .02f - n * DECK_Y + rt * .10f;
     quat q0 = qbasis(a, n);
     a = norm(up + rt * .35f);
     n = norm(projPlane(-f, a));
     vec3 p1 = j[J_CHEST] - f * .155f - up * (hero.mode == PM_SWIM ? .20f : .05f);
+    // On the back the deck rides grip-side in: roll it half a turn about its length (local +x) so the
+    // top of the board faces his back, and hold it clear of the spine so it never sinks into the body.
+    quat qb = qmul(qbasis(a, n), qaxis({1, 0, 0}, PI));
+    p1 -= f * .16f;
     float w = smooth(0, 1, stow);
     p = lerp(p0, p1, w) - (rt + f * .5f) * (.20f * sinf(PI * w));
-    q = qlerp(q0, qbasis(a, n), w);
+    q = qlerp(q0, qb, w);
     return true;
   }
 
@@ -62520,7 +62531,7 @@ struct Player {
     drawPerson(b, s.sk, look, 0);
     drawItem(s.sk, s.item, s.aim);
 #if GTAMS
-    if (smoking && s.mode == PM_FOOT) {  // the cigarette: white stick, lit ember, held in the right fist
+    if (smoking && s.mode == PM_FOOT) {  // the cigarette: white stick, lit ember, held in the RIGHT fist
       vec3 h = s.sk.j[J_HAR], fd = norm(h - s.sk.j[J_ELR]), pm = s.sk.j[J_PMR] - h, up{0, 1, 0};
       if (len(pm) > .05f) {
         pm = norm(pm);
@@ -80256,6 +80267,19 @@ EMSCRIPTEN_KEEPALIVE void wasm_teleport(int spot) {
   const int n = (int)(sizeof(D) / sizeof(D[0]));
   const Dest &d = D[std::max(0, std::min(n - 1, spot))];
   fastTravelTo(d.p, d.yaw, d.name);
+}
+// Dev probe only, never bound to a key: warp to arbitrary map coordinates so the
+// fill passes (greens, seam blocks) can be judged block by block from the browser console.
+EMSCRIPTEN_KEEPALIVE void wasm_dev_tp(float x, float z, float yaw) {
+  if (!WasmApp::ready) return;
+  fastTravelTo({x, 0, z}, yaw, "DEV TP");
+}
+// Dev probe only: freeze the clock at a given hour (e.g. 13 = early afternoon) so
+// visual checks of new fills happen in daylight instead of whatever the sim rolled.
+EMSCRIPTEN_KEEPALIVE void wasm_dev_hour(float h) {
+  if (!WasmApp::ready) return;
+  gEnv.hour = fmodf(h, 24.f);
+  gEnv.rate = 0;  // hold the hour still while judging
 }
 EMSCRIPTEN_KEEPALIVE void wasm_spawn_ride(int preset) {
   if (!WasmApp::ready) return;
