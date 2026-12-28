@@ -310,7 +310,6 @@
       1238348378
     ],
     "masses_emitted": [
-      57856845,
       57860169,
       57862628,
       57864041,
@@ -2085,6 +2084,11 @@
       "reason": "street-indoor",
       "id": 1597731133,
       "name": ""
+    },
+    {
+      "reason": "superseded-by-c06",
+      "id": 57856845,
+      "name": "Centraal Station"
     },
     {
       "reason": "building-prior",

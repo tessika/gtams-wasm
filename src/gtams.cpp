@@ -4973,6 +4973,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c02_data.inc"
 #include "gtams/c03_data.inc"
 #include "gtams/c05_data.inc"
+#include "gtams/c06_data.inc"
 #include "gtams/greens_data.inc"
 #include "gtams/metro_data.inc"
 #include "gtams/street_data.inc"
@@ -30653,6 +30654,7 @@ struct Kit {
 #include "gtams/c02_kit.inc"
 #include "gtams/c03_kit.inc"
 #include "gtams/c05_kit.inc"
+#include "gtams/c06_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31036,6 +31038,9 @@ struct World {
           gAudit.msC02 += ts[3] - ts[2];
           gAudit.msC03 += ts[4] - ts[3];
           gAudit.msC05 += ts[5] - ts[4];
+          // C-06a Centraal silhouette masses: drawn with the strip passes, no
+          // audit slot of its own (three masses, a fraction of a ms).
+          k.gtamsC06Near(t.x0, t.x1, t.z0, t.z1);
           // G-01 greens: flat caps and rim props, drawn after the street passes so the
           // turf sits on top of the ground plane. No timing slot: it is a fraction of a ms.
           k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
@@ -31048,6 +31053,7 @@ struct World {
         k.gtamsC02Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC03Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC05Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC06Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
 #endif
@@ -31094,6 +31100,7 @@ struct World {
         k.gtamsC02Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC03Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC05Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC06Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         break;
