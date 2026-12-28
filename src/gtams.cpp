@@ -1240,9 +1240,13 @@ void main(){
 #ifdef P_RICH
   if(id==5){                                       // shop glass with a dressed interior behind it
     float lit,sh=shadowAt(vP,N); vec3 inn=interior(N,V,uv,dist,fw,sh);
+    // param > 0 marks a smoked pane (GTAMS coffeeshops): the glass itself goes almost black and
+    // nearly opaque — interior, sky reflection and sun glint all collapse, only a faint sheen stays.
+    float smoked=par>0.?.96:0.;
     float wob=(nsl(uv*vec2(.055,.04),3.)-.5)*.05; vec3 n2=normalize(N+vec3(wob,wob*.6,-wob)); vec3 R=reflect(-V,n2); float F=.05+.95*pow(1.-clamp(dot(N,V),0.,1.),5.); F=mix(F,1.,.10);
     vec3 e=ENV(R,.10); float s=pow(max(dot(R,uSun),0.),900.)*sh; float dirt=ns(uv*vec2(.21,.33))*.25+smoothstep(1.0,.55,uv.y)*.5; vec3 dl=vec3(0.),sl=dl; lamps(vP,N,V,.2,0.,dl,sl);
-    vec3 c=mix(inn*.90*(1.-F)+e*F,vec3(.30,.27,.22)*(ambient(N,vP.y)*.4+uSunCol*sh*.2),dirt*.10)+uSunCol*s*6.+sl*.6+dl*.05; oC=out_(c,0.); return;
+    vec3 c=mix(inn*.90*(1.-F)+e*F,vec3(.30,.27,.22)*(ambient(N,vP.y)*.4+uSunCol*sh*.2),dirt*.10)+uSunCol*s*6.+sl*.6+dl*.05;
+    c=mix(c,vec3(.012,.014,.012)+e*.06+uSunCol*s*.8,smoked); oC=out_(c,0.); return;
   } else if(id==30){                               // video billboard: LED dots up close
     if(dot(vN.xyz,V)<0.){ oC=out_(vec3(.045,.047,.050)*(.7+.6*ns(vP.xz*.7+vP.y*1.3))*(ambient(N,vP.y)+uSunCol*max(dot(N,uSun),0.)*shadowAt(vP,N)),0.); return; }
     vec3 Px=dFdx(vP),Py=dFdy(vP); vec2 ux=dFdx(uv),uy=dFdy(uv); float det=ux.x*uy.y-uy.x*ux.y; det=abs(det)<1e-12?1e-12:det; float su=length(Px*uy.y-Py*ux.y),sv=length(Py*ux.x-Px*uy.x),a=clamp(su/max(sv,1e-9),.1,10.); a=exp2(floor(log2(a)*4.+.5)*.25); float W=su/abs(det);
@@ -2545,18 +2549,19 @@ struct Env {
     if (wxT <= 0) {
       switch (wx) {
         case WX_CLEAR:
-          enter(WX_BUILD, wxR.r(70, 160));
+          // Dutch air: a bright spell is the exception, not the rule.
+          enter(wxR.chance(.35f) ? WX_BUILD : WX_LULL, wxR.chance(.35f) ? wxR.r(50, 120) : wxR.r(25, 70));
           break;
         case WX_BUILD:
-          // One in seven fronts turns into a proper storm.
-          enter(wxR.chance(.14f) ? WX_STORM : WX_SHOWER, wxR.chance(.14f) ? wxR.r(50, 110) : wxR.r(150, 340));
+          // One in three fronts turns into a proper storm.
+          enter(wxR.chance(.33f) ? WX_STORM : WX_SHOWER, wxR.chance(.33f) ? wxR.r(50, 110) : wxR.r(150, 340));
           break;
         case WX_SHOWER:
         case WX_STORM:
-          enter(WX_LULL, wxR.r(25, 90));
+          enter(WX_LULL, wxR.r(20, 70));
           break;
         case WX_LULL:
-          enter(wxR.chance(.5f) ? WX_CLEAR : WX_BUILD, wxR.chance(.5f) ? wxR.r(60, 200) : wxR.r(60, 140));
+          enter(wxR.chance(.25f) ? WX_CLEAR : WX_BUILD, wxR.chance(.25f) ? wxR.r(60, 200) : wxR.r(60, 140));
           break;
       }
     }
@@ -2813,7 +2818,7 @@ struct FrameU {
 
 struct GfxConfig {
   int quality = 2;     // 0 LOW, 1 MEDIUM, 2 HIGH, 3 ULTRA
-  int toneMap = 0;     // 0 AgX, 1 ACES
+  int toneMap = 1;     // 0 AgX, 1 ACES (the default look)
   int motionBlur = 1;  // 0 OFF, 1 SUBTLE, 2 CINEMATIC
   bool ibl = true, gtao = true, contactSh = true, bloom = true, ssr = true, volumetrics = true, sunShafts = true, mirror = true;
   int shadowTaps() const { return quality == 0 ? 4 : quality == 1 ? 8 : 16; }
@@ -11951,6 +11956,9 @@ struct Kit {
   }
 
   inline static std::vector<vec4> tFascia, tShow, tHouse, tInn, tInnUp, tAvName, tGtamsPlate;
+#if GTAMS
+  inline static vec4 tCoffeeNeon;  // the lit COFFEE SHOP sign hung in every coffeeshop window
+#endif
   inline static vec4 tStName[ST_HI + 1], tBwayName, tArrow[3], tBusLane, tRail, tGrate, tPark, tRates, tBank, tGarage, tBoards[6], tFireHouse, tFreight,
       tNoPark, tOneWayL, tNewsTop, tCoffee, tMags, tStation[ST_HI - ST_LO + 1], tShed, tHoist, tAutoBody, tMenuBoard, tNumber[6];
   void paintCity() { pack(&Kit::city_); }
@@ -11959,6 +11967,10 @@ struct Kit {
     for (auto &s : fascias())
       tFascia.push_back(A.add(504, 63, [&](Paint &p) { paintFasciaTile(s, p); }));
 #if GTAMS
+    tCoffeeNeon = A.add(260, 100, [](Paint &p) {
+      p.text("COFFEE SHOP", F_MARK, 64, 130, 50, 0x7ecb4f, 244, 0, 0x141414, 13);
+      p.text("COFFEE SHOP", F_MARK, 64, 130, 50, 0x7ecb4f, 244);
+    });
     for (int i = 0; i < GTAMS_PLATE_NAME_N; i++)
       tGtamsPlate.push_back(A.add(512, 64, [i](Paint &p) {
         char up[64];
@@ -13343,6 +13355,11 @@ struct Kit {
                                    10, 0, 9, 13, 7, 12, 13, 11, 10};  // per trade: the neon word, and the interior M_SHOPWIN draws (0 4 10 11 shelves, 2 8
                                                                       // food, 3 screens, 7 washers, 9 13 desks, 12 barber)
     const int tr = (int)(strchr(kinds, s.trade) - kinds);
+#if GTAMS
+    // Named coffeeshop boards (appended past the generic ones) get smoked glass and a lit
+    // COFFEE SHOP neon, the one recognisable from across the street. tCoffeeNeon is baked in city_().
+    const bool coffee = k >= gtamsFasciaBase;
+#endif
     float sw = std::min(w - .5f, sh * 8), u0 = (float)r.i(4),
           u = (room[tr] + 14 * (s.trade == 'b'                      ? 3
                                 : strchr("rpyg", s.trade) && u0 > 2 ? s.trade == 'r'
@@ -13350,7 +13367,11 @@ struct Kit {
                   25.2f +
               r.r(2.7f, 12);  // the same trade comes in four kinds: a bar has bottles, a restaurant tables or a kitchen
     if (farView) {
+#if GTAMS
+      m.st = coffee ? S(0xffffff, M_SHOPWIN, .1f, 0, 1) : S(0xffffff, M_SHOPWIN, .1f);  // smoked glass reads dark from afar too
+#else
       m.st = S(0xffffff, M_SHOPWIN, .1f);
+#endif
       m.quadUV({x0 + .3f, 0, .03f}, {x0 + w - .3f, 0, .03f}, {x0 + w - .3f, sg, .03f}, {x0 + .3f, sg, .03f}, {u, 0, u + w - .6f, sg});
       m.st = S({.8f, .8f, .8f}, M_SIGN, .5f, .05f, 1);
       m.quadUV({x0 + .1f, sg, .2f}, {x0 + w - .1f, sg, .2f}, {x0 + w - .1f, st, .2f}, {x0 + .1f, st, .2f}, tFascia[k]);
@@ -13379,7 +13400,11 @@ struct Kit {
       rollGate(m, a, 0, b - a, gt - .3f, tGate, r.chance(.7f) ? r.i(8) : -1);
       return;
     }
+#if GTAMS
+    m.st = coffee ? S(0xffffff, M_SHOPWIN, .1f, 0, 1) : S(0xffffff, M_SHOPWIN, .1f);  // param 1: smoked pane
+#else
     m.st = S(0xffffff, M_SHOPWIN, .1f);
+#endif
     auto pane = [&](float p, float q, float y0, float z) { m.quadUV({p, y0, z}, {q, y0, z}, {q, gt, z}, {p, gt, z}, {u + p - a, y0, u + q - a, gt}); };
     // display glass on the face of the joinery, kickers below, header above
     if (dx - a > .2f) pane(a, dx, bh, .16f);
@@ -13418,6 +13443,14 @@ struct Kit {
       decal(m, {q, r.r(bh + .1f, 1.7f), .17f}, {.52f, 0, 0}, {0, .72f, 0}, tPosters[r.i(12)]);
     }
     if (strchr("rbyp", s.trade)) decal(m, {dx > c ? dx - .6f : dx + dw + .1f, 1.1f, .18f}, {.5f, 0, 0}, {0, .42f, 0}, tMenuBoard);
+#if GTAMS
+    // Every coffeeshop hangs the green COFFEE SHOP neon high in the header band, centred on the
+    // storefront — above the glass, so no mullion or door split can cross it.
+    if (coffee) {
+      float nw = std::min(1.5f, b - a - .4f);
+      if (nw > .5f) decal(m, {c - nw * .5f, gt + .02f, .225f}, {nw, 0, 0}, {0, .30f, 0}, tCoffeeNeon, .40f);
+    } else
+#endif
     if (r.chance(.45f)) {
       float q = dx > c ? a + .3f : b - 1.6f;
       decal(m, {q, 2.1f, .175f}, {1.2f, 0, 0}, {0, .46f, 0}, tNeon[s.trade == 'n' && strstr(s.name, "NAIL") ? 18 : neon[tr]], .30f);
@@ -77563,7 +77596,7 @@ struct SaveData {
   bool gone = false, asked = false, pinned = false;  // gone: the Vesper at the barricade has been taken; asked: Murray has rung about his cars
   bool music = true, shake = true, invert = false, mute = false;
   int kinds = 0;  // how many kinds of vehicle there were when it was written; 0 in files from before the Ittifaq
-  int gain = 2, sky = 0, view[2] = {}, quality = 2, tonemap = 0, mblur = 1;  // the options, which outlive a game. mute: car radios stay off; view: the cameras
+  int gain = 2, sky = 0, view[2] = {}, quality = 2, tonemap = 1, mblur = 1;  // the options, which outlive a game. mute: car radios stay off; view: the cameras
   bool begun() const { return jobs || secs >= 1; }
   // Every line of the file: written, read and compared through this one list, what matters most first.
   template <class V>
@@ -78580,7 +78613,7 @@ struct Front {
       ink.box(0, 0, W_, H, 0, C(Ink::NIGHT, .40f));
       ink.side(0, 0, W_ * .75f, H, C(Ink::NIGHT, .72f), C(Ink::NIGHT, 0));
     }
-    const float bx = 392, bw = std::min(W_ - bx - 44, 900.f), by = title ? (page == OPTIONS ? 176.f : 262.f) : 160.f,
+    const float bx = W_ < 760 ? 24 : 392, bw = std::min(W_ - bx - 44, 900.f), by = title ? (page == OPTIONS ? 176.f : 262.f) : 160.f,
                 bh = std::min(H - by - 74, page == OPTIONS ? 84 + OPT_N * 41 - 12.f
                                            : page == STATS ? 404.f
                                                            : 999.f);
@@ -78649,16 +78682,17 @@ struct Front {
     static const int I[OPT_N] = {IC_RADIO, IC_TAPE, IC_CHEV, IC_ARROW, IC_SUN, IC_RAIN, IC_WRENCH, IC_FLAME, IC_TAPE};
     ink.text(FN_STEN, 25, x + 28, y + 30, C(Ink::CAB), "HOW YOU LIKE IT");
     ink.checkRow(x + 22, y + 52, w - 44, 3.6f, .85f);
-    const float vw = 236, vx = x + w - vw - 30;
+    // Value column shrinks on narrow panels so it never sits on top of the labels.
+    const float vw = std::max(110.f, std::min(236.f, w - 250.f)), vx = x + w - vw - 30;
     valueX = vx + vw * .5f;
     for (int i = 0; i < OPT_N; i++) {
       float yy = y + 84 + i * 41;
       bool on = i == opt;
       if (on) ink.box(x + 18, yy - 18, w - 36, 36, 8, C(0x34313b));
       ink.icon(I[i], x + 46, yy, 21, C(on ? Ink::CAB : Ink::PAPER));
-      ink.text(FN_BODY, 19.5f, x + 74, yy, C(Ink::PAPER), N[i]);
+      ink.fit(FN_BODY, 19.5f, x + 74, yy, C(Ink::PAPER), N[i], vx - x - 84);
       ink.box(vx, yy - 14, vw, 28, 6, C(on ? Ink::CAB : 0x24222a));
-      ink.text(FN_CAPS, 16, vx + vw * .5f, yy + .5f, C(on ? Ink::NIGHT : Ink::PAPER), optValue(i), 0);
+      ink.fit(FN_CAPS, 16, vx + vw * .5f, yy + .5f, C(on ? Ink::NIGHT : Ink::PAPER), optValue(i), vw - 46, 0);
       for (float s : {-1.f, 1.f}) ink.icon(IC_CHEV, vx + vw * .5f + s * (vw * .5f - 15), yy, 11, C(on ? Ink::NIGHT : Ink::DUST), Ink::Fx(), s * PI / 2);
       spots.push_back({x + 18, yy - 20, w - 36, 40, 200 + i});
     }
