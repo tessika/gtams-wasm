@@ -70009,7 +70009,9 @@ struct Beacons {
         }
       }
       if (d < 160) {
-        b.X = mTrans(q.p + vec3{0, .035f, 0});
+        // Above the street overlays: asphalt ribbons sit at .040-.050, pavements .068, kerb strips .074.
+        // At .035 the ring was buried under them on the street and only visible on squares (cap .028).
+        b.X = mTrans(q.p + vec3{0, .1f, 0});
         b.st = S(q.col, M_GLOW, .5f, .55f + .25f * beat);
         const int N = d < 50 ? 32 : 16;
         float r0 = q.r, r1 = q.r + .09f + .02f * q.r;
