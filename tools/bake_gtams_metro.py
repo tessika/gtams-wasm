@@ -80,14 +80,6 @@ def earclip_ring(poly):
     return tris
 
 
-def hole_tris(hole):
-    """Triangulate a stairwell hole, walked CW so its triangles face the pit."""
-    pts = list(hole)
-    if A01.area(pts) > 0:
-        pts = list(reversed(pts))
-    return earclip_ring(pts)
-
-
 def dist_to_ring(p, poly):
     best = 1e18
     for i in range(len(poly)):
@@ -156,13 +148,13 @@ def fetch_stops():
 def main() -> None:
     osm = json.load(open(CACHE))
     # Masses already built on the ground: a hall under them needs no plaza.
-    built = []
+    built_polys = []
     if os.path.exists(os.path.join(ROOT, "src", "gtams", "base_data.inc")):
         src = open(os.path.join(ROOT, "src", "gtams", "base_data.inc")).read()
         for m in re.finditer(r"static const vec2 (GTAMS_MASS_\d+)\[\] = \{(.*?)\};", src, re.S):
             pts = [tuple(map(float, p)) for p in re.findall(r"\{(-?[\d.]+)f?,\s*(-?[\d.]+)f?\}", m.group(2))]
             if len(pts) >= 3:
-                built.append(pts)
+                built_polys.append(pts)
 
     metros = []
     for el in osm["elements"]:
@@ -221,16 +213,17 @@ def main() -> None:
             if not all(A01.point_in(p, pts) for p in quad):
                 quad = [(cx + (p[0] - cx) * 0.9, cz + (p[1] - cz) * 0.9) for p in quad]
             holes.append(quad)
-        # Skip halls that already carry buildings above ground: the northern
+        # Skip halls that already carry buildings above ground. The northern
         # Nieuwmarkt hall (Koningsstraat side) is roofed by the 1980s block,
         # only the southern hall is the open lot next to the square. Measure
-        # coverage by sampling a grid over the hall, not by counting vertices.
+        # the open fraction on a grid: neighbours clipping the bounding box do
+        # not count, blocks built on the hall do.
         xs = [p[0] for p in pts]
         zs = [p[1] for p in pts]
         gx0, gx1, gz0, gz1 = min(xs), max(xs), min(zs), max(zs)
         nx = max(2, int((gx1 - gx0) / 4) + 1)
         nz = max(2, int((gz1 - gz0) / 4) + 1)
-        inside_n = covered_n = 0
+        inside_n = open_n = 0
         for iz in range(nz):
             for ix in range(nx):
                 sx = gx0 + (gx1 - gx0) * ix / (nx - 1)
@@ -238,13 +231,18 @@ def main() -> None:
                 if not A01.point_in((sx, sz), pts):
                     continue
                 inside_n += 1
-                if any(A01.point_in((sx, sz), b) for b in built):
-                    covered_n += 1
-        frac = covered_n / inside_n if inside_n else 0
-        if frac >= 0.5:
-            print(f"  skip {el['id']} {tags.get('name','')}: {frac:.0%} of the hall is already built over")
+                if not any(A01.point_in((sx, sz), b) for b in built_polys):
+                    open_n += 1
+        open_frac = open_n / inside_n if inside_n else 0
+        print(f"  hall {el['id']} {tags.get('name','')}: {open_frac:.0%} open")
+        if open_frac < 0.4:
             continue
-        metros.append({"id": el["id"], "name": tags.get("name", ""), "pts": pts, "holes": holes})
+        metros.append({"id": el["id"], "name": tags.get("name", ""), "pts": pts, "holes": holes, "open": open_frac})
+    # One station at a time: judge the emptiest hall first, replicate later.
+    metros.sort(key=lambda m: -m["open"])
+    if len(metros) > 1:
+        print(f"  queueing {len(metros) - 1} more hall(s) for the next pass:", [m["id"] for m in metros[1:]])
+    metros = metros[:1]
 
     # Above-ground stops on covered streets (bus bays / tram platforms).
     stops = []
@@ -275,7 +273,7 @@ def main() -> None:
         f.write(
             "struct GtamsMetro {\n"
             "  const vec2 *p; int n; const int (*tri)[3]; int tn; float cx, cz;\n"
-            "  const vec2 *const *hole; int holeN; const int *(const *holeTri)[3]; const int *holeTn;\n"
+            "  const vec2 *const *hole; int holeN;\n"
             "};\n\n"
         )
         for i, m in enumerate(metros):
@@ -289,35 +287,29 @@ def main() -> None:
             f.write(f"static const int METRO_{i}_TRI_N = {len(tris)};\n")
             holes = m["holes"]
             for j, h in enumerate(holes):
-                ht = hole_tris(h)
                 f.write(f"// Stair opening {j}: OSM steps way inside the hall.\n")
                 f.write(fmt_pts(f"METRO_{i}_HOLE{j}", h) + "\n")
                 f.write(f"static const int METRO_{i}_HOLE{j}_N = {len(h)};\n")
-                f.write(fmt_tris(f"METRO_{i}_HOLE{j}_TRI", ht) + "\n")
-                f.write(f"static const int METRO_{i}_HOLE{j}_TRI_N = {len(ht)};\n")
             if holes:
                 f.write(
                     f"static const vec2 *const METRO_{i}_HOLE[] = {{ {', '.join(f'METRO_{i}_HOLE{j}' for j in range(len(holes)))} }};\n"
-                    f"static const int *(const METRO_{i}_HOLE_TRIS[])[3] = {{ {', '.join(f'METRO_{i}_HOLE{j}_TRI' for j in range(len(holes)))} }};\n"
-                    f"static const int METRO_{i}_HOLE_TNS[] = {{ {', '.join(f'METRO_{i}_HOLE{j}_TRI_N' for j in range(len(holes)))} }};\n"
                 )
             f.write(
                 f"static const GtamsMetro GTAMS_METRO_{i} = {{METRO_{i}, METRO_{i}_N, METRO_{i}_TRI, METRO_{i}_TRI_N, {cx:.1f}f, {cz:.1f}f, "
-                f"{f'METRO_{i}_HOLE' if holes else 'nullptr'}, {len(holes)}, "
-                f"{f'METRO_{i}_HOLE_TRIS' if holes else 'nullptr'}, {f'METRO_{i}_HOLE_TNS' if holes else 'nullptr'}}};\n\n"
+                f"{f'METRO_{i}_HOLE' if holes else 'nullptr'}, {len(holes)}}};\n\n"
             )
         f.write("static const GtamsMetro *GTAMS_METROS[] = {\n")
         for i in range(len(metros)):
             f.write(f"  &GTAMS_METRO_{i},\n")
         f.write("};\n")
         f.write(f"static const int GTAMS_METROS_N = {len(metros)};\n\n")
-        f.write("struct GtamsStop {\n  float x, z; int kind; const char *name;\n};\n")
+        f.write("struct GtamsBusStop {\n  float x, z; int kind; const char *name;\n};\n")
         f.write("// kind: 0 = bus bay (post + sign), 1 = tram platform (shelter + boards)\n")
-        f.write("static const GtamsStop GTAMS_STOPS[] = {\n")
+        f.write("static const GtamsBusStop GTAMS_BUSSTOPS[] = {\n")
         for s in stops:
             f.write(f"  {{{s['x']:.1f}f, {s['z']:.1f}f, {s['kind']}, \"{s['name']}\"}},\n")
         f.write("};\n")
-        f.write(f"static const int GTAMS_STOPS_N = {len(stops)};\n")
+        f.write(f"static const int GTAMS_BUSSTOPS_N = {len(stops)};\n")
 
     print(f"wrote {OUT}")
     print(f"metros {len(metros)} stops {len(stops)}")

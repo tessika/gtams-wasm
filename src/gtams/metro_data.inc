@@ -3,56 +3,10 @@
 // Underground halls that bake_gtams_base.py skips, plus above-ground stops.
 struct GtamsMetro {
   const vec2 *p; int n; const int (*tri)[3]; int tn; float cx, cz;
-  const vec2 *const *hole; int holeN; const int *(const *holeTri)[3]; const int *holeTn;
+  const vec2 *const *hole; int holeN;
 };
 
 static const vec2 METRO_0[] = {
-  {34.80f, 262.74f},
-  {36.48f, 282.34f},
-  {29.11f, 282.94f},
-  {29.03f, 281.95f},
-  {24.84f, 282.29f},
-  {15.54f, 279.53f},
-  {13.15f, 293.63f},
-  {-5.33f, 291.15f},
-  {-3.94f, 282.26f},
-  {-16.38f, 278.10f},
-  {-9.26f, 256.81f},
-  {-7.57f, 255.98f},
-  {-6.10f, 256.47f},
-  {-1.90f, 243.93f},
-  {3.76f, 246.55f},
-  {5.82f, 239.55f},
-  {24.21f, 244.38f},
-  {21.52f, 253.49f},
-  {34.31f, 252.45f},
-  {35.20f, 262.71f}
-};
-static const int METRO_0_N = 20;
-static const int METRO_0_TRI[][3] = {
-  {0, 1, 2},
-  {0, 2, 3},
-  {0, 3, 4},
-  {0, 4, 5},
-  {5, 6, 7},
-  {0, 5, 7},
-  {0, 7, 8},
-  {0, 8, 9},
-  {0, 9, 10},
-  {19, 0, 10},
-  {10, 11, 12},
-  {19, 10, 12},
-  {19, 12, 13},
-  {19, 13, 14},
-  {14, 15, 16},
-  {14, 16, 17},
-  {19, 14, 17},
-  {17, 18, 19}
-};
-static const int METRO_0_TRI_N = 18;
-static const GtamsMetro GTAMS_METRO_0 = {METRO_0, METRO_0_N, METRO_0_TRI, METRO_0_TRI_N, 12.9f, 266.5f, nullptr, 0, nullptr, nullptr};
-
-static const vec2 METRO_1[] = {
   {52.65f, 69.19f},
   {49.59f, 66.46f},
   {46.02f, 68.91f},
@@ -96,8 +50,8 @@ static const vec2 METRO_1[] = {
   {55.40f, 69.82f},
   {54.57f, 69.13f}
 };
-static const int METRO_1_N = 42;
-static const int METRO_1_TRI[][3] = {
+static const int METRO_0_N = 42;
+static const int METRO_0_TRI[][3] = {
   {41, 0, 1},
   {2, 3, 4},
   {4, 5, 6},
@@ -139,35 +93,28 @@ static const int METRO_1_TRI[][3] = {
   {38, 39, 40},
   {38, 40, 41}
 };
-static const int METRO_1_TRI_N = 40;
+static const int METRO_0_TRI_N = 40;
 // Stair opening 0: OSM steps way inside the hall.
-static const vec2 METRO_1_HOLE0[] = {
+static const vec2 METRO_0_HOLE0[] = {
   {31.07f, 66.75f},
   {32.24f, 71.28f},
   {24.39f, 73.29f},
   {23.23f, 68.76f}
 };
-static const int METRO_1_HOLE0_N = 4;
-static const int METRO_1_HOLE0_TRI[][3] = {
-
-};
-static const int METRO_1_HOLE0_TRI_N = 0;
-static const vec2 *const METRO_1_HOLE[] = { METRO_1_HOLE0 };
-static const int *(const METRO_1_HOLE_TRIS[])[3] = { METRO_1_HOLE0_TRI };
-static const int METRO_1_HOLE_TNS[] = { METRO_1_HOLE0_TRI_N };
-static const GtamsMetro GTAMS_METRO_1 = {METRO_1, METRO_1_N, METRO_1_TRI, METRO_1_TRI_N, 62.7f, 64.1f, METRO_1_HOLE, 1, METRO_1_HOLE_TRIS, METRO_1_HOLE_TNS};
+static const int METRO_0_HOLE0_N = 4;
+static const vec2 *const METRO_0_HOLE[] = { METRO_0_HOLE0 };
+static const GtamsMetro GTAMS_METRO_0 = {METRO_0, METRO_0_N, METRO_0_TRI, METRO_0_TRI_N, 62.7f, 64.1f, METRO_0_HOLE, 1};
 
 static const GtamsMetro *GTAMS_METROS[] = {
   &GTAMS_METRO_0,
-  &GTAMS_METRO_1,
 };
-static const int GTAMS_METROS_N = 2;
+static const int GTAMS_METROS_N = 1;
 
-struct GtamsStop {
+struct GtamsBusStop {
   float x, z; int kind; const char *name;
 };
 // kind: 0 = bus bay (post + sign), 1 = tram platform (shelter + boards)
-static const GtamsStop GTAMS_STOPS[] = {
+static const GtamsBusStop GTAMS_BUSSTOPS[] = {
   {281.0f, -197.2f, 0, "Prins Hendrikkade"},
 };
-static const int GTAMS_STOPS_N = 1;
+static const int GTAMS_BUSSTOPS_N = 1;
