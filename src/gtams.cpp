@@ -47503,7 +47503,7 @@ struct Ears {
     const float slow = rp ? clampf(powf(rate, .62f), .34f, 1) : 1, cold = paused ? 0.f : 1.f;
     o.slow = slow;
     o.tape = rp ? .72f : paused ? .5f : 1;
-    o.master = away ? 0 : paused ? .36f : .85f;
+    o.master = away || paused ? 0.f : .85f;  // paused: everything stops, game audio included
     const bool own = (s.mode == PM_CAR || s.mode == PM_BIKE) && s.veh >= 0 && s.veh_[s.veh].kind >= 0, brd = s.mode == PM_BOARD;
     const float sp = len(s.vel);
 
@@ -79014,6 +79014,10 @@ void Saves::options() const {
   hud.seeded = false;
 }
 void Saves::anew() {
+  // A new game is a full reset: fresh state, player back at the start. Without the apply below the
+  // old world (progress, cars, wanted level, score, hero where he stood) carried straight over.
+  SaveData fresh;
+  apply(fresh);
   if (front.startHour == held.hour) front.startHour = SaveData().hour;
   start(false);
 }
