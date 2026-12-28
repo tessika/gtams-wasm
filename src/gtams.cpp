@@ -78696,18 +78696,12 @@ struct Front {
                                            : page == STATS ? 404.f
                                                            : 999.f);
     if (title) {
-      float z = std::min(142.f, W_ * .105f);
+      float z = std::min(162.f, W_ * .125f);  // a touch bigger now that the subtitle below it is gone
       if (page == HOME) {
         logo(66, 152, z, t * .8f);
-        Hud::Fx f = Hud::ol(2);
-        f.track = .06f;
-        {  // same tilt and pivot as the logo above it
-          Ink::Turn q(ink, 66, 152, -.045f);
-          ink.text(FN_CAPS, 28.5f, 70, 152 + z * .60f + 28, C(Ink::PAPER, smooth(.9f, 1.3f, t)), GTAMS ? "VIBECITY MOKUM" : "MIDTOWN MANHATTAN.  ANY SET OF WHEELS.", -1, f);
-        }
       } else
         logo(66, 104, z * .72f, 9);
-      column(74, page == HOME ? 356 : 300, 1);
+      column(74, page == HOME ? 300 : 300, 1);
     } else {
       header(page == HOME ? "PAUSED" : page == KEYS ? "CONTROLS" : page == STATS ? "STATS" : "OPTIONS", 66, 88);
       column(74, 200, 1);
