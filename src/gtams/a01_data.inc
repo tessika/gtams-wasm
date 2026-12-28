@@ -6,8 +6,8 @@ static const float GTAMS_WAAG_EAVE = 11.011f;
 static const float GTAMS_WAAG_NOK = 20.710f;
 static const float GTAMS_WAAG_PEAK = 23.769f;
 static const vec2 GTAMS_WAAG_SPIRE = {-2.713f, -6.841f};
-static const vec3 GTAMS_SPAWN = {0.000f, 0.f, 28.000f};
-static const float GTAMS_SPAWN_YAW = -1.57079633f;  // yaw 0 faces east; -pi/2 looks north at the Waag
+static const vec3 GTAMS_SPAWN = {23.583f, 0.f, 63.571f};
+static const float GTAMS_SPAWN_YAW = -2.41540122f;  // yaw 0 faces east; looks along the plaza at the ROADIE RUN beacon
 
 static const vec2 GTAMS_WAAG[] = {
     {4.195f, -8.692f},

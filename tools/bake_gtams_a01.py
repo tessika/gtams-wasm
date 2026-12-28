@@ -403,7 +403,7 @@ def main() -> None:
         h_nok = 20.71
     towers, _ = tower_centres(waag, bag_pts)
     peak = max(bag_pts, key=lambda p: p[2])
-    spawn = (0.0, 28.0)
+    spawn = (23.583, 63.571)  # by the Nieuwmarkt metro entrance, facing the ROADIE RUN beacon (-6, 22)
     if not point_in(spawn, square) or point_in(spawn, waag):
         spawn = (0.0, 24.0)
 
@@ -417,7 +417,7 @@ def main() -> None:
         f.write(f"static const float GTAMS_WAAG_PEAK = {h_building:.3f}f;\n")
         f.write(f"static const vec2 GTAMS_WAAG_SPIRE = {{{peak[0]:.3f}f, {peak[1]:.3f}f}};\n")
         f.write(f"static const vec3 GTAMS_SPAWN = {{{spawn[0]:.3f}f, 0.f, {spawn[1]:.3f}f}};\n")
-        f.write("static const float GTAMS_SPAWN_YAW = -1.57079633f;  // yaw 0 faces east; -pi/2 looks north at the Waag\n\n")
+        f.write(f"static const float GTAMS_SPAWN_YAW = {-2.41540122:.8f}f;  // yaw 0 faces east; looks along the plaza at the ROADIE RUN beacon\n\n")
         f.write(fmt_poly("GTAMS_WAAG", waag) + "\n\n")
         f.write(fmt_tris("GTAMS_WAAG_TRI", earclip(waag)) + "\n\n")
         f.write(fmt_poly("GTAMS_SQUARE", square) + "\n\n")

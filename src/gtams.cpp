@@ -77716,6 +77716,7 @@ struct SaveData {
   int gain = 2, sky = 0, view[2] = {}, quality = 2, tonemap = 1, mblur = 1;  // the options, which outlive a game. mute: car radios stay off; view: the cameras
   float rep = 100;  // roadie reputation, 0..100: what the shops think of him. Fewer calls and worse pay when it is low; rebuilt on clean runs and get-aways
   int runs = 0;     // roadie deliveries done; the pay creeps up with them
+  float pos[3] = {};  // where he stood when the game was last saved: x, z, yaw. CONTINUE puts him back here
   bool begun() const { return jobs || secs >= 1; }
   // Every line of the file: written, read and compared through this one list, what matters most first.
   template <class V>
@@ -77769,6 +77770,7 @@ struct SaveData {
     v.row("camera", view, 2, 0, 3);
     v.num("rep", rep, 0, 100);
     v.num("runs", runs, 0, 999999);
+    v.row("pos", pos, 3, -9999, 9999);
   }
   // What fits by itself but not together.
   void mend() {
@@ -79120,6 +79122,9 @@ SaveData Saves::take() const {
   d.pinned = gDash.pinOn;
   d.pin[0] = gDash.pin.x;
   d.pin[1] = gDash.pin.z;
+  d.pos[0] = hero.p.x;  // where he stands when the game is saved; CONTINUE puts him back here
+  d.pos[1] = hero.p.z;
+  d.pos[2] = hero.yaw;
   d.mend();
   return d;
 }
@@ -79230,10 +79235,16 @@ void Saves::apply(const SaveData &d) {
   hud.weapWas = d.weapon;
   hud.starsWas = 0;
   hud.seeded = false;
-  const vec3 p = SAFE.p + yawDir(SAFE.yaw) * 2.6f;
+  // CONTINUE resumes from where he stood when the game was last saved, to the metre; a saved
+  // position of 0,0 means no position was stored (a fresh game) and he wakes at the safehouse,
+  // a couple of steps clear of its door.
+  const bool havePos = d.pos[0] != 0 || d.pos[1] != 0;
+  const vec3 sp = havePos ? vec3{d.pos[0], 0, d.pos[1]} : SAFE.p + yawDir(SAFE.yaw) * 2.6f;
+  const float sy = havePos ? d.pos[2] : SAFE.yaw;
+  const vec3 p = sp;
   W.stream(p, {0, 0, 0}, true, 55.f);
   player.fadeT = 0;
-  player.toFoot(Player::freeNear(onLand(p), p.y + .5f), GTAMS ? GTAMS_SPAWN_YAW : 0);
+  player.toFoot(Player::freeNear(onLand(p), p.y + .5f), sy);
 #if !GTAMS
   player.board = true;
 #endif
@@ -80363,6 +80374,14 @@ EMSCRIPTEN_KEEPALIVE void wasm_dev_hour(float h) {
   if (!WasmApp::ready) return;
   gEnv.hour = fmodf(h, 24.f);
   gEnv.rate = 0;  // hold the hour still while judging
+}
+// Dev probe only: hand back where the hero stands right now, so a chosen starting
+// pose can be read out of the browser and baked into GTAMS_SPAWN.
+EMSCRIPTEN_KEEPALIVE void wasm_dev_pose(float *out) {
+  if (!WasmApp::ready || !out) return;
+  out[0] = hero.p.x;
+  out[1] = hero.p.z;
+  out[2] = hero.yaw;
 }
 EMSCRIPTEN_KEEPALIVE void wasm_spawn_ride(int preset) {
   if (!WasmApp::ready) return;
