@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Bake GTAMS green spaces (G-01): every park, garden, grass and playground polygon
+OSM records inside the live map bounds gets a surface the engine draws.
+
+The gap audit found 32 green polygons in the live map and zero rendered. This pass
+fixes that without touching building masses:
+
+  - parks / gardens / grass  -> M_GRASS cap at y = 0.035
+  - playgrounds              -> sand cap, trees around the rim, a slide mound with
+                                collision, benches and racks inside
+  - sports pitches           -> playing-surface cap by OSM surface tag:
+                                asphalt -> court tone, paving_stones -> gravel,
+                                grass/no surface -> a lighter mown green
+  - basketball pitch         -> painted key markings baked in as white quads
+
+Everything is a flat cap above the ground plane; no roads are blocked, no collision
+is added except the slide mound. Trees, benches and racks are placed by the kit with
+the deterministic Rng so rebuilds do not jitter.
+
+Sources:
+  - data/gtams/greens_osm.json (Overpass: leisure/landuse/natural in live bounds)
+  - data/gtams/live_map_osm.json (leisure=pitch polygons, same bounds)
+  - Waag origin and projection identical to tools/bake_gtams_a01.py
+
+Output: src/gtams/greens_data.inc
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+import re
+from importlib.machinery import SourceFileLoader
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+OUT = os.path.join(ROOT, "src", "gtams", "greens_data.inc")
+GREENS = os.path.join(ROOT, "data", "gtams", "greens_osm.json")
+LIVE = os.path.join(ROOT, "data", "gtams", "live_map_osm.json")
+A01 = SourceFileLoader("bake_gtams_a01", os.path.join(ROOT, "tools", "bake_gtams_a01.py")).load_module()
+
+LAT0 = 52.37273788629033
+LON0 = 4.900350012096773
+MLAT = 111132.92 - 559.82 * math.cos(2 * math.radians(LAT0))
+MLON = 111412.84 * math.cos(math.radians(LAT0)) - 93.5 * math.cos(3 * math.radians(LAT0))
+
+MAP_X0, MAP_X1, MAP_Z0, MAP_Z1 = -560.0, 320.0, -800.0, 360.0
+
+
+def xz(lat, lon):
+    return ((lon - LON0) * MLON, -(lat - LAT0) * MLAT)
+
+
+def ring(e):
+    pts = [xz(p["lat"], p["lon"]) for p in e["geometry"]]
+    pts = A01.clean(pts)
+    if pts and math.dist(pts[0], pts[-1]) < 0.3:
+        pts.pop()
+    return pts
+
+
+def centroid(pts):
+    return sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+
+
+def bbox(pts):
+    xs = [p[0] for p in pts]
+    zs = [p[1] for p in pts]
+    return min(xs), min(zs), max(xs), max(zs)
+
+
+def bbox_overlap(a, b, pad=0.0):
+    return not (a[2] + pad < b[0] or b[2] + pad < a[0] or a[3] + pad < b[1] or b[3] + pad < a[1])
+
+
+def load_mass_rings():
+    """Every baked building mass ring, so greens that sit fully inside a building
+    footprint (inner gardens already implied by walls) stay out."""
+    rings = []
+    src_dir = os.path.join(ROOT, "src", "gtams")
+    for fn in sorted(os.listdir(src_dir)):
+        if not fn.endswith("_data.inc"):
+            continue
+        src = open(os.path.join(src_dir, fn), encoding="utf-8").read()
+        for m in re.finditer(r"static const vec2 (\w*MASS\w*)\[\] = \{(.*?)\};", src, re.S):
+            pts = [(float(a), float(b)) for a, b in re.findall(r"\{(-?[\d.]+)f?,\s*(-?[\d.]+)f?\}", m.group(2))]
+            if len(pts) >= 3:
+                rings.append((fn, m.group(1), pts, bbox(pts)))
+    return rings
+
+
+def main():
+    greens = json.load(open(GREENS))
+    live = json.load(open(LIVE))
+    mass_rings = load_mass_rings()
+
+    # kind -> surface id used by the kit. 0 grass, 1 sand (playground),
+    # 2 court (asphalt pitch), 3 gravel (paving pitch), 4 pitch grass.
+    out = []
+    skipped = []
+    seen = set()
+    ux0 = ux1 = uz0 = uz1 = 0.0
+
+    def consider(e, kind, surface, name):
+        pts = ring(e)
+        if len(pts) < 3:
+            skipped.append((e["id"], "thin", name))
+            return
+        area = abs(A01.area(pts))
+        if area < 4.0:
+            skipped.append((e["id"], "tiny", f"{name} {area:.1f}m2"))
+            return
+        cx, cz = centroid(pts)
+        if not (MAP_X0 <= cx <= MAP_X1 and MAP_Z0 <= cz <= MAP_Z1):
+            skipped.append((e["id"], "outside", name))
+            return
+        bb = bbox(pts)
+        # A green fully inside a baked building footprint is a courtyard the
+        # mass already covers; leave it out. Overlapping (partly outside) stays.
+        under = any(
+            bbox_overlap(bb, mr[3], -0.5) and all(A01.point_in(p, mr[2]) for p in pts)
+            for mr in mass_rings
+        )
+        if under:
+            skipped.append((e["id"], "under-mass", name))
+            return
+        key = (round(cx, 1), round(cz, 1), kind)
+        if key in seen:
+            skipped.append((e["id"], "dup", name))
+            return
+        seen.add(key)
+        tris = A01.earclip(pts)
+        if len(tris) < 1:
+            skipped.append((e["id"], "earclip", name))
+            return
+        # Normalise winding: CCW (+) so the cap triangles face up like GTAMS_SQUARE.
+        if A01.area(pts) < 0:
+            pts = list(reversed(pts))
+            n = len(pts)
+            tris = [(n - 1 - a, n - 1 - c, n - 1 - b) for a, b, c in tris]
+        out.append({"id": e["id"], "pts": pts, "tris": tris, "cx": cx, "cz": cz, "area": area, "kind": surface, "name": name})
+
+    for e in greens["elements"]:
+        if e.get("type") != "way":
+            continue
+        t = e.get("tags") or {}
+        kind = t.get("leisure") or t.get("landuse") or t.get("natural")
+        name = (t.get("name") or "").replace('"', "'")
+        if kind in ("park", "garden", "grass"):
+            consider(e, kind, 0, name or kind)
+        elif kind == "playground":
+            consider(e, "playground", 1, name or "playground")
+        elif kind in ("recreation_ground", "pitch"):
+            consider(e, kind, 4, name or kind)
+        # residential/retail/commercial landuse are block fills, not greenery.
+
+    for e in live["elements"]:
+        if e.get("type") != "way":
+            continue
+        t = e.get("tags") or {}
+        if t.get("leisure") != "pitch":
+            continue
+        surf = t.get("surface")
+        surface = 2 if surf == "asphalt" else 3 if surf in ("paving_stones", "artificial_turf") else 4
+        consider(e, "pitch", surface, (t.get("sport") or "pitch") + (" " + surf if surf else ""))
+
+    out.sort(key=lambda g: (g["cz"], g["cx"]))
+
+    ux0 = min(bbox(g["pts"])[0] for g in out)
+    uz0 = min(bbox(g["pts"])[1] for g in out)
+    ux1 = max(bbox(g["pts"])[2] for g in out)
+    uz1 = max(bbox(g["pts"])[3] for g in out)
+
+    # ---- court markings for the asphalt basketball pitch (way 863586635) ----
+    marks = []
+    for g in out:
+        if g["kind"] != 2:
+            continue
+        x0, z0, x1, z1 = bbox(g["pts"])
+        if x1 - x0 > z1 - z0:  # assume long axis east-west
+            marks.append((g["id"], "box", x0 + 1.5, (z0 + z1) / 2 - 2.4, x0 + 5.7, (z0 + z1) / 2 + 2.4))
+            marks.append((g["id"], "box", x1 - 5.7, (z0 + z1) / 2 - 2.4, x1 - 1.5, (z0 + z1) / 2 + 2.4))
+            marks.append((g["id"], "box", (x0 + x1) / 2 - 0.1, z0 + 1.2, (x0 + x1) / 2 + 0.1, z1 - 1.2))
+        else:
+            marks.append((g["id"], "box", (x0 + x1) / 2 - 2.4, z0 + 1.5, (x0 + x1) / 2 + 2.4, z0 + 5.7))
+            marks.append((g["id"], "box", (x0 + x1) / 2 - 2.4, z1 - 5.7, (x0 + x1) / 2 + 2.4, z1 - 1.5))
+            marks.append((g["id"], "box", x0 + 1.2, (z0 + z1) / 2 - 0.1, x1 - 1.2, (z0 + z1) / 2 + 0.1))
+
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write("// Generated by tools/bake_gtams_greens.py. Do not edit by hand.\n")
+        f.write("// G-01: green spaces over the live map - parks, gardens, grass, playgrounds,\n")
+        f.write("// pitches. kind: 0 grass, 1 playground sand, 2 asphalt court, 3 gravel pitch,\n")
+        f.write("// 4 mown pitch. Flat caps only; the kit dresses them with trees and benches.\n\n")
+        f.write(f"static const float GREENS_X0 = {ux0:.1f}f, GREENS_X1 = {ux1:.1f}f;\n")
+        f.write(f"static const float GREENS_Z0 = {uz0:.1f}f, GREENS_Z1 = {uz1:.1f}f;\n\n")
+        for i, g in enumerate(out):
+            f.write(f"static const vec2 GREENS_{i}[] = {{\n")
+            for x, z in g["pts"]:
+                f.write(f"    {{{x:.3f}f, {z:.3f}f}},\n")
+            f.write("};\n")
+            body = ",\n".join(f"    {{{a}, {b}, {c}}}" for a, b, c in g["tris"])
+            f.write(f"static const int GREENS_{i}_TRI[][3] = {{\n{body}\n}};\n")
+            f.write(f"static const int GREENS_{i}_TRI_N = {len(g['tris'])};\n\n")
+        f.write("static const GtamsMass GREENS[] = {\n")
+        for i, g in enumerate(out):
+            f.write(
+                f"    {{GREENS_{i}, {len(g['pts'])}, GREENS_{i}_TRI, GREENS_{i}_TRI_N, 0.f, "
+                f"{g['cx']:.3f}f, {g['cz']:.3f}f, {g['id'] % 97}, {g['kind']}}},\n"
+            )
+        f.write("};\n")
+        f.write(f"static const int GREENS_N = {len(out)};\n\n")
+        if marks:
+            f.write("static const vec2 GREENS_MARK[] = {\n")
+            for _, _, xa, za, xb, zb in marks:
+                f.write(f"    {{{xa:.2f}f, {za:.2f}f}}, {{{xb:.2f}f, {zb:.2f}f}},\n")
+            f.write("};\n")
+            f.write(f"static const int GREENS_MARK_N = {len(marks) * 2};\n")
+        else:
+            f.write("static const int GREENS_MARK_N = 0;\n")
+
+    print(f"wrote {OUT}: {len(out)} greens")
+    from collections import Counter
+    print(" by kind:", dict(Counter(g["kind"] for g in out)))
+    for s in skipped:
+        print(" skipped:", s)
+    big = sorted(out, key=lambda g: -g["area"])[:8]
+    for g in big:
+        print(f"  {g['id']:>11} kind={g['kind']} area={g['area']:7.1f}m2 at ({g['cx']:.0f},{g['cz']:.0f}) {g['name']}")
+
+
+if __name__ == "__main__":
+    main()

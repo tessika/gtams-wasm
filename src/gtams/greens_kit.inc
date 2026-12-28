@@ -1,0 +1,193 @@
+// ---- GTAMS G-01: green spaces over the live map ----
+// Parks, gardens, grass, playgrounds and sports pitches baked from OSM by
+// tools/bake_gtams_greens.py. Every green is a flat cap above the ground plane;
+// collision is emitted only for the slide mound on the big playground, so the
+// lawns stay walkable and no route is ever blocked. Trees, benches and racks are
+// placed deterministically from the ring index, so rebuilds do not jitter.
+void gtamsGreens(float x0, float x1, float z0, float z1, bool fine) {
+  for (int i = 0; i < GREENS_N; i++) {
+    const GtamsMass &g = GREENS[i];
+    const bool owner = g.cx >= x0 && g.cx < x1 && g.cz >= z0 && g.cz < z1;
+    if (!owner && !gtamsHitsTile(g.p, g.n, x0, x1, z0, z1)) continue;
+    const int kind = g.stage;  // 0 grass, 1 playground sand, 2 asphalt court, 3 gravel pitch, 4 mown pitch
+    Finish top;
+    if (kind == 1)
+      top = S(0xc9b183, M_PLAIN, .95f, 0, .8f);  // sand
+    else if (kind == 2)
+      top = S(0x3e4a52, M_ASPHALT, .9f);  // court
+    else if (kind == 3)
+      top = S(0x9a8d74, M_PLAIN, .95f, 0, .9f);  // gravel pitch
+    else if (kind == 4)
+      top = S(0x5a6a34, M_GRASS, .95f);  // mown pitch
+    else
+      top = S((i & 1) ? 0x4c5e2c : 0x55682e, M_GRASS, .95f);
+    gtamsCap(g.p, g.tri, g.tn, .035f, top);
+    if (!fine) continue;
+
+    // Court markings: painted pairs around the asphalt basketball court.
+    if (kind == 2 && GREENS_MARK_N >= 2) {
+      MB paint = mb();
+      paint.st = S(0xe8e4d8, M_PLAIN, .7f);
+      for (int k = 0; k + 1 < GREENS_MARK_N; k += 2) {
+        vec2 a = GREENS_MARK[k], b = GREENS_MARK[k + 1];
+        paint.quad({a.x, .045f, a.y}, {b.x, .045f, a.y}, {b.x, .045f, b.y}, {a.x, .045f, b.y});
+      }
+    }
+
+    const float area = std::fabs(gtamsArea(g.p, g.n));
+    if (area < 25.f) continue;  // tiny strips stay plain grass
+    vec2 cen{g.cx, g.cz};
+    int trees = 0, seats = 0, pots = 0;
+    const int treeWant = kind == 1 ? 4 : (int)std::min(8.f, area / 130.f);
+    const int seatWant = (kind == 0 || kind == 1) ? (int)std::min(3.f, area / 220.f) : 0;
+    // Walk the rim, step inward, and drop props where the ground is clear.
+    auto rim = [&](float inset) {
+      for (int e = 0; e < g.n; e++) {
+        vec2 a = g.p[e], b = g.p[(e + 1) % g.n], d = b - a;
+        float L = len(d);
+        if (L < 2.2f) continue;
+        vec2 t = d * (1.f / L), n0{-t.y, t.x};
+        vec2 mid = (a + b) * .5f;
+        vec2 toC = cen - mid;
+        vec2 nrm = dot(n0, toC) >= 0 ? n0 : n0 * -1.f;
+        int steps = std::max(1, (int)(L / 3.4f));
+        for (int s = 1; s <= steps; s++) {
+          vec2 q = a + d * ((float)s / (steps + 1)) + nrm * inset;
+          if (!gtamsPointIn(q.x, q.y, g.p, g.n)) continue;
+          if (gtamsInWater(q.x, q.y) || gtamsOnBridge(q.x, q.y)) continue;
+          if (trees < treeWant) {
+            float px = q.x, pz = q.y;
+            if (gtamsAside(&px, &pz, .55f)) {
+              prop(PR_TREE_A + ((i + e) % 3), {px, .04f, pz}, (float)((i * 7 + e) % 6));
+              trees++;
+              continue;
+            }
+          }
+          if (seats < seatWant && ((i + e) & 1) == 0) {
+            float px = q.x, pz = q.y;
+            if (gtamsAside(&px, &pz, .5f)) {
+              prop(PR_BENCH, {px, .04f, pz}, atan2f(nrm.x, -nrm.y));
+              seats++;
+              continue;
+            }
+          }
+          if (pots < 3 && ((i + e) & 3) == 1) {
+            float px = q.x, pz = q.y;
+            if (gtamsAside(&px, &pz, .5f)) {
+              prop(PR_PLANTER, {px, .04f, pz}, 0);
+              pots++;
+            }
+          }
+        }
+      }
+    };
+    rim(2.0f);
+    rim(4.2f);
+
+    // Playgrounds get real equipment, the way an Amsterdam speeltuin looks: a
+    // wooden climbing tower with a slide, a swing frame, a roundabout, plus a
+    // bench pair and a bike rack. Everything is placed inside the ring with a
+    // clearance test so nothing intersects the rim trees.
+    if (kind == 1) {
+      // Local frame: u along the widest ring axis, v across it, origin at centroid.
+      float x0r = 1e9f, z0r = 1e9f, x1r = -1e9f, z1r = -1e9f;
+      for (int e = 0; e < g.n; e++) {
+        x0r = std::min(x0r, g.p[e].x);
+        x1r = std::max(x1r, g.p[e].x);
+        z0r = std::min(z0r, g.p[e].y);
+        z1r = std::max(z1r, g.p[e].y);
+      }
+      const float hw = (x1r - x0r) * .5f, hh = (z1r - z0r) * .5f;
+      const bool wide = hw >= hh;
+      // inField keeps a point at least m inside the bounding ring (conservative).
+      auto inField = [&](float u, float v, float m) {
+        float a = wide ? hw - m : hw + m, b = wide ? hh + m : hh - m;
+        return fabsf(u) <= a && fabsf(v) <= b;
+      };
+      auto at = [&](float u, float v) { return vec2{g.cx + (wide ? u : v), g.cz + (wide ? v : u)}; };
+      // Tower + slide at the west end, swings along the north edge, roundabout east.
+      const float tu = wide ? -hw * .45f : 0, tv = wide ? 0 : -hh * .45f;
+      vec2 T = at(tu, tv);
+      MB wood = mb();
+      wood.st = S(0x8a6242, M_WOOD, .85f);
+      const float legH = 2.3f;
+      for (float du : {-1.1f, 1.1f})
+        for (float dv : {-1.1f, 1.1f}) {
+          vec2 q = at(tu + du, tv + dv);
+          wood.cyl({q.x, .03f, q.y}, {q.x, legH, q.y}, .09f, .09f, 8);
+        }
+      // Platform and pyramid roof.
+      vec2 pc = at(tu, tv);
+      wood.bbox({pc.x - 1.25f, legH - .1f, pc.y - 1.25f}, {pc.x + 1.25f, legH + .06f, pc.y + 1.25f});
+      wood.cyl({pc.x, legH + .06f, pc.y}, {pc.x, legH + 1.15f, pc.y}, 1.5f, .05f, 4);
+      // Slide: chute from the platform down to the sand, facing east (or south).
+      MB slide = mb();
+      slide.st = S(0xc2b280, M_METAL, .4f, 0, .5f);
+      vec2 d = wide ? vec2{1, 0} : vec2{0, 1};
+      vec2 nrm{-d.y, d.x};
+      vec2 a0 = at(tu + (wide ? 1.2f : 0), tv + (wide ? 0 : 1.2f));
+      vec2 a1 = at(tu + (wide ? 4.6f : 0), tv + (wide ? 0 : 4.6f));
+      float wHalf = .45f;
+      slide.quad({a0.x + nrm.x * wHalf, legH - .15f, a0.y + nrm.y * wHalf}, {a1.x + nrm.x * wHalf, .1f, a1.y + nrm.y * wHalf},
+                 {a1.x - nrm.x * wHalf, .1f, a1.y - nrm.y * wHalf}, {a0.x - nrm.x * wHalf, legH - .15f, a0.y - nrm.y * wHalf});
+      MB leg = mb();
+      leg.st = S(0x6a6f72, M_METAL, .5f);
+      vec2 mid = at(tu + (wide ? 4.3f : 0), tv + (wide ? 0 : 4.3f));
+      leg.cyl({mid.x, .03f, mid.y}, {mid.x, .8f, mid.y}, .06f, .06f, 6);
+      // Tower collision: solid box so players climb the structure, not drive through.
+      solidBox({pc.x - 1.2f, 0, pc.y - 1.2f}, {pc.x + 1.2f, legH + .05f, pc.y + 1.2f}, SF_WOOD);
+
+      // Swing frame: two A-frames and a crossbar, seats hanging, ~7 m east of the tower.
+      float su = wide ? -hw * .45f + 7.5f : 0, sv = wide ? 0 : -hh * .35f;
+      if (inField(su + 1.6f, sv, 1.2f) && inField(su - 1.6f, sv, 1.2f)) {
+        vec2 s0 = at(su - 1.6f, sv), s1 = at(su + 1.6f, sv);
+        MB frame = mb();
+        frame.st = S(0x3f6e4e, M_METAL, .45f, 0, .3f);
+        float barH = 2.1f;
+        for (vec2 q : {s0, s1}) frame.cyl({q.x, .03f, q.y}, {q.x, barH, q.y}, .06f, .06f, 8);
+        frame.cyl({s0.x, barH, s0.y}, {s1.x, barH, s1.y}, .05f, .05f, 8);
+        MB seat = mb();
+        seat.st = S(0x2a2c30, M_PLAIN, .7f);
+        for (float t : {-0.55f, 0.55f}) {
+          vec2 top = at(su + t, sv);
+          seat.cyl({top.x, barH - .05f, top.y}, {top.x, .75f, top.y}, .012f, .012f, 4);
+          seat.bbox({top.x - .18f, .55f, top.y - .12f}, {top.x + .18f, .62f, top.y + .12f});
+        }
+        solidBox({s0.x - .2f, 0, s0.y - .2f}, {s1.x + .2f, barH, s1.y + .2f}, SF_METAL);
+      }
+
+      // Roundabout: low pole with four arms and seats, placed on the free side.
+      float ru = wide ? hw * .45f : 0, rv = wide ? 0 : hh * .45f;
+      if (inField(ru, rv, 2.f)) {
+        vec2 R = at(ru, rv);
+        MB pole = mb();
+        pole.st = S(0xb03a2e, M_METAL, .45f, 0, .2f);
+        pole.cyl({R.x, .03f, R.y}, {R.x, .5f, R.y}, .14f, .1f, 10);
+        for (int k2 = 0; k2 < 4; k2++) {
+          float ang = TAU * k2 / 4 + .4f;
+          vec2 e{R.x + cosf(ang) * 1.3f, R.y + sinf(ang) * 1.3f};
+          pole.cyl({R.x, .42f, R.y}, {e.x, .34f, e.y}, .045f, .045f, 6);
+          pole.cyl({e.x, .34f, e.y}, {e.x, .12f, e.y}, .03f, .03f, 6);
+        }
+        solidPoly({{R.x - .3f, R.y - .3f}, {R.x + .3f, R.y - .3f}, {R.x + .3f, R.y + .3f}, {R.x - .3f, R.y + .3f}}, .03f, .55f, SF_METAL);
+      }
+
+      if (area > 100) {
+        vec2 rk = at(wide ? -hw * .7f : -hh * .5f, wide ? hh * .55f : -hw * .7f);
+        if (gtamsPointIn(rk.x, rk.y, g.p, g.n)) prop(PR_BIKERACK, {rk.x, .04f, rk.y}, .4f);
+        vec2 b1 = at(wide ? hw * .6f : hh * .55f, wide ? -hh * .5f : hw * .6f);
+        if (gtamsPointIn(b1.x, b1.y, g.p, g.n)) prop(PR_BENCH, {b1.x, .04f, b1.y}, atan2f(-(b1.x - g.cx), b1.y - g.cz) + PI);
+        vec2 b2 = at(wide ? hw * .1f : -hh * .6f, wide ? hh * .62f : hw * .15f);
+        if (gtamsPointIn(b2.x, b2.y, g.p, g.n)) prop(PR_BENCH, {b2.x, .04f, b2.y}, atan2f(-(b2.x - g.cx), b2.y - g.cz) + PI);
+      }
+    }
+  }
+}
+void gtamsGreensNear(float x0, float x1, float z0, float z1) {
+  if (x1 < GREENS_X0 || x0 > GREENS_X1 || z1 < GREENS_Z0 || z0 > GREENS_Z1) return;
+  gtamsGreens(x0, x1, z0, z1, true);
+}
+void gtamsGreensFar(float x0, float x1, float z0, float z1) {
+  if (x1 < GREENS_X0 || x0 > GREENS_X1 || z1 < GREENS_Z0 || z0 > GREENS_Z1) return;
+  gtamsGreens(x0, x1, z0, z1, false);
+}

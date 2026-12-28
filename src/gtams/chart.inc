@@ -66,6 +66,7 @@ static void gtamsChartBuild(Chart &c) {
   auto C = [](unsigned h, float a = 1) { return Ink::C(h, a); };
   const vec4 land = C(0x6a6258), mass = C(0x3a342e), plaza = C(0x8d8478), walk = C(0x8d5346);
   const vec4 bike = C(0xc4161c), klinker = C(0x8e4638), asphalt = C(0x2c2e32), canal = C(0x1d4c58), deck = C(0xc8bba2);
+  const vec4 green = C(0x44562c), sand = C(0xb09a6e), court = C(0x39434a);
 
   c.rect(MAP_X0 - 40, MAP_Z0 - 40, MAP_X1 + 40, MAP_Z1 + 40, land);
   c.cut({(MAP_X0 + MAP_X1) * .5f, (MAP_Z0 + MAP_Z1) * .5f}, 520);
@@ -83,6 +84,15 @@ static void gtamsChartBuild(Chart &c) {
 
   gtamsMapFill(c, GTAMS_SQUARE, GTAMS_SQUARE_N, plaza);
   c.cut({0, 8}, 48);
+
+  // G-01 greens: parks, gardens, playgrounds and pitches read as turf on the plan.
+  for (int i = 0; i < GREENS_N; i++) {
+    const GtamsMass &g = GREENS[i];
+    const vec4 col = g.stage == 1 ? sand : g.stage == 2 ? court : green;
+    gtamsMapFill(c, g.p, g.n, col);
+    vec2 mid{g.cx, g.cz};
+    c.cut(mid, gtamsMapReach(g.p, g.n, mid) + 4);
+  }
 
   for (int pass = 0; pass < 3; pass++) {
     const int want = pass == 0 ? 2 : pass == 1 ? 1 : 0;
