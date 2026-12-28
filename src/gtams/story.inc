@@ -1,11 +1,45 @@
 // GTAMS story runtime. One function per job keeps later chapters out of the engine file.
 // Add a job: extend story_data.inc, then add a case here. Do not grow Missions::script with Amsterdam lines.
-// The drop point of a stop: the door coordinate, pushed out of any building mass onto the kerb,
-// then stood on the ground. The beacon and the arrival check both use this, so what the player
-// sees is always what completes the run — a point left inside a mass can never be reached.
+// The drop point of a stop must stand on open, reachable ground: the arrival check is a circle
+// around it, so a point left inside a building mass (or in a courtyard) can never be completed.
+// gtamsOpenGround spirals out from a door coordinate until the whole arrival circle is clear —
+// no mass, no water, and mostly not carriageway — so every pickup and drop is walkable by
+// construction. Returns false only when nothing within ~30 m qualifies; callers then skip the spot.
+static bool gtamsOpenGround(float &x, float &z, float need = 4.6f) {
+  auto clear = [&](float px, float pz) {
+    if (gtamsInsideMass(px, pz) || gtamsInWater(px, pz)) return false;
+    // The arrival circle must read as pavement, not road: sample its rim and require the
+    // carriageway to stay away. A point hard against the traffic lane is still reachable;
+    // one in the middle of it is not somewhere a customer stands.
+    for (int k = 0; k < 8; k++) {
+      float a = TAU * k / 8.f;
+      if (gtamsStreetDist(px + cosf(a) * need, pz + sinf(a) * need) < 1.1f) return false;
+    }
+    return true;
+  };
+  if (clear(x, z)) return true;
+  // Spiral out in rings until open ground shows up. Rings step 1.2 m so nothing slips between
+  // them; 26 rings reach ~31 m, past any Amsterdam block.
+  for (float r = 1.2f; r <= 31.f; r += 1.2f) {
+    const int n = std::max(8, (int)(r * 5.f));
+    for (int k = 0; k < n; k++) {
+      float a = TAU * k / n + r * .7f;  // the offset keeps successive rings from lining up
+      float px = x + cosf(a) * r, pz = z + sinf(a) * r;
+      if (clear(px, pz)) {
+        x = px;
+        z = pz;
+        return true;
+      }
+    }
+  }
+  return false;
+}
+// The drop point of a stop: the door coordinate, pushed out to open ground, then stood on the
+// ground. The beacon and the arrival check both use this, so what the player sees is always
+// what completes the run.
 static vec3 gtamsStopSnap(vec3 p) {
   float x = p.x, z = p.z;
-  if (gtamsInsideMass(x, z)) gtamsAside(&x, &z, .8f);
+  gtamsOpenGround(x, z);
   return onLand({x, 1.f, z});
 }
 static void gtamsDeliver(Missions &job, const GtamsStop *stops, int n, const char *doneLine) {
@@ -69,14 +103,13 @@ void Missions::gtamsScript(float dt) {
 // dents it, and a low rep means fewer calls and worse pay.
 // ---------------------------------------------------------------------------
 
-// The drop point of a shop: its OSM door, nudged to the kerb so the beacon stands on
-// pavement instead of inside the mass. Falls back to the door itself when the queries
-// find nowhere better.
+// The drop point of a shop: its OSM door, escaped to open ground with the whole arrival
+// circle clear, so the beacon always stands somewhere the player can actually stand.
+// Falls back to the raw door when no open ground is found within reach (the pool filter
+// in roadieStart keeps such shops out of rotation anyway).
 static vec3 gtamsRoadieDrop(const GtamsShop &s) {
-  vec2 p{s.x, s.z};
-  float x = p.x, z = p.y;
-  if (!gtamsInsideMass(x, z)) return {x, 1.f, z};
-  gtamsAside(&x, &z, .8f);
+  float x = s.x, z = s.z;
+  gtamsOpenGround(x, z);
   return {x, 1.f, z};
 }
 
@@ -98,18 +131,35 @@ static bool gtamsRoadiePickup(Missions::Roadie &q, vec3 &out) {
   return false;
 }
 
+// Which shops have open, reachable ground around their door. The verdict is cached per shop
+// index (the baked table never reorders), so the spiral runs once per shop and the pool
+// filter stays cheap. A shop baked later, or one whose block gets street-connected by a
+// later expansion unit, joins the rotation on the next pass with no bookkeeping here:
+// the pool is rebuilt from the table every call and the cache only remembers failures.
+static std::array<uint8_t, GTAMS_SHOPS_N> gtamsShopReach{};
+static bool gtamsShopReachable(int i) {
+  if (gtamsShopReach[i]) return gtamsShopReach[i] == 1;
+  const GtamsShop &s = GTAMS_SHOPS[i];
+  float x = s.x, z = s.z;
+  gtamsShopReach[i] = gtamsOpenGround(x, z) ? 1 : 2;
+  return gtamsShopReach[i] == 1;
+}
+
 // The next call. Pay and patience scale with the distance and with reputation: a trusted
 // roadie gets the long runs at good money; a man who keeps getting lifted gets short,
 // cheap errands and has to wait for them.
 void Missions::roadieStart() {
   Roadie &q = roadie;
   const float rep = sat(q.rep / 100);  // 0..1
-  // Shop candidates: open, inside the baked city, not the same one twice in a row.
+  // Shop candidates: open, inside the baked city, reachable ground around the door, not the
+  // same one twice in a row. Every shop in the table is a candidate: when the city grows and
+  // a new door connects to the street network, it joins the circle on its own.
   std::vector<const GtamsShop *> pool;
   for (int i = 0; i < GTAMS_SHOPS_N; i++) {
     const GtamsShop &s = GTAMS_SHOPS[i];
     if (s.status != 0) continue;
     if (s.x < MAP_X0 + 24 || s.x > MAP_X1 - 24 || s.z < MAP_Z0 + 24 || s.z > MAP_Z1 - 24) continue;
+    if (!gtamsShopReachable(i)) continue;
     if (q.shop && !strcmp(s.id, q.shop->id)) continue;
     pool.push_back(&s);
   }
