@@ -328,6 +328,32 @@ see `MAP_EXTEND.md`. Read it before claiming a strip.**
 
 Status values: `open`, `in progress`, `review`, `done`, `blocked`.
 
+### Gap audit (2026-12-28, `tools/gtams_gap_audit.py` + `gtams_spawn_report.py`)
+
+Authoritative emptiness check: every real OSM building/green inside the live MAP bounds
+matched against baked mass centroids. The raster empty-region audit
+(`gtams_empty_audit.py`) over-reports — empty cells thread between buildings and it
+flagged the 37%-built Lastage as one big hole. Trust the gap audit, not the raster.
+
+Findings:
+- **684 real OSM buildings inside the live map have no baked mass** (14 m match radius).
+  Clusters: northwest band x[-630,210] z[-810,-150] (~511, Jordaan/west canal belt,
+  partly past `MAP_X0`), southwest band x[-630,-270] z[-90,390] (~141), plus scattered
+  interior seams. Nearest to spawn: a row along z≈-340…-368 (Prins Hendrikkade north
+  side, x -85…93) and Pentagon/Waterlooplein south edge.
+- **36 OSM green polygons (parks, gardens, playgrounds, pitches) exist but none are in
+  the game.** Notable near spawn: Speeltuin De Waag (1580 m², x≈276 z≈60), park+pitch
+  at x≈53 z≈80 (Westerdok), playground x≈153 z≈-52, garden x≈-208 z≈216, playground
+  x≈265 z≈251. These are the "parks and green areas" the user wants filled — use the
+  `park()` / `M_GRASS` / `PR_TREE_*` toolkit from ASSETS.md.
+- C-03/C-05 overlap zone (x<-380, z<-230) holds ~382 of the missing — much of the west
+  strip is still skeleton. This feeds the westward push below.
+
+Tools: `tools/gtams_gap_audit.py` (zones), `tools/gtams_fill_zones.py` (clusters),
+`tools/gtams_spawn_report.py` (sorted by distance from spawn). OSM cache:
+`data/gtams/live_map_osm.json` (full live-map bounds, buildings + greens + ways).
+Street-view references: `tools/amsterdam_street_view.py --x <x> --z <z> --name <n>`.
+
 ### Growth roadmap (user, 2026-12-28)
 
 Once the current sets land (C-04 Jordaan, C-05 Nieuwendijk/Dam noordoost, then the Dam
