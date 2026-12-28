@@ -4980,6 +4980,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/retail.inc"
 #include "gtams/a02_data.inc"
 #include "gtams/a03_data.inc"
+#include "gtams/dam_data.inc"  // C-07a: the Dam Square ring, hand-authored because GTAMS_SQUARE is Nieuwmarkt
 #include "gtams/query.inc"
 static inline bool inRiver(float x, float z = 0) { return gtamsInWater(x, z); }
 #else
@@ -30657,6 +30658,7 @@ struct Kit {
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
 #include "gtams/a03_kit.inc"
+#include "gtams/dam_kit.inc"  // C-07a: Dam Square plaza life — rim furniture, terraces, flower stands
 #endif
   void waterFar() {
 #if GTAMS
@@ -31041,6 +31043,8 @@ struct World {
           k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
           // M-01 metro fills: station pavilions and stop posts over skipped halls.
           k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
+          // C-07a: Dam Square plaza life over the skeleton ring C-05 left open.
+          k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
         }
 #else
         k.gtamsNear(t.x0, t.x1, t.z0, t.z1);
@@ -31050,6 +31054,7 @@ struct World {
         k.gtamsC05Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
 #endif
         break;
       default:
@@ -31096,6 +31101,7 @@ struct World {
         k.gtamsC05Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, false);
         break;
       case TK_WATER:
         k.waterFar();
@@ -53675,6 +53681,12 @@ struct WalkNet {
     Poly square;
     square.assign(GTAMS_SQUARE, GTAMS_SQUARE + GTAMS_SQUARE_N);
     loop(square, 1.6f, 3.4f, .03f, 7501, PLAZA);
+    // C-07a: the Dam Square ring gets the same plaza walk as Nieuwmarkt, so the bustle()
+    // density boost over gtamsOnDam has people to attract. One ring, not fill: crowds
+    // wander the rim and terraces the way visitors do, and the middle stays open.
+    Poly dam;
+    dam.assign(DAM_SQUARE, DAM_SQUARE + DAM_SQUARE_N);
+    loop(dam, 1.6f, 3.4f, .03f, 7502, PLAZA);
     // Pavement walks follow the sidewalk ribbons, so people stay off the carriageway and the bike lanes.
     for (int i = 0; i < GTAMS_WAYS_N; i++) {
       const GtamsWay &w = GTAMS_WAYS[i];
@@ -54712,7 +54724,7 @@ struct Life {
     const float h = gEnv.hour;
     float a;
 #if GTAMS
-    a = gtamsOnSquare(p.x, p.z) ? hourly(h, .62f, .70f, .22f) : hourly(h, .40f, .44f, .14f);
+    a = (gtamsOnSquare(p.x, p.z) || gtamsOnDam(p.x, p.z)) ? hourly(h, .62f, .70f, .22f) : hourly(h, .40f, .44f, .14f);
     return a * (1 - .28f * gEnv.rain);
 #endif
     if (p.x > 262 && p.x < 640 && p.z > -10 && p.z < 400)

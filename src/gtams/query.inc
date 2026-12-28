@@ -222,6 +222,11 @@ static float gtamsWaterGap(float x, float z) {
 static bool gtamsOnSquare(float x, float z) {
   return gtamsBoxHit(gi.square, x, z) && gtamsPointIn(x, z, GTAMS_SQUARE, GTAMS_SQUARE_N);
 }
+// C-07a: the Dam Square ring lives in dam_data.inc, hand-authored because GTAMS_SQUARE is the
+// Nieuwmarkt. Thirteen corners, so no box-index entry; bustle asks per walk link, not per frame.
+static bool gtamsOnDam(float x, float z) {
+  return x > -556.f && x < -398.9f && z > -112.f && z < 37.5f && gtamsPointIn(x, z, DAM_SQUARE, DAM_SQUARE_N);
+}
 // Width of the closest way of the given kind under or next to a point. 0 when no way is near.
 // Furniture uses this to stay out of narrow alleys: a 1.9 m fietsnietje does not fit a 2.3 m steeg.
 static float gtamsWayWidthAt(float x, float z, int kind) {
