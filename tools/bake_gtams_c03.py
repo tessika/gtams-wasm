@@ -101,6 +101,24 @@ def add_way(ways, pts, width, kind, offset=0.0, name=""):
     ways.append({"pts": pts, "width": width, "kind": kind, "offset": offset, "name": name})
 
 
+def is_indoor_way(tags: dict) -> bool:
+    """True for ways that are not outdoor public routes: indoor halls, covered passages,
+    tunnels, elevated decks (layer != 0), and underground levels. The station concourse,
+    the IJ tunnels and the station steps all live inside the Centraal shell; emitting them
+    as street ribbons would create unreachable pavement inside a solid mass (the sealed-route
+    defect). They stay out of the street graph, the corridor guard, and the swallow audit."""
+    if tags.get("indoor") == "yes":
+        return True
+    if tags.get("covered") == "building_passage":
+        return True
+    if tags.get("tunnel") == "yes":
+        return True
+    layer = tags.get("layer")
+    if layer not in (None, "0", 0):
+        return True
+    return False
+
+
 def profile(pts, tags) -> list[dict]:
     kind = tags["highway"]
     name = tags.get("name") or ""
@@ -430,11 +448,28 @@ def main() -> None:
     if dam_square is None:
         raise SystemExit("Dam Square OSM way 94756489 missing from c03_osm.json")
 
+    # The Centraal shell footprint. Interior circulation (platform footways, entrance
+    # steps, passages) is clipped out of the street emit so no ribbon is buried inside
+    # the landmark mass. Forecourt and Stationsplein ways sit outside the footprint and
+    # stay untouched.
+    centraal_ring = None
+    for el in osm["elements"]:
+        if el.get("type") == "way" and el["id"] == CENTRAAL_WAY:
+            centraal_ring = ring(el)
+            break
+    if not centraal_ring or len(centraal_ring) < 3:
+        raise SystemExit(f"Amsterdam Centraal way {CENTRAAL_WAY} missing from c03_osm.json")
+
     for el in osm["elements"]:
         if el.get("type") != "way":
             continue
         tags = el.get("tags") or {}
         if tags.get("highway") in STREET_W and tags.get("area") != "yes":
+            # Indoor halls, covered passages, tunnels, elevated and underground levels
+            # are not outdoor public ways. They legitimately sit inside the Centraal
+            # shell and must not trigger the swallow guard against it.
+            if is_indoor_way(tags):
+                continue
             pts = line(el)
             if len(pts) >= 2:
                 outdoor_centres.append(pts)
@@ -471,7 +506,10 @@ def main() -> None:
             if tags.get("area") == "yes":
                 continue
             name = tags.get("name") or ""
-            if name in SKIP_STREET_NAMES or tags.get("tunnel") == "yes":
+            if is_indoor_way(tags):
+                skipped.append(("street-indoor", el["id"], name))
+                continue
+            if name in SKIP_STREET_NAMES:
                 skipped.append(("street-skip", el["id"], name))
                 continue
             pts = line(el)
@@ -484,6 +522,12 @@ def main() -> None:
                 skipped.append(("street-prior", el["id"], name))
                 continue
             clipped = drop_square_parts(clip_line(pts, STRIP), dam_square)
+            # Drop any piece that runs through the Centraal shell: interior station
+            # circulation must not be emitted as a street ribbon inside a solid mass.
+            # drop_square_parts clips a grazing piece at the shell boundary instead of
+            # dropping it whole, so a footway that only touches the forecourt edge keeps
+            # its outdoor half.
+            clipped = drop_square_parts(clipped, centraal_ring)
             emitted = False
             for part in clipped:
                 if line_len(part) < 1.2:
@@ -542,11 +586,21 @@ def main() -> None:
             skipped.append(("building-square", el["id"], tags.get("name") or ""))
             continue
         # Corridor guard: clip the footprint away from every public way corridor.
-        kept, reason = guard.keep(pts)
+        # The Centraal landmark shell is exempt: station forecourt footways and steps
+        # run up to its walls, and clipping the shell against them would bury those
+        # approaches inside the landmark (the sealed-route defect). The shell stays a
+        # closed landmark mass; the approaches stay open pavement in front of it.
+        if el["id"] == CENTRAAL_WAY:
+            kept, reason = pts, "clear"
+        else:
+            kept, reason = guard.keep(pts)
         if reason in ("dropped", "thin"):
             skipped.append(("building-corridor-" + reason, el["id"], tags.get("name") or ""))
             continue
-        if swallows_centre(kept, outdoor_centres):
+        # The Centraal landmark shell is exempt from the swallow guard: its footprint
+        # legitimately contains the station interior, platforms, and the IJ tunnels.
+        # Ordinary blocks keep the guard.
+        if el["id"] != CENTRAAL_WAY and swallows_centre(kept, outdoor_centres):
             skipped.append(("building-street", el["id"], tags.get("name") or ""))
             continue
         tris = A01.earclip(kept)

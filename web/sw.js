@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gtams-v59';
+const CACHE_NAME = 'gtams-v65';
 const CORE_ASSETS = [
   './',
   './index.html',

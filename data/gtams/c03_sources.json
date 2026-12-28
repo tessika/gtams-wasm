@@ -1,0 +1,3406 @@
+{
+  "unit": "C-03",
+  "part": 3,
+  "origin": {
+    "lat": 52.37273788629033,
+    "lon": 4.900350012096773,
+    "note": "De Waag OSM centroid, unchanged"
+  },
+  "osm_bbox_swne": [
+    52.3695,
+    4.8932,
+    52.3792,
+    4.9042
+  ],
+  "strip": {
+    "x0": -380.0,
+    "x1": 60.0,
+    "z0": -780.0,
+    "z1": -230.0
+  },
+  "squares": {
+    "dam": 94756489,
+    "beursplein": 10503781
+  },
+  "landmarks": {
+    "centraal": 57856845
+  },
+  "osm_way_ids": {
+    "streets_emitted": [
+      7371163,
+      7371405,
+      7371567,
+      7371590,
+      7371591,
+      7371595,
+      7371612,
+      7371613,
+      7371627,
+      7371630,
+      7371640,
+      7376088,
+      7376168,
+      21633740,
+      23187839,
+      23187840,
+      23187841,
+      26649036,
+      28770887,
+      33578512,
+      43286902,
+      43286904,
+      43662419,
+      44197120,
+      44197122,
+      44197124,
+      44197638,
+      54732326,
+      54732332,
+      74083992,
+      115721652,
+      119297383,
+      122119754,
+      122528639,
+      139016079,
+      139016083,
+      142895466,
+      180236785,
+      222749023,
+      266648390,
+      311811691,
+      311811694,
+      311811701,
+      311811705,
+      311836384,
+      311836385,
+      311836388,
+      311836399,
+      311841827,
+      311841828,
+      312682083,
+      312865518,
+      312957993,
+      312957994,
+      312957996,
+      312957997,
+      312957998,
+      312957999,
+      313016871,
+      313016872,
+      313016873,
+      313316014,
+      314935878,
+      316318697,
+      316318699,
+      318305848,
+      318305852,
+      318337136,
+      326971927,
+      382853415,
+      427654386,
+      427654389,
+      427654396,
+      451052612,
+      452152295,
+      452152298,
+      473054077,
+      552133613,
+      580956745,
+      609940661,
+      610234817,
+      610234818,
+      628496214,
+      628496219,
+      670763718,
+      670763719,
+      682105409,
+      682105412,
+      682105414,
+      730316728,
+      737280314,
+      739684969,
+      740992986,
+      740992990,
+      741023803,
+      743822035,
+      743822036,
+      743822037,
+      744277576,
+      744277577,
+      744277578,
+      744277579,
+      744277580,
+      744277581,
+      744277582,
+      755443604,
+      757302107,
+      757302108,
+      760796088,
+      762632147,
+      762632148,
+      762632149,
+      779976219,
+      779976221,
+      785944653,
+      789888782,
+      814907397,
+      814907398,
+      814907399,
+      818785749,
+      1053702621,
+      1068338850,
+      1068338851,
+      1068338852,
+      1068338853,
+      1068338855,
+      1068338865,
+      1068343582,
+      1068343583,
+      1068346824,
+      1068348789,
+      1068348790,
+      1068348791,
+      1068348792,
+      1068348793,
+      1069631767,
+      1069631768,
+      1069631769,
+      1069631770,
+      1069631771,
+      1069631772,
+      1069631773,
+      1069631774,
+      1069631775,
+      1069631776,
+      1069631777,
+      1069631778,
+      1069631779,
+      1069648822,
+      1069648823,
+      1069648824,
+      1069648831,
+      1069648832,
+      1069648849,
+      1069648852,
+      1069648853,
+      1069648854,
+      1069648855,
+      1069648856,
+      1069648857,
+      1069648858,
+      1089732949,
+      1102692688,
+      1102692689,
+      1102692690,
+      1102692691,
+      1102692692,
+      1102692693,
+      1102692696,
+      1102692701,
+      1135189112,
+      1135189121,
+      1135189124,
+      1135189125,
+      1141524235,
+      1141524238,
+      1141524239,
+      1141524245,
+      1141524246,
+      1141524248,
+      1141524249,
+      1146028047,
+      1178316560,
+      1184498888,
+      1219660935,
+      1219660937,
+      1219660939,
+      1219660940,
+      1219660941,
+      1219660942,
+      1231139421,
+      1231148701,
+      1231432095,
+      1231435426,
+      1231435427,
+      1231869190,
+      1231870048,
+      1231870049,
+      1231870050,
+      1238363318,
+      1336005852,
+      1336005853,
+      1358135029,
+      1358135030,
+      1358135031,
+      1358135032,
+      1358135035,
+      1358135038,
+      1358135724,
+      1358135725,
+      1385629934,
+      1385629937,
+      1386780469,
+      1386780472,
+      1386780474,
+      1394243575,
+      1394243576,
+      1415388038,
+      1417464876,
+      1417464877,
+      1417464878,
+      1417464879,
+      1417464880,
+      1418991788,
+      1435066136,
+      1435066137,
+      1435066138,
+      1435066139,
+      1435066140,
+      1435066141,
+      1435066142,
+      1435066143,
+      1435066144,
+      1435066145,
+      1496417676,
+      1575825822,
+      1575825823,
+      1575825824,
+      1590470915,
+      1590470916
+    ],
+    "bridges_emitted": [
+      27254598,
+      38572026,
+      43286903,
+      311836398,
+      313298226,
+      313316013,
+      589499181,
+      673418640,
+      682105423,
+      682105424,
+      780373882,
+      843454008,
+      1009641791,
+      1009641792,
+      1068346826,
+      1068346827,
+      1069631766,
+      1069648859,
+      1087004421,
+      1087004424,
+      1087004425,
+      1087004427,
+      1087004432,
+      1102692700,
+      1141524244,
+      1141524247,
+      1232218089
+    ],
+    "waters_emitted": [
+      74079876,
+      74082254,
+      74083035,
+      312928039,
+      312928040,
+      314488847,
+      314488849,
+      314488850,
+      1069648825,
+      1238348378
+    ],
+    "masses_emitted": [
+      57856845,
+      57860169,
+      57862628,
+      57864041,
+      266620750,
+      266620751,
+      266620759,
+      266620762,
+      266620764,
+      266620768,
+      266620787,
+      266620789,
+      266620790,
+      266620796,
+      266620828,
+      266620860,
+      266620869,
+      266620872,
+      266620876,
+      266620903,
+      266620909,
+      266620919,
+      266620933,
+      266620952,
+      266620965,
+      266620973,
+      266620978,
+      266620981,
+      266620989,
+      266620992,
+      266620996,
+      266621002,
+      266621009,
+      266621023,
+      266621042,
+      266621045,
+      266621060,
+      266621061,
+      266621081,
+      266621082,
+      266621084,
+      266621086,
+      266621087,
+      266621097,
+      266621119,
+      266621121,
+      266621126,
+      266621136,
+      266621143,
+      266621147,
+      266621166,
+      266621168,
+      266621169,
+      266621171,
+      266621173,
+      266621178,
+      266621184,
+      266621188,
+      266621190,
+      266621216,
+      266621222,
+      266621224,
+      266621229,
+      266621238,
+      266621248,
+      266621249,
+      266621250,
+      266621279,
+      266621288,
+      266621298,
+      266621324,
+      266621325,
+      266621326,
+      266621333,
+      266621335,
+      266621336,
+      266621359,
+      266621361,
+      266621364,
+      266621373,
+      266621381,
+      266621382,
+      266621399,
+      266621409,
+      266621438,
+      266621442,
+      266621528,
+      266621536,
+      266639451,
+      266639511,
+      266639521,
+      266639568,
+      266648398,
+      266648402,
+      266648405,
+      266648409,
+      266648414,
+      266648418,
+      266648422,
+      266648424,
+      266648430,
+      266648432,
+      266648434,
+      266648437,
+      266648439,
+      266648445,
+      266648454,
+      266648456,
+      266648457,
+      266648467,
+      266648470,
+      266648475,
+      266648477,
+      266648484,
+      266648499,
+      266648503,
+      266648505,
+      266648511,
+      266648517,
+      266648520,
+      266648522,
+      266648525,
+      266648527,
+      266648534,
+      266648538,
+      266648541,
+      266648548,
+      266648551,
+      266648554,
+      266648559,
+      266648565,
+      266648571,
+      266648574,
+      266648579,
+      266648581,
+      266648583,
+      266648586,
+      266648595,
+      266648599,
+      266648603,
+      266648604,
+      266648615,
+      266648623,
+      266648628,
+      266648632,
+      266648637,
+      266648651,
+      266648660,
+      266648669,
+      266648674,
+      266648680,
+      266648690,
+      266648696,
+      266648702,
+      266648714,
+      266648720,
+      266648724,
+      266648728,
+      266648731,
+      266648737,
+      266648739,
+      266648744,
+      266648746,
+      266648748,
+      266648760,
+      266648762,
+      266648764,
+      266648766,
+      266648768,
+      266648770,
+      266648775,
+      266648777,
+      266648781,
+      266648782,
+      266648786,
+      266648788,
+      266648790,
+      266648792,
+      266648803,
+      266648805,
+      266648806,
+      266648810,
+      266648816,
+      266648827,
+      266648829,
+      266648834,
+      266648838,
+      266648839,
+      266648841,
+      266648849,
+      266648851,
+      266648856,
+      266648858,
+      266648861,
+      266648866,
+      266648870,
+      266648875,
+      266648878,
+      266648879,
+      266648883,
+      266648885,
+      266648887,
+      266648888,
+      266648890,
+      266648894,
+      266648896,
+      266648897,
+      266648899,
+      266648903,
+      266648904,
+      266648909,
+      266648914,
+      266648917,
+      266648922,
+      266648923,
+      266648924,
+      266648927,
+      266648933,
+      266648940,
+      266648941,
+      266648942,
+      266648945,
+      266648951,
+      266648954,
+      266648958,
+      266648959,
+      266648960,
+      266648962,
+      266648966,
+      266941041,
+      266944026,
+      266944027,
+      266944030,
+      266944032,
+      266944033,
+      266944034,
+      266944035,
+      266944037,
+      266944049,
+      266944050,
+      266944054,
+      266944057,
+      266944058,
+      266944059,
+      266944062,
+      266944068,
+      266944069,
+      266944072,
+      266944075,
+      266944076,
+      266944079,
+      266944080,
+      266944085,
+      266944091,
+      266944093,
+      266944103,
+      266944104,
+      266944110,
+      266944111,
+      750286581,
+      976926010,
+      1314159624,
+      1314159711
+    ]
+  },
+  "skipped": [
+    {
+      "reason": "street-base",
+      "id": 7371083,
+      "name": "Oudezijds Voorburgwal"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371133,
+      "name": "Beursstraat"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371136,
+      "name": "Vredenburgersteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371157,
+      "name": "Enge Kerksteeg"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371160,
+      "name": "Nieuwendijk"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371165,
+      "name": "Waterpoortsteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371169,
+      "name": "Oudezijds Achterburgwal"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371170,
+      "name": "Spooksteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371173,
+      "name": "Lange Niezel"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371177,
+      "name": "Guldehandsteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371178,
+      "name": "Sint Olofssteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371183,
+      "name": "Wijngaardsstraatje"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371187,
+      "name": "Oudezijds Voorburgwal"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371191,
+      "name": "Heintje Hoekssteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371206,
+      "name": "Zeedijk"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371208,
+      "name": "Oudebrugsteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371212,
+      "name": "Oudezijds Voorburgwal"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371214,
+      "name": "Oudezijds Armsteeg"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371245,
+      "name": "Rokin"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371381,
+      "name": "Nieuwendijk"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371579,
+      "name": "Kolksteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371597,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371628,
+      "name": "Zeedijk"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371633,
+      "name": "Oudezijds Kolk"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371649,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371707,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7371717,
+      "name": "Rokin"
+    },
+    {
+      "reason": "street-skip",
+      "id": 7376093,
+      "name": "Nieuwendijk"
+    },
+    {
+      "reason": "street-skip",
+      "id": 8113026,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-base",
+      "id": 9347191,
+      "name": "Slaperssteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 10592192,
+      "name": "Oudebrugsteeg"
+    },
+    {
+      "reason": "water-prior",
+      "id": 29474840,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-base",
+      "id": 37416483,
+      "name": "Nieuwebrugsteeg"
+    },
+    {
+      "reason": "bridge-prior",
+      "id": 38314237,
+      "name": "Armbrug"
+    },
+    {
+      "reason": "street-base",
+      "id": 38314238,
+      "name": "Oudezijds Voorburgwal"
+    },
+    {
+      "reason": "bridge-prior",
+      "id": 38314239,
+      "name": "Liesdelsluis"
+    },
+    {
+      "reason": "street-base",
+      "id": 38314240,
+      "name": "Oudezijds Voorburgwal"
+    },
+    {
+      "reason": "bridge-prior",
+      "id": 38316240,
+      "name": "Vredenburgerbrug"
+    },
+    {
+      "reason": "bridge-prior",
+      "id": 38316242,
+      "name": "Kolksluis"
+    },
+    {
+      "reason": "street-square",
+      "id": 44197119,
+      "name": "Gouwenaarssteeg"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 47220881,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 54732323,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 54732325,
+      "name": "Mandenmakerssteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 54732333,
+      "name": "Onze Lieve Vrouwesteeg"
+    },
+    {
+      "reason": "water-prior",
+      "id": 68237150,
+      "name": "Oudezijds Kolk"
+    },
+    {
+      "reason": "water-prior",
+      "id": 74079659,
+      "name": ""
+    },
+    {
+      "reason": "water-prior",
+      "id": 74080229,
+      "name": ""
+    },
+    {
+      "reason": "water-prior",
+      "id": 74080759,
+      "name": ""
+    },
+    {
+      "reason": "water-prior",
+      "id": 74081472,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 110680392,
+      "name": "Oosttunnel"
+    },
+    {
+      "reason": "street-skip",
+      "id": 115846294,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-base",
+      "id": 115846300,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 130751447,
+      "name": "Oosttunnel"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 186787765,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 216612246,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 266639445,
+      "name": "Nieuwendijk"
+    },
+    {
+      "reason": "street-skip",
+      "id": 266639446,
+      "name": "Nieuwendijk"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 266648373,
+      "name": "Dirk van Hasseltssteeg"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 266648377,
+      "name": "Hasselaerssteeg"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 273731851,
+      "name": "Pentagon"
+    },
+    {
+      "reason": "street-base",
+      "id": 280456727,
+      "name": "Elleboogsteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 289639087,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 289700856,
+      "name": "Zaksteeg"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 311811690,
+      "name": ""
+    },
+    {
+      "reason": "street-skip",
+      "id": 311918930,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-skip",
+      "id": 311988345,
+      "name": "Nieuwendijk"
+    },
+    {
+      "reason": "street-base",
+      "id": 312949328,
+      "name": "Oudezijds Achterburgwal"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 313068353,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 313316015,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 316164457,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 317192602,
+      "name": "Westtunnel"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523183,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523191,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523192,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523195,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523200,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523201,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523202,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523211,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523215,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523221,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523224,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523225,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523226,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523227,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523228,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523231,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523237,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523240,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523245,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523249,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523250,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523253,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523261,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523264,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523265,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 424523266,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523272,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523276,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523279,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523281,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523285,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523288,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523289,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523293,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523295,
+      "name": "IJ-passage"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523296,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523303,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523306,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 451052615,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 451052616,
+      "name": "Oudebrugsteeg"
+    },
+    {
+      "reason": "water-prior",
+      "id": 451067709,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 451398579,
+      "name": "IJ-hal"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 452152294,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 452780345,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 452780348,
+      "name": "Middentunnel"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 452780352,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 452780356,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 452780359,
+      "name": "IJ-passage"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 452780367,
+      "name": "Westtunnel"
+    },
+    {
+      "reason": "street-skip",
+      "id": 457309599,
+      "name": "Beurspassage"
+    },
+    {
+      "reason": "street-skip",
+      "id": 457309601,
+      "name": "Beurspassage"
+    },
+    {
+      "reason": "street-skip",
+      "id": 457309602,
+      "name": "Beurspassage"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 473036860,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 562757368,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 580956748,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 582868765,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 582868767,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499021,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499022,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499023,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499028,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499029,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499030,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499031,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499032,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499033,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499034,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499035,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499036,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499037,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499038,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499039,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499040,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499041,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499042,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499043,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499044,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499045,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499046,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499047,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499050,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499051,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499052,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499054,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499055,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499056,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499057,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499058,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499059,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499060,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499061,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499062,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499063,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499064,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499065,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499066,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499067,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499068,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499069,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499070,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499071,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499073,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499074,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499075,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499108,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499109,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499111,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499113,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499114,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499115,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499116,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499117,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499123,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499124,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499125,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499126,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499129,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499132,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499145,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499150,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499151,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499153,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499154,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499156,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499159,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499160,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499161,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499164,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499173,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 606929667,
+      "name": "Warmoesstraat"
+    },
+    {
+      "reason": "street-base",
+      "id": 606929668,
+      "name": "Oudezijds Voorburgwal"
+    },
+    {
+      "reason": "street-base",
+      "id": 606929669,
+      "name": "Zeedijk"
+    },
+    {
+      "reason": "street-base",
+      "id": 628496211,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 679084835,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 704070119,
+      "name": ""
+    },
+    {
+      "reason": "street-skip",
+      "id": 737280315,
+      "name": "Nieuwendijk"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796072,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796073,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796074,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796075,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796076,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796077,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796078,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796079,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796080,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796081,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796082,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796083,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796084,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796085,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796086,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796087,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 844655446,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 852062593,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 852062594,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 893020792,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-skip",
+      "id": 928014027,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-skip",
+      "id": 928014028,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1009024178,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1009024179,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1009024186,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702605,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702606,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702607,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702608,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702609,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702610,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 1053702615,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 1053702616,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 1053702617,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 1053702618,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1069631783,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 1090600682,
+      "name": "Nieuwe Nieuwstraat"
+    },
+    {
+      "reason": "water-prior",
+      "id": 1115735858,
+      "name": ""
+    },
+    {
+      "reason": "water-prior",
+      "id": 1115735859,
+      "name": ""
+    },
+    {
+      "reason": "water-prior",
+      "id": 1115735860,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 1115735861,
+      "name": "Oudezijds Voorburgwal"
+    },
+    {
+      "reason": "street-base",
+      "id": 1115737523,
+      "name": "Oudezijds Voorburgwal"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1141524236,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1141524240,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1141524241,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1141524242,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 1159727354,
+      "name": "Wijngaardsstraatje"
+    },
+    {
+      "reason": "street-base",
+      "id": 1159727355,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1219660936,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1219660938,
+      "name": ""
+    },
+    {
+      "reason": "street-skip",
+      "id": 1229082706,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1231435424,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1231435425,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 1239767704,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 1319851986,
+      "name": ""
+    },
+    {
+      "reason": "water-prior",
+      "id": 1322995836,
+      "name": "Oudezijds Achterburgwal"
+    },
+    {
+      "reason": "water-prior",
+      "id": 1322995838,
+      "name": "Oudezijds Achterburgwal"
+    },
+    {
+      "reason": "street-skip",
+      "id": 1331132171,
+      "name": "Rokin"
+    },
+    {
+      "reason": "street-base",
+      "id": 1386681638,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1386685973,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 1386724776,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 1386724777,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 1386724778,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1393591074,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1417464881,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 1417464882,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 1435066135,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 1563487165,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 1575347579,
+      "name": ""
+    },
+    {
+      "reason": "street-square",
+      "id": 1575347581,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 1578216352,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590160888,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590160889,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590160890,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590160891,
+      "name": "Cuyperstrap"
+    },
+    {
+      "reason": "street-square",
+      "id": 1590160892,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590160979,
+      "name": "Cuyperstrap"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590160980,
+      "name": "Cuyperstrap"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590518517,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590518518,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590518519,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590518520,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590518521,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590518522,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590592909,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590592910,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590592911,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590592912,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590592913,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590725243,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590725244,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590725245,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590725246,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1597731129,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1597731133,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 57858502,
+      "name": "Beurs van Berlage"
+    },
+    {
+      "reason": "building-corridor-thin",
+      "id": 266620960,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639506,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639516,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648400,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648404,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648407,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648412,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648416,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648428,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648448,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648450,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648459,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648462,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648463,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648492,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648494,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648496,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648501,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648532,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648536,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648544,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648562,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648569,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648576,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648602,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648609,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648612,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648648,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648656,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648662,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648741,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648755,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648761,
+      "name": ""
+    },
+    {
+      "reason": "building-square",
+      "id": 266648771,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648784,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648794,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648799,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648819,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648822,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648824,
+      "name": ""
+    },
+    {
+      "reason": "building-corridor-thin",
+      "id": 266648830,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648835,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648853,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648863,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648868,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648880,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648892,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648902,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648915,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648920,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648929,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648935,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648947,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648955,
+      "name": ""
+    },
+    {
+      "reason": "building-corridor-thin",
+      "id": 266648956,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648957,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266648964,
+      "name": "Hotel The Exchange"
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940911,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940914,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940917,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940927,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940930,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940941,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940944,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940951,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940952,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940955,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940956,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940960,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940961,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940962,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940964,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940966,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940968,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940970,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940971,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940975,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940976,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940977,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940982,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940983,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940984,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940989,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940990,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940991,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940993,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940994,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940996,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266940999,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941000,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941003,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941005,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941006,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941008,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941009,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941011,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941013,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941014,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941016,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941017,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941023,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941037,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941045,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941047,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941050,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941054,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941060,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941065,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941070,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941072,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941075,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941079,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941082,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941084,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941086,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941091,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941092,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941093,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941094,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941104,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941106,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941109,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941112,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941114,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941115,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941118,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941123,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941127,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941128,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941129,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941131,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941135,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941137,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941141,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941142,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941143,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941144,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941145,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941150,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941154,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941158,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941164,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941168,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941173,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941177,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941187,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941189,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941190,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941193,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941196,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941199,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941203,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266941218,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944014,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944015,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944023,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944024,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944031,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944036,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944038,
+      "name": ""
+    },
+    {
+      "reason": "building-corridor-dropped",
+      "id": 266944041,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944042,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944043,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944044,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944048,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944052,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944056,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944061,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944065,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944071,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944073,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944074,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944077,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944078,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944083,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944084,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944087,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944088,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944092,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944099,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944101,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944106,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944112,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944113,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944825,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944826,
+      "name": "Vredenburgh"
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944833,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944834,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944835,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944836,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944838,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944839,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944840,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944841,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944842,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944845,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944848,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944849,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944851,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944853,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944854,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944858,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944860,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944863,
+      "name": "Hofje van Wijs"
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944864,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944865,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944866,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266944871,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266952737,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266952749,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266952754,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266952755,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266952761,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266952762,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266952764,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266952780,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266952786,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 267091426,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 267091478,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 267091481,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 267091491,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 267091494,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 267091508,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 267091530,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 267091553,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 267091554,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 267091600,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 267091602,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 267091640,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 267091651,
+      "name": ""
+    },
+    {
+      "reason": "building-kind",
+      "id": 267104000,
+      "name": "transportation"
+    },
+    {
+      "reason": "building-kind",
+      "id": 267104004,
+      "name": "transportation"
+    },
+    {
+      "reason": "building-prior",
+      "id": 319393353,
+      "name": ""
+    },
+    {
+      "reason": "building-kind",
+      "id": 752738608,
+      "name": "roof"
+    },
+    {
+      "reason": "building-kind",
+      "id": 752738609,
+      "name": "roof"
+    },
+    {
+      "reason": "building-prior",
+      "id": 976355982,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 976355984,
+      "name": ""
+    },
+    {
+      "reason": "building-kind",
+      "id": 1239767707,
+      "name": "roof"
+    },
+    {
+      "reason": "building-kind",
+      "id": 1240155432,
+      "name": "roof"
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227026,
+      "name": "Het Wapen van Riga"
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227027,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227028,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227029,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227030,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227031,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227032,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227033,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227034,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227035,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227036,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227037,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227038,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227039,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227040,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227041,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1443227042,
+      "name": ""
+    }
+  ],
+  "clearance_m": {
+    "Varkenssluis": [
+      2.06,
+      5.18
+    ],
+    "Sint-Jansbrug": [
+      2.68,
+      15.99
+    ],
+    "Sint Jansbrug": [
+      2.68,
+      15.99
+    ],
+    "Lommertbrug": [
+      1.94,
+      6.6
+    ]
+  },
+  "corridor_guard": {
+    "module": "tools/gtams_corridor.py",
+    "clearance_m": 0.75,
+    "drop_fraction": 0.55,
+    "min_area": 12.0
+  },
+  "notes": [
+    "Ways already present in base/c01/c02 extracts are not re-emitted.",
+    "Dam Square OSM way 94756489 is recorded and left unbuilt. Street segments whose midpoint sits inside that square are dropped.",
+    "Nieuwendijk is skipped so this part does not run that shopping street through Dam Square.",
+    "Amsterdam Centraal way 27853172 is emitted as a closed landmark shell at 40 m.",
+    "Masses use the corridor guard: footprints are clipped away from public way corridors and dropped when mostly corridor."
+  ]
+}

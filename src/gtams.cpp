@@ -6166,7 +6166,7 @@ static RoadMap gMap;
 // Plates, liveries, badges, dials and cracked glass, painted once into the shared atlas before the meshes are built.
 struct CarSigns {
   static const int PLATES = 20;  // the last four are Saudi
-  inline static vec4 plate[PLATES], cabDoor, cabRoof[2], cabMedal, cabAd[3], copDoor, copRear, copRoof, truck[4], truckRear, van[4], busAd[4], busDest[3],
+  inline static vec4 plate[PLATES], cabDoor, cabRoof[2], cabMedal, cabAd[3], copDoor, copRear, copRoof, copWord, truck[4], truckRear, van[4], busAd[4], busDest[3],
       busNum, dials, radio, crack, shard, badge[9];
   static std::string serial(Rng &r, const char *f) {
     std::string s;
@@ -6543,36 +6543,51 @@ struct CarSigns {
         }
       });
     copDoor = A.add(560, 200, [&](Paint &p) {
-#if GTAMS
-      p.text("POLITIE", F_FUTURA, 96, 330, 140, 0x12306e, 440);
+#if 0  // Dutch politie livery reverted 2026-12-28: kept for a later, better attempt
+      // Dutch Politie "oog": diagonal blue and red stripes sweeping up toward the front on the lower
+      // flank. Stripes cover the lower portion; white above for the wordmark.
+      // 45-degree diagonals, blue/red alternating.
+      for (int i = -3; i < 12; i++) {
+        float x0 = i * 56.f;
+        // Blue stripe
+        p.poly(0x12306e, {{x0, 130}, {x0 + 24, 130}, {x0 + 154, 0}, {x0 + 130, 0}});
+        // Red stripe
+        p.poly(0xe8501e, {{x0 + 24, 130}, {x0 + 44, 130}, {x0 + 174, 0}, {x0 + 154, 0}});
+      }
+      // Small "112" emergency number, lower right corner
+      p.text("112", F_FUTURA, 28, 520, 35, 0x12306e, 50);
 #else
       p.text("POLICE", F_FUTURA, 96, 330, 140, 0x12306e, 440);
-#endif
-#if GTAMS
-      p.text("POLITIE AMSTERDAM", F_HELV, 30, 330, 80, 0x12306e, 420);
-      p.text("EENHEID CENTRUM  -  112", F_HELV, 22, 330, 42, 0x12306e, 420);
-#else
       p.text("CITY OF NEW YORK", F_HELV, 30, 330, 80, 0x12306e, 420);
       p.text("MIDTOWN WEST  -  CALL 911", F_HELV, 22, 330, 42, 0x12306e, 420);
-#endif
       p.poly(0x12306e, {{18, 160}, {58, 178}, {98, 160}, {94, 84}, {58, 36}, {22, 84}});
       p.poly(0xe0b440, {{27, 153}, {58, 167}, {89, 153}, {86, 88}, {58, 48}, {30, 88}});
       p.disc(0x12306e, 58, 112, 23);
-#if GTAMS
-      p.line(0xf2e2a8, 48, 122, 68, 102, 3);
-      p.line(0xf2e2a8, 48, 102, 68, 122, 3);
-#else
       p.text("NY", F_COPPER, 25, 58, 112, 0xf2e2a8);
 #endif
     });
     copRear = A.add(400, 72, [&](Paint &p) {
-#if GTAMS
+#if 0  // Dutch politie livery reverted 2026-12-28
       p.text("POLITIE   0418", F_COND, 54, 200, 36, 0x12306e, 390);
 #else
       p.text("POLICE   0418", F_COND, 58, 200, 36, 0x12306e, 390);
 #endif
     });
     copRoof = A.add(260, 110, [&](Paint &p) { p.text("0418", F_COND, 104, 130, 55, 0x18181a, 250); });
+#if 0  // Dutch politie livery reverted 2026-12-28
+    // Rear-door panel: the same diagonal stripes on the lower flank plus the POLITIE wordmark on the
+    // clean white area above. Painted over the rear door in place of the stripe-only front texture so
+    // the wordmark appears once, on the rear passenger door, as on a real Politie wagon.
+    copWord = A.add(560, 200, [&](Paint &p) {
+      for (int i = -3; i < 12; i++) {
+        float x0 = i * 56.f;
+        p.poly(0x12306e, {{x0, 130}, {x0 + 24, 130}, {x0 + 154, 0}, {x0 + 130, 0}});
+        p.poly(0xe8501e, {{x0 + 24, 130}, {x0 + 44, 130}, {x0 + 174, 0}, {x0 + 154, 0}});
+      }
+      p.text("POLITIE", F_FUTURA, 66, 300, 150, 0x12306e, 300);
+      p.text("112", F_FUTURA, 28, 520, 35, 0x12306e, 50);
+    });
+#endif
     busDest[0] = A.add(520, 74, [&](Paint &p) {
       p.all(0x080808);
 #if GTAMS
@@ -13268,9 +13283,9 @@ struct Kit {
               r.r(2.7f, 12);  // the same trade comes in four kinds: a bar has bottles, a restaurant tables or a kitchen
     if (farView) {
       m.st = S(0xffffff, M_SHOPWIN, .1f);
-      m.quadUV({x0 + .3f, 0, -.04f}, {x0 + w - .3f, 0, -.04f}, {x0 + w - .3f, sg, -.04f}, {x0 + .3f, sg, -.04f}, {u, 0, u + w - .6f, sg});
+      m.quadUV({x0 + .3f, 0, .03f}, {x0 + w - .3f, 0, .03f}, {x0 + w - .3f, sg, .03f}, {x0 + .3f, sg, .03f}, {u, 0, u + w - .6f, sg});
       m.st = S({.8f, .8f, .8f}, M_SIGN, .5f, .05f, 1);
-      m.quadUV({x0 + .1f, sg, .1f}, {x0 + w - .1f, sg, .1f}, {x0 + w - .1f, st, .1f}, {x0 + .1f, st, .1f}, tFascia[k]);
+      m.quadUV({x0 + .1f, sg, .2f}, {x0 + w - .1f, sg, .2f}, {x0 + w - .1f, st, .2f}, {x0 + .1f, st, .2f}, tFascia[k]);
       return;
     }
     const float a = x0 + .28f, b = x0 + w - .28f, bh = s.trade == 'q' || s.trade == 'y' ? .25f : r.chance(.5f) ? .5f : .7f, dw = 1.1f;
@@ -13278,61 +13293,73 @@ struct Kit {
     float dx = r.chance(.6f) ? (r.chance(.5f) ? a + .1f : b - dw - .1f) : (a + b - dw) * .5f;
     Finish pil = S(trim, M_STONE, .8f, 0, .5f), dark = S(0x1c1f20, M_PLAIN, .5f),
            met = S(s.look == 1 || s.trade == 'q' ? 0x8a7444 : 0xa8acae, M_METAL, .35f, 0, .8f);
+    // GTAMS buildings are solid masses, so the joinery has to stand proud of the wall like a classic
+    // dutch shopfront: pilasters, stallrisers, glazing and the door all project from the facade plane
+    // towards the street (positive z). The old negative-z recesses were built for hollow NYC shells
+    // and got buried inside the mass, leaving only the sign on a blank wall.
     m.st = pil;
-    for (float q : {x0, b}) m.bbox({q, 0, -.3f}, {q + .28f, sg, .08f}, 16 | 4 | 8);
+    for (float q : {x0, b}) m.bbox({q, 0, 0}, {q + .28f, sg, .30f}, 16 | 4 | 8);
     m.st = S(rgb(s.bg) * .82f, M_PLAIN, .55f);
-    m.bbox({x0 + .05f, sg, -.3f}, {x0 + w - .05f, st, .15f}, 16);
+    m.bbox({x0 + .05f, sg, 0}, {x0 + w - .05f, st, .22f}, 16);
     m.st = pil;
     flatWall(m, x0, x0 + w, st, G);
     float c = x0 + w * .5f;
     m.st = S({.82f, .82f, .82f}, M_SIGN, .5f, .05f, 1);
-    m.quadUV({c - sw * .5f, sg + .03f, .156f}, {c + sw * .5f, sg + .03f, .156f}, {c + sw * .5f, sg + .03f + sw / 8, .156f},
-             {c - sw * .5f, sg + .03f + sw / 8, .156f}, tFascia[k]);
+    m.quadUV({c - sw * .5f, sg + .03f, .226f}, {c + sw * .5f, sg + .03f, .226f}, {c + sw * .5f, sg + .03f + sw / 8, .226f},
+             {c - sw * .5f, sg + .03f + sw / 8, .226f}, tFascia[k]);
     if (shut) {
       rollGate(m, a, 0, b - a, gt - .3f, tGate, r.chance(.7f) ? r.i(8) : -1);
       return;
     }
     m.st = S(0xffffff, M_SHOPWIN, .1f);
     auto pane = [&](float p, float q, float y0, float z) { m.quadUV({p, y0, z}, {q, y0, z}, {q, gt, z}, {p, gt, z}, {u + p - a, y0, u + q - a, gt}); };
-    if (dx - a > .2f) pane(a, dx, bh, -.12f);
-    if (b - dx - dw > .2f) pane(dx + dw, b, bh, -.12f);
-    pane(dx + .1f, dx + dw - .1f, .15f, -.75f);
+    // display glass on the face of the joinery, kickers below, header above
+    if (dx - a > .2f) pane(a, dx, bh, .16f);
+    if (b - dx - dw > .2f) pane(dx + dw, b, bh, .16f);
+    pane(dx + .1f, dx + dw - .1f, .15f, -.34f);
     m.st = S(rgb(s.trim) * .8f, M_PLAIN, .5f);
-    m.bbox({a, 0, -.2f}, {dx, bh, -.02f}, 16 | 4);
-    m.bbox({dx + dw, 0, -.2f}, {b, bh, -.02f}, 16 | 4);
+    m.bbox({a, 0, .02f}, {dx, bh, .16f}, 16 | 4);
+    m.bbox({dx + dw, 0, .02f}, {b, bh, .16f}, 16 | 4);
     m.st = dark;
-    m.bbox({a, gt, -.2f}, {b, sg, .02f}, 16 | 8 | 3);
-    m.quad({dx, .012f, -.02f}, {dx + dw, .012f, -.02f}, {dx + dw, .012f, -.8f}, {dx, .012f, -.8f});
+    m.bbox({a, gt, .02f}, {b, sg, .2f}, 16 | 8 | 3);
+    m.quad({dx, .012f, .2f}, {dx, .012f, -.95f}, {dx + dw, .012f, -.95f}, {dx + dw, .012f, .2f});
     m.st = pil;
-    m.quad({dx, 0, -.02f}, {dx, 0, -.75f}, {dx, gt, -.75f}, {dx, gt, -.02f});
-    m.quad({dx + dw, 0, -.75f}, {dx + dw, 0, -.02f}, {dx + dw, gt, -.02f}, {dx + dw, gt, -.75f});
-    m.quad({dx, gt, -.78f}, {dx + dw, gt, -.78f}, {dx + dw, gt, -.02f}, {dx, gt, -.02f});
+    // doorway set back into the building: jambs and header run behind the facade plane (negative z),
+    // the glass sits at the back of the opening. The old +z porch stood on the pavement.
+    m.quad({dx, 0, .2f}, {dx, gt, .2f}, {dx, gt, -.95f}, {dx, 0, -.95f});
+    m.quad({dx + dw, 0, -.95f}, {dx + dw, gt, -.95f}, {dx + dw, gt, .2f}, {dx + dw, 0, .2f});
+    m.quad({dx, gt, -.95f}, {dx, gt, .2f}, {dx + dw, gt, .2f}, {dx + dw, gt, -.95f});
     m.st = met;
-    for (float q : {dx + .06f, dx + dw - .06f}) m.bbox({q - .05f, 0, -.78f}, {q + .05f, gt, -.70f}, 16 | 12);
-    m.bbox({dx, 2.2f, -.78f}, {dx + dw, 2.27f, -.70f}, 19);
-    m.bbox({dx + dw - .26f, .95f, -.70f}, {dx + dw - .22f, 1.35f, -.65f}, 16);
+    for (float q : {dx + .06f, dx + dw - .06f}) m.bbox({q - .05f, 0, -.98f}, {q + .05f, gt, -.9f}, 16 | 12);
+    m.bbox({dx, 2.2f, -.98f}, {dx + dw, 2.27f, -.9f}, 19);
+    m.bbox({dx + dw - .26f, .95f, -.87f}, {dx + dw - .22f, 1.35f, -.82f}, 16);
     auto bars = [&](float p, float q) {
       if (q - p < .3f) return;
       int n = std::max(1, (int)roundf((q - p) / 1.9f));
       for (int i = 0; i <= n; i++) {
         float t = lerp(p, q, (float)i / n);
-        m.bbox({t - .03f, bh, -.13f}, {t + .03f, gt, -.04f}, 28);
+        m.bbox({t - .03f, bh, .14f}, {t + .03f, gt, .2f}, 28);
       }
-      m.bbox({p, bh, -.13f}, {q, bh + .05f, -.02f}, 23);
+      m.bbox({p, bh, .14f}, {q, bh + .05f, .2f}, 23);
     };
     bars(a, dx);
     bars(dx + dw, b);
     for (int i = r.i(3); i < 4; i++) {
       float q = r.r(a + .1f, b - .7f);
       if (q > dx - .62f && q < dx + dw) continue;
-      decal(m, {q, r.r(bh + .1f, 1.7f), -.112f}, {.52f, 0, 0}, {0, .72f, 0}, tPosters[r.i(12)]);
+      decal(m, {q, r.r(bh + .1f, 1.7f), .17f}, {.52f, 0, 0}, {0, .72f, 0}, tPosters[r.i(12)]);
     }
-    if (strchr("rbyp", s.trade)) decal(m, {dx > c ? dx - .6f : dx + dw + .1f, 1.1f, -.10f}, {.5f, 0, 0}, {0, .42f, 0}, tMenuBoard);
+    if (strchr("rbyp", s.trade)) decal(m, {dx > c ? dx - .6f : dx + dw + .1f, 1.1f, .18f}, {.5f, 0, 0}, {0, .42f, 0}, tMenuBoard);
     if (r.chance(.45f)) {
       float q = dx > c ? a + .3f : b - 1.6f;
-      decal(m, {q, 2.1f, -.105f}, {1.2f, 0, 0}, {0, .46f, 0}, tNeon[s.trade == 'n' && strstr(s.name, "NAIL") ? 18 : neon[tr]], .30f);
+      decal(m, {q, 2.1f, .175f}, {1.2f, 0, 0}, {0, .46f, 0}, tNeon[s.trade == 'n' && strstr(s.name, "NAIL") ? 18 : neon[tr]], .30f);
     }
+#if GTAMS
+    // Dutch storefronts rarely carry a front tent; only the small fruit shops do. Keep it rare.
+    if (strchr("dgrylnc", s.trade) && r.chance(.08f)) {  // awning, striped or plain with a scalloped edge
+#else
     if (strchr("dgrylnc", s.trade) && r.chance(.62f)) {  // awning, striped or plain with a scalloped edge
+#endif
       bool stripe = r.chance(.4f);
       int n = stripe ? std::max(5, (int)(w / .55f)) : std::max(3, (int)(w / 1.6f));
       float d = r.r(.9f, 1.3f);
@@ -17519,6 +17546,11 @@ struct Kit {
   }
   // What moves or changes with the hour, drawn each frame on the main thread: the headline bands, and the floodlit top of the Empire State after dark.
   static void westLive(MB &b, vec3 eye) {
+#if GTAMS
+    (void)b;
+    (void)eye;
+    return;  // ticker-tape bands and the Empire State glow are Manhattan; Amsterdam has no use for them
+#else
     static const Poly tower = tickerPoly(), bank = [] {
       for (auto &q : gMap.block)
         if (q.i == A7 && q.n == 44)
@@ -17545,6 +17577,7 @@ struct Kit {
       band(bank, 4.9f, 1.5f, .54f, twTick[1], 2.6f);
     }
     if (gEnv.lamps() && wGlowMesh.n) R.inst(&wGlowMesh, mTrans({WE_X, CURB, WE_Z}));
+#endif
   }
   // ---- 34th Street: the store on Herald Square, the arena, the post office, the Empire State; and the bus terminal ----
   static constexpr float WE_X = 718, WE_Z = 1027.5f;  // axis of the Empire State
@@ -36113,9 +36146,12 @@ struct CarBuild {
     mirrors(.80f, 1.02f, trim);
     antenna({-1.98f, 1.01f, .30f}, .55f, {-.1f, 1, 0});
     antenna({-1.98f, 1.01f, -.35f}, .30f, {0, 1, 0});
-#if GTAMS
-    Finish blue = S(0xf05a1a, M_METAL, .28f, 0, .0f);
-    Finish stripe2 = S(0x12306e, M_METAL, .28f, 0, .0f);
+#if 0  // Dutch Politie livery reverted 2026-12-28: kept for a later, better attempt
+    // Dutch Politie livery: white body with the diagonal blue/orange-red stripes ("oog") that sweep
+    // across the flanks. Colours follow the real cars; the stripes themselves are painted on the
+    // flank decal below.
+    Finish blue = S(0x12306e, M_METAL, .28f, 0, .0f);
+    Finish stripe2 = S(0xe8501e, M_METAL, .28f, 0, .0f);
 #else
     Finish blue = S(0x173a8a, M_METAL, .28f, 0, .0f);
 #endif
@@ -36126,7 +36162,9 @@ struct CarBuild {
     };
     for (float e : {0.f, 1.f}) {
       float yy = y - .055f * e, h = e > 0 ? .012f : .032f;
-#if GTAMS
+#if 0  // Dutch politie livery reverted 2026-12-28
+      // GTAMS uses the diagonal oog decal for the flank livery; the old horizontal door bands are
+      // skipped so they don't fight the stripes.
       Finish st = e > 0 ? stripe2 : blue;
 #else
       Finish st = blue;
@@ -36137,6 +36175,11 @@ struct CarBuild {
     for (int q_ : {1, -1}) {
       decal(o.part[q_ > 0 ? VP_DOOR_FR : VP_DOOR_FL], sh.uOf(.40f), .725f, .84f, .30f, CarSigns::copDoor, q_);
       if (hi) decal(o.body, sh.L - (sh.L - sh.uOf(-1.95f)), .74f, .30f, .055f, CarSigns::copRear, q_);
+#if 0  // Dutch politie livery reverted 2026-12-28
+      // Rear door carries the same stripes plus the POLITIE wordmark on the white upper field, so the
+      // name reads once on the rear passenger door as on a real wagon. Front door stays stripes-only.
+      decal(o.part[q_ > 0 ? VP_DOOR_RR : VP_DOOR_RL], sh.uOf(-.62f), .725f, .84f, .30f, CarSigns::copWord, q_);
+#endif
     }
     {
       MB m(&o.part[VP_TRUNK]);
@@ -36156,10 +36199,19 @@ struct CarBuild {
       m.st = S(0x1c1e22, M_PLAIN, .4f);
       m.roundBox(p + vec3{0, .0f, 0}, {.115f, .022f, .56f}, .015f);
       for (float q_ : {-1.f, 1.f}) {
+#if 0  // Dutch politie livery reverted 2026-12-28
+        // Dutch police lightbars are blue only; the red/blue split is American.
+        m.st = S(0x1838b0, M_PLAIN, .08f);
+#else
         m.st = S(q_ < 0 ? 0xb0141c : 0x1838b0, M_PLAIN, .08f);
+#endif
         m.roundBox(p + vec3{0, .062f, q_ * .335f}, {.105f, .045f, .225f}, .02f);
         MB l(&o.lit[q_ < 0 ? LT_RED : LT_BLUE]);
+#if 0  // Dutch politie livery reverted 2026-12-28
+        l.st = S(0x2850ff, M_GLOW, .4f, .55f);
+#else
         l.st = S(q_ < 0 ? 0xff1c14 : 0x2850ff, M_GLOW, .4f, .55f);
+#endif
         l.roundBox(p + vec3{0, .062f, q_ * .335f}, {.108f, .048f, .228f}, .02f);
       }
       m.st = S(0xd8dce0, M_PLAIN, .1f);
@@ -37373,10 +37425,16 @@ struct CarBuild {
     }
     if (kind == VK_POLICE) {
       vec3 p = sh.roof(.34f, 0);
+#if 0  // Dutch politie livery reverted 2026-12-28
+      m.st = S(0x1838b0, M_PLAIN, .1f);
+      m.box(p + vec3{0, .1f, -.3f}, {.1f, .06f, .26f}, 4);
+      m.box(p + vec3{0, .1f, .3f}, {.1f, .06f, .26f}, 4);
+#else
       m.st = S(0xb0141c, M_PLAIN, .1f);
       m.box(p + vec3{0, .1f, -.3f}, {.1f, .06f, .26f}, 4);
       m.st = S(0x1838b0, M_PLAIN, .1f);
       m.box(p + vec3{0, .1f, .3f}, {.1f, .06f, .26f}, 4);
+#endif
     }
     if (kind == VK_TRUCK) {
       m.st = S(0xf6f4ee, M_CARPAINT, .5f);
@@ -37997,10 +38055,18 @@ struct CarArt {
       l.fem = false;
       l.topT = 0;
       l.longS = true;
+#if GTAMS
+      // Dutch Politie uniform: police-blue jacket, darker trousers, peaked service cap.
+      l.top = l.top2 = rgb(0x12306e);
+      l.pants = rgb(0x101828);
+      l.hatT = 6;
+      l.hat = rgb(0x12306e);
+#else
       l.top = l.top2 = rgb(0x16203a);
       l.pants = rgb(0x12182c);
       l.hatT = 2;
       l.hat = rgb(0x10182e);
+#endif
       l.phones = l.open = l.stripes = l.capBack = false;
       l.hairT = 0;
       l.baggy = 1.1f;
@@ -39123,7 +39189,8 @@ enum BlipIcon {
   BI_MONEY,
   BI_ENEMY,
   BI_FRIEND,
-  BI_SKATE
+  BI_SKATE,
+  BI_COFFEE
 };
 struct Blip {
   vec3 p;
@@ -51689,6 +51756,17 @@ static Look driverLook(const VehS &o) {
   Rng r((int)(o.gen * 7919u % 1000003u));
   Look l = randomLook(r);
   if (o.driver == DR_COP) {
+#if GTAMS
+    // Dutch Politie: police-blue jacket, peaked service cap.
+    l.topT = 2;
+    l.top = rgb(0x12306e);
+    l.top2 = rgb(0x1a3f8f);
+    l.pants = rgb(0x101828);
+    l.shoeT = 2;
+    l.shoe = rgb(0x141416);
+    l.hatT = 6;
+    l.hat = rgb(0x12306e);
+#else
     l.topT = 2;
     l.top = rgb(0x16203a);
     l.top2 = rgb(0x24365c);
@@ -51697,6 +51775,7 @@ static Look driverLook(const VehS &o) {
     l.shoe = rgb(0x141416);
     l.hatT = 2;
     l.hat = rgb(0x121a30);
+#endif
     l.bag = 0;
   }
   if (l.topT == 3 && VEH[o.kind].cls != VC_CAR) l.topT = 2;
@@ -64636,6 +64715,11 @@ struct Harbor {
       }
   }
   void draw(MB &b, const View &v) {
+#if GTAMS
+    (void)b;
+    (void)v;
+    return;  // Hudson ferries, buoys, gulls and the bridge lights are Manhattan; Amsterdam has its own canals
+#else
     if (!built) build();
     static const Run run[] = {{RING, -880, 300, 5.2f, 44, 9.5f},     {FERRY, -960, -500, -7.5f, 32, 9},    {TUG, -1020, 700, 2.6f, 22, 7.4f},
                               {RING, -1000, -1300, -5.0f, 44, 9.5f}, {SAIL_A, -920, -200, 1.8f, 11, 3.3f}, {SAIL_B, -1060, 120, -1.5f, 9, 2.7f},
@@ -64687,6 +64771,7 @@ struct Harbor {
       for (float s : {-1.f, 1.f})
         if (len(vec3{x, 60, BR_Z} - v.eye) < 420)
           R.light({x + 12, bridgeY(x) - 2, BR_Z + s * 20}, rgb(0xd8e8ff) * (5 * n), 90, norm(vec3{-.14f, 1, -s * .05f}), .92f);  // floodlit steel
+#endif
   }
 };
 static Harbor harbor;
@@ -69587,6 +69672,22 @@ static mat4 mScale(float k) {
   return m;
 }
 static bool near2(vec3 a, vec3 b, float r, float h = 3) { return len2(flat(a - b)) < r * r && fabsf(a.y - b.y) < h; }
+#if GTAMS
+// The real coffeeshop table, nearest shop to a point within R metres, null when none is close.
+static const GtamsShop *gtamsShopAt(vec3 p, float R) {
+  const GtamsShop *best = nullptr;
+  float bd = R * R;
+  for (int i = 0; i < GTAMS_SHOPS_N; i++) {
+    const GtamsShop &s = GTAMS_SHOPS[i];
+    float d = (s.x - p.x) * (s.x - p.x) + (s.z - p.z) * (s.z - p.z);
+    if (d < bd) {
+      bd = d;
+      best = &s;
+    }
+  }
+  return best;
+}
+#endif
 static vec3 onLand(vec3 p) {
   p.y = W.ground(p.x, p.z, p.y + .02f).y;
   return p;
@@ -70389,6 +70490,15 @@ struct Places {
     }
     for (int i = 0; i < SPRAY_N; i++) gDash.blip(SPRAY[i].p, 0x4aa8ff, BI_SPRAY, false, SPRAY[i].name);
     for (auto &s : STALL) gDash.blip(s.p, 0xffa24a, BI_GUN, false, s.name);
+#if GTAMS
+    // Real Amsterdam coffeeshops on the radar inside the built map, the game's landmarks.
+    for (int i = 0; i < GTAMS_SHOPS_N; i++) {
+      const GtamsShop &s = GTAMS_SHOPS[i];
+      if (s.x < MAP_X0 || s.x > MAP_X1 || s.z < MAP_Z0 || s.z > MAP_Z1) continue;
+      if ((s.x - hero.p.x) * (s.x - hero.p.x) + (s.z - hero.p.z) * (s.z - hero.p.z) > 260 * 260) continue;
+      gDash.blip({s.x, W.ground(s.x, s.z, 4).y, s.z}, 0x7ecb4f, BI_COFFEE, false, s.name);
+    }
+#endif
     gDash.blip(SAFE.p, 0x5fe07a, BI_FRIEND, false, SAFE.name);
     if (len2(flat(SAFE.p - hero.p)) < 90 * 90) {
       vec3 p = onLand(SAFE.p);
@@ -73729,6 +73839,7 @@ enum Icon {
   IC_SWIM,
   IC_MAP,
   IC_KEY,
+  IC_COFFEE,
   IC_N
 };
 
@@ -74247,6 +74358,16 @@ struct Ink {
         p.poly(W_, {{36, 6}, {60, 16}, {60, 90}, {36, 80}});
         p.poly(W_, {{64, 16}, {92, 6}, {92, 80}, {64, 90}});
         break;
+      case IC_COFFEE: {
+        // Coffeeshop marker: a coffee cup with steam, the Amsterdamico.
+        p.poly(W_, {{20, 40}, {68, 40}, {62, 12}, {26, 12}});       // cup body
+        p.ring(W_, 74, 30, 12, 8);                                   // handle
+        p.fill(W_, 14, 6, 60, 6);                                    // saucer rim
+        bar(34, 78, 30, 92, 6);                                      // steam
+        bar(46, 74, 46, 92, 6);
+        bar(58, 78, 62, 92, 6);
+        break;
+      }
       default:
         bar(36, 48, 88, 48, 12);
         p.ring(W_, 24, 48, 16, 11);
@@ -76810,8 +76931,8 @@ struct Chart {
   // ---- blips ----
   static int iconOf(int b) {
     static const int k[] = {IC_DOT,    IC_FLAG, IC_PHONE, IC_COP,  IC_CAR,   IC_SPRAY, IC_PISTOL, IC_CROSS,
-                            IC_SHIELD, IC_JOB,  IC_RAMP,  IC_CASH, IC_SKULL, IC_SMILE, IC_BOARD};
-    return b >= 0 && b < 15 ? k[b] : (int)IC_DOT;
+                            IC_SHIELD, IC_JOB,  IC_RAMP,  IC_CASH, IC_SKULL, IC_SMILE, IC_BOARD,  IC_COFFEE};
+    return b >= 0 && b < 16 ? k[b] : (int)IC_DOT;
   }
   static bool pale(unsigned c) {
     vec3 k = rgb(c);
@@ -77042,9 +77163,9 @@ struct Chart {
     std::vector<std::pair<int, std::string>> leg;
     std::vector<unsigned> lc;
     static const char *what[] = {"",         "Destination", "Phone job", "Police", "Vehicle", "Spray shop", "Weapons", "Hospital", "Police station",
-                                 "Side job", "Stunt",       "Money",     "Enemy",  "Friend",  "Skate spot"};
+                                 "Side job", "Stunt",       "Money",     "Enemy",  "Friend",  "Skate spot", "Coffeeshop"};
     auto note = [&](const Blip &b) {
-      if (b.icon <= 0 || b.icon >= 15) return;
+      if (b.icon <= 0 || b.icon >= 16) return;
       for (auto &q : leg)
         if (q.first == b.icon) return;
       leg.push_back({b.icon, what[b.icon]});
@@ -78178,7 +78299,7 @@ struct Front {
   }
   void logo(float x, float y, float z, float in) {  // the name of the game
     Ink::Turn r(ink, x, y, -.045f);
-    const float w = GTAMS ? ink.width(FN_STEN, z, "GTA") + ink.width(FN_MARK, z * .78f, "ms") + z * .06f : ink.width(FN_STEN, z, "GRIDLOCK"), a = sat(in * 2);
+    const float w = GTAMS ? ink.width(FN_STEN, z, "GTA") + ink.width(FN_MARK, z * .78f, "msterdam") + z * .06f : ink.width(FN_STEN, z, "GRIDLOCK"), a = sat(in * 2);
 #if GTAMS
     const float mx = x + w + z * .38f;
     for (int k = 0; k < 3; k++) {
@@ -78199,7 +78320,7 @@ struct Front {
     f.low = C(0xf08c12);
 #if GTAMS
     ink.text(FN_STEN, z, x, y, C(0xffd23e, smooth(.12f, .5f, in)), "GTA", -1, f);
-    ink.text(FN_MARK, z * .78f, x + ink.width(FN_STEN, z, "GTA") + z * .04f, y + z * .10f, C(0xffe7a0, smooth(.12f, .5f, in)), "ms", -1, f);
+    ink.text(FN_MARK, z * .78f, x + ink.width(FN_STEN, z, "GTA") + z * .04f, y + z * .10f, C(0xffe7a0, smooth(.12f, .5f, in)), "msterdam", -1, f);
 #else
     ink.text(FN_STEN, z, x, y, C(0xffd23e, smooth(.12f, .5f, in)), "GRIDLOCK", -1, f);
 #endif
@@ -78270,7 +78391,10 @@ struct Front {
         logo(66, 152, z, t * .8f);
         Hud::Fx f = Hud::ol(2);
         f.track = .06f;
-        ink.text(FN_CAPS, 19, 70, 152 + z * .60f + 42, C(Ink::PAPER, smooth(.9f, 1.3f, t)), GTAMS ? "AMSTERDAM LIFESTYLE SIM" : "MIDTOWN MANHATTAN.  ANY SET OF WHEELS.", -1, f);
+        {  // same tilt and pivot as the logo above it
+          Ink::Turn q(ink, 66, 152, -.045f);
+          ink.text(FN_CAPS, 28.5f, 70, 152 + z * .60f + 28, C(Ink::PAPER, smooth(.9f, 1.3f, t)), GTAMS ? "VIBECITY MOKUM" : "MIDTOWN MANHATTAN.  ANY SET OF WHEELS.", -1, f);
+        }
       } else
         logo(66, 104, z * .72f, 9);
       column(74, page == HOME ? 356 : 300, 1);
@@ -79586,7 +79710,7 @@ static void clearAllInput() {
 static void bootStep() {
   switch (bootStage) {
     case 0:
-      js_on_load_progress(0.06f, "BROODJES EN KOFFIE");
+      js_on_load_progress(0.06f, "MIXING PAINT");
       saves.open("");
       if (gLite > 1)
         R.gfx.setPreset(0);
@@ -79607,31 +79731,31 @@ static void bootStep() {
         js_on_load_progress(0.14f + 0.2f * R.compiled / R.todo.size(), ("COMPILING SHADERS " + std::to_string(R.compiled + 1) + "/" + std::to_string(R.todo.size())).c_str());
         break;
       }
-      js_on_load_progress(0.35f, "LICHTEN OP DE BRUG");
+      js_on_load_progress(0.35f, "MIXING LIGHT");
       R.init([](float) {});
       js_on_load_progress(0.38f, "BAKING TYPEFACES");
       bootStage = 2;
       break;
     case 2:
       ui.init();
-      js_on_load_progress(0.45f, "PAINTING DE ZUID AS");
+      js_on_load_progress(0.45f, "PAINTING THE CITY");
       bootStage = 3;
       break;
     case 3:
       W.initAtlasOnly();
-      js_on_load_progress(0.56f, "ZETTEN DE AMSTERDAMMERTJES");
+      js_on_load_progress(0.56f, "BUILDING PROPS");
       bootStage = 4;
       break;
     case 4:
       W.initPropsAndTiles();
       farCursor = 0;
-      js_on_load_progress(0.60f, "STROOIKAK EN STEEN");
+      js_on_load_progress(0.60f, "POURING ASPHALT");
       bootStage = 5;
       break;
     case 5: {
       bool done = W.initFarBatch(farCursor, 40);
       float frac = W.tile.empty() ? 1.f : (float)farCursor / (float)W.tile.size();
-      js_on_load_progress(0.60f + 0.18f * frac, "STROOIKAK EN STEEN");
+      js_on_load_progress(0.60f + 0.18f * frac, "POURING ASPHALT");
       if (done) bootStage = 6;
       break;
     }
@@ -79649,14 +79773,14 @@ static void bootStep() {
 #else
       W.stream({-33, 0, -1}, {0, 0, 0}, true);
 #endif
-      js_on_load_progress(0.84f, "STALLING DE FIETSEN");
+      js_on_load_progress(0.84f, "WAXING CARS");
       bootStage = 7;
       break;
     case 7:
       cars.init();
       bikeArt.init();
       helmetArt.init();
-      js_on_load_progress(0.91f, "DE GRACHTEN WORDT WANNEK WIJS");
+      js_on_load_progress(0.91f, "WAKING EVERYBODY UP");
       bootStage = 8;
       break;
     case 8:
@@ -79861,6 +79985,15 @@ EMSCRIPTEN_KEEPALIVE void wasm_spawn_ride(int preset) {
     snd.play(SX_DOOR, .8f, 0, 1.15f);
     gSand.announce(names[k], "DELIVERED AHEAD  -  FULL NITRO", 0x52e596, 2.4f);
   }
+}
+// Dev probe only, never bound to a key: drops a parked Politie wagon ahead so the livery can be
+// checked in the browser without waiting for a wanted level.
+EMSCRIPTEN_KEEPALIVE void wasm_spawn_cop() {
+  if (!WasmApp::ready) return;
+  vec3 fwd = yawDir(hero.yaw);
+  vec3 pos = hero.p + fwd * 6.5f + vec3{0, .35f, 0};
+  pos.y = W.ground(pos.x, pos.z, pos.y + 2.5f).y + .35f;
+  cars.spawn(VK_POLICE, pos, hero.yaw, VM_PARKED);
 }
 EMSCRIPTEN_KEEPALIVE void wasm_set_vibe(int v) {
   if (!WasmApp::ready) return;

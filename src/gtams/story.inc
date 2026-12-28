@@ -25,11 +25,25 @@ static void gtamsDeliver(Missions &job, const GtamsStop *stops, int n, const cha
     char line[96];
     std::snprintf(line, sizeof line, "Deliver to %s  %d/%d", stop.shop, i + 1, n);
     job.goal(stop.at, line, 3.2f);
+#if GTAMS
+    // The drop completes with a GET IN at the marked coffeeshop, no interior needed yet.
+    if (job.at(stop.at, 3.4f)) {
+      const GtamsShop *sh = gtamsShopAt(hero.p, 6.f);
+      gDash.hint(sh ? std::string("E: GET IN, ") + sh->name : "E: GET IN", .2f);
+      if (gKeys.act) {
+        gKeys.act = false;
+        job.cnt++;
+        job.enter = true;
+        if (job.cnt >= n) job.next();
+      }
+    }
+#else
     if (job.at(stop.at, 3.4f)) {
       job.cnt++;
       job.enter = true;
       if (job.cnt >= n) job.next();
     }
+#endif
     return;
   }
   job.pass(doneLine);

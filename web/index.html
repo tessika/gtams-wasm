@@ -527,7 +527,7 @@
       z-index: 22;
     }
 
-    /* Loading and Error Screen */
+    /* Loading and Error Screen — Amsterdam night: dark canal water, three saltires, taxi orange */
     #boot-screen {
       position: absolute;
       inset: 0;
@@ -535,16 +535,37 @@
       align-items: center;
       justify-content: center;
       padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(16px + var(--safe-bottom)) calc(16px + var(--safe-left));
-      background: var(--bg);
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(251, 181, 28, 0.07), transparent 55%),
+        linear-gradient(180deg, #0d0b11 0%, #14111a 58%, #0d0b11 100%);
       z-index: 40;
     }
 
     .boot-card {
+      position: relative;
       width: min(520px, 100%);
-      padding: clamp(18px, 4vw, 30px);
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
+      padding: clamp(20px, 4.5vw, 34px) clamp(18px, 4vw, 30px);
+      border: 1px solid rgba(251, 181, 28, 0.22);
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(24, 21, 30, 0.96), rgba(15, 13, 19, 0.96));
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+
+    /* three red saltires down the side, the Amsterdam mark */
+    .boot-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 6px;
+      background:
+        linear-gradient(45deg, transparent 42%, #c4161c 42%, #c4161c 58%, transparent 58%),
+        linear-gradient(-45deg, transparent 42%, #c4161c 42%, #c4161c 58%, transparent 58%);
+      background-size: 12px 24px;
+      background-color: #1a0d10;
+      opacity: 0.9;
     }
 
     .boot-brand {
@@ -558,6 +579,7 @@
       letter-spacing: 0.04em;
       line-height: 1;
       color: var(--accent);
+      text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
     }
 
     .boot-xxx {
@@ -579,23 +601,25 @@
     }
 
     .checker-rule {
-      height: 8px;
-      margin: 12px 0 16px;
+      height: 10px;
+      margin: 14px 0 14px;
       background-image:
         linear-gradient(45deg, var(--accent) 25%, transparent 25%),
         linear-gradient(-45deg, var(--accent) 25%, transparent 25%),
         linear-gradient(45deg, transparent 75%, var(--accent) 75%),
         linear-gradient(-45deg, transparent 75%, var(--accent) 75%);
-      background-size: 16px 16px;
-      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
-      border-top: 1px solid var(--border-dim);
-      border-bottom: 1px solid var(--border-dim);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      border-top: 1px solid rgba(251, 181, 28, 0.5);
+      border-bottom: 1px solid rgba(251, 181, 28, 0.5);
+      opacity: 0.95;
     }
 
     .boot-sub {
-      margin: 0 0 16px;
+      margin: 0 0 20px;
       font-size: clamp(0.9rem, 2.5vw, 1rem);
       line-height: 1.45;
+      letter-spacing: 0.02em;
       color: var(--ink-muted);
     }
 
@@ -622,16 +646,16 @@
     .progress-track {
       width: 100%;
       height: 14px;
-      border: 2px solid var(--border);
-      border-radius: 4px;
-      background: var(--bg);
+      border: 1px solid rgba(251, 181, 28, 0.35);
+      border-radius: 3px;
+      background: rgba(0, 0, 0, 0.45);
       overflow: hidden;
     }
 
     .progress-fill {
       width: 4%;
       height: 100%;
-      background: var(--accent);
+      background: repeating-linear-gradient(-45deg, var(--accent) 0 10px, #e09c0c 10px 20px);
       transition: width 140ms ease-out;
     }
 
@@ -892,9 +916,9 @@
     <!-- Loading & Error Overlay -->
     <section id="boot-screen" aria-label="Game loader">
       <div class="boot-card">
-        <h1 class="boot-brand">GTAms <svg class="boot-xxx" viewBox="0 0 28 72" aria-hidden="true"><path d="M6 4 L22 20 M22 4 L6 20 M6 28 L22 44 M22 28 L6 44 M6 52 L22 68 M22 52 L6 68" /></svg></h1>
+        <h1 class="boot-brand">GTAmsterdam <svg class="boot-xxx" viewBox="0 0 28 72" aria-hidden="true"><path d="M6 4 L22 20 M22 4 L6 20 M6 28 L22 44 M22 28 L6 44 M6 52 L22 68 M22 52 L6 68" /></svg></h1>
         <div class="checker-rule" aria-hidden="true"></div>
-        <p class="boot-sub">Amsterdam Lifestyle Sim. Tap or click once ready to enable sound.</p>
+        <p class="boot-sub">Vibecity Mokum. Tap or click once ready to enable sound.</p>
 
         <div id="boot-progress-wrap">
           <div class="progress-row">
@@ -1513,7 +1537,7 @@
         markRun('DOWNLOADING ENGINE');
         const s = document.createElement('script');
         s.async = true;
-        s.src = 'gtams.js?v=59';
+        s.src = 'gtams.js?v=65';
         s.onerror = function () { showBootError('The game could not be downloaded. Check your connection and reload.'); };
         document.body.appendChild(s);
         let secs = 0;
@@ -2285,7 +2309,7 @@
       window.Module = {
         canvas: canvas,
         locateFile: function (path) {
-          return path + '?v=59';
+          return path + '?v=65';
         },
         setStatus: function (text) {
           if (!text || engineReady) return;

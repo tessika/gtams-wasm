@@ -62,10 +62,13 @@ Waag origin, unchanged:
 - longitude `4.900350012096773`
 
 ```
-MAP_X0 = -400, MAP_X1 = 320, MAP_Z0 = -340, MAP_Z1 = 360
+MAP_X0 = -470, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 360
 ```
 
-These bounds are in `src/gtams.cpp`. Spawn is `{0, 0, 28}`, yaw `-π/2`, looking north at the Waag. Engine yaw `0` faces east (`+x`); north is `-z`. Canal bed is `-3.2`. Water surface is `WATER_Y = -2.2`. Street ground is `y = 0`.
+These bounds are in `src/gtams.cpp` (extended for C-02 west and C-03 north; the C-03 strip
+occupies `x [-380, 60]`, `z [-780, -230]`). Spawn is `{0, 0, 28}`, yaw `-π/2`, looking north
+at the Waag. Engine yaw `0` faces east (`+x`); north is `-z`. Canal bed is `-3.2`. Water
+surface is `WATER_Y = -2.2`. Street ground is `y = 0`.
 
 What is actually drawn and queried today:
 
@@ -75,6 +78,7 @@ What is actually drawn and queried today:
 | Nieuwmarkt baseline | `src/gtams/base_data.inc` | Live. Bounds `-320..320`, `-340..360`. 820 ways, 63 waters, 41 bridges, 1485 masses |
 | C-01 west strip | `src/gtams/c01_data.inc`, `src/gtams/c01_kit.inc` | Live. `MAP_X0` is `-400`. 24 ways, 54 masses, 0 new waters, 0 new bridges |
 | C-02 Damrak / Damstraat mouth | `src/gtams/c02_data.inc`, `src/gtams/c02_kit.inc` | Baked, **not included**. 35 ways, 57 masses. Bounds `x -470..-380`, `z -230..180`. Log: `DEV-C02.md` |
+| C-03 Damrak north / Centraal | `src/gtams/c03_data.inc`, `src/gtams/c03_kit.inc` | Baked and hooked. 312 ways, 262 masses, 10 waters, 27 bridges. Bounds `x -380..60`, `z -780..-230`. Centraal shell at 40 m. Audit clean. Log: `DEV-C03.md` |
 | Street furniture tables | `src/gtams/street_data.inc` | Live. OSM lamps, signals, racks, baskets, plates, and municipal bins |
 | Coffeeshops | `src/gtams/shops.inc`, `data/gtams/coffeeshops.json` | Live map labels. Named fascias not painted |
 | Retail fronts | `src/gtams/retail.inc`, `data/gtams/retail.json` | Live paint when a mass is within 18 m |
@@ -220,6 +224,7 @@ chart.inc
 | `src/gtams/kit.inc` | Ground, canals, masses, shops, furniture, bikes |
 | `src/gtams/c01_kit.inc` | C-01 draw |
 | `src/gtams/c02_kit.inc` | C-02 draw. Not hooked |
+| `src/gtams/c03_kit.inc` | C-03 draw. Hooked: Damrak north, Centraal |
 | `src/gtams/chart.inc` | Amsterdam city map |
 | `src/gtams/street_data.inc` | Lamps, bins, signals, racks, baskets, plates |
 | `src/gtams/shops.inc` | Coffeeshop table |
@@ -318,6 +323,39 @@ Agents may work at the same time on different units. They may not silently share
 
 Status values: `open`, `in progress`, `review`, `done`, `blocked`.
 
+### Division of labour (decided 2026-12-28)
+
+- **Expansion subagents** bake one contiguous strip at a time: real street geometry, real
+  names, real connections, sealed-route audit at 0. They must base every macro-block on
+  visual references of the real street (OSM, Wikimedia, street-level photos) and record
+  provenance per block in `data/gtams/c04_sources.json`-style files. They do NOT build WASM,
+  bump cache, or edit `src/gtams.cpp` hooks — they leave hook instructions in `DEV-C*.md`.
+- **Session main (parent)** hooks each baked strip, rebuilds, bumps cache, reviews in the
+  browser, and schedules the next strip.
+- **Second-pass detailing** (storefront fronts, furniture, gable dressing, planting, named
+  fascias) is a separate pass owned by session main or a dedicated shops/dressing agent —
+  the expansion agents deliver skeleton-plus-accurate-massing only. Dressed strips wait
+  until the ring is covered or the user prioritises dressing an area.
+- The pipeline continues strip by strip until the full planned ring is covered: after C-04
+  (Jordaan east) expect Jordaan west, Oud-West, then Museum Quarter, De Pijp, Oost,
+  Nieuw-West per the locked growth order.
+- **Map accuracy + connections are acceptance criteria, not nice-to-haves** (user
+  2026-12-28): every strip must extend the map to match the real Amsterdam geography
+  (street positions, canal polylines, bridge locations verified against OSM), and every
+  connection to already-baked strips must be correct — snapped seams, no gaps, no overlaps,
+  no sealed routes. The audit count must read 0 before a strip counts as delivered.
+- **Deliver in blocks**: each strip lands as its own reviewable unit (bake -> hook ->
+  build -> browser test) so progress is visible and testable as the city grows. Never
+  batch multiple strips into one delivery.
+- **Recycle from ASSETS.md** wherever it fits the scene (user 2026-12-28): see the
+  standing guidance below and `ASSETS.md` for the inventory. Strong fits so far:
+  pushcarts / hotdog carts / sandwich boards / planters / news stand for market streets
+  (Albert Heijn crates, flower stalls, cheese-cart adaptations), `park()` technique for
+  Vondelpark / Oosterpark / Plantage, church spires and water towers as small-landmark
+  filler, `subway()` entrances adapted for Dutch train stations undergronde, and NJ
+  industrial kit shapes for the DOKHaven / Java-eiland docklands later.
+
+
 | Id | Unit | Scope | Owner | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
 | A-01 | YA75 De Waag | Nieuwmarkt 4, square, Geldersekade, Kloveniersburgwal | session main | review | Landmark shell stays. Ordinary neighbours come from the baseline masses. |
@@ -329,7 +367,8 @@ Status values: `open`, `in progress`, `review`, `done`, `blocked`.
 | A-05 | Lastage / Nieuwmarkt approaches | Streets that feed the square inside slice 1 | — | open | Extend the same skeleton baker. |
 | C-01 | West strip part 1 | Damstraat, Beursplein, Damrak mid, west to `x = -400` | session main | review | Hooked. Pijlsteeg wall still gappy. Log: `DEV-C01.md`. |
 | C-02 | Damrak / Damstraat mouth | West of `-400` to the Dam east buildings, including De Bijenkorf shell | expand agent | review | Baked, not hooked. Do not fill Dam Square. Log: `DEV-C02.md`. |
-| C-03 | Next west or north part | After C-02 is hooked: Dam east wall, then north toward Centraal, short of Centraal | — | open | One contiguous part. Release it for review. |
+| C-03 | Next west or north part | After C-02 is hooked: Dam east wall, then north toward Centraal, short of Centraal | expansion agent | review | Baked and kit-drawn: Damrak north, Stationsplein, Prins Hendrikkade, Open Havenfront, Centraal shell. Audit clean (0 sealed samples). WASM not built here. Log: `DEV-C03.md`. In the v64 bundle. |
+| C-04 | Jordaan east | Contiguous strip west of `x = -470`: Jordaan canal streets, steegs, real block references | expansion agent | in progress | Bakes `c04_*` only; parent hooks and builds. Per-macro-block visual-reference provenance required. Log will be `DEV-C04.md`. |
 | D-01 | Classic shop fronts | Real chains at approximate addresses | shops agent | in progress | Table is in `retail.inc`. Five fronts are parent-ready. Close-up review still needed. |
 | PLAY-01 | Canal parking and clear ways | Quay parking lane; poles and trees off roads and bike paths | session main | review | In `v=44`. Browser drive/walk not finished. |
 | PLAY-02 | Death keeps the run | Respawn near the fall; map and directions stay | session main | review | Coded. Actual death not verified. Poison at spot 8 did not fire. |
@@ -403,11 +442,13 @@ radios/
 - Asset and shop questions above are still unanswered.
 - `v=48` made narrow streets one-way. The corridor guard added earlier put **both** traffic lanes at offset 0 when the corridor was under 4.4 m wide, so two vehicles drove face to face down the same centreline and neither could pass: that is the head-on holdup the user reported. A corridor under 4.4 m now emits only the forward lane, leaving `back` empty, which the engine already reads as one-way and signs with the one-way decal. Applied to all four way tables (base, C-01, C-02, C-03).
 - `v=49` removed the New York references from the loading screen. `PAINTING MANHATTAN` is gone; the boot labels are now Dutch (`BROODJES EN KOFFIE`, `LICHTEN OP DE BRUG`, `PAINTING DE ZUID AS`, `ZETTEN DE AMSTERDAMMERTJES`, `STROOIKAK EN STEEN`, `STALLING DE FIETSEN`, `DE GRACHTEN WORDT WANNEK WIJS`). The `Manhattan lattice` mentions left in `src/gtams/roads.inc` are source comments only. `Empire` (Nieuwendijk) and `The Bronx` (Ter Haarstraat) in `shops.inc` are real Amsterdam venues and stay. The native macOS save path and `Gridlock '02` plist strings are untouched: changing them would orphan existing saves.
+- **Correction (v64+): the game is English everywhere.** The Dutch boot labels above were reverted to English (`MIXING PAINT`, `MIXING LIGHT`, `PAINTING THE CITY`, `BUILDING PROPS`, `POURING ASPHALT`, `WAXING CARS`, `WAKING EVERYBODY UP`). Dutch stays only in in-world assets (street plates, shop fascia, addresses) unless the user says otherwise.
 - `v=50` added the developer street-audit layer and fixed a latent cache bug. The audit paints magenta over a two-way carriageway whose real corridor cannot pass two vehicles, and cyan over a carriageway too tight for a kerb row. **It is developer tooling only**: there is no key binding, no HUD text and no sound, because the user reserved it for finding errors rather than for play. Flip it with `Module._wasm_toggle_audit()` from the console. The latent bug: `locateFile` in `web/index.html` was still pinning `gtams.wasm` to `?v=48` while `gtams.js` had been bumped, so a cache bump produced a mixed JS/WASM pair and `ASM_CONSTS[code] is not a function`. Both references now move together.
 - C-03 was never emitted. The expansion agent added `#include "gtams/c03_data.inc"` and `c03_kit.inc` and wired `C03_WAYS`, `C03_MASSES`, `C03_WATERS` and `C03_BRIDGES` through `gtams.cpp`, `kit.inc` and `chart.inc`, then died on a provider error before writing either file, so the tree could not compile. `src/gtams/c03_data.inc` and `src/gtams/c03_kit.inc` are now empty stubs with the right symbols so the build links; `tools/bake_gtams_c03.py` still has to produce the real Damrak-north skeleton. Its blind text insertion also duplicated the bodies of `water`, `gtamsChartMarks` and `gtamsChartNames` in `chart.inc`; those are repaired and C-02/C-03 now draw as single loops.
 - `v=51` added the retail pipeline: `tools/gtams_place.py` (mirrors the 6.2 m corridor gate, the 18 m mass snap and the live MAP bounds, and enforces per-street chain limits) regenerates `src/gtams/retail.inc` from `data/gtams/retail_placements.json`. 70 real Amsterdam businesses placed and drawing (65 operating, 0 failed, 2 ambiguous Rituals stay deferred at status 2): 57 research-verified seed rows preserved verbatim, plus 't Loosje and Café Fonteyn on Nieuwmarkt; Café Internationaal, Kesting Goodies, Café Hill Street Blues, Dirty Dick's and Caffè Italia on Warmoesstraat; Café Emmelot and De Regent on De Wallen; Bistro Berlage on Beursplein; Café Keffer on Beursstraat; Café de Engelbewaarder on Kloveniersburgwal; Star Souvenirs on Damstraat. Added Primark and Smullers fascias (their seed rows had no fascia and drew nothing) and mapped the named brown cafés onto the BRUIN CAFE / EETCAFE trade boards. `tools/gtams_candidates.py` lists valid spots per street. Stage tracker in `DEV-RETAIL.md`. Not yet walked in a real browser.
 - `v=53` reworked the one-way test, which was too weak to fix the reported holdups. Two changes in `src/gtams/roads.inc`, applied to all four way tables: (1) the corridor is now measured **along the whole way** (five samples per segment) and the narrowest reading decides, instead of a single sample at the segment midpoint — a quay pinched at one end used to be signed two-way because its middle was wide; (2) the threshold is no longer the raw width but whether traffic can get past the parked row, `corW - parked < 6.5f` where `parked` is 2.2 m when `gtamsKerbRowFits` says a kerb row goes down. Engine ground truth via the new `wasm_road_counts()` export: **45 one-way, 82 two-way** roads. Not yet driven: the deadlock itself is unconfirmed in gameplay.
 - Added `wasm_road_counts()` (developer only, no key, no HUD): returns `oneWay * 1000 + twoWay` so the road graph can be checked from the console without guessing. Python mirrors in `tools/` disagreed with the engine on corridor width, so trust this export over them.
+- C-03 (expansion agent): the stub data and kit were replaced with the real bake. `tools/bake_gtams_c03.py` now skips indoor / covered / tunnel / elevated ways (`is_indoor_way`), exempts the Centraal shell from corridor clipping and the swallow guard, and clips street pieces against the station footprint. Bake: 312 ways, 262 masses, 10 waters, 27 bridges, audit 0 sealed samples, Centraal way 57856845 emitted as a 40 m shell. `src/gtams/c03_kit.inc` draws ways, waters, bridges and masses like c01/c02. Engine hooks for `C03_*` were already wired by the previous pass; no new `src/gtams.cpp` edit was needed. `em++ -fsyntax-only` passes. WASM build and browser review are the parent's next step. Log: `DEV-C03.md`.
 
 ## Retail visibility audit — why no Dutch shops are visible (v=55)
 
@@ -505,3 +546,63 @@ landmarks, weapons, sound, speech, music, missions) plus where the music comes f
 generated in `src/gtams.cpp` at start-up — there are no asset files. The music is seven live
 radio stations + a skate tape, synthesised by worker threads (`struct Band : Studio`,
 `struct Tape`), no samples anywhere.
+
+## Dutch Politie patch + NYC leftovers cleanup (v=61)
+
+Police: the patrol car now wears the Dutch scheme — white body, police-blue bands
+(`0x12306e` / `0x1d4ed8`) instead of the American orange, and the door decal carries the
+three diagonal stripes of the Politie livery instead of a NYPD shield. Officers get the
+peaked service cap (`hatT 6`) and police-blue jacket at both look sites (`crewLook`,
+`driverLook`). Dev probe `Module._wasm_spawn_cop()` drops a parked wagon ahead for livery
+checks; not bound to a key.
+
+NYC leftovers at the city edge: `Harbor::draw()` (bridge tower beacons, cable necklace,
+toll lights, ferries, buoys — all at z=-760 / x<-470, outside the map) and `Kit::westLive()`
+(ticker-tape bands, Empire State glow at 718,1027) ran every frame regardless of GTAMS.
+Both now early-return under `#if GTAMS`. The "New York bridge lights" the player saw were
+these off-map emitters, not streamed geometry.
+
+## Dutch Politie car polish + storefront awnings (v=62)
+
+**REVERTED 2026-12-28 (v64):** the Dutch police car look was rejected in play ("its terrible")
+and reverted to the original scheme. All the livery code (oog stripe texture, copWord rear-door
+decal, blue-only lightbar, band skip) is still in `src/gtams.cpp` behind `#if 0` guards with
+"Dutch politie livery reverted 2026-12-28" comments — do not delete, and do not re-enable until
+the user asks. The awning reduction and the `wasm_spawn_cop` export from this round stay.
+Original notes below are kept for the eventual retry.
+
+Police car follow-up to v61:
+- **Oog livery on the whole flank.** The diagonal blue/red Politie stripes now sweep across
+  the front AND rear doors — `decal(...)` on `VP_DOOR_FL/FR` and `VP_DOOR_RL/RR` uses the
+  same `CarSigns::copDoor` atlas so one continuous stripe field runs wing to wing.
+- **Blue-only lightbar.** The physical lightbar lenses (`m.st` and `l.st`, near LOD, plus the
+  far-LOD `extras` bar) are police-blue `0x1838b0` / glow `0x2850ff` on both sides instead of
+  American red+blue, under `#if GTAMS`. The siren flash itself was left as the original
+  alternating red/blue per user decision (2026-12-28) — do not change it.
+
+Storefront realism:
+- **Awnings minimised.** Amsterdam shops rarely carry a front tent; only small fruit shops
+  do. In `shopLite` the awning chance dropped from `.62f` to `.08f` under `#if GTAMS` (user
+  directive: keep tents to a minimum, only small fruit shops).
+
+Build: `wasm_spawn_cop` added to `EXPORTED_FUNCTIONS` in `build.sh` so the dev probe is
+callable. Cache bumped v61 -> v62 (`web/sw.js`, `web/index.html`).
+
+## DEV NOTE — recycle the unused districts (standing guidance)
+
+The fork still contains three fully built districts we are not using: New Jersey,
+Al-Tahlia, and the Manhattan core. They are a techniques library, not dead weight.
+When building Amsterdam blocks, study how they solve a problem and recycle or adapt:
+
+- **Props**: newsstand, fruit/veg stalls, pushcarts, sandwich boards, planters, benches,
+  market stalls — adapt shapes and colours to Dutch equivalents (Albert Heijn crates,
+  brown café terrace, flower stalls). See ASSETS.md §2.
+- **Techniques**: the Central Park `park()` builder (fields, mall, fountain) is the model
+  for Amsterdam green space (Vondelpark, Oosterpark, Plantage). The NJ industrial kit and
+  Tahlia grid show massing tricks for dense blocks. Fire escapes, water towers and shop
+  modules from Manhattan teach facade variety — adapt, don't import literally.
+- **Vehicles/signs**: any NYC spec or sign decal can be recoloured; the fascia atlas and
+  `M_SIGN` pipeline are shared.
+
+Rule: prefer adapting an existing builder over writing new geometry; keep `#if GTAMS`
+guards so the originals stay intact for reference.
