@@ -1,6 +1,8 @@
 // GTAMS story tables. Included after `struct Def`. Add a chapter by appending a job
 // and the stops it uses. Keep the padded rows so the engine job arrays stay the same length.
-static const int GTAMS_JOB_N = 2;
+// One hardcoded tutorial: ROADIE RUN. After it the endless roadie loop takes over
+// (story.inc) — GTAMS_JOB_N stays 1 so nothing else can slip between player and the city.
+static const int GTAMS_JOB_N = 1;
 static const vec3 GTAMS_PICKUP{-6.f, 1.f, 22.f};
 
 struct GtamsStop {

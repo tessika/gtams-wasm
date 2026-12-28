@@ -86,6 +86,7 @@ static const char *GTAMS_CUR = "$";
 #include <mutex>
 #include <string>
 #include <thread>
+#include <ctime>
 #include <vector>
 
 // ============================================================================
@@ -31579,7 +31580,8 @@ enum EvType {
   EV_NEARMISS,
   EV_AIR,
   EV_CASH,
-  EV_COP_HIT
+  EV_COP_HIT,
+  EV_ESCAPED  // he shook the police off while wanted: a clean get-away, which builds street reputation
 };
 struct Event {
   int type;
@@ -63410,6 +63412,7 @@ void Police::watch(float dt) {
     if (evade >= 1) {
       if (talkT <= 0) gDash.talk("DISPATCH", "We lost him. All units, resume patrol.");
       talkT = 6;
+      gEvents.push(EV_ESCAPED, hero.p, 0, -1, 0);  // he got away with it: a clean get-away
       clear();
     }
   }
@@ -68199,9 +68202,15 @@ inline int Traffic::kindFor(int id) {
   if (std::string(q.name) == "EAST RIVER DR") w[VK_TRUCK] = w[VK_BUS] = 0;
   if (hero.heat > 0) w[VK_POLICE] = 0;
 #if GTAMS
-  w[VK_CAB] = 1.6f;
-  w[VK_BMX] = night ? 6.f : 18.f;
-  w[VK_SCOOTER] = 4.5f;
+  // Amsterdam runs on two wheels: bikes are the default traffic, cars are the exception.
+  w[VK_CAB] = .8f;
+  w[VK_SEDAN] = 3.f;
+  w[VK_COMPACT] = 2.f;
+  w[VK_SUV] = 1.5f;
+  w[VK_SPORT] = .8f;
+  w[VK_VAN] = 2.f;
+  w[VK_BMX] = night ? 8.f : 26.f;  // the bike horde, by day; a few couriers still roll at night
+  w[VK_SCOOTER] = 6.f;
   w[VK_LIMO] = 0;
   w[VK_MUSCLE] *= .15f;
 #endif
@@ -71564,6 +71573,21 @@ struct Missions {
   float failT = 0, restT = 0;
   bool story = false;
   int calls = 0;
+  bool inPlay = false;  // the game loop sets this every tick: true only while he is actually playing
+  // ---- the roadie loop: the endless semi-random delivery job after the tutorial ----
+  // Reputation is the stake. A safe delivery builds it; getting busted or going down with the
+  // goods dents it. Low rep means the shops call less often and pay worse. It rebuilds on clean
+  // runs and trickles slowly back on its own, so one bad night is not a death spiral.
+  struct Roadie {
+    bool on = false, carry = false;   // a job is live; the packs are in his hands
+    const GtamsShop *shop = nullptr;  // the coffeeshop that called
+    int runs = 0;                     // deliveries done; the pay creeps up a little
+    vec3 pickup, drop;
+    float left = 0, cool = 12;  // seconds on the clock; seconds until the next call
+    long pay = 0;
+    float rep = 100;  // 0..100. Starts high; a bust or a wipe with the goods costs a good slice.
+    Rng r{(uint32_t)time(nullptr)};  // semi-random: a different set of errands every boot
+  } roadie;
   struct Slot {
     int i = -1;
     uint32_t gen = 0;
@@ -71592,13 +71616,17 @@ struct Missions {
   struct Call {
     float t;
     int who;
-    const char *text;
+    std::string text;  // owns its text: the roadie loop builds messages on the fly
   };
   std::vector<Call> call;
   float ring = 0;
   Look dex;
 
   void init() { places.init(); }
+  // The endless roadie loop (story.inc): the semi-random delivery job after the tutorial.
+  void roadieStart();
+  void roadieStep(float dt);
+  void roadieEvents();
   // ---- what the scripts are written with ----
   void next(int s = -1) {
     st = s < 0 ? st + 1 : s;
@@ -71606,7 +71634,7 @@ struct Missions {
     enter = true;
   }
   void say(int who, const char *s) { gDash.talk(CAST_NAME[who], s); }
-  void phone(int who, const char *s, float in = 0) { call.push_back({in, who, s}); }
+  void phone(int who, const std::string &s, float in = 0) { call.push_back({in, who, s}); }
   void task(const std::string &s) { gDash.task = s; }
   void goal(vec3 p, const std::string &s, float R = 3, bool light = true) {
     gDash.task = s;
@@ -74002,6 +74030,12 @@ void Missions::step(float dt) {
   if (awake >= 0) awake += dt;
   restT = std::max(0.f, restT - dt);
   callT = std::max(0.f, callT - dt);
+  roadieEvents();  // rep: get-aways and being lifted with the goods
+#if GTAMS
+  // The endless roadie loop runs outside the scripted jobs. The tutorial (ROADIE RUN,
+  // done bit 0) is the only hardcoded one; after it the city's work rings all day.
+  if (cur < 0 && (done & 1)) roadieStep(dt);
+#endif
   places.step(dt);
   sceneStep(dt);
   if (!call.empty()) {
@@ -74009,7 +74043,7 @@ void Missions::step(float dt) {
     if (call.front().t <= 0 && gDash.line.size() < 3) {
       if (fabsf(gTime - rangT) > 5) snd.play(SX_PAGER, .5f);
       rangT = gTime;
-      gDash.talk(CAST_NAME[call.front().who], call.front().text);
+      gDash.talk(CAST_NAME[call.front().who], call.front().text.c_str());
       call.erase(call.begin());
     }
   }
@@ -77680,6 +77714,8 @@ struct SaveData {
   bool music = true, shake = true, invert = false, mute = false;
   int kinds = 0;  // how many kinds of vehicle there were when it was written; 0 in files from before the Ittifaq
   int gain = 2, sky = 0, view[2] = {}, quality = 2, tonemap = 1, mblur = 1;  // the options, which outlive a game. mute: car radios stay off; view: the cameras
+  float rep = 100;  // roadie reputation, 0..100: what the shops think of him. Fewer calls and worse pay when it is low; rebuilt on clean runs and get-aways
+  int runs = 0;     // roadie deliveries done; the pay creeps up with them
   bool begun() const { return jobs || secs >= 1; }
   // Every line of the file: written, read and compared through this one list, what matters most first.
   template <class V>
@@ -77731,6 +77767,8 @@ struct SaveData {
     v.num("mblur", mblur, 0, 2);
     v.num("radio_off", mute, 0, 1);
     v.row("camera", view, 2, 0, 3);
+    v.num("rep", rep, 0, 100);
+    v.num("runs", runs, 0, 999999);
   }
   // What fits by itself but not together.
   void mend() {
@@ -77837,7 +77875,7 @@ struct Saves {
   std::string dir, last, lastIdle;
   SaveData held;
   float hour = -1, t = 0, due = -1, markT = 9;
-  std::array<long, 10> seen{};  // off: nothing is read or written, as in every test that does not ask for it. on: a game is running. held: the last game that
+  std::array<long, 11> seen{};  // off: nothing is read or written, as in every test that does not ask for it. on: a game is running. held: the last game that
                                 // is safe. ours: that is this one, or there was none. lost: the last try to write has failed
   std::thread pen;
   std::atomic<bool> busy{false};
@@ -77958,7 +77996,7 @@ struct Saves {
   void keep(SaveData &d) const;
   void options() const;
   void apply(const SaveData &d);
-  std::array<long, 10> marks() const;  // 83_progress.inc, once the menus are known
+  std::array<long, 11> marks() const;  // 83_progress.inc, once the menus are known
   void resume() {
     apply(held);
     start(true);
@@ -79015,7 +79053,7 @@ void Saves::anew() {
   if (front.startHour == held.hour) front.startHour = SaveData().hour;
   start(false);
 }
-std::array<long, 10> Saves::marks() const {
+std::array<long, 11> Saves::marks() const {
   long w = 0;
   for (int k : missions.wanted) w |= 1L << k;
   return {(long)missions.done,
@@ -79027,8 +79065,9 @@ std::array<long, 10> Saves::marks() const {
           w,
           places.tapes,
           places.jumps,
-          places.spent};
-}
+          places.spent,
+          (long)(missions.roadie.rep / 5.f)};  // rep is the story's stake. Quantised to the delivery reward, so a real change writes at once but the slow
+}                                              // trickle back does not spam the disk every few seconds
 SaveData Saves::take() const {
   SaveData d;
   keep(d);
@@ -79076,6 +79115,8 @@ SaveData Saves::take() const {
   d.coach[0] = hud.hint;
   d.coach[1] = (int)hud.did;
   d.coach[2] = (int)std::min(99.f, hud.prompts);
+  d.rep = M.roadie.rep;
+  d.runs = M.roadie.runs;
   d.pinned = gDash.pinOn;
   d.pin[0] = gDash.pin.x;
   d.pin[1] = gDash.pin.z;
@@ -79119,6 +79160,13 @@ void Saves::apply(const SaveData &d) {
   M.garage = d.rides.empty() ? (int)VK_SPORT : d.rides[M.pick].first;
   M.garageCol = d.rides.empty() ? 0xd8201a : d.rides[M.pick].second;
   M.giftGone = d.gone && d.rides.empty();
+  // Roadie state: reputation and the tally of runs outlive the session. A live job does not
+  // resume — like every other job, a loaded game starts between calls, and the next one rings.
+  M.roadie.rep = d.rep;
+  M.roadie.runs = d.runs;
+  M.roadie.on = M.roadie.carry = false;
+  M.roadie.shop = nullptr;
+  M.roadie.cool = 6;  // a short wait before the city calls again
   places.tapes = places.jumps = places.rage = 0;
   for (int i = 0; i < TAPE_N; i++) places.tapes += places.tape[i] = d.tapes >> i & 1;
   for (int i = 0; i < JUMP_N; i++) places.jumps += places.jump[i] = d.jumps >> i & 1;
@@ -79590,6 +79638,7 @@ struct Game {
   }
   // One 120 Hz step of the whole world.
   void tick(bool control) {
+    missions.inPlay = mode == PLAY;  // the roadie loop only rings and ticks while he is actually playing
     Input none;
     const Input &k = control && !missions.keys(in) ? in : none;
     static double clock = 0;

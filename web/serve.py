@@ -23,9 +23,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 port = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
+host = sys.argv[2] if len(sys.argv) > 2 else ""  # "" binds every interface, so the game answers on the machine name too
 handler = functools.partial(Handler, directory=os.path.dirname(os.path.abspath(__file__)))
-with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
-    print(f"GTAms: http://127.0.0.1:{port}/  (Ctrl+C to stop)", flush=True)
+with http.server.ThreadingHTTPServer((host, port), handler) as httpd:
+    print(f"GTAms: http://moysas-mac-studio:{port}/  (Ctrl+C to stop)", flush=True)
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

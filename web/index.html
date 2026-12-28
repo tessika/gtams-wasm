@@ -1639,7 +1639,7 @@
         markRun('DOWNLOADING ENGINE');
         const s = document.createElement('script');
         s.async = true;
-        s.src = 'gtams.js?v=107';
+        s.src = 'gtams.js';
         s.onerror = function () { showBootError('The game could not be downloaded. Check your connection and reload.'); };
         document.body.appendChild(s);
         let secs = 0;
@@ -2423,7 +2423,7 @@
       window.Module = {
         canvas: canvas,
         locateFile: function (path) {
-          return path + '?v=107';
+          return path;
         },
         setStatus: function (text) {
           if (!text || engineReady) return;
