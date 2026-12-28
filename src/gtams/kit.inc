@@ -1064,61 +1064,25 @@
   static float gtamsTowardStreet(float x, float z) {
     float best = 1e9f;
     vec2 hit{x + 1.f, z};
-    for (int i = 0; i < GTAMS_WAYS_N; i++) {
-      const GtamsWay &w = GTAMS_WAYS[i];
-      if (!gtamsCarriage(w.kind)) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
-        if (d < best) {
-          best = d;
-          hit = w.p[k] + (w.p[k + 1] - w.p[k]) * t;
+    auto scan = [&](const GtamsWay *ways, int n, int off) {
+      for (int i = 0; i < n; i++) {
+        const GtamsWay &w = ways[i];
+        if (!gtamsCarriage(w.kind)) continue;
+        if (!gtamsBoxHit(gi.way[off + i], x, z)) continue;
+        for (int k = 0; k + 1 < w.n; k++) {
+          float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
+          if (d < best) {
+            best = d;
+            hit = w.p[k] + (w.p[k + 1] - w.p[k]) * t;
+          }
         }
       }
-    }
-    for (int i = 0; i < C01_WAYS_N; i++) {
-      const GtamsWay &w = C01_WAYS[i];
-      if (!gtamsCarriage(w.kind)) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
-        if (d < best) {
-          best = d;
-          hit = w.p[k] + (w.p[k + 1] - w.p[k]) * t;
-        }
-      }
-    }
-    for (int i = 0; i < C02_WAYS_N; i++) {
-      const GtamsWay &w = C02_WAYS[i];
-      if (!gtamsCarriage(w.kind)) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
-        if (d < best) {
-          best = d;
-          hit = w.p[k] + (w.p[k + 1] - w.p[k]) * t;
-        }
-      }
-    }
-    for (int i = 0; i < C03_WAYS_N; i++) {
-      const GtamsWay &w = C03_WAYS[i];
-      if (!gtamsCarriage(w.kind)) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
-        if (d < best) {
-          best = d;
-          hit = w.p[k] + (w.p[k + 1] - w.p[k]) * t;
-        }
-      }
-    }
-    for (int i = 0; i < C05_WAYS_N; i++) {
-      const GtamsWay &w = C05_WAYS[i];
-      if (!gtamsCarriage(w.kind)) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
-        if (d < best) {
-          best = d;
-          hit = w.p[k] + (w.p[k + 1] - w.p[k]) * t;
-        }
-      }
-    }
+    };
+    scan(GTAMS_WAYS, GTAMS_WAYS_N, gi.wOff[0]);
+    scan(C01_WAYS, C01_WAYS_N, gi.wOff[1]);
+    scan(C02_WAYS, C02_WAYS_N, gi.wOff[2]);
+    scan(C03_WAYS, C03_WAYS_N, gi.wOff[3]);
+    scan(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
     return atan2f(hit.y - z, hit.x - x);
   }
   void gtamsNietjes(vec2 c, float yaw, bool solidOn) {

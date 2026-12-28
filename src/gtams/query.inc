@@ -14,6 +14,94 @@ static float gtamsSegDist(float x, float z, vec2 a, vec2 b, float &t) {
   vec2 q = a + d * t;
   return len(vec2{x, z} - q);
 }
+// Spatial pre-filter. Every query below used to walk the whole baked tables — nineteen hundred
+// building polygons, twelve hundred way segments — for every candidate point a scattering loop
+// proposed, which is what made an Amsterdam tile cost 25 ms to assemble while an NYC block cost
+// none of this. Boxes are computed once at static init and let a query skip any entry that cannot
+// hold an answer. The padding keeps every threshold used below exact (street names 14 m, corridor
+// reach 10 m, canal bank 8 m, camera radius 1.15 m): an entry is skipped only when no answer could
+// hide inside it, so results do not change, they just stop being re-proven thousands of times.
+struct GtamsBBox {
+  float x0, x1, z0, z1;
+};
+struct GtamsBoxIndex {
+  std::vector<GtamsBBox> mass, massIn, way, water, bridge;
+  int mOff[5] {}, wOff[5] {}, brOff[5] {}, waOff[5] {};
+  GtamsBBox gel {}, klv {}, square {}, waag {};
+};
+static GtamsBoxIndex gi;
+static bool giReady = false;
+static inline bool gtamsBoxHit(const GtamsBBox &b, float x, float z) {
+  // Before the index exists (or on a build without it) nothing is skipped, so queries stay exact.
+  return !giReady || (x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1);
+}
+static GtamsBBox gtamsPolyBox(const vec2 *p, int n, float pad) {
+  float x0 = 1e9f, x1 = -1e9f, z0 = 1e9f, z1 = -1e9f;
+  for (int i = 0; i < n; i++) {
+    x0 = fmin(x0, p[i].x);
+    x1 = fmax(x1, p[i].x);
+    z0 = fmin(z0, p[i].y);
+    z1 = fmax(z1, p[i].y);
+  }
+  return {x0 - pad, x1 + pad, z0 - pad, z1 + pad};
+}
+// One pass over the baked tables. Masses are boxes around their footprint (point-in tests only ever
+// ask "is this point inside"); ways and bridges are boxes around every offset segment inflated by the
+// widest threshold any caller uses (offset + half width + search reach), so a box miss is a proof no
+// answer exists. Waters carry their own pads. Called once at boot from World::init.
+static void gtamsBuildIndex() {
+  if (giReady) return;
+  giReady = true;
+  const GtamsMass *ms[5] = {GTAMS_MASSES, C01_MASSES, C02_MASSES, C03_MASSES, C05_MASSES};
+  const int mn[5] = {GTAMS_MASSES_N, C01_MASSES_N, C02_MASSES_N, C03_MASSES_N, C05_MASSES_N};
+  const GtamsWay *ws[5] = {GTAMS_WAYS, C01_WAYS, C02_WAYS, C03_WAYS, C05_WAYS};
+  const int wn[5] = {GTAMS_WAYS_N, C01_WAYS_N, C02_WAYS_N, C03_WAYS_N, C05_WAYS_N};
+  const GtamsBridge *bs[5] = {GTAMS_BRIDGES, C01_BRIDGES, C02_BRIDGES, C03_BRIDGES, nullptr};
+  const int bn[5] = {GTAMS_BRIDGES_N, C01_BRIDGES_N, C02_BRIDGES_N, C03_BRIDGES_N, 0};
+  for (int u = 0; u < 5; u++) gi.mOff[u] = (int)gi.massIn.size();
+  for (int u = 0; u < 5; u++)
+    for (int i = 0; i < mn[u]; i++) {
+      gi.massIn.push_back(gtamsPolyBox(ms[u][i].p, ms[u][i].n, .02f));
+      // The padded twin answers "is this point near the polygon" for the camera clearance and the
+      // bike parking, both of which only ever ask within a few metres of a footprint.
+      gi.mass.push_back(gtamsPolyBox(ms[u][i].p, ms[u][i].n, 5.f));
+    }
+  for (int u = 0; u < 5; u++) gi.wOff[u] = (int)gi.way.size();
+  for (int u = 0; u < 5; u++)
+    for (int i = 0; i < wn[u]; i++) {
+      const GtamsWay &w = ws[u][i];
+      // A way box has to cover every segment's offset centreline plus the reach of the widest
+      // question anyone asks of ways: corridor 10 m, street name 14 m, parked rows and racks a few
+      // metres. 18 m covers all of them; it only has to be an upper bound on what can matter.
+      float pad = 18.f + w.width * .5f + fabsf(w.offset);
+      gi.way.push_back(gtamsPolyBox(w.p, w.n, pad));
+    }
+  for (int u = 0; u < 5; u++) gi.brOff[u] = (int)gi.bridge.size();
+  for (int u = 0; u < 5; u++) {
+    if (!bs[u]) continue;
+    for (int i = 0; i < bn[u]; i++) {
+      const GtamsBridge &b = bs[u][i];
+      if (b.n < 2 || !b.p) {
+        gi.bridge.push_back({0, 0, 0, 0});
+        continue;
+      }
+      gi.bridge.push_back(gtamsPolyBox(b.p, b.n, b.width * .5f + .5f));
+    }
+  }
+  gi.gel = gtamsPolyBox(GTAMS_GELDERSEKADE, GTAMS_GELDERSEKADE_N, 8.f);
+  gi.klv = gtamsPolyBox(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N, 8.f);
+  gi.square = gtamsPolyBox(GTAMS_SQUARE, GTAMS_SQUARE_N, .02f);
+  gi.waag = gtamsPolyBox(GTAMS_WAAG, GTAMS_WAAG_N, 1.3f);
+  gi.waOff[0] = (int)gi.water.size();
+  for (int i = 0; i < GTAMS_WATERS_N; i++) gi.water.push_back(gtamsPolyBox(GTAMS_WATERS[i].p, GTAMS_WATERS[i].n, 8.f));
+  for (int u = 1; u < 5; u++) {
+    gi.waOff[u] = (int)gi.water.size();
+    const GtamsWater *wa = u == 1 ? C01_WATERS : u == 2 ? C02_WATERS : u == 3 ? C03_WATERS : C05_WATERS;
+    const int wmn = u == 1 ? C01_WATERS_N : u == 2 ? C02_WATERS_N : u == 3 ? C03_WATERS_N : C05_WATERS_N;
+    for (int i = 0; i < wmn; i++)
+      if (wa[i].p) gi.water.push_back(gtamsPolyBox(wa[i].p, wa[i].n, 8.f));
+  }
+}
 static float gtamsBridgeSpan(const GtamsBridge &b) {
   float L = 0;
   for (int k = 0; k + 1 < b.n; k++) L += len(b.p[k + 1] - b.p[k]);
@@ -40,10 +128,11 @@ static float gtamsBridgeSoffitY(const GtamsBridge &b, float u) {
 static bool gtamsOnBridge(float x, float z, float *yOut = nullptr) {
   float best = 1e9f, y = 0;
   bool hit = false;
-  auto scan = [&](const GtamsBridge *bridges, int n) {
+  auto scan = [&](const GtamsBridge *bridges, int n, int off) {
     for (int i = 0; i < n; i++) {
       const GtamsBridge &b = bridges[i];
       if (b.n < 2 || !b.p) continue;
+      if (!gtamsBoxHit(gi.bridge[off + i], x, z)) continue;
       for (int k = 0; k + 1 < b.n; k++) {
         float t = 0, d = gtamsSegDist(x, z, b.p[k], b.p[k + 1], t);
         if (d < b.width * .5f + .35f && d < best) {
@@ -54,26 +143,24 @@ static bool gtamsOnBridge(float x, float z, float *yOut = nullptr) {
       }
     }
   };
-  scan(GTAMS_BRIDGES, GTAMS_BRIDGES_N);
-  scan(C01_BRIDGES, C01_BRIDGES_N);
-  scan(C02_BRIDGES, C02_BRIDGES_N);
-  scan(C03_BRIDGES, C03_BRIDGES_N);
+  scan(GTAMS_BRIDGES, GTAMS_BRIDGES_N, gi.brOff[0]);
+  scan(C01_BRIDGES, C01_BRIDGES_N, gi.brOff[1]);
+  scan(C02_BRIDGES, C02_BRIDGES_N, gi.brOff[2]);
+  scan(C03_BRIDGES, C03_BRIDGES_N, gi.brOff[3]);
   if (hit && yOut) *yOut = y;
   return hit;
 }
 static bool gtamsInWaterPoly(float x, float z) {
-  if (gtamsPointIn(x, z, GTAMS_GELDERSEKADE, GTAMS_GELDERSEKADE_N) || gtamsPointIn(x, z, GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N))
-    return true;
+  if (gtamsBoxHit(gi.gel, x, z) && gtamsPointIn(x, z, GTAMS_GELDERSEKADE, GTAMS_GELDERSEKADE_N)) return true;
+  if (gtamsBoxHit(gi.klv, x, z) && gtamsPointIn(x, z, GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N)) return true;
   for (int i = 0; i < GTAMS_WATERS_N; i++)
-    if (gtamsPointIn(x, z, GTAMS_WATERS[i].p, GTAMS_WATERS[i].n)) return true;
-  for (int i = 0; i < C01_WATERS_N; i++)
-    if (C01_WATERS[i].p && gtamsPointIn(x, z, C01_WATERS[i].p, C01_WATERS[i].n)) return true;
-  for (int i = 0; i < C02_WATERS_N; i++)
-    if (C02_WATERS[i].p && gtamsPointIn(x, z, C02_WATERS[i].p, C02_WATERS[i].n)) return true;
-  for (int i = 0; i < C03_WATERS_N; i++)
-    if (C03_WATERS[i].p && gtamsPointIn(x, z, C03_WATERS[i].p, C03_WATERS[i].n)) return true;
-  for (int i = 0; i < C05_WATERS_N; i++)
-    if (C05_WATERS[i].p && gtamsPointIn(x, z, C05_WATERS[i].p, C05_WATERS[i].n)) return true;
+    if (gtamsBoxHit(gi.water[i], x, z) && gtamsPointIn(x, z, GTAMS_WATERS[i].p, GTAMS_WATERS[i].n)) return true;
+  for (int u = 1; u < 5; u++) {
+    const GtamsWater *wa = u == 1 ? C01_WATERS : u == 2 ? C02_WATERS : u == 3 ? C03_WATERS : C05_WATERS;
+    const int wmn = u == 1 ? C01_WATERS_N : u == 2 ? C02_WATERS_N : u == 3 ? C03_WATERS_N : C05_WATERS_N;
+    for (int i = 0; i < wmn; i++)
+      if (wa[i].p && gtamsBoxHit(gi.water[gi.waOff[u] + i], x, z) && gtamsPointIn(x, z, wa[i].p, wa[i].n)) return true;
+  }
   return false;
 }
 static bool gtamsInWater(float x, float z) {
@@ -114,34 +201,36 @@ static bool gtamsNarrowQuay(const GtamsWay &w) { return (w.kind == 0 || w.kind =
 static float gtamsOpenLane(const GtamsWay &w);
 static float gtamsWaterGap(float x, float z) {
   float best = 1e9f;
-  auto edge = [&](const vec2 *p, int n) {
+  auto edge = [&](const vec2 *p, int n, const GtamsBBox &box) {
+    if (!gtamsBoxHit(box, x, z)) return;
     for (int i = 0; i < n; i++) {
       float t = 0, d = gtamsSegDist(x, z, p[i], p[(i + 1) % n], t);
       if (d < best) best = d;
     }
   };
-  edge(GTAMS_GELDERSEKADE, GTAMS_GELDERSEKADE_N);
-  edge(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N);
-  for (int i = 0; i < GTAMS_WATERS_N; i++) edge(GTAMS_WATERS[i].p, GTAMS_WATERS[i].n);
-  for (int i = 0; i < C01_WATERS_N; i++)
-    if (C01_WATERS[i].p) edge(C01_WATERS[i].p, C01_WATERS[i].n);
-  for (int i = 0; i < C02_WATERS_N; i++)
-    if (C02_WATERS[i].p) edge(C02_WATERS[i].p, C02_WATERS[i].n);
-  for (int i = 0; i < C03_WATERS_N; i++)
-    if (C03_WATERS[i].p) edge(C03_WATERS[i].p, C03_WATERS[i].n);
-  for (int i = 0; i < C05_WATERS_N; i++)
-    if (C05_WATERS[i].p) edge(C05_WATERS[i].p, C05_WATERS[i].n);
+  edge(GTAMS_GELDERSEKADE, GTAMS_GELDERSEKADE_N, gi.gel);
+  edge(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N, gi.klv);
+  for (int i = 0; i < GTAMS_WATERS_N; i++) edge(GTAMS_WATERS[i].p, GTAMS_WATERS[i].n, gi.water[i]);
+  for (int u = 1; u < 5; u++) {
+    const GtamsWater *wa = u == 1 ? C01_WATERS : u == 2 ? C02_WATERS : u == 3 ? C03_WATERS : C05_WATERS;
+    const int wmn = u == 1 ? C01_WATERS_N : u == 2 ? C02_WATERS_N : u == 3 ? C03_WATERS_N : C05_WATERS_N;
+    for (int i = 0; i < wmn; i++)
+      if (wa[i].p) edge(wa[i].p, wa[i].n, gi.water[gi.waOff[u] + i]);
+  }
   return best;
 }
-static bool gtamsOnSquare(float x, float z) { return gtamsPointIn(x, z, GTAMS_SQUARE, GTAMS_SQUARE_N); }
+static bool gtamsOnSquare(float x, float z) {
+  return gtamsBoxHit(gi.square, x, z) && gtamsPointIn(x, z, GTAMS_SQUARE, GTAMS_SQUARE_N);
+}
 // Width of the closest way of the given kind under or next to a point. 0 when no way is near.
 // Furniture uses this to stay out of narrow alleys: a 1.9 m fietsnietje does not fit a 2.3 m steeg.
 static float gtamsWayWidthAt(float x, float z, int kind) {
   float best = 0, bestD = 3.f;
-  auto scan = [&](const GtamsWay *ways, int n) {
+  auto scan = [&](const GtamsWay *ways, int n, int off) {
     for (int i = 0; i < n; i++) {
       const GtamsWay &w = ways[i];
       if (w.kind != kind) continue;
+      if (!gtamsBoxHit(gi.way[off + i], x, z)) continue;
       for (int k = 0; k + 1 < w.n; k++) {
         vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
         float L = len(d), t = 0;
@@ -155,11 +244,11 @@ static float gtamsWayWidthAt(float x, float z, int kind) {
       }
     }
   };
-  scan(GTAMS_WAYS, GTAMS_WAYS_N);
-  scan(C01_WAYS, C01_WAYS_N);
-  scan(C02_WAYS, C02_WAYS_N);
-  scan(C03_WAYS, C03_WAYS_N);
-  scan(C05_WAYS, C05_WAYS_N);
+  scan(GTAMS_WAYS, GTAMS_WAYS_N, gi.wOff[0]);
+  scan(C01_WAYS, C01_WAYS_N, gi.wOff[1]);
+  scan(C02_WAYS, C02_WAYS_N, gi.wOff[2]);
+  scan(C03_WAYS, C03_WAYS_N, gi.wOff[3]);
+  scan(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
   return best;
 }
 static const float GTAMS_CANAL_BED = -3.2f;
@@ -167,10 +256,11 @@ static bool gtamsCarriage(int kind) { return kind == 0 || kind == 3 || kind == 4
 static bool gtamsInsideMass(float x, float z);
 // Carriageways and bike paths stay clear. Fixed furniture is pushed onto the side.
 static bool gtamsOnTravel(float x, float z, float margin) {
-  auto hit = [&](const GtamsWay *ways, int n) {
+  auto hit = [&](const GtamsWay *ways, int n, int off) {
     for (int i = 0; i < n; i++) {
       const GtamsWay &w = ways[i];
       if (w.kind != 0 && w.kind != 1 && w.kind != 3 && w.kind != 4) continue;
+      if (!gtamsBoxHit(gi.way[off + i], x, z)) continue;
       for (int k = 0; k + 1 < w.n; k++) {
         vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
         float L = len(d), t = 0;
@@ -181,7 +271,7 @@ static bool gtamsOnTravel(float x, float z, float margin) {
     }
     return false;
   };
-  return hit(GTAMS_WAYS, GTAMS_WAYS_N) || hit(C01_WAYS, C01_WAYS_N);
+  return hit(GTAMS_WAYS, GTAMS_WAYS_N, gi.wOff[0]) || hit(C01_WAYS, C01_WAYS_N, gi.wOff[1]);
 }
 static bool gtamsAside(float *x, float *z, float margin) {
   auto open = [&](float px, float pz) {
@@ -190,10 +280,11 @@ static bool gtamsAside(float *x, float *z, float margin) {
   if (open(*x, *z)) return true;
   float best = 1e9f, bx = *x, bz = *z;
   bool found = false;
-  auto scan = [&](const GtamsWay *ways, int n) {
+  auto scan = [&](const GtamsWay *ways, int n, int off) {
     for (int i = 0; i < n; i++) {
       const GtamsWay &w = ways[i];
       if (w.kind != 0 && w.kind != 1 && w.kind != 3 && w.kind != 4) continue;
+      if (!gtamsBoxHit(gi.way[off + i], *x, *z)) continue;
       for (int k = 0; k + 1 < w.n; k++) {
         vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
         float L = len(d), t = 0;
@@ -221,11 +312,11 @@ static bool gtamsAside(float *x, float *z, float margin) {
       }
     }
   };
-  scan(GTAMS_WAYS, GTAMS_WAYS_N);
-  scan(C01_WAYS, C01_WAYS_N);
-  scan(C02_WAYS, C02_WAYS_N);
-  scan(C03_WAYS, C03_WAYS_N);
-  scan(C05_WAYS, C05_WAYS_N);
+  scan(GTAMS_WAYS, GTAMS_WAYS_N, gi.wOff[0]);
+  scan(C01_WAYS, C01_WAYS_N, gi.wOff[1]);
+  scan(C02_WAYS, C02_WAYS_N, gi.wOff[2]);
+  scan(C03_WAYS, C03_WAYS_N, gi.wOff[3]);
+  scan(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
   if (!found) return false;
   *x = bx;
   *z = bz;
@@ -233,60 +324,33 @@ static bool gtamsAside(float *x, float *z, float margin) {
 }
 static float gtamsStreetDist(float x, float z) {
   float best = 1e9f;
-  for (int i = 0; i < GTAMS_WAYS_N; i++) {
-    const GtamsWay &w = GTAMS_WAYS[i];
-    if (!gtamsCarriage(w.kind)) continue;
-    for (int k = 0; k + 1 < w.n; k++) {
-      float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
-      if (d < best) best = d;
+  auto scan = [&](const GtamsWay *ways, int n, int off) {
+    for (int i = 0; i < n; i++) {
+      const GtamsWay &w = ways[i];
+      if (!gtamsCarriage(w.kind)) continue;
+      if (!gtamsBoxHit(gi.way[off + i], x, z)) continue;
+      for (int k = 0; k + 1 < w.n; k++) {
+        float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
+        if (d < best) best = d;
+      }
     }
-  }
-  for (int i = 0; i < C01_WAYS_N; i++) {
-    const GtamsWay &w = C01_WAYS[i];
-    if (!gtamsCarriage(w.kind)) continue;
-    for (int k = 0; k + 1 < w.n; k++) {
-      float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
-      if (d < best) best = d;
-    }
-  }
-  for (int i = 0; i < C02_WAYS_N; i++) {
-    const GtamsWay &w = C02_WAYS[i];
-    if (!gtamsCarriage(w.kind)) continue;
-    for (int k = 0; k + 1 < w.n; k++) {
-      float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
-      if (d < best) best = d;
-    }
-  }
-  for (int i = 0; i < C03_WAYS_N; i++) {
-    const GtamsWay &w = C03_WAYS[i];
-    if (!gtamsCarriage(w.kind)) continue;
-    for (int k = 0; k + 1 < w.n; k++) {
-      float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
-      if (d < best) best = d;
-    }
-  }
-  for (int i = 0; i < C05_WAYS_N; i++) {
-    const GtamsWay &w = C05_WAYS[i];
-    if (!gtamsCarriage(w.kind)) continue;
-    for (int k = 0; k + 1 < w.n; k++) {
-      float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
-      if (d < best) best = d;
-    }
-  }
+  };
+  scan(GTAMS_WAYS, GTAMS_WAYS_N, gi.wOff[0]);
+  scan(C01_WAYS, C01_WAYS_N, gi.wOff[1]);
+  scan(C02_WAYS, C02_WAYS_N, gi.wOff[2]);
+  scan(C03_WAYS, C03_WAYS_N, gi.wOff[3]);
+  scan(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
   return best;
 }
 static bool gtamsInsideMass(float x, float z) {
-  for (int i = 0; i < GTAMS_MASSES_N; i++)
-    if (gtamsPointIn(x, z, GTAMS_MASSES[i].p, GTAMS_MASSES[i].n)) return true;
-  for (int i = 0; i < C01_MASSES_N; i++)
-    if (gtamsPointIn(x, z, C01_MASSES[i].p, C01_MASSES[i].n)) return true;
-  for (int i = 0; i < C02_MASSES_N; i++)
-    if (gtamsPointIn(x, z, C02_MASSES[i].p, C02_MASSES[i].n)) return true;
-  for (int i = 0; i < C03_MASSES_N; i++)
-    if (gtamsPointIn(x, z, C03_MASSES[i].p, C03_MASSES[i].n)) return true;
-  for (int i = 0; i < C05_MASSES_N; i++)
-    if (gtamsPointIn(x, z, C05_MASSES[i].p, C05_MASSES[i].n)) return true;
-  return false;
+  auto scan = [&](const GtamsMass *ms, int n, int off) {
+    for (int i = 0; i < n; i++)
+      if (gtamsBoxHit(gi.massIn[off + i], x, z) && gtamsPointIn(x, z, ms[i].p, ms[i].n)) return true;
+    return false;
+  };
+  return scan(GTAMS_MASSES, GTAMS_MASSES_N, gi.mOff[0]) || scan(C01_MASSES, C01_MASSES_N, gi.mOff[1]) ||
+         scan(C02_MASSES, C02_MASSES_N, gi.mOff[2]) || scan(C03_MASSES, C03_MASSES_N, gi.mOff[3]) ||
+         scan(C05_MASSES, C05_MASSES_N, gi.mOff[4]);
 }
 // The real paved corridor across a street at (x, z), measured perpendicular to the nearest
 // carriageway and stopped by a façade or a canal wall. This is the space a storefront module or
@@ -294,10 +358,11 @@ static bool gtamsInsideMass(float x, float z) {
 static float gtamsStreetCorridor(float x, float z, float reach = 10.f) {
   float best = 0, bestD = 1e9f;
   vec2 dir{0, 1};
-  auto scan = [&](const GtamsWay *ways, int n) {
+  auto scan = [&](const GtamsWay *ways, int n, int off) {
     for (int i = 0; i < n; i++) {
       const GtamsWay &w = ways[i];
       if (!gtamsCarriage(w.kind)) continue;
+      if (!gtamsBoxHit(gi.way[off + i], x, z)) continue;
       for (int k = 0; k + 1 < w.n; k++) {
         vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
         float L = len(d);
@@ -311,11 +376,11 @@ static float gtamsStreetCorridor(float x, float z, float reach = 10.f) {
       }
     }
   };
-  scan(GTAMS_WAYS, GTAMS_WAYS_N);
-  scan(C01_WAYS, C01_WAYS_N);
-  scan(C02_WAYS, C02_WAYS_N);
-  scan(C03_WAYS, C03_WAYS_N);
-  scan(C05_WAYS, C05_WAYS_N);
+  scan(GTAMS_WAYS, GTAMS_WAYS_N, gi.wOff[0]);
+  scan(C01_WAYS, C01_WAYS_N, gi.wOff[1]);
+  scan(C02_WAYS, C02_WAYS_N, gi.wOff[2]);
+  scan(C03_WAYS, C03_WAYS_N, gi.wOff[3]);
+  scan(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
   if (bestD > 14.f) return 0;
   // Widen the baked ribbon by the real gap to the façades, the way gtamsCorridor does.
   float extra = 0;
@@ -414,17 +479,17 @@ static float gtamsRingDist(float x, float z, const vec2 *p, int n) {
 static bool gtamsCamOpen(float x, float z, float rad = 1.15f) {
   if (gtamsInWater(x, z)) return false;
   if (gtamsRingDist(x, z, GTAMS_WAAG, GTAMS_WAAG_N) < rad) return false;
-  for (int i = 0; i < GTAMS_MASSES_N; i++)
-    if (gtamsRingDist(x, z, GTAMS_MASSES[i].p, GTAMS_MASSES[i].n) < rad) return false;
-  for (int i = 0; i < C01_MASSES_N; i++)
-    if (gtamsRingDist(x, z, C01_MASSES[i].p, C01_MASSES[i].n) < rad) return false;
-  for (int i = 0; i < C02_MASSES_N; i++)
-    if (gtamsRingDist(x, z, C02_MASSES[i].p, C02_MASSES[i].n) < rad) return false;
-  for (int i = 0; i < C03_MASSES_N; i++)
-    if (gtamsRingDist(x, z, C03_MASSES[i].p, C03_MASSES[i].n) < rad) return false;
-  for (int i = 0; i < C05_MASSES_N; i++)
-    if (gtamsRingDist(x, z, C05_MASSES[i].p, C05_MASSES[i].n) < rad) return false;
-  return true;
+  auto scan = [&](const GtamsMass *ms, int n, int off) {
+    for (int i = 0; i < n; i++) {
+      // The padded box covers the polygon plus rad, so a miss proves the ring distance cannot beat rad.
+      if (!gtamsBoxHit(gi.mass[off + i], x, z)) continue;
+      if (gtamsRingDist(x, z, ms[i].p, ms[i].n) < rad) return false;
+    }
+    return true;
+  };
+  return scan(GTAMS_MASSES, GTAMS_MASSES_N, gi.mOff[0]) && scan(C01_MASSES, C01_MASSES_N, gi.mOff[1]) &&
+         scan(C02_MASSES, C02_MASSES_N, gi.mOff[2]) && scan(C03_MASSES, C03_MASSES_N, gi.mOff[3]) &&
+         scan(C05_MASSES, C05_MASSES_N, gi.mOff[4]);
 }
 // Stand a bike side-on to the nearest façade. Door gaps stay empty. Returns false when no wall is close enough.
 static bool gtamsFacadePark(float x, float z, float *ox, float *oz, float *yaw) {

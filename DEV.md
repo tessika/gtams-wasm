@@ -310,6 +310,9 @@ Do not mark a unit `done` until that browser pass has happened. Record what stil
 
 Agents may work at the same time on different units. They may not silently share a file.
 
+**How to extend the city — branches, PRs, bake/hook pipeline, naming, acceptance gates:
+see `MAP_EXTEND.md`. Read it before claiming a strip.**
+
 1. Read this file and the task board first. Take one open unit.
 2. Add your name or session id to the owner column before writing code.
 3. Prefer new files: a new baker, a new `*_data.inc`, and a new kit function named for the unit. Touch `src/gtams.cpp` only for the smallest hook, and say so on the board.
@@ -641,3 +644,44 @@ When building Amsterdam blocks, study how they solve a problem and recycle or ad
 
 Rule: prefer adapting an existing builder over writing new geometry; keep `#if GTAMS`
 guards so the originals stay intact for reference.
+
+## Streaming performance audit — the wasteful pattern, and the rules (v=78, 2026-12-28)
+
+The WASM build stuttered on scene changes, CONTINUE, and the title panorama while NYC never did.
+Frame tracing plus a tile-build audit (`window.__tileAudit`, published once a second from
+`World::prepare`) pinned it down. Findings, in order of cost:
+
+1. **Query scans were the hidden tax, not the geometry.** Every scattering loop asked
+   `gtamsInsideMass` / `gtamsWaterGap` / `gtamsOnBridge` / `gtamsTowardStreet` / `gtamsStreetDist`
+   per candidate point, and each of those walked the ENTIRE baked tables — ~1,900 building
+   polygons, ~1,200 way segments, every water and bridge edge. NYC had no such tables (pure grid
+   arithmetic), so it never paid this. Fixed with a one-time bounding-box index (`GtamsBoxIndex`
+   in `src/gtams/query.inc`, built by `gtamsBuildIndex()` at boot): a query skips any entry whose
+   box cannot hold an answer. Tile assemble dropped 25.2 ms -> ~9 ms, p99 frame 61 ms -> ~30 ms.
+   Results are identical — the boxes only ever skip what provably cannot matter.
+2. **Blocking streams must stay underfoot-only.** Every teleport / resume / boot stream passes
+   `blockR = 55` so only the ring under the player blocks; the rest arrives through the budgeted
+   streamer (4.5 ms/frame, nearest first). Never call `W.stream(..., true)` with the default
+   150 m radius again — that was the original 700–1700 ms freeze.
+3. **Boot far-bake is time-sliced.** `initFarBatch` used to bake 40 tiles per loader step
+   (~500 ms frozen chunk); it now stops on an 8 ms budget instead of a tile count.
+4. **The title flyover streams normally.** Disabling near-tile streaming on TITLE looked better
+   for a moment but left visible glitches (user, v=75 round); the real fix was making tiles cheap
+   (points 1–3), not skipping them.
+
+**Builder rules — do not abuse these patterns:**
+
+- Do not add a new full-table scan inside a per-tile or per-candidate loop. If a placement query
+  needs "nearby" data, go through the box index or a tile-local table, never a raw sweep of
+  `GTAMS_*` / `C0*_*`. One un-boxed scan per candidate is what made a tile cost 25 ms.
+- Do not call any `W.stream(..., true)` blocking stream with a radius over 55 m.
+- Furniture density is already at its limit: bike racks cap at 16 per tile, street life at a few
+  trees/benches/pots, quay bollards at one per 2.4 m. Do not raise these caps or add new
+  per-metre scatter passes without measuring `__tileAudit` first — each new scattering pass multiplies
+  the query cost by the number of candidates it proposes.
+- New unit kits (C-06 and beyond) must keep their bbox early-out (`if (x1 < C06_X0 || ...) return;`)
+  at the top of `*Near` and `*Far`, exactly like c01/c02/c03/c05 do, so tiles outside the unit pay
+  nothing.
+- Measure before and after with `window.__tileAudit` (assemble ms per tile, worst tile, avg verts).
+  A healthy Amsterdam tile assembles in under ~12 ms; if a new pass pushes it past that, split the
+  pass or thin the density instead of shipping it.

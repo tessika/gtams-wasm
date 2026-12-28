@@ -1,12 +1,12 @@
-const CACHE_NAME = 'gtams-v70';
+const CACHE_NAME = 'gtams-v78';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './gtams.js?v=70',
-  './gtams.wasm?v=70'
+  './gtams.js?v=78',
+  './gtams.wasm?v=78'
 ];
 
 self.addEventListener('install', (event) => {

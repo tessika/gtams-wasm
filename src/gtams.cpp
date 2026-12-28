@@ -6904,6 +6904,41 @@ static const PropDef PROPS[PR_COUNT] = {{"LAMP POST", 90, .12f, 7.2f, true}, {"S
 // Developer tally for the branded fronts, written by gtamsRetailFronts: offmap, no fascia, no
 // building edge, edge too short, drawn, eligible. Never shown in game.
 static int gRetailTally[6];
+// Tile-build telemetry, the audit for the streaming stutter: how long each kit pass of an Amsterdam
+// tile costs, how big the meshes and collision it emits are, and what the worst tile looked like.
+#ifdef __EMSCRIPTEN__
+struct TileAudit {
+  double builds = 0, gtamsBuilds = 0;
+  double msAssemble = 0, msCook = 0;
+  double msBase = 0, msC01 = 0, msC02 = 0, msC03 = 0, msC05 = 0;
+  long verts = 0, glassVerts = 0, solids = 0, props = 0, lights = 0;
+  double worstMs = 0;
+  int worstKind = -1;
+};
+static TileAudit gAudit;
+static double gAuditNext = 0;
+static void auditPublish() {
+  if (gAudit.builds < 1) return;
+  // The audit itself must never become the stutter it measures: publishing on every tile build
+  // costs a C->JS hop per frame, so at most once a second.
+  const double now = emscripten_get_now();
+  if (now < gAuditNext) return;
+  gAuditNext = now + 1000;
+  const double gt = gAudit.gtamsBuilds ? gAudit.gtamsBuilds : 1;
+  char buf[640];
+  snprintf(buf, sizeof buf,
+           "{\"builds\":%.0f,\"gtamsTiles\":%.0f,\"msAssemble\":%.1f,\"msCook\":%.1f,"
+           "\"kitMsPerGtamsTile\":{\"base\":%.1f,\"c01\":%.1f,\"c02\":%.1f,\"c03\":%.1f,\"c05\":%.1f},"
+           "avgVerts\":%.0f,\"avgGlass\":%.0f,\"avgSolids\":%.0f,\"avgProps\":%.0f,\"avgLights\":%.1f,"
+           "\"worstMs\":%.1f,\"worstKind\":%d}",
+           gAudit.builds, gAudit.gtamsBuilds, gAudit.msAssemble / gAudit.builds, gAudit.msCook / gAudit.builds,
+           gAudit.msBase / gt, gAudit.msC01 / gt, gAudit.msC02 / gt, gAudit.msC03 / gt, gAudit.msC05 / gt,
+           (double)gAudit.verts / gAudit.builds, (double)gAudit.glassVerts / gAudit.builds,
+           (double)gAudit.solids / gAudit.builds, (double)gAudit.props / gAudit.builds,
+           (double)gAudit.lights / gAudit.builds, gAudit.worstMs, gAudit.worstKind);
+  EM_ASM({ window.__tileAudit = UTF8ToString($0); }, buf);
+}
+#endif
 
 
 struct Kit {
@@ -30925,11 +30960,35 @@ struct World {
         k.tahliaNear(t.a, t.b);
         break;
       case TK_GTAMS:
+#ifdef __EMSCRIPTEN__
+        {
+          // Per-kit-pass timing: the five Amsterdam passes each rescan the baked tables, so the
+          // audit needs to know which pass actually costs the milliseconds in a tile build.
+          double ts[6];
+          ts[0] = emscripten_get_now();
+          k.gtamsNear(t.x0, t.x1, t.z0, t.z1);
+          ts[1] = emscripten_get_now();
+          k.gtamsC01Near(t.x0, t.x1, t.z0, t.z1);
+          ts[2] = emscripten_get_now();
+          k.gtamsC02Near(t.x0, t.x1, t.z0, t.z1);
+          ts[3] = emscripten_get_now();
+          k.gtamsC03Near(t.x0, t.x1, t.z0, t.z1);
+          ts[4] = emscripten_get_now();
+          k.gtamsC05Near(t.x0, t.x1, t.z0, t.z1);
+          ts[5] = emscripten_get_now();
+          gAudit.msBase += ts[1] - ts[0];
+          gAudit.msC01 += ts[2] - ts[1];
+          gAudit.msC02 += ts[3] - ts[2];
+          gAudit.msC03 += ts[4] - ts[3];
+          gAudit.msC05 += ts[5] - ts[4];
+        }
+#else
         k.gtamsNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC01Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC02Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC03Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC05Near(t.x0, t.x1, t.z0, t.z1);
+#endif
         break;
       default:
         break;
@@ -30997,9 +31056,34 @@ struct World {
   }
   // Everything a worker can do for a tile without touching the World.
   void prepare(Tile &t) const {
+#ifdef __EMSCRIPTEN__
+    const double t0 = emscripten_get_now();
+#endif
     Kit *k = assemble(t);
+#ifdef __EMSCRIPTEN__
+    const double t1 = emscripten_get_now();
+#endif
     t.cm = cook(k->mesh, 16);
     t.cg = cook(k->glass, 32);
+#ifdef __EMSCRIPTEN__
+    const double t2 = emscripten_get_now();
+    gAudit.builds++;
+    gAudit.msAssemble += t1 - t0;
+    gAudit.msCook += t2 - t1;
+    if (t.kind == TK_GTAMS) {
+      gAudit.gtamsBuilds++;
+      if (t2 - t0 > gAudit.worstMs) {
+        gAudit.worstMs = t2 - t0;
+        gAudit.worstKind = (int)t.kind;
+      }
+    }
+    gAudit.verts += (long)t.cm.v.size();
+    gAudit.glassVerts += (long)t.cg.v.size();
+    gAudit.solids += (int)k->sol.size();
+    gAudit.props += (int)k->props.size();
+    gAudit.lights += (int)k->lights.size();
+    auditPublish();
+#endif
     k->mesh = Mesh();
     k->glass = Mesh();
     t.kit = k;
@@ -31151,6 +31235,7 @@ struct World {
 
 #ifdef __EMSCRIPTEN__
   void initAtlasOnly() {
+    gtamsBuildIndex();
     gMap.build();
     gAtlas.begin();
     {
@@ -31184,17 +31269,26 @@ struct World {
   bool initFarBatch(int &cursor, int count) {
     if (gLite > 1) return true;  // see scenery()
     const int n = (int)tile.size(), end = std::min(n, cursor + count);
+    // A time budget, not a tile count: Amsterdam far tiles carry shopfronts and dressed quays, so
+    // a fixed count of them froze the loader for half a second per batch. Bake until the budget is
+    // spent; at least one tile always goes, so progress never stalls.
+    const double t0 = emscripten_get_now();
     for (int i = cursor; i < end; i++) {
       Kit k;
       buildFar(*tile[i], k);
       Cooked c = cook(k.mesh, 128);
       if (!c.i.empty()) tile[i]->far.commit(c);
+      if (i > cursor && emscripten_get_now() - t0 > 8.0) {
+        cursor = i + 1;  // tile i is done; resume after it
+        return false;
+      }
     }
     cursor = end;
     return cursor >= n;
   }
 #endif
   void init(const std::function<void(float)> &show) {  // show: told now and then how far it has come
+    gtamsBuildIndex();
     gMap.build();
     gAtlas.begin();
     {
@@ -31265,7 +31359,11 @@ struct World {
     }
   }
 #endif
-  void stream(vec3 p, vec3 v, bool block = false) {
+  // Keeps the right tiles loaded around p; v lets it look ahead. Call once per frame. With block set it finishes
+  // everything in range before returning. blockR caps a blocking stream to a radius: a teleport blocks only the
+  // ring underfoot (the rest renders from its far mesh and streams in over the next frames), so a heavy city
+  // never pays one huge frame. The boot loading screen keeps the full-radius block.
+  void stream(vec3 p, vec3 v, bool block = false, float blockR = 1e9f, float buildR = 80.f) {
 #ifdef __EMSCRIPTEN__
     if (gLite > 1) scenery(p, block);
     std::vector<Tile *> want;
@@ -31285,9 +31383,20 @@ struct World {
       if (s == Tile::EMPTY && t->d < NEAR_R) want.push_back(t.get());
     }
     std::sort(want.begin(), want.end(), [](Tile *a, Tile *b) { return a->d < b->d; });
+    // Time budget, not a tile count: one full tile build is 10-40 ms of mesh cooking plus collision,
+    // and a pile of them in one frame is exactly the hitch. The nearest tile is always built, so the
+    // player never outpaces the ground; everything else streams in over the following frames, nearest
+    // first, while the frame still has budget. A block stream (boot, fast travel) is the only caller
+    // allowed to spend one long frame on purpose.
+    const double budget = block ? 1e9 : 4.5;  // ms of build time this frame
+    const double t0 = block ? 0.0 : emscripten_get_now();
     int built = 0;
     for (Tile *t : want) {
-      if (!block && built >= 1 && t->d >= 1.f) break;
+      if (!block) {
+        if (built > 0 && (emscripten_get_now() - t0 > budget || t->d > buildR)) break;
+      } else if (built > 0 && t->d >= std::min(NEAR_R, blockR)) {
+        break;
+      }
       prepare(*t);
       commit(*t);
       if (!block) t->swap = gTime;
@@ -61743,10 +61852,10 @@ struct Player {
     hero.weapon = WP_FISTS;
 #if GTAMS
     vec3 stand = dryNear(fallP);
-    W.stream(stand, {0, 0, 0}, true);
+    W.stream(stand, {0, 0, 0}, true, 55.f);  // only the ring underfoot blocks; far meshes stand in, the streamer finishes the rest
     toFoot(freeNear(stand, stand.y + 1.2f), fallYaw);
 #else
-    W.stream(q.p, {0, 0, 0}, true);
+    W.stream(q.p, {0, 0, 0}, true, 55.f);
     vec3 p = freeNear(q.p, q.p.y + 1.2f);
     toFoot(p, q.yaw);
 #endif
@@ -71575,7 +71684,7 @@ struct Missions {
     cnt = save.cnt;
     std::copy(save.num, save.num + 8, num);
     act[0].on = false;
-    W.stream(save.p, {0, 0, 0}, true);
+    W.stream(save.p, {0, 0, 0}, true, 55.f);
     player.toFoot(save.p, save.yaw);
     for (auto &c : cars.v)
       if (c.on && len2(c.p - save.p) < 100) cars.remove(c.id);
@@ -71620,7 +71729,7 @@ struct Missions {
         cars.v[hero.veh].driver = DR_NONE;
         cars.v[hero.veh].in = VehCtl();
       }
-      W.stream(p, {0, 0, 0}, true);
+      W.stream(p, {0, 0, 0}, true, 55.f);
       if (m == 0) {
 #if GTAMS
         hero.p = GTAMS_SPAWN;
@@ -71761,7 +71870,7 @@ struct Missions {
       race.trail.clear();
       const vec3 p = race.g(race.at - 1), d = flat(race.g(race.at) - p);
       const float yaw = atan2f(d.z, d.x);
-      W.stream(p, {0, 0, 0}, true);
+      W.stream(p, {0, 0, 0}, true, 55.f);
       if (veh(0)) cars.remove(car[0].i);
       car[0] = Slot();
       player.toFoot(onLand(p), yaw);
@@ -72449,7 +72558,7 @@ void Missions::script(float dt) {
             cars.remove(car[0].i);
             car[0] = Slot();
             vec3 p = onLand({-277, 1, 963});
-            W.stream(p, {0, 0, 0}, true);
+            W.stream(p, {0, 0, 0}, true, 55.f);
             player.toFoot(p, PI);
             mcam.yaw = PI;
             hero.hp = std::max(hero.hp, .7f);
@@ -73084,7 +73193,7 @@ void Missions::script(float dt) {
           places.dip([this] {
             if (cur != 11) return;
             vec3 p = onLand(DEF[11].at + vec3{0, .5f, -2.2f});
-            W.stream(p, {0, 0, 0}, true);
+            W.stream(p, {0, 0, 0}, true, 55.f);
             player.toFoot(p, PI / 2);
             mcam.yaw = PI / 2;
             hero.hp = 1;
@@ -78068,7 +78177,9 @@ struct Front {
       vec2 mid = p.p[p.p.size() / 2];
       focus = {mid.x, 0, mid.y};
       gEnv.hour = p.hour;
-      W.stream(focus, {0, 0, 0}, true);
+      // No blocking stream here: the far meshes already stand in for the new leg, and the per-frame
+      // budgeted streamer follows front.focus. Blocking a full ring at every leg change was the
+      // panorama's scene-change freeze.
     }
     const FlyPath &p = paths[leg];
     float total = 0;
@@ -78106,7 +78217,7 @@ struct Front {
       const Leg &l = L[leg];
       focus = {(l.e0.x + l.a0.x) * .5f, 0, (l.e0.z + l.a0.z) * .5f};
       gEnv.hour = l.hour;
-      W.stream(focus, {0, 0, 0}, true);
+      // No blocking stream: far meshes stand in, the per-frame streamer follows front.focus.
     }
     const Leg &l = L[leg];
     float u = legT / l.len, w = u + .06f * sinf(u * TAU);
@@ -78126,7 +78237,7 @@ struct Front {
     title = false;
     leg = -1;
     gEnv.hour = startHour;
-    W.stream(hero.p, {0, 0, 0}, true);
+    W.stream(hero.p, {0, 0, 0}, true, 55.f);  // ring underfoot only; the rest streams in as play begins
     hud.t = hud.playT = 0;
     hud.guideWas = -1;
   }  // from the title into the game
@@ -78962,7 +79073,7 @@ void Saves::apply(const SaveData &d) {
   hud.starsWas = 0;
   hud.seeded = false;
   const vec3 p = SAFE.p + yawDir(SAFE.yaw) * 2.6f;
-  W.stream(p, {0, 0, 0}, true);
+  W.stream(p, {0, 0, 0}, true, 55.f);
   player.fadeT = 0;
   player.toFoot(Player::freeNear(onLand(p), p.y + .5f), GTAMS ? GTAMS_SPAWN_YAW : 0);
 #if !GTAMS
@@ -79226,7 +79337,7 @@ struct Game {
       life.boardMesh.upload(m);
     }
 #if GTAMS
-    W.stream(GTAMS_SPAWN, {0, 0, 0}, true);
+    W.stream(GTAMS_SPAWN, {0, 0, 0}, true, 55.f);  // only the ring underfoot blocks; the rest streams in as play begins
 #else
     W.stream({-33, 0, -1}, {0, 0, 0}, true);
 #endif
@@ -79445,7 +79556,7 @@ struct Game {
     if (clip.beat.empty() && !clip.trick) return;
     variant = again ? variant + 1 : (int)replay.started + 1;
     W.hold = true;
-    W.stream(recd.head(clip.trick ? clip.rec.t0 : clip.beat[0].t).pos, {0, 0, 0}, true);  // the place may have been left behind
+    W.stream(recd.head(clip.trick ? clip.rec.t0 : clip.beat[0].t).pos, {0, 0, 0}, true, 75.f);  // the place may have been left behind
     if (!replay.start(clip, variant)) {
       if (mode == REPLAY) endReplay();
       W.hold = false;
@@ -79796,6 +79907,9 @@ static void clearAllInput() {
 }
 
 static void bootStep() {
+#if GTAMS
+  gtamsBuildIndex();  // the box index has to exist before the first tile or far bake asks a query
+#endif
   switch (bootStage) {
     case 0:
       js_on_load_progress(0.06f, "MIXING PAINT");
@@ -79857,7 +79971,7 @@ static void bootStep() {
         life.boardMesh.upload(m);
       }
 #if GTAMS
-      W.stream(GTAMS_SPAWN, {0, 0, 0}, true);
+      W.stream(GTAMS_SPAWN, {0, 0, 0}, true, 55.f);  // the ring underfoot only; the rest arrives with the budgeted streamer
 #else
       W.stream({-33, 0, -1}, {0, 0, 0}, true);
 #endif
@@ -80011,7 +80125,7 @@ void fastTravelTo(vec3 p, float yaw, const char *name) {
 #if GTAMS
   p = Player::dryNear(p);  // a dropped pin can land inside a building mass or a canal: stand on the nearest dry pavement instead
 #endif
-  W.stream(p, {0, 0, 0}, true);
+  W.stream(p, {0, 0, 0}, true, 55.f);  // the ring underfoot lands solid at once; the wider ring streams in behind the arrival fade
   if (inTahlia(p.x, p.z)) gSandbox.spawnSaudiFleet();
   if (hero.riding() && hero.veh >= 0 && hero.veh < VEH_MAX && cars.v[hero.veh].on) {
     Vehicle &c = cars.v[hero.veh];
