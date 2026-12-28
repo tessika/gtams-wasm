@@ -11683,6 +11683,10 @@ struct Kit {
     unsigned bg, fg, trim;
     int font, look;
   };  // look: 0 framed board, 1 raised letters on dark, 2 split colour, 3 stripes, 4 roundel, 5 plain with a rule
+  // Index where the generic trade boards end and the appended GTAMS coffeeshop boards begin. -1 until fascias() first runs.
+  // appendCoffeeFascias fills in the accurate OSM table from gtams/shops.inc; placeholder for now so the call site compiles.
+  static inline int gtamsFasciaGeneric = -1;
+  static void appendCoffeeFascias(const std::vector<Fascia> &) {}
   static const std::vector<Fascia> &fascias() {
 #if GTAMS
     static const std::vector<Fascia> f = {{'y', "BRUIN CAFE", "KOFFIE * APPELTAART", 0x3a2418, 0xf0dcb0, 0x7ab040, 3, 4},
@@ -11724,6 +11728,14 @@ struct Kit {
                                           {'c', "C&A", "MODE", 0x0c3a8a, 0xffffff, 0xffffff, 2, 1},
                                           {'c', "Primark", "MODE", 0x00a7d8, 0xffffff, 0xffffff, 1, 1},
                                           {'r', "Smullers", "SNACKS * FRITES", 0xd0121a, 0xffffff, 0xffffff, 2, 1}};
+#if GTAMS
+    // The real Amsterdam coffeeshops get a board of their own, generated from the accurate OSM
+    // table in shops.inc, appended after the generic trade boards. Index base stays stable.
+    if (gtamsFasciaGeneric < 0) {
+      gtamsFasciaGeneric = (int)f.size();
+      appendCoffeeFascias(f);
+    }
+#endif
     return f;
 #else
     static const std::vector<Fascia> f = {{'d', "MIKE & TONY'S DELI", "HEROS * SALADS * COLD BEER", 0x0d5c36, 0xffffff, 0xf5c518, 0, 0},
@@ -39252,6 +39264,8 @@ struct Dash {
   }
 };
 static Dash gDash;
+// Defined down by the wasm exports; the map's "go to pin" shortcut uses it too.
+extern "C" void fastTravelTo(vec3 p, float yaw, const char *name);
 // ---- motorcycles and the BMX: shape, moving parts and drawing ----------------
 // A bike is drawn as a handful of rigid parts. BikeRig works out where each one is from the snapshot alone; the rider's hands and feet use the same numbers.
 
@@ -78188,6 +78202,11 @@ struct Front {
         chart.look = {hero.p.x, hero.p.z};
         chart.cur = {ink.W * .5f, ink.H * .5f};
       }
+      if (in.hit[K_T] && gDash.pinOn) {  // secret dev shortcut: T warps the player to the dropped pin
+        fastTravelTo(gDash.pin, hero.yaw, "DROPPED PIN");
+        go(HOME);                        // close the map immediately — no need to press ESC
+        return RESUME;                   // drop into the street, no matter how the map was opened
+      }
       vec2 m{(float)(in.down[K_RIGHT] - in.down[K_LEFT]), (float)(in.down[K_DOWN] - in.down[K_UP])};
       int s = chart.steer(dt, m, (float)(in.down[K_ACT] - in.down[K_Q]), wh, mouse, mv, press, ck, in.hit[K_OK] || in.hit[K_OLLIE]);
       if (s) snd.play(SX_CLICK, .5f, 0, s == 1 ? 1.2f : .8f);
@@ -79916,6 +79935,38 @@ EMSCRIPTEN_KEEPALIVE void wasm_select_weapon(int w) {
   hero.weapon = w;
   snd.play(w >= WP_PISTOL ? SX_RELOAD : SX_CATCH, .55f);
 }
+// Drops the player onto a spot, streams the world around it and announces the arrival.
+// wasm_teleport uses the fixed spots below; the map screen uses it for the pin ("go to pin", the secret T).
+void fastTravelTo(vec3 p, float yaw, const char *name) {
+  if (!WasmApp::ready) return;
+#if GTAMS
+  p = Player::dryNear(p);  // a dropped pin can land inside a building mass or a canal: stand on the nearest dry pavement instead
+#endif
+  W.stream(p, {0, 0, 0}, true);
+  if (inTahlia(p.x, p.z)) gSandbox.spawnSaudiFleet();
+  if (hero.riding() && hero.veh >= 0 && hero.veh < VEH_MAX && cars.v[hero.veh].on) {
+    Vehicle &c = cars.v[hero.veh];
+    c.p = p + vec3{0, .35f, 0};
+    c.v = c.w = {0, 0, 0};
+    c.q = qaxis({0, 1, 0}, -yaw);
+    hero.p = c.p;
+    hero.yaw = yaw;
+  } else if (hero.mode == PM_BOARD) {
+    sk8.respawn(p, yaw);
+    hero.p = sk8.pos;
+    hero.yaw = yaw;
+  } else {
+    player.toFoot(p, yaw);
+  }
+  game.prev = game.cur;
+  cam.snapTo(game.cur);
+  mcam.yaw = yaw;
+  hud.dist = -1;
+  hud.distT = 9;
+  hud.streetT = 9;
+  snd.play(SX_TAPE, .65f, 0, 1.25f);
+  gSand.announce(name, "FAST TRAVEL COMPLETE", 0xfbb51c, 2.2f);
+}
 EMSCRIPTEN_KEEPALIVE void wasm_teleport(int spot) {
   if (!WasmApp::ready) return;
   struct Dest {
@@ -79945,30 +79996,7 @@ EMSCRIPTEN_KEEPALIVE void wasm_teleport(int spot) {
   };
   const int n = (int)(sizeof(D) / sizeof(D[0]));
   const Dest &d = D[std::max(0, std::min(n - 1, spot))];
-  W.stream(d.p, {0, 0, 0}, true);
-  if (inTahlia(d.p.x, d.p.z)) gSandbox.spawnSaudiFleet();
-  if (hero.riding() && hero.veh >= 0 && hero.veh < VEH_MAX && cars.v[hero.veh].on) {
-    Vehicle &c = cars.v[hero.veh];
-    c.p = d.p + vec3{0, .35f, 0};
-    c.v = c.w = {0, 0, 0};
-    c.q = qaxis({0, 1, 0}, -d.yaw);
-    hero.p = c.p;
-    hero.yaw = d.yaw;
-  } else if (hero.mode == PM_BOARD) {
-    sk8.respawn(d.p, d.yaw);
-    hero.p = sk8.pos;
-    hero.yaw = d.yaw;
-  } else {
-    player.toFoot(d.p, d.yaw);
-  }
-  game.prev = game.cur;
-  cam.snapTo(game.cur);
-  mcam.yaw = d.yaw;
-  hud.dist = -1;
-  hud.distT = 9;
-  hud.streetT = 9;
-  snd.play(SX_TAPE, .65f, 0, 1.25f);
-  gSand.announce(d.name, "FAST TRAVEL COMPLETE", 0xfbb51c, 2.2f);
+  fastTravelTo(d.p, d.yaw, d.name);
 }
 EMSCRIPTEN_KEEPALIVE void wasm_spawn_ride(int preset) {
   if (!WasmApp::ready) return;

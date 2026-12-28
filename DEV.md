@@ -103,6 +103,8 @@ Current playable URL after the last rebuild: `http://127.0.0.1:8765/index.html?v
 
 Landmarks for later growth, same origin: Dam ≈ `x=-529`, `z=-38`. Centraal ≈ `x=-5`, `z=-680`. Damrak mid ≈ `x=-330`, `z=-316`. Dam Square OSM way `94756489` occupies about `x[-655.5, -398.9]`, `z[-123.1, 37.5]`. Do not fill that square.
 
+Secret dev shortcut — **go to pin**: open the map (M), drop a pin (click / ENTER), then press **T**. The player warps to the pin (`fastTravelTo`, shared with `wasm_teleport`) and the map closes immediately, dropping into the street however the map was opened. Because a dropped pin can land inside a building mass or a canal, `fastTravelTo` first snaps the point to the nearest dry pavement with `Player::dryNear` (spirals outward up to ~28 m, skipping masses and water) before streaming the world. `T` is otherwise only bound during play (slow-mo) and cutscenes, so the map screen is free. Not advertised on the map's key strip.
+
 ## Open defect: sealed routes
 
 The user reported unexpected dead ends. Real Amsterdam has tiny walk-only connections between buildings. The game currently seals many of those, and the map plus the direction line still point the player into them.
