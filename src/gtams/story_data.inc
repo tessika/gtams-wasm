@@ -8,18 +8,20 @@ struct GtamsStop {
   vec3 at;
 };
 // Delivery points sit on the street side of real Nieuwmarkt-area coffeeshops.
-// Coordinates snapped to the accurate OSM positions in shops.inc (baked from the real addresses).
+// Coordinates snapped to the accurate OSM positions in shops.inc (baked from the real addresses),
+// then nudged a few metres out to the kerb: the exact door coordinates fall inside the baked
+// building masses, and a beacon inside a mass resolves its ground to the rooftop and vanishes.
 // OSM nodes: Rock-it 251171043, Green Place 4135965001, Solo 2725748640, Goa 2724826982.
 static const GtamsStop GTAMS_RUN0[] = {
-    {"ROCK-IT", {-36.2f, 1.f, -12.8f}},
-    {"GREEN PLACE", {-71.6f, 1.f, 71.5f}},
-    {"SOLO", {157.6f, 1.f, 96.9f}},
+    {"ROCK-IT", {-38.1f, 1.f, -7.6f}},
+    {"GREEN PLACE", {-67.6f, 1.f, 71.5f}},
+    {"SOLO", {159.1f, 1.f, 94.3f}},
 };
 static const int GTAMS_RUN0_N = 3;
 static const GtamsStop GTAMS_RUN1[] = {
     {"GOA", {-129.0f, 1.f, 161.9f}},
-    {"ROCK-IT", {-36.2f, 1.f, -12.8f}},
-    {"GREEN PLACE", {-71.6f, 1.f, 71.5f}},
+    {"ROCK-IT", {-38.1f, 1.f, -7.6f}},
+    {"GREEN PLACE", {-67.6f, 1.f, 71.5f}},
 };
 static const int GTAMS_RUN1_N = 3;
 

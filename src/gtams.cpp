@@ -1246,7 +1246,7 @@ void main(){
     float wob=(nsl(uv*vec2(.055,.04),3.)-.5)*.05; vec3 n2=normalize(N+vec3(wob,wob*.6,-wob)); vec3 R=reflect(-V,n2); float F=.05+.95*pow(1.-clamp(dot(N,V),0.,1.),5.); F=mix(F,1.,.10);
     vec3 e=ENV(R,.10); float s=pow(max(dot(R,uSun),0.),900.)*sh; float dirt=ns(uv*vec2(.21,.33))*.25+smoothstep(1.0,.55,uv.y)*.5; vec3 dl=vec3(0.),sl=dl; lamps(vP,N,V,.2,0.,dl,sl);
     vec3 c=mix(inn*.90*(1.-F)+e*F,vec3(.30,.27,.22)*(ambient(N,vP.y)*.4+uSunCol*sh*.2),dirt*.10)+uSunCol*s*6.+sl*.6+dl*.05;
-    c=mix(c,vec3(.012,.014,.012)+e*.06+uSunCol*s*.8,smoked); oC=out_(c,0.); return;
+    c=mix(c,vec3(.004,.005,.004)+e*.04+uSunCol*s*.5,smoked); oC=out_(c,0.); return;
   } else if(id==30){                               // video billboard: LED dots up close
     if(dot(vN.xyz,V)<0.){ oC=out_(vec3(.045,.047,.050)*(.7+.6*ns(vP.xz*.7+vP.y*1.3))*(ambient(N,vP.y)+uSunCol*max(dot(N,uSun),0.)*shadowAt(vP,N)),0.); return; }
     vec3 Px=dFdx(vP),Py=dFdy(vP); vec2 ux=dFdx(uv),uy=dFdy(uv); float det=ux.x*uy.y-uy.x*ux.y; det=abs(det)<1e-12?1e-12:det; float su=length(Px*uy.y-Py*ux.y),sv=length(Py*ux.x-Px*uy.x),a=clamp(su/max(sv,1e-9),.1,10.); a=exp2(floor(log2(a)*4.+.5)*.25); float W=su/abs(det);
@@ -13444,11 +13444,11 @@ struct Kit {
     }
     if (strchr("rbyp", s.trade)) decal(m, {dx > c ? dx - .6f : dx + dw + .1f, 1.1f, .18f}, {.5f, 0, 0}, {0, .42f, 0}, tMenuBoard);
 #if GTAMS
-    // Every coffeeshop hangs the green COFFEE SHOP neon high in the header band, centred on the
-    // storefront — above the glass, so no mullion or door split can cross it.
+    // Every coffeeshop hangs the green COFFEE SHOP neon in its window — same spot, size and order as
+    // the pink SALE neons, so it reads over the glass like them.
     if (coffee) {
-      float nw = std::min(1.5f, b - a - .4f);
-      if (nw > .5f) decal(m, {c - nw * .5f, gt + .02f, .225f}, {nw, 0, 0}, {0, .30f, 0}, tCoffeeNeon, .40f);
+      float q = dx > c ? a + .3f : b - 1.6f;
+      decal(m, {q, 2.1f, .19f}, {1.2f, 0, 0}, {0, .46f, 0}, tCoffeeNeon, .34f);
     } else
 #endif
     if (r.chance(.45f)) {
@@ -33973,12 +33973,19 @@ static const PoseKey CK_SHAKE[] = {
     {{.8f, 0, .932f, 0, .08f, -.08f, -.1f, .1f, .04f, 0, .08f, 0, .02f, .12f, .16f, -.5f, .08f, -.46f, .12f, .10f, -.44f, .10f, -.35f}},
     {{1.1f, 0, .932f, 0, .08f, -.08f, .1f, -.1f, .04f, 0, .08f, 0, .16f, .14f, .12f, .3f, .08f, -.46f, .12f, .10f, -.44f, .10f, -.30f}},
     {{1.7f, 0, .950f, 0, .05f, 0, 0, 0, .04f, 0, .10f, 0, -.03f, 0, .11f, 0, .06f, -.50f, .06f, .06f, -.50f, .06f, -.05f}}};
+// Standing and smoking: the right hand lifts a cigarette to the mouth, holds, drops again. Loops.
+static const PoseKey CK_SMOKE[] = {
+    {{0, 0, .950f, 0, .05f, 0, 0, 0, .04f, 0, .10f, 0, -.03f, 0, .11f, 0, .06f, -.50f, .06f, .06f, -.50f, .06f, -.05f}},
+    {{.9f, 0, .948f, 0, .06f, 0, 0, 0, .04f, 0, .10f, 0, -.03f, 0, .11f, 0, .07f, -.48f, .06f, .13f, .30f, -.01f, -.02f}},
+    {{1.6f, 0, .948f, 0, .06f, 0, 0, 0, .04f, 0, .10f, 0, -.03f, 0, .11f, 0, .07f, -.48f, .06f, .13f, .34f, -.02f, -.02f}},
+    {{2.1f, 0, .949f, 0, .05f, 0, 0, 0, .04f, 0, .10f, 0, -.03f, 0, .11f, 0, .07f, -.49f, .06f, .10f, .16f, .00f, -.04f}},
+    {{3.4f, 0, .950f, 0, .05f, 0, 0, 0, .04f, 0, .10f, 0, -.03f, 0, .11f, 0, .06f, -.50f, .06f, .06f, -.50f, .06f, -.05f}}};
 #define CLIP(a) \
   Clip { a, (int)(sizeof(a) / sizeof(a[0])) }
 static const Clip CL_JAB = CLIP(CK_JAB), CL_CROSS = CLIP(CK_CROSS), CL_HOOK = CLIP(CK_HOOK), CL_KICK = CLIP(CK_KICK), CL_BAT = CLIP(CK_BAT),
                   CL_LAND = CLIP(CK_LAND), CL_ROLL = CLIP(CK_ROLL), CL_UPBACK = CLIP(CK_UPBACK), CL_UPFRONT = CLIP(CK_UPFRONT), CL_CLIMB = CLIP(CK_CLIMB),
                   CL_VAULT = CLIP(CK_VAULT), CL_COWER = CLIP(CK_COWER), CL_HANDSUP = CLIP(CK_HANDSUP), CL_FALLEN = CLIP(CK_FALLEN),
-                  CL_STRETCH = CLIP(CK_STRETCH), CL_WATCH = CLIP(CK_WATCH), CL_SHAKE = CLIP(CK_SHAKE);
+                  CL_STRETCH = CLIP(CK_STRETCH), CL_WATCH = CLIP(CK_WATCH), CL_SHAKE = CLIP(CK_SHAKE), CL_SMOKE = CLIP(CK_SMOKE);
 #undef CLIP
 
 static PoseKey keyAt(const Clip &c, float t) {  // smooth through the keys, flat at both ends
@@ -59710,6 +59717,10 @@ struct Player {
   Stage stage = S_WALK;
   int target = -1;
   float stT = 0, side = 1, wire = 0, sitD = .48f;
+#if GTAMS
+  bool smoking = false;
+  float cigT = 0, smokeT = 0;  // smoking: standing still over five seconds, lit up; cigT: to the next puff; smokeT: the lift cycle clock
+#endif
   vec3 st0;
   bool jacked = false;
   VehMode oldMode = VM_PARKED;
@@ -60413,7 +60424,26 @@ struct Player {
       return;
     }
     idleT = gait > .1f || aiming || act != A_MOVE || holdT > 0 || sneaking ? 0 : idleT + dt;
-    if (idleT > 9 && idleClip < 0) {
+#if GTAMS
+    // Standing still for five seconds: he lights up and keeps the cigarette lit until he moves again.
+    bool smoke = idleT > 5 && idleClip < 0 && gait <= .1f && !aiming && !sneaking && holdT <= 0;
+    if (smoke != smoking) {
+      smoking = smoke;
+      look.hold = smoking ? 3 : 0;
+      blend(.35f);
+    }
+    if (smoking) {
+      smokeT += dt;
+      cigT -= dt;
+      if (cigT <= 0) {
+        cigT = r.r(1.6f, 2.4f);
+        vec3 F = yawDir(hero.yaw);
+        fx.add(sk.j[J_HEAD] + F * .14f - vec3{0, .04f, 0}, F * .3f + vec3{0, .3f, 0}, r.r(1.2f, 1.8f), .05f, .30f, vec3{.80f, .80f, .80f}, .30f, Fx::VAPOUR,
+                -.12f);
+      }
+    }
+#endif
+    if (idleT > 9 && idleClip < 0 && !smoking) {
       idleClip = r.i(3);
       actT = 0;
       blend(.25f);
@@ -62159,6 +62189,18 @@ struct Player {
       return o;
     }
     if (idleClip >= 0 && act == A_MOVE) return poseBody(b, hero.yaw, keyAt(idler(), actT), look, grip);
+#if GTAMS
+    if (smoking && act == A_MOVE && ground) {
+      // Standing and smoking: idle pose, the right hand lifts a cigarette to the mouth on a slow cycle.
+      BodyIn o = poseBody(b, hero.yaw, keyAt(CL_WATCH, fmodf(actT, CL_WATCH.len())), look);
+      float u = fmodf(smokeT * .16f + .37f, 1.f), up = smooth(0, .12f, u) * smooth(.38f, .26f, u);  // the same cadence the NPC smokers use
+      vec3 Rt{-F.z, 0, F.x};
+      vec3 rest = o.haR, mou = o.pelvis + o.spine * .5f + o.look * .125f + F * .125f - Rt * .02f - U * .085f;
+      reachTo(o, 1, lerp(rest, mou, up), -U - Rt * .5f, 1, F * -.07f);
+      o.look = norm(o.look - U * .15f * up);
+      return o;
+    }
+#endif
     BodyIn o = moveBody(b, hero.yaw, m, look, clock);
     float gl = 0, gr = 0;
     if (ground && plat < 0) {
@@ -62477,6 +62519,20 @@ struct Player {
     if (hide || len(v.eye - s.sk.j[J_HEAD]) < .42f) return;
     drawPerson(b, s.sk, look, 0);
     drawItem(s.sk, s.item, s.aim);
+#if GTAMS
+    if (smoking && s.mode == PM_FOOT) {  // the cigarette: white stick, lit ember, held in the right fist
+      vec3 h = s.sk.j[J_HAR], fd = norm(h - s.sk.j[J_ELR]), pm = s.sk.j[J_PMR] - h, up{0, 1, 0};
+      if (len(pm) > .05f) {
+        pm = norm(pm);
+        vec3 x = norm(projPlane(fd, pm));
+        vec3 c = h + x * .07f + pm * .03f + up * .02f;
+        b.st = S(0xf0ece2, M_PLAIN, .7f);
+        b.cyl(c, c + fd * .05f, .0042f, .0042f, 4);
+        b.st = S(0xff6a20, M_GLOW, .5f, 1.2f);
+        b.cyl(c + fd * .05f, c + fd * .056f, .0045f, .004f, 4);
+      }
+    }
+#endif
     if (s.mode != PM_CAR && s.mode != PM_BIKE && s.mode != PM_SWIM) fx.feet(s.sk, len(s.pos - v.eye));
   }
   // Cross hairs, or brackets round whoever is locked on. Drawn over the finished picture.
