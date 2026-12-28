@@ -4921,7 +4921,7 @@ static const int AV_N = 14, ST_LO = 33, ST_HI = 60;  // avenues 12..1 (index 0..
 static const float AV_P = 176, ST_P = 76, AV_X0 = -440, CURB = .14f, WALK_AV = 5, WALK_ST = 5.5f;
 static const float WATER_Y = -2.2f, SHORE_W = -478, SHORE_E = 1908, NJ_SHORE = -1270, NJ_TOP = -1375, NJ_Y = 40, NJ_LOW = 2, RIVERBED = -9;
 #if GTAMS
-static const float MAP_X0 = -470, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 360;  // Nieuwmarkt ring, west to the Damstraat / Damrak strip, north to Centraal
+static const float MAP_X0 = -560, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 360;  // Nieuwmarkt ring, west to the C-05 Nieuwendijk strip, north to Centraal
 #else
 static const float MAP_X0 = -1860, MAP_X1 = 3360, MAP_Z0 = -1410, MAP_Z1 = 1120;  // the player is turned back here
 #endif
@@ -4966,6 +4966,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c01_data.inc"
 #include "gtams/c02_data.inc"
 #include "gtams/c03_data.inc"
+#include "gtams/c05_data.inc"
 #include "gtams/street_data.inc"
 #include "gtams/shops.inc"
 #include "gtams/retail.inc"
@@ -11684,12 +11685,11 @@ struct Kit {
     int font, look;
   };  // look: 0 framed board, 1 raised letters on dark, 2 split colour, 3 stripes, 4 roundel, 5 plain with a rule
   // Index where the generic trade boards end and the appended GTAMS coffeeshop boards begin. -1 until fascias() first runs.
-  // appendCoffeeFascias fills in the accurate OSM table from gtams/shops.inc; placeholder for now so the call site compiles.
-  static inline int gtamsFasciaGeneric = -1;
-  static void appendCoffeeFascias(const std::vector<Fascia> &) {}
+  static inline int gtamsFasciaBase = -1;
+  static inline std::vector<int> gtamsCoffeeOf;  // GTAMS_SHOPS index -> its fascia index, -1 when the shop is outside the built map
   static const std::vector<Fascia> &fascias() {
 #if GTAMS
-    static const std::vector<Fascia> f = {{'y', "BRUIN CAFE", "KOFFIE * APPELTAART", 0x3a2418, 0xf0dcb0, 0x7ab040, 3, 4},
+    static std::vector<Fascia> f = {{'y', "BRUIN CAFE", "KOFFIE * APPELTAART", 0x3a2418, 0xf0dcb0, 0x7ab040, 3, 4},
                                           {'y', "BANKETBAKKERIJ", "TAART * KOEK * KOFFIE", 0xf7b8d0, 0x6a2a3a, 0xffffff, 4, 0},
                                           {'d', "KAASWINKEL", "HOLLANDSE KAAS", 0xf5c518, 0xb3141b, 0x0d5c36, 0, 0},
                                           {'g', "GROENTEMARKT", "VERS * DAGELIJKS", 0x1a7a3c, 0xffffff, 0xf5c518, 0, 2},
@@ -11729,12 +11729,33 @@ struct Kit {
                                           {'c', "Primark", "MODE", 0x00a7d8, 0xffffff, 0xffffff, 1, 1},
                                           {'r', "Smullers", "SNACKS * FRITES", 0xd0121a, 0xffffff, 0xffffff, 2, 1}};
 #if GTAMS
-    // The real Amsterdam coffeeshops get a board of their own, generated from the accurate OSM
-    // table in shops.inc, appended after the generic trade boards. Index base stays stable.
-    if (gtamsFasciaGeneric < 0) {
-      gtamsFasciaGeneric = (int)f.size();
-      appendCoffeeFascias(f);
-    }
+    // One named board per real Amsterdam coffeeshop inside the built map, appended after the
+    // generic trade boards so every existing fascia index keeps its meaning. Built once.
+    static std::once_flag coffeeFlag;
+    std::call_once(coffeeFlag, [&] {
+      static std::vector<std::string> keep;  // the sign names outlive the fascias() vector
+      gtamsFasciaBase = (int)f.size();
+      gtamsCoffeeOf.assign(GTAMS_SHOPS_N, -1);
+      for (int i = 0; i < GTAMS_SHOPS_N; i++) {
+        const GtamsShop &s = GTAMS_SHOPS[i];
+        if (s.x < MAP_X0 || s.x > MAP_X1 || s.z < MAP_Z0 || s.z > MAP_Z1) continue;
+        char up[64];
+        int n = 0;
+        for (; s.name[n] && n < 60; n++) {
+          char c = s.name[n];
+          up[n] = (char)((c >= 'a' && c <= 'z') ? c - 32 : c);
+        }
+        up[n] = 0;
+        keep.push_back(up);
+        // Classic Dutch shopfront palettes, rotated so the street keeps its variety.
+        static const unsigned PAL[][3] = {{0x1a3a2a, 0xf0dcb0, 0xc8a050}, {0x3a2418, 0xf5d000, 0xf0dcb0}, {0x14141c, 0xe8d7b0, 0xc8a050},
+                                          {0x5a1420, 0xf4ead0, 0xe8c070}, {0x1c2a4a, 0xf5c518, 0xf4ead0}, {0x24301c, 0xe8d8a0, 0xa8481f}};
+        const unsigned *c = PAL[(int)keep.size() % 6];
+        f.push_back({'y', keep.back().c_str(), "COFFEESHOP * AMSTERDAM", c[0], c[1], c[2],
+                     (int)keep.size() % 3 ? 2 : 4, (int)keep.size() % 2 ? 1 : 5});
+        gtamsCoffeeOf[i] = (int)f.size() - 1;
+      }
+    });
 #endif
     return f;
 #else
@@ -12228,7 +12249,7 @@ struct Kit {
   // Shops that suit a trade list, dealt without repeats: the same order for a block every time, different next door.
   static int dealShop(const char *trades, int &hand, int salt) {
     const auto &f = fascias();
-    int n = (int)f.size();
+    int n = gtamsFasciaBase >= 0 ? gtamsFasciaBase : (int)f.size();  // named coffeeshop boards stay at their real addresses
     for (int k = 0; k < n * 2; k++) {
       int i = (hand + salt * 29) % n;
       hand += 37;
@@ -30543,6 +30564,7 @@ struct Kit {
 #include "gtams/c01_kit.inc"
 #include "gtams/c02_kit.inc"
 #include "gtams/c03_kit.inc"
+#include "gtams/c05_kit.inc"
 #include "gtams/a02_kit.inc"
 #include "gtams/a03_kit.inc"
 #endif
@@ -30907,6 +30929,7 @@ struct World {
         k.gtamsC01Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC02Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC03Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC05Near(t.x0, t.x1, t.z0, t.z1);
         break;
       default:
         break;
@@ -30949,6 +30972,7 @@ struct World {
         k.gtamsC01Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC02Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC03Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC05Far(t.x0, t.x1, t.z0, t.z1);
         break;
       case TK_WATER:
         k.waterFar();
@@ -53561,6 +53585,28 @@ struct WalkNet {
       }
       if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
     }
+    for (int i = 0; i < C05_WAYS_N; i++) {
+      const GtamsWay &w = C05_WAYS[i];
+      if (w.kind != 2 || w.n < 2) continue;
+      std::vector<vec3> line;
+      for (int k = 0; k + 1 < w.n; k++) {
+        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
+        float L = len(d);
+        if (L < .6f) continue;
+        vec2 n{-d.y / L, d.x / L};
+        vec2 p = a + n * w.offset;
+        vec2 q = b + n * w.offset;
+        vec2 mid = (p + q) * .5f;
+        if (!gtamsWalkDry(p.x, p.y) || !gtamsWalkDry(q.x, q.y) || !gtamsWalkDry(mid.x, mid.y)) {
+          if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
+          line.clear();
+          continue;
+        }
+        if (line.empty() || len(vec2{line.back().x, line.back().z} - p) > .4f) line.push_back({p.x, .07f, p.y});
+        line.push_back({q.x, .07f, q.y});
+      }
+      if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
+    }
     // Sidewalk ribbons stop at each OSM way. Tie nearby ends so people can keep walking and cross a street.
     const int ends = (int)node.size();
     for (int i = 0; i < ends; i++) {
@@ -67757,6 +67803,27 @@ inline void Traffic::init() {
         gap = 0;
       }
     }
+    for (int i = 0; i < C05_WAYS_N; i++) {
+      const GtamsWay &w = C05_WAYS[i];
+      if (w.kind != 2 || w.n < 2 || !wayFits(w.width)) continue;
+      float gap = q.r(8.f, 16.f);
+      for (int k = 0; k + 1 < w.n; k++) {
+        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
+        float L = len(d);
+        if (L < 2.f) continue;
+        vec2 t = d * (1.f / L), n{-t.y, t.x};
+        for (float s = gap; s < L - 2.f; s += q.r(18.f, 28.f)) {
+          if (!q.chance(.55f)) continue;
+          int row = q.chance(.45f) ? 2 : 1;
+          for (int e = 0; e < row; e++) {
+            vec2 c = a + t * (s + e * 1.85f) + n * w.offset;
+            float px = c.x, pz = c.y, yaw = atan2f(t.y, t.x);
+            if (gtamsFacadePark(c.x, c.y, &px, &pz, &yaw)) parkBike({px, pz}, yaw);
+          }
+        }
+        gap = 0;
+      }
+    }
     for (int i = 0; i < GTAMS_RACK_N; i++) {
       vec2 c = GTAMS_RACK[i];
       // Bikes only stand at a rack on a pavement wide enough to walk past. A rack mapped
@@ -67819,6 +67886,7 @@ inline void Traffic::init() {
     for (int i = 0; i < C01_WAYS_N; i++) parkQuay(C01_WAYS[i]);
     for (int i = 0; i < C02_WAYS_N; i++) parkQuay(C02_WAYS[i]);
     for (int i = 0; i < C03_WAYS_N; i++) parkQuay(C03_WAYS[i]);
+    for (int i = 0; i < C05_WAYS_N; i++) parkQuay(C05_WAYS[i]);
   }
 #endif
   Rng keep = cars.r;
@@ -77937,12 +78005,13 @@ struct Front {
       };
       for (int n = 0; n < 48 && (int)paths.size() < 4; n++) {
         int pick = -1, seen = 0;
-        const int wayN = GTAMS_WAYS_N + C01_WAYS_N + C02_WAYS_N + C03_WAYS_N;
+        const int wayN = GTAMS_WAYS_N + C01_WAYS_N + C02_WAYS_N + C03_WAYS_N + C05_WAYS_N;
         auto wayAt = [&](int i) -> const GtamsWay & {
           if (i < GTAMS_WAYS_N) return GTAMS_WAYS[i];
           if (i < GTAMS_WAYS_N + C01_WAYS_N) return C01_WAYS[i - GTAMS_WAYS_N];
           if (i < GTAMS_WAYS_N + C01_WAYS_N + C02_WAYS_N) return C02_WAYS[i - GTAMS_WAYS_N - C01_WAYS_N];
-          return C03_WAYS[i - GTAMS_WAYS_N - C01_WAYS_N - C02_WAYS_N];
+          if (i < GTAMS_WAYS_N + C01_WAYS_N + C02_WAYS_N + C03_WAYS_N) return C03_WAYS[i - GTAMS_WAYS_N - C01_WAYS_N - C02_WAYS_N];
+          return C05_WAYS[i - GTAMS_WAYS_N - C01_WAYS_N - C02_WAYS_N - C03_WAYS_N];
         };
         for (int i = 0; i < wayN; i++) {
           const GtamsWay &w = wayAt(i);

@@ -355,6 +355,7 @@
     row(C01_WAYS, C01_WAYS_N);
     row(C02_WAYS, C02_WAYS_N);
     row(C03_WAYS, C03_WAYS_N);
+    row(C05_WAYS, C05_WAYS_N);
   }
   void gtamsWays(float x0, float x1, float z0, float z1) {
     const float pad = 1.2f;
@@ -546,8 +547,27 @@
   static bool gtamsOwnerTile(float x0, float x1, float z0, float z1) {
     return GTAMS_SPAWN.x >= x0 && GTAMS_SPAWN.x < x1 && GTAMS_SPAWN.z >= z0 && GTAMS_SPAWN.z < z1;
   }
+  // The named board of the real coffeeshop closest to a street point, -1 when none is close.
+  int gtamsCoffeeFasciaAt(float x, float z) {
+    fascias();  // makes sure the named boards exist
+    int best = -1;
+    float bd = 13.f * 13.f;
+    for (int i = 0; i < GTAMS_SHOPS_N; i++) {
+      if (gtamsCoffeeOf[i] < 0) continue;
+      float dx = GTAMS_SHOPS[i].x - x, dz = GTAMS_SHOPS[i].z - z;
+      float d = dx * dx + dz * dz;
+      if (d < bd) {
+        bd = d;
+        best = gtamsCoffeeOf[i];
+      }
+    }
+    return best;
+  }
   void gtamsShops(float x0, float x1, float z0, float z1) {
-    const int fasN = (int)fascias().size();
+    int fasN = (int)fascias().size();
+    // Named coffeeshop boards live past gtamsFasciaBase; random block fronts must never pick one,
+    // a shop name belongs to one accurate address only.
+    if (gtamsFasciaBase >= 0) fasN = gtamsFasciaBase;
     int placed = 0;
     // A shop module is a deep piece of joinery: pilasters, a fascia band, a door recess. It only
     // belongs on a street wide enough to take it. Narrow alleys and stegen are houses: plain
@@ -575,6 +595,8 @@
         MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
         int fascia = (b.seed + e) % std::min(fasN, 16);
         if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
+        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
+        if (cf >= 0) fascia = cf;
         shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
         placed++;
       }
@@ -601,6 +623,8 @@
         MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
         int fascia = (b.seed + e) % std::min(fasN, 16);
         if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
+        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
+        if (cf >= 0) fascia = cf;
         shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
         placed++;
       }
@@ -627,6 +651,8 @@
         MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
         int fascia = (b.seed + e) % std::min(fasN, 16);
         if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
+        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
+        if (cf >= 0) fascia = cf;
         shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
         placed++;
       }
@@ -653,6 +679,36 @@
         MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
         int fascia = (b.seed + e) % std::min(fasN, 16);
         if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
+        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
+        if (cf >= 0) fascia = cf;
+        shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
+        placed++;
+      }
+    }
+    for (int i = 0; i < C05_MASSES_N && placed < 10; i++) {
+      const GtamsMass &b = C05_MASSES[i];
+      if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
+      if (b.h < 6.f) continue;
+      for (int e = 0; e < b.n && placed < 10; e++) {
+        vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
+        float w = len(d);
+        if (w < 4.4f) continue;
+        vec2 t = d * (1.f / w), inward = {-t.y, t.x};
+        if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
+        vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
+        if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;
+        if (gtamsStreetDist(out.x, out.y) > 11.f) continue;
+        if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) continue;
+        float shopW = std::min(w - .3f, 7.2f);
+        // The joinery is built facing local +z, so the facade normal must point at the street and the
+        // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
+        // block, so flip the tangent and the normal together and take the far end as the origin.
+        vec2 o = mid + t * (shopW * .5f);
+        MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
+        int fascia = (b.seed + e) % std::min(fasN, 16);
+        if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
+        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
+        if (cf >= 0) fascia = cf;
         shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
         placed++;
       }
@@ -735,6 +791,8 @@
       if (s.x < x0 - 12 || s.x >= x1 + 12 || s.z < z0 - 12 || s.z >= z1 + 12) continue;
       int fascia = gtamsRetailFascia(s.brand);
       if (fascia < 0) continue;
+      int cf = gtamsCoffeeFasciaAt(s.x, s.z);  // the real coffeeshop keeps its own name on this wall
+      if (cf >= 0) fascia = cf;
       float best = 34.f;  // how far from the placed point a building face may be
       int edge = -1;
       vec2 hit{}, along{}, inward{};
@@ -743,6 +801,7 @@
       for (int m = 0; m < C01_MASSES_N; m++) consider(C01_MASSES[m], s, best, edge, hit, along, inward, span);
       for (int m = 0; m < C02_MASSES_N; m++) consider(C02_MASSES[m], s, best, edge, hit, along, inward, span);
       for (int m = 0; m < C03_MASSES_N; m++) consider(C03_MASSES[m], s, best, edge, hit, along, inward, span);
+      for (int m = 0; m < C05_MASSES_N; m++) consider(C05_MASSES[m], s, best, edge, hit, along, inward, span);
       if (gRetailTally) {
         if (edge < 0) gRetailTally[2]++;        // no building edge inside 18 m
         else if (span < 4.2f) gRetailTally[3]++;  // every edge too short for a front
@@ -880,6 +939,36 @@
         }
       }
     }
+    for (int i = 0; i < C05_WAYS_N; i++) {
+      const GtamsWay &w = C05_WAYS[i];
+      if (w.kind != 2 || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
+      float walked = 0;
+      for (int k = 0; k + 1 < w.n; k++) {
+        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
+        float L = len(d);
+        if (L < 1.f) continue;
+        vec2 t = d * (1.f / L), n{-t.y, t.x};
+        walked += L;
+        if (walked < 7.f) continue;
+        walked = 0;
+        vec2 c = (a + b) * .5f + n * w.offset;
+        if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
+        if (gtamsInWater(c.x, c.y) || gtamsOnBridge(c.x, c.y) || gtamsInsideMass(c.x, c.y)) continue;
+        if (!gtamsAside(&c.x, &c.y, .7f)) continue;
+        float yaw = atan2f(t.y, t.x);
+        int roll = (i * 13 + k * 7) & 7;
+        if (seats < 3 && roll == 2) {
+          prop(PR_BENCH, {c.x, .04f, c.y}, yaw + PI * .5f);
+          seats++;
+        } else if (pots < 4 && roll == 4) {
+          prop(PR_PLANTER, {c.x, .04f, c.y}, yaw);
+          pots++;
+        } else if (trees < 4 && roll == 5) {
+          prop(PR_TREE_A + ((i + k) % 3), {c.x, .04f, c.y}, yaw);
+          trees++;
+        }
+      }
+    }
     auto quay = [&](const vec2 *p, int n) {
       // A tree line follows the quay edge, one tree every 14 m or so, standing between the
       // parked row and the water. Trees, planters and benches stay off the bridge spans.
@@ -956,6 +1045,17 @@
         if (gtamsSegDist(x, z, a + n * w.offset, b + n * w.offset, t) < w.width * .5f + .2f) return true;
       }
     }
+    for (int i = 0; i < C05_WAYS_N; i++) {
+      const GtamsWay &w = C05_WAYS[i];
+      if (w.kind != 1) continue;
+      for (int k = 0; k + 1 < w.n; k++) {
+        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
+        float L = len(d), t = 0;
+        if (L < 1e-3f) continue;
+        vec2 n{-d.y / L, d.x / L};
+        if (gtamsSegDist(x, z, a + n * w.offset, b + n * w.offset, t) < w.width * .5f + .2f) return true;
+      }
+    }
     return false;
   }
   static bool gtamsDressOpen(float x, float z) {
@@ -999,6 +1099,17 @@
     }
     for (int i = 0; i < C03_WAYS_N; i++) {
       const GtamsWay &w = C03_WAYS[i];
+      if (!gtamsCarriage(w.kind)) continue;
+      for (int k = 0; k + 1 < w.n; k++) {
+        float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
+        if (d < best) {
+          best = d;
+          hit = w.p[k] + (w.p[k + 1] - w.p[k]) * t;
+        }
+      }
+    }
+    for (int i = 0; i < C05_WAYS_N; i++) {
+      const GtamsWay &w = C05_WAYS[i];
       if (!gtamsCarriage(w.kind)) continue;
       for (int k = 0; k + 1 < w.n; k++) {
         float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);

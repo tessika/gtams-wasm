@@ -12,7 +12,7 @@ The city is playable enough to review, and several gameplay defects are still op
 2. **Finish the canal-street and furniture review** on the current WASM build `v=44`. Parking and furniture clearance are in source and in that build. The browser pass did not yet walk and drive Geldersekade, Kloveniersburgwal, and a red bike path end to end.
 3. **Verify death during a roadie run.** A wipe must respawn near the fall and keep the map marker and directions. The wide-water poison path did not kill during the last test.
 4. **Hook C-02 only after review of the baked files.** `src/gtams/c02_data.inc` and `src/gtams/c02_kit.inc` exist and are not included. Do not expand `MAP_*` until C-02 queries, roads, chart, walk net, shops, traffic, title camera, and furniture walks also see `C02_*`.
-5. Keep growing the city one contiguous part at a time. Next growth after C-02 is reviewed: west of `x = -470` along the Dam east wall without filling Dam Square, then the north column toward Centraal, still short of Centraal until that part is baked.
+5. Keep growing the city one contiguous part at a time. Next growth after C-02 is reviewed: west of `x = -470` along the Dam east wall, then the north column toward Centraal, still short of Centraal until that part is baked. Dam Square gets filled with life (people, bikes, stands) in its plaza pass — see the landmark correction above.
 6. **Current user focus (2026-12-27): central station, Dam Square, Damrak, and keep extending the city.** A C-03 agent is hooked into the loop: it hooks C-02, bakes the Damrak north strip up to Centraal (station, Open Havenfront, stationsplein), adds flagship landmarks and shops, rebuilds WASM, and bumps cache. On each completion the next contiguous strip is scheduled automatically toward the full Singelgracht ring (Jordaan west, canal belt south, Museum Quarter, De Pijp, Oost, Nieuw-West).
 
 Do not stop for a status recap. Stop only when the user must answer a question or a browser test needs them.
@@ -101,7 +101,7 @@ Current playable URL after the last rebuild: `http://127.0.0.1:8765/index.html?v
 | 7 | BEURSPLEIN | `{-370, 0, -150}` |
 | 8 | WIDE WATER | `{282, WATER_Y, -54}` — temporary death-test spot. Remove it after the poison test. |
 
-Landmarks for later growth, same origin: Dam ≈ `x=-529`, `z=-38`. Centraal ≈ `x=-5`, `z=-680`. Damrak mid ≈ `x=-330`, `z=-316`. Dam Square OSM way `94756489` occupies about `x[-655.5, -398.9]`, `z[-123.1, 37.5]`. Do not fill that square.
+Landmarks for later growth, same origin: Dam ≈ `x=-529`, `z=-38`. Centraal ≈ `x=-5`, `z=-680`. Damrak mid ≈ `x=-330`, `z=-316`. Dam Square OSM way `94756489` occupies about `x[-655.5, -398.9]`, `z[-123.1, 37.5]`. **Correction (user, 2026-12-28):** the earlier "do not fill Dam Square" note was agent-written, never a user decision. The square must be **filled with life** — people, bikes, hotdog stands, market clutter — per the user. Landmark shells (Royal Palace, Nieuwe Kerk) may stand on its edges; no random building blocks on the plaza floor.
 
 Secret dev shortcut — **go to pin**: open the map (M), drop a pin (click / ENTER), then press **T**. The player warps to the pin (`fastTravelTo`, shared with `wasm_teleport`) and the map closes immediately, dropping into the street however the map was opened. Because a dropped pin can land inside a building mass or a canal, `fastTravelTo` first snaps the point to the nearest dry pavement with `Player::dryNear` (spirals outward up to ~28 m, skipping masses and water) before streaming the world. `T` is otherwise only bound during play (slow-mo) and cutscenes, so the map screen is free. Not advertised on the map's key strip.
 
@@ -325,6 +325,38 @@ Agents may work at the same time on different units. They may not silently share
 
 Status values: `open`, `in progress`, `review`, `done`, `blocked`.
 
+### Growth roadmap (user, 2026-12-28)
+
+Once the current sets land (C-04 Jordaan, C-05 Nieuwendijk/Dam noordoost, then the Dam
+Square plaza pass), keep expanding **west**:
+
+- **West / max extent:** reach **Plein '40-'45**, the main square and shopping hub of
+  Nieuw-West on the Slotermeer / Geuzenveld border. Measured anchors (Waag origin):
+  Plein '40-'45 ways `33847161` / `365881302` at `x≈-5354, z≈-800`, shopping centre
+  `274691599` at `x≈-5258, z≈-834`; quarter nodes: Slotermeer `x≈-5328, z≈-582`,
+  Geuzenveld `x≈-6709, z≈-630`. That is ~4.9 km west of the live `MAP_X0 = -470` — the
+  western push will take many strips (Jordaan, Oud-West, then the Nieuw-West districts).
+- **Lower / south boundary:** **Osdorp** (quarter node `x≈-6877, z≈+1794`). Do not grow
+  past it to the south-west.
+- **Everywhere else:** stay inside the Amsterdam ring (Singelgracht bounds). The locked
+  full-footprint target still holds; this roadmap only sets the west/south-west priority and
+  the hard outer limits.
+- **Priority: green areas and parks.** Many parks, plantsoenen, and grovestrktes are still
+  missing from the map. Favour park / recreation polygons (`leisure=park`, `leisure=garden`,
+  `leisure=nature_reserve`, village squares, planting strips) in the westward strips. The
+  `park()` technique in ASSETS.md is the tool for these. OSM sample already visible west of
+  the live map: Legmeerplein (`x≈-3316, z≈2195`), Adama van Scheltemaplein
+  (`x≈-1782, z≈2630`), Balboaplein (`x≈-3042, z≈440`), Bellamyplein (`x≈-2221, z≈527`),
+  J.W. Kluitplein (`x≈-2229, z≈-1260`), Speelplaats Teylerplein (`x≈-4837, z≈867`).
+- At ~5 km of westward growth, SYS-06 (dynamic city-data load) becomes mandatory before the
+  map gets much larger — the browser bundle must stay light. Flag it to the user when the
+  strips pass `x≈-1500`.
+- The user offered to provide info and suggestions for specific areas when needed — ask
+  rather than invent park shapes or boundaries.
+
+Record each western strip on the task board as it is claimed. Parks that are baked but not yet
+dressed stay skeleton (green slab + tree line) until the detailing pass.
+
 ### Division of labour (decided 2026-12-28)
 
 - **Expansion subagents** bake one contiguous strip at a time: real street geometry, real
@@ -368,9 +400,10 @@ Status values: `open`, `in progress`, `review`, `done`, `blocked`.
 | A-04 | Nieuwmarkt south / west façades | Remaining square frontage, including Kloveniersburgwal side | — | open | YA58 data exists in `a04_*` and is not included. Log: `DEV-A04.md`. |
 | A-05 | Lastage / Nieuwmarkt approaches | Streets that feed the square inside slice 1 | — | open | Extend the same skeleton baker. |
 | C-01 | West strip part 1 | Damstraat, Beursplein, Damrak mid, west to `x = -400` | session main | review | Hooked. Pijlsteeg wall still gappy. Log: `DEV-C01.md`. |
-| C-02 | Damrak / Damstraat mouth | West of `-400` to the Dam east buildings, including De Bijenkorf shell | expand agent | review | Baked, not hooked. Do not fill Dam Square. Log: `DEV-C02.md`. |
+| C-02 | Damrak / Damstraat mouth | West of `-400` to the Dam east buildings, including De Bijenkorf shell | expand agent | review | Hooked (data, kit, near/far, query/roads/chart loops all live; table entry was stale). Log: `DEV-C02.md`. |
 | C-03 | Next west or north part | After C-02 is hooked: Dam east wall, then north toward Centraal, short of Centraal | expansion agent | review | Baked and kit-drawn: Damrak north, Stationsplein, Prins Hendrikkade, Open Havenfront, Centraal shell. Audit clean (0 sealed samples). WASM not built here. Log: `DEV-C03.md`. In the v64 bundle. |
-| C-04 | Jordaan east | Contiguous strip west of `x = -470`: Jordaan canal streets, steegs, real block references | expansion agent | in progress | Bakes `c04_*` only; parent hooks and builds. Per-macro-block visual-reference provenance required. Log will be `DEV-C04.md`. |
+| C-04 | Jordaan east | Contiguous strip west of `x = -470`: Jordaan canal streets, steegs, real block references | expansion agent | in progress | Bakes `c04_*` only; parent hooks and builds. Per-macro-block visual-reference provenance required. Log will be `DEV-C04.md`. Note: this session holds uncommitted `src/gtams.cpp` edits for C-04 hooks. |
+| C-05 | Nieuwendijk / Dam noordoost | Fill the hole around Dam Square's north-east: the Nieuwendijk corridor from the Dam corner (`x≈-494, z≈-140`) north to the C-03 seam, flanking blocks, real steegs. Stitch seams: C-02 west `x=-470` and north `z=-230`; C-03 west `x=-380`. Needs `MAP_X0` growth (~`-560`, coordinate with C-04) | session main (bake agent failed twice on provider errors) | review | Done inline: 13 ways, 42 masses, audit 0 sealed, no skips per user. `c05_data.inc` + `c05_kit.inc` written, hooked in cpp/query/roads/chart/kit, `MAP_X0=-560`, WASM built, cache `v=70`. User testing. Log: `DEV-C05.md`. |
 | D-01 | Classic shop fronts | Real chains at approximate addresses | shops agent | in progress | Table is in `retail.inc`. Five fronts are parent-ready. Close-up review still needed. |
 | PLAY-01 | Canal parking and clear ways | Quay parking lane; poles and trees off roads and bike paths | session main | review | In `v=44`. Browser drive/walk not finished. |
 | PLAY-02 | Death keeps the run | Respawn near the fall; map and directions stay | session main | review | Coded. Actual death not verified. Poison at spot 8 did not fire. |

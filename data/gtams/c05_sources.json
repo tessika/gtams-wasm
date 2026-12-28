@@ -1,0 +1,337 @@
+{
+  "unit": "C-05",
+  "part": 5,
+  "origin": {
+    "lat": 52.37273788629033,
+    "lon": 4.900350012096773,
+    "note": "De Waag OSM centroid, unchanged"
+  },
+  "osm_bbox_swne": [
+    52.3729,
+    4.8906,
+    52.3793,
+    4.8977
+  ],
+  "strip": {
+    "x0": -560.0,
+    "x1": -380.0,
+    "z0": -230.0,
+    "z1": -82.0
+  },
+  "squares": {
+    "dam": 94756489
+  },
+  "osm_way_ids": {
+    "streets_emitted": [
+      7371153,
+      7371381,
+      7371423,
+      7371433,
+      7371435,
+      7371461,
+      34133017,
+      266639445,
+      284321388,
+      446663697,
+      457309602,
+      928014030,
+      1231936574
+    ],
+    "waters_emitted": [],
+    "masses_emitted": [
+      266639447,
+      266639448,
+      266639467,
+      266639473,
+      266639476,
+      266639478,
+      266639486,
+      266639489,
+      266639492,
+      266639493,
+      266639495,
+      266639500,
+      266639501,
+      266639502,
+      266639503,
+      266639505,
+      266639507,
+      266639509,
+      266639514,
+      266639517,
+      266639518,
+      266639520,
+      266639534,
+      266639536,
+      266639537,
+      266639539,
+      266639542,
+      266639545,
+      266639547,
+      266639549,
+      266639551,
+      266639559,
+      266639564,
+      266639565,
+      266639566,
+      266639571,
+      266639576,
+      266639578,
+      266639581,
+      266639582,
+      266639585,
+      976926009
+    ]
+  },
+  "skipped": [
+    {
+      "reason": "street-prior",
+      "id": 7371382,
+      "name": "Damraksteeg"
+    },
+    {
+      "reason": "street-prior",
+      "id": 7371390,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371597,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-prior",
+      "id": 7371655,
+      "name": "Beursplein"
+    },
+    {
+      "reason": "street-base",
+      "id": 115846300,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-strip",
+      "id": 180117929,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-base",
+      "id": 266639446,
+      "name": "Nieuwendijk"
+    },
+    {
+      "reason": "street-prior",
+      "id": 311845531,
+      "name": ""
+    },
+    {
+      "reason": "street-prior",
+      "id": 311845532,
+      "name": "Zoutsteeg"
+    },
+    {
+      "reason": "street-prior",
+      "id": 311918929,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 311918931,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-prior",
+      "id": 311918932,
+      "name": ""
+    },
+    {
+      "reason": "street-prior",
+      "id": 316164458,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 446663695,
+      "name": "Zwartehandsteeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 451052615,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 457309599,
+      "name": "Beurspassage"
+    },
+    {
+      "reason": "street-base",
+      "id": 628496211,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-prior",
+      "id": 1231896008,
+      "name": ""
+    },
+    {
+      "reason": "street-prior",
+      "id": 1231916016,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1241141607,
+      "name": ""
+    },
+    {
+      "reason": "street-prior",
+      "id": 1314806595,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-strip",
+      "id": 1563498191,
+      "name": "Dam"
+    },
+    {
+      "reason": "building-prior",
+      "id": 23582490,
+      "name": "De Bijenkorf"
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639449,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639452,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639454,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639455,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639464,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639475,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639480,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639481,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639488,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639490,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639491,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639524,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639528,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639530,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639533,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639538,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639553,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639557,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639560,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639561,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639563,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639570,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639573,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266639579,
+      "name": ""
+    }
+  ],
+  "clearance_m": {},
+  "corridor_guard": {
+    "module": "tools/gtams_corridor.py",
+    "clearance_m": 0.75,
+    "drop_fraction": 0.55,
+    "min_area": 12.0
+  },
+  "notes": [
+    "Ways already present in base/c01/c02/c03 extracts are not re-emitted.",
+    "Dam Square OSM way 94756489 is recorded and left unbuilt. The plaza pass is C-06.",
+    "Nieuwendijk is the main shopping street and treated as a distributor.",
+    "Masses use the corridor guard: footprints are clipped away from public way corridors and dropped when mostly corridor.",
+    "Swallow guard: no street centreline may sit inside a mass."
+  ]
+}

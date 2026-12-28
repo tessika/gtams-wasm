@@ -79,6 +79,7 @@ static void gtamsChartBuild(Chart &c) {
   for (int i = 0; i < C01_MASSES_N; i++) massOf(C01_MASSES[i]);
   for (int i = 0; i < C02_MASSES_N; i++) massOf(C02_MASSES[i]);
   for (int i = 0; i < C03_MASSES_N; i++) massOf(C03_MASSES[i]);
+  for (int i = 0; i < C05_MASSES_N; i++) massOf(C05_MASSES[i]);
 
   gtamsMapFill(c, GTAMS_SQUARE, GTAMS_SQUARE_N, plaza);
   c.cut({0, 8}, 48);
@@ -113,6 +114,7 @@ static void gtamsChartBuild(Chart &c) {
     for (int i = 0; i < C01_WAYS_N; i++) drawWay(C01_WAYS[i]);
     for (int i = 0; i < C02_WAYS_N; i++) drawWay(C02_WAYS[i]);
     for (int i = 0; i < C03_WAYS_N; i++) drawWay(C03_WAYS[i]);
+    for (int i = 0; i < C05_WAYS_N; i++) drawWay(C05_WAYS[i]);
   }
 
   auto water = [&](const vec2 *p, int n) {
@@ -173,6 +175,7 @@ static void gtamsChartBuild(Chart &c) {
     scan(C01_WAYS, C01_WAYS_N);
     scan(C02_WAYS, C02_WAYS_N);
     scan(C03_WAYS, C03_WAYS_N);
+    scan(C05_WAYS, C05_WAYS_N);
   }
 }
 
@@ -220,4 +223,5 @@ static void gtamsChartNames(Chart &c, float k) {
   for (int i = 0; i < C01_WAYS_N; i++) nameWay(C01_WAYS[i]);
   for (int i = 0; i < C02_WAYS_N; i++) nameWay(C02_WAYS[i]);
   for (int i = 0; i < C03_WAYS_N; i++) nameWay(C03_WAYS[i]);
+  for (int i = 0; i < C05_WAYS_N; i++) nameWay(C05_WAYS[i]);
 }
