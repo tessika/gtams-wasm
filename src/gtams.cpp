@@ -69952,22 +69952,6 @@ static mat4 mScale(float k) {
   return m;
 }
 static bool near2(vec3 a, vec3 b, float r, float h = 3) { return len2(flat(a - b)) < r * r && fabsf(a.y - b.y) < h; }
-#if GTAMS
-// The real coffeeshop table, nearest shop to a point within R metres, null when none is close.
-static const GtamsShop *gtamsShopAt(vec3 p, float R) {
-  const GtamsShop *best = nullptr;
-  float bd = R * R;
-  for (int i = 0; i < GTAMS_SHOPS_N; i++) {
-    const GtamsShop &s = GTAMS_SHOPS[i];
-    float d = (s.x - p.x) * (s.x - p.x) + (s.z - p.z) * (s.z - p.z);
-    if (d < bd) {
-      bd = d;
-      best = &s;
-    }
-  }
-  return best;
-}
-#endif
 static vec3 onLand(vec3 p) {
   p.y = W.ground(p.x, p.z, p.y + .02f).y;
   return p;
