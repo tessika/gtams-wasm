@@ -21,7 +21,11 @@ void gtamsGreens(float x0, float x1, float z0, float z1, bool fine) {
       top = S(0x5a6a34, M_GRASS, .95f);  // mown pitch
     else
       top = S((i & 1) ? 0x4c5e2c : 0x55682e, M_GRASS, .95f);
-    gtamsCap(g.p, g.tri, g.tn, .035f, top);
+    // A green that straddles a tile boundary is drawn by both tiles; coplanar caps z-fight into
+    // flicker. A deterministic hair's lift per tile (same for every green in that tile, max 3 mm,
+    // invisible at this scale) keeps the two copies cleanly stacked instead of fighting.
+    const float lift = fmodf((x0 + 600.f) * .137f + (z0 + 900.f) * .311f, 1.f) * .003f;
+    gtamsCap(g.p, g.tri, g.tn, .035f + lift, top);
     if (!fine) continue;
 
     // Court markings: painted pairs around the asphalt basketball court.

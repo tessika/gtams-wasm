@@ -251,6 +251,28 @@ static float gtamsWayWidthAt(float x, float z, int kind) {
   scan(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
   return best;
 }
+// A fietsnietje box reaches ~1 m in any direction. True when a NARROW way (under 3.2 m — a
+// steeg or alley) runs within reach of this point, so a rack here would block the alley mouth.
+static bool gtamsNarrowNear(float x, float z) {
+  auto scan = [&](const GtamsWay *ways, int n, int off) {
+    for (int i = 0; i < n; i++) {
+      const GtamsWay &w = ways[i];
+      if (w.kind != 2 || w.width >= 3.2f) continue;
+      if (!gtamsBoxHit(gi.way[off + i], x, z)) continue;
+      for (int k = 0; k + 1 < w.n; k++) {
+        float t = 0;
+        vec2 nn{-((w.p[k + 1].y - w.p[k].y)), (w.p[k + 1].x - w.p[k].x)};
+        float L = len(nn);
+        if (L < 1e-3f) continue;
+        nn = nn * (1.f / L) * w.offset;
+        if (gtamsSegDist(x, z, w.p[k] + nn, w.p[k + 1] + nn, t) < w.width * .5f + 1.05f) return true;
+      }
+    }
+    return false;
+  };
+  return scan(GTAMS_WAYS, GTAMS_WAYS_N, gi.wOff[0]) || scan(C01_WAYS, C01_WAYS_N, gi.wOff[1]) ||
+         scan(C02_WAYS, C02_WAYS_N, gi.wOff[2]) || scan(C03_WAYS, C03_WAYS_N, gi.wOff[3]) || scan(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
+}
 static const float GTAMS_CANAL_BED = -3.2f;
 static bool gtamsCarriage(int kind) { return kind == 0 || kind == 3 || kind == 4; }
 static bool gtamsInsideMass(float x, float z);

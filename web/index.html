@@ -1537,7 +1537,7 @@
         markRun('DOWNLOADING ENGINE');
         const s = document.createElement('script');
         s.async = true;
-        s.src = 'gtams.js?v=96';
+        s.src = 'gtams.js?v=105';
         s.onerror = function () { showBootError('The game could not be downloaded. Check your connection and reload.'); };
         document.body.appendChild(s);
         let secs = 0;
@@ -1618,6 +1618,7 @@
         moreOpen = open;
         moreMenu.classList.toggle('is-hidden', !open);
         btnMore.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (!open && document.activeElement && document.activeElement.blur) document.activeElement.blur();
       }
 
       function setDailyOpen(open) {
@@ -1633,8 +1634,8 @@
           if (document.pointerLockElement === canvas) document.exitPointerLock();
           if (Module._wasm_release_all) Module._wasm_release_all();
           btnDailyClose.focus();
-        } else {
-          btnDaily.focus();
+        } else if (document.activeElement && document.activeElement.blur) {
+          document.activeElement.blur();  // never leave focus on a HUD button: Space/Enter would re-fire it
         }
       }
 
@@ -1655,36 +1656,44 @@
         }
       }
 
-      // Top rail & drawer actions
-      btnReload.addEventListener('click', function () { window.location.reload(); });
-      btnPause.addEventListener('click', function () { setMoreOpen(false); initAudio(); pulseKey(K.PAUSE, 1); });
-      btnMap.addEventListener('click', function () { setMoreOpen(false); initAudio(); pulseKey(K.METHOD, 1); });
-      btnDaily.addEventListener('click', function () { initAudio(); setDailyOpen(!dailyOpen); });
-      btnMore.addEventListener('click', function () { initAudio(); setMoreOpen(!moreOpen); });
+      // Top rail & drawer actions. Every handler blurs its button afterwards:
+      // a focused <button> re-fires click on Space/Enter, and the player presses
+      // those constantly while walking and driving - a stale focus on a Fast
+      // Travel button would teleport them mid-play with "FAST TRAVEL COMPLETE".
+      const unfocus = function (ev) { if (ev && ev.currentTarget && ev.currentTarget.blur) ev.currentTarget.blur(); };
+      btnReload.addEventListener('click', function (ev) { unfocus(ev); window.location.reload(); });
+      btnPause.addEventListener('click', function (ev) { unfocus(ev); setMoreOpen(false); initAudio(); pulseKey(K.PAUSE, 1); });
+      btnMap.addEventListener('click', function (ev) { unfocus(ev); setMoreOpen(false); initAudio(); pulseKey(K.METHOD, 1); });
+      btnDaily.addEventListener('click', function (ev) { unfocus(ev); initAudio(); setDailyOpen(!dailyOpen); });
+      btnMore.addEventListener('click', function (ev) { unfocus(ev); initAudio(); setMoreOpen(!moreOpen); });
 
-      btnDailyClose.addEventListener('click', function () { setDailyOpen(false); });
+      btnDailyClose.addEventListener('click', function (ev) { unfocus(ev); setDailyOpen(false); });
       dailyBackdrop.addEventListener('click', function (ev) { if (ev.target === dailyBackdrop) setDailyOpen(false); });
-      btnDailyGo.addEventListener('click', function () {
+      btnDailyGo.addEventListener('click', function (ev) {
+        unfocus(ev);
         setDailyOpen(false);
         initAudio();
         if (engineReady && Module._wasm_teleport) Module._wasm_teleport(0);
       });
 
-      btnCam.addEventListener('click', function () { setMoreOpen(false); initAudio(); pulseKey(K.CAM, 1); });
-      btnRadio.addEventListener('click', function () { setMoreOpen(false); initAudio(); pulseKey(K.MUSIC, 1); });
-      btnSlowmo.addEventListener('click', function () {
+      btnCam.addEventListener('click', function (ev) { unfocus(ev); setMoreOpen(false); initAudio(); pulseKey(K.CAM, 1); });
+      btnRadio.addEventListener('click', function (ev) { unfocus(ev); setMoreOpen(false); initAudio(); pulseKey(K.MUSIC, 1); });
+      btnSlowmo.addEventListener('click', function (ev) {
+        unfocus(ev);
         setMoreOpen(false);
         initAudio();
         if (engineReady && Module._wasm_toggle_slowmo) Module._wasm_toggle_slowmo();
       });
-      btnRefill.addEventListener('click', function () {
+      btnRefill.addEventListener('click', function (ev) {
+        unfocus(ev);
         setMoreOpen(false);
         initAudio();
         if (engineReady && Module._wasm_refill_ammo) Module._wasm_refill_ammo();
       });
 
       document.querySelectorAll('[data-tp]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function (ev) {
+          unfocus(ev);
           setMoreOpen(false);
           initAudio();
           const spot = parseInt(btn.getAttribute('data-tp'), 10);
@@ -1693,7 +1702,8 @@
       });
 
       document.querySelectorAll('[data-ride]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function (ev) {
+          unfocus(ev);
           setMoreOpen(false);
           initAudio();
           const preset = parseInt(btn.getAttribute('data-ride'), 10);
@@ -1702,7 +1712,8 @@
       });
 
       document.querySelectorAll('[data-vibe]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function (ev) {
+          unfocus(ev);
           setMoreOpen(false);
           initAudio();
           const v = parseInt(btn.getAttribute('data-vibe'), 10);
@@ -1710,7 +1721,8 @@
         });
       });
 
-      btnAudio.addEventListener('click', function () {
+      btnAudio.addEventListener('click', function (ev) {
+        unfocus(ev);
         if (!audioUnlocked) {
           audioMuted = false;
           initAudio();
@@ -2309,7 +2321,7 @@
       window.Module = {
         canvas: canvas,
         locateFile: function (path) {
-          return path + '?v=96';
+          return path + '?v=105';
         },
         setStatus: function (text) {
           if (!text || engineReady) return;

@@ -127,7 +127,9 @@
   }
   void gtamsWaag(bool fine) {
     // Closed exterior shell first. The hall is not an interior yet, so every outer wall stays solid.
-    gtamsWalls(GTAMS_WAAG, GTAMS_WAAG_N, 0, GTAMS_WAAG_EAVE, S(0x8d5b43, M_BRICK, .9f));
+    // Brick starts where the stone base ends: the two used to be coplanar over 0..1.15 m and
+    // z-flickered into a white flickering footer band.
+    gtamsWalls(GTAMS_WAAG, GTAMS_WAAG_N, 1.15f, GTAMS_WAAG_EAVE, S(0x8d5b43, M_BRICK, .9f));
     gtamsWalls(GTAMS_WAAG, GTAMS_WAAG_N, 0, 1.15f, S(0xcfc6b6, M_STONE, .7f, 0, .45f));
     gtamsBagMesh();
     for (int i = 0; i < GTAMS_TOWERS_N; i++) gtamsTower(GTAMS_TOWERS[i], fine);
@@ -140,15 +142,9 @@
         lights.push_back({{t.x, t.tip * .45f, t.z}, rgb(0xffc48a), 7.f, .35f});
       }
     }
-    // Restaurant canopy on the square side, from the Nieuwmarkt photographs.
-    MB m = mb();
-    m.st = S(0x6d7380, M_METAL, .35f, 0, .4f);
-    m.bbox({-6.4f, 3.15f, 10.6f}, {3.8f, 3.28f, 13.4f});
-    if (fine) {
-      MB s = mb();
-      s.st = S(0xf2efe6, M_SIGN, .6f);
-      s.quad({-3.4f, 3.35f, 13.42f}, {2.6f, 3.35f, 13.42f}, {2.6f, 4.05f, 13.42f}, {-3.4f, 4.05f, 13.42f});
-    }
+    // Restaurant canopy and sign removed: they read as stray sign blocks and a flickering white
+    // footer stuck to the monument, and they do not belong on the Waag. Only the brick shell,
+    // stone base, roof, towers, windows and collision remain.
   }
   void gtamsWaterPoly(const vec2 *p, int n) {
     MB m = mb();
@@ -346,6 +342,7 @@
           if (gtamsOnSquare(c.x, c.y) && len(c) < 16.f) continue;
           if (gtamsInsideMass(c.x, c.y)) continue;
           if (!gtamsAside(&c.x, &c.y, .55f)) continue;
+          if (gtamsNarrowNear(c.x, c.y)) continue;  // its box would block a narrow alley branching off here
           gtamsNietjes({c.x, c.y}, atan2f(t.y, t.x), true);
           placed++;
         }
@@ -563,12 +560,35 @@
     }
     return best;
   }
+  // Sanity check: is this wall point already spoken for by a branded retail front? Branded fronts
+  // (the real businesses) own their walls; the random block fronts below must not double-allocate
+  // the same fascia, which z-fights into two overlapping signs. Deterministic, so tile builds on
+  // worker threads stay race-free and order-independent.
+  static bool gtamsRetailOwnsWall(float x, float z) {
+    for (int i = 0; i < GTAMS_RETAIL_N; i++) {
+      const GtamsRetail &s = GTAMS_RETAIL[i];
+      if (s.status != 0) continue;
+      if (gtamsRetailFascia(s.brand) < 0) continue;
+      float dx = s.x - x, dz = s.z - z;
+      if (dx * dx + dz * dz < 16.f) return true;  // within 4 m of a branded front's anchor
+    }
+    return false;
+  }
   void gtamsShops(float x0, float x1, float z0, float z1) {
     int fasN = (int)fascias().size();
     // Named coffeeshop boards live past gtamsFasciaBase; random block fronts must never pick one,
     // a shop name belongs to one accurate address only.
     if (gtamsFasciaBase >= 0) fasN = gtamsFasciaBase;
     int placed = 0;
+    // OSM splits a block into several masses that can SHARE a wall segment. Without this check
+    // each mass drops its own storefront on the shared wall and the two fascias z-fight into a
+    // flickering double sign. Function-local and loop-order fixed: deterministic and thread-safe.
+    std::vector<std::pair<float, float>> taken;
+    auto spotTaken = [&](float x, float z) {
+      for (auto &s : taken)
+        if (fabsf(s.first - x) < 3.5f && fabsf(s.second - z) < 3.5f) return true;
+      return false;
+    };
     // A shop module is a deep piece of joinery: pilasters, a fascia band, a door recess. It only
     // belongs on a street wide enough to take it. Narrow alleys and stegen are houses: plain
     // brick, door, window, no storefront. The corridor gate keeps fronts off those walls.
@@ -592,12 +612,14 @@
         // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
         // block, so flip the tangent and the normal together and take the far end as the origin.
         vec2 o = mid + t * (shopW * .5f);
+        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
         MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
         int fascia = (b.seed + e) % std::min(fasN, 16);
         if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
         int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
         if (cf >= 0) fascia = cf;
         shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
+        taken.push_back({o.x, o.y});
         placed++;
       }
     }
@@ -620,12 +642,14 @@
         // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
         // block, so flip the tangent and the normal together and take the far end as the origin.
         vec2 o = mid + t * (shopW * .5f);
+        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
         MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
         int fascia = (b.seed + e) % std::min(fasN, 16);
         if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
         int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
         if (cf >= 0) fascia = cf;
         shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
+        taken.push_back({o.x, o.y});
         placed++;
       }
     }
@@ -648,12 +672,14 @@
         // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
         // block, so flip the tangent and the normal together and take the far end as the origin.
         vec2 o = mid + t * (shopW * .5f);
+        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
         MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
         int fascia = (b.seed + e) % std::min(fasN, 16);
         if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
         int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
         if (cf >= 0) fascia = cf;
         shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
+        taken.push_back({o.x, o.y});
         placed++;
       }
     }
@@ -676,12 +702,14 @@
         // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
         // block, so flip the tangent and the normal together and take the far end as the origin.
         vec2 o = mid + t * (shopW * .5f);
+        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
         MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
         int fascia = (b.seed + e) % std::min(fasN, 16);
         if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
         int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
         if (cf >= 0) fascia = cf;
         shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
+        taken.push_back({o.x, o.y});
         placed++;
       }
     }
@@ -704,12 +732,14 @@
         // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
         // block, so flip the tangent and the normal together and take the far end as the origin.
         vec2 o = mid + t * (shopW * .5f);
+        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
         MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
         int fascia = (b.seed + e) % std::min(fasN, 16);
         if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
         int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
         if (cf >= 0) fascia = cf;
         shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
+        taken.push_back({o.x, o.y});
         placed++;
       }
     }
@@ -1226,6 +1256,7 @@
         // A fietsnietje is 1.9 m long. It stands on a pavement, never inside a small
         // alley or steeg: skip any rack whose way under it is narrower than a walk past.
         if (gtamsWayWidthAt(c.x, c.y, 2) < 3.2f) continue;
+        if (gtamsNarrowNear(c.x, c.y)) continue;  // ...and none whose box reaches into a narrow alley mouth
         gtamsNietjes(c, gtamsTowardStreet(c.x, c.y) + PI * .5f, true);
       }
     }

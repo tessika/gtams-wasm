@@ -4973,6 +4973,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c03_data.inc"
 #include "gtams/c05_data.inc"
 #include "gtams/greens_data.inc"
+#include "gtams/metro_data.inc"
 #include "gtams/street_data.inc"
 #include "gtams/shops.inc"
 #include "gtams/retail.inc"
@@ -7193,6 +7194,9 @@ struct Kit {
   inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tGhost[3], tBoard, tXxx,
       tHot, tWork, tMenu, tCabDoor, tPoliceDoor, tVan, tTruck, tBlade[8], tPole[2], tBanner, tBanner2, tDock, tSteel, tFlag, tDJ, tShuttle, tChalk[2], tCrown,
       tFresh, tMeter, tCD, tHydro;
+#if GTAMS
+  inline static vec4 tMLogo;  // Amsterdam metro roundel
+#endif
   static vec3 mix3(unsigned a, unsigned b, float t) { return lerp(rgb(a), rgb(b), t); }
   static unsigned hex(vec3 c) { return (unsigned)(sat(c.x) * 255) << 16 | (unsigned)(sat(c.y) * 255) << 8 | (unsigned)(sat(c.z) * 255); }
   static void banded(Paint &p, const char *s, const char *font, float size, float x, float y, unsigned lo, unsigned hi, float maxW, float rot,
@@ -7867,6 +7871,20 @@ struct Kit {
         p.text(l[i], F_HELV, 40, 474 + i * 62.f, 56, 0xffffff);
       }
     });
+#if GTAMS
+    // The Amsterdam metro roundel: white M on GVB blue over a red foot. Square
+    // so it reads at a distance from the pavilion roof and from the street.
+    tMLogo = A.add(256, 256, [](Paint &p) {
+      p.all(0x1b3a94);
+      p.fill(0xe2001a, 0, 0, 256, 46);
+      // Block M, traced CCW: stems plus a thick middle V.
+      std::vector<vec2> m = {
+          {46, 58}, {46, 206}, {87, 206}, {128, 117}, {169, 206}, {210, 206},
+          {210, 58}, {169, 58}, {169, 147}, {128, 73}, {87, 147}, {87, 58},
+      };
+      p.poly(0xffffff, m);
+    });
+#endif
     tHot = A.add(420, 130, [](Paint &p) {
       p.all(0xf5c518);
       p.fill(0xc21d1d, 0, 0, 420, 24);
@@ -30635,6 +30653,7 @@ struct Kit {
 #include "gtams/c03_kit.inc"
 #include "gtams/c05_kit.inc"
 #include "gtams/greens_kit.inc"
+#include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
 #include "gtams/a03_kit.inc"
 #endif
@@ -31019,6 +31038,8 @@ struct World {
           // G-01 greens: flat caps and rim props, drawn after the street passes so the
           // turf sits on top of the ground plane. No timing slot: it is a fraction of a ms.
           k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
+          // M-01 metro fills: station pavilions and stop posts over skipped halls.
+          k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
         }
 #else
         k.gtamsNear(t.x0, t.x1, t.z0, t.z1);
@@ -31027,6 +31048,7 @@ struct World {
         k.gtamsC03Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC05Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
 #endif
         break;
       default:
@@ -31072,6 +31094,7 @@ struct World {
         k.gtamsC03Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC05Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         break;
       case TK_WATER:
         k.waterFar();
@@ -59623,17 +59646,24 @@ struct Skater {
     }
     // puddles, and the fountain
     wet = 0;
-    for (auto &q : R.pud) {
-      if (q.r < .1f) continue;
-      float dx = pos.x - q.x, dz = (pos.z - q.z) / q.sq;
-      if (dx * dx + dz * dz < q.r * q.r * .8f && pos.y < .2f && st == SK_GROUND) wet = 1;
-    }
-    vec3 fd = flat(pos - W.fountain);
-    if (len(fd) < W.fountainR - .55f && pos.y < W.fountainY && len(fd) < 8 && st != SK_GRIND) {
-      snd.play(SX_SPLASH, 1);
-      fx.burst({pos.x, W.fountainY, pos.z}, {0, 2.6f, 0}, 160, 2.3f, {.86f, .93f, 1}, .6f, .04f, 0, 9.8f, 1.1f);
-      bail("Went for a swim!");
-      return;
+    // The skate block's own puddles (fountain, pools): the WET SPRAY stays — wheels keep throwing
+    // water. What is removed is any effect ON THE PLAYER: no swim bail from this water. Skating
+    // through a puddle is just skating. The rectangle gate matches the shader's damp-ground area.
+    const bool onBlock = fabsf(pos.x) < 92.f && fabsf(pos.z - 20.f) < 62.f;
+    if (onBlock)
+      for (auto &q : R.pud) {
+        if (q.r < .1f) continue;
+        float dx = pos.x - q.x, dz = (pos.z - q.z) / q.sq;
+        if (dx * dx + dz * dz < q.r * q.r * .8f && pos.y < .2f && st == SK_GROUND) wet = 1;
+      }
+    if (!onBlock) {
+      vec3 fd = flat(pos - W.fountain);
+      if (len(fd) < W.fountainR - .55f && pos.y < W.fountainY && len(fd) < 8 && st != SK_GRIND) {
+        snd.play(SX_SPLASH, 1);
+        fx.burst({pos.x, W.fountainY, pos.z}, {0, 2.6f, 0}, 160, 2.3f, {.86f, .93f, 1}, .6f, .04f, 0, 9.8f, 1.1f);
+        bail("Went for a swim!");
+        return;
+      }
     }
     if (const float wy = waterY(pos.x, pos.z); pos.y < wy - .25f) {
       snd.play(SX_SPLASH, 1);
@@ -78468,11 +78498,6 @@ struct Front {
         chart.look = {hero.p.x, hero.p.z};
         chart.cur = {ink.W * .5f, ink.H * .5f};
       }
-      if (in.hit[K_T] && gDash.pinOn) {  // secret dev shortcut: T warps the player to the dropped pin
-        fastTravelTo(gDash.pin, hero.yaw, "DROPPED PIN");
-        go(HOME);                        // close the map immediately — no need to press ESC
-        return RESUME;                   // drop into the street, no matter how the map was opened
-      }
       vec2 m{(float)(in.down[K_RIGHT] - in.down[K_LEFT]), (float)(in.down[K_DOWN] - in.down[K_UP])};
       int s = chart.steer(dt, m, (float)(in.down[K_ACT] - in.down[K_Q]), wh, mouse, mv, press, ck, in.hit[K_OK] || in.hit[K_OLLIE]);
       if (s) snd.play(SX_CLICK, .5f, 0, s == 1 ? 1.2f : .8f);
@@ -80209,6 +80234,17 @@ EMSCRIPTEN_KEEPALIVE void wasm_select_weapon(int w) {
 // wasm_teleport uses the fixed spots below; the map screen uses it for the pin ("go to pin", the secret T).
 void fastTravelTo(vec3 p, float yaw, const char *name) {
   if (!WasmApp::ready) return;
+#if GTAMS
+  // SUSPENDED: players keep getting yanked across the map by a stray trigger ("FAST TRAVEL
+  // COMPLETE" back with no button press). The function is parked; every caller is logged to the
+  // console so the real trigger can be found before this is re-enabled.
+  {
+    char msg[256];
+    snprintf(msg, sizeof(msg), "[fastTravel] SUSPENDED call from '%s' -> (%.1f, %.1f)\n", name ? name : "?", p.x, p.z);
+    emscripten_log(EM_LOG_CONSOLE, msg);
+    return;
+  }
+#endif
 #if GTAMS
   p = Player::dryNear(p);  // a dropped pin can land inside a building mass or a canal: stand on the nearest dry pavement instead
 #endif
