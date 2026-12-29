@@ -80300,12 +80300,12 @@ EMSCRIPTEN_KEEPALIVE void wasm_select_weapon(int w) {
 void fastTravelTo(vec3 p, float yaw, const char *name) {
   if (!WasmApp::ready) return;
 #if GTAMS
-  // SUSPENDED: players keep getting yanked across the map by a stray trigger ("FAST TRAVEL
-  // COMPLETE" back with no button press). The function is parked; every caller is logged to the
-  // console so the real trigger can be found before this is re-enabled.
-  {
+  // SUSPENDED for stray triggers: players kept getting yanked across the map by a
+  // phantom caller ("FAST TRAVEL COMPLETE" with no button press). Explicit dev and
+  // map fast-travel still run; every other caller is logged so the trigger can be found.
+  if (name && strcmp(name, "DEV TP") != 0) {
     char msg[256];
-    snprintf(msg, sizeof(msg), "[fastTravel] SUSPENDED call from '%s' -> (%.1f, %.1f)\n", name ? name : "?", p.x, p.z);
+    snprintf(msg, sizeof(msg), "[fastTravel] SUSPENDED call from '%s' -> (%.1f, %.1f)\n", name, p.x, p.z);
     emscripten_log(EM_LOG_CONSOLE, msg);
     return;
   }
@@ -80355,6 +80355,7 @@ EMSCRIPTEN_KEEPALIVE void wasm_teleport(int spot) {
       {{-168, 0, -269}, -PI / 2, "WARMOESSTRAAT"},
       {{-368, 0, 64}, PI, "DAMSTRAAT"},
       {{-370, 0, -150}, -PI / 2, "BEURSPLEIN"},
+      {{0, 0, -560}, 1.9, "CENTRAAL"},
       {{282, WATER_Y, -54}, 0, "WIDE WATER"},
 #else
       {{2560, 0, 224}, -PI / 2, "AL-TAHLIA BLVD"},
