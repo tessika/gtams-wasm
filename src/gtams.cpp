@@ -77566,17 +77566,21 @@ struct Chart {
     if (keep) used.push_back({x, y, w, h});
     return true;
   }
-  // Zoom that fits the WHOLE playable map on screen, from the live MAP_* bounds, so the map keeps
-  // showing all of the city as it grows. It used to take the larger of the two ratios, which
-  // filled the screen and cropped the city on the other axis around the original slice.
-  float least() const { return std::min(ink.H / (MAP_Z1 - MAP_Z0 + 60), ink.W / (MAP_X1 - MAP_X0 + 260)); }
+  // Zoom that fits the WHOLE built city on screen (gtamsBuiltExtent: every baked mass, way and
+  // water, which reach past the playable MAP_* bounds), so the map shows all of it and keeps doing
+  // so as the city grows. It used to take the larger of the two ratios over MAP_* only, which
+  // filled the screen and cropped the city around the original slice.
+  float least() const {
+    const GtamsExtent &e = gtamsBuiltExtent();
+    return std::min(ink.H / (e.z1 - e.z0 + 60), ink.W / (e.x1 - e.x0 + 260));
+  }
   void open(vec3 p) {
     openT = 0;
     look = {p.x, p.z};
 #if GTAMS
     magTo = least();
     mag = least();
-    look = {(MAP_X0 + MAP_X1) * .5f, (MAP_Z0 + MAP_Z1) * .5f};  // the whole city, centred
+    look = {(gtamsBuiltExtent().x0 + gtamsBuiltExtent().x1) * .5f, (gtamsBuiltExtent().z0 + gtamsBuiltExtent().z1) * .5f};  // the whole city, centred
 #else
     magTo = .62f;
     mag = .9f;
@@ -77610,7 +77614,8 @@ struct Chart {
       if (len(cur - grabAt) > 5) moved = true;
       if (moved) look = grabLook - (cur - grabAt) * (1 / mag);
     }
-    float hx = ink.W * .5f / mag, hz = ink.H * .5f / mag, x0 = MAP_X0 - 130, x1 = MAP_X1 + 130, z0 = MAP_Z0 - 30, z1 = MAP_Z1 + 30;
+    const GtamsExtent &ext = gtamsBuiltExtent();
+    float hx = ink.W * .5f / mag, hz = ink.H * .5f / mag, x0 = ext.x0 - 130, x1 = ext.x1 + 130, z0 = ext.z0 - 30, z1 = ext.z1 + 30;
     look.x = x1 - x0 < 2 * hx ? (x0 + x1) * .5f : clampf(look.x, x0 + hx, x1 - hx);
     look.y = z1 - z0 < 2 * hz ? (z0 + z1) * .5f : clampf(look.y, z0 + hz, z1 - hz);
     if ((click && !moved) || ok) {

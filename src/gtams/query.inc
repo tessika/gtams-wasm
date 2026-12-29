@@ -686,3 +686,37 @@ static const char *gtamsStreetName(float x, float z) {
   scan(C10_WAYS, C10_WAYS_N);
   return best;
 }
+
+// Extent of everything built (all units' masses, ways and waters), computed once. The city map
+// fits and clamps to this, not to MAP_* (the playable bounds): baked strips reach past them
+// (base streets to x 466 / z 565, C03 to z -882), and the map must show the whole city as it grows.
+struct GtamsExtent {
+  float x0, x1, z0, z1;
+};
+static const GtamsExtent &gtamsBuiltExtent() {
+  static const GtamsExtent e = [] {
+    GtamsExtent r{MAP_X0, MAP_X1, MAP_Z0, MAP_Z1};
+    auto grow = [&](const vec2 *p, int n) {
+      for (int k = 0; p && k < n; k++) {
+        r.x0 = fminf(r.x0, p[k].x);
+        r.x1 = fmaxf(r.x1, p[k].x);
+        r.z0 = fminf(r.z0, p[k].y);
+        r.z1 = fmaxf(r.z1, p[k].y);
+      }
+    };
+#define GTAMS_EXT_M(U) for (int i = 0; i < U##_MASSES_N; i++) grow(U##_MASSES[i].p, U##_MASSES[i].n);
+#define GTAMS_EXT_W(U) for (int i = 0; i < U##_WAYS_N; i++) grow(U##_WAYS[i].p, U##_WAYS[i].n);
+#define GTAMS_EXT_A(U) for (int i = 0; i < U##_WATERS_N; i++) grow(U##_WATERS[i].p, U##_WATERS[i].n);
+    GTAMS_EXT_M(GTAMS) GTAMS_EXT_M(C01) GTAMS_EXT_M(C02) GTAMS_EXT_M(C03) GTAMS_EXT_M(C05) GTAMS_EXT_M(C06)
+    GTAMS_EXT_M(C04) GTAMS_EXT_M(C08) GTAMS_EXT_M(C09) GTAMS_EXT_M(C10)
+    GTAMS_EXT_W(GTAMS) GTAMS_EXT_W(C01) GTAMS_EXT_W(C02) GTAMS_EXT_W(C03) GTAMS_EXT_W(C05)
+    GTAMS_EXT_W(C04) GTAMS_EXT_W(C08) GTAMS_EXT_W(C09) GTAMS_EXT_W(C10)
+    GTAMS_EXT_A(GTAMS) GTAMS_EXT_A(C01) GTAMS_EXT_A(C02) GTAMS_EXT_A(C03) GTAMS_EXT_A(C05)
+    GTAMS_EXT_A(C04) GTAMS_EXT_A(C08) GTAMS_EXT_A(C09) GTAMS_EXT_A(C10)
+#undef GTAMS_EXT_M
+#undef GTAMS_EXT_W
+#undef GTAMS_EXT_A
+    return r;
+  }();
+  return e;
+}

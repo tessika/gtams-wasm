@@ -68,11 +68,12 @@ static void gtamsChartBuild(Chart &c) {
   const vec4 bike = C(0xc4161c), klinker = C(0x8e4638), asphalt = C(0x2c2e32), canal = C(0x1d4c58), deck = C(0xc8bba2);
   const vec4 green = C(0x44562c), sand = C(0xb09a6e), court = C(0x39434a);
 
-  // Beyond the city limits the plan is water: a margin filler, so a growing map always reads as
-  // the city on its water, never as an unbuilt grey border. Land covers exactly the playable map.
-  c.rect(MAP_X0 - 2000, MAP_Z0 - 2000, MAP_X1 + 2000, MAP_Z1 + 2000, canal);
-  c.rect(MAP_X0, MAP_Z0, MAP_X1, MAP_Z1, land);
-  c.cut({(MAP_X0 + MAP_X1) * .5f, (MAP_Z0 + MAP_Z1) * .5f}, 1e9f);  // the base water and land are always drawn
+  // Land under everything built; beyond it the plan is water, a margin filler so the edges of a
+  // growing map read as the city on its water rather than an unbuilt grey border.
+  const GtamsExtent &ext = gtamsBuiltExtent();
+  c.rect(ext.x0 - 2000, ext.z0 - 2000, ext.x1 + 2000, ext.z1 + 2000, canal);
+  c.rect(ext.x0 - 20, ext.z0 - 20, ext.x1 + 20, ext.z1 + 20, land);
+  c.cut({(ext.x0 + ext.x1) * .5f, (ext.z0 + ext.z1) * .5f}, 1e9f);  // the base water and land are always drawn
 
   auto massOf = [&](const GtamsMass &b) {
     gtamsMapFill(c, b.p, b.n, mass);
