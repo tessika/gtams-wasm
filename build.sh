@@ -30,9 +30,15 @@ build_wasm() {
   HASH=$(cat "$ROOT/web/gtams.js" "$ROOT/web/gtams.wasm" "$ROOT/web/index.html" | shasum -a 256 | cut -c1-12)
   local COMMIT
   COMMIT=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo "unknown")
-  printf '{"build":"%s","commit":"%s"}\n' "$HASH" "$COMMIT" > "$ROOT/web/version.json"
-  echo "Build id: $HASH -> web/version.json"
-  ls -lh "$ROOT/web/gtams.js" "$ROOT/web/gtams.wasm" "$ROOT/web/version.json"
+  # Rename the artifacts with the build hash as suffix: every build lives at its own unique URL,
+  # so no cache slot (browser, CDN, service worker, proxy) can ever serve an old bundle under a
+  # current name. version.json points the loader at the current pair.
+  rm -f "$ROOT/web"/gtams.*.js "$ROOT/web"/gtams.*.wasm
+  mv "$ROOT/web/gtams.js" "$ROOT/web/gtams.$HASH.js"
+  mv "$ROOT/web/gtams.wasm" "$ROOT/web/gtams.$HASH.wasm"
+  printf '{"build":"%s","commit":"%s","js":"gtams.%s.js","wasm":"gtams.%s.wasm"}\n' "$HASH" "$COMMIT" "$HASH" "$HASH" > "$ROOT/web/version.json"
+  echo "Build id: $HASH -> web/gtams.$HASH.{js,wasm} + web/version.json"
+  ls -lh "$ROOT/web/gtams.$HASH.js" "$ROOT/web/gtams.$HASH.wasm" "$ROOT/web/version.json"
 }
 
 build_macos() {

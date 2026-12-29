@@ -80454,8 +80454,10 @@ void fastTravelTo(vec3 p, float yaw, const char *name) {
 #if GTAMS
   // SUSPENDED: players keep getting yanked across the map by a stray trigger ("FAST TRAVEL
   // COMPLETE" back with no button press). The function is parked; every caller is logged to the
-  // console so the real trigger can be found before this is re-enabled.
-  {
+  // console so the real trigger can be found before this is re-enabled. The dev warp below is
+  // deliberate, so wasm_dev_tp bypasses the suspension.
+  const bool devBypass = name && !strcmp(name, "DEV TP");
+  if (!devBypass) {
     char msg[256];
     snprintf(msg, sizeof(msg), "[fastTravel] SUSPENDED call from '%s' -> (%.1f, %.1f)\n", name ? name : "?", p.x, p.z);
     emscripten_log(EM_LOG_CONSOLE, msg);

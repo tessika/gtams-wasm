@@ -1707,20 +1707,23 @@
         window.gtamsLite = handheld ? (run.light ? 2 : 1) : 0;
         document.getElementById('boot-retry').classList.add('is-hidden');
         markRun('DOWNLOADING ENGINE');
-        // version.json carries a hash of the built bundle (stamped by build.sh). Ask for it with
-        // no-store, then load gtams.js and gtams.wasm under ?v=<hash>: every rebuild is a brand
-        // new URL, so no HTTP cache, CDN or service worker can hand out a stale bundle. Players
-        // never need a hard reload. Offline first launch falls back to build "0".
+        // version.json carries the build id and the artifact filenames (stamped by build.sh, which
+        // renames gtams.js/.wasm with the build hash each time). Fetch it with no-store, then load
+        // exactly the files this deploy produced: every build lives at its own unique URL, so no
+        // cache — browser, CDN or service worker — can hand out a stale bundle. Players never need
+        // a hard reload. Offline first launch falls back to the last known names.
         fetch('version.json', { cache: 'no-store' })
-          .then(function (r) { return r.ok ? r.json() : { build: '0' }; })
-          .catch(function () { return { build: '0' }; })
+          .then(function (r) { return r.ok ? r.json() : {}; })
+          .catch(function () { return {}; })
           .then(function (v) {
             window.__gtamsBuild = (v && v.build) || '0';
             runningBuild = window.__gtamsBuild;
             setBadge('build ' + (v && v.commit ? v.commit + '·' : '') + runningBuild, false);
-            const s = document.createElement('script');
+            var jsName = (v && v.js) || 'gtams.js';
+            window.__gtamsWasm = (v && v.wasm) || 'gtams.wasm';
+            var s = document.createElement('script');
             s.async = true;
-            s.src = 'gtams.js?v=' + encodeURIComponent(window.__gtamsBuild);
+            s.src = jsName + '?v=' + encodeURIComponent(window.__gtamsBuild);
             s.onerror = function () { showBootError('The game could not be downloaded. Check your connection and reload.'); };
             document.body.appendChild(s);
           });
@@ -2520,9 +2523,9 @@
       window.Module = {
         canvas: canvas,
         locateFile: function (path) {
-          // The wasm rides the same ?v= build id as the loader script, so a new bundle can never
+          // The wasm rides its own build-suffixed name from version.json, so a new bundle can never
           // be served from a stale cache slot.
-          if (path.endsWith('.wasm')) return path + '?v=' + encodeURIComponent(window.__gtamsBuild || '0');
+          if (path.endsWith('.wasm')) return (window.__gtamsWasm || path) + '?v=' + encodeURIComponent(window.__gtamsBuild || '0');
           return path;
         },
         setStatus: function (text) {
