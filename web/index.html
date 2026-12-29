@@ -9,6 +9,21 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
+  <script>
+    // GitHub Pages sends no cache headers and some browsers (mobile Safari especially) ignore
+    // Cache-Control meta tags, so a stale index.html can stick for hours. Before anything boots,
+    // make sure this document was fetched with a cache-busting ?v= token; the redirect is once per
+    // session (sessionStorage) so we never loop and never reload a player mid-game.
+    (function () {
+      try {
+        if (window.location.protocol === 'file:' || sessionStorage.getItem('gtams_v')) return;
+        sessionStorage.setItem('gtams_v', '1');
+        var u = new URL(window.location.href);
+        u.searchParams.set('v', Date.now().toString(36) + Math.random().toString(36).slice(2, 8));
+        window.location.replace(u.toString());
+      } catch (_) {}
+    })();
+  </script>
   <meta name="theme-color" content="#0f0d13">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -719,6 +734,31 @@
     .ticket-logo-mark span:nth-child(2) { width: 75%; }
     .ticket-logo-mark span:nth-child(3) { width: 55%; }
 
+    /* Build badge: always-visible proof of which version this page is running.
+       Bottom-center: clear of the touch stick (left) and action cluster (right). */
+    #build-badge {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(8px + var(--safe-bottom));
+      z-index: 24;
+      padding: 4px 9px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 5px;
+      background: rgba(0, 0, 0, 0.55);
+      color: rgba(255, 255, 255, 0.85);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.03em;
+      pointer-events: none;
+      text-transform: lowercase;
+    }
+    #build-badge.is-stale {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     #boot-retry,
     #boot-error {
       position: relative;
@@ -1258,11 +1298,46 @@
         </div>
       </div>
     </div>
+    <div id="build-badge" aria-label="Build version">build …</div>
   </main>
 
   <script>
     (function () {
       'use strict';
+
+      // Build badge: shows which version this page is running, and re-checks version.json while
+      // the page is open. When a newer build ships, the page force-reloads once so players never
+      // sit on a stale bundle without knowing it.
+      const buildBadge = document.getElementById('build-badge');
+      const UPDATE_KEY = 'gtams_update_reloaded';
+      let runningBuild = '';
+      function setBadge(text, stale) {
+        if (!buildBadge) return;
+        buildBadge.textContent = text;
+        buildBadge.classList.toggle('is-stale', !!stale);
+      }
+      function checkForUpdate() {
+        if (!runningBuild) return;
+        fetch('version.json', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (v) {
+            if (!v || !v.build || v.build === runningBuild) return;
+            setBadge('build ' + runningBuild + ' → updating…', true);
+            // Reload at most once per new build id, and never while the page is hidden: the
+            // visibility handler below retries once the player comes back.
+            if (sessionStorage.getItem(UPDATE_KEY) === v.build) return;
+            if (document.hidden) return;
+            sessionStorage.setItem(UPDATE_KEY, v.build);
+            window.location.reload();
+          })
+          .catch(function () {});
+      }
+      window.addEventListener('load', function () {
+        window.setInterval(checkForUpdate, 120000);  // every 2 minutes while playing
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkForUpdate();      // tab came back: check right away
+      });
 
       const K = {
         UP: 0, DOWN: 1, LEFT: 2, RIGHT: 3,
@@ -1652,6 +1727,8 @@
           .catch(function () { return { build: '0' }; })
           .then(function (v) {
             window.__gtamsBuild = (v && v.build) || '0';
+            runningBuild = window.__gtamsBuild;
+            setBadge('build ' + (v && v.commit ? v.commit + '·' : '') + runningBuild, false);
             const s = document.createElement('script');
             s.async = true;
             s.src = 'gtams.js?v=' + encodeURIComponent(window.__gtamsBuild);

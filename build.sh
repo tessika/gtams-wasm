@@ -27,8 +27,10 @@ build_wasm() {
   # hand a player a stale bundle — no hard reload required. Hash both artifacts; the wasm is the
   # big one but the loader glue changes too.
   local HASH
-  HASH=$(cat "$ROOT/web/gtams.js" "$ROOT/web/gtams.wasm" | shasum -a 256 | cut -c1-12)
-  printf '{"build":"%s"}\n' "$HASH" > "$ROOT/web/version.json"
+  HASH=$(cat "$ROOT/web/gtams.js" "$ROOT/web/gtams.wasm" "$ROOT/web/index.html" | shasum -a 256 | cut -c1-12)
+  local COMMIT
+  COMMIT=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo "unknown")
+  printf '{"build":"%s","commit":"%s"}\n' "$HASH" "$COMMIT" > "$ROOT/web/version.json"
   echo "Build id: $HASH -> web/version.json"
   ls -lh "$ROOT/web/gtams.js" "$ROOT/web/gtams.wasm" "$ROOT/web/version.json"
 }
