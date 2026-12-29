@@ -77566,13 +77566,17 @@ struct Chart {
     if (keep) used.push_back({x, y, w, h});
     return true;
   }
-  float least() const { return std::max(ink.H / (MAP_Z1 - MAP_Z0 + 60), ink.W / (MAP_X1 - MAP_X0 + 260)); }
+  // Zoom that fits the WHOLE playable map on screen, from the live MAP_* bounds, so the map keeps
+  // showing all of the city as it grows. It used to take the larger of the two ratios, which
+  // filled the screen and cropped the city on the other axis around the original slice.
+  float least() const { return std::min(ink.H / (MAP_Z1 - MAP_Z0 + 60), ink.W / (MAP_X1 - MAP_X0 + 260)); }
   void open(vec3 p) {
     openT = 0;
     look = {p.x, p.z};
 #if GTAMS
     magTo = least();
     mag = least();
+    look = {(MAP_X0 + MAP_X1) * .5f, (MAP_Z0 + MAP_Z1) * .5f};  // the whole city, centred
 #else
     magTo = .62f;
     mag = .9f;
