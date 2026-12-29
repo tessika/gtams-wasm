@@ -1122,13 +1122,14 @@
   "brand": "La Stego",
   "address": "Damstraat 12, 1012 Amsterdam",
   "sign": "La Stego",
-  "x": -402.9,
-  "z": 54.0,
+  "x": -400.4,
+  "z": 55.0,
   "inside": 1,
   "coverage": "current_slice",
   "status": 0,
   "street": "Damstraat",
-  "keep": true
+  "keep": true,
+  "note": "Anchor nudged onto the nearest facade on its own street long enough for the joinery (>= 4.2 m): the recorded point snapped to a shorter edge and never drew. Verified with tools/harness anchor --at."
  },
  {
   "id": "damstraat-cau-5",
@@ -1148,26 +1149,28 @@
   "brand": "Dragon City",
   "address": "Damstraat 18, 1012 Amsterdam",
   "sign": "Dragon City",
-  "x": -389.9,
-  "z": 62.9,
+  "x": -391.9,
+  "z": 61.4,
   "inside": 1,
   "coverage": "current_slice",
   "status": 0,
   "street": "Damstraat",
-  "keep": true
+  "keep": true,
+  "note": "Anchor moved 2.5 m onto the Damstraat facade: the recorded point sat on a party wall shared by two masses, which only drew because the box index was broken (drawn inside the block). Verified with tools/harness anchor --at."
  },
  {
   "id": "damstraat-rentabike-20",
   "brand": "Damstraat Rentabike",
   "address": "Damstraat 20, 1012 Amsterdam",
   "sign": "Damstraat Rentabike",
-  "x": -380.2,
-  "z": 75.9,
+  "x": -376.2,
+  "z": 75.4,
   "inside": 1,
   "coverage": "current_slice",
   "status": 0,
   "street": "Damstraat",
-  "keep": true
+  "keep": true,
+  "note": "Anchor nudged onto the nearest facade on its own street long enough for the joinery (>= 4.2 m): the recorded point snapped to a shorter edge and never drew. Verified with tools/harness anchor --at."
  },
  {
   "id": "nieuwendijk-ici-paris-xl-233",
@@ -1187,13 +1190,14 @@
   "brand": "Nelson Schoenen",
   "address": "Nieuwendijk 208, 1012 Amsterdam",
   "sign": "Nelson Schoenen",
-  "x": -505.2,
-  "z": -137.4,
+  "x": -505.7,
+  "z": -134.9,
   "inside": 1,
   "coverage": "current_slice",
   "status": 0,
   "street": "Nieuwendijk",
-  "keep": true
+  "keep": true,
+  "note": "Anchor nudged onto the nearest facade on its own street long enough for the joinery (>= 4.2 m): the recorded point snapped to a shorter edge and never drew. Verified with tools/harness anchor --at."
  },
  {
   "id": "nieuwendijk-kiko-231",
