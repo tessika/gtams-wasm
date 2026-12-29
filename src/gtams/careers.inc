@@ -266,8 +266,7 @@ void Missions::careerProvide() {
 void Missions::careerLose(const char *title, const std::string &line, float cool, float rep) {
   GtamsCareerState &S = cs[career];
   S.job.on = S.job.carry = false;
-  gDash.timer = -1;
-  gDash.countName.clear();
+  gDash.clearJob();  // the goal, its GPS line and the clock chip go with the job
   S.cool = cool;
   S.rep = std::max(0.f, S.rep - rep);
   if (title) {
@@ -279,8 +278,7 @@ void Missions::careerLose(const char *title, const std::string &line, float cool
 void Missions::careerPick(int i) {
   GtamsCareerJob &q = cs[career].job;
   q.on = q.carry = false;
-  gDash.timer = -1;
-  gDash.countName.clear();
+  gDash.clearJob();
   careerDropRide();
   rideDue = true;
   career = (i % GTAMS_CAREER_N + GTAMS_CAREER_N) % GTAMS_CAREER_N;
@@ -373,8 +371,7 @@ void Missions::careerStep(float dt) {
     gDash.blip(d, C.color, BI_GOAL, true, q.dropName.c_str());
     if (at(d, hero.riding() ? 6.f : 4.2f)) {
       q.on = q.carry = false;
-      gDash.timer = -1;
-      gDash.countName.clear();
+      gDash.clearJob();
       S.runs++;
       S.rep = q.late ? std::max(0.f, S.rep - 3) : std::min(100.f, S.rep + 5);  // late still counts as done, but costs rep
       long pay = (long)(q.pay * std::max(.4f, 1 - q.bumps * C.bumpPenalty));
@@ -387,9 +384,8 @@ void Missions::careerStep(float dt) {
     }
     return;
   }
-  // Between jobs: the clock chip is off, rep trickles back, then the phone rings again.
-  gDash.timer = -1;
-  gDash.countName.clear();
+  // Between jobs: no goal, no GPS line, no clock chip; rep trickles back, then the phone rings again.
+  gDash.clearJob();
   S.rep = std::min(100.f, S.rep + dt * .12f);
   // The career's ride wrecked between jobs: replace it before the next call, not after.
   if (C.ride >= 0 && careerRideOk() && cars.v[careerRide.i].wrecked && !rideDue) rideDue = true;
