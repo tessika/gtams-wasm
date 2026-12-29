@@ -2,12 +2,12 @@
 // This block covers the silhouette: three straight extrusions replacing the C-03 monolith —
 // facade block, clock tower, train shed. Facade detail, props and forecourt ways are the
 // next blocks and build on these masses.
-// Materials follow the style notes in bake_gtams_c06.py: warm brick/brownstone facade,
-// grey-blue slate shed, dark green tower belfry.
+// Materials follow the real station: Pierre Cuypers' rich red brick facade with pale stone
+// trim, the clock tower in the same red under a green copper cap, and the slate train shed.
 void gtamsC06Masses(float x0, float x1, float z0, float z1, bool fine) {
   // Mass order from the baker: 0 = facade block, 1 = tower, 2 = shed.
-  static const unsigned col[3] = {0x8d5b43, 0x4a5d4a, 0x5a6b7a};  // brick, dark green, slate blue
-  static const unsigned roofCol[3] = {0x3a3d44, 0x2f3d2f, 0x4a5560};  // dark roof, green roof, slate roof
+  static const unsigned col[3] = {0x9c281c, 0x9c281c, 0x5a6b7a};     // Dutch red brick, red brick, slate blue
+  static const unsigned roofCol[3] = {0x3a3d44, 0x2d6b52, 0x4a5560}; // dark roof, green copper, slate roof
   for (int i = 0; i < C06_MASSES_N; i++) {
     const GtamsMass &b = C06_MASSES[i];
     const bool owner = b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1;
