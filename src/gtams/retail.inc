@@ -137,5 +137,9 @@ static const GtamsRetail GTAMS_RETAIL[] = {
   {"spuistraat-his-hers-21b", "His & Hers", "Spuistraat 21B, 1012 Amsterdam", "His & Hers", -470.2f, -437.7f, 1, 0, 0},
   {"dam-peek-cloppenburg-20", "Peek & Cloppenburg", "Dam 20, 1012 Amsterdam", "Peek & Cloppenburg", -551.5f, 15.7f, 1, 0, 0},
   {"damrak-bazar-souvenirs-60", "Bazar Souvenirs", "Damrak 60, 1012 Amsterdam", "Bazar Souvenirs", -350.0f, -252.4f, 1, 0, 0},
+  {"hotel-victoria-damrak-1", "HOTEL VICTORIA", "Damrak 1-5, 1012 LG Amsterdam", "Hotel Victoria", -185.0f, -510.0f, 1, 0, 0},
+  {"hotel-barbizon-phk-59", "BARBIZON PALACE", "Prins Hendrikkade 59-72, 1012 AD Amsterdam", "NH Collection Barbizon Palace", -26.0f, -401.0f, 1, 0, 0},
+  {"hotel-artotel-phk-33", "ART'OTEL", "Prins Hendrikkade 33, 1012 TM Amsterdam", "art'otel Amsterdam", -216.9f, -545.6f, 1, 0, 0},
+  {"hotel-exchange-damrak-50", "HOTEL THE EXCHANGE", "Damrak 50, 1012 LL Amsterdam", "Hotel The Exchange", -317.2f, -293.7f, 1, 0, 0},
 };
-static const int GTAMS_RETAIL_N = 121;
+static const int GTAMS_RETAIL_N = 125;

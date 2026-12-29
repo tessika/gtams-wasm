@@ -1572,6 +1572,58 @@
    "status": 0,
    "street": "Damrak",
    "corridor": -1.0
+  },
+  {
+   "id": "hotel-victoria-damrak-1",
+   "brand": "HOTEL VICTORIA",
+   "address": "Damrak 1-5, 1012 LG Amsterdam",
+   "sign": "Hotel Victoria",
+   "x": -185.0,
+   "z": -510.0,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Damrak",
+   "corridor": -1.0
+  },
+  {
+   "id": "hotel-barbizon-phk-59",
+   "brand": "BARBIZON PALACE",
+   "address": "Prins Hendrikkade 59-72, 1012 AD Amsterdam",
+   "sign": "NH Collection Barbizon Palace",
+   "x": -26.0,
+   "z": -401.0,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Prins Hendrikkade",
+   "corridor": -1.0
+  },
+  {
+   "id": "hotel-artotel-phk-33",
+   "brand": "ART'OTEL",
+   "address": "Prins Hendrikkade 33, 1012 TM Amsterdam",
+   "sign": "art'otel Amsterdam",
+   "x": -216.9,
+   "z": -545.6,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Prins Hendrikkade",
+   "corridor": -1.0
+  },
+  {
+   "id": "hotel-exchange-damrak-50",
+   "brand": "HOTEL THE EXCHANGE",
+   "address": "Damrak 50, 1012 LL Amsterdam",
+   "sign": "Hotel The Exchange",
+   "x": -317.2,
+   "z": -293.7,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Damrak",
+   "corridor": -1.0
   }
  ],
  "deferred": [

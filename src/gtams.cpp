@@ -11752,6 +11752,8 @@ struct Kit {
   };  // look: 0 framed board, 1 raised letters on dark, 2 split colour, 3 stripes, 4 roundel, 5 plain with a rule
   // Index where the generic trade boards end and the appended GTAMS coffeeshop boards begin. -1 until fascias() first runs.
   static inline int gtamsFasciaBase = -1;
+  // Index where the appended hotel boards begin; past this the fronts are hotels, never coffee shops.
+  static inline int gtamsFasciaHotel = -1;
   static inline std::vector<int> gtamsCoffeeOf;  // GTAMS_SHOPS index -> its fascia index, -1 when the shop is outside the built map
   static const std::vector<Fascia> &fascias() {
 #if GTAMS
@@ -11876,6 +11878,12 @@ struct Kit {
                      (int)keep.size() % 3 ? 2 : 4, (int)keep.size() % 2 ? 1 : 5});
         gtamsCoffeeOf[i] = (int)f.size() - 1;
       }
+      // Central hotels on their real addresses, appended last: named boards only, never dealt
+      // to a random wall. Navy with gold letters, the classic Amsterdam hotel entrance sign.
+      gtamsFasciaHotel = (int)f.size();
+      static const char *HOTEL_NAMES[] = {"HOTEL VICTORIA", "BARBIZON PALACE", "ART'OTEL", "HOTEL THE EXCHANGE"};
+      static const char *HOTEL_SUBS[] = {"DAMRAK 1-5", "PRINS HENDRIKKADE 59-72", "PRINS HENDRIKKADE 33", "DAMRAK 50"};
+      for (int i = 0; i < 4; i++) f.push_back({'b', HOTEL_NAMES[i], HOTEL_SUBS[i], 0x14305c, 0xe8c870, 0xc8a050, 2, 1});
     });
 #endif
     return f;
@@ -13439,7 +13447,8 @@ struct Kit {
 #if GTAMS
     // Named coffeeshop boards (appended past the generic ones) get smoked glass and a lit
     // COFFEE SHOP neon, the one recognisable from across the street. tCoffeeNeon is baked in city_().
-    const bool coffee = k >= gtamsFasciaBase;
+    // The hotel boards appended after them keep plain glass and their navy sign.
+    const bool coffee = k >= gtamsFasciaBase && (gtamsFasciaHotel < 0 || k < gtamsFasciaHotel);
 #endif
     float sw = std::min(w - .5f, sh * 8), u0 = (float)r.i(4),
           u = (room[tr] + 14 * (s.trade == 'b'                      ? 3
