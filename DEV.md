@@ -235,7 +235,14 @@ commit that touches the city.
     tracks, planters, bollards; recognisable, not 1:1).
 14. **C10 bridge candidates:** 10 lane groups to review against photos before enabling the
     merge in `bake_gtams_c10.py`.
-15. Smaller follow-ups: the station shops (C06 isn't scanned for branded fronts); The Mexican,
+15. **Traffic and path consistency** (user, 2026-12-29):
+    - Street and bike-path ribbons are often interrupted where they overlap. Find where the bakers
+      cut or end a ribbon at an overlap, and make the road/bike-path network continuous.
+    - One-way streets hold vehicles facing the wrong way, which causes roadblocks. Check the lane
+      direction used to spawn and park vehicles against the one-way signing in `roads.inc`.
+    - Small vehicles (NPC bikes, scooters, walkers) must be able to get around a stuck collision:
+      local avoidance or side-stepping instead of waiting forever (see item 8).
+16. Smaller follow-ups: the station shops (C06 isn't scanned for branded fronts); The Mexican,
     H&M Dam, P&C Dam, McDonald's Nieuwendijk 212 and The Boots have no qualifying facade; three
     overlapping branded pairs to separate in data; `gtams_place.py` doesn't parse C06/C10.
 
