@@ -75,7 +75,7 @@ Live map bounds: `MAP_X0 = -560, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 360`
 (`grep -n "static const float MAP_X0" src/gtams.cpp`, the `#if GTAMS` branch).
 
 **Next free unit id: C-11.** C-07 is taken by the Dam plaza (C-07a). Never reuse an id that
-already has files, a branch (`git branch -a | grep -i c11`) or a board row in `DEV.md`.
+already has files, a branch (`git branch -a | grep -i c11`) or a board row in `DEV.md` §6.
 
 ---
 
@@ -329,7 +329,7 @@ Current adoption (be aware when you touch an old baker): `c03` uses all of corri
 and bridge merge; `c04`, `c05` use corridor + passages; `c08`, `c09`, `c10` use corridor +
 passages + frontage; `c01`, `c02` use passages only; `base` uses none of them (it is the
 untouchable reference). Only `c03` calls `merge_parallel_decks`; C10 has 10 candidate lane groups
-still to review against photos before enabling it there (see `DEV.md` roadmap item 1). A new
+still to review against photos before enabling it there (see `DEV.md` §1.7, roadmap item 1). A new
 baker uses all four.
 
 ### 6.4 Baker contract (checklist)
@@ -427,7 +427,8 @@ and filling the older gaps is a separate `fix/` PR, not part of your unit:
 
 ### 7.4 Perf gates
 
-A healthy tile assembles in under ~12 ms (`window.__tileAudit` in the browser console). Never add
+A healthy tile assembles in under ~12 ms (`JSON.parse(window.__tileAudit)` in the browser console:
+`msAssemble`, `kitMsPerGtamsTile`, `worstMs`). Never add
 a full-table scan inside a per-tile or per-candidate loop (go through the box index). Never call
 `W.stream(..., true)` with a radius over 55 m. Keep the unit-bounds early-out at the top of
 `gtamsC11Near` / `gtamsC11Far`. Don't raise furniture caps without measuring.
@@ -645,7 +646,7 @@ tp    = (x, z, y) => { Module._wasm_dev_tp(x, z, y); setTimeout(() => console.lo
   5 Warmoesstraat, 6 Damstraat, 7 Beursplein, 8 Stromarkt, 9 Wide water),
   `_wasm_road_counts()` (`oneWay*1000 + twoWay`), `_wasm_toggle_audit()` (magenta/cyan street
   overlay), `_wasm_fascia_probe(k)`, `_wasm_retail_counts()`, `_wasm_weather()`,
-  `window.__tileAudit` (tile assemble ms).
+  `JSON.parse(window.__tileAudit)` (tile assemble ms per unit, worst tile).
 - Hidden shortcut: map (M) → drop a pin → **T** warps there.
 
 Checklist for every PR touching the map:
