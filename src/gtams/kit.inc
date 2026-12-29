@@ -618,7 +618,9 @@
       if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
       vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
       if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) return;
-      if (gtamsStreetDist(out.x, out.y) > 11.f) return;
+      // Wide streets set their buildings back from the ribbon (Damrak's walls sit ~20 m out);
+      // the gate reaches that far so a wall facing a real street still wears a storefront.
+      if (gtamsStreetDist(out.x, out.y) > 24.f) return;
       if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) return;
       float shopW = std::min(w - .3f, 7.2f);
       // The joinery is built facing local +z, so the facade normal must point at the street and the

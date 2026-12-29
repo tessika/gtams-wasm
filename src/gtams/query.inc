@@ -447,7 +447,7 @@ static float gtamsStreetCorridor(float x, float z, float reach = 10.f) {
   scan(C08_WAYS, C08_WAYS_N, gi.wOff[7]);
   scan(C09_WAYS, C09_WAYS_N, gi.wOff[8]);
   scan(C10_WAYS, C10_WAYS_N, gi.wOff[9]);
-  if (bestD > 14.f) return 0;
+  if (bestD > 26.f) return 0;  // wide streets (Damrak) set walls ~20 m from the ribbon; the corridor still measures across them
   // Widen the baked ribbon by the real gap to the façades, the way gtamsCorridor does.
   float extra = 0;
   for (float s = .4f; s <= reach; s += .4f) {
@@ -461,6 +461,44 @@ static float gtamsStreetCorridor(float x, float z, float reach = 10.f) {
     extra += s;
   }
   return best + extra;
+}
+// Snap a point onto the nearest real street: the closest point on any named carriageway or
+// pedestrian shopping-street segment within reach. Dev warps and dropped pins use this so a
+// transport never lands in a block interior, a yard or a canal — always on a street.
+static vec2 gtamsSnapToStreet(float x, float z, float reach = 40.f) {
+  float bestD = reach;
+  vec2 best{std::isnan(x) ? 0 : x, std::isnan(z) ? 0 : z};
+  auto scan = [&](const GtamsWay *ways, int n) {
+    for (int i = 0; i < n; i++) {
+      const GtamsWay &w = ways[i];
+      const bool shopStreet = w.kind == 2 && w.width >= 3.2f;
+      if (!gtamsCarriage(w.kind) && !shopStreet) continue;
+      for (int k = 0; k + 1 < w.n; k++) {
+        vec2 a = w.p[k], b = w.p[k + 1];
+        vec2 d = b - a;
+        float L2 = d.x * d.x + d.y * d.y;
+        if (L2 < 1e-6f) continue;
+        float t = ((x - a.x) * d.x + (z - a.y) * d.y) / L2;
+        t = t < 0 ? 0 : (t > 1 ? 1 : t);
+        vec2 q{a.x + d.x * t, a.y + d.y * t};
+        float dist = len(q - vec2{x, z});
+        if (dist < bestD) {
+          bestD = dist;
+          best = q;
+        }
+      }
+    }
+  };
+  scan(GTAMS_WAYS, GTAMS_WAYS_N);
+  scan(C01_WAYS, C01_WAYS_N);
+  scan(C02_WAYS, C02_WAYS_N);
+  scan(C03_WAYS, C03_WAYS_N);
+  scan(C05_WAYS, C05_WAYS_N);
+  scan(C04_WAYS, C04_WAYS_N);
+  scan(C08_WAYS, C08_WAYS_N);
+  scan(C09_WAYS, C09_WAYS_N);
+  scan(C10_WAYS, C10_WAYS_N);
+  return best;
 }
 // Real corridor across a street at (x, z): the span from one edge to the other, measured
 // perpendicular to the given heading and stopped by a façade, a canal wall, or the reach limit.
