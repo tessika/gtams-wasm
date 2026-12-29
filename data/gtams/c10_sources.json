@@ -1,0 +1,631 @@
+{
+  "unit": "C-10",
+  "part": 8,
+  "origin": {
+    "lat": 52.37273788629033,
+    "lon": 4.900350012096773,
+    "note": "De Waag OSM centroid, unchanged"
+  },
+  "osm_bbox_swne": [
+    52.37539,
+    4.90057,
+    52.37764,
+    4.90571
+  ],
+  "strip": {
+    "x0": 60.0,
+    "x1": 320.0,
+    "z0": -800.0,
+    "z1": -340.0
+  },
+  "seams": {
+    "west": "x = 60 (C-03 east edge; C-03 owns x <= 60)",
+    "south": "z = -340 (base north edge; base owns z >= -340)",
+    "north": "z = -800 (live MAP_Z0)",
+    "east": "x = 320 (live MAP_X1)"
+  },
+  "frontage_rule": {
+    "frontage_m": 16.0,
+    "skipped_interior": 5
+  },
+  "seam_continuation_way_ids": [
+    26649036,
+    115721652,
+    311841827,
+    312682083,
+    316318699,
+    318305848,
+    318305852
+  ],
+  "osm_way_ids": {
+    "streets_emitted": [
+      26649036,
+      27147012,
+      34138867,
+      34138868,
+      34138872,
+      34286056,
+      34286057,
+      34286058,
+      38343343,
+      100789114,
+      115721652,
+      115837813,
+      139343717,
+      139343796,
+      179051354,
+      179051361,
+      222748900,
+      225114426,
+      225114427,
+      311841827,
+      312682083,
+      312682084,
+      312682085,
+      312682086,
+      312682087,
+      312682088,
+      312682091,
+      312682092,
+      312861586,
+      312943018,
+      312949325,
+      312949326,
+      313107655,
+      316318699,
+      318305848,
+      318305852,
+      376963179,
+      377639546,
+      377640478,
+      452147509,
+      452147516,
+      452152297,
+      455496958,
+      549584811,
+      549584818,
+      609828090,
+      617424530,
+      617424531,
+      617424532,
+      617424533,
+      678935762,
+      687447092,
+      695941676,
+      695941677,
+      711536104,
+      711536105,
+      866310232,
+      866310234,
+      866310235,
+      866310236,
+      986264541,
+      986264542,
+      986264543,
+      986264544,
+      1010812056,
+      1014628686,
+      1014938188,
+      1014938189,
+      1053702611,
+      1068338861,
+      1071670637,
+      1089732942,
+      1156115622,
+      1156115624,
+      1156115625,
+      1156115656,
+      1156115657,
+      1156115658,
+      1156115659,
+      1156115660,
+      1168346866,
+      1168346867,
+      1168346868,
+      1168346869,
+      1266282603,
+      1266282604,
+      1266282605,
+      1266282606,
+      1266282607,
+      1266282608,
+      1266282609,
+      1291784365,
+      1370809614,
+      1370809615,
+      1370947590,
+      1394942646,
+      1394942649,
+      1394942650,
+      1411095980,
+      1512307755,
+      1512307756,
+      1512307757,
+      1512730518,
+      1512730519,
+      1512730520,
+      1512730522,
+      1512730527,
+      1512730530,
+      1512730533,
+      1512730535,
+      1512730536,
+      1512730537,
+      1512730538,
+      1512730539,
+      1512730540,
+      1512730541,
+      1512730542,
+      1512730543,
+      1512730544,
+      1512730550,
+      1512730551,
+      1512730552,
+      1512730553,
+      1512730554,
+      1512730555,
+      1512730556,
+      1512730557,
+      1513211831,
+      1513211832,
+      1513211833,
+      1513211914,
+      1513211944,
+      1513581524,
+      1513581528,
+      1513581529,
+      1513581530,
+      1513581533,
+      1513581548,
+      1513581550,
+      1513581551,
+      1513581554,
+      1513581557,
+      1513581559,
+      1513581560,
+      1513581561,
+      1513581562,
+      1513581563,
+      1513581565,
+      1513581570,
+      1513581579,
+      1513581580,
+      1513581581,
+      1513581583,
+      1513696383,
+      1513696384,
+      1513696385,
+      1513696386,
+      1513778186,
+      1513778191,
+      1513778192,
+      1513778195,
+      1513778199,
+      1513778202,
+      1513778205,
+      1513778206,
+      1513778207,
+      1513778208,
+      1513778209,
+      1513778214,
+      1513778215,
+      1513778217,
+      1513778218,
+      1513778220,
+      1513778221,
+      1513813371,
+      1513813372,
+      1513813373,
+      1513813375,
+      1513813380,
+      1513813381,
+      1513813383,
+      1513856805,
+      1513856806,
+      1513856808,
+      1513856810,
+      1513856813,
+      1513856814,
+      1513860895,
+      1513860896
+    ],
+    "bridges_emitted": [
+      27147012,
+      34138872,
+      34286057,
+      34286059,
+      38293144,
+      130751451,
+      139343717,
+      214649827,
+      225114426,
+      312949326,
+      376963179,
+      377640478,
+      452147509,
+      452147516,
+      513172059,
+      513172060,
+      513172061,
+      513172062,
+      513172067,
+      513172068,
+      513172069,
+      513172703,
+      513172706,
+      513172707,
+      513172709,
+      513172737,
+      513172762,
+      513172763,
+      513172765,
+      513172767,
+      711536104,
+      866310232,
+      866310234,
+      986264541,
+      986264544,
+      1006193423,
+      1014938189,
+      1069631764,
+      1089732944,
+      1156115624,
+      1168346867,
+      1266282606,
+      1512730537,
+      1512730538,
+      1512730539,
+      1512730540,
+      1513581579,
+      1513581583
+    ],
+    "waters_emitted": [
+      29474838,
+      74081590,
+      376762528,
+      452147517,
+      1323622731,
+      1323622732
+    ],
+    "masses_emitted": [
+      57859248,
+      266944017,
+      266944028,
+      266944029,
+      266944046,
+      266944047,
+      266944060,
+      266944067,
+      266944081,
+      266944089,
+      266944822,
+      266944823,
+      266944824,
+      266944827,
+      266944830,
+      266944831,
+      266944844,
+      266944847,
+      266944852,
+      266944856,
+      266944862,
+      266944868,
+      266944870,
+      266944872,
+      267108017,
+      267108063,
+      267108210,
+      267108224,
+      761319371
+    ]
+  },
+  "skipped": [
+    {
+      "reason": "street-base",
+      "id": 7371633,
+      "name": "Oudezijds Kolk"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371634,
+      "name": "Geldersekade"
+    },
+    {
+      "reason": "street-base",
+      "id": 115720283,
+      "name": "Prins Hendrikkade"
+    },
+    {
+      "reason": "street-base",
+      "id": 143163479,
+      "name": "Prins Hendrikkade"
+    },
+    {
+      "reason": "street-base",
+      "id": 167355342,
+      "name": "Prins Hendrikkade"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 216612246,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 452152294,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 473036860,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 562757368,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 609693546,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 760796076,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 886305089,
+      "name": "Geldersekade"
+    },
+    {
+      "reason": "street-base",
+      "id": 1020011231,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702605,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702606,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702607,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702608,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702609,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702610,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1069631783,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1411095982,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1417464881,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1512307759,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1512307760,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1512730526,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1512730532,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1512730549,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513211830,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513581525,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513581526,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513581527,
+      "name": ""
+    },
+    {
+      "reason": "street-base",
+      "id": 1513581536,
+      "name": "Prins Hendrikkade"
+    },
+    {
+      "reason": "street-base",
+      "id": 1513581537,
+      "name": "Prins Hendrikkade"
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513581543,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513581549,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513581552,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513581553,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513581564,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513581566,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513581568,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513581569,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513581573,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513581577,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513778212,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513778216,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513813374,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513813376,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513813382,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1513860894,
+      "name": "Geldersekade"
+    },
+    {
+      "reason": "street-base",
+      "id": 1582001489,
+      "name": ""
+    },
+    {
+      "reason": "water-prior",
+      "id": 68237150,
+      "name": "Oudezijds Kolk"
+    },
+    {
+      "reason": "water-prior",
+      "id": 74080759,
+      "name": ""
+    },
+    {
+      "reason": "water-prior",
+      "id": 74082407,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 174996833,
+      "name": "Co-kathedrale Basiliek van Sint Nicolaas"
+    },
+    {
+      "reason": "building-interior",
+      "id": 266944019,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266944063,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 267108227,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 269088202,
+      "name": ""
+    }
+  ],
+  "clearance_m": {},
+  "corridor_guard": {
+    "module": "tools/gtams_corridor.py",
+    "clearance_m": 0.75,
+    "drop_fraction": 0.55,
+    "min_area": 12.0
+  },
+  "notes": [
+    "East band: the hole between C-03 (west), the base (south) and the live north/east bounds, inside the live map bounds.",
+    "Frontage rule (user 2026-12-29): only street-fronting buildings are baked; block-interior footprints (courtyards, gardens, yards) are skipped so the map stays light. Count logged under frontage_rule.skipped_interior.",
+    "Ways already emitted by base/c01..c06 are not restacked, except seam continuations: a prior way crossing into this strip is re-emitted clipped to this strip only, meeting the prior half exactly at the seam.",
+    "Prins Hendrikkade keeps the distributor profile so both seam halves at x = 60 carry the same ribbon class.",
+    "Indoor, covered, tunnel and elevated ways stay out of the street graph (sealed-route defect).",
+    "Masses use the corridor guard: footprints are clipped away from public way corridors and dropped when mostly corridor.",
+    "Swallow guard: no street centreline may sit inside a mass.",
+    "Visual references: real Oosterdok geography \u2014 Prins Hendrikkade east of Centraal, Geldersekaade canal blocks, steeg network between blocks (OSM ways listed above)."
+  ]
+}
