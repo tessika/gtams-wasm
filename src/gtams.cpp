@@ -34652,6 +34652,7 @@ struct Vehicle {  // PARKED and RAIL cars turn into SIM ones when something hits
   uint32_t broken = 0, loose = 0;
   int lights = 0;
   bool engine = false, siren = false, wrecked = false, locked = false, stolen = false, mission = false;  // broken: bit per VehPart gone; loose: hanging on
+  float tough = 1;  // damage is divided by this: a career's own ride (careers.inc) takes a far harder beating
   vec3 d[LN], dv[LN], set[LN];
   bool soft = false;
   int dent = -1;
@@ -49605,7 +49606,7 @@ static void driveCar(Shell &b, float dt) {
     float full = 0;
     const vec3 l = b.turnIn(slamP);
     dent(c, -1, l + vec3{0, .1f, 0}, {0, 1, 0}, clampf((slam - 6) * .022f, 0, .20f), full);
-    c.health = std::max(0.f, c.health - (slam - 6) * (slam - 6) * .0022f);
+    c.health = std::max(0.f, c.health - (slam - 6) * (slam - 6) * .0022f / c.tough);
     fx.sparks(b.O + slamP, c.v * .5f, 10);
     fx.dust(b.O + slamP, c.v * .2f, .3f);
     noiseAt(SX_CRASH, b.G, clampf(slam * .035f, .2f, .55f), .8f);
@@ -49778,7 +49779,7 @@ static void suffer(Shell &s, int by) {
   Vehicle &c = *s.c;
   float hard = c.kind == VK_BUS || c.kind == VK_TRUCK ? .55f : 1;
   if (s.work > .02f && !c.wrecked) {
-    c.health = std::max(0.f, c.health - s.work / 760 * hard);
+    c.health = std::max(0.f, c.health - s.work / 760 * hard / c.tough);
     c.blame = by;
   }
   if (s.bang > 1.6f) {
@@ -49909,7 +49910,7 @@ inline void Garage::hurt(int i, vec3 p, vec3 dir, float amount, int by) {  // a 
   if (i < 0 || !v[i].on || v[i].wrecked) return;
   Vehicle &c = v[i];
   float full = 0;
-  c.health = std::max(0.f, c.health - amount);
+  c.health = std::max(0.f, c.health - amount / c.tough);
   if (c.s().cls == VC_CAR) {
     vec3 l = c.local(p), m = qrot(qconj(c.q), dir);
     dent(c, -1, l, m, clampf(amount * .5f, .01f, .2f), full);
@@ -62124,8 +62125,9 @@ struct Player {
         Vehicle &c = cars.v[hero.veh];
         const float jolt = e.mag * (c.s().mass > 4000 ? .55f : 1);
         shake = std::max(shake, sat(jolt / 16));
-        if (jolt > 8) hero.hurt((jolt - 8) * .008f);
-        if (hero.mode == PM_CAR && jolt > 27 && dot(c.local(e.p), vec3{1, 0, 0}) > 0) {
+        // A tough car (a career's ride) keeps its driver in one piece too: belted in, stronger cage.
+        if (jolt > 8) hero.hurt((jolt - 8) * .008f / c.tough);
+        if (hero.mode == PM_CAR && jolt > 27 * sqrtf(c.tough) && dot(c.local(e.p), vec3{1, 0, 0}) > 0) {
           c.broken |= 1u << VP_GLASS_F;
           sk = headFirst(seated(c, look), c.right());
           fx.shards(c.at({c.s().half.x * .3f, c.s().cy + c.s().half.y * .6f, 0}), c.fwd() * 6, 40);

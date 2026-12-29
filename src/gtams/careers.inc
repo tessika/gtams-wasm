@@ -34,6 +34,8 @@ struct GtamsCareer {
   unsigned color;             // drop beacon / blip colour
   int ride;                   // the vehicle the career provides in front of the player (-1: none)
   unsigned rideCol;           // its paint
+  float rideTough;            // its damage divisor (Vehicle::tough): 1 stock
+  bool carryKeeps;            // the load never walks off: past the clock it still rides along, the pay runs out instead
   int outfit;                 // what the player wears on the job (gHeroOutfit: 0 own clothes, 1 driver's suit, 2 courier hi-vis + cube bag)
 };
 
@@ -206,15 +208,15 @@ static const GtamsCareer GTAMS_CAREERS[] = {
      nullptr, "COLLECT", "GOODS", "Packs in the bag. Move.", "DELIVERED",
      {"Smooth. The shop sends its thanks — and the next one is already ringing.", "Good run. Keep it up and the good drops stay yours."},
      "The shop bought elsewhere. Try not to make a habit of it.", "Word is you got away. The shops notice.", 25, 8,
-     "The packs went with you. The shops remember.", 0, 0x7af08a, -1, 0, 0},
+     "The packs went with you. The shops remember.", 0, 0x7af08a, -1, 0, 1.f, false, 0},
     {"taxi", "TAXI DRIVER", "Dot's dispatch: pick up fares across the centre, drive them where they ask. Smooth rides tip.", C_DOT, C_FARE, false,
      gtamsTaxiPlan, gtamsTaxiNeeds, "PICKUP", "FARE", "Evening. And easy on the corners, please.", "FARE PAID",
      {"Good ride. Dispatch has another one coming.", "Fare's happy. Stay on the line."}, "The fare took a tram. Faster next time.", nullptr, 15, 8,
-     "Your fare ran off.", .12f, 0xf5c518, VK_CAB, 0xeee8da, 1},
+     "Your fare ran off.", .12f, 0xf5c518, VK_CAB, 0xeee8da, 4.f, true, 1},
     {"courier", "FIETSFOOD COURIER", "Bea's FietsFood: collect orders at the food counters, get them to the door while they are hot.", C_BEA,
      C_BEA, false, gtamsCourierPlan, gtamsCourierNeeds, "COLLECT", "ORDER", "Bag's closed. Go go go.", "DELIVERED",
      {"Five stars. Next order's in.", "Customer says thanks. Keep pedalling."}, "Order went cold. They cancelled.", nullptr, 10, 6,
-     "The order is lost.", .08f, 0xff7a3a, VK_SCOOTER, 0xff7a3a, 2},
+     "The order is lost.", .08f, 0xff7a3a, VK_SCOOTER, 0xff7a3a, 2.5f, false, 2},
 };
 static const int GTAMS_CAREER_N = (int)(sizeof GTAMS_CAREERS / sizeof GTAMS_CAREERS[0]);
 static_assert(GTAMS_CAREER_N <= Missions::CAREER_SLOTS, "grow Missions::CAREER_SLOTS");
@@ -239,6 +241,7 @@ void Missions::careerProvide() {
   if (C.ride < 0) return;
   if (careerRideOk() && !cars.v[careerRide.i].wrecked && len(cars.v[careerRide.i].p - hero.p) < 60) return;  // still at hand
   if (hero.riding() && hero.veh >= 0 && cars.v[hero.veh].kind == C.ride && !cars.v[hero.veh].wrecked) return;  // already in a working one
+  if (C.needs && !C.needs() && hero.veh >= 0 && !cars.v[hero.veh].wrecked) return;  // driving something else that does the job: his choice
   careerDropRide();
   // A free spot a few metres ahead, else to either side or behind: dry, open, off the buildings.
   const vec3 f = yawDir(hero.yaw), sd{-f.z, 0, f.x};
@@ -251,6 +254,7 @@ void Missions::careerProvide() {
     const int i = cars.spawn(C.ride, onLand(p), hero.yaw, VM_PARKED, rgb(C.rideCol));
     if (i < 0) continue;
     cars.v[i].mission = true;
+    cars.v[i].tough = C.rideTough;
     careerRide = {i, cars.v[i].gen};
     gDash.hint(fmt("Your %s is here. Hop in.", VEH[C.ride].name), 4);
     return;
@@ -307,6 +311,7 @@ void Missions::careerStart() {
   }
   q.on = true;
   S.job = q;
+  rideDue = true;  // the career's ride is put back in front of him if he left it behind (careerProvide keeps one within 60 m)
   phone(C.caller, q.call);
   gDash.say("NEW JOB", q.what, 0xffd040, 3.5f);
   snd.play(SX_PAGER, .5f);
@@ -335,9 +340,16 @@ void Missions::careerStep(float dt) {
     q.left -= dt;
     q.bumpT = std::max(0.f, q.bumpT - dt);
     gDash.timer = std::max(0.f, q.left);
-    gDash.countName = q.carry ? C.chipCarry : C.chipCollect;
+    gDash.countName = q.late ? "LATE" : q.carry ? C.chipCarry : C.chipCollect;
     gDash.countMax = 0;
-    if (q.left <= 0) {
+    if (q.left <= 0 && q.carry && C.carryKeeps) {
+      // A fare in the back does not vanish: past the clock the ride goes on and the pay runs out.
+      if (!q.late) {
+        q.late = true;
+        gDash.hint("You're late. The meter's still running, the fare's patience isn't: the pay drops by the second.", 4);
+        snd.play(SX_FAILED, .3f);
+      }
+    } else if (q.left <= 0) {
       careerLose("JOB LOST", C.lostLine, 20 + (1 - sat(S.rep / 100)) * 25, 6);
       return;
     }
@@ -364,8 +376,9 @@ void Missions::careerStep(float dt) {
       gDash.timer = -1;
       gDash.countName.clear();
       S.runs++;
-      S.rep = std::min(100.f, S.rep + 5);
+      S.rep = q.late ? std::max(0.f, S.rep - 3) : std::min(100.f, S.rep + 5);  // late still counts as done, but costs rep
       long pay = (long)(q.pay * std::max(.4f, 1 - q.bumps * C.bumpPenalty));
+      if (q.late) pay = (long)(pay * sat(1 + q.left / 40.f));  // late: nothing left after 40 s over the clock
       S.cool = 8 + (1 - sat(S.rep / 100)) * 20;
       places.pay(pay, q.payNote.c_str());
       gDash.say(C.doneTitle, fmt("%s%s  ·  rep %d", GTAMS_CUR, commas(pay).c_str(), (int)lroundf(S.rep)), C.color, 4);
