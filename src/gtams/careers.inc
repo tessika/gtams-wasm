@@ -229,7 +229,7 @@ void Missions::careerProvide() {
   const GtamsCareer &C = GTAMS_CAREERS[career];
   if (C.ride < 0) return;
   if (careerRideOk() && !cars.v[careerRide.i].wrecked && len(cars.v[careerRide.i].p - hero.p) < 60) return;  // still at hand
-  if (hero.riding() && hero.veh >= 0 && cars.v[hero.veh].kind == C.ride) return;  // already in one
+  if (hero.riding() && hero.veh >= 0 && cars.v[hero.veh].kind == C.ride && !cars.v[hero.veh].wrecked) return;  // already in a working one
   careerDropRide();
   // A free spot a few metres ahead, else to either side or behind: dry, open, off the buildings.
   const vec3 f = yawDir(hero.yaw), sd{-f.z, 0, f.x};
@@ -246,6 +246,22 @@ void Missions::careerProvide() {
     gDash.hint(fmt("Your %s is here. Hop in.", VEH[C.ride].name), 4);
     return;
   }
+}
+// Every way a job can fail ends here: the clock chip and the goal go, rep drops, dispatch rests
+// for a while, and a fresh ride is handed over as soon as he is back on his feet. Nothing is left
+// half-running, so the next call always comes.
+void Missions::careerLose(const char *title, const std::string &line, float cool, float rep) {
+  GtamsCareerState &S = cs[career];
+  S.job.on = S.job.carry = false;
+  gDash.timer = -1;
+  gDash.countName.clear();
+  S.cool = cool;
+  S.rep = std::max(0.f, S.rep - rep);
+  if (title) {
+    gDash.say(title, line, 0xff5a4a, 4.5f);
+    snd.play(SX_FAILED, .5f);
+  }
+  rideDue = true;
 }
 void Missions::careerPick(int i) {
   GtamsCareerJob &q = cs[career].job;
@@ -295,17 +311,16 @@ void Missions::careerStep(float dt) {
     careerProvide();
     rideDue = false;
   }
-  if (q.on && C.ride >= 0 && careerRideOk() && cars.v[careerRide.i].wrecked && !(hero.riding() && hero.veh >= 0 && hero.veh != careerRide.i)) {
-    // The career's own ride is wrecked and he is not driving another: the job goes with it.
-    q.on = q.carry = false;
-    gDash.timer = -1;
-    gDash.countName.clear();
-    S.cool = 12;
-    S.rep = std::max(0.f, S.rep - 6);
-    gDash.say("JOB LOST", fmt("The %s is wrecked. Dispatch pulled the job.", VEH[C.ride].name), 0xff5a4a, 4);
-    snd.play(SX_FAILED, .5f);
-    rideDue = true;  // a fresh one in front of him
-    return;
+  if (q.on) {
+    // A wreck ends the job: the vehicle he is in, or the career's own ride while he is not
+    // driving something else. A fresh ride is put in front of him (careerLose).
+    const bool inWreck = hero.veh >= 0 && cars.v[hero.veh].on && cars.v[hero.veh].wrecked;
+    const bool rideGone = C.ride >= 0 && careerRideOk() && cars.v[careerRide.i].wrecked && !(hero.riding() && hero.veh >= 0 && hero.veh != careerRide.i);
+    if (inWreck || rideGone) {
+      const char *what = inWreck ? cars.v[hero.veh].s().name : VEH[C.ride].name;
+      careerLose("JOB LOST", fmt("The %s is wrecked. Dispatch pulled the job.", what), 12, 6);
+      return;
+    }
   }
   if (q.on) {
     q.left -= dt;
@@ -314,13 +329,7 @@ void Missions::careerStep(float dt) {
     gDash.countName = q.carry ? C.chipCarry : C.chipCollect;
     gDash.countMax = 0;
     if (q.left <= 0) {
-      q.on = q.carry = false;
-      gDash.timer = -1;
-      gDash.countName.clear();
-      S.cool = 20 + (1 - sat(S.rep / 100)) * 25;
-      S.rep = std::max(0.f, S.rep - 6);
-      gDash.say("JOB LOST", C.lostLine, 0xff5a4a, 4);
-      snd.play(SX_FAILED, .5f);
+      careerLose("JOB LOST", C.lostLine, 20 + (1 - sat(S.rep / 100)) * 25, 6);
       return;
     }
     if (!q.carry) {
@@ -360,6 +369,8 @@ void Missions::careerStep(float dt) {
   gDash.timer = -1;
   gDash.countName.clear();
   S.rep = std::min(100.f, S.rep + dt * .12f);
+  // The career's ride wrecked between jobs: replace it before the next call, not after.
+  if (C.ride >= 0 && careerRideOk() && cars.v[careerRide.i].wrecked && !rideDue) rideDue = true;
   S.cool -= dt;
   if (S.cool <= 0 && inPlay && cur < 0 && !hero.dead && !hero.busted && restT <= 0) careerStart();
 }
@@ -378,17 +389,15 @@ void Missions::careerEvents() {
       gDash.hint(fmt("Easy. That one comes off the pay  ·  -%d%%", (int)lroundf(C.bumpPenalty * 100)), 2);
     }
     // Wasted and busted are hero-only events; both arrive with by = -1.
+    // Either way the job is over, and he gets a fresh ride once he is back on his feet.
     if (e.type == EV_BUSTED || e.type == EV_WASTED) {
-      if (q.on && q.carry) {
-        q.on = q.carry = false;
-        S.cool = 18;
-        S.rep = std::max(0.f, S.rep - C.repBustCarrying);
-        gDash.say("LOAD LOST", fmt("%s  ·  rep -%d", C.loadLost, (int)C.repBustCarrying), 0xff5a4a, 4.5f);
-      } else if (q.on) {
-        q.on = q.carry = false;
-        S.cool = 12;
-        S.rep = std::max(0.f, S.rep - C.repBust);
-      }
+      const char *how = e.type == EV_BUSTED ? "BUSTED" : "WIPED OUT";
+      if (q.on && q.carry)
+        careerLose("LOAD LOST", fmt("%s  ·  rep -%d", C.loadLost, (int)C.repBustCarrying), 18, C.repBustCarrying);
+      else if (q.on)
+        careerLose("JOB LOST", fmt("%s. Dispatch gave the job to someone else.", how), 12, C.repBust);
+      else
+        rideDue = true;
     }
   }
 }

@@ -71615,6 +71615,7 @@ struct Missions {
   bool careerRideOk() const;
   void careerProvide();
   void careerDropRide();
+  void careerLose(const char *title, const std::string &line, float cool, float rep);
 #endif
   CastMember act[8];
   Race race;
