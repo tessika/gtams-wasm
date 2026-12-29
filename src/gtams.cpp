@@ -32703,6 +32703,11 @@ static void drawPerson(MB &m, const Skel &s, const Look &L, int lod) {       // 
       m.st = S(L.bagC, M_CLOTH, .9f);
       m.box({-.175f * bk, -.07f, 0}, {.065f, .185f, .135f});
       m.X = mat4();
+    } else if (L.bag == 5) {
+      m.X = frame(sf, nu, sr, ch);
+      m.st = S(L.bagC, M_PLAIN, .55f);
+      m.box({-.33f * bk, -.02f, 0}, {.20f, .21f, .20f});
+      m.X = mat4();
     } else if (L.bag > 1 && L.bag < 4) {
       m.X = mTrans(j[J_HAR]) * mQuat(qbasis(norm(flat(hf)), {0, 1, 0}));
       m.st = S(L.bagC, M_PLAIN, .6f);
@@ -33258,6 +33263,21 @@ static void drawPerson(MB &m, const Skel &s, const Look &L, int lod) {       // 
       strap({P3(o * .080f, .02f, -.115f * dp), P3(o * .092f, .106f, -.07f * dp), P3(o * .098f, .120f * lerp(1, bk, .3f), .015f),
              P3(o * .104f, .065f, .098f * dp), P3(o * .118f, -.02f, .128f * dp), P3(o * .150f, -.11f, .085f * dp), P3(o * .172f * bk, -.17f, .0f)},
             L.bagC * .8f, .021f);
+  }
+  if (L.bag == 5) {  // a courier's thermal cube: a big box riding high on the back, a lid seam and a reflective band
+    m.X = frame(sf, nu, sr, ch);
+    const float b = -.110f * dp - .215f;
+    m.st = S(L.bagC, M_PLAIN, .55f);
+    m.box({b, -.03f, 0}, {.20f, .21f, .20f});
+    m.st = S(L.bagC * .72f, M_PLAIN, .6f);
+    m.box({b, .185f, 0}, {.205f, .012f, .205f});  // the lid seam
+    m.st = S(0xd9dde2, M_METAL, .35f, 0, .6f);
+    m.box({b - .202f, -.07f, 0}, {.004f, .022f, .17f});  // reflective band on the back face
+    m.X = mat4();
+    for (float o : {-1.f, 1.f})
+      strap({P3(o * .080f, .02f, -.115f * dp), P3(o * .092f, .106f, -.07f * dp), P3(o * .098f, .120f * lerp(1, bk, .3f), .015f),
+             P3(o * .104f, .065f, .098f * dp), P3(o * .118f, -.02f, .128f * dp), P3(o * .150f, -.11f, .085f * dp), P3(o * .172f * bk, -.17f, .0f)},
+            rgb(0x1d1e22), .021f);
   }
   if (L.bag == 4) {
     vec3 b = pv - hr * (.215f * bk) - up * .02f - hf * .02f;
@@ -34033,6 +34053,10 @@ static Look citizenLook(Rng &r) {
   }
   return l;
 }
+// What the player wears for work: set from the active career (careers.inc, careerOutfit), read
+// by skaterLook, which every drawing of the player goes through (on foot, riding, seated).
+// 0 own clothes, 1 dark driver's suit (taxi), 2 hi-vis courier jacket with the thermal cube bag.
+static int gHeroOutfit = 0;
 static Look skaterLook() {
   Look l;
   l.hero = true;
@@ -34050,6 +34074,31 @@ static Look skaterLook() {
   l.topT = 0;
   l.baggy = 1.55f;
   l.beard = 3;
+  if (gHeroOutfit == 1) {  // taxi: a dark, sharp suit over a white shirt, leather shoes, no hat
+    l.topT = 4;
+    l.top = rgb(0x1b1d22);
+    l.top2 = rgb(0xeceae4);
+    l.pants = rgb(0x17181c);
+    l.shoe = rgb(0x0e0e10);
+    l.sole = rgb(0x1a1a1c);
+    l.shoeT = 1;
+    l.trim = rgb(0x2a2c33);
+    l.hatT = 0;
+    l.baggy = 1.f;
+    l.beard = 3;
+  } else if (gHeroOutfit == 2) {  // courier: a high-visibility jacket with reflective bands, the cube bag on his back
+    l.topT = 2;
+    l.top = rgb(0xd6f230);
+    l.top2 = rgb(0x2a2d33);
+    l.trim = rgb(0xd9dde2);
+    l.stripes = true;
+    l.pants = rgb(0x24272d);
+    l.shoe = rgb(0x1d1e22);
+    l.hatT = 0;
+    l.bag = 5;
+    l.bagC = rgb(0xff7a3a);  // FietsFood orange, like the scooter
+    l.baggy = 1.2f;
+  }
   return l;
 }
 // ---- keyframed poses -----------------------------------------------------------
@@ -74064,6 +74113,11 @@ void Missions::step(float dt) {
   restT = std::max(0.f, restT - dt);
   callT = std::max(0.f, callT - dt);
 #if GTAMS
+  // Work clothes follow the career: the roadie in his own, the taxi driver in a dark suit, the courier in hi-vis.
+  if (const int o = GTAMS_CAREERS[career].outfit; o != gHeroOutfit) {
+    gHeroOutfit = o;
+    player.look = skaterLook();
+  }
   careerEvents();  // rep: get-aways, crashes with a fare aboard, being lifted with the load
   // The active career's job loop runs outside the scripted jobs (the roadie career waits for
   // the ROADIE RUN tutorial, done bit 0; the others are open from the start).
