@@ -2,10 +2,12 @@
 (grid flag from dump.cpp: no non-base mass/way/water/bridge within 30 m)."""
 import struct, sys, os
 ref, cur = sys.argv[1:3]
-X0, X1, Z0, Z1 = -560.0, 320.0, -800.0, 360.0
+X0, X1, Z0, Z1 = -880.0, 320.0, -800.0, 720.0  # dump.cpp's fixed grid
 g = open(os.path.join(cur, "grid.bin"), "rb").read(); rec = struct.Struct("9f")
 nxg = int((X1 - X0) / 1.5) + 1
 def pure(x, z):
+    if not (X0 <= x <= X1 and Z0 <= z <= Z1):
+        return False  # outside dump.cpp's grid: a negative index would wrap to the end of the table
     ix = min(max(int(round((x - X0) / 1.5)), 0), nxg - 1); iz = int(round((z - Z0) / 1.5))
     o = (iz * nxg + ix) * rec.size
     return o + rec.size <= len(g) and rec.unpack_from(g, o)[8] > .5

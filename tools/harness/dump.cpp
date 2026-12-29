@@ -25,8 +25,10 @@ int main(int argc, char **argv) {
     }
     return false;
   };
-  for (float z = MAP_Z0; z <= MAP_Z1; z += 1.5f)
-    for (float x = MAP_X0; x <= MAP_X1; x += 1.5f) {
+  // Fixed grid (independent of MAP_*, so trees with different bounds compare point for point).
+  const float GX0 = -880, GX1 = 320, GZ0 = -800, GZ1 = 720;
+  for (float z = GZ0; z <= GZ1; z += 1.5f)
+    for (float x = GX0; x <= GX1; x += 1.5f) {
       float v[9] = {x, z, gtamsStreetCorridor(x, z), std::min(gtamsStreetDist(x, z), 30.f), (float)gtamsInsideMass(x, z),
                     (float)gtamsInWaterPoly(x, z) + 2.f * gtamsOnBridge(x, z), (float)gtamsOnTravel(x, z, .28f), gtamsWayWidthAt(x, z, 2), (float)!foreign(x, z)};
       fwrite(v, sizeof v, 1, f);
