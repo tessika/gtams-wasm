@@ -29,6 +29,10 @@ ALLOW = {
     ("R", 9224): "Hotel The Exchange (Damrak 50, base mass GTAMS#10): shop board replaced by the hotel entrance",
     ("H", 9224): "Hotel The Exchange: dedicated hotel entrance (hotelDoor)",
     ("S", 1244): "generic shop on The Exchange's building: a hotel owns its frontage",
+    ("R", 9248): "Manneken Pis, Damrak 41: user-approved exception (2026-12-29)",
+    ("R", 9249): "Maoz, Damrak 40: user-approved exception (2026-12-29)",
+    ("R", 9250): "Henri Willig, Warmoesstraat 56: user-approved exception (2026-12-29)",
+    ("S", 1260): "generic front on Henri Willig's wall (Warmoesstraat 56): the approved board replaces it",
 }
 # Collision fixes are allowed by rule: a front that z-fought another board on the reference
 # (fronts.cpp "collision" lines) may be removed or moved. Every other change in the zone fails.

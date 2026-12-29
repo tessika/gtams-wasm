@@ -778,7 +778,7 @@
    "coverage": 0,
    "status": 0,
    "street": "Warmoesstraat",
-   "corridor": 134.8
+   "corridor": 23.2
   },
   {
    "id": "keesting-goodies-warmoesstraat-55a",
@@ -1918,6 +1918,45 @@
    "sign": "The Stroopist",
    "x": -314.5,
    "z": -98.4,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Warmoesstraat",
+   "corridor": -1.0
+  },
+  {
+   "id": "damrak-manneken-pis-41",
+   "brand": "Manneken Pis",
+   "address": "Damrak 41, 1012 LK Amsterdam",
+   "sign": "Manneken Pis",
+   "x": -287.6,
+   "z": -336.9,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Damrak",
+   "corridor": -1.0
+  },
+  {
+   "id": "damrak-maoz-40",
+   "brand": "Maoz",
+   "address": "Damrak 40, 1012 LK Amsterdam",
+   "sign": "Maoz",
+   "x": -279.8,
+   "z": -338.3,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Damrak",
+   "corridor": -1.0
+  },
+  {
+   "id": "warmoesstraat-henri-willig-56",
+   "brand": "Henri Willig",
+   "address": "Warmoesstraat 56, 1012 JH Amsterdam",
+   "sign": "Henri Willig",
+   "x": -156.2,
+   "z": -290.2,
    "inside": 1,
    "coverage": 0,
    "status": 0,

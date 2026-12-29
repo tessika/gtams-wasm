@@ -164,5 +164,8 @@ static const GtamsRetail GTAMS_RETAIL[] = {
   {"phk-amac", "Amac", "Prins Hendrikkade (near 21), 1012 TL Amsterdam", "Amac", -254.4f, -622.4f, 1, 0, 0},
   {"phk-stromma-47a", "Stromma", "Prins Hendrikkade 47A, 1012 AD Amsterdam", "Stromma", -169.4f, -506.9f, 1, 0, 0},
   {"warmoesstraat-stroopist-143", "The Stroopist", "Warmoesstraat 143, 1012 JK Amsterdam", "The Stroopist", -314.5f, -98.4f, 1, 0, 0},
+  {"damrak-manneken-pis-41", "Manneken Pis", "Damrak 41, 1012 LK Amsterdam", "Manneken Pis", -287.6f, -336.9f, 1, 0, 0},
+  {"damrak-maoz-40", "Maoz", "Damrak 40, 1012 LK Amsterdam", "Maoz", -279.8f, -338.3f, 1, 0, 0},
+  {"warmoesstraat-henri-willig-56", "Henri Willig", "Warmoesstraat 56, 1012 JH Amsterdam", "Henri Willig", -156.2f, -290.2f, 1, 0, 0},
 };
-static const int GTAMS_RETAIL_N = 148;
+static const int GTAMS_RETAIL_N = 151;

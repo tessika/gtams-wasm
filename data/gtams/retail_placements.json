@@ -1949,5 +1949,47 @@
   "street": "Warmoesstraat",
   "keep": true,
   "note": "OSM brand/shop node on the real street (Overpass, 2026-12-29); anchor pinned in front of the street facade, verified DRAWN with tools/harness anchor --at. The wall is a few doors from the real address: the nearer facades are too short, on a side steeg, beside a coffeeshop, or already carry another brand's board."
+ },
+ {
+  "id": "damrak-manneken-pis-41",
+  "brand": "Manneken Pis",
+  "address": "Damrak 41, 1012 LK Amsterdam",
+  "sign": "Manneken Pis",
+  "x": -287.6,
+  "z": -336.9,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Damrak",
+  "keep": true,
+  "note": "OSM node 2721772626. Snaps to the Damrak facade at the Oudebrugsteeg corner (GTAMS#9 e1). Nieuwmarkt-zone exception approved by the user."
+ },
+ {
+  "id": "damrak-maoz-40",
+  "brand": "Maoz",
+  "address": "Damrak 40, 1012 LK Amsterdam",
+  "sign": "Maoz",
+  "x": -279.8,
+  "z": -338.3,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Damrak",
+  "keep": true,
+  "note": "OSM node 3290909258 at (-285.2,-341.0) snapped to the Oudebrugsteeg side wall; anchor moved 5.6 m to the Damrak facade (C03#208 e1)."
+ },
+ {
+  "id": "warmoesstraat-henri-willig-56",
+  "brand": "Henri Willig",
+  "address": "Warmoesstraat 56, 1012 JH Amsterdam",
+  "sign": "Henri Willig",
+  "x": -156.2,
+  "z": -290.2,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Warmoesstraat",
+  "keep": true,
+  "note": "OSM node 4268096195. Nieuwmarkt-zone exception approved by the user."
  }
 ]

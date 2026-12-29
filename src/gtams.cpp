@@ -11876,7 +11876,12 @@ struct Kit {
                                           {'c', "PULL&BEAR", "MODA", 0x111111, 0xffffff, 0xffffff, 1, 1},
                                           {'e', "Amac", "APPLE PREMIUM PARTNER", 0xffffff, 0x111111, 0x9a9a9a, 1, 5},
                                           {'t', "Stromma", "RONDVAART * CANAL CRUISES", 0x0a3a6a, 0xffffff, 0xf5c518, 1, 1},
-                                          {'y', "The Stroopist", "VERSE STROOPWAFELS", 0x3a2418, 0xf5c518, 0xe8c070, 4, 0}};
+                                          {'y', "The Stroopist", "VERSE STROOPWAFELS", 0x3a2418, 0xf5c518, 0xe8c070, 4, 0},
+                                          // Damrak 40/41 and Warmoesstraat 56 (OSM nodes 2721772626, 3290909258,
+                                          // 4268096195). Placed inside the Nieuwmarkt zone with the user's OK.
+                                          {'r', "Manneken Pis", "VLAAMSE FRITES", 0xffd100, 0xc8102e, 0xc8102e, 2, 1},
+                                          {'r', "Maoz", "FALAFEL * VEGETARIAN", 0x1f7a3a, 0xffffff, 0xf5c518, 2, 1},
+                                          {'d', "Henri Willig", "KAAS * CHEESE", 0x1a1a1a, 0xf5c518, 0xe36b12, 3, 0}};
 #if GTAMS
     // One named board per real Amsterdam coffeeshop inside the built map, appended after the
     // generic trade boards so every existing fascia index keeps its meaning. Built once.
