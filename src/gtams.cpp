@@ -30765,6 +30765,8 @@ struct Kit {
 #if GTAMS
 
 #include "gtams/kit.inc"
+#include "gtams/facades.inc"           // Amsterdam centrum house-front asset library (not wired to buildings)
+#include "gtams/facades_showcase.inc"  // dev-only preview of it, off by default (wasm_dev_facade_showcase)
 #include "gtams/c01_kit.inc"
 #include "gtams/c02_kit.inc"
 #include "gtams/c03_kit.inc"
@@ -31189,6 +31191,7 @@ struct World {
           // C-07a: Dam Square plaza life over the skeleton ring C-05 left open.
           k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, true);  // dev only, no-op unless switched on
         }
 #else
         k.gtamsNear(t.x0, t.x1, t.z0, t.z1);
@@ -31207,6 +31210,7 @@ struct World {
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
+        k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, true);
 #endif
         break;
       default:
@@ -31262,6 +31266,7 @@ struct World {
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, false);
         break;
       case TK_WATER:
         k.waterFar();
@@ -80395,6 +80400,26 @@ EMSCRIPTEN_KEEPALIVE void wasm_dev_tp(float x, float z, float yaw) {
   }
   fastTravelTo({x, 0, z}, yaw, "DEV TP");
 }
+#if GTAMS
+// Dev only, never bound to a key: show the facade asset library (src/gtams/facades.inc) as two rows
+// of house fronts west of Centraal; tp(-157, -755, -1.571) to look at them. Off (0) by default, and
+// switching it off restores the ground there. Rebuilds the near and far meshes of the tiles it covers.
+EMSCRIPTEN_KEEPALIVE void wasm_dev_facade_showcase(int on) {
+  if (!WasmApp::ready) return;
+  if (Kit::gtamsFacadeShowcaseOn == (on != 0)) return;
+  Kit::gtamsFacadeShowcaseOn = on != 0;
+  for (auto &t : W.tile) {
+    if (t->kind != TK_GTAMS) continue;
+    if (t->x1 < Kit::GF_SHOW_X0 || t->x0 > Kit::GF_SHOW_X1 || t->z1 < Kit::GF_SHOW_Z0 || t->z0 > Kit::GF_SHOW_Z1) continue;
+    if (t->state == Tile::LIVE) W.drop(*t);  // the streamer rebuilds it next frame
+    Kit k;
+    World::buildFar(*t, k);
+    const Cooked c = cook(k.mesh, 128);
+    t->far.free();
+    if (!c.i.empty()) t->far.commit(c);
+  }
+}
+#endif
 // Dev probe only: describe the scene around the hero — corridor width at the standing point,
 // the nearest building mass, the nearest street way, and the branded retail anchors within 30 m.
 // Returns a packed struct through a caller-allocated float array:
