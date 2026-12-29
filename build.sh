@@ -22,7 +22,15 @@ build_wasm() {
     -sENVIRONMENT=web \
     -sBINARYEN_EXTRA_PASSES=--one-caller-inline-max-function-size=400 \
     -Wno-deprecated-declarations
-  ls -lh "$ROOT/web/gtams.js" "$ROOT/web/gtams.wasm"
+  # Stamp a build id so index.html can cache-bust gtams.js and gtams.wasm with ?v=<id>. Every
+  # rebuild produces a new id, so the browser/CDN/service-worker see brand-new URLs and can never
+  # hand a player a stale bundle — no hard reload required. Hash both artifacts; the wasm is the
+  # big one but the loader glue changes too.
+  local HASH
+  HASH=$(cat "$ROOT/web/gtams.js" "$ROOT/web/gtams.wasm" | shasum -a 256 | cut -c1-12)
+  printf '{"build":"%s"}\n' "$HASH" > "$ROOT/web/version.json"
+  echo "Build id: $HASH -> web/version.json"
+  ls -lh "$ROOT/web/gtams.js" "$ROOT/web/gtams.wasm" "$ROOT/web/version.json"
 }
 
 build_macos() {

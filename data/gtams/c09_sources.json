@@ -1,0 +1,239 @@
+{
+  "unit": "C-09",
+  "part": 8,
+  "origin": {
+    "lat": 52.37273788629033,
+    "lon": 4.900350012096773,
+    "note": "De Waag OSM centroid, unchanged"
+  },
+  "osm_bbox_swne": [
+    52.37072,
+    4.89147,
+    52.37388,
+    4.89411
+  ],
+  "strip": {
+    "x0": -560.0,
+    "x1": -470.0,
+    "z0": -82.0,
+    "z1": 180.0
+  },
+  "seams": {
+    "east": "x = -470 (C-02 west edge; C-02 owns x >= -470)",
+    "north": "z = -82 (C-05 south edge; C-05 owns z <= -82)",
+    "south": "z = 180 (C-08 north edge; C-08 owns z >= 180)",
+    "west": "x = -560 (live MAP_X0)"
+  },
+  "frontage_rule": {
+    "frontage_m": 16.0,
+    "skipped_interior": 2
+  },
+  "seam_continuation_way_ids": [
+    7371229,
+    7371245,
+    7371390,
+    7371712,
+    7371719,
+    92036864,
+    266934400,
+    284321388,
+    323333436,
+    323333437,
+    435827965,
+    1231896008,
+    1231936574
+  ],
+  "osm_way_ids": {
+    "streets_emitted": [
+      7371229,
+      7371245,
+      7371390,
+      7371586,
+      7371649,
+      7371657,
+      7371712,
+      7371717,
+      7371719,
+      8113026,
+      34203253,
+      92036864,
+      92084063,
+      92084071,
+      92084084,
+      92084085,
+      115846294,
+      115849157,
+      167578012,
+      167578013,
+      180117929,
+      266903820,
+      266903821,
+      266903822,
+      266903823,
+      266934400,
+      284321388,
+      311918923,
+      311918924,
+      311918926,
+      311918927,
+      311918930,
+      311918931,
+      311918937,
+      323333436,
+      323333437,
+      331158025,
+      421507216,
+      435827965,
+      606929665,
+      708086320,
+      928014027,
+      928014028,
+      1078013553,
+      1231894486,
+      1231896008,
+      1231936574,
+      1331132163,
+      1331132164,
+      1331132165,
+      1331132168,
+      1331132169,
+      1331132170,
+      1331132171,
+      1563498189,
+      1563498191,
+      1563499307
+    ],
+    "bridges_emitted": [],
+    "waters_emitted": [],
+    "masses_emitted": [
+      168680283,
+      266639555,
+      266903826,
+      266903831,
+      266903838,
+      266903847,
+      266903850,
+      266903863,
+      266903877,
+      266903878,
+      266903894,
+      266903897,
+      266903908,
+      266903930,
+      266903949,
+      266903962,
+      266903972,
+      266903976,
+      266903994,
+      266903998,
+      266904014,
+      266904027,
+      266904038,
+      266904043,
+      266904046,
+      266904057,
+      266904059,
+      266904060,
+      266934444,
+      266934461,
+      356718872,
+      356718890,
+      1043269136,
+      1226427439
+    ]
+  },
+  "skipped": [
+    {
+      "reason": "street-prior",
+      "id": 7371381,
+      "name": "Nieuwendijk"
+    },
+    {
+      "reason": "street-strip",
+      "id": 266934397,
+      "name": "Beurspoortje"
+    },
+    {
+      "reason": "street-prior",
+      "id": 266934399,
+      "name": "Beurspoortje"
+    },
+    {
+      "reason": "street-prior",
+      "id": 266934402,
+      "name": "Nadorststeeg"
+    },
+    {
+      "reason": "street-base",
+      "id": 628496211,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-prior",
+      "id": 928014030,
+      "name": "Dam"
+    },
+    {
+      "reason": "street-strip",
+      "id": 1241141607,
+      "name": ""
+    },
+    {
+      "reason": "street-prior",
+      "id": 1314806595,
+      "name": "Damrak"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1551616554,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1551616555,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1551616556,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1551616557,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1563499306,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266903895,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266903968,
+      "name": ""
+    }
+  ],
+  "clearance_m": {},
+  "corridor_guard": {
+    "module": "tools/gtams_corridor.py",
+    "clearance_m": 0.75,
+    "drop_fraction": 0.55,
+    "min_area": 12.0
+  },
+  "notes": [
+    "West band: the hole between C-05 (north), C-02 (east), C-08 (south) and the live MAP_X0 (west), inside the live map bounds.",
+    "Frontage rule (user 2026-12-29): only street-fronting buildings are baked; block-interior footprints (courtyards, gardens, yards) are skipped so the map stays light. Count logged under frontage_rule.skipped_interior.",
+    "Ways already emitted by base/c01..c06 are not restacked, except seam continuations: a prior way crossing into this strip is re-emitted clipped to this strip only, meeting the prior half exactly at the seam.",
+    "The Rokin keeps the distributor profile so both seam halves at z = 180 carry the same ribbon class.",
+    "Indoor, covered, tunnel and elevated ways stay out of the street graph (sealed-route defect).",
+    "Masses use the corridor guard: footprints are clipped away from public way corridors and dropped when mostly corridor.",
+    "Swallow guard: no street centreline may sit inside a mass.",
+    "Visual references: real Zuid geography \u2014 Rokin shopping artery, Oudezijds Achterburgwal quay, dense steeg network between canal-house blocks (OSM ways listed above)."
+  ]
+}
