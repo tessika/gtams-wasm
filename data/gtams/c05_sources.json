@@ -31,6 +31,7 @@
       7371461,
       34133017,
       266639445,
+      266639446,
       284321388,
       446663697,
       457309602,
@@ -113,11 +114,6 @@
       "reason": "street-strip",
       "id": 180117929,
       "name": "Dam"
-    },
-    {
-      "reason": "street-base",
-      "id": 266639446,
-      "name": "Nieuwendijk"
     },
     {
       "reason": "street-prior",

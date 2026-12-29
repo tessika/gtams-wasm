@@ -69,37 +69,44 @@ static const vec2 C05_WAY_7[] = {
 static const int C05_WAY_7_N = 2;
 
 static const vec2 C05_WAY_8[] = {
-    {-520.774f, -104.011f},
-    {-504.783f, -94.808f},
-    {-489.284f, -82.000f}
+    {-456.060f, -199.452f},
+    {-434.634f, -226.959f},
+    {-431.680f, -230.000f}
 };
 static const int C05_WAY_8_N = 3;
 
 static const vec2 C05_WAY_9[] = {
-    {-551.102f, -170.876f},
-    {-554.610f, -182.115f},
-    {-559.861f, -197.348f}
+    {-520.774f, -104.011f},
+    {-504.783f, -94.808f},
+    {-489.284f, -82.000f}
 };
 static const int C05_WAY_9_N = 3;
 
 static const vec2 C05_WAY_10[] = {
-    {-410.529f, -230.000f},
-    {-380.000f, -212.853f}
+    {-551.102f, -170.876f},
+    {-554.610f, -182.115f},
+    {-559.861f, -197.348f}
 };
-static const int C05_WAY_10_N = 2;
+static const int C05_WAY_10_N = 3;
 
 static const vec2 C05_WAY_11[] = {
-    {-556.619f, -92.338f},
-    {-533.721f, -82.000f}
+    {-410.529f, -230.000f},
+    {-380.000f, -212.853f}
 };
 static const int C05_WAY_11_N = 2;
 
 static const vec2 C05_WAY_12[] = {
+    {-556.619f, -92.338f},
+    {-533.721f, -82.000f}
+};
+static const int C05_WAY_12_N = 2;
+
+static const vec2 C05_WAY_13[] = {
     {-553.535f, -82.000f},
     {-554.221f, -82.223f},
     {-560.000f, -83.622f}
 };
-static const int C05_WAY_12_N = 3;
+static const int C05_WAY_13_N = 3;
 
 static const GtamsWay C05_WAYS[] = {
     {C05_WAY_0, C05_WAY_0_N, 2.30f, 0.00f, 2, "'t Hol"},
@@ -110,13 +117,14 @@ static const GtamsWay C05_WAYS[] = {
     {C05_WAY_5, C05_WAY_5_N, 2.30f, 0.00f, 2, "Blaeustraat"},
     {C05_WAY_6, C05_WAY_6_N, 3.40f, 0.00f, 2, "Mozes en Aäronstraat"},
     {C05_WAY_7, C05_WAY_7_N, 3.40f, 0.00f, 2, "Nieuwendijk"},
-    {C05_WAY_8, C05_WAY_8_N, 2.30f, 0.00f, 2, "Valkensteeg"},
-    {C05_WAY_9, C05_WAY_9_N, 2.30f, 0.00f, 2, "Blaeustraat"},
-    {C05_WAY_10, C05_WAY_10_N, 2.30f, 0.00f, 2, "Beurspassage"},
-    {C05_WAY_11, C05_WAY_11_N, 3.40f, 0.00f, 2, "Dam"},
-    {C05_WAY_12, C05_WAY_12_N, 2.30f, 0.00f, 2, "Dam"},
+    {C05_WAY_8, C05_WAY_8_N, 3.40f, 0.00f, 2, "Nieuwendijk"},
+    {C05_WAY_9, C05_WAY_9_N, 2.30f, 0.00f, 2, "Valkensteeg"},
+    {C05_WAY_10, C05_WAY_10_N, 2.30f, 0.00f, 2, "Blaeustraat"},
+    {C05_WAY_11, C05_WAY_11_N, 2.30f, 0.00f, 2, "Beurspassage"},
+    {C05_WAY_12, C05_WAY_12_N, 3.40f, 0.00f, 2, "Dam"},
+    {C05_WAY_13, C05_WAY_13_N, 2.30f, 0.00f, 2, "Dam"},
 };
-static const int C05_WAYS_N = 13;
+static const int C05_WAYS_N = 14;
 
 static const GtamsWater C05_WATERS[] = {
     {nullptr, 0, nullptr, 0},
@@ -1402,14 +1410,12 @@ static const vec2 C05_MASS_28[] = {
     {-459.132f, -199.275f},
     {-459.129f, -199.280f},
     {-458.098f, -200.812f},
-    {-458.092f, -200.819f},
-    {-458.084f, -200.814f},
-    {-456.060f, -199.452f}
+    {-458.092f, -200.820f},
+    {-458.091f, -200.820f}
 };
-static const int C05_MASS_28_N = 53;
+static const int C05_MASS_28_N = 52;
 
 static const int C05_MASS_28_TRI[][3] = {
-    {0, 51, 52},
     {0, 50, 51},
     {0, 49, 50},
     {0, 48, 49},
@@ -1461,7 +1467,7 @@ static const int C05_MASS_28_TRI[][3] = {
     {0, 2, 4},
     {2, 0, 1}
 };
-static const int C05_MASS_28_TRI_N = 51;
+static const int C05_MASS_28_TRI_N = 50;
 
 static const vec2 C05_MASS_29[] = {
     {-548.984f, -231.109f},

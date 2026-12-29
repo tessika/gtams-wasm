@@ -37,6 +37,7 @@ OUT = os.path.join(ROOT, "src", "gtams", "c03_data.inc")
 CACHE = os.path.join(ROOT, "data", "gtams", "c03_osm.json")
 SOURCES = os.path.join(ROOT, "data", "gtams", "c03_sources.json")
 BASE_OSM = os.path.join(ROOT, "data", "gtams", "base_osm.json")
+BASE_SOURCES = os.path.join(ROOT, "data", "gtams", "base_sources.json")
 C01_SOURCES = os.path.join(ROOT, "data", "gtams", "c01_sources.json")
 C02_SOURCES = os.path.join(ROOT, "data", "gtams", "c02_sources.json")
 A01 = SourceFileLoader("bake_gtams_a01", os.path.join(ROOT, "tools", "bake_gtams_a01.py")).load_module()
@@ -409,7 +410,10 @@ def load_id_set(path: str, key: str | None = None) -> set[int]:
 
 def main() -> None:
     osm = fetch_osm()
-    base_ids = load_id_set(BASE_OSM)
+    # Base OWNS only what it emitted (base_sources.json), not everything in its fetched extract.
+    # The old rule (every id in base_osm.json) dropped real buildings nobody drew: two holes in the
+    # Damrak west facade line. Fall back to the extract only if base has never written its sources.
+    base_ids = load_id_set(BASE_SOURCES, "sources") if os.path.exists(BASE_SOURCES) else load_id_set(BASE_OSM)
     prior_ids = load_id_set(C01_SOURCES, "sources") | load_id_set(C02_SOURCES, "sources")
     c01_streets = set()
     c01_masses = set()

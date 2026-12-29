@@ -16,6 +16,7 @@ from importlib.machinery import SourceFileLoader
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "src", "gtams", "base_data.inc")
+SOURCES = os.path.join(ROOT, "data", "gtams", "base_sources.json")
 CACHE = os.path.join(ROOT, "data", "gtams", "base_osm.json")
 A01 = SourceFileLoader("bake_gtams_a01", os.path.join(ROOT, "tools", "bake_gtams_a01.py")).load_module()
 
@@ -223,6 +224,7 @@ def main() -> None:
     masses = []
     skip_water = {74083121, 74080814}  # already drawn by A-01
 
+    street_ids = []  # emitted street ids, for base_sources.json
     for el in osm["elements"]:
         if el.get("type") != "way":
             continue
@@ -243,6 +245,7 @@ def main() -> None:
                 continue
             # Centreline first, so the later street-block test does not treat a sidewalk as the road.
             centres.append(pts)
+            street_ids.append(el["id"])
             ways.extend(profile(pts, tags))
             continue
         if tags.get("natural") == "water" or tags.get("water") or tags.get("waterway") == "canal":
@@ -323,8 +326,17 @@ def main() -> None:
 
         f.write("struct GtamsWay { const vec2 *p; int n; float width; float offset; int kind; const char *name; };\n")
         f.write("struct GtamsBridge { const vec2 *p; int n; float width; float clear; };\n")
+        # These lines were once hand-added to the generated file; they live here now so a re-bake
+        # keeps them (a re-bake used to delete them and break the build).
+        f.write("// Rails off: the Stationsplein bridge at Centraal reads open in every photo — one broad\n")
+        f.write("// stone deck, no metal. Baked bridges in this box skip their rail cylinders.\n")
+        f.write("static inline bool gtamsRailFreeBridge(float cx, float cz) {\n")
+        f.write("  return cx > -140.f && cx < 40.f && cz > -600.f && cz < -500.f;\n")
+        f.write("}\n")
         f.write("struct GtamsWater { const vec2 *p; int n; const int (*tri)[3]; int tn; };\n")
-        f.write("struct GtamsMass { const vec2 *p; int n; const int (*tri)[3]; int tn; float h, cx, cz; int seed; };\n\n")
+        f.write("// stage: how far a block has been taken. 0 skeleton shell, 1 street-dressed, 2 shops/fronts, 3 landmark/custom.\n")
+        f.write("// Strips baked before this field defaults to 0 via designated initialisers in the newer bakers.\n")
+        f.write("struct GtamsMass { const vec2 *p; int n; const int (*tri)[3]; int tn; float h, cx, cz; int seed; int stage = 0; };\n\n")
 
         for i, w in enumerate(ways):
             f.write(fmt_pts(f"GTAMS_WAY_{i}", w["pts"]) + "\n")
@@ -365,6 +377,26 @@ def main() -> None:
         f.write("};\n")
         f.write(f"static const int GTAMS_MASSES_N = {len(masses)};\n")
 
+    # What base ACTUALLY emitted (after every guard), so the strip bakers can tell "base drew this"
+    # from "base merely fetched it". Treating the whole fetched extract as claimed dropped real
+    # buildings everyone assumed someone else had drawn: the Damrak west facade had two holes.
+    with open(SOURCES, "w") as f:
+        json.dump(
+            {
+                "unit": "base",
+                "box": list(MAP),
+                "osm_way_ids": {
+                    "masses_emitted": sorted({m["id"] for m in masses}),
+                    "streets_emitted": sorted(set(street_ids)),
+                    "waters_emitted": sorted({w["id"] for w in waters}),
+                    "bridges_emitted": sorted({b["id"] for b in bridges}),
+                },
+            },
+            f,
+            indent=1,
+        )
+        f.write("\n")
+    print(f"wrote {SOURCES}")
     print(f"wrote {OUT}")
     print(f"ways {len(ways)} bridges {len(bridges)} waters {len(waters)} masses {len(masses)}")
     for b in bridges:

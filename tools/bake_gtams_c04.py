@@ -42,6 +42,7 @@ OUT = os.path.join(ROOT, "src", "gtams", "c04_data.inc")
 CACHE = os.path.join(ROOT, "data", "gtams", "c04_osm.json")
 SOURCES = os.path.join(ROOT, "data", "gtams", "c04_sources.json")
 BASE_OSM = os.path.join(ROOT, "data", "gtams", "base_osm.json")
+BASE_SOURCES = os.path.join(ROOT, "data", "gtams", "base_sources.json")
 C01_SOURCES = os.path.join(ROOT, "data", "gtams", "c01_sources.json")
 C02_SOURCES = os.path.join(ROOT, "data", "gtams", "c02_sources.json")
 C03_SOURCES = os.path.join(ROOT, "data", "gtams", "c03_sources.json")
@@ -319,6 +320,13 @@ def load_emitted_ids(*paths) -> set[int]:
 
 
 def load_base_ids() -> set[int]:
+    # Base owns only what it emitted (base_sources.json), not its whole fetched extract: treating
+    # the extract as claimed dropped real buildings nobody drew (the Damrak facade holes).
+    if os.path.exists(BASE_SOURCES):
+        ids: set[int] = set()
+        for group in (json.load(open(BASE_SOURCES)).get("osm_way_ids") or {}).values():
+            ids.update(group)
+        return ids
     if not os.path.exists(BASE_OSM):
         return set()
     data = json.load(open(BASE_OSM))

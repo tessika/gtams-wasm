@@ -30,6 +30,7 @@
       7371163,
       7371405,
       7371567,
+      7371579,
       7371590,
       7371591,
       7371595,
@@ -56,6 +57,7 @@
       44197638,
       54732326,
       54732332,
+      54732333,
       74083992,
       115721652,
       119297383,
@@ -116,6 +118,7 @@
       682105409,
       682105412,
       682105414,
+      730294395,
       730313404,
       730316727,
       730316728,
@@ -221,6 +224,7 @@
       1141524248,
       1141524249,
       1146028047,
+      1159727354,
       1178316560,
       1184498888,
       1219660935,
@@ -413,32 +417,49 @@
       266621528,
       266621536,
       266639451,
+      266639506,
       266639511,
+      266639516,
       266639521,
       266639568,
       266648398,
+      266648400,
       266648402,
+      266648404,
       266648405,
+      266648407,
       266648409,
+      266648412,
       266648414,
+      266648416,
       266648418,
       266648422,
       266648424,
+      266648428,
       266648430,
       266648432,
       266648434,
       266648437,
       266648439,
       266648445,
+      266648448,
+      266648450,
       266648454,
       266648456,
       266648457,
+      266648459,
+      266648462,
+      266648463,
       266648467,
       266648470,
       266648475,
       266648477,
       266648484,
+      266648492,
+      266648494,
+      266648496,
       266648499,
+      266648501,
       266648503,
       266648505,
       266648511,
@@ -447,31 +468,40 @@
       266648522,
       266648525,
       266648527,
+      266648532,
       266648534,
+      266648536,
       266648538,
       266648541,
+      266648544,
       266648548,
       266648551,
       266648554,
       266648559,
+      266648562,
       266648565,
       266648571,
       266648574,
+      266648576,
       266648579,
       266648581,
       266648583,
       266648586,
       266648595,
       266648599,
+      266648602,
       266648603,
       266648604,
+      266648612,
       266648615,
       266648623,
       266648628,
       266648632,
       266648637,
       266648651,
+      266648656,
       266648660,
+      266648662,
       266648669,
       266648674,
       266648680,
@@ -485,10 +515,13 @@
       266648731,
       266648737,
       266648739,
+      266648741,
       266648744,
       266648746,
       266648748,
+      266648755,
       266648760,
+      266648761,
       266648762,
       266648764,
       266648766,
@@ -498,36 +531,47 @@
       266648777,
       266648781,
       266648782,
+      266648784,
       266648786,
       266648788,
       266648790,
       266648792,
+      266648794,
+      266648799,
       266648803,
       266648805,
       266648806,
       266648810,
       266648816,
+      266648819,
+      266648822,
+      266648824,
       266648827,
       266648829,
       266648834,
+      266648835,
       266648838,
       266648839,
       266648841,
       266648849,
       266648851,
+      266648853,
       266648856,
       266648858,
       266648861,
+      266648863,
       266648866,
       266648870,
       266648875,
       266648878,
       266648879,
+      266648880,
       266648883,
       266648885,
       266648887,
       266648888,
       266648890,
+      266648892,
       266648894,
       266648896,
       266648897,
@@ -536,57 +580,110 @@
       266648904,
       266648909,
       266648914,
+      266648915,
       266648917,
+      266648920,
       266648922,
       266648923,
       266648924,
       266648927,
+      266648929,
       266648933,
+      266648935,
       266648940,
       266648941,
       266648942,
       266648945,
+      266648947,
       266648951,
       266648954,
+      266648955,
+      266648957,
       266648958,
       266648959,
       266648960,
       266648962,
+      266648964,
       266648966,
+      266941003,
       266941041,
+      266941104,
+      266941114,
+      266941143,
+      266944014,
+      266944015,
+      266944023,
+      266944024,
       266944026,
       266944027,
       266944030,
+      266944031,
       266944032,
       266944033,
       266944034,
       266944035,
+      266944036,
       266944037,
+      266944038,
+      266944042,
+      266944043,
+      266944044,
+      266944048,
       266944049,
       266944050,
+      266944052,
       266944054,
+      266944056,
       266944057,
       266944058,
       266944059,
+      266944061,
       266944062,
+      266944065,
       266944068,
       266944069,
+      266944071,
       266944072,
+      266944073,
+      266944074,
       266944075,
       266944076,
+      266944077,
+      266944078,
       266944079,
       266944080,
+      266944083,
+      266944084,
       266944085,
+      266944087,
+      266944088,
       266944091,
+      266944092,
       266944093,
+      266944099,
+      266944101,
       266944103,
       266944104,
+      266944106,
       266944110,
       266944111,
+      266944112,
+      266944113,
+      266944825,
+      266944864,
+      319393353,
       750286581,
+      976355982,
+      976355984,
       976926010,
       1314159624,
-      1314159711
+      1314159711,
+      1443227027,
+      1443227029,
+      1443227031,
+      1443227039,
+      1443227040,
+      1443227041
     ]
   },
   "skipped": [
@@ -689,11 +786,6 @@
       "reason": "street-skip",
       "id": 7371381,
       "name": "Nieuwendijk"
-    },
-    {
-      "reason": "street-base",
-      "id": 7371579,
-      "name": "Kolksteeg"
     },
     {
       "reason": "street-base",
@@ -804,11 +896,6 @@
       "reason": "street-base",
       "id": 54732325,
       "name": "Mandenmakerssteeg"
-    },
-    {
-      "reason": "street-base",
-      "id": 54732333,
-      "name": "Onze Lieve Vrouwesteeg"
     },
     {
       "reason": "water-prior",
@@ -1621,11 +1708,6 @@
       "name": ""
     },
     {
-      "reason": "street-base",
-      "id": 730294395,
-      "name": "Damrak"
-    },
-    {
       "reason": "street-skip",
       "id": 730297871,
       "name": "Dam"
@@ -1874,11 +1956,6 @@
       "reason": "street-indoor",
       "id": 1141524242,
       "name": ""
-    },
-    {
-      "reason": "street-base",
-      "id": 1159727354,
-      "name": "Wijngaardsstraatje"
     },
     {
       "reason": "street-base",
@@ -2132,122 +2209,7 @@
     },
     {
       "reason": "building-prior",
-      "id": 266639506,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266639516,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648400,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648404,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648407,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648412,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648416,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648428,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648448,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648450,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648459,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648462,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648463,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648492,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648494,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648496,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648501,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648532,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648536,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648544,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648562,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
       "id": 266648569,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648576,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648602,
       "name": ""
     },
     {
@@ -2257,72 +2219,12 @@
     },
     {
       "reason": "building-prior",
-      "id": 266648612,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
       "id": 266648648,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648656,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648662,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648741,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648755,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648761,
       "name": ""
     },
     {
       "reason": "building-square",
       "id": 266648771,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648784,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648794,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648799,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648819,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648822,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648824,
       "name": ""
     },
     {
@@ -2332,32 +2234,7 @@
     },
     {
       "reason": "building-prior",
-      "id": 266648835,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648853,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648863,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
       "id": 266648868,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648880,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648892,
       "name": ""
     },
     {
@@ -2366,49 +2243,9 @@
       "name": ""
     },
     {
-      "reason": "building-prior",
-      "id": 266648915,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648920,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648929,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648935,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648947,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648955,
-      "name": ""
-    },
-    {
       "reason": "building-corridor-thin",
       "id": 266648956,
       "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648957,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266648964,
-      "name": "Hotel The Exchange"
     },
     {
       "reason": "building-prior",
@@ -2577,11 +2414,6 @@
     },
     {
       "reason": "building-prior",
-      "id": 266941003,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
       "id": 266941005,
       "name": ""
     },
@@ -2722,11 +2554,6 @@
     },
     {
       "reason": "building-prior",
-      "id": 266941104,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
       "id": 266941106,
       "name": ""
     },
@@ -2738,11 +2565,6 @@
     {
       "reason": "building-prior",
       "id": 266941112,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266941114,
       "name": ""
     },
     {
@@ -2798,11 +2620,6 @@
     {
       "reason": "building-prior",
       "id": 266941142,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266941143,
       "name": ""
     },
     {
@@ -2891,163 +2708,8 @@
       "name": ""
     },
     {
-      "reason": "building-prior",
-      "id": 266944014,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944015,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944023,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944024,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944031,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944036,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944038,
-      "name": ""
-    },
-    {
       "reason": "building-corridor-dropped",
       "id": 266944041,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944042,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944043,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944044,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944048,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944052,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944056,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944061,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944065,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944071,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944073,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944074,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944077,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944078,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944083,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944084,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944087,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944088,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944092,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944099,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944101,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944106,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944112,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944113,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944825,
       "name": ""
     },
     {
@@ -3144,11 +2806,6 @@
       "reason": "building-prior",
       "id": 266944863,
       "name": "Hofje van Wijs"
-    },
-    {
-      "reason": "building-prior",
-      "id": 266944864,
-      "name": ""
     },
     {
       "reason": "building-prior",
@@ -3286,11 +2943,6 @@
       "name": "transportation"
     },
     {
-      "reason": "building-prior",
-      "id": 319393353,
-      "name": ""
-    },
-    {
       "reason": "building-kind",
       "id": 752738608,
       "name": "roof"
@@ -3299,16 +2951,6 @@
       "reason": "building-kind",
       "id": 752738609,
       "name": "roof"
-    },
-    {
-      "reason": "building-prior",
-      "id": 976355982,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 976355984,
-      "name": ""
     },
     {
       "reason": "building-kind",
@@ -3327,27 +2969,12 @@
     },
     {
       "reason": "building-prior",
-      "id": 1443227027,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
       "id": 1443227028,
       "name": ""
     },
     {
       "reason": "building-prior",
-      "id": 1443227029,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
       "id": 1443227030,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 1443227031,
       "name": ""
     },
     {
@@ -3383,21 +3010,6 @@
     {
       "reason": "building-prior",
       "id": 1443227038,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 1443227039,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 1443227040,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 1443227041,
       "name": ""
     },
     {

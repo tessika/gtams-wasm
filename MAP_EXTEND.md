@@ -345,6 +345,12 @@ Rules that keep history elegant:
   ways (road, tram, service, footways). Baked separately they overlap with different arches:
   false floors, and rails and side walls through the middle. Bakers call
   `tools/gtams_bridges.merge_parallel_decks()`, which turns each group into one flat deck.
+- **Treating a neighbour's fetched extract as its claim.** C03/C04/C05 skipped every id in
+  `base_osm.json`, but base only emits buildings whose centroid lies in its box. Real buildings in
+  between were drawn by nobody: two holes (~56 m and ~47 m) in the Damrak west facade, 93
+  buildings and three street segments missing in all. Ownership is what a unit **emitted**:
+  read `data/gtams/<unit>_sources.json` (`osm_way_ids`). Base writes `base_sources.json` now.
+  Never infer ownership from another unit's OSM cache.
 - **Mixing `&&` and `||`** in per-unit scan chains (`gtamsCamOpen`): "all clear" chains are
   all `&&`, "inside any" chains are all `||`.
 - **Hotels as shop boards.** Hotels use the hotel entrance (`hotelDoor`, `inns()` from
