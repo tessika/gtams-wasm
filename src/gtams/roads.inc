@@ -229,6 +229,50 @@ static void gtamsBuildRoads(RoadMap &m) {
     const std::vector<float> back = oneWay ? std::vector<float>{} : std::vector<float>{gtamsNarrowQuay(w) ? -open : lane};
     m.addRoad(w.name && w.name[0] ? w.name : "STREET", RK_STREET, line, w.width * .5f, fwd, back, w.kind == 3 ? 8.f : 6.f, a, b);
   }
+  for (int i = 0; i < C04_WAYS_N; i++) {
+    const GtamsWay &w = C04_WAYS[i];
+    if (!gtamsCarriage(w.kind) || w.n < 2) continue;
+    std::vector<vec3> line;
+    line.reserve(w.n);
+    for (int k = 0; k < w.n; k++) line.push_back({w.p[k].x, 0, w.p[k].y});
+    float span = 0;
+    for (int k = 0; k + 1 < w.n; k++) span += len(line[k + 1] - line[k]);
+    if (span < 8.f) continue;
+    const int a = nodeAt(line.front());
+    const int b = nodeAt(line.back());
+    if (a == b) continue;
+    // The corridor is measured along the whole way, not once at its midpoint: a quay can be wide at
+    // the middle and pinched at either end, and a single sample there signed the whole street as
+    // two-way and put two cars face to face in the pinch. The narrowest stretch decides.
+    float corW = 9.f;
+    {
+      corW = 1e9f;
+      for (size_t q = 0; q + 1 < line.size(); q++) {
+        vec3 d = line[q + 1] - line[q];
+        float L = len(d);
+        if (L < 1e-2f) continue;
+        d = d * (1.f / L);
+        for (float u = .2f; u < 1.f; u += .2f) {
+          vec3 s = line[q] + d * (L * u);
+          corW = std::min(corW, gtamsCorridor(s.x, s.z, -d.z, d.x));
+        }
+      }
+      if (!(corW < 1e8f)) corW = 9.f;
+    }
+    const float half = std::max(1.2f, corW * .5f - 1.05f);  // 1.05 m: half a car body plus the kerb gap
+    const float lane = std::min(w.width < 5.4f ? 1.15f : 1.65f, half);
+    const float open = gtamsNarrowQuay(w) ? std::min(gtamsOpenLane(w), half) : lane;
+    // A canal street or a steeg is one way, and the test is not the raw width but whether moving
+    // traffic can still get past: a kerb row of parked cars eats roughly 2.2 m of the corridor, and
+    // two cars meeting need both lanes clear. Measure the lane left beside the parked row and make
+    // the street one-way when it cannot carry two directions. This is how the real quays are signed,
+    // and it is what stops two vehicles facing each other with nowhere to pass.
+    const float parked = gtamsParkableQuay(w) && gtamsKerbRowFits(corW, gtamsQuayCarHalf(w.width)) ? 2.2f : 0.f;
+    const bool oneWay = corW - parked < 6.5f;
+    const std::vector<float> fwd = {oneWay ? 0.f : open};
+    const std::vector<float> back = oneWay ? std::vector<float>{} : std::vector<float>{gtamsNarrowQuay(w) ? -open : lane};
+    m.addRoad(w.name && w.name[0] ? w.name : "STREET", RK_STREET, line, w.width * .5f, fwd, back, w.kind == 3 ? 8.f : 6.f, a, b);
+  }
   // Leftover Manhattan lookups still index this table. Point every slot at a real node.
   const int nS = m.node.empty() ? m.addNode({0, 0, 28}, 2, 2, false) : 0;
   for (auto &g : m.grid)
