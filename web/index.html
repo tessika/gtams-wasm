@@ -1313,19 +1313,40 @@
         var p = function (n) { return (n < 10 ? '0' : '') + n; };
         return ' · ' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
       }
+      function offerUpdate(build) {
+        if (document.getElementById('update-offer')) return;
+        var bar = document.createElement('div');
+        bar.id = 'update-offer';
+        bar.setAttribute('role', 'status');
+        bar.style.cssText = 'position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;' +
+          'background:rgba(16,18,22,.92);color:#f4f0e4;font:600 14px/1.3 system-ui,sans-serif;padding:10px 14px;' +
+          'border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.4);display:flex;gap:12px;align-items:center';
+        bar.innerHTML = '<span>A new version of the game is ready.</span>';
+        var go = document.createElement('button');
+        go.textContent = 'Reload now';
+        go.style.cssText = 'background:#f5c518;color:#111;border:0;border-radius:7px;padding:6px 12px;font:700 13px system-ui;cursor:pointer';
+        go.onclick = function () {
+          sessionStorage.setItem(UPDATE_KEY, build);
+          window.location.reload();
+        };
+        var later = document.createElement('button');
+        later.textContent = 'Later';
+        later.style.cssText = 'background:transparent;color:#f4f0e4;border:1px solid #666;border-radius:7px;padding:5px 10px;font:600 13px system-ui;cursor:pointer';
+        later.onclick = function () { bar.remove(); };
+        bar.appendChild(go);
+        bar.appendChild(later);
+        document.body.appendChild(bar);
+      }
       function checkForUpdate() {
         if (!runningBuild) return;
         fetch('version.json', { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (v) {
             if (!v || !v.build || v.build === runningBuild) return;
-            setBadge('build ' + runningBuild + ' → updating…', true);
-            // Reload at most once per new build id, and never while the page is hidden: the
-            // visibility handler below retries once the player comes back.
-            if (sessionStorage.getItem(UPDATE_KEY) === v.build) return;
-            if (document.hidden) return;
-            sessionStorage.setItem(UPDATE_KEY, v.build);
-            window.location.reload();
+            // A newer build is out. Never reload under the player: offer it, and reload only when
+            // they choose to (the game saves on its own; the banner says so).
+            setBadge('build ' + runningBuild + ' → ' + v.build + ' available', true);
+            offerUpdate(v.build);
           })
           .catch(function () {});
       }
