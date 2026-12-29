@@ -4986,6 +4986,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/a02_data.inc"
 #include "gtams/a03_data.inc"
 #include "gtams/dam_data.inc"  // C-07a: the Dam Square ring, hand-authored because GTAMS_SQUARE is Nieuwmarkt
+#include "gtams/beurs_data.inc"  // Beursplein outline and furniture, baked from OSM (tools/bake_gtams_beursplein.py)
 #include "gtams/query.inc"
 static inline bool inRiver(float x, float z = 0) { return gtamsInWater(x, z); }
 #else
@@ -31177,6 +31178,7 @@ struct World {
           k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
           // C-07a: Dam Square plaza life over the skeleton ring C-05 left open.
           k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
         }
 #else
         k.gtamsNear(t.x0, t.x1, t.z0, t.z1);
@@ -31192,6 +31194,7 @@ struct World {
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
 #endif
         break;
       default:
@@ -31244,6 +31247,7 @@ struct World {
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, false);
         break;
       case TK_WATER:
         k.waterFar();

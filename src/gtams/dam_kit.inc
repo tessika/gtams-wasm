@@ -175,4 +175,109 @@ void gtamsDamLife(float x0, float x1, float z0, float z1, bool fine) {
     if (!stand(c, .95f)) continue;
     prop(PR_NEWSSTAND, {c.x, .04f, c.y}, i ? 2.2f : .7f);
   }
+}// ---- Beursplein: the square between Damrak and the Beurs van Berlage ----
+// Outline and every furniture position come from OSM (tools/bake_gtams_beursplein.py ->
+// beurs_data.inc): 13 trees in grates, 4 benches, 9 lamps, 2 stone fountains, a bin and Arturo
+// Di Modica's bronze "Aanvallende stier" (Charging Bull, 2012). Brick herringbone paving, as in
+// street-level photos of the square.
+static bool gtamsBeursOwned(vec2 p, float x0, float x1, float z0, float z1) {
+  return p.x >= x0 && p.x < x1 && p.y >= z0 && p.y < z1;
+}
+// A small round stone fountain: low basin, water, a stepped stone column with a bowl on top.
+void gtamsPleinFountain(vec2 c, bool solidOn) {
+  MB m = mb();
+  const vec3 o{c.x, .03f, c.y};
+  m.st = S(0xb8ae9c, M_STONE, .75f, 0, 1);
+  lathe(m, o, {0, 1, 0}, {{1.75f, 0}, {1.75f, .42f}, {1.82f, .46f}, {1.55f, .46f}, {1.55f, .12f}}, 28);
+  m.st = S(0x3a7a8a, M_WATER, .06f);
+  m.cyl(o, o + vec3{0, .34f, 0}, 1.55f, 1.55f, 28);
+  m.st = S(0xa89e8c, M_STONE, .7f, 0, 1);
+  lathe(m, o, {0, 1, 0}, {{.42f, 0}, {.42f, .3f}, {.3f, .38f}, {.24f, 1.25f}, {.62f, 1.38f}, {.62f, 1.48f}, {.08f, 1.5f}}, 18);
+  if (solidOn) solid(SOL_CYL, {c.x, 0, c.y}, {1.8f, 0, 1.8f}, 0, 0, .46f, .46f, SF_BRICK);
+}
+// The Charging Bull, low-poly bronze on a low stone plinth: head down, horns forward. yaw: the way it charges.
+void gtamsChargingBull(vec2 c, float yaw, bool solidOn) {
+  MB m = mb();
+  m.X = mAt({c.x, 0, c.y}, yaw);  // local +x is the direction of the charge
+  m.st = S(0x9a9488, M_STONE, .7f);
+  m.box({0, .12f, 0}, {1.9f, .12f, .85f});
+  m.st = S(0x6a4a2a, M_METAL, .35f, 0, .85f);  // bronze
+  m.ball({-.15f, 1.05f, 0}, {1.25f, .55f, .52f}, 14, 8);  // barrel of the body
+  m.ball({.55f, 1.2f, 0}, {.6f, .62f, .55f}, 12, 8);      // shoulder hump, the charge's weight forward
+  m.ball({1.25f, .82f, 0}, {.42f, .32f, .3f}, 10, 6);     // lowered head
+  m.ball({1.58f, .68f, 0}, {.18f, .16f, .2f}, 8, 5);      // muzzle
+  for (float s : {-1.f, 1.f}) {                          // horns sweep out and forward
+    m.cyl({1.25f, .98f, s * .2f}, {1.45f, 1.12f, s * .55f}, .07f, .05f, 6);
+    m.cyl({1.45f, 1.12f, s * .55f}, {1.75f, 1.18f, s * .5f}, .05f, .015f, 6);
+  }
+  // Legs: front pair braced forward, hind pair pushing back.
+  m.cyl({.75f, .95f, .25f}, {1.05f, .24f, .28f}, .13f, .09f, 8);
+  m.cyl({.75f, .95f, -.25f}, {.95f, .24f, -.3f}, .13f, .09f, 8);
+  m.cyl({-.95f, .9f, .25f}, {-1.4f, .24f, .32f}, .14f, .09f, 8);
+  m.cyl({-.95f, .9f, -.25f}, {-1.25f, .24f, -.3f}, .14f, .09f, 8);
+  m.cyl({-1.35f, 1.25f, 0}, {-1.75f, 1.55f, 0}, .06f, .03f, 6);  // tail whipping up
+  if (solidOn) {
+    const vec3 f = yawDir(yaw), s{-f.z, 0, f.x};
+    const vec3 a = vec3{c.x, 0, c.y} - f * 1.9f - s * .85f, b = vec3{c.x, 0, c.y} + f * 1.9f + s * .85f;
+    solidBox({fminf(a.x, b.x), 0, fminf(a.z, b.z)}, {fmaxf(a.x, b.x), 1.6f, fmaxf(a.z, b.z)}, SF_METAL);
+  }
+}
+// Square cast-iron tree grate, flush with the paving, around a trunk.
+void gtamsTreeGrate(vec2 c) {
+  MB m = mb();
+  m.X = mAt({c.x, .03f, c.y});
+  m.st = S(0x2a2c2e, M_METAL, .55f);
+  for (float s : {-1.f, 1.f}) {
+    m.box({s * .82f, .015f, 0}, {.08f, .015f, .9f});
+    m.box({0, .015f, s * .82f}, {.9f, .015f, .08f});
+  }
+  m.st = S(0x3a2e24, M_PLAIN, .95f);  // soil
+  m.box({0, .008f, 0}, {.74f, .008f, .74f});
+}
+void gtamsBeurspleinLife(float x0, float x1, float z0, float z1, bool fine) {
+  if (x1 <= -393.f || x0 >= -302.f || z1 <= -215.f || z0 >= -123.f) return;
+  if (gtamsHitsTile(BEURSPLEIN, BEURSPLEIN_N, x0, x1, z0, z1))
+    gtamsCap(BEURSPLEIN, BEURSPLEIN_TRI, BEURSPLEIN_TRI_N, .03f, S(0x7d6655, M_PAVER, .86f));
+  // OSM positions, nudged only if they sit on a travel lane (the square's edge street): a few
+  // lamps and a tree stand ~2.5 m off the Beursplein carriageway centreline.
+  auto clear = [](vec2 &c, float margin) { return gtamsAside(&c.x, &c.y, margin); };
+  for (int i = 0; i < BEURSPLEIN_LAMPS_N; i++) {
+    vec2 c = BEURSPLEIN_LAMPS[i];
+    if (!gtamsBeursOwned(c, x0, x1, z0, z1) || !clear(c, .45f)) continue;
+    gtamsLampPost(c, atan2f(BEURSPLEIN_MID.y - c.y, BEURSPLEIN_MID.x - c.x), true);
+  }
+  for (int i = 0; i < BEURSPLEIN_TREES_N; i++) {
+    vec2 c = BEURSPLEIN_TREES[i];
+    if (!gtamsBeursOwned(c, x0, x1, z0, z1) || !clear(c, .9f)) continue;
+    prop(PR_TREE_A + i % 3, {c.x, .04f, c.y}, i * 1.3f);
+    if (fine) gtamsTreeGrate(c);
+  }
+  for (int i = 0; i < BEURSPLEIN_FOUNTAINS_N; i++) {
+    vec2 c = BEURSPLEIN_FOUNTAINS[i];
+    if (gtamsBeursOwned(c, x0, x1, z0, z1)) gtamsPleinFountain(c, fine);
+  }
+  for (int i = 0; i < BEURSPLEIN_BULL_N; i++) {
+    vec2 c = BEURSPLEIN_BULL[i];
+    // It charges across the square toward Damrak, away from the Beurs.
+    if (gtamsBeursOwned(c, x0, x1, z0, z1)) gtamsChargingBull(c, atan2f(BEURSPLEIN_MID.y - c.y, BEURSPLEIN_MID.x - c.x), fine);
+  }
+  if (!fine) return;
+  for (int i = 0; i < BEURSPLEIN_BENCHES_N; i++) {
+    vec2 c = BEURSPLEIN_BENCHES[i];
+    if (!gtamsBeursOwned(c, x0, x1, z0, z1)) continue;
+    // Each bench faces the nearest fountain; the seat faces local -z, so yaw = atan2(fx, -fz).
+    vec2 f = BEURSPLEIN_MID;
+    float bd = 1e9f;
+    for (int k = 0; k < BEURSPLEIN_FOUNTAINS_N; k++)
+      if (len(BEURSPLEIN_FOUNTAINS[k] - c) < bd) {
+        bd = len(BEURSPLEIN_FOUNTAINS[k] - c);
+        f = BEURSPLEIN_FOUNTAINS[k];
+      }
+    vec2 d = norm(f - c);
+    bench(c.x, c.y, atan2f(d.x, -d.y), "Beursplein Bench");
+  }
+  for (int i = 0; i < BEURSPLEIN_BINS_N; i++) {
+    vec2 c = BEURSPLEIN_BINS[i];
+    if (gtamsBeursOwned(c, x0, x1, z0, z1)) gtamsBinColumn(c, i % 4, 0, true);
+  }
 }
