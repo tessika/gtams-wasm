@@ -1,0 +1,450 @@
+{
+  "unit": "C-08",
+  "part": 8,
+  "origin": {
+    "lat": 52.37273788629033,
+    "lon": 4.900350012096773,
+    "note": "De Waag OSM centroid, unchanged"
+  },
+  "osm_bbox_swne": [
+    52.3691,
+    4.89147,
+    52.37152,
+    4.89631
+  ],
+  "strip": {
+    "x0": -560.0,
+    "x1": -320.0,
+    "z0": 180.0,
+    "z1": 360.0
+  },
+  "seams": {
+    "east": "x = -320 (base west edge; base owns x >= -320)",
+    "north": "z = 180 (C-01 / C-02 south edge; they own z <= 180)",
+    "south": "z = 360 (live MAP_Z1)",
+    "west": "x = -560 (live MAP_X0)"
+  },
+  "frontage_rule": {
+    "frontage_m": 16.0,
+    "skipped_interior": 11
+  },
+  "seam_continuation_way_ids": [
+    7371219
+  ],
+  "osm_way_ids": {
+    "streets_emitted": [
+      7371057,
+      7371105,
+      7371106,
+      7371112,
+      7371126,
+      7371219,
+      7371229,
+      7371233,
+      7371245,
+      7371280,
+      7371297,
+      7371327,
+      7371712,
+      34214550,
+      71506903,
+      71506905,
+      88542928,
+      88542929,
+      88542931,
+      88542934,
+      88542935,
+      92084078,
+      158853700,
+      266932371,
+      323333437,
+      366990608,
+      1331132174,
+      1331132176,
+      1331132178,
+      1331132180,
+      1583954435
+    ],
+    "bridges_emitted": [
+      88542928,
+      88542934
+    ],
+    "waters_emitted": [
+      74079325,
+      74079370
+    ],
+    "masses_emitted": [
+      266903839,
+      266903845,
+      266903867,
+      266903887,
+      266904020,
+      266904023,
+      266904036,
+      266904039,
+      266904044,
+      266932374,
+      266932377,
+      266932381,
+      266932382,
+      266932383,
+      266932384,
+      266932387,
+      266932388,
+      266932391,
+      266932395,
+      266932398,
+      266932399,
+      266932401,
+      266932402,
+      266932403,
+      266932405,
+      266932410,
+      266932411,
+      266932417,
+      266932418,
+      266932419,
+      266932420,
+      266932426,
+      266932431,
+      266932433,
+      266932434,
+      266932435,
+      266932437,
+      266932438,
+      266932439,
+      266932440,
+      266932442,
+      266932444,
+      266932447,
+      266932448,
+      266932449,
+      266932450,
+      266932457,
+      266932458,
+      266932459,
+      266932460,
+      266932462,
+      266932463,
+      266932464,
+      266934442,
+      266934452,
+      266934470,
+      266934487
+    ]
+  },
+  "skipped": [
+    {
+      "reason": "street-base",
+      "id": 7371111,
+      "name": "Oudezijds Achterburgwal"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371257,
+      "name": "Oudezijds Voorburgwal"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371258,
+      "name": "Sint Agnietenstraat"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371414,
+      "name": "Oudezijds Achterburgwal"
+    },
+    {
+      "reason": "street-base",
+      "id": 7371704,
+      "name": "Oudezijds Voorburgwal"
+    },
+    {
+      "reason": "street-base",
+      "id": 37704993,
+      "name": "Slijkstraat"
+    },
+    {
+      "reason": "street-base",
+      "id": 38314627,
+      "name": "Rusland"
+    },
+    {
+      "reason": "street-base",
+      "id": 38314628,
+      "name": "Sint Agnietenstraat"
+    },
+    {
+      "reason": "street-strip",
+      "id": 1322134580,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1322134585,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1322134586,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1322134588,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1322134590,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1322134591,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1322134592,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1322134593,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1322134600,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1367652672,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1551616557,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1551616559,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1551616560,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1551616561,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1551616567,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1551616568,
+      "name": ""
+    },
+    {
+      "reason": "bridge-prior",
+      "id": 38314627,
+      "name": "Rusland"
+    },
+    {
+      "reason": "water-prior",
+      "id": 28345098,
+      "name": "Oudezijds Achterburgwal"
+    },
+    {
+      "reason": "water-prior",
+      "id": 74082812,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 57859598,
+      "name": "Vlaams Cultuurhuis de Brakke Grond"
+    },
+    {
+      "reason": "building-prior",
+      "id": 158853695,
+      "name": "Agnietenkapel (UvA)"
+    },
+    {
+      "reason": "building-interior",
+      "id": 266903990,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266922802,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266922808,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266922823,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266922829,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266922832,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266922849,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266932372,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266932380,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266932386,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266932389,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266932392,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266932393,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266932394,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266932397,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266932407,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266932413,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266932416,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266932422,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266932432,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266932443,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266932451,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266932453,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266932454,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266932455,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266932461,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266934511,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1043272665,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 1043272667,
+      "name": ""
+    },
+    {
+      "reason": "building-kind",
+      "id": 1425530079,
+      "name": "roof"
+    }
+  ],
+  "clearance_m": {},
+  "corridor_guard": {
+    "module": "tools/gtams_corridor.py",
+    "clearance_m": 0.75,
+    "drop_fraction": 0.55,
+    "min_area": 12.0
+  },
+  "notes": [
+    "Rokin / Zuid: the south canal ring west of base, south of C-01/C-02, inside the live map bounds.",
+    "Frontage rule (user 2026-12-29): only street-fronting buildings are baked; block-interior footprints (courtyards, gardens, yards) are skipped so the map stays light. Count logged under frontage_rule.skipped_interior.",
+    "Ways already emitted by base/c01..c06 are not restacked, except seam continuations: a prior way crossing into this strip is re-emitted clipped to this strip only, meeting the prior half exactly at the seam.",
+    "The Rokin keeps the distributor profile so both seam halves at z = 180 carry the same ribbon class.",
+    "Indoor, covered, tunnel and elevated ways stay out of the street graph (sealed-route defect).",
+    "Masses use the corridor guard: footprints are clipped away from public way corridors and dropped when mostly corridor.",
+    "Swallow guard: no street centreline may sit inside a mass.",
+    "Visual references: real Zuid geography \u2014 Rokin shopping artery, Oudezijds Achterburgwal quay, dense steeg network between canal-house blocks (OSM ways listed above)."
+  ]
+}

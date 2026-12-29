@@ -82,6 +82,7 @@ static void gtamsChartBuild(Chart &c) {
   for (int i = 0; i < C03_MASSES_N; i++) massOf(C03_MASSES[i]);
   for (int i = 0; i < C05_MASSES_N; i++) massOf(C05_MASSES[i]);
   for (int i = 0; i < C04_MASSES_N; i++) massOf(C04_MASSES[i]);
+  for (int i = 0; i < C08_MASSES_N; i++) massOf(C08_MASSES[i]);
 
   gtamsMapFill(c, GTAMS_SQUARE, GTAMS_SQUARE_N, plaza);
   c.cut({0, 8}, 48);
@@ -127,6 +128,7 @@ static void gtamsChartBuild(Chart &c) {
     for (int i = 0; i < C03_WAYS_N; i++) drawWay(C03_WAYS[i]);
     for (int i = 0; i < C05_WAYS_N; i++) drawWay(C05_WAYS[i]);
     for (int i = 0; i < C04_WAYS_N; i++) drawWay(C04_WAYS[i]);
+    for (int i = 0; i < C08_WAYS_N; i++) drawWay(C08_WAYS[i]);
   }
 
   auto water = [&](const vec2 *p, int n) {
@@ -145,6 +147,8 @@ static void gtamsChartBuild(Chart &c) {
     if (C03_WATERS[i].p && C03_WATERS[i].n >= 3) water(C03_WATERS[i].p, C03_WATERS[i].n);
   for (int i = 0; i < C04_WATERS_N; i++)
     if (C04_WATERS[i].p && C04_WATERS[i].n >= 3) water(C04_WATERS[i].p, C04_WATERS[i].n);
+  for (int i = 0; i < C08_WATERS_N; i++)
+    if (C08_WATERS[i].p && C08_WATERS[i].n >= 3) water(C08_WATERS[i].p, C08_WATERS[i].n);
 
   auto bridgeOf = [&](const GtamsBridge &b) {
     if (b.n < 2 || !b.p) return;
@@ -157,6 +161,7 @@ static void gtamsChartBuild(Chart &c) {
   for (int i = 0; i < C02_BRIDGES_N; i++) bridgeOf(C02_BRIDGES[i]);
   for (int i = 0; i < C03_BRIDGES_N; i++) bridgeOf(C03_BRIDGES[i]);
   for (int i = 0; i < C04_BRIDGES_N; i++) bridgeOf(C04_BRIDGES[i]);
+  for (int i = 0; i < C08_BRIDGES_N; i++) bridgeOf(C08_BRIDGES[i]);
 
   // ---- audit overlay: where the street plan disagrees with itself ----
   // Developer tooling only, gated by wasm_toggle_audit(); never reachable from gameplay.
@@ -192,6 +197,7 @@ static void gtamsChartBuild(Chart &c) {
     scan(C03_WAYS, C03_WAYS_N);
     scan(C05_WAYS, C05_WAYS_N);
     scan(C04_WAYS, C04_WAYS_N);
+    scan(C08_WAYS, C08_WAYS_N);
   }
 }
 
@@ -241,4 +247,5 @@ static void gtamsChartNames(Chart &c, float k) {
   for (int i = 0; i < C03_WAYS_N; i++) nameWay(C03_WAYS[i]);
   for (int i = 0; i < C05_WAYS_N; i++) nameWay(C05_WAYS[i]);
   for (int i = 0; i < C04_WAYS_N; i++) nameWay(C04_WAYS[i]);
+  for (int i = 0; i < C08_WAYS_N; i++) nameWay(C08_WAYS[i]);
 }
