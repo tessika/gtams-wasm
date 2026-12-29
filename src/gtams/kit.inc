@@ -591,6 +591,9 @@
   static bool gtamsCorridorDense(float cx, float cz) {
     return cx >= -560.f && cx < -100.f && cz >= -530.f && cz < 360.f;
   }
+  // fascias() starts with this many generic Dutch trade boards (BRUIN CAFE .. PROEFLOKAAL); every
+  // board after them is a named brand, a coffeeshop or a hotel and is only drawn at its address.
+  static constexpr int GTAMS_GENERIC_FASCIA = 16;
   void gtamsShops(float x0, float x1, float z0, float z1) {
     int fasN = (int)fascias().size();
     // Named coffeeshop boards live past gtamsFasciaBase; random block fronts must never pick one,
@@ -639,8 +642,10 @@
         return;
       }
       MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
-      int fascia = (b.seed + e) % std::min(fasN, 16);
-      if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
+      // Random fronts deal only the generic trade boards (the first GTAMS_GENERIC_FASCIA entries of
+      // fascias()). Named brands belong to their real addresses only: dealing them at random put a
+      // McDonald's or a Gucci on any wall.
+      int fascia = (b.seed + e) % std::min(fasN, GTAMS_GENERIC_FASCIA);
       int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
       if (cf >= 0) fascia = cf;
       shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
@@ -721,8 +726,7 @@
           continue;
         }
         MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
-        int fascia = (b.seed + e) % std::min(fasN, 16);
-        if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
+        int fascia = (b.seed + e) % std::min(fasN, GTAMS_GENERIC_FASCIA);  // generic trades only; see place()
         int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
         if (cf >= 0) fascia = cf;
         shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
