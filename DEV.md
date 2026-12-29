@@ -132,6 +132,8 @@ sound, music, missions). Many reusable pieces are **not** listed there; find the
 - `fountainAt` (round fountain), `bench`, `wTable` (terrace table, chairs, optional umbrella)
 - `facade(o, r, n)` + `shopLite` (storefront joinery), canopies, docks
 - the Amsterdam furniture builders listed under Props above
+- the Amsterdam centrum house-front library `src/gtams/facades.inc` (gables, stoops, cornices,
+  generic stucco / brick-20 / corner variants, wall-to-plot splitter, dev showcase): `ASSETS.md` §10
 
 Recycle before building (standing guidance, §7.6): adapt NYC builders behind `#if GTAMS` guards.
 

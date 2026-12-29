@@ -228,7 +228,130 @@ No assets to source.
 
 ---
 
-## 10. Quick "what can I lift?" cheat-sheet
+## 10. Amsterdam centrum facades (`src/gtams/facades.inc`)
+
+Procedural house fronts for **every street of the historic centre**: shopping streets, stegen,
+squares and quays alike. "Canal house" names the building type, not a location; nothing in the
+library needs water. The library is an asset kit only: no city pass calls it yet. The masses of
+the C-units are still plain extruded blocks until a pass dresses them with `gtamsFacadeWall()`.
+
+### 10.1 Style note (research: Wikimedia Commons "Gables in Amsterdam", "Stepped / Neck / Clock
+gables in Amsterdam", "Canal houses in Amsterdam"; canals-of-amsterdam.org; gable guides)
+
+**Proportions.** Lots are narrow and deep: a house front is 4–8 m wide (a double house on the
+Herengracht 10–12 m), with 2–4 window bays, 3–5 storeys and an attic in the gable. The ground
+floor is taller: either a raised **bel-etage** (stoop of 3–5 hardstone steps with iron railings,
+cellar lights below) or a shop. Upper storeys are about 2.8–3.4 m. Windows are tall and close
+together: often more than half the width of the front is glass. Every gable has a **hoist beam**
+(hijsbalk) at the top, with a hook, over a loading door or attic window.
+
+**Gable types and periods** (approximate; many fronts were rebuilt later, e.g. Keizersgracht 50,
+step gable of 1622 replaced by a bell gable in 1783):
+
+| Gable | Dutch | Period | Look | Where it is common |
+| --- | --- | --- | --- | --- |
+| spout | tuitgevel | c. 1620–1720 | a narrow pointed brick tuit between sloping wooden boards; warehouses, loading doors up the middle | Prinsengracht and Brouwersgracht warehouses, Nieuwmarkt, Jordaan, Uilenburg |
+| step | trapgevel | c. 1580–1665 | stepped brick gable, sandstone bands (speklagen) and treads; Hendrick de Keyser style | Wallen, Zeedijk, Nieuwmarkt, older canal fronts (Herengracht 81, 1590) |
+| neck | halsgevel | c. 1640–1770 | a tall neck between sandstone claw pieces (klauwstukken), pediment on top; introduced by Philip Vingboons | Grachtengordel, Singel, Begijnhof |
+| bell | klokgevel | c. 1660–1790 | bell-curved outline framed in stone, segmental cap; the commonest 18th-c type | Grachtengordel, Jordaan, everywhere |
+| raised cornice | verhoogde lijstgevel | 18th c. | flat cornice with a raised central attic over the hoist door | Grachtengordel, Damrak |
+| flat cornice | lijstgevel | c. 1700–1850 | flat top behind a heavy moulded cornice, often with consoles; Louis XIV/XVI | Herengracht, Keizersgracht, Damrak, Rokin |
+| plain | (zadeldak) | any | a modest pitched gable with wooden barge boards | stegen, Jordaan, back streets |
+
+Generic variants: **19th-century stucco block** (cream render, architraves, pediments over the
+first-floor windows, cornice with consoles, low parapet; Damrak, Rokin, Kalverstraat); **early
+20th-century brick block** (dark brick, wide small-pane windows, darker brick bands, an oriel,
+a brick parapet with a rounded rise, Amsterdam School hint); **narrow corner house** (1–2 bays,
+stone quoins on the corner, a shop or café below).
+
+**Colours** (hex as used in `gtamsCanalStyle`):
+
+| Element | Colours |
+| --- | --- |
+| red-brown brick | `8a3f2c` `7c3a2a` `93503a` `9a5a40` |
+| dark brown brick | `5a3528` `4c2c22` `63402e` |
+| near-black painted brick | `26262a` `1f2224` `2e2a28` |
+| grey-green painted | `5d6a5c` `6b7565` `4f5c55` |
+| cream / white stucco, ochre | `e3dccb` `d8cdb5` `ece6d8` `c9b48a` |
+| sandstone dressing | Bentheimer `d6cbb0`, `e2dccd`; white-painted on dark fronts `efebe2` |
+| window frames | white `f3f0e8` (most), cream `e6dcc0`; early-20th dark green `2d4436` |
+| doors | canal green `1f3a2c`, black `16181a`, oxblood `4a1a18`, navy `1d2b3d`, varnished oak `5c3b22` |
+| shutters | red `8a1f1a` / `7a2a20`, green `2c4a30` / `1f2a22` (Jordaan, warehouses) |
+| hardstone (stoop, plinth) | `5f625f` `6a6c6a`; railings `18201c` |
+
+### 10.2 API (Kit members; enums and structs are nested in `Kit`)
+
+```cpp
+// One house front into a facade frame: x 0..w along the wall, y up, z = 0 the wall, +z the street.
+void gtamsCanalHouse(MB &m, float w, float wallH, const GtamsFacadeStyle &st, unsigned seed, bool fine);
+GtamsFacadeStyle gtamsCanalStyle(unsigned seed, int district);                 // deterministic pick
+GtamsFacadeStyle gtamsCornerStyle(unsigned seed, int district, bool cornerOnRight);
+int  gtamsFacadePlots(vec2 a, vec2 c, vec2 inward, unsigned seed, GtamsFacadePlot *out, int maxN,
+                      float minW = 4, float maxW = 9) const;                    // wall -> plots
+MB   gtamsFacadeFrame(const GtamsFacadePlot &p);                                // plot -> frame
+void gtamsFacadeWall(vec2 a, vec2 c, vec2 inward, float wallH, unsigned seed, int district, bool fine);
+```
+
+- `GtamsFacadeStyle`: `kind` (`GFK_CANAL`, `GFK_STUCCO19`, `GFK_BRICK20`, `GFK_CORNER`), `gable`
+  (`GG_SPOUT`, `GG_STEP`, `GG_NECK`, `GG_BELL`, `GG_RAISED`, `GG_CORNICE`, `GG_PLAIN`), `bays`
+  (0 = from width), `ground` (`GGR_STOOP`, `GGR_PLAIN`, `GGR_WAREHOUSE`), `quoins`, `smallPanes`,
+  `bands`, `segmental`, `wallMat`, colours `wall stone frame door shutter`, `groundH`, `floorH`,
+  `gableK`.
+- Districts (`GtamsFacadeDistrict`): `GFD_MIXED`, `GFD_GRACHTEN`, `GFD_WALLEN`, `GFD_DAMRAK`,
+  `GFD_JORDAAN`, `GFD_NIEUWMARKT`, `GFD_BEGIJNHOF`, `GFD_SHOPSTREET`.
+- `GGR_PLAIN` leaves the ground floor (0..G, `G = min(groundH, max(2.8, wallH * .55))`) for a
+  shopfront: `shopLite(m, 0, w, G, fascia, st.stone, seed)` in the same frame fits it.
+- Frames come from `gtamsFrontRight(inward)`: right-handed for either footprint winding. Plot
+  origins stand `GTAMS_FACADE_OUT = 0.06 m` out from the mass wall, in front of the mass's own
+  `M_FACADE` overlay (0.04 m), so they never z-fight. The gable is a 0.32 m slab on the roof edge.
+- No collision. The stoop is walk-through; add solids yourself if a pass wants them.
+
+### 10.3 Triangle counts (`tools/harness/facade_tris.cpp`, 6.2 m x 13 m, 3 bays)
+
+| Front | near | far |
+| --- | --- | --- |
+| spout / step / neck / bell / raised / cornice / plain, with stoop | 462 / 556 / 510 / 536 / 464 / 462 / 454 | 50 / 58 / 54 / 58 / 56 / 42 / 42 |
+| same, plain (shop-ready) ground floor | 302 / 396 / 350 / 376 / 304 / 302 / 294 | 42 / 50 / 46 / 50 / 48 / 34 / 34 |
+| same, warehouse ground floor | 326 / 420 / 374 / 400 / 328 / 326 / 318 | 44 / 52 / 48 / 52 / 50 / 36 / 36 |
+| 19th-c stucco 9 x 15 / brick-20 9 x 15 / corner 4.6 x 15 | 569 / 366 / 278 | 46 / 42 / 36 |
+| district picks, 6.5 x 13, average (max) | 270–470 (max 574) | 35–51 |
+
+A shopfront (`shopLite`) on a `GGR_PLAIN` front adds its own triangles. The tool also checks
+26,678 random plots: 0 mirrored frames, all widths 4–9 m, plots tile each wall exactly.
+
+### 10.4 Dev showcase
+
+`Module._wasm_dev_facade_showcase(1)` (export in `build.sh`; off by default, `0` switches it off
+and restores the ground) draws two facing rows on the open ground west of Centraal
+(`x -182..-130, z -776..-734`; `probe` reads `inside 0 water 0`, no street within 40 m so a warp
+lands on the spot). Row A (north, facing south): the seven gable types. Row B (south, facing north):
+stucco block, brick-20 block, corner house, then a wall split by `gtamsFacadePlots` with one
+district pick per plot. With the console helper of `MAP_EXTEND.md` §12:
+
+```js
+Module._wasm_dev_facade_showcase(1); tp(-157, -755, -1.571)   // row A; tp(-157, -755, 1.571) for row B
+```
+
+### 10.5 Suggested assignment by district
+
+- **Grachtengordel** (Herengracht, Keizersgracht, Prinsengracht, Singel): `GFD_GRACHTEN` – neck,
+  bell, cornices, raised cornices, stoops; Prinsengracht with more spout warehouses (`GFD_NIEUWMARKT`).
+- **Wallen, Zeedijk, Warmoesstraat, the stegen**: `GFD_WALLEN` – older step and spout gables,
+  plain gables in the stegen, mostly shop / bar ground floors.
+- **Damrak, Rokin, Dam edges**: `GFD_DAMRAK` – 19th-century stucco and cornices, early-20th brick,
+  all ground floors shops. Landmarks (Beurs, Bijenkorf, Royal Palace) keep their own builders.
+- **Kalverstraat, Nieuwendijk, Damstraat, Leidsestraat**: `GFD_SHOPSTREET` – old gables over
+  continuous shopfronts.
+- **Nieuwmarkt, Kloveniersburgwal, Geldersekade, Oudezijds**: `GFD_NIEUWMARKT` – spout warehouses
+  among step and neck gables. (Nieuwmarkt itself is the untouchable reference zone: ask first.)
+- **Jordaan**: `GFD_JORDAAN` – modest bell/spout/plain gables, shutters. **Begijnhof, Spui**:
+  `GFD_BEGIJNHOF` – light fronts, bell/neck gables, doors.
+- Block ends: `gtamsCornerStyle` for the first/last plot of a wall that turns a corner.
+- Keep coffeeshops, hotels and branded fronts as they are: they own their walls.
+
+---
+
+## 11. Quick "what can I lift?" cheat-sheet
 
 | Want | Lift from | Symbol |
 |------|-----------|--------|
