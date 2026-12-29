@@ -261,7 +261,10 @@ commit that touches the city.
       direction used to spawn and park vehicles against the one-way signing in `roads.inc`.
     - Small vehicles (NPC bikes, scooters, walkers) must be able to get around a stuck collision:
       local avoidance or side-stepping instead of waiting forever (see item 8).
-16. Smaller follow-ups: the station shops (C06 isn't scanned for branded fronts); The Mexican,
+16. **BUG: vehicles fall through the floor** (user, 2026-12-29): bikes, and possibly other
+    vehicles, drop through the road surface and bridge decks. Check the vehicle ground probe
+    against ribbon heights (.038–.074) and flat bridge decks (0.08), especially the merged decks.
+17. Smaller follow-ups: the station shops (C06 isn't scanned for branded fronts); The Mexican,
     H&M Dam, P&C Dam, McDonald's Nieuwendijk 212 and The Boots have no qualifying facade; three
     overlapping branded pairs to separate in data; `gtams_place.py` doesn't parse C06/C10.
 

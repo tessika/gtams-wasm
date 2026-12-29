@@ -50,6 +50,10 @@ static bool gtamsCareerStreetPoint(Rng &r, vec3 around, float dmin, float dmax, 
     vec3 p{c.x, 1.f, c.y};
     p = Player::dryNear(p);
     if (len2(flat(p - avoid)) < avoidR * avoidR) continue;
+    // y is a probe height for onLand ("the highest ground to stand on"), like every story stop:
+    // dryNear returns terrain level, which sits under the pavement and street ribbons, and the
+    // beacon resolved to the ground beneath them, buried (seen on the map, not in the world).
+    p.y = 1.f;
     out = p;
     return true;
   }
@@ -131,6 +135,8 @@ static const char *gtamsTaxiNeeds() { return hero.mode == PM_CAR && hero.veh >= 
 static bool gtamsTaxiPlan(GtamsCareerState &S, GtamsCareerJob &q) {
   const float rep = sat(S.rep / 100);
   if (!gtamsCareerStreetPoint(S.r, hero.p, 60, 260, hero.p, 30, q.pickup)) return false;
+  vec2 hail = gtamsSnapToStreet(q.pickup.x, q.pickup.z);  // the fare waits at the kerb, where a car can stop
+  q.pickup = {hail.x, 1.f, hail.y};
   // Destinations: hotels and branded places 250..1100 m away; a hotel when one is in range.
   std::vector<const GtamsRetail *> hotels = gtamsRetailWhere(gtamsIsHotelBrand), any = gtamsRetailWhere([](const char *) { return true; });
   std::vector<const GtamsRetail *> pool;
@@ -322,7 +328,8 @@ void Missions::careerStep(float dt) {
       goal(p, q.collectGoal, 2.6f);
       const char *need = C.needs ? C.needs() : nullptr;
       if (need && len2(flat(p - hero.p)) < 40 * 40) gDash.hint(need, .2f);
-      if (!need && at(p, 3.2f)) {
+      const float reach = hero.riding() ? 5.5f : 3.2f;  // a car's centre stops a little further from the kerb
+      if (!need && at(p, reach)) {
         q.carry = true;
         snd.play(SX_CHECKPOINT, .55f);
         say(C.sayer, C.collectSay);
@@ -334,7 +341,7 @@ void Missions::careerStep(float dt) {
     goal(d, q.deliverGoal, 5.f);
     beacons.add(d, 5.f, C.color);
     gDash.blip(d, C.color, BI_GOAL, true, q.dropName.c_str());
-    if (at(d, 4.2f)) {
+    if (at(d, hero.riding() ? 6.f : 4.2f)) {
       q.on = q.carry = false;
       gDash.timer = -1;
       gDash.countName.clear();
