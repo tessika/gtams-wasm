@@ -96,6 +96,10 @@
     static const unsigned brick[] = {0x8d5b43, 0x7a4638, 0x9a6248, 0x6e4034, 0xa56a4c, 0x84503c, 0x734838};
     for (int i = 0; i < C02_MASSES_N; i++) {
       const GtamsMass &b = C02_MASSES[i];
+      if (gtamsLandmarkOf(b) >= 0) {  // a landmark draws its own model (landmarks.inc)
+        gtamsLandmark(b, x0, x1, z0, z1, fine);
+        continue;
+      }
       const bool owner = b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1;
       if (!owner && !gtamsHitsTile(b.p, b.n, x0, x1, z0, z1)) continue;
       unsigned col = brick[b.seed % 7];

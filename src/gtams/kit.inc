@@ -462,6 +462,10 @@
     static const unsigned brick[] = {0x8d5b43, 0x7a4638, 0x9a6248, 0x6e4034, 0xa56a4c, 0x84503c, 0x734838};
     for (int i = 0; i < GTAMS_MASSES_N; i++) {
       const GtamsMass &b = GTAMS_MASSES[i];
+      if (gtamsLandmarkOf(b) >= 0) {  // a landmark draws its own model (landmarks.inc)
+        gtamsLandmark(b, x0, x1, z0, z1, fine);
+        continue;
+      }
       const bool owner = b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1;
       // Each tile draws only the shell that crosses it, so a building on a tile edge
       // stays closed without stacking the same wall twice.
@@ -653,7 +657,7 @@
       for (int i = 0; i < u.massN && placed < ucap; i++) {
         const GtamsMass &b = u.masses[i];
         if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
-        if (b.h < 6.f) continue;
+        if (b.h < 6.f || gtamsLandmarkOf(b) >= 0) continue;  // no random shopfronts on a landmark
         for (int e = 0; e < b.n && placed < ucap; e++) place(b, e, u.shopStreetReach);
       }
     }

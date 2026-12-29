@@ -10,6 +10,10 @@ void gtamsC06Masses(float x0, float x1, float z0, float z1, bool fine) {
   static const unsigned roofCol[3] = {0x3a3d44, 0x2d6b52, 0x4a5560}; // dark roof, green copper, slate roof
   for (int i = 0; i < C06_MASSES_N; i++) {
     const GtamsMass &b = C06_MASSES[i];
+    if (gtamsLandmarkOf(b) >= 0) {  // a landmark draws its own model (landmarks.inc)
+      gtamsLandmark(b, x0, x1, z0, z1, fine);
+      continue;
+    }
     const bool owner = b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1;
     if (!owner && !gtamsHitsTile(b.p, b.n, x0, x1, z0, z1)) continue;
     const float seam = .04f;

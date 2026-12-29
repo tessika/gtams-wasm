@@ -30773,6 +30773,7 @@ struct Kit {
 #include "gtams/kit.inc"
 #include "gtams/facades.inc"           // Amsterdam centrum house-front asset library (not wired to buildings)
 #include "gtams/facades_showcase.inc"  // dev-only preview of it, off by default (wasm_dev_facade_showcase)
+#include "gtams/landmarks.inc"         // Royal Palace, Centraal and its sheds: claimed masses with their own models
 #include "gtams/c01_kit.inc"
 #include "gtams/c02_kit.inc"
 #include "gtams/c03_kit.inc"
