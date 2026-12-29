@@ -1326,7 +1326,7 @@
         go.textContent = 'Reload now';
         go.style.cssText = 'background:#f5c518;color:#111;border:0;border-radius:7px;padding:6px 12px;font:700 13px system-ui;cursor:pointer';
         go.onclick = function () {
-          sessionStorage.setItem(UPDATE_KEY, build);
+          if (build) sessionStorage.setItem(UPDATE_KEY, build);
           window.location.reload();
         };
         var later = document.createElement('button');
@@ -2038,8 +2038,9 @@
             var relFlag = 'gtams_sw_rel_v1';
             if (sessionStorage.getItem(relFlag)) return;  // already reloaded once this session
             navigator.serviceWorker.addEventListener('controllerchange', function () {
+              // Never yank the page from under a player: offer the reload instead.
               sessionStorage.setItem(relFlag, '1');
-              window.location.reload();
+              offerUpdate('');
             }, { once: true });
           }).catch(function () {});
         });
