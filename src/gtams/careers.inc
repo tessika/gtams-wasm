@@ -209,6 +209,18 @@ void Missions::careerPick(int i) {
   gDash.timer = -1;
   gDash.countName.clear();
   career = (i % GTAMS_CAREER_N + GTAMS_CAREER_N) % GTAMS_CAREER_N;
+  pickedCareer = career;  // survives NEW GAME / CONTINUE (Saves::apply)
+  scripted = GTAMS_CAREERS[career].afterTutorial;
+  // A scripted story job in progress (the roadie tutorial) belongs to the roadie: a career that
+  // does not run the story drops it, quietly, so the new career's calls can start.
+  if (!scripted && cur >= 0) {
+    save.m = -1;
+    clean();
+    cur = -1;
+    story = false;
+    restT = 0;
+    gDash.clearJob();
+  }
   cs[career].cool = 4;
   const GtamsCareer &C = GTAMS_CAREERS[career];
   gDash.say("CAREER", C.title, C.color, 3);

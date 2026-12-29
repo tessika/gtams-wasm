@@ -71592,6 +71592,14 @@ struct Missions {
   // career indexes GTAMS_CAREERS; cs holds each career's reputation, runs and live job.
   static constexpr int CAREER_SLOTS = 8;
   int career = 0;
+  // Does the active career run the scripted story (the ROADIE RUN tutorial and any story jobs)?
+  // Only the roadie does. Other careers must never be pulled into it: no auto-start, no job
+  // hosts on the map, and switching to them abandons a scripted job in progress.
+  bool scripted = true;
+  // The career the player chose in a menu this session (-1: none). It wins over the save when a
+  // game starts: picking TAXI on the title and then NEW GAME / CONTINUE must not land you back
+  // as a roadie.
+  int pickedCareer = -1;
   GtamsCareerState cs[CAREER_SLOTS];
   struct Slot {
     int i = -1;
@@ -71982,6 +71990,7 @@ struct Missions {
   bool open(int m) const {
 #if GTAMS
     if (m < 0 || m >= GTAMS_JOB_N) return false;
+    if (!scripted) return false;  // the active career does not run the scripted story
 #endif
     if (m && !(done & 1)) return false;
     for (int n : DEF[m].need)
@@ -73958,7 +73967,7 @@ void Missions::offers(float dt) {
 void Missions::idle(float dt) {
   offers(dt);
   if (cur >= 0) return;
-  if (gStory && awake > 2.2f && !(done & 1) && !(told & 1)) {
+  if (gStory && scripted && awake > 2.2f && !(done & 1) && !(told & 1)) {
     told |= 1;
     begin(0, false);
     return;
@@ -79231,7 +79240,8 @@ void Saves::apply(const SaveData &d) {
   }
   M.cs[0].rep = d.rep;  // the roadie: its original keys win (files from before the career registry)
   M.cs[0].runs = d.runs;
-  M.career = std::max(0, std::min(d.career, GTAMS_CAREER_N - 1));
+  M.career = std::max(0, std::min(M.pickedCareer >= 0 ? M.pickedCareer : d.career, GTAMS_CAREER_N - 1));
+  M.scripted = GTAMS_CAREERS[M.career].afterTutorial;
   places.tapes = places.jumps = places.rage = 0;
   for (int i = 0; i < TAPE_N; i++) places.tapes += places.tape[i] = d.tapes >> i & 1;
   for (int i = 0; i < JUMP_N; i++) places.jumps += places.jump[i] = d.jumps >> i & 1;
