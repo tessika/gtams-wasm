@@ -1,4 +1,7 @@
-# GTAms — Amsterdam Lifestyle Sim
+# GTAms — Amsterdam Lifestyle Sim in WASM
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/637706be-d18c-420d-9914-07dcff929ae0" />
+
 
 Modern Amsterdam, starting on the Nieuwmarkt. Walk the square, ride Dutch bikes, take a cream taxi through the Binnenstad, and run roadie jobs to coffeeshops. English UI and story; Dutch lettering on street plates, shop fascia, and vehicle liveries.
 
@@ -63,3 +66,9 @@ Press **G** to grab your skateboard, **W** to push and **Space** to ollie. Land 
 | Esc | Pause |
 
 In the browser, progress is saved on your own device.
+
+## Disclaimer
+This game is a work of parody. Not associated or endorsed by the city of Amsterdam, GTA or any of the brands in the game.
+
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/8c1b7712-6cbc-4dba-a345-42787b6f1609" />
+
