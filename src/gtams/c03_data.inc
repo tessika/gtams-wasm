@@ -3549,11 +3549,10 @@ static const GtamsWay C03_WAYS[] = {
 static const int C03_WAYS_N = 356;
 
 static const vec2 C03_BRIDGE_0[] = {
-    {-72.684f, -557.714f},
-    {-86.904f, -545.396f},
-    {-96.637f, -534.335f}
+    {-79.086f, -563.604f},
+    {-101.832f, -538.561f}
 };
-static const int C03_BRIDGE_0_N = 3;
+static const int C03_BRIDGE_0_N = 2;
 
 static const vec2 C03_BRIDGE_1[] = {
     {-188.543f, -653.622f},
@@ -3562,116 +3561,25 @@ static const vec2 C03_BRIDGE_1[] = {
 static const int C03_BRIDGE_1_N = 2;
 
 static const vec2 C03_BRIDGE_2[] = {
-    {-115.461f, -465.779f},
-    {-96.163f, -448.970f}
+    {-117.004f, -464.320f},
+    {-97.831f, -447.210f}
 };
 static const int C03_BRIDGE_2_N = 2;
 
 static const vec2 C03_BRIDGE_3[] = {
-    {-87.416f, -570.595f},
-    {-109.361f, -545.444f}
-};
-static const int C03_BRIDGE_3_N = 2;
-
-static const vec2 C03_BRIDGE_4[] = {
     {-69.163f, -711.764f},
     {-67.889f, -711.018f},
     {-66.336f, -710.094f}
 };
-static const int C03_BRIDGE_4_N = 3;
-
-static const vec2 C03_BRIDGE_5[] = {
-    {-93.034f, -531.186f},
-    {-70.647f, -555.933f}
-};
-static const int C03_BRIDGE_5_N = 2;
-
-static const vec2 C03_BRIDGE_6[] = {
-    {-106.069f, -439.684f},
-    {-123.865f, -456.631f}
-};
-static const int C03_BRIDGE_6_N = 2;
-
-static const vec2 C03_BRIDGE_7[] = {
-    {-89.949f, -528.493f},
-    {-67.937f, -553.563f},
-    {-70.647f, -555.933f},
-    {-71.757f, -556.902f},
-    {-86.148f, -544.105f},
-    {-95.663f, -533.489f},
-    {-93.034f, -531.186f},
-    {-89.949f, -528.493f}
-};
-static const int C03_BRIDGE_7_N = 8;
-
-static const vec2 C03_BRIDGE_8[] = {
-    {-108.616f, -544.795f},
-    {-107.023f, -543.404f},
-    {-97.958f, -535.492f},
-    {-88.048f, -546.342f},
-    {-73.869f, -558.749f},
-    {-85.168f, -568.619f},
-    {-86.816f, -570.054f},
-    {-108.616f, -544.795f}
-};
-static const int C03_BRIDGE_8_N = 8;
-
-static const vec2 C03_BRIDGE_9[] = {
-    {-111.852f, -468.471f},
-    {-97.032f, -454.139f},
-    {-93.742f, -452.036f},
-    {-91.467f, -454.361f},
-    {-89.778f, -456.064f},
-    {-92.448f, -458.545f},
-    {-94.879f, -460.893f},
-    {-97.372f, -463.297f},
-    {-100.124f, -465.934f},
-    {-105.068f, -470.697f},
-    {-107.425f, -472.967f},
-    {-109.318f, -471.086f},
-    {-111.852f, -468.471f}
-};
-static const int C03_BRIDGE_9_N = 13;
-
-static const vec2 C03_BRIDGE_10[] = {
-    {-72.997f, -558.003f},
-    {-87.170f, -545.707f},
-    {-96.902f, -534.569f}
-};
-static const int C03_BRIDGE_10_N = 3;
-
-static const vec2 C03_BRIDGE_11[] = {
-    {-88.838f, -564.390f},
-    {-91.706f, -566.738f},
-    {-93.395f, -568.174f},
-    {-94.662f, -569.242f}
-};
-static const int C03_BRIDGE_11_N = 4;
-
-static const vec2 C03_BRIDGE_12[] = {
-    {-106.791f, -543.671f},
-    {-109.624f, -546.152f},
-    {-111.375f, -547.677f},
-    {-112.546f, -548.689f}
-};
-static const int C03_BRIDGE_12_N = 4;
+static const int C03_BRIDGE_3_N = 3;
 
 static const GtamsBridge C03_BRIDGES[] = {
-    {C03_BRIDGE_0, C03_BRIDGE_0_N, 8.00f, 2.20f},
+    {C03_BRIDGE_0, C03_BRIDGE_0_N, 30.57f, 1.86f},
     {C03_BRIDGE_1, C03_BRIDGE_1_N, 20.54f, 1.86f},
-    {C03_BRIDGE_2, C03_BRIDGE_2_N, 18.59f, 1.86f},
-    {C03_BRIDGE_3, C03_BRIDGE_3_N, 9.50f, 1.86f},
-    {C03_BRIDGE_4, C03_BRIDGE_4_N, 3.40f, 2.20f},
-    {C03_BRIDGE_5, C03_BRIDGE_5_N, 3.40f, 2.20f},
-    {C03_BRIDGE_6, C03_BRIDGE_6_N, 3.40f, 2.20f},
-    {C03_BRIDGE_7, C03_BRIDGE_7_N, 8.00f, 2.20f},
-    {C03_BRIDGE_8, C03_BRIDGE_8_N, 8.00f, 2.20f},
-    {C03_BRIDGE_9, C03_BRIDGE_9_N, 8.00f, 2.20f},
-    {C03_BRIDGE_10, C03_BRIDGE_10_N, 8.00f, 2.20f},
-    {C03_BRIDGE_11, C03_BRIDGE_11_N, 3.40f, 2.20f},
-    {C03_BRIDGE_12, C03_BRIDGE_12_N, 3.40f, 2.20f},
+    {C03_BRIDGE_2, C03_BRIDGE_2_N, 24.81f, 1.86f},
+    {C03_BRIDGE_3, C03_BRIDGE_3_N, 3.40f, 2.20f},
 };
-static const int C03_BRIDGES_N = 13;
+static const int C03_BRIDGES_N = 4;
 
 static const vec2 C03_WATER_0[] = {
     {-198.442f, -660.866f},

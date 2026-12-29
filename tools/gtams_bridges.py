@@ -17,10 +17,13 @@ from __future__ import annotations
 
 import math
 
+from shapely.geometry import LineString, Polygon
+
 ANGLE_DEG = 12.0      # parallel enough to be lanes of one crossing
-GAP_M = 0.75          # side-by-side decks closer than this are one structure
+GAP_M = 3.0           # side-by-side decks closer than this are one structure (Sint Nicolaasbrug: 2.78 m slots)
 OVERLAP_FRAC = 0.5    # share at least half the shorter deck's length
-STRAIGHT_M = 1.0      # only straight decks (max deviation from their chord) are merged
+STRAIGHT_M = 1.5      # only near-straight decks merge (bent tram lanes deviate 1.1 m over 33 m)
+ABSORB_FRAC = 0.6     # a deck this much inside a merged crossing (e.g. a sideways connector) is part of it
 
 # A flat deck: the engine's arch is end + (crown - end) * sin(u * pi) with
 # crown = WATER_Y + clear + GTAMS_BRIDGE_DECK and end = 0.08 (src/gtams/query.inc).
@@ -72,12 +75,34 @@ def _related(a, b) -> bool:
     return along >= OVERLAP_FRAC * min(ta[1] - ta[0], tb[1] - tb[0])
 
 
+def _area_to_deck(b: dict) -> dict:
+    """A closed bridge ring (OSM `area=yes` footprint) is the deck outline, not a lane. Baked as a
+    line it became a ring-shaped ribbon with rails all round, cutting across the walking surface.
+    Turn it into one straight deck: the long axis of its rotated bounding rectangle."""
+    rect = Polygon(b["pts"]).minimum_rotated_rectangle
+    c = list(rect.exterior.coords)[:4]
+    e1, e2 = math.dist(c[0], c[1]), math.dist(c[1], c[2])
+    if e1 >= e2:
+        a, bb, w = ((c[1][0] + c[2][0]) / 2, (c[1][1] + c[2][1]) / 2), ((c[0][0] + c[3][0]) / 2, (c[0][1] + c[3][1]) / 2), e2
+    else:
+        a, bb, w = ((c[0][0] + c[1][0]) / 2, (c[0][1] + c[1][1]) / 2), ((c[2][0] + c[3][0]) / 2, (c[2][1] + c[3][1]) / 2), e1
+    return {**b, "pts": [a, bb], "width": round(w, 2), "area": True}
+
+
+def _closed(pts) -> bool:
+    return len(pts) > 3 and math.dist(pts[0], pts[-1]) < 0.1
+
+
 def merge_parallel_decks(bridges: list[dict], log=print) -> list[dict]:
-    """Return bridges with each group of parallel lane decks replaced by one flat deck.
+    """Return bridges with each crossing's pieces replaced by one flat deck.
 
     Each bridge is a dict with "pts" (list of (x, z)), "width", "clear", "id", "name".
-    Order is kept: a merged deck takes the slot of its first member. Unmerged decks are untouched.
+    Closed rings (OSM bridge areas) become straight footprint decks first. Parallel pieces that
+    touch or sit within GAP_M side by side merge into one flat deck over their union; any other
+    deck lying mostly inside a merged crossing (a sideways connector) is absorbed into it.
+    Order is kept: a merged deck takes the slot of its first member. Others are untouched.
     """
+    bridges = [_area_to_deck(b) if _closed(b["pts"]) else b for b in bridges]
     n = len(bridges)
     parent = list(range(n))
 
@@ -144,4 +169,22 @@ def merge_parallel_decks(bridges: list[dict], log=print) -> list[dict]:
         log(f"  bridge merge: {len(members)} parallel decks {sorted(set(merged['ids']))} -> one flat deck "
             f"'{merged['name']}' {t1 - t0:.1f} m x {s1 - s0:.1f} m at ({(a[0] + b[0]) / 2:.1f},{(a[1] + b[1]) / 2:.1f})")
         out.append(merged)
-    return out
+    # Sideways connectors: a deck mostly inside a merged crossing's footprint belongs to it. Left
+    # in, it is its own arch with rails across the merged deck (the "barricades").
+    shells = [Polygon(_rect(m)).buffer(1.0) for m in out if m.get("merged")]
+    kept = []
+    for b in out:
+        if not b.get("merged") and shells:
+            line = LineString(b["pts"])
+            if line.length > 0 and any(line.intersection(sh).length >= ABSORB_FRAC * line.length for sh in shells):
+                log(f"  bridge absorb: deck {b.get('id')} ({line.length:.1f} m) lies inside a merged crossing")
+                continue
+        kept.append(b)
+    return kept
+
+
+def _rect(b):
+    (ax, az), (bx, bz) = b["pts"][0], b["pts"][-1]
+    L = math.hypot(bx - ax, bz - az)
+    nx, nz = -(bz - az) / L * b["width"] * .5, (bx - ax) / L * b["width"] * .5
+    return [(ax + nx, az + nz), (bx + nx, bz + nz), (bx - nx, bz - nz), (ax - nx, az - nz)]
