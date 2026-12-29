@@ -889,5 +889,16 @@ the same building ("the full building is the hotel").
    Light District, Bloemenmarkt.
 9. **Coffeeshops** are focal story destinations: reflect each real shop's name, brand and style,
    with dark tinted windows. Improve their look when touching fronts.
-10. Follow-ups from the box-index work: station shops (C06), the five anchors with no qualifying
+10. **Bike paths, roads, sidewalks are confused** (user screenshot, 2026-12-29): pedestrians walk
+   in the red bike lane while the grey sidewalk beside it is empty, and bikes and walkers jam.
+   Root-cause first: check whether the walk net / pedestrian lanes are generated on kind-1
+   (cycle) ribbons, or whether sidewalk ribbons and cycle ribbons overlap in the bake. Then make
+   bikes and pedestrians avoid obstacles locally (steer left/right around a blocker instead of
+   stopping) so they never jam. Bikes and bike paths are crucial in Amsterdam: give them priority.
+11. **No trees in thin alleys or small pathways** (seen between Rokin and Nieuwmarkt). Street
+   life must use the way's own width, not the nearest way's (the v47 lesson), and skip stegen.
+12. **Style pass for the main areas**: look up real reference photos and move colours and
+   materials towards them (brick tones, paving, street furniture), keeping it realistic. Aim
+   for recognisable, not 1:1 and not generic.
+13. Follow-ups from the box-index work: station shops (C06), the five anchors with no qualifying
    facade, three overlapping branded pairs.
