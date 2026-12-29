@@ -53,19 +53,21 @@ struct GtamsUnit {
   int bridgeN;
   const GtamsWater *waters;
   int waterN;
-  bool fronts;
+  bool fronts;           // storefront passes (gtamsShops / branded fronts) run on its masses
+  float shopStreetReach; // gtamsShops: a front's kerb point must be this close to a carriageway
+  int shopCap;           // gtamsShops: at most this many fronts per tile from this area onward
 };
 static const GtamsUnit GTAMS_UNITS[] = {
-    {"GTAMS", 0, GTAMS_MASSES, GTAMS_MASSES_N, GTAMS_WAYS, GTAMS_WAYS_N, GTAMS_BRIDGES, GTAMS_BRIDGES_N, GTAMS_WATERS, GTAMS_WATERS_N, true},
-    {"C01", 1, C01_MASSES, C01_MASSES_N, C01_WAYS, C01_WAYS_N, C01_BRIDGES, C01_BRIDGES_N, C01_WATERS, C01_WATERS_N, true},
-    {"C02", 2, C02_MASSES, C02_MASSES_N, C02_WAYS, C02_WAYS_N, C02_BRIDGES, C02_BRIDGES_N, C02_WATERS, C02_WATERS_N, true},
-    {"C03", 3, C03_MASSES, C03_MASSES_N, C03_WAYS, C03_WAYS_N, C03_BRIDGES, C03_BRIDGES_N, C03_WATERS, C03_WATERS_N, true},
-    {"C05", 4, C05_MASSES, C05_MASSES_N, C05_WAYS, C05_WAYS_N, nullptr, 0, C05_WATERS, C05_WATERS_N, true},
-    {"C06", 5, C06_MASSES, C06_MASSES_N, nullptr, 0, nullptr, 0, nullptr, 0, false},
-    {"C04", 6, C04_MASSES, C04_MASSES_N, C04_WAYS, C04_WAYS_N, C04_BRIDGES, C04_BRIDGES_N, C04_WATERS, C04_WATERS_N, true},
-    {"C08", 7, C08_MASSES, C08_MASSES_N, C08_WAYS, C08_WAYS_N, C08_BRIDGES, C08_BRIDGES_N, C08_WATERS, C08_WATERS_N, true},
-    {"C09", 8, C09_MASSES, C09_MASSES_N, C09_WAYS, C09_WAYS_N, C09_BRIDGES, C09_BRIDGES_N, C09_WATERS, C09_WATERS_N, true},
-    {"C10", 9, C10_MASSES, C10_MASSES_N, C10_WAYS, C10_WAYS_N, C10_BRIDGES, C10_BRIDGES_N, C10_WATERS, C10_WATERS_N, true},
+    {"GTAMS", 0, GTAMS_MASSES, GTAMS_MASSES_N, GTAMS_WAYS, GTAMS_WAYS_N, GTAMS_BRIDGES, GTAMS_BRIDGES_N, GTAMS_WATERS, GTAMS_WATERS_N, true, 24.f, 1 << 30},
+    {"C01", 1, C01_MASSES, C01_MASSES_N, C01_WAYS, C01_WAYS_N, C01_BRIDGES, C01_BRIDGES_N, C01_WATERS, C01_WATERS_N, true, 24.f, 1 << 30},
+    {"C02", 2, C02_MASSES, C02_MASSES_N, C02_WAYS, C02_WAYS_N, C02_BRIDGES, C02_BRIDGES_N, C02_WATERS, C02_WATERS_N, true, 24.f, 1 << 30},
+    {"C03", 3, C03_MASSES, C03_MASSES_N, C03_WAYS, C03_WAYS_N, C03_BRIDGES, C03_BRIDGES_N, C03_WATERS, C03_WATERS_N, true, 24.f, 1 << 30},
+    {"C05", 4, C05_MASSES, C05_MASSES_N, C05_WAYS, C05_WAYS_N, nullptr, 0, C05_WATERS, C05_WATERS_N, true, 24.f, 1 << 30},
+    {"C06", 5, C06_MASSES, C06_MASSES_N, nullptr, 0, nullptr, 0, nullptr, 0, false, 24.f, 1 << 30},
+    {"C04", 6, C04_MASSES, C04_MASSES_N, C04_WAYS, C04_WAYS_N, C04_BRIDGES, C04_BRIDGES_N, C04_WATERS, C04_WATERS_N, true, 24.f, 1 << 30},
+    {"C08", 7, C08_MASSES, C08_MASSES_N, C08_WAYS, C08_WAYS_N, C08_BRIDGES, C08_BRIDGES_N, C08_WATERS, C08_WATERS_N, true, 24.f, 1 << 30},
+    {"C09", 8, C09_MASSES, C09_MASSES_N, C09_WAYS, C09_WAYS_N, C09_BRIDGES, C09_BRIDGES_N, C09_WATERS, C09_WATERS_N, true, 24.f, 1 << 30},
+    {"C10", 9, C10_MASSES, C10_MASSES_N, C10_WAYS, C10_WAYS_N, C10_BRIDGES, C10_BRIDGES_N, C10_WATERS, C10_WATERS_N, true, 11.f, 10},  // C10 bakes its own fronts tighter: 10 per tile, kerb within 11 m
 };
 static const int GTAMS_UNIT_N = (int)(sizeof GTAMS_UNITS / sizeof GTAMS_UNITS[0]);
 static bool giReady = false;

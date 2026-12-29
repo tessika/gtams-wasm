@@ -80,15 +80,10 @@ static void gtamsChartBuild(Chart &c) {
     vec2 mid{b.cx, b.cz};
     c.cut(mid, gtamsMapReach(b.p, b.n, mid) + 4);
   };
-  for (int i = 0; i < GTAMS_MASSES_N; i++) massOf(GTAMS_MASSES[i]);
-  for (int i = 0; i < C01_MASSES_N; i++) massOf(C01_MASSES[i]);
-  for (int i = 0; i < C02_MASSES_N; i++) massOf(C02_MASSES[i]);
-  for (int i = 0; i < C03_MASSES_N; i++) massOf(C03_MASSES[i]);
-  for (int i = 0; i < C05_MASSES_N; i++) massOf(C05_MASSES[i]);
-  for (int i = 0; i < C04_MASSES_N; i++) massOf(C04_MASSES[i]);
-  for (int i = 0; i < C08_MASSES_N; i++) massOf(C08_MASSES[i]);
-  for (int i = 0; i < C09_MASSES_N; i++) massOf(C09_MASSES[i]);
-  for (int i = 0; i < C10_MASSES_N; i++) massOf(C10_MASSES[i]);
+  // Every area's buildings; C06's station masses sit under C03's Centraal shell, which draws it.
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    if (u.fronts)
+      for (int i = 0; i < u.massN; i++) massOf(u.masses[i]);
 
   gtamsMapFill(c, GTAMS_SQUARE, GTAMS_SQUARE_N, plaza);
   c.cut({0, 8}, 48);
@@ -128,15 +123,8 @@ static void gtamsChartBuild(Chart &c) {
       vec2 mid = gtamsMapMid(w.p, w.n);
       c.cut(mid, gtamsMapReach(w.p, w.n, mid) + w.width);
     };
-    for (int i = 0; i < GTAMS_WAYS_N; i++) drawWay(GTAMS_WAYS[i]);
-    for (int i = 0; i < C01_WAYS_N; i++) drawWay(C01_WAYS[i]);
-    for (int i = 0; i < C02_WAYS_N; i++) drawWay(C02_WAYS[i]);
-    for (int i = 0; i < C03_WAYS_N; i++) drawWay(C03_WAYS[i]);
-    for (int i = 0; i < C05_WAYS_N; i++) drawWay(C05_WAYS[i]);
-    for (int i = 0; i < C04_WAYS_N; i++) drawWay(C04_WAYS[i]);
-    for (int i = 0; i < C08_WAYS_N; i++) drawWay(C08_WAYS[i]);
-    for (int i = 0; i < C09_WAYS_N; i++) drawWay(C09_WAYS[i]);
-    for (int i = 0; i < C10_WAYS_N; i++) drawWay(C10_WAYS[i]);
+    for (const GtamsUnit &u : GTAMS_UNITS)
+      for (int i = 0; i < u.wayN; i++) drawWay(u.ways[i]);
   }
 
   auto water = [&](const vec2 *p, int n) {
@@ -147,20 +135,11 @@ static void gtamsChartBuild(Chart &c) {
   water(GTAMS_GELDERSEKADE, GTAMS_GELDERSEKADE_N);
   water(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N);
   for (int i = 0; i < GTAMS_WATERS_N; i++) water(GTAMS_WATERS[i].p, GTAMS_WATERS[i].n);
-  for (int i = 0; i < C01_WATERS_N; i++)
-    if (C01_WATERS[i].p && C01_WATERS[i].n >= 3) water(C01_WATERS[i].p, C01_WATERS[i].n);
-  for (int i = 0; i < C02_WATERS_N; i++)
-    if (C02_WATERS[i].p && C02_WATERS[i].n >= 3) water(C02_WATERS[i].p, C02_WATERS[i].n);
-  for (int i = 0; i < C03_WATERS_N; i++)
-    if (C03_WATERS[i].p && C03_WATERS[i].n >= 3) water(C03_WATERS[i].p, C03_WATERS[i].n);
-  for (int i = 0; i < C04_WATERS_N; i++)
-    if (C04_WATERS[i].p && C04_WATERS[i].n >= 3) water(C04_WATERS[i].p, C04_WATERS[i].n);
-  for (int i = 0; i < C08_WATERS_N; i++)
-    if (C08_WATERS[i].p && C08_WATERS[i].n >= 3) water(C08_WATERS[i].p, C08_WATERS[i].n);
-  for (int i = 0; i < C09_WATERS_N; i++)
-    if (C09_WATERS[i].p && C09_WATERS[i].n >= 3) water(C09_WATERS[i].p, C09_WATERS[i].n);
-  for (int i = 0; i < C10_WATERS_N; i++)
-    if (C10_WATERS[i].p && C10_WATERS[i].n >= 3) water(C10_WATERS[i].p, C10_WATERS[i].n);
+  for (const GtamsUnit &u : GTAMS_UNITS) {
+    if (u.slot == 0) continue;  // base waters above
+    for (int i = 0; i < u.waterN; i++)
+      if (u.waters[i].p && u.waters[i].n >= 3) water(u.waters[i].p, u.waters[i].n);
+  }
 
   auto bridgeOf = [&](const GtamsBridge &b) {
     if (b.n < 2 || !b.p) return;
@@ -168,14 +147,8 @@ static void gtamsChartBuild(Chart &c) {
     vec2 mid = gtamsMapMid(b.p, b.n);
     c.cut(mid, gtamsMapReach(b.p, b.n, mid) + b.width);
   };
-  for (int i = 0; i < GTAMS_BRIDGES_N; i++) bridgeOf(GTAMS_BRIDGES[i]);
-  for (int i = 0; i < C01_BRIDGES_N; i++) bridgeOf(C01_BRIDGES[i]);
-  for (int i = 0; i < C02_BRIDGES_N; i++) bridgeOf(C02_BRIDGES[i]);
-  for (int i = 0; i < C03_BRIDGES_N; i++) bridgeOf(C03_BRIDGES[i]);
-  for (int i = 0; i < C04_BRIDGES_N; i++) bridgeOf(C04_BRIDGES[i]);
-  for (int i = 0; i < C08_BRIDGES_N; i++) bridgeOf(C08_BRIDGES[i]);
-  for (int i = 0; i < C09_BRIDGES_N; i++) bridgeOf(C09_BRIDGES[i]);
-  for (int i = 0; i < C10_BRIDGES_N; i++) bridgeOf(C10_BRIDGES[i]);
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.bridgeN; i++) bridgeOf(u.bridges[i]);
 
   // ---- audit overlay: where the street plan disagrees with itself ----
   // Developer tooling only, gated by wasm_toggle_audit(); never reachable from gameplay.
@@ -205,15 +178,7 @@ static void gtamsChartBuild(Chart &c) {
         }
       }
     };
-    scan(GTAMS_WAYS, GTAMS_WAYS_N);
-    scan(C01_WAYS, C01_WAYS_N);
-    scan(C02_WAYS, C02_WAYS_N);
-    scan(C03_WAYS, C03_WAYS_N);
-    scan(C05_WAYS, C05_WAYS_N);
-    scan(C04_WAYS, C04_WAYS_N);
-    scan(C08_WAYS, C08_WAYS_N);
-    scan(C09_WAYS, C09_WAYS_N);
-    scan(C10_WAYS, C10_WAYS_N);
+    for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN);
   }
 }
 
@@ -257,13 +222,6 @@ static void gtamsChartNames(Chart &c, float k) {
     if (rot < -PI * .5f) rot += PI;
     c.name(FN_DIN, fs, at, Ink::C(Ink::PAPER, .88f), w.name, rot, .04f, 1.6f, false, 2);
   };
-  for (int i = 0; i < GTAMS_WAYS_N; i++) nameWay(GTAMS_WAYS[i]);
-  for (int i = 0; i < C01_WAYS_N; i++) nameWay(C01_WAYS[i]);
-  for (int i = 0; i < C02_WAYS_N; i++) nameWay(C02_WAYS[i]);
-  for (int i = 0; i < C03_WAYS_N; i++) nameWay(C03_WAYS[i]);
-  for (int i = 0; i < C05_WAYS_N; i++) nameWay(C05_WAYS[i]);
-  for (int i = 0; i < C04_WAYS_N; i++) nameWay(C04_WAYS[i]);
-  for (int i = 0; i < C08_WAYS_N; i++) nameWay(C08_WAYS[i]);
-  for (int i = 0; i < C09_WAYS_N; i++) nameWay(C09_WAYS[i]);
-  for (int i = 0; i < C10_WAYS_N; i++) nameWay(C10_WAYS[i]);
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.wayN; i++) nameWay(u.ways[i]);
 }

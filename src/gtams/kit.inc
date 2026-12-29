@@ -353,15 +353,7 @@
         }
       }
     };
-    row(GTAMS_WAYS, GTAMS_WAYS_N);
-    row(C01_WAYS, C01_WAYS_N);
-    row(C02_WAYS, C02_WAYS_N);
-    row(C03_WAYS, C03_WAYS_N);
-    row(C05_WAYS, C05_WAYS_N);
-    row(C04_WAYS, C04_WAYS_N);
-    row(C08_WAYS, C08_WAYS_N);
-    row(C09_WAYS, C09_WAYS_N);
-    row(C10_WAYS, C10_WAYS_N);
+    for (const GtamsUnit &u : GTAMS_UNITS) row(u.ways, u.wayN);
   }
   void gtamsWays(float x0, float x1, float z0, float z1) {
     const float pad = 1.2f;
@@ -613,7 +605,7 @@
     // belongs on a street wide enough to take it. Narrow alleys and stegen are houses: plain
     // brick, door, window, no storefront. The corridor gate keeps fronts off those walls.
     const float shopCorridorMin = 6.2f;
-    auto place = [&](const GtamsMass &b, int e) {
+    auto place = [&](const GtamsMass &b, int e, float streetReach) {
       vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
       float w = len(d);
       if (w < 4.4f) return;
@@ -623,7 +615,7 @@
       if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) return;
       // Wide streets set their buildings back from the ribbon (Damrak's walls sit ~20 m out);
       // the gate reaches that far so a wall facing a real street still wears a storefront.
-      if (gtamsStreetDist(out.x, out.y) > 24.f) return;
+      if (gtamsStreetDist(out.x, out.y) > streetReach) return;
       if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) return;
       float shopW = std::min(w - .3f, 7.2f);
       // The joinery is built facing local +z, so the facade normal must point at the street and the
@@ -654,84 +646,15 @@
     };
     // Budget per tile: the dense corridor fills every viable front, a normal tile keeps its ten.
     const int cap = gtamsCorridorDense((x0 + x1) * .5f, (z0 + z1) * .5f) ? 48 : 10;
-    for (int i = 0; i < GTAMS_MASSES_N && placed < cap; i++) {
-      const GtamsMass &b = GTAMS_MASSES[i];
-      if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
-      if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
-    }
-    for (int i = 0; i < C01_MASSES_N && placed < cap; i++) {
-      const GtamsMass &b = C01_MASSES[i];
-      if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
-      if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
-    }
-    for (int i = 0; i < C02_MASSES_N && placed < cap; i++) {
-      const GtamsMass &b = C02_MASSES[i];
-      if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
-      if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
-    }
-    for (int i = 0; i < C03_MASSES_N && placed < cap; i++) {
-      const GtamsMass &b = C03_MASSES[i];
-      if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
-      if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
-    }
-    for (int i = 0; i < C05_MASSES_N && placed < cap; i++) {
-      const GtamsMass &b = C05_MASSES[i];
-      if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
-      if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
-    }
-    for (int i = 0; i < C04_MASSES_N && placed < cap; i++) {
-      const GtamsMass &b = C04_MASSES[i];
-      if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
-      if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
-    }
-    for (int i = 0; i < C08_MASSES_N && placed < cap; i++) {
-      const GtamsMass &b = C08_MASSES[i];
-      if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
-      if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
-    }
-    for (int i = 0; i < C09_MASSES_N && placed < cap; i++) {
-      const GtamsMass &b = C09_MASSES[i];
-      if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
-      if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
-    }
-    for (int i = 0; i < C10_MASSES_N && placed < 10; i++) {
-      const GtamsMass &b = C10_MASSES[i];
-      if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
-      if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < 10; e++) {
-        vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
-        float w = len(d);
-        if (w < 4.4f) continue;
-        vec2 t = d * (1.f / w), inward = {-t.y, t.x};
-        if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
-        vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
-        if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;
-        if (gtamsStreetDist(out.x, out.y) > 11.f) continue;
-        if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) continue;
-        float shopW = std::min(w - .3f, 7.2f);
-        // Right vector from the street normal (see gtamsFrontRight): winding-independent, never mirrored.
-        vec2 r = gtamsFrontRight(inward), o = mid - r * (shopW * .5f), key = mid + t * (shopW * .5f);  // key: see place()
-        if (spotTaken(key.x, key.y) || gtamsRetailOwnsWall(key.x, key.y) || gtamsHotelOwnsWall(b, mid, inward)) continue;
-        if (gtamsBrandSpanHits(o, r, inward, shopW)) {  // a branded board is the front here; see place()
-          taken.push_back({key.x, key.y});
-          placed++;
-          continue;
-        }
-        MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
-        int fascia = (b.seed + e) % std::min(fasN, GTAMS_GENERIC_FASCIA);  // generic trades only; see place()
-        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
-        if (cf >= 0) fascia = cf;
-        shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
-        taken.push_back({key.x, key.y});
-        placed++;
+    // One pass per area, in registry order; each area's own cap and street reach (GTAMS_UNITS).
+    for (const GtamsUnit &u : GTAMS_UNITS) {
+      if (!u.fronts) continue;
+      const int ucap = std::min(cap, u.shopCap);
+      for (int i = 0; i < u.massN && placed < ucap; i++) {
+        const GtamsMass &b = u.masses[i];
+        if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
+        if (b.h < 6.f) continue;
+        for (int e = 0; e < b.n && placed < ucap; e++) place(b, e, u.shopStreetReach);
       }
     }
   }
@@ -820,15 +743,9 @@
         if (edgeOut) *edgeOut = e;
       }
     };
-    for (int m = 0; m < GTAMS_MASSES_N; m++) consider(GTAMS_MASSES[m]);
-    for (int m = 0; m < C01_MASSES_N; m++) consider(C01_MASSES[m]);
-    for (int m = 0; m < C02_MASSES_N; m++) consider(C02_MASSES[m]);
-    for (int m = 0; m < C03_MASSES_N; m++) consider(C03_MASSES[m]);
-    for (int m = 0; m < C05_MASSES_N; m++) consider(C05_MASSES[m]);
-    for (int m = 0; m < C04_MASSES_N; m++) consider(C04_MASSES[m]);
-    for (int m = 0; m < C08_MASSES_N; m++) consider(C08_MASSES[m]);
-    for (int m = 0; m < C09_MASSES_N; m++) consider(C09_MASSES[m]);
-    for (int m = 0; m < C10_MASSES_N; m++) consider(C10_MASSES[m]);
+    for (const GtamsUnit &u : GTAMS_UNITS)
+      if (u.fronts)
+        for (int m = 0; m < u.massN; m++) consider(u.masses[m]);
     return mass != nullptr;
   }
   static bool gtamsIsHotelFascia(int fascia) { return gtamsFasciaHotel >= 0 && fascia >= gtamsFasciaHotel; }
@@ -1013,278 +930,10 @@
   }
   void gtamsStreetLife(float x0, float x1, float z0, float z1) {
     int trees = 0, seats = 0, pots = 0;
-    for (int i = 0; i < GTAMS_WAYS_N; i++) {
-      const GtamsWay &w = GTAMS_WAYS[i];
-      if (w.kind != 2 || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
-      float walked = 0;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 1.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        walked += L;
-        if (walked < 7.f) continue;
-        walked = 0;
-        vec2 c = (a + b) * .5f + n * w.offset;
-        if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
-        if (gtamsInWater(c.x, c.y) || gtamsOnBridge(c.x, c.y) || gtamsInsideMass(c.x, c.y)) continue;
-        if (!gtamsAside(&c.x, &c.y, .7f)) continue;
-        float yaw = atan2f(t.y, t.x);
-        int roll = (i * 13 + k * 7) & 7;
-        if (seats < 3 && roll == 2) {
-          prop(PR_BENCH, {c.x, .04f, c.y}, yaw + PI * .5f);
-          seats++;
-        } else if (pots < 4 && roll == 4) {
-          prop(PR_PLANTER, {c.x, .04f, c.y}, yaw);
-          pots++;
-        } else if (trees < 4 && roll == 5) {
-          prop(PR_TREE_A + ((i + k) % 3), {c.x, .04f, c.y}, yaw);
-          trees++;
-        }
-      }
-    }
-    for (int i = 0; i < C01_WAYS_N; i++) {
-      const GtamsWay &w = C01_WAYS[i];
-      if (w.kind != 2 || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
-      float walked = 0;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 1.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        walked += L;
-        if (walked < 7.f) continue;
-        walked = 0;
-        vec2 c = (a + b) * .5f + n * w.offset;
-        if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
-        if (gtamsInWater(c.x, c.y) || gtamsOnBridge(c.x, c.y) || gtamsInsideMass(c.x, c.y)) continue;
-        if (!gtamsAside(&c.x, &c.y, .7f)) continue;
-        float yaw = atan2f(t.y, t.x);
-        int roll = (i * 13 + k * 7) & 7;
-        if (seats < 3 && roll == 2) {
-          prop(PR_BENCH, {c.x, .04f, c.y}, yaw + PI * .5f);
-          seats++;
-        } else if (pots < 4 && roll == 4) {
-          prop(PR_PLANTER, {c.x, .04f, c.y}, yaw);
-          pots++;
-        } else if (trees < 4 && roll == 5) {
-          prop(PR_TREE_A + ((i + k) % 3), {c.x, .04f, c.y}, yaw);
-          trees++;
-        }
-      }
-    }
-    for (int i = 0; i < C02_WAYS_N; i++) {
-      const GtamsWay &w = C02_WAYS[i];
-      if (w.kind != 2 || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
-      float walked = 0;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 1.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        walked += L;
-        if (walked < 7.f) continue;
-        walked = 0;
-        vec2 c = (a + b) * .5f + n * w.offset;
-        if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
-        if (gtamsInWater(c.x, c.y) || gtamsOnBridge(c.x, c.y) || gtamsInsideMass(c.x, c.y)) continue;
-        if (!gtamsAside(&c.x, &c.y, .7f)) continue;
-        float yaw = atan2f(t.y, t.x);
-        int roll = (i * 13 + k * 7) & 7;
-        if (seats < 3 && roll == 2) {
-          prop(PR_BENCH, {c.x, .04f, c.y}, yaw + PI * .5f);
-          seats++;
-        } else if (pots < 4 && roll == 4) {
-          prop(PR_PLANTER, {c.x, .04f, c.y}, yaw);
-          pots++;
-        } else if (trees < 4 && roll == 5) {
-          prop(PR_TREE_A + ((i + k) % 3), {c.x, .04f, c.y}, yaw);
-          trees++;
-        }
-      }
-    }
-    for (int i = 0; i < C03_WAYS_N; i++) {
-      const GtamsWay &w = C03_WAYS[i];
-      if (w.kind != 2 || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
-      float walked = 0;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 1.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        walked += L;
-        if (walked < 7.f) continue;
-        walked = 0;
-        vec2 c = (a + b) * .5f + n * w.offset;
-        if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
-        if (gtamsInWater(c.x, c.y) || gtamsOnBridge(c.x, c.y) || gtamsInsideMass(c.x, c.y)) continue;
-        if (!gtamsAside(&c.x, &c.y, .7f)) continue;
-        float yaw = atan2f(t.y, t.x);
-        int roll = (i * 13 + k * 7) & 7;
-        if (seats < 3 && roll == 2) {
-          prop(PR_BENCH, {c.x, .04f, c.y}, yaw + PI * .5f);
-          seats++;
-        } else if (pots < 4 && roll == 4) {
-          prop(PR_PLANTER, {c.x, .04f, c.y}, yaw);
-          pots++;
-        } else if (trees < 4 && roll == 5) {
-          prop(PR_TREE_A + ((i + k) % 3), {c.x, .04f, c.y}, yaw);
-          trees++;
-        }
-      }
-    }
-    for (int i = 0; i < C05_WAYS_N; i++) {
-      const GtamsWay &w = C05_WAYS[i];
-      if (w.kind != 2 || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
-      float walked = 0;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 1.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        walked += L;
-        if (walked < 7.f) continue;
-        walked = 0;
-        vec2 c = (a + b) * .5f + n * w.offset;
-        if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
-        if (gtamsInWater(c.x, c.y) || gtamsOnBridge(c.x, c.y) || gtamsInsideMass(c.x, c.y)) continue;
-        if (!gtamsAside(&c.x, &c.y, .7f)) continue;
-        float yaw = atan2f(t.y, t.x);
-        int roll = (i * 13 + k * 7) & 7;
-        if (seats < 3 && roll == 2) {
-          prop(PR_BENCH, {c.x, .04f, c.y}, yaw + PI * .5f);
-          seats++;
-        } else if (pots < 4 && roll == 4) {
-          prop(PR_PLANTER, {c.x, .04f, c.y}, yaw);
-          pots++;
-        } else if (trees < 4 && roll == 5) {
-          prop(PR_TREE_A + ((i + k) % 3), {c.x, .04f, c.y}, yaw);
-          trees++;
-        }
-      }
-    }
-    for (int i = 0; i < C04_WAYS_N; i++) {
-      const GtamsWay &w = C04_WAYS[i];
-      if (w.kind != 2 || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
-      float walked = 0;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 1.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        walked += L;
-        if (walked < 7.f) continue;
-        walked = 0;
-        vec2 c = (a + b) * .5f + n * w.offset;
-        if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
-        if (gtamsInWater(c.x, c.y) || gtamsOnBridge(c.x, c.y) || gtamsInsideMass(c.x, c.y)) continue;
-        if (!gtamsAside(&c.x, &c.y, .7f)) continue;
-        float yaw = atan2f(t.y, t.x);
-        int roll = (i * 13 + k * 7) & 7;
-        if (seats < 3 && roll == 2) {
-          prop(PR_BENCH, {c.x, .04f, c.y}, yaw + PI * .5f);
-          seats++;
-        } else if (pots < 4 && roll == 4) {
-          prop(PR_PLANTER, {c.x, .04f, c.y}, yaw);
-          pots++;
-        } else if (trees < 4 && roll == 5) {
-          prop(PR_TREE_A + ((i + k) % 3), {c.x, .04f, c.y}, yaw);
-          trees++;
-        }
-      }
-    }
-    for (int i = 0; i < C08_WAYS_N; i++) {
-      const GtamsWay &w = C08_WAYS[i];
-      if (w.kind != 2 || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
-      float walked = 0;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 1.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        walked += L;
-        if (walked < 7.f) continue;
-        walked = 0;
-        vec2 c = (a + b) * .5f + n * w.offset;
-        if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
-        if (gtamsInWater(c.x, c.y) || gtamsOnBridge(c.x, c.y) || gtamsInsideMass(c.x, c.y)) continue;
-        if (!gtamsAside(&c.x, &c.y, .7f)) continue;
-        float yaw = atan2f(t.y, t.x);
-        int roll = (i * 13 + k * 7) & 7;
-        if (seats < 3 && roll == 2) {
-          prop(PR_BENCH, {c.x, .04f, c.y}, yaw + PI * .5f);
-          seats++;
-        } else if (pots < 4 && roll == 4) {
-          prop(PR_PLANTER, {c.x, .04f, c.y}, yaw);
-          pots++;
-        } else if (trees < 4 && roll == 5) {
-          prop(PR_TREE_A + ((i + k) % 3), {c.x, .04f, c.y}, yaw);
-          trees++;
-        }
-      }
-    }
-    for (int i = 0; i < C09_WAYS_N; i++) {
-      const GtamsWay &w = C09_WAYS[i];
-      if (w.kind != 2 || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
-      float walked = 0;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 1.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        walked += L;
-        if (walked < 7.f) continue;
-        walked = 0;
-        vec2 c = (a + b) * .5f + n * w.offset;
-        if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
-        if (gtamsInWater(c.x, c.y) || gtamsOnBridge(c.x, c.y) || gtamsInsideMass(c.x, c.y)) continue;
-        if (!gtamsAside(&c.x, &c.y, .7f)) continue;
-        float yaw = atan2f(t.y, t.x);
-        int roll = (i * 13 + k * 7) & 7;
-        if (seats < 3 && roll == 2) {
-          prop(PR_BENCH, {c.x, .04f, c.y}, yaw + PI * .5f);
-          seats++;
-        } else if (pots < 4 && roll == 4) {
-          prop(PR_PLANTER, {c.x, .04f, c.y}, yaw);
-          pots++;
-        } else if (trees < 4 && roll == 5) {
-          prop(PR_TREE_A + ((i + k) % 3), {c.x, .04f, c.y}, yaw);
-          trees++;
-        }
-      }
-    }
-for (int i = 0; i < C10_WAYS_N; i++) {
-      const GtamsWay &w = C10_WAYS[i];
-      if (w.kind != 2 || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
-      float walked = 0;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 1.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        walked += L;
-        if (walked < 7.f) continue;
-        walked = 0;
-        vec2 c = (a + b) * .5f + n * w.offset;
-        if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
-        if (gtamsInWater(c.x, c.y) || gtamsOnBridge(c.x, c.y) || gtamsInsideMass(c.x, c.y)) continue;
-        if (!gtamsAside(&c.x, &c.y, .7f)) continue;
-        float yaw = atan2f(t.y, t.x);
-        int roll = (i * 13 + k * 7) & 7;
-        if (seats < 3 && roll == 2) {
-          prop(PR_BENCH, {c.x, .04f, c.y}, yaw + PI * .5f);
-          seats++;
-        } else if (pots < 4 && roll == 4) {
-          prop(PR_PLANTER, {c.x, .04f, c.y}, yaw);
-          pots++;
-        } else if (trees < 4 && roll == 5) {
-          prop(PR_TREE_A + ((i + k) % 3), {c.x, .04f, c.y}, yaw);
-          trees++;
-        }
-      }
-    }
-for (int i = 0; i < C10_WAYS_N; i++) {
-      const GtamsWay &w = C10_WAYS[i];
+    // Every area's pedestrian ways, once each (C10 used to be listed twice: stacked props).
+    for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.wayN; i++) {
+      const GtamsWay &w = u.ways[i];
       if (w.kind != 2 || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
       float walked = 0;
       for (int k = 0; k + 1 < w.n; k++) {
@@ -1345,85 +994,9 @@ for (int i = 0; i < C10_WAYS_N; i++) {
       if (gtamsHitsTile(GTAMS_WATERS[i].p, GTAMS_WATERS[i].n, x0, x1, z0, z1)) quay(GTAMS_WATERS[i].p, GTAMS_WATERS[i].n);
   }
   static bool gtamsOnCycle(float x, float z) {
-    for (int i = 0; i < GTAMS_WAYS_N; i++) {
-      const GtamsWay &w = GTAMS_WAYS[i];
-      if (w.kind != 1) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d), t = 0;
-        if (L < 1e-3f) continue;
-        vec2 n{-d.y / L, d.x / L};
-        if (gtamsSegDist(x, z, a + n * w.offset, b + n * w.offset, t) < w.width * .5f + .2f) return true;
-      }
-    }
-    for (int i = 0; i < C01_WAYS_N; i++) {
-      const GtamsWay &w = C01_WAYS[i];
-      if (w.kind != 1) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d), t = 0;
-        if (L < 1e-3f) continue;
-        vec2 n{-d.y / L, d.x / L};
-        if (gtamsSegDist(x, z, a + n * w.offset, b + n * w.offset, t) < w.width * .5f + .2f) return true;
-      }
-    }
-    for (int i = 0; i < C02_WAYS_N; i++) {
-      const GtamsWay &w = C02_WAYS[i];
-      if (w.kind != 1) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d), t = 0;
-        if (L < 1e-3f) continue;
-        vec2 n{-d.y / L, d.x / L};
-        if (gtamsSegDist(x, z, a + n * w.offset, b + n * w.offset, t) < w.width * .5f + .2f) return true;
-      }
-    }
-    for (int i = 0; i < C03_WAYS_N; i++) {
-      const GtamsWay &w = C03_WAYS[i];
-      if (w.kind != 1) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d), t = 0;
-        if (L < 1e-3f) continue;
-        vec2 n{-d.y / L, d.x / L};
-        if (gtamsSegDist(x, z, a + n * w.offset, b + n * w.offset, t) < w.width * .5f + .2f) return true;
-      }
-    }
-    for (int i = 0; i < C05_WAYS_N; i++) {
-      const GtamsWay &w = C05_WAYS[i];
-      if (w.kind != 1) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d), t = 0;
-        if (L < 1e-3f) continue;
-        vec2 n{-d.y / L, d.x / L};
-        if (gtamsSegDist(x, z, a + n * w.offset, b + n * w.offset, t) < w.width * .5f + .2f) return true;
-      }
-    }
-    for (int i = 0; i < C04_WAYS_N; i++) {
-      const GtamsWay &w = C04_WAYS[i];
-      if (w.kind != 1) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d), t = 0;
-        if (L < 1e-3f) continue;
-        vec2 n{-d.y / L, d.x / L};
-        if (gtamsSegDist(x, z, a + n * w.offset, b + n * w.offset, t) < w.width * .5f + .2f) return true;
-      }
-    }
-    for (int i = 0; i < C08_WAYS_N; i++) {
-      const GtamsWay &w = C08_WAYS[i];
-      if (w.kind != 1) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d), t = 0;
-        if (L < 1e-3f) continue;
-        vec2 n{-d.y / L, d.x / L};
-        if (gtamsSegDist(x, z, a + n * w.offset, b + n * w.offset, t) < w.width * .5f + .2f) return true;
-      }
-    }
-    for (int i = 0; i < C09_WAYS_N; i++) {
-      const GtamsWay &w = C09_WAYS[i];
+    for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.wayN; i++) {
+      const GtamsWay &w = u.ways[i];
       if (w.kind != 1) continue;
       for (int k = 0; k + 1 < w.n; k++) {
         vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
@@ -1455,15 +1028,7 @@ for (int i = 0; i < C10_WAYS_N; i++) {
         }
       }
     };
-    scan(GTAMS_WAYS, GTAMS_WAYS_N, gi.wOff[0]);
-    scan(C01_WAYS, C01_WAYS_N, gi.wOff[1]);
-    scan(C02_WAYS, C02_WAYS_N, gi.wOff[2]);
-    scan(C03_WAYS, C03_WAYS_N, gi.wOff[3]);
-    scan(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
-    scan(C04_WAYS, C04_WAYS_N, gi.wOff[6]);
-    scan(C08_WAYS, C08_WAYS_N, gi.wOff[7]);
-    scan(C09_WAYS, C09_WAYS_N, gi.wOff[8]);
-    scan(C10_WAYS, C10_WAYS_N, gi.wOff[9]);
+    for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN, gi.wOff[u.slot]);
     return atan2f(hit.y - z, hit.x - x);
   }
   void gtamsNietjes(vec2 c, float yaw, bool solidOn) {

@@ -53834,118 +53834,9 @@ struct WalkNet {
     dam.assign(DAM_SQUARE, DAM_SQUARE + DAM_SQUARE_N);
     loop(dam, 1.6f, 3.4f, .03f, 7502, PLAZA);
     // Pavement walks follow the sidewalk ribbons, so people stay off the carriageway and the bike lanes.
-    for (int i = 0; i < GTAMS_WAYS_N; i++) {
-      const GtamsWay &w = GTAMS_WAYS[i];
-      if (w.kind != 2 || w.n < 2) continue;
-      std::vector<vec3> line;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < .6f) continue;
-        vec2 n{-d.y / L, d.x / L};
-        vec2 p = a + n * w.offset;
-        vec2 q = b + n * w.offset;
-        vec2 mid = (p + q) * .5f;
-        if (!gtamsWalkDry(p.x, p.y) || !gtamsWalkDry(q.x, q.y) || !gtamsWalkDry(mid.x, mid.y)) {
-          if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
-          line.clear();
-          continue;
-        }
-        if (line.empty() || len(vec2{line.back().x, line.back().z} - p) > .4f) line.push_back({p.x, .07f, p.y});
-        line.push_back({q.x, .07f, q.y});
-      }
-      if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
-    }
-    for (int i = 0; i < C01_WAYS_N; i++) {
-      const GtamsWay &w = C01_WAYS[i];
-      if (w.kind != 2 || w.n < 2) continue;
-      std::vector<vec3> line;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < .6f) continue;
-        vec2 n{-d.y / L, d.x / L};
-        vec2 p = a + n * w.offset;
-        vec2 q = b + n * w.offset;
-        vec2 mid = (p + q) * .5f;
-        if (!gtamsWalkDry(p.x, p.y) || !gtamsWalkDry(q.x, q.y) || !gtamsWalkDry(mid.x, mid.y)) {
-          if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
-          line.clear();
-          continue;
-        }
-        if (line.empty() || len(vec2{line.back().x, line.back().z} - p) > .4f) line.push_back({p.x, .07f, p.y});
-        line.push_back({q.x, .07f, q.y});
-      }
-      if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
-    }
-    for (int i = 0; i < C02_WAYS_N; i++) {
-      const GtamsWay &w = C02_WAYS[i];
-      if (w.kind != 2 || w.n < 2) continue;
-      std::vector<vec3> line;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < .6f) continue;
-        vec2 n{-d.y / L, d.x / L};
-        vec2 p = a + n * w.offset;
-        vec2 q = b + n * w.offset;
-        vec2 mid = (p + q) * .5f;
-        if (!gtamsWalkDry(p.x, p.y) || !gtamsWalkDry(q.x, q.y) || !gtamsWalkDry(mid.x, mid.y)) {
-          if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
-          line.clear();
-          continue;
-        }
-        if (line.empty() || len(vec2{line.back().x, line.back().z} - p) > .4f) line.push_back({p.x, .07f, p.y});
-        line.push_back({q.x, .07f, q.y});
-      }
-      if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
-    }
-    for (int i = 0; i < C03_WAYS_N; i++) {
-      const GtamsWay &w = C03_WAYS[i];
-      if (w.kind != 2 || w.n < 2) continue;
-      std::vector<vec3> line;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < .6f) continue;
-        vec2 n{-d.y / L, d.x / L};
-        vec2 p = a + n * w.offset;
-        vec2 q = b + n * w.offset;
-        vec2 mid = (p + q) * .5f;
-        if (!gtamsWalkDry(p.x, p.y) || !gtamsWalkDry(q.x, q.y) || !gtamsWalkDry(mid.x, mid.y)) {
-          if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
-          line.clear();
-          continue;
-        }
-        if (line.empty() || len(vec2{line.back().x, line.back().z} - p) > .4f) line.push_back({p.x, .07f, p.y});
-        line.push_back({q.x, .07f, q.y});
-      }
-      if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
-    }
-    for (int i = 0; i < C05_WAYS_N; i++) {
-      const GtamsWay &w = C05_WAYS[i];
-      if (w.kind != 2 || w.n < 2) continue;
-      std::vector<vec3> line;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < .6f) continue;
-        vec2 n{-d.y / L, d.x / L};
-        vec2 p = a + n * w.offset;
-        vec2 q = b + n * w.offset;
-        vec2 mid = (p + q) * .5f;
-        if (!gtamsWalkDry(p.x, p.y) || !gtamsWalkDry(q.x, q.y) || !gtamsWalkDry(mid.x, mid.y)) {
-          if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
-          line.clear();
-          continue;
-        }
-        if (line.empty() || len(vec2{line.back().x, line.back().z} - p) > .4f) line.push_back({p.x, .07f, p.y});
-        line.push_back({q.x, .07f, q.y});
-      }
-      if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
-    }
-    for (int i = 0; i < C04_WAYS_N; i++) {
-      const GtamsWay &w = C04_WAYS[i];
+    for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.wayN; i++) {
+      const GtamsWay &w = u.ways[i];
       if (w.kind != 2 || w.n < 2) continue;
       std::vector<vec3> line;
       for (int k = 0; k + 1 < w.n; k++) {
@@ -68144,113 +68035,9 @@ inline void Traffic::init() {
     // way being walked, not the nearest one, so a wide quay still takes its façade bikes.
     auto wayFits = [&](float wayWidth) { return wayWidth >= 3.2f; };
     // A few bikes sit side-on against a wall, clear of doorways. Most parking is at racks.
-    for (int i = 0; i < GTAMS_WAYS_N; i++) {
-      const GtamsWay &w = GTAMS_WAYS[i];
-      if (w.kind != 2 || w.n < 2 || !wayFits(w.width)) continue;
-      float gap = q.r(8.f, 16.f);
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 2.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        for (float s = gap; s < L - 2.f; s += q.r(18.f, 28.f)) {
-          if (!q.chance(.55f)) continue;
-          int row = q.chance(.45f) ? 2 : 1;
-          for (int e = 0; e < row; e++) {
-            vec2 c = a + t * (s + e * 1.85f) + n * w.offset;
-            float px = c.x, pz = c.y, yaw = atan2f(t.y, t.x);
-            if (gtamsFacadePark(c.x, c.y, &px, &pz, &yaw)) parkBike({px, pz}, yaw);
-          }
-        }
-        gap = 0;
-      }
-    }
-    for (int i = 0; i < C01_WAYS_N; i++) {
-      const GtamsWay &w = C01_WAYS[i];
-      if (w.kind != 2 || w.n < 2 || !wayFits(w.width)) continue;
-      float gap = q.r(8.f, 16.f);
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 2.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        for (float s = gap; s < L - 2.f; s += q.r(18.f, 28.f)) {
-          if (!q.chance(.55f)) continue;
-          int row = q.chance(.45f) ? 2 : 1;
-          for (int e = 0; e < row; e++) {
-            vec2 c = a + t * (s + e * 1.85f) + n * w.offset;
-            float px = c.x, pz = c.y, yaw = atan2f(t.y, t.x);
-            if (gtamsFacadePark(c.x, c.y, &px, &pz, &yaw)) parkBike({px, pz}, yaw);
-          }
-        }
-        gap = 0;
-      }
-    }
-    for (int i = 0; i < C02_WAYS_N; i++) {
-      const GtamsWay &w = C02_WAYS[i];
-      if (w.kind != 2 || w.n < 2 || !wayFits(w.width)) continue;
-      float gap = q.r(8.f, 16.f);
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 2.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        for (float s = gap; s < L - 2.f; s += q.r(18.f, 28.f)) {
-          if (!q.chance(.55f)) continue;
-          int row = q.chance(.45f) ? 2 : 1;
-          for (int e = 0; e < row; e++) {
-            vec2 c = a + t * (s + e * 1.85f) + n * w.offset;
-            float px = c.x, pz = c.y, yaw = atan2f(t.y, t.x);
-            if (gtamsFacadePark(c.x, c.y, &px, &pz, &yaw)) parkBike({px, pz}, yaw);
-          }
-        }
-        gap = 0;
-      }
-    }
-    for (int i = 0; i < C03_WAYS_N; i++) {
-      const GtamsWay &w = C03_WAYS[i];
-      if (w.kind != 2 || w.n < 2 || !wayFits(w.width)) continue;
-      float gap = q.r(8.f, 16.f);
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 2.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        for (float s = gap; s < L - 2.f; s += q.r(18.f, 28.f)) {
-          if (!q.chance(.55f)) continue;
-          int row = q.chance(.45f) ? 2 : 1;
-          for (int e = 0; e < row; e++) {
-            vec2 c = a + t * (s + e * 1.85f) + n * w.offset;
-            float px = c.x, pz = c.y, yaw = atan2f(t.y, t.x);
-            if (gtamsFacadePark(c.x, c.y, &px, &pz, &yaw)) parkBike({px, pz}, yaw);
-          }
-        }
-        gap = 0;
-      }
-    }
-    for (int i = 0; i < C05_WAYS_N; i++) {
-      const GtamsWay &w = C05_WAYS[i];
-      if (w.kind != 2 || w.n < 2 || !wayFits(w.width)) continue;
-      float gap = q.r(8.f, 16.f);
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d);
-        if (L < 2.f) continue;
-        vec2 t = d * (1.f / L), n{-t.y, t.x};
-        for (float s = gap; s < L - 2.f; s += q.r(18.f, 28.f)) {
-          if (!q.chance(.55f)) continue;
-          int row = q.chance(.45f) ? 2 : 1;
-          for (int e = 0; e < row; e++) {
-            vec2 c = a + t * (s + e * 1.85f) + n * w.offset;
-            float px = c.x, pz = c.y, yaw = atan2f(t.y, t.x);
-            if (gtamsFacadePark(c.x, c.y, &px, &pz, &yaw)) parkBike({px, pz}, yaw);
-          }
-        }
-        gap = 0;
-      }
-    }
-    for (int i = 0; i < C04_WAYS_N; i++) {
-      const GtamsWay &w = C04_WAYS[i];
+    for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.wayN; i++) {
+      const GtamsWay &w = u.ways[i];
       if (w.kind != 2 || w.n < 2 || !wayFits(w.width)) continue;
       float gap = q.r(8.f, 16.f);
       for (int k = 0; k + 1 < w.n; k++) {
@@ -68328,12 +68115,8 @@ inline void Traffic::init() {
         gap = 0;
       }
     };
-    for (int i = 0; i < GTAMS_WAYS_N; i++) parkQuay(GTAMS_WAYS[i]);
-    for (int i = 0; i < C01_WAYS_N; i++) parkQuay(C01_WAYS[i]);
-    for (int i = 0; i < C02_WAYS_N; i++) parkQuay(C02_WAYS[i]);
-    for (int i = 0; i < C03_WAYS_N; i++) parkQuay(C03_WAYS[i]);
-    for (int i = 0; i < C05_WAYS_N; i++) parkQuay(C05_WAYS[i]);
-    for (int i = 0; i < C04_WAYS_N; i++) parkQuay(C04_WAYS[i]);
+    for (const GtamsUnit &u : GTAMS_UNITS)
+      for (int i = 0; i < u.wayN; i++) parkQuay(u.ways[i]);
   }
 #endif
   Rng keep = cars.r;
@@ -78484,14 +78267,14 @@ struct Front {
       };
       for (int n = 0; n < 48 && (int)paths.size() < 4; n++) {
         int pick = -1, seen = 0;
-        const int wayN = GTAMS_WAYS_N + C01_WAYS_N + C02_WAYS_N + C03_WAYS_N + C05_WAYS_N + C04_WAYS_N;
+        int wayN = 0;
+        for (const GtamsUnit &u : GTAMS_UNITS) wayN += u.wayN;
         auto wayAt = [&](int i) -> const GtamsWay & {
-          if (i < GTAMS_WAYS_N) return GTAMS_WAYS[i];
-          if (i < GTAMS_WAYS_N + C01_WAYS_N) return C01_WAYS[i - GTAMS_WAYS_N];
-          if (i < GTAMS_WAYS_N + C01_WAYS_N + C02_WAYS_N) return C02_WAYS[i - GTAMS_WAYS_N - C01_WAYS_N];
-          if (i < GTAMS_WAYS_N + C01_WAYS_N + C02_WAYS_N + C03_WAYS_N) return C03_WAYS[i - GTAMS_WAYS_N - C01_WAYS_N - C02_WAYS_N];
-          if (i < GTAMS_WAYS_N + C01_WAYS_N + C02_WAYS_N + C03_WAYS_N + C05_WAYS_N) return C05_WAYS[i - GTAMS_WAYS_N - C01_WAYS_N - C02_WAYS_N - C03_WAYS_N];
-          return C04_WAYS[i - GTAMS_WAYS_N - C01_WAYS_N - C02_WAYS_N - C03_WAYS_N - C05_WAYS_N];
+          for (const GtamsUnit &u : GTAMS_UNITS) {
+            if (i < u.wayN) return u.ways[i];
+            i -= u.wayN;
+          }
+          return GTAMS_WAYS[0];
         };
         for (int i = 0; i < wayN; i++) {
           const GtamsWay &w = wayAt(i);
@@ -80618,15 +80401,7 @@ EMSCRIPTEN_KEEPALIVE void wasm_dev_scene(float *out) {
       }
     }
   };
-  scanM(GTAMS_MASSES, GTAMS_MASSES_N);
-  scanM(C01_MASSES, C01_MASSES_N);
-  scanM(C02_MASSES, C02_MASSES_N);
-  scanM(C03_MASSES, C03_MASSES_N);
-  scanM(C05_MASSES, C05_MASSES_N);
-  scanM(C04_MASSES, C04_MASSES_N);
-  scanM(C08_MASSES, C08_MASSES_N);
-  scanM(C09_MASSES, C09_MASSES_N);
-  scanM(C10_MASSES, C10_MASSES_N);
+  for (const GtamsUnit &u : GTAMS_UNITS) scanM(u.masses, u.massN);
   out[1] = bestMass > 1e8f ? -1 : bestMass;
   float bestWay = 1e9f;
   int bestKind = -1;
@@ -80642,15 +80417,7 @@ EMSCRIPTEN_KEEPALIVE void wasm_dev_scene(float *out) {
       }
     }
   };
-  scanW(GTAMS_WAYS, GTAMS_WAYS_N);
-  scanW(C01_WAYS, C01_WAYS_N);
-  scanW(C02_WAYS, C02_WAYS_N);
-  scanW(C03_WAYS, C03_WAYS_N);
-  scanW(C05_WAYS, C05_WAYS_N);
-  scanW(C04_WAYS, C04_WAYS_N);
-  scanW(C08_WAYS, C08_WAYS_N);
-  scanW(C09_WAYS, C09_WAYS_N);
-  scanW(C10_WAYS, C10_WAYS_N);
+  for (const GtamsUnit &u : GTAMS_UNITS) scanW(u.ways, u.wayN);
   out[2] = bestWay > 1e8f ? -1 : bestWay;
   out[5] = (float)bestKind;
   int near = 0;
@@ -80675,15 +80442,7 @@ EMSCRIPTEN_KEEPALIVE void wasm_dev_scene(float *out) {
       }
     }
   };
-  scanQ(GTAMS_WAYS, GTAMS_WAYS_N, gi.wOff[0]);
-  scanQ(C01_WAYS, C01_WAYS_N, gi.wOff[1]);
-  scanQ(C02_WAYS, C02_WAYS_N, gi.wOff[2]);
-  scanQ(C03_WAYS, C03_WAYS_N, gi.wOff[3]);
-  scanQ(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
-  scanQ(C04_WAYS, C04_WAYS_N, gi.wOff[6]);
-  scanQ(C08_WAYS, C08_WAYS_N, gi.wOff[7]);
-  scanQ(C09_WAYS, C09_WAYS_N, gi.wOff[8]);
-  scanQ(C10_WAYS, C10_WAYS_N, gi.wOff[9]);
+  for (const GtamsUnit &u : GTAMS_UNITS) scanQ(u.ways, u.wayN, gi.wOff[u.slot]);
   out[6] = rawD > 1e8f ? -1 : rawD;
   out[7] = boxD > 1e8f ? -1 : boxD;
   out[8] = giReady ? 1 : 0;
