@@ -30,7 +30,18 @@ ALLOW = {
     ("H", 9224): "Hotel The Exchange: dedicated hotel entrance (hotelDoor)",
     ("S", 1244): "generic shop on The Exchange's building: a hotel owns its frontage",
 }
-bad = sum(pure(k[2], k[3]) and (k[0], k[1]) not in ALLOW for k in lost + gain)
+# Collision fixes are allowed by rule: a front that z-fought another board on the reference
+# (fronts.cpp "collision" lines) may be removed or moved. Every other change in the zone fails.
+import re as _re
+_coll = open(os.path.join(ref, "frames.txt")).read() if os.path.exists(os.path.join(ref, "frames.txt")) else ""
+COLLIDING = {(k, int(n)) for a, b, c, d in _re.findall(r"collision (\w)(\d+) / (\w)(\d+)", _coll) for k, n in ((a, b), (c, d))}
+fixed = [k for k in lost + gain if pure(k[2], k[3]) and (k[0], k[1]) in COLLIDING]
+if fixed: print(f"collision fixes in the pure-Nieuwmarkt zone (allowed): {len(fixed)}")
+bad = sum(pure(k[2], k[3]) and (k[0], k[1]) not in ALLOW and (k[0], k[1]) not in COLLIDING for k in lost + gain)
 if bad: print(f"FAIL: {bad} storefronts changed inside the pure-Nieuwmarkt zone")
+_cf = os.path.join(cur, "frames.txt")
+_m = _re.search(r"board collisions (\d+)", open(_cf).read()) if os.path.exists(_cf) else None
+if _m and int(_m.group(1)):
+    print(f"FAIL: {_m.group(1)} overlapping storefront boards on the branch (z-fighting); must be 0")
+    bad += 1
 sys.exit(1 if bad else 0)
-

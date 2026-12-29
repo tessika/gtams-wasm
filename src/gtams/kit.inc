@@ -554,7 +554,7 @@
     return GTAMS_SPAWN.x >= x0 && GTAMS_SPAWN.x < x1 && GTAMS_SPAWN.z >= z0 && GTAMS_SPAWN.z < z1;
   }
   // The named board of the real coffeeshop closest to a street point, -1 when none is close.
-  int gtamsCoffeeFasciaAt(float x, float z) {
+  static int gtamsCoffeeFasciaAt(float x, float z) {
     fascias();  // makes sure the named boards exist
     int best = -1;
     float bd = 13.f * 13.f;
@@ -631,6 +631,13 @@
       // every accept/reject decision stays exactly what it was; only the drawn frame changed.
       vec2 key = mid + t * (shopW * .5f);
       if (spotTaken(key.x, key.y) || gtamsRetailOwnsWall(key.x, key.y) || gtamsHotelOwnsWall(b, mid, inward)) return;  // wall already has a front
+      if (gtamsBrandSpanHits(o, r, inward, shopW)) {
+        // A branded board already covers this stretch: it IS the front here. Count it like a placed
+        // front (slot and tile budget) so refusing the overlap changes nothing else in the tile.
+        taken.push_back({key.x, key.y});
+        placed++;
+        return;
+      }
       MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
       int fascia = (b.seed + e) % std::min(fasN, 16);
       if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
@@ -707,7 +714,12 @@
         float shopW = std::min(w - .3f, 7.2f);
         // Right vector from the street normal (see gtamsFrontRight): winding-independent, never mirrored.
         vec2 r = gtamsFrontRight(inward), o = mid - r * (shopW * .5f), key = mid + t * (shopW * .5f);  // key: see place()
-        if (spotTaken(key.x, key.y) || gtamsRetailOwnsWall(key.x, key.y) || gtamsHotelOwnsWall(b, mid, inward)) continue;  // wall already has a front
+        if (spotTaken(key.x, key.y) || gtamsRetailOwnsWall(key.x, key.y) || gtamsHotelOwnsWall(b, mid, inward)) continue;
+        if (gtamsBrandSpanHits(o, r, inward, shopW)) {  // a branded board is the front here; see place()
+          taken.push_back({key.x, key.y});
+          placed++;
+          continue;
+        }
         MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
         int fascia = (b.seed + e) % std::min(fasN, 16);
         if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
@@ -757,7 +769,7 @@
   // The wall a branded anchor snaps to: the nearest building edge within 34 m whose kerb point is
   // open street with at least 6.2 m of corridor. span is that edge's length; the caller decides
   // whether it is long enough. Shared by the draw pass and the hotel wall table so they agree.
-  static bool gtamsRetailSnap(const GtamsRetail &s, const GtamsMass *&mass, vec2 &hit, vec2 &inward, float &span) {
+  static bool gtamsRetailSnap(const GtamsRetail &s, const GtamsMass *&mass, vec2 &hit, vec2 &inward, float &span, int *edgeOut = nullptr) {
     float best = 34.f;  // how far from the placed point a building face may be
     mass = nullptr;
     auto consider = [&](const GtamsMass &b) {
@@ -787,6 +799,7 @@
         hit = mid;
         inward = inn;
         span = w;
+        if (edgeOut) *edgeOut = e;
       }
     };
     for (int m = 0; m < GTAMS_MASSES_N; m++) consider(GTAMS_MASSES[m]);
@@ -836,7 +849,101 @@
     }
     return false;
   }
+  // Branded board layout, computed once for the whole map so every tile draws the same thing.
+  // Boards that would overlap on the same wall plane are spread out: the later one slides along
+  // its wall to the nearest free stretch (staying on the wall), then narrows down to 4 m, else is
+  // skipped. Overlapping boards z-fight (the flicker). A board with room keeps its place exactly.
+  struct GtamsBrandSlot {
+    bool ok = false;
+    bool hotel = false;
+    vec2 o{}, r{}, inward{};
+    float w = 0, h = 12;  // board width; height of the building it sits on
+  };
+  static constexpr float GTAMS_BOARD_GAP = .2f;   // clear wall between two boards
+  static constexpr float GTAMS_BOARD_INSET = .15f;  // clear wall at a corner
+  static const std::vector<GtamsBrandSlot> &gtamsBrandLayout() {
+    static const std::vector<GtamsBrandSlot> v = [] {
+      std::vector<GtamsBrandSlot> out(GTAMS_RETAIL_N);
+      for (int i = 0; i < GTAMS_RETAIL_N; i++) {
+        const GtamsRetail &s = GTAMS_RETAIL[i];
+        if (s.status != 0) continue;
+        if (s.x < MAP_X0 + 4 || s.x > MAP_X1 - 4 || s.z < MAP_Z0 + 4 || s.z > MAP_Z1 - 4) continue;
+        const int fascia = gtamsRetailFascia(s.brand);
+        if (fascia < 0) continue;
+        const GtamsMass *mass = nullptr;
+        vec2 hit{}, inward{};
+        float span = 0;
+        int e = -1;
+        if (!gtamsRetailSnap(s, mass, hit, inward, span, &e) || span < 4.2f) continue;
+        const bool hotel = gtamsIsHotelFascia(fascia);
+        const vec2 r = gtamsFrontRight(inward), n = inward * -1.f;
+        // The wall's extent along r, measured from the snap point.
+        const vec2 A = mass->p[e], C = mass->p[(e + 1) % mass->n];
+        const float lo = std::min(dot(A - hit, r), dot(C - hit, r)), hi = std::max(dot(A - hit, r), dot(C - hit, r));
+        // Boards already placed on this wall plane, as occupied intervals along r.
+        std::vector<std::pair<float, float>> busy;
+        for (int j = 0; j < i; j++) {
+          const GtamsBrandSlot &q = out[j];
+          if (!q.ok || dot(q.inward, inward) < .9f) continue;
+          const vec2 qc = q.o + q.r * (q.w * .5f);
+          if (fabsf(dot(qc - hit, n)) > .5f) continue;
+          const float u = dot(qc - hit, r);
+          busy.push_back({u - q.w * .5f - GTAMS_BOARD_GAP, u + q.w * .5f + GTAMS_BOARD_GAP});
+        }
+        bool placed = false;
+        const float W0 = std::min(span - .3f, hotel ? 9.5f : 6.6f), Wmin = std::min(W0, 4.f);
+        for (float W = W0; W >= Wmin - 1e-3f && !placed; W -= .5f) {
+          const float umin = lo + W * .5f + GTAMS_BOARD_INSET, umax = hi - W * .5f - GTAMS_BOARD_INSET;
+          // The snap point itself always stays allowed: a board that fits there keeps its place
+          // exactly (so nothing moves where nothing collided). Only a board that has to make room
+          // is slid, and then it must stay on its own wall.
+          const float u0 = 0;
+          auto freeAt = [&](float u) {
+            if (u != u0 && (u < umin - 1e-4f || u > umax + 1e-4f)) return false;
+            for (auto &b : busy)
+              if (u + W * .5f > b.first && u - W * .5f < b.second) return false;
+            return true;
+          };
+          std::vector<float> cand{u0};
+          for (auto &b : busy) {
+            cand.push_back(b.first - W * .5f);
+            cand.push_back(b.second + W * .5f);
+          }
+          float best = 0, bestD = 1e9f;
+          for (float u : cand)
+            if (freeAt(u) && fabsf(u - u0) < bestD) {
+              bestD = fabsf(u - u0);
+              best = u;
+            }
+          if (bestD > 1e8f) continue;
+          GtamsBrandSlot &sl = out[i];
+          sl.ok = true;
+          sl.hotel = hotel;
+          sl.r = r;
+          sl.inward = inward;
+          sl.w = W;
+          sl.h = mass->h;
+          sl.o = hit + r * (best - W * .5f);
+          placed = true;
+        }
+      }
+      return out;
+    }();
+    return v;
+  }
+  // Does a generic board (origin o, right r, street normal n, width w) overlap any branded board?
+  static bool gtamsBrandSpanHits(vec2 o, vec2 r, vec2 inward, float w) {
+    const vec2 c = o + r * (w * .5f);
+    for (auto &q : gtamsBrandLayout()) {
+      if (!q.ok || dot(q.inward, inward) < .9f) continue;
+      const vec2 qc = q.o + q.r * (q.w * .5f);
+      if (fabsf(dot(c - qc, inward)) > .5f) continue;
+      if (fabsf(dot(c - qc, q.r)) < (w + q.w) * .5f + GTAMS_BOARD_GAP) return true;
+    }
+    return false;
+  }
   void gtamsRetailFronts(float x0, float x1, float z0, float z1) {
+    const auto &layout = gtamsBrandLayout();
     for (int i = 0; i < GTAMS_RETAIL_N; i++) {
       const GtamsRetail &s = GTAMS_RETAIL[i];
       if (s.status != 0) continue;
@@ -855,26 +962,18 @@
       if (s.x < x0 - 12 || s.x >= x1 + 12 || s.z < z0 - 12 || s.z >= z1 + 12) continue;
       int fascia = gtamsRetailFascia(s.brand);
       if (fascia < 0) continue;
-      const bool hotel = gtamsIsHotelFascia(fascia);
-      int cf = hotel ? -1 : gtamsCoffeeFasciaAt(s.x, s.z);  // the real coffeeshop keeps its own name on this wall
-      if (cf >= 0) fascia = cf;
-      const GtamsMass *mass = nullptr;
-      vec2 hit{}, inward{};
-      float span = 0;
-      bool found = gtamsRetailSnap(s, mass, hit, inward, span);
-      if (gRetailTally) {
-        if (!found) gRetailTally[2]++;            // no building edge inside 34 m
-        else if (span < 4.2f) gRetailTally[3]++;  // the nearest qualifying edge is too short for a front
+      const GtamsBrandSlot &sl = layout[i];
+      if (!sl.ok) {
+        if (gRetailTally) gRetailTally[2]++;  // no wall, a too-short wall, or no free stretch on it
+        continue;
       }
-      if (!found || span < 4.2f) continue;
-      // A hotel gets the full entrance (canopy with its name, rails, flags, carpet, blade sign),
-      // not a shopfront; it is wider, up to the 9.5 m lobby the city blocks give a hotel.
-      float shopW = std::min(span - .3f, hotel ? 9.5f : 6.6f);
-      vec2 r = gtamsFrontRight(inward), o = hit - r * (shopW * .5f);
+      int cf = sl.hotel ? -1 : gtamsCoffeeFasciaAt(s.x, s.z);  // the real coffeeshop keeps its own name on this wall
+      if (cf >= 0) fascia = cf;
+      const vec2 o = sl.o, r = sl.r;
       if (o.x < x0 - 4 || o.x >= x1 + 4 || o.y < z0 - 4 || o.y >= z1 + 4) continue;
       if (gRetailTally) gRetailTally[4]++;
-      MB mesh = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
-      if (hotel) {
+      MB mesh = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-sl.inward.x, 0, -sl.inward.y});
+      if (sl.hotel) {
         Lot l;
         l.wall = 0xb89a7a;
         l.trim = 0xe4d8c2;
@@ -882,15 +981,15 @@
         l.mat = M_FACADE;
         l.G = 4.3f;
         l.F = 3.3f;
-        l.H = std::max(mass->h, 12.f);
+        l.H = std::max(sl.h, 12.f);
         l.seed = 9100 + i;
         l.floors = std::max(1, (int)((l.H - l.G) / l.F));
         l.use = US_HOTEL;
         l.corner = false;
         l.main = true;
-        hotelDoor(mesh, 0, shopW, l, GTAMS_INN0 + (fascia - gtamsFasciaHotel));
+        hotelDoor(mesh, 0, sl.w, l, GTAMS_INN0 + (fascia - gtamsFasciaHotel));
       } else {
-        shopLite(mesh, 0, shopW, 12.f, fascia, 0xc8b8a0, 9100 + i);
+        shopLite(mesh, 0, sl.w, 12.f, fascia, 0xc8b8a0, 9100 + i);
       }
     }
   }

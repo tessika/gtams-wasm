@@ -905,3 +905,27 @@ the same building ("the full building is the hotel").
    for recognisable, not 1:1 and not generic.
 13. Follow-ups from the box-index work: station shops (C06), the five anchors with no qualifying
    facade, three overlapping branded pairs.
+
+## Overlapping storefronts (flicker) — layout pass (2026-12-29)
+
+**Symptom.** Shopfronts overlapped and flickered (z-fighting), e.g. a McDonald's board on top of
+its neighbours.
+
+**Measured cause** (`tools/harness` collision detector: two boards on the same wall plane, facing
+the same way, overlapping spans). `main` had 72 collisions: 63 generic-on-branded, 9
+branded-on-branded, 0 generic-on-generic. Generic fronts only avoided a 4 m circle around a
+branded *anchor*, not the branded board's actual span, and branded boards never checked each
+other.
+
+**Fix** (`src/gtams/kit.inc`):
+- `gtamsBrandLayout()`: one deterministic, map-wide layout of branded boards, computed once. A
+  board keeps its exact place when that spot is free. If it would overlap an earlier board on the
+  same wall plane, it slides along its own wall to the nearest free stretch (0.2 m gap, 0.15 m
+  from corners), then narrows down to 4 m, else it's skipped. Every tile draws from this layout.
+- `gtamsBrandSpanHits()`: a generic front that would overlap a branded board's span is refused.
+  The branded board counts as that wall's front (slot and tile budget), so nothing else in the
+  tile changes.
+- Result: 72 -> 0 collisions; all 85 branded fronts still draw. In the pure-Nieuwmarkt zone the
+  only changes are the 15 fronts that were colliding on `main`. `fronts_diff.py` allows
+  collision fixes by rule and fails on any remaining board collision.
+

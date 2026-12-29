@@ -16,5 +16,23 @@ int main() {
       k.gtamsRetailFronts(x0, x1, z0, z1);
     }
   for (auto &f : gFronts) printf("%c %d %.2f %.2f %.3f %.3f %d\n", f.kind, f.seed, f.o.x, f.o.z, f.n.x, f.n.z, (int)f.mirrored);
+  // Collisions: two different boards on the same wall plane, facing the same way, whose spans
+  // overlap. Those z-fight (flicker). The same board emitted by two tiles is identical geometry
+  // and is counted separately as a duplicate, not a collision.
+  int coll = 0, dup = 0;
+  for (size_t i = 0; i < gFronts.size(); i++)
+    for (size_t j = i + 1; j < gFronts.size(); j++) {
+      const HFront &a = gFronts[i], &b = gFronts[j];
+      if (fabsf(a.o.x - b.o.x) > 12 || fabsf(a.o.z - b.o.z) > 12) continue;
+      if (dot(a.n, b.n) < .9f) continue;
+      vec3 ca = a.o + a.r * (a.w * .5f), cb = b.o + b.r * (b.w * .5f), d = cb - ca;
+      if (fabsf(dot(d, a.n)) > .5f) continue;                       // not the same wall plane
+      if (fabsf(dot(d, a.r)) >= (a.w + b.w) * .5f - .05f) continue;  // spans do not overlap
+      if (a.seed == b.seed && a.kind == b.kind && len(d) < .01f) { dup++; continue; }
+      coll++;
+      fprintf(stderr, "collision %c%d / %c%d at (%.1f,%.1f) overlap %.1f m\n", a.kind, a.seed, b.kind, b.seed, ca.x, ca.z,
+              (a.w + b.w) * .5f - fabsf(dot(d, a.r)));
+    }
+  fprintf(stderr, "board collisions %d  duplicate emits %d\n", coll, dup);
   fprintf(stderr, "fronts %zu  mirrored %d  facing-into-a-building %d\n", gFronts.size(), gMirrored, gInward);
 }
