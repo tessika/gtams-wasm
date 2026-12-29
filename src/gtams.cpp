@@ -2531,10 +2531,11 @@ struct Env {
   // a day is grey with a shower somewhere in it, a couple of hours are properly bright, and a storm
   // comes along once in a while. dt is real seconds.
   enum Wx { WX_CLEAR, WX_BUILD, WX_SHOWER, WX_STORM, WX_LULL };
-  Wx wx = WX_LULL;
-  float wxT = 40.f, wxTMax = 40.f;  // seconds left in this state, and how long it lasted
+  // A session opens with a front already coming in: the first shower is never more than a minute away.
+  Wx wx = WX_BUILD;
+  float wxT = 25.f, wxTMax = 25.f;  // seconds left in this state, and how long it lasted
   float wxTarget = 0;               // rain intensity the front is easing towards
-  Rng wxR{0x7a11e};
+  Rng wxR{0x7a11eu ^ (uint32_t)time(nullptr)};  // a different sky every session
 
   void enter(Wx w, float secs) {
     wx = w;
@@ -2550,19 +2551,21 @@ struct Env {
     if (wxT <= 0) {
       switch (wx) {
         case WX_CLEAR:
-          // Dutch air: a bright spell is the exception, not the rule.
-          enter(wxR.chance(.35f) ? WX_BUILD : WX_LULL, wxR.chance(.35f) ? wxR.r(50, 120) : wxR.r(25, 70));
+          // Dutch air: a bright spell is the exception, not the rule, and the next front is never far.
+          enter(wxR.chance(.6f) ? WX_BUILD : WX_LULL, wxR.r(30, 70));
           break;
         case WX_BUILD:
           // One in three fronts turns into a proper storm.
-          enter(wxR.chance(.33f) ? WX_STORM : WX_SHOWER, wxR.chance(.33f) ? wxR.r(50, 110) : wxR.r(150, 340));
+          if (wxR.chance(.3f)) enter(WX_STORM, wxR.r(60, 120));
+          else enter(WX_SHOWER, wxR.r(180, 380));
           break;
         case WX_SHOWER:
         case WX_STORM:
-          enter(WX_LULL, wxR.r(20, 70));
+          enter(WX_LULL, wxR.r(20, 50));
           break;
         case WX_LULL:
-          enter(wxR.chance(.25f) ? WX_CLEAR : WX_BUILD, wxR.chance(.25f) ? wxR.r(60, 200) : wxR.r(60, 140));
+          if (wxR.chance(.15f)) enter(WX_CLEAR, wxR.r(60, 150));
+          else enter(WX_BUILD, wxR.r(30, 70));
           break;
       }
     }
@@ -2580,7 +2583,7 @@ struct Env {
         break;
       case WX_SHOWER:
         // Hard at the start, sputtering through the middle, tapering as the front passes over.
-        wxTarget = wxFrac() < .18f ? wxR.r(.34f, .6f) : wxFrac() > .78f ? .07f : wxR.r(.16f, .44f);
+        wxTarget = wxFrac() < .18f ? wxR.r(.45f, .75f) : wxFrac() > .8f ? .12f : wxR.r(.28f, .58f);
         cloud = damp(cloud, .9f, .1f, dt);
         wind = damp(wind, 7.f, .1f, dt);
         break;
