@@ -3081,9 +3081,9 @@ static const int C03_WAYS_N = 312;
 // open havenfront, no rails. OSM split it into a dozen parallel lane segments; baked as separate
 // arches they stacked crowns and false floors. Replaced by one 22 m deck spanning bank to bank.
 static const vec2 C03_BRIDGE_0[] = {
-    {-107.661f, -530.658f},
-    {-91.916f, -548.771f},
-    {-76.171f, -566.885f}
+    {-104.0f, -532.0f},
+    {-88.0f, -547.0f},
+    {-72.0f, -562.0f}
 };
 static const int C03_BRIDGE_0_N = 3;
 
@@ -3289,7 +3289,7 @@ static const GtamsBridge C03_BRIDGES[] = {
     // The Stationsplein crossing: one broad deck, bank to bank, no rails. The baked OSM lanes
     // (0, 3, 7, 11, 14, 15, 20, 21, 24, 25, 26) all sat on this same channel; stacked as separate
     // arches they made false floors. Entry 0 is the single wide bridge; the rest are retired below.
-    {C03_BRIDGE_0, C03_BRIDGE_0_N, 22.00f, 2.20f},
+    {C03_BRIDGE_0, C03_BRIDGE_0_N, 30.00f, 2.20f},
     {C03_BRIDGE_1, C03_BRIDGE_1_N, 8.00f, 2.20f},
     {C03_BRIDGE_2, C03_BRIDGE_2_N, 3.60f, 2.20f},
     {C03_BRIDGE_4, C03_BRIDGE_4_N, 8.00f, 2.20f},
