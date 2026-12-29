@@ -322,19 +322,24 @@
   void gtamsBikeRacks(float x0, float x1, float z0, float z1) {
     // A fietsnietje is 1.9 m long with its solid box. Small alleys and steegjes keep it out:
     // racks stand only on a pavement wide enough to walk past, never inside a narrow way.
+    // The Damrak – Rokin corridor parks bikes shoulder to shoulder like the real streets:
+    // same gates, denser spacing and a budget lifted from 16 to 48 per tile.
+    const bool dense = gtamsCorridorDense((x0 + x1) * .5f, (z0 + z1) * .5f);
+    const int cap = dense ? 48 : 16;
+    const float spacing = dense ? 3.2f : 5.5f;
     int placed = 0;
     auto row = [&](const GtamsWay *ways, int n) {
-      for (int i = 0; i < n && placed < 16; i++) {
+      for (int i = 0; i < n && placed < cap; i++) {
         const GtamsWay &w = ways[i];
         if (w.kind != 2 || w.width < 3.2f || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
         float walked = 0;
-        for (int k = 0; k + 1 < w.n && placed < 16; k++) {
+        for (int k = 0; k + 1 < w.n && placed < cap; k++) {
           vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
           float L = len(d);
           if (L < 1.2f) continue;
           vec2 t = d * (1.f / L), nrm{-t.y, t.x};
           walked += L;
-          if (walked < 5.5f) continue;
+          if (walked < spacing) continue;
           walked = 0;
           vec2 c = (a + b) * .5f + nrm * w.offset;
           if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
@@ -578,6 +583,14 @@
     }
     return false;
   }
+  // The Damrak – Rokin – Nieuwendijk – Spuistraat – Dam corridor is the tourist shopping heart.
+  // Damrak runs diagonally from the station mouth (x≈-137, z≈-462) down to Dam (x≈-470, z≈-70),
+  // so the window is the whole western box the street thread crosses: x[-560,-100), z[-530,360).
+  // That covers C-01..C-05, C-08, C-09 and the base-map Warmoesstraat/Oudezijds tourist streets,
+  // and stops short of the deep Jordaan and the east base map. The cap still bounds a tile.
+  static bool gtamsCorridorDense(float cx, float cz) {
+    return cx >= -560.f && cx < -100.f && cz >= -530.f && cz < 360.f;
+  }
   void gtamsShops(float x0, float x1, float z0, float z1) {
     int fasN = (int)fascias().size();
     // Named coffeeshop boards live past gtamsFasciaBase; random block fronts must never pick one,
@@ -597,245 +610,80 @@
     // belongs on a street wide enough to take it. Narrow alleys and stegen are houses: plain
     // brick, door, window, no storefront. The corridor gate keeps fronts off those walls.
     const float shopCorridorMin = 6.2f;
-    for (int i = 0; i < GTAMS_MASSES_N && placed < 10; i++) {
+    auto place = [&](const GtamsMass &b, int e) {
+      vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
+      float w = len(d);
+      if (w < 4.4f) return;
+      vec2 t = d * (1.f / w), inward = {-t.y, t.x};
+      if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
+      vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
+      if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) return;
+      if (gtamsStreetDist(out.x, out.y) > 11.f) return;
+      if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) return;
+      float shopW = std::min(w - .3f, 7.2f);
+      // The joinery is built facing local +z, so the facade normal must point at the street and the
+      // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
+      // block, so flip the tangent and the normal together and take the far end as the origin.
+      vec2 o = mid + t * (shopW * .5f);
+      if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) return;  // sanity: wall already has a front
+      MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
+      int fascia = (b.seed + e) % std::min(fasN, 16);
+      if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
+      int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
+      if (cf >= 0) fascia = cf;
+      shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
+      taken.push_back({o.x, o.y});
+      placed++;
+    };
+    // Budget per tile: the dense corridor fills every viable front, a normal tile keeps its ten.
+    const int cap = gtamsCorridorDense((x0 + x1) * .5f, (z0 + z1) * .5f) ? 48 : 10;
+    for (int i = 0; i < GTAMS_MASSES_N && placed < cap; i++) {
       const GtamsMass &b = GTAMS_MASSES[i];
       if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
       if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < 10; e++) {
-        vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
-        float w = len(d);
-        if (w < 4.4f) continue;
-        vec2 t = d * (1.f / w), inward = {-t.y, t.x};
-        if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
-        vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
-        if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;
-        if (gtamsStreetDist(out.x, out.y) > 11.f) continue;
-        if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) continue;
-        float shopW = std::min(w - .3f, 7.2f);
-        // The joinery is built facing local +z, so the facade normal must point at the street and the
-        // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
-        // block, so flip the tangent and the normal together and take the far end as the origin.
-        vec2 o = mid + t * (shopW * .5f);
-        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
-        MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
-        int fascia = (b.seed + e) % std::min(fasN, 16);
-        if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
-        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
-        if (cf >= 0) fascia = cf;
-        shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
-        taken.push_back({o.x, o.y});
-        placed++;
-      }
+      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
     }
-    for (int i = 0; i < C01_MASSES_N && placed < 10; i++) {
+    for (int i = 0; i < C01_MASSES_N && placed < cap; i++) {
       const GtamsMass &b = C01_MASSES[i];
       if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
       if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < 10; e++) {
-        vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
-        float w = len(d);
-        if (w < 4.4f) continue;
-        vec2 t = d * (1.f / w), inward = {-t.y, t.x};
-        if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
-        vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
-        if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;
-        if (gtamsStreetDist(out.x, out.y) > 11.f) continue;
-        if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) continue;
-        float shopW = std::min(w - .3f, 7.2f);
-        // The joinery is built facing local +z, so the facade normal must point at the street and the
-        // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
-        // block, so flip the tangent and the normal together and take the far end as the origin.
-        vec2 o = mid + t * (shopW * .5f);
-        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
-        MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
-        int fascia = (b.seed + e) % std::min(fasN, 16);
-        if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
-        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
-        if (cf >= 0) fascia = cf;
-        shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
-        taken.push_back({o.x, o.y});
-        placed++;
-      }
+      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
     }
-    for (int i = 0; i < C02_MASSES_N && placed < 10; i++) {
+    for (int i = 0; i < C02_MASSES_N && placed < cap; i++) {
       const GtamsMass &b = C02_MASSES[i];
       if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
       if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < 10; e++) {
-        vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
-        float w = len(d);
-        if (w < 4.4f) continue;
-        vec2 t = d * (1.f / w), inward = {-t.y, t.x};
-        if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
-        vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
-        if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;
-        if (gtamsStreetDist(out.x, out.y) > 11.f) continue;
-        if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) continue;
-        float shopW = std::min(w - .3f, 7.2f);
-        // The joinery is built facing local +z, so the facade normal must point at the street and the
-        // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
-        // block, so flip the tangent and the normal together and take the far end as the origin.
-        vec2 o = mid + t * (shopW * .5f);
-        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
-        MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
-        int fascia = (b.seed + e) % std::min(fasN, 16);
-        if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
-        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
-        if (cf >= 0) fascia = cf;
-        shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
-        taken.push_back({o.x, o.y});
-        placed++;
-      }
+      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
     }
-    for (int i = 0; i < C03_MASSES_N && placed < 10; i++) {
+    for (int i = 0; i < C03_MASSES_N && placed < cap; i++) {
       const GtamsMass &b = C03_MASSES[i];
       if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
       if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < 10; e++) {
-        vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
-        float w = len(d);
-        if (w < 4.4f) continue;
-        vec2 t = d * (1.f / w), inward = {-t.y, t.x};
-        if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
-        vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
-        if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;
-        if (gtamsStreetDist(out.x, out.y) > 11.f) continue;
-        if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) continue;
-        float shopW = std::min(w - .3f, 7.2f);
-        // The joinery is built facing local +z, so the facade normal must point at the street and the
-        // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
-        // block, so flip the tangent and the normal together and take the far end as the origin.
-        vec2 o = mid + t * (shopW * .5f);
-        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
-        MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
-        int fascia = (b.seed + e) % std::min(fasN, 16);
-        if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
-        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
-        if (cf >= 0) fascia = cf;
-        shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
-        taken.push_back({o.x, o.y});
-        placed++;
-      }
+      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
     }
-    for (int i = 0; i < C05_MASSES_N && placed < 10; i++) {
+    for (int i = 0; i < C05_MASSES_N && placed < cap; i++) {
       const GtamsMass &b = C05_MASSES[i];
       if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
       if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < 10; e++) {
-        vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
-        float w = len(d);
-        if (w < 4.4f) continue;
-        vec2 t = d * (1.f / w), inward = {-t.y, t.x};
-        if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
-        vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
-        if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;
-        if (gtamsStreetDist(out.x, out.y) > 11.f) continue;
-        if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) continue;
-        float shopW = std::min(w - .3f, 7.2f);
-        // The joinery is built facing local +z, so the facade normal must point at the street and the
-        // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
-        // block, so flip the tangent and the normal together and take the far end as the origin.
-        vec2 o = mid + t * (shopW * .5f);
-        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
-        MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
-        int fascia = (b.seed + e) % std::min(fasN, 16);
-        if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
-        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
-        if (cf >= 0) fascia = cf;
-        shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
-        taken.push_back({o.x, o.y});
-        placed++;
-      }
+      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
     }
-    for (int i = 0; i < C04_MASSES_N && placed < 10; i++) {
+    for (int i = 0; i < C04_MASSES_N && placed < cap; i++) {
       const GtamsMass &b = C04_MASSES[i];
       if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
       if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < 10; e++) {
-        vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
-        float w = len(d);
-        if (w < 4.4f) continue;
-        vec2 t = d * (1.f / w), inward = {-t.y, t.x};
-        if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
-        vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
-        if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;
-        if (gtamsStreetDist(out.x, out.y) > 11.f) continue;
-        if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) continue;
-        float shopW = std::min(w - .3f, 7.2f);
-        // The joinery is built facing local +z, so the facade normal must point at the street and the
-        // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
-        // block, so flip the tangent and the normal together and take the far end as the origin.
-        vec2 o = mid + t * (shopW * .5f);
-        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
-        MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
-        int fascia = (b.seed + e) % std::min(fasN, 16);
-        if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
-        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
-        if (cf >= 0) fascia = cf;
-        shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
-        taken.push_back({o.x, o.y});
-        placed++;
-      }
+      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
     }
-    for (int i = 0; i < C08_MASSES_N && placed < 10; i++) {
+    for (int i = 0; i < C08_MASSES_N && placed < cap; i++) {
       const GtamsMass &b = C08_MASSES[i];
       if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
       if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < 10; e++) {
-        vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
-        float w = len(d);
-        if (w < 4.4f) continue;
-        vec2 t = d * (1.f / w), inward = {-t.y, t.x};
-        if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
-        vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
-        if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;
-        if (gtamsStreetDist(out.x, out.y) > 11.f) continue;
-        if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) continue;
-        float shopW = std::min(w - .3f, 7.2f);
-        // The joinery is built facing local +z, so the facade normal must point at the street and the
-        // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
-        // block, so flip the tangent and the normal together and take the far end as the origin.
-        vec2 o = mid + t * (shopW * .5f);
-        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
-        MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
-        int fascia = (b.seed + e) % std::min(fasN, 16);
-        if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
-        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
-        if (cf >= 0) fascia = cf;
-        shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
-        taken.push_back({o.x, o.y});
-        placed++;
-      }
+      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
     }
-    for (int i = 0; i < C09_MASSES_N && placed < 10; i++) {
+    for (int i = 0; i < C09_MASSES_N && placed < cap; i++) {
       const GtamsMass &b = C09_MASSES[i];
       if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
       if (b.h < 6.f) continue;
-      for (int e = 0; e < b.n && placed < 10; e++) {
-        vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
-        float w = len(d);
-        if (w < 4.4f) continue;
-        vec2 t = d * (1.f / w), inward = {-t.y, t.x};
-        if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
-        vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
-        if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;
-        if (gtamsStreetDist(out.x, out.y) > 11.f) continue;
-        if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) continue;
-        float shopW = std::min(w - .3f, 7.2f);
-        // The joinery is built facing local +z, so the facade normal must point at the street and the
-        // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
-        // block, so flip the tangent and the normal together and take the far end as the origin.
-        vec2 o = mid + t * (shopW * .5f);
-        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
-        MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
-        int fascia = (b.seed + e) % std::min(fasN, 16);
-        if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
-        int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
-        if (cf >= 0) fascia = cf;
-        shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
-        taken.push_back({o.x, o.y});
-        placed++;
-      }
+      for (int e = 0; e < b.n && placed < cap; e++) place(b, e);
     }
     for (int i = 0; i < C10_MASSES_N && placed < 10; i++) {
       const GtamsMass &b = C10_MASSES[i];
@@ -881,6 +729,8 @@
     if (!strcmp(brand, "Jumbo City")) return named("Jumbo");
     if (!strcmp(brand, "Rituals")) return named("RITUALS");
     if (!strcmp(brand, "De Bijenkorf")) return named("de Bijenkorf");
+    // Accented real names keep their spelling in the data, but draw with the ASCII board.
+    if (!strcmp(brand, "Herm\u00e8s")) return named("Hermes");
     // Historic brown cafés, lunchrooms and souvenir shops keep their real names in
     // the data and minimap, but draw with the classic Dutch trade fascia boards.
     if (!strcmp(brand, "'t Loosje") || !strcmp(brand, "Café Fonteyn") ||
