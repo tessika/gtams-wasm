@@ -218,26 +218,13 @@ commit that touches the city.
 
 **Open, in order:**
 
-1. **Modular story / career system** (user, URGENT, next up). Today the game has one hardcoded
-   story: the roadie/drug-mule runs to coffeeshops (`story_data.inc`, `story.inc`). Reform it so
-   stories ("careers") are modules that can be added, including by contributors:
-   - a `Career` interface (id, title, intro; start/stop; a per-frame update; a job generator;
-     the HUD/marker hooks it uses; save/load of its own state) and a **career registry** like
-     `GTAMS_UNITS` (one row per career), so the existing story becomes the first entry,
-     unchanged in behaviour;
-   - **career-specific locations:** a career declares the places it needs (e.g. coffeeshops,
-     restaurants, taxi ranks, the Centraal taxi stand), resolved from the map data
-     (`GTAMS_SHOPS`, `GTAMS_RETAIL`, OSM tags) rather than hardcoded coordinates, and may
-     enable "special building" interactions there;
-   - **career-specific features**, e.g. the vehicle it requires (taxi car, bike or scooter
-     for delivery), passenger or parcel pickup and dropoff, fares, tips, timers, ratings;
-   - first new careers: **taxi driver** (calls, pickup, dropoff, fare by distance and time)
-     and **food delivery** in the Thuisbezorgd/Deliveroo style (restaurant pickup by bike or
-     scooter, doorstep dropoff, a time window). Use parody names, not the real brands, unless
-     the user decides otherwise;
-   - a career picker in the title/pause menu; English UI, Dutch in-world lettering.
-   Read `story.inc` / `story_data.inc` and how the roadie job uses markers, the map pin and
-   save data before designing. Keep the coffeeshop story intact.
+1. **Careers: next steps** (the first version landed on 2026-12-29; see §1.2b). It needs a
+   browser pass of all three careers. Then:
+   - a visible passenger in the cab and a delivery box on the bike;
+   - ratings and tips;
+   - multi-stop jobs (a courier with two orders);
+   - career unlocks and a real taxi rank at Centraal (data, not code);
+   - contributed careers through `careers/` PRs.
 2. **Place the canal-house facades** (`src/gtams/facades.inc`, merged; API and district guide in
    `ASSETS.md` §10) on the centrum's street-facing walls, by district. Skip walls with a
    coffeeshop, hotel or branded front. Nieuwmarkt only with the user's OK. Watch
