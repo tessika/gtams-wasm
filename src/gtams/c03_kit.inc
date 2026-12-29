@@ -49,6 +49,10 @@ void gtamsC03Bridges(float x0, float x1, float z0, float z1, bool fine) {
   for (int i = 0; i < C03_BRIDGES_N; i++) {
     const GtamsBridge &b = C03_BRIDGES[i];
     if (!gtamsHitsTile(b.p, b.n, x0, x1, z0, z1)) continue;
+    float bcx = 0, bcz = 0;
+    for (int k = 0; k < b.n; k++) { bcx += b.p[k].x; bcz += b.p[k].y; }
+    bcx /= b.n; bcz /= b.n;
+    const bool railsOff = gtamsRailFreeBridge(bcx, bcz);
     MB deck = mb(), brick = mb(), cope = mb(), rail = mb();
     deck.st = S(0x8e4638, M_PAVER, .88f);
     brick.st = S(0x7a4638, M_BRICK, .86f);
@@ -81,8 +85,7 @@ void gtamsC03Bridges(float x0, float x1, float z0, float z1, bool fine) {
         vec2 cl0 = p0 + n * (hw + .08f), cr0 = p0 - n * (hw + .08f), cl1 = p1 + n * (hw + .08f), cr1 = p1 - n * (hw + .08f);
         face(cope, {l0.x, y0 + .04f, l0.y}, {l1.x, y1 + .04f, l1.y}, {cl1.x, y1 + .04f, cl1.y}, {cl0.x, y0 + .04f, cl0.y}, true);
         face(cope, {cr0.x, y0 + .04f, cr0.y}, {cr1.x, y1 + .04f, cr1.y}, {r1.x, y1 + .04f, r1.y}, {r0.x, y0 + .04f, r0.y}, true);
-        if (fine) {
-          rail.cyl({cl0.x, y0 + .92f, cl0.y}, {cl1.x, y1 + .92f, cl1.y}, .035f, .035f, 6);
+        if (fine && !railsOff) {
           rail.cyl({cl0.x, y0 + .52f, cl0.y}, {cl1.x, y1 + .52f, cl1.y}, .028f, .028f, 6);
           rail.cyl({cr0.x, y0 + .92f, cr0.y}, {cr1.x, y1 + .92f, cr1.y}, .035f, .035f, 6);
           rail.cyl({cr0.x, y0 + .52f, cr0.y}, {cr1.x, y1 + .52f, cr1.y}, .028f, .028f, 6);

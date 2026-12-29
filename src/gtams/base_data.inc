@@ -6,6 +6,11 @@ static const float GTAMS_BRIDGE_DECK = 0.42f;
 
 struct GtamsWay { const vec2 *p; int n; float width; float offset; int kind; const char *name; };
 struct GtamsBridge { const vec2 *p; int n; float width; float clear; };
+// Rails off: the Stationsplein bridge at Centraal reads open in every photo — one broad
+// stone deck, no metal. Baked bridges in this box skip their rail cylinders.
+static inline bool gtamsRailFreeBridge(float cx, float cz) {
+  return cx > -140.f && cx < 40.f && cz > -600.f && cz < -500.f;
+}
 struct GtamsWater { const vec2 *p; int n; const int (*tri)[3]; int tn; };
 // stage: how far a block has been taken. 0 skeleton shell, 1 street-dressed, 2 shops/fronts, 3 landmark/custom.
 // Strips baked before this field defaults to 0 via designated initialisers in the newer bakers.

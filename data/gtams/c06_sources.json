@@ -1,0 +1,28 @@
+{
+  "unit": "C-06a",
+  "part": 6,
+  "origin": {
+    "lat": 52.37273788629033,
+    "lon": 4.900350012096773,
+    "note": "De Waag OSM centroid, unchanged"
+  },
+  "supersedes": {
+    "c03_mass": "C03_MASS_0",
+    "osm_way": 57856845
+  },
+  "heights_m": {
+    "facade": 22.0,
+    "tower": 60.0,
+    "shed": 28.0
+  },
+  "osm_way_ids": {
+    "masses_from": [
+      57856845
+    ]
+  },
+  "notes": [
+    "Silhouette-only pass: three straight extrusions replacing the C-03 monolith.",
+    "C-03 emission edited to skip way 57856845 so the station does not double-block.",
+    "Facade+shed footprints tile the old monolith ring, so gtamsOpenGround reachability is unchanged."
+  ]
+}
