@@ -935,7 +935,9 @@
     for (const GtamsUnit &u : GTAMS_UNITS)
     for (int i = 0; i < u.wayN; i++) {
       const GtamsWay &w = u.ways[i];
-      if (w.kind != 2 || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
+      // Benches, planters and trees only on pedestrian ways wide enough to hold them: a steeg
+      // (under 3.2 m, the engine's narrow-way line) stays clear (user: no trees in thin alleys).
+      if (w.kind != 2 || w.width < 3.2f || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
       float walked = 0;
       for (int k = 0; k + 1 < w.n; k++) {
         vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
