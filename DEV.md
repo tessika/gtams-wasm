@@ -178,49 +178,84 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
 - Separate branch per task, separate commits per action, no AI attribution in commits/PRs.
 - English UI, Dutch only in-world. Keep `#define GTAMS 1`. Never restore the Manhattan spawn.
 
-### 1.7 Current roadmap (user, 2026-12-29)
+### 1.7 Current roadmap (user, updated 2026-12-29 end of session)
 
-Do these in order, a separate branch and separate commits per item, unless the user redirects.
-Current user focus on top of this list: **Damrak, Rokin and Dam Square (both sides) accurate —
-facade lines, shop locations, spaces — and Café Belgique with its surrounding streets**; no dead
-ends or thin walls between streets around the Dam.
+Work on `main`, one commit per action, no AI attribution, rebuild WASM after each major commit
+and give the user a test checkpoint. Run `tools/harness/run.sh` and `diff.sh main` before every
+commit that touches the city.
 
-1. **Stationsplein bridge (done 2026-12-29, C03 baker merge).** C10 still has 10 candidate lane
-   groups (`merge_parallel_decks` dry run), including 72–77 m merges to review against photos
-   before enabling it in `bake_gtams_c10.py`. Base has 2 candidates that are deliberately
-   untouched (Nieuwmarkt reference area). Original request: replace the fake, uncrossable deck west of Centraal with the real
-   flat bridge: OSM way 38572026 (`name=Stationsplein`, `bridge=yes`, centroid (-184.6, -664.3)),
-   plus the unnamed sibling decks 313316013, 1069648859, 1087004424, 1102692700, all in
-   x[-196,-168] z[-676,-648]. It carries Stationsplein over the water towards Damrak and the city.
-2. **More bikes**: more bike traffic and more parked bikes.
-3. **Lively tourist areas**: crowds, stalls, restaurants and terraces. Reuse the NYC assets that
-   fit (see ASSETS.md; there are more unlisted ones in `gtams.cpp`, e.g. `hotelDoor`, `lobby`,
-   `bladeSign`, `flagpole`, canopies, docks).
-4. **Weather**: changes more often, rains more often.
-5. **More real Amsterdam shop variety** on the streets.
-6. **Main hotels across the centre** at their real addresses, especially around Dam Square (use
-   the hotel entrance above).
-7. **Classic Dutch canal-house fronts** in the centre (gables, cornices, hoist beams). The outer
-   areas can stay modern. This probably needs new procedural assets.
-8. **Flagship buildings** (optional): Centraal, Dam Square / Royal Palace, Damrak / Rokin, Red
-   Light District, Bloemenmarkt.
-9. **Coffeeshops** are focal story destinations: reflect each real shop's name, brand and style,
-   with dark tinted windows. Improve their look when touching fronts.
-10. **Bike paths, roads, sidewalks are confused** (user screenshot, 2026-12-29): pedestrians walk
-   in the red bike lane while the grey sidewalk beside it is empty, and bikes and walkers jam.
-   Root-cause first: check whether the walk net / pedestrian lanes are generated on kind-1
-   (cycle) ribbons, or whether sidewalk ribbons and cycle ribbons overlap in the bake. Then make
-   bikes and pedestrians avoid obstacles locally (steer left/right around a blocker instead of
-   stopping) so they never jam. Bikes and bike paths are crucial in Amsterdam: give them priority.
-11. **No trees in thin alleys or small pathways** (seen between Rokin and Nieuwmarkt). Street
-   life must use the way's own width, not the nearest way's (the v47 lesson), and skip stegen.
-12. **Style pass for the main areas**: look up real reference photos and move colours and
-   materials towards them (brick tones, paving, street furniture), keeping it realistic. Aim
-   for recognisable, not 1:1 and not generic.
-13. Follow-ups from the box-index work: station shops (C06), the five anchors with no qualifying
-   facade, three overlapping branded pairs.
+**Open, in order:**
 
-Growth after that: the westward push and park priority in §6 ("Growth roadmap").
+1. **Modular story / career system** (user, URGENT, next up). Today the game has one hardcoded
+   story: the roadie/drug-mule runs to coffeeshops (`story_data.inc`, `story.inc`). Reform it so
+   stories ("careers") are modules that can be added, including by contributors:
+   - a `Career` interface (id, title, intro; start/stop; a per-frame update; a job generator;
+     the HUD/marker hooks it uses; save/load of its own state) and a **career registry** like
+     `GTAMS_UNITS` (one row per career), so the existing story becomes the first entry,
+     unchanged in behaviour;
+   - **career-specific locations:** a career declares the places it needs (e.g. coffeeshops,
+     restaurants, taxi ranks, the Centraal taxi stand), resolved from the map data
+     (`GTAMS_SHOPS`, `GTAMS_RETAIL`, OSM tags) rather than hardcoded coordinates, and may
+     enable "special building" interactions there;
+   - **career-specific features**, e.g. the vehicle it requires (taxi car, bike or scooter
+     for delivery), passenger or parcel pickup and dropoff, fares, tips, timers, ratings;
+   - first new careers: **taxi driver** (calls, pickup, dropoff, fare by distance and time)
+     and **food delivery** in the Thuisbezorgd/Deliveroo style (restaurant pickup by bike or
+     scooter, doorstep dropoff, a time window). Use parody names, not the real brands, unless
+     the user decides otherwise;
+   - a career picker in the title/pause menu; English UI, Dutch in-world lettering.
+   Read `story.inc` / `story_data.inc` and how the roadie job uses markers, the map pin and
+   save data before designing. Keep the coffeeshop story intact.
+2. **Place the canal-house facades** (`src/gtams/facades.inc`, merged; API and district guide in
+   `ASSETS.md` §10) on the centrum's street-facing walls, by district. Skip walls with a
+   coffeeshop, hotel or branded front. Nieuwmarkt only with the user's OK. Watch
+   `__tileAudit` (~500 triangles per house near).
+3. **Review the C-14 PR** from the external agent (`docs/briefs/C-14.md`; prompt in
+   `tmp/agent-prompt-C-14.md`), then brief C-15+ (the westward plan in the brief, §6).
+4. **Bloemenmarkt dressing:** flower stalls along the Singel at the Bloemenmarkt (reuse
+   `gtamsFlowerStall` from `dam_kit.inc`).
+5. **Dead-end review:** `run.sh` reports 37 dead ends into a wall. Check each against OSM and fix
+   in the bakers (most are likely more passages, or courtyard entrances).
+6. **Centraal Station redesign** to resemble the real building (two towers, central bay, red
+   brick with cream bands). This also resolves the 20 station-internal tunnels and the C03/C06
+   shell overlap.
+7. **C-13** (Waterlooplein and the centre south of Nieuwmarkt, x[-320,320] z[360,720]): the last
+   strip of the centrum.
+8. **Bike paths vs sidewalks:** pedestrians walk in the red bike lane while the sidewalk is
+   empty. Find the root cause first (does the walk net use kind-1 ribbons, or do sidewalk and
+   cycle ribbons overlap?), then add local avoidance so bikes and walkers steer around each
+   other. Give bikes priority.
+9. **No trees in thin alleys:** `gtamsStreetLife` dresses every kind-2 way regardless of width;
+   skip ways under ~3.2 m.
+10. **More bikes and livelier tourist areas** (bike traffic and parking; crowds, stalls,
+    terraces; reuse NYC assets).
+11. **Weather:** changes more often, more rain.
+12. **Coffeeshops:** each real shop's brand look, with dark tinted windows (story destinations).
+13. **Style pass from Street View** per main area (Damrak first: brick-paved sidewalks, tram
+    tracks, planters, bollards; recognisable, not 1:1).
+14. **C10 bridge candidates:** 10 lane groups to review against photos before enabling the
+    merge in `bake_gtams_c10.py`.
+15. Smaller follow-ups: the station shops (C06 isn't scanned for branded fronts); The Mexican,
+    H&M Dam, P&C Dam, McDonald's Nieuwendijk 212 and The Boots have no qualifying facade; three
+    overlapping branded pairs to separate in data; `gtams_place.py` doesn't parse C06/C10.
+
+**Done this session (2026-12-29), for reference:**
+- Box-index offsets (invisible fronts outside Nieuwmarkt); mirrored storefronts; hotel entrances
+  that own their building; the storefront collision layout pass; random fronts deal generic
+  trade boards only.
+- One flat deck per crossing (Stationsplein, Sint Nicolaasbrug, Muntplein, ...); building
+  passages are streets; ownership from what a unit emitted (Damrak facade holes); wall-based
+  frontage (Rokin); building relations in every strip (Royal Palace).
+- The `GTAMS_UNITS` registry: every per-area loop. It restored walkers, parked cars and bikes,
+  and the title flight to C08–C10.
+- Beursplein with the Charging Bull; Café Belgique and Gravenstraat street art; 23+ real brand
+  shops; Manneken Pis, Maoz, Henri Willig.
+- Centrum extension: C-11 (Dam west, Royal Palace, Nieuwe Kerk, Singel north) and C-12
+  (Kalverstraat, Spui, Begijnhof, Muntplein, Bloemenmarkt). The map now spans x[-880,320]
+  z[-800,720].
+- The city map fits the whole built city. The loading ticket shows the build date.
+- The `MAP_EXTEND.md` rulebook rewrite; the facade asset library (dev showcase:
+  `Module._wasm_dev_facade_showcase(1)`, then `tp(-157, -755, -1.571)`).
 
 ### 1.8 Known inconsistencies found in the 2026-12-29 documentation audit
 
