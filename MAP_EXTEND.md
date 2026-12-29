@@ -1,215 +1,627 @@
-# MAP_EXTEND.md — extending the GTAms city
+# MAP_EXTEND.md — the rulebook for extending the GTAms city
 
-This document teaches an agent how we extend the Amsterdam map in this repo. Follow it exactly.
-It covers the coordinate system, file naming, the bake → hook → build → test pipeline, the
-parallel-work division of labour, and the acceptance criteria. `DEV.md` holds the live task
-board, open defects, and locked decisions; `ASSETS.md` inventories the reusable NYC engine
-pieces. Read both. When they disagree, `DEV.md` wins for status and decisions.
+This is the rulebook for every agent that joins to extend Amsterdam through a pull request. Follow
+it exactly. `DEV.md` holds the architecture overview, the live state, the roadmap and the history;
+`ASSETS.md` lists the reusable NYC engine pieces. When this file and `DEV.md` disagree on a
+*procedure*, this file wins; on *status and user decisions*, `DEV.md` wins.
 
----
-
-## 1. The one-paragraph version
-
-Each contiguous city strip is a numbered work unit (`C-01` … `C-99`). A unit gets its own
-Python baker (`tools/bake_gtams_cXX.py`) that reads a cached OSM extract from `data/gtams/`
-and writes generated data (`src/gtams/cXX_data.inc`) plus, if it draws custom geometry, a kit
-file (`src/gtams/cXX_kit.inc`). The parent session hooks the data into the engine (includes,
-tile dispatch, query loops, road graph, chart, MAP_* bounds), rebuilds the WASM, bumps the
-cache version, and reviews in the browser. Expansion agents bake; the parent hooks and tests.
-A strip ships when its sealed-route audit reads 0 and its seams match the neighbouring strips.
+Every path, function and command below was checked against the tree at commit `98eb29f`
+(2026-12-29). Line numbers drift: find things with the `grep` shown, not with the number.
 
 ---
 
-## 2. Coordinate system (never change this)
+## 0. Read this first: the non-negotiable rules
 
-- World units are metres. `x` = east, `z` = south, `y` = up.
-- Origin is the **Waag** (Nieuwmarkt): lat `52.37273788629033`, lon `4.900350012096773`.
-  Projection helpers live in `tools/bake_gtams_a01.py` — import them, do not reinvent them.
-- Street ground is `y = 0`. Canal surface `WATER_Y = -2.2`, canal bed `-3.2`.
-- Live map bounds live in `src/gtams.cpp` under `#if GTAMS` (currently
-  `MAP_X0 = -560, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 360`, `gtams.cpp` ~line 4924). A new
-  strip that reaches past a bound must grow that bound — parent only, and it must be recorded in
-  `DEV.md`.
-- Spawn `{0, 0, 28}`, yaw `-π/2` (looking north at De Waag).
-- Landmark anchors: Dam ≈ `(-529, -38)`, Dam Square way `94756489` ≈ `x[-655, -399], z[-123, 37]`,
-  Centraal ≈ `(-5, -680)`. Full-footprint target is the Singelgracht ring; priority growth is
-  west toward Plein '40-'45 (see DEV.md growth roadmap).
+1. **Nieuwmarkt is the reference area and is untouchable.** The user calls it perfect.
+   `tools/harness/diff.sh main` must exit 0. A change inside the pure-Nieuwmarkt zone needs the
+   user's explicit OK and an allow-list entry with the reason (§11.2).
+2. **Real Amsterdam, verified.** Street positions, canal lines, bridges, building lines and shop
+   addresses come from OSM and are checked against a map and street-level imagery. Never claim a
+   gap, a fix or a shop location without having looked at the real geometry (§5).
+3. **No dead ends, no sealed routes, no thin walls between streets.** A real steeg, passage or
+   street connection stays open. Never delete a way to hide an overlap: clip the building.
+4. **Generated files are output.** Never hand-edit `src/gtams/*_data.inc` or `src/gtams/retail.inc`.
+   Fix the baker or the JSON and regenerate. Before changing a baker, prove that re-running it
+   unchanged reproduces its output byte for byte (`cmp`, §11.4).
+5. **Every baker uses the shared helpers** (`gtams_corridor`, `gtams_passages`,
+   `gtams_frontage`, `gtams_bridges`) and reads ownership from `data/gtams/<unit>_sources.json` (§6).
+6. **Find the root cause; never widen a global gate** (reach, corridor, `GTAMS_WAY_PAD`) to make
+   one area work. Prove which gate rejects a thing with `anchor` / `probe` first (§11.3).
+7. **Hooking a unit follows the box-index slot rules to the letter** (§7). `query_audit` must
+   print `0 differ` for every query.
+8. **Storefront frames come from the street normal** via `Kit::gtamsFrontRight`. Mirrored frames
+   must stay 0. Random fronts deal **generic trade boards only**; named brands, coffeeshops and
+   hotels draw only at their real address.
+9. **Verification is mandatory** and its measured output goes in the PR description (§11, §13).
+10. **One branch per unit or task, separate commits per action, no AI attribution** in commits
+    or PRs. The maintainer rebuilds the WASM bundle and merges (§13).
+11. **Do not stop at "it compiles".** A unit counts as delivered only after the harness gates
+    pass and the browser pass in §12 is done.
 
-## 3. Naming conventions
+---
+
+## 1. How the city is made (one paragraph)
+
+The city is baked from OpenStreetMap. Each contiguous area is a **work unit**. A unit has a
+Python **baker** (`tools/bake_gtams_<unit>.py`) that reads a cached Overpass extract
+(`data/gtams/<unit>_osm.json`), applies the shared helpers, and writes **generated data**
+(`src/gtams/<unit>_data.inc`: ways, waters, bridges, masses, bounds) plus a provenance/ownership
+file (`data/gtams/<unit>_sources.json`). A hand-written **kit** (`src/gtams/<unit>_kit.inc`)
+draws that data tile by tile. The unit is then **hooked** into the engine (`src/gtams.cpp` and
+the shared `src/gtams/*.inc` loops: query, roads, chart, kit), the native **harness** proves
+nothing regressed, the maintainer **builds WASM** and the user reviews it in the **browser**.
+
+Live units today (all in `src/gtams/`; box-index slot explained in §7):
+
+| Unit | What | Data / kit | Bounds (x0..x1, z0..z1) | Slot |
+| --- | --- | --- | --- | --- |
+| A-01 | De Waag, Nieuwmarkt square, Geldersekade + Kloveniersburgwal water | `a01_data.inc` | — | — |
+| BASE (`GTAMS_*`) | Nieuwmarkt skeleton: 820 ways, 1485 masses, 63 waters, 41 bridges | `base_data.inc`, drawn by `kit.inc` | -320..320, -340..360 | 0 |
+| C-01 | Damstraat, Beursplein, Damrak mid | `c01_*` | -400..-300, -230..180 | 1 |
+| C-02 | Damrak / Damstraat mouth | `c02_*` | -470..-380, -230..180 | 2 |
+| C-03 | Damrak north, Stationsplein, Centraal | `c03_*` | -380..60, -780..-230 | 3 |
+| C-05 | Nieuwendijk / Dam north-east | `c05_*` | -560..-380, -230..-82 | 4 |
+| C-06 | Centraal station shell (masses only) | `c06_*` | -180..210, -895..-495 | 5 |
+| C-04 | Jordaan east / west canal belt north | `c04_*` | -560..-380, -800..-230 | 6 |
+| C-08 | Rokin / south canal ring | `c08_*` | -560..-320, 180..360 | 7 |
+| C-09 | Dam west edge / Kalverstraat head | `c09_*` | -560..-470, -82..180 | 8 |
+| C-10 | Prins Hendrikkade / Oosterdok east band | `c10_*` | 60..320, -800..-340 | 9 |
+| C-07a | Dam Square plaza (hand-authored ring + rim lamps) | `dam_data.inc`, `dam_kit.inc` (`gtamsDamLife`) | — | — |
+| Beursplein | Square + OSM furniture + Charging Bull | `beurs_data.inc`, `gtamsBeurspleinLife` in `dam_kit.inc` | — | — |
+| G-01 | Parks and greens | `greens_*` | — | — |
+| M-01 | Metro pavilions, bus/tram stops | `metro_*` | — | — |
+
+Live map bounds: `MAP_X0 = -560, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 360`
+(`grep -n "static const float MAP_X0" src/gtams.cpp`, the `#if GTAMS` branch).
+
+**Next free unit id: C-11.** C-07 is taken by the Dam plaza (C-07a). Never reuse an id that
+already has files, a branch (`git branch -a | grep -i c11`) or a board row in `DEV.md`.
+
+---
+
+## 2. Coordinate system (never change it)
+
+- World units are metres. `x` = east, `z` = **south**, `y` = up. North is `-z`.
+- Origin is the **Waag** OSM centroid (way 57857390): `LAT0 = 52.37273788629033`,
+  `LON0 = 4.900350012096773` (`tools/bake_gtams_a01.py`).
+- Street ground `y = 0`; canal surface `WATER_Y = -2.2`; canal bed `-3.2`.
+- Engine yaw `0` faces east (`+x`); yaw `-π/2` faces north. `yaw = atan2(dz, dx)` faces the
+  direction `(dx, dz)`.
+- Spawn `{0, 0, 28}`, yaw `-π/2` (looking north at the Waag).
+- Landmarks: Dam ≈ `(-529, -38)`; Dam Square way 94756489 ≈ `x[-655, -399] z[-123, 37]`;
+  Centraal ≈ `(-5, -680)`; Damrak mid ≈ `(-330, -316)`; Café Belgique (Gravenstraat 2,
+  OSM node 1886938068) ≈ `(-494.5, -175.4)`.
+
+### 2.1 lat/lon → x, z
+
+Import the projection; never re-derive it:
+
+```python
+from importlib.machinery import SourceFileLoader
+A01 = SourceFileLoader("bake_gtams_a01", "tools/bake_gtams_a01.py").load_module()
+x, z = A01.xz(lat, lon)          # e.g. A01.xz(52.3743146, 4.8930894) -> (-494.49, -175.45)
+```
+
+`xz()` is a local equirectangular projection:
+`mlat = 111132.92 - 559.82·cos(2·LAT0)` (≈ 111275.41 m/deg),
+`mlon = 111412.84·cos(LAT0) - 93.5·cos(3·LAT0)` (≈ 68106.14 m/deg),
+`x = (lon - LON0)·mlon`, `z = -(lat - LAT0)·mlat`.
+
+### 2.2 x, z → lat/lon (inverse)
+
+`lat = LAT0 - z / mlat`, `lon = LON0 + x / mlon`. Two existing implementations:
+`tools/gtams_passages.py::_to_latlon(x, z)` (returns `{"lat", "lon"}`) and
+`tools/amsterdam_street_view.py::game_to_wgs(x, z)` (returns `(lon, lat)`, note the order).
+
+```sh
+python3 -c "import sys; sys.path.insert(0,'tools'); import gtams_passages as g; print(g._to_latlon(-494.5, -175.4))"
+```
+
+3DBAG vertices arrive in RD New (EPSG:28992); `A01.rd_to_wgs(x, y)` converts them before `xz()`.
+
+---
+
+## 3. Work units, naming and file layout
 
 | Thing | Convention | Example |
 | --- | --- | --- |
-| Work unit id | `A-0n` for landmark/unique-façade units, `C-0n` for street strips | `C-05` |
-| Baker | `tools/bake_gtams_<unit lower>.py` | `tools/bake_gtams_c05.py` |
-| Generated data | `src/gtams/<unit>_data.inc` (never hand-edited) | `src/gtams/c05_data.inc` |
-| Generated draw code | `src/gtams/c<unit>_kit.inc` (never hand-edited) | `src/gtams/c05_kit.inc` |
-| OSM cache | `data/gtams/<unit>_osm.json` | `data/gtams/c05_osm.json` |
-| Provenance | `data/gtams/<unit>_sources.json` (per macro-block: OSM way ids, references used) | `data/gtams/c05_sources.json` |
-| Bake log | `DEV-C<unit>.md` at repo root | `DEV-C05.md` |
-| Data symbols | all upper snake with the unit tag | `C05_WAYS`, `C05_WAYS_N`, `C05_MASSES`, `C05_MASS_17`, `C05_MASS_17_TRI`, `C05_BRIDGES`, `C05_WATERS`, `C05_X0/X1/Z0/Z1` |
-| Kit entry points | `gtamsC<unit>Ways/Waters/Bridges/Masses/Baseline/Near/Far` | `gtamsC05Near` |
-| Unit bounds constant | `C<unit>_X0/X1/Z0/Z1` floats in the data file | `C05_X0 = -560.0f` |
+| Unit id | `C-nn` street strips, `A-nn` landmark/unique facades; plazas and dressing passes get a descriptive name | `C-11`, `C-07a`, Beursplein |
+| Baker | `tools/bake_gtams_<unit>.py` | `tools/bake_gtams_c10.py` |
+| OSM cache | `data/gtams/<unit>_osm.json` (stamped with `gtams_bbox`) | `data/gtams/c10_osm.json` |
+| Ownership + provenance | `data/gtams/<unit>_sources.json` (`osm_way_ids`: `streets_emitted`, `bridges_emitted`, `waters_emitted`, `masses_emitted`; plus strip, seams, skipped, notes) | `data/gtams/c08_sources.json` |
+| Generated data | `src/gtams/<unit>_data.inc` — **generated, never hand-edited** | `src/gtams/c10_data.inc` |
+| Kit (draw code) | `src/gtams/<unit>_kit.inc` — **hand-written**, copied from the previous unit's kit | `src/gtams/c10_kit.inc` |
+| Unit log | `DEV-<UNIT>.md` at repo root (rect, counts, skips, audit, hook notes, what still looks wrong) | `DEV-C05.md` |
+| Data symbols | `C11_WAYS`/`_N`, `C11_MASSES`/`_N`, `C11_MASS_17`, `C11_MASS_17_TRI`, `C11_WATERS`, `C11_BRIDGES`, `C11_X0/X1/Z0/Z1` | `C10_WAYS_N` |
+| Kit entry points | `gtamsC11Ways/Waters/Bridges/Masses`, `gtamsC11Near`, `gtamsC11Far` | `gtamsC10Near` |
 
-Next free strip number: check `DEV.md`'s task board and the `c*_data.inc` files before picking.
-**C-04 was claimed but never delivered** (the baking agent died on provider errors twice;
-nothing was written). If you take Jordaan east, take the id `C-04`; otherwise start at `C-06`.
-Never reuse an id that already has files or a board row.
+Data shape (copy `c10_data.inc` or `c08_data.inc`):
 
-## 4. What a strip contains
+- Ways (`GtamsWay {p, n, width, kind, offset, name}`). Kinds: `0` quiet brick carriageway,
+  `1` red bike path, `2` sidewalk / steeg / pedestrian street, `3` asphalt distributor,
+  `4` fietsroute shared carriageway. `gtamsCarriage(kind)` is true for 0, 3, 4. A kind-2 way
+  with `width >= 3.2` counts as a "shopping street" for storefronts and dev warps.
+  Sidewalk and bike ribbons store the road centreline plus `offset`.
+- Waters, bridges: tables with `_N`. A unit with none emits an empty table with `N = 0`;
+  queries must never dereference a null polygon.
+- Masses (`GtamsMass {p, n, tri, tn, height, cx, cz, seed}`): footprint ring + earclip
+  triangulation. Heights from OSM / 3DBAG, else the baker default.
+- Bounds floats, snapped so each edge coincides with the neighbour's edge (seams are half-open:
+  the existing neighbour owns its edge inclusively).
 
-`cXX_data.inc` is a flat list of `static const` C arrays plus tables, in this exact shape
-(copy `c05_data.inc` as the reference):
+---
 
-- Bounds floats `CXX_X0/X1/Z0/Z1` — the strip's rectangle, snapped so the edge coincides
-  with the already-baked neighbour's edge (e.g. C-05's east edge `-380` is exactly C-03's west edge).
-- Ways: `CXX_WAY_<i>[]` vertex arrays + `CXX_WAY_<i>_N`, and a `GtamsWay CXX_WAYS[]` table with
-  `CXX_WAYS_N`. Way kinds: `0` quiet brick carriageway, `1` red bike path, `2` sidewalk/steeg,
-  `3` asphalt distributor, `4` fietsroute shared carriageway. Sidewalk/bike ways carry `offset`.
-- Waters: `CXX_WATER_<i>` rings + a `GtamsWater CXX_WATERS[]` table with `CXX_WATERS_N`.
-  If the strip has no water, emit an empty table with `N = 0` — queries must tolerate `N = 0`
-  and never dereference a null polygon pointer.
-- Bridges: same pattern, `CXX_BRIDGES[]` / `CXX_BRIDGES_N`. Empty when the strip spans no canal.
-- Masses (buildings): `CXX_MASS_<i>[]` footprint rings, `CXX_MASS_<i>_TRI[][3]` earclip
-  triangulation, and a `GtamsMass CXX_MASSES[]` table
-  (`{p, n, tri, tn, height, cx, cz, seed}`). Heights from OSM/3DBAG where published, else ~14 m.
+## 4. The pipeline at a glance
 
-`cXX_kit.inc` mirrors `c05_kit.inc` exactly: `gtamsCXXWays`, `gtamsCXXWaters`,
-`gtamsCXXMasses` (brick palette `0x8d5b43` family; stone `0xb0a898`/`0x9a948a` for h ≥ 30 m or
-institutional blocks; roof `0x3a3d44`; facade UVs run continuously along the wall; collision is
-emitted only on the fine pass for masses the tile owns), then `gtamsCXXBaseline`, `gtamsCXXNear`,
-`gtamsCXXFar` gated on the unit bounds. If your strip has bridges, copy the bridge mesh code
-from `c03_kit.inc` — brick welfbruggen, open arch, dark green rail, deck meets the quay at both ends.
-
-**Kit rule:** the tile containing a mass centroid draws that whole closed shell. Every tile may
-emit its own ground slab. Never stack a second copy of the same building — the baker must skip
-footprints already emitted by baseline or another unit (read their `_sources.json` id lists).
-
-## 5. The baker contract
-
-Every baker must:
-
-1. Keep the Waag origin and the projection from `bake_gtams_a01.py`.
-2. Read a cached Overpass extract from `data/gtams/<unit>_osm.json`. Fetch fresh OSM only when
-   the extract is missing; record the bbox in the baker header. Delete a cache only when the
-   source data itself must change.
-3. Load the neighbouring units' `_sources.json` so it does not restack their footprints.
-4. Run the **corridor guard** (`tools/gtams_corridor.py`): every public way — carriageway, bike
-   path, sidewalk, footway, path, steps, named steeg — is a corridor (centreline buffered by
-   half the ribbon width + 0.75 m clearance). A footprint overlapping a corridor is clipped;
-   one losing >55% of its area is dropped whole. Never solve a seal by deleting the way.
-5. Skip footprints that cover the square, the spawn, or landmarks baked elsewhere (unless the
-   unit owns that landmark shell).
-6. Emit real OSM street names into the way table so street plates and the chart stay accurate.
-7. Print counts (ways / masses / waters / bridges), heights, and run the **sealed-route audit**:
-   sample every emitted way centreline every ~1 m; no sample may fall inside any mass of any
-   unit. The count must be **0** before the strip counts as delivered.
-8. Write `data/gtams/<unit>_sources.json` recording per macro-block which OSM ways and visual
-   references (street-level photos, Wikimedia, OSM) the massing came from. Base every block on
-   the real street's look — Amsterdam blocks are specific: canal houses 3–6 m wide with
-   capitals/scale roofs, stoops, deep narrow plots; this is not a Manhattan grid.
-9. Write a short `DEV-C<unit>.md`: strip rectangle, counts, what was skipped and why, audit
-   result, hook instructions for the parent.
-
-Bakers may not edit `src/gtams.cpp`, hook anything, build WASM, or bump the cache. Those are
-the parent's job.
-
-## 6. Hooking a strip (parent session only)
-
-A strip is not live until these hooks exist. `C-05` is the freshest worked example —
-`grep -n C05 src/gtams.cpp src/gtams/*.inc` shows every site. In order:
-
-1. **Include data** in `src/gtams.cpp` after the other `c*_data.inc` includes (~line 4969):
-   `#include "gtams/cXX_data.inc"`.
-2. **Grow `MAP_*`** if the strip reaches past the live bounds; note the change in DEV.md.
-3. **Include kit** after `kit.inc` and the other `c*_kit.inc` includes (~line 30602).
-4. **Tile dispatch**: add `k.gtamsCXXNear(...)` to the `TK_GTAMS` near case and
-   `k.gtamsCXXFar(...)` to the far case. **The near case has TWO copies** — one inside the
-   `#ifdef __EMSCRIPTEN__` audit block (which also needs a matching `gAudit.msCXX` accumulator
-   and a field in `TileAudit`/`auditPublish`) and one in the `#else` branch. Add the call to
-   both or the native build silently skips the strip.
-5. **`src/gtams/query.inc` — box index FIRST.** Every hot query is guarded by a bounding-box
-   index built once at boot by `gtamsBuildIndex()`. Its unit tables (`ms`, `mn`, `ws`, `wn`,
-   `bs`, `bn`, the water selects) have one **slot** per unit, currently 10:
-   `GTAMS, C01, C02, C03, C05, C06, C04, C08, C09, C10`. Adding a unit means: grow every table
-   by one slot, append the unit at the **same slot in all of them**, and use that slot in every
-   `scan(..., gi.wOff[slot])` / `gi.mOff[slot]` / `gi.brOff[slot]` call. Rules learnt the hard way
-   (DEV.md "Box index — the invisible-objects defect"):
-   - **Take each offset inside the loop that pushes that unit's boxes.** Hoisting
-     `gi.xOff[u] = size()` into its own loop above the push loop left every offset at 0 for
-     months, so every C-unit was box-tested against Nieuwmarkt's boxes. The symptom was buildings,
-     shops and hotels silently missing or drawn inside blocks, with no crash.
-   - A unit in the query loops but missing from the index (or at the wrong slot) is invisible or
-     misqueried. Run `tools/harness/run.sh` after hooking; `query_audit` must print `0 differ`
-     for every query.
-   - **The way-box pad (`GTAMS_WAY_PAD`, 18 m past the kerb) is load-bearing.** Don't raise it,
-     and don't add a query or gate that reaches farther expecting to see more ways. It can't,
-     and changing the pad re-shapes storefronts city-wide, Nieuwmarkt included.
-6. **`src/gtams/query.inc` query loops** — add the unit to every loop that walks unit arrays:
-   waters (`gtamsInWater`), water gap edges, way width, aside push, street distance,
-   `gtamsInsideMass`, street corridor, camera-open test, facade parking, street names, bridges
-   scan. All of them are box-guarded now; the guard uses the same index offsets as step 5.
-7. **`src/gtams/roads.inc`** — populate the road graph from `CXX_WAYS` (copy the previous
-   unit's block; the narrow-corridor one-way logic lives there).
-8. **`src/gtams/chart.inc`** — map masses (`massOf`), way ribbons (`drawWay`), waters,
-   bridges, audit `scan(CXX_WAYS, CXX_WAYS_N)`, street-name labels.
-9. **`src/gtams/kit.inc`** — street dressing loops that enumerate all units: fietsnietje rows,
-   block shopfronts (`gtamsShops`), retail edges, quay parking (`parkQuay` per way), sidewalk
-   ribbon passes.
-10. **`src/gtams.cpp` misc** — sidewalk ribbon loop, facade bike rows, quay parking, and the
-    title-flight way table (`grep -n "C05_WAYS" src/gtams.cpp` finds the concatenated way-index
-    lookup in `Front::fly`).
-11. **Retail + shops** follow automatically once masses exist (they snap to faces within
-    ~34 m). Check the result instead of assuming it: `tools/harness/run.sh` lists every
-    undrawn anchor, mirrored frame, board facing into a building and overlapping pair, and
-    `anchor <id>` / `anchor --at x z` names the gate that rejects a front.
-12. **Regression gate before the hook PR:** `tools/harness/diff.sh main` rebuilds `main` and
-    your tree natively, diffs every query answer and replays the real per-tile storefront
-    pass. It **fails on any change inside the pure-Nieuwmarkt zone** (the reference area the user
-    calls perfect). A user-requested change there goes in the `ALLOW` table of
-    `tools/harness/fronts_diff.py`, with a reason, in the same PR.
-
-**Perf gates (v78 audit, DEV.md "Streaming performance audit"):** a healthy Amsterdam tile
-assembles in under ~12 ms — measure with `window.__tileAudit` after hooking. Never call
-`W.stream(..., true)` with a radius over 55 m; never add a full-table scan inside a per-tile or
-per-candidate loop (that is the pattern that cost 25 ms/tile before the box index); new kits
-keep their unit-bounds early-out at the top of `*Near`/`*Far`.
-
-There is an old helper `tools/xtend_parent_loops.py` that duplicated `C01_*` loops into
-`C02_*`/`C03_*`; it is stale (only knows those tags). It's easier and safer to grep the
-previous unit's tag and mirror each hit by hand.
-
-## 7. Build, cache, test (parent session only)
-
-```sh
-./build.sh wasm                 # em++ -> web/gtams.<hash>.js + web/gtams.<hash>.wasm + web/version.json
-tools/harness/run.sh            # native gates: query_audit + retail_audit (must exit 0)
-tools/harness/diff.sh main      # regression gate vs main (must exit 0)
+```
+research (OSM + map + street view, §5)
+  -> bake  (tools/bake_gtams_<unit>.py -> <unit>_data.inc + <unit>_sources.json, §6)
+  -> kit   (src/gtams/<unit>_kit.inc, copied from the previous unit)
+  -> hook  (gtams.cpp + query/roads/chart/kit loops, box-index slot, §7)
+  -> verify (em++ -fsyntax-only, harness run.sh, diff.sh main, cmp, §11)
+  -> PR    (measured results + tp test spots, §13)
+  -> maintainer: ./build.sh wasm, commits the bundle, user tests in the browser (§12), merge
 ```
 
-WASM is the shipped build (GitHub Actions). The native harness only measures; it compiles the
-engine's own `query.inc` and the storefront code extracted verbatim from `kit.inc`.
+Detail passes (branded shops, hotels, plazas) skip the bake/hook steps they don't need; their
+worked examples are §8–§10.
 
-Cache busting is automatic: every build renames the artifacts to `gtams.<hash>.*` and
-`version.json` points the loader at the pair, so no manual `?v=` or `sw.js` bump is needed.
-Commit the rebuilt `web/` bundle as its own commit after each major source commit, then hand
-the user a test checkpoint. The user tests every major change in the browser before the next one.
+---
 
-Test server: `http://moysas-mac-studio:8777/index.html` (never 127.0.0.1). It serves this
-checkout's `web/`; confirm `curl http://moysas-mac-studio:8777/version.json` shows your build.
+## 5. How to look things up (mandatory before you claim anything)
 
-Review checklist in the browser:
+**Rule: confirm geometry against a map before claiming a gap, a missing building or a fix.**
+The bug report "there is a gap in the Damrak facade" was real; the fix came from comparing OSM
+footprints with what each unit *emitted*. Equally, a "gap" can be a real street or passage that
+must stay open. Look first, then change.
 
-- walk the seam streets between the new strip and its neighbour: no gaps, no overlapping
-  walls, no double buildings, road ribbons meet
-- walk one steeg the corridor guard was supposed to save
-- drive the widest street in the strip; check parking rows and one-way signs (`Module._wasm_road_counts()`)
-- open the map (M): the new streets appear, names correct, Amsterdam plan not Manhattan
-- title camera finds a built street in the new strip
-- no player can be sealed in; spawn and one fast-travel spot still work
-- storefront lettering reads the right way round (mirrored boards = a left-handed frame)
-- branded fronts appear on the street-facing wall, never on a party wall or a back alley
+### 5.1 OSM via the Overpass API
 
-Console dev tools (no key bindings, never shown in game). Paste this helper first:
+Endpoint: `https://overpass-api.de/api/interpreter` (POST, `data=<query>`). Send a generic
+`User-Agent` such as `GTAMS-dev/0.1`; never put personal details in requests. Bakers fetch through
+`A01.fetch(url, dest, query.encode())`.
+
+bbox order in Overpass is **south, west, north, east**. Get it from game coordinates with §2.2.
+
+Strip extract (the query every C-unit baker uses; from `fetch_osm()` in `tools/bake_gtams_c10.py`):
+
+```
+[out:json][timeout:120];
+(
+  way["highway"](S,W,N,E);
+  way["waterway"](S,W,N,E);
+  way["natural"="water"](S,W,N,E);
+  way["water"](S,W,N,E);
+  way["bridge"](S,W,N,E);
+  way["building"](S,W,N,E);
+  way["leisure"="park"](S,W,N,E);
+  way["place"="square"](S,W,N,E);
+  way["area:highway"](S,W,N,E);
+  way["public_transport"="platform"](S,W,N,E);
+  relation["natural"="water"](S,W,N,E);
+  relation["water"](S,W,N,E);
+  relation["waterway"="canal"](S,W,N,E);
+  relation["place"="square"](S,W,N,E);
+);
+out geom tags;
+```
+
+A square and everything OSM maps inside it (the Beursplein query, verbatim from the header of
+`src/gtams/beurs_data.inc`):
+
+```
+way(10503781);map_to_area->.a;(node(area.a)["natural"="tree"];node(area.a)["amenity"~"bench|fountain|waste_basket|bicycle_parking|drinking_water"];node(area.a)["highway"="street_lamp"];node(area.a)["tourism"="artwork"];);out body;way(10503781);out geom;
+```
+
+A shop or venue by name or brand in a bbox (both checked live on 2026-12-29):
+
+```sh
+curl -s -A "GTAMS-dev/0.1" --data-urlencode \
+  'data=[out:json][timeout:30];nwr["name"~"Belgique",i](52.3700,4.8900,52.3780,4.8990);out center tags;' \
+  https://overpass-api.de/api/interpreter
+# -> node 1886938068 "Café Belgique" amenity=pub, addr:street=Gravenstraat addr:housenumber=2
+
+curl -s -A "GTAMS-dev/0.1" --data-urlencode \
+  'data=[out:json][timeout:30];nwr["brand"="Albert Heijn"](52.3700,4.8900,52.3780,4.8990);out center tags;' \
+  https://overpass-api.de/api/interpreter
+# -> node 4453950325 Albert Heijn, Nieuwezijds Voorburgwal 226
+```
+
+Other real queries in the repo to copy from: coffeeshops (`OVERPASS_QUERY` in
+`tools/bake_gtams_shops.py`), street furniture (`tools/bake_gtams_street.py`), bus/tram stops
+(`tools/bake_gtams_metro.py`), buildings in a bbox (`osm_buildings()` in
+`tools/gtams_fill_worklist.py`).
+
+Useful OSM tags: `building`, `building:levels`, `height`, `highway` (note `busway` at
+Centraal: the C03 baker had to learn it), `tunnel=building_passage` / `covered=yes` (passages,
+§6.3), `bridge=yes` + `layer`, `area:highway`, `place=square`, `shop`, `amenity`, `brand`,
+`addr:street`, `addr:housenumber`.
+
+### 5.2 Cached extracts — use them first
+
+`data/gtams/*_osm.json` hold the extracts each baker used (`c01`…`c10`, `base`, `a01`…`a04`,
+`beursplein`, `greens`, `stops`, `street`), plus `live_map_osm.json` (buildings, greens and ways
+over the whole live map, used by `tools/gtams_gap_audit.py`). A baker re-fetches only when its
+cache is missing or the `gtams_bbox` stamp differs. Delete a cache only when the source data itself
+must change, and say so in the PR (a changed cache changes the bake).
+
+**A neighbour's cache is not its claim.** Units fetch generous margins. What a unit owns is what
+it *emitted*: `osm_way_ids` in its `_sources.json` (base writes `base_sources.json`).
+
+### 5.3 Maps and street-level imagery
+
+- **Map check:** open the area on openstreetmap.org (or any web map) and compare the facade line,
+  street connections and passages with the in-game city map (M) and with `probe` (§11.3). The OSM
+  "Query features" tool gives the way id under the cursor.
+- **Street level:** `tools/amsterdam_street_view.py` uses the free Amsterdam Panorama API and the
+  PDOK geocoder (no keys):
+  ```sh
+  python3 tools/amsterdam_street_view.py "Damrak 1, Amsterdam"
+  python3 tools/amsterdam_street_view.py --x -494.5 --z -175.4 --name gravenstraat -o /tmp/ref.jpg
+  python3 tools/amsterdam_street_view.py "Dam 1, Amsterdam" --full      # 360° panorama
+  ```
+  Committed references live in `data/gtams/street/` and `data/gtams/refs/`; the street look
+  guide is `data/gtams/street-look.md`. Google Maps / Street View are fine for a visual check, but
+  record what you looked at (address, direction) in `_sources.json` notes or the PR, and do not
+  copy their imagery into the repo.
+- **Heights / footprints:** 3DBAG and the BAG (see `tools/bake_gtams_a02.py` for the API use).
+
+### 5.4 Verifying a shop's address
+
+1. Find the node: Overpass by `name` / `brand` in a bbox (above).
+2. Check `addr:street` + `addr:housenumber` against the address you are placing, and look at it
+   on street level (the shop is on that facade, not round the corner).
+3. Convert with `A01.xz()`; the node is usually *inside* the building. The anchor must sit in
+   front of the **street-facing** wall: check with `anchor --at x z` (§11.3) and nudge onto the
+   facade if needed, recording the node id and the nudge in the row's `note`.
+
+---
+
+## 6. Writing a strip baker (worked example: `bake_gtams_c08.py` / `c10.py`)
+
+Start by copying the newest strip baker (`tools/bake_gtams_c10.py`, or `c08.py` for a canal
+strip). Both are ~750 lines with the same skeleton.
+
+### 6.1 Header and constants
+
+- Docstring: unit, strip rectangle with **every seam named** (e.g. "east x = -320 (base west
+  edge; base owns x >= -320)"), frontage rule, corridor guard, seam-street rule, sources, output.
+- `STRIP = (x0, x1, z0, z1)` and `OSM_BBOX = (south, west, north, east)` with ~45 m margin so
+  ways crossing a seam are fetched whole.
+- `CACHE`, `SOURCES`, `BASE_SOURCES`, `PRIOR_SOURCES` (every existing `c*_sources.json`).
+- `A01 = SourceFileLoader("bake_gtams_a01", ...).load_module()` for `xz`, `clean`, `area`,
+  `earclip`, `fetch`, `ring_from_way`.
+- `STREET_W` (highway → width), `DISTRIBUTOR` / `FIETSROUTE` name sets (must match what
+  neighbouring units gave the same street so seam halves match), `FRONTAGE_M`, `EDGE_ALLOW`.
+
+### 6.2 `main()` in order (c08 section comments)
+
+```python
+osm = fetch_osm()                                  # cached Overpass extract
+osm = apply_building_passages(osm)                 # 1. passages open, buildings split (§6.3)
+base_emitted = ids from base_sources.json          # 2. ownership = what units EMITTED
+prior_ids = load_emitted_ids(*PRIOR_SOURCES)
+# collect outdoor street centrelines (this strip + base/prior streets crossing in)
+# ---- streets, bike and foot ways ----            # 3. profile() -> carriageway + sidewalks + bike
+#      seam streets: a way a prior unit emitted is re-emitted clipped to THIS strip only
+# ---- canal bridges ----                          # 4. bridges = merge_parallel_decks(bridges)
+# ---- water ----
+# ---- masses, with the frontage rule and the corridor guard ----
+guard, _ = corridor.build_corridors(ways)          # 5. clip footprints off every public way
+#      skip ids already emitted by base/prior units
+#      wall_fronts_street(pts, outdoor_centres, FRONTAGE_M)   # 6. light-map frontage rule
+# ---- re-audit baked output ----
+corridor.audit(audit_ways, audit_masses, label=" C-11")      # 7. must print 0
+# write src/gtams/c11_data.inc and data/gtams/c11_sources.json, print counts
+```
+
+### 6.3 The shared helpers — every new baker must use all of them
+
+| Helper | Call | Why it exists |
+| --- | --- | --- |
+| `tools/gtams_corridor.py` | `corridor.build_corridors(ways)` then clip each footprint; `corridor.audit(ways, masses, label)` | Every public way (carriageway, bike, sidewalk, footway, path, steps, steeg) is a corridor = centreline buffered by half the ribbon width + 0.75 m clearance. Overlapping footprints are clipped; one losing > 55 % (`DROP_FRACTION`) is dropped. The old midpoint test sealed dozens of stegen. |
+| `tools/gtams_passages.py` | `osm = apply_building_passages(osm)` right after `fetch_osm()` | `tunnel`/`covered=building_passage` ways are public routes under a building (Dirk van Hasseltssteeg, Beurspassage, part of Nieuwendijk, Prinsenhofssteeg). The passage becomes a street and the building is split along it, every piece kept. Treated as "indoor", they became walls and dead ends. Centraal's own tunnels are left for the station work. |
+| `tools/gtams_frontage.py` | `wall_fronts_street(poly, streets, FRONTAGE_M)` | Light-map rule: bake a building only when its **nearest wall** is within `FRONTAGE_M` of an outdoor street. Measuring from the centroid dropped deep buildings whose facade is on the street (three on Rokin's east side). |
+| `tools/gtams_bridges.py` | `bridges = merge_parallel_decks(bridges)` before writing | OSM draws one wide crossing as several parallel `bridge=yes` ways. Baked separately they overlap with different arches: false floors, rails and side walls through the middle (Stationsplein, Sint Nicolaasbrug). |
+| `data/gtams/<unit>_sources.json` | read every prior unit's `osm_way_ids`; read `base_sources.json` for base | Ownership is what a unit **emitted**. Inferring it from `base_osm.json` left two holes (~56 m and ~47 m) in the Damrak west facade and 93 buildings undrawn. |
+
+Current adoption (be aware when you touch an old baker): `c03` uses all of corridor, passages
+and bridge merge; `c04`, `c05` use corridor + passages; `c08`, `c09`, `c10` use corridor +
+passages + frontage; `c01`, `c02` use passages only; `base` uses none of them (it is the
+untouchable reference). Only `c03` calls `merge_parallel_decks`; C10 has 10 candidate lane groups
+still to review against photos before enabling it there (see `DEV.md` roadmap item 1). A new
+baker uses all four.
+
+### 6.4 Baker contract (checklist)
+
+1. Same origin and projection (`A01.xz`). Never move the origin.
+2. Cached extract in `data/gtams/<unit>_osm.json`, bbox recorded in the header and in
+   `_sources.json` (`osm_bbox_swne`).
+3. Seams snap to the neighbours' edges exactly. Seam streets are re-emitted clipped to this strip
+   so the two halves meet with no gap and no double ribbon.
+4. Never restack a footprint another unit emitted; never skip one nobody emitted.
+5. Real OSM street names in the way table (street plates, chart and `probe` read them).
+6. Keep every real connection. Never solve a seal by deleting the way.
+7. Print counts (ways / masses / waters / bridges), skipped footprints with reasons, bridge
+   clearances, and the corridor audit line `audit C-11: 0 centre samples inside a mass`.
+8. Write `_sources.json`: strip, seams, `osm_way_ids` groups, skipped, notes, and the visual
+   references per macro-block (street view addresses, photos).
+9. Deterministic output: running the baker twice gives identical files (sort by id, fixed
+   float formatting). `cmp` proves it (§11.4).
+10. Write `DEV-<UNIT>.md`.
+
+---
+
+## 7. Hooking a unit into the engine
+
+`C-10` is the freshest complete example in the shared loops:
+`grep -n "C10" src/gtams.cpp src/gtams/{query,kit,roads,chart}.inc` lists every hook site. For
+sites that C-10 is missing from (see 7.3), mirror `C05` / `C04` instead.
+
+### 7.1 Box index FIRST (`src/gtams/query.inc`, `gtamsBuildIndex`)
+
+Every hot query is guarded by a bounding-box index built once at boot. Units have fixed **slots**:
+
+```
+slot: 0      1    2    3    4    5    6    7    8    9
+unit: GTAMS  C01  C02  C03  C05  C06  C04  C08  C09  C10
+```
+
+Adding a unit (C-11 takes slot **10**) means, in one commit:
+
+1. Grow `int mOff[10], wOff[10], brOff[10], waOff[10]` in `struct GtamsBoxIndex` to `[11]`.
+2. Grow the local tables `ms`, `mn`, `ws`, `wn`, `bs`, `bn` to 11 and append C11 **at index 10
+   in every one** (use `nullptr` / `0` for a table the unit lacks, like C06's ways).
+3. Change every `for (int u = 0; u < 10; u++)` / `u = 1; u < 10` in `gtamsBuildIndex` and in the
+   water queries (`gtamsInWaterPoly`, the water-gap edge loop) to 11, and extend the water
+   ternary chain with `u == 10 ? C11_WATERS : ...` (and `_N`). Note the existing chain's final
+   `else` is C10, so slot 5 (C06, no water) currently re-tests C10's water: harmless today,
+   but put the new unit in an explicit branch.
+4. Use slot 10 in every `scan(C11_..., gi.wOff[10])`, `gi.mOff[10]`, `gi.brOff[10]` call.
+5. **Take each offset inside the loop that pushes that unit's boxes** — exactly as the existing
+   code does. Hoisting `gi.xOff[u] = size()` above the push loop left every offset at 0 for
+   months: every C-unit was box-tested against Nieuwmarkt's boxes and fronts vanished city-wide
+   with no crash.
+6. Don't touch `GTAMS_WAY_PAD` (18 m). It is load-bearing for the whole city's storefronts.
+
+### 7.2 The rest of the hook, in order
+
+1. **Data include** in `src/gtams.cpp` with the other `c*_data.inc` (before
+   `#include "gtams/query.inc"`; `grep -n '#include "gtams/' src/gtams.cpp`).
+2. **`MAP_*` bounds** if the unit reaches past them (and keep `MAP_*` in
+   `tools/gtams_place.py` and the `X0..Z1` in `tools/harness/fronts_diff.py` in sync — they are
+   copies). Record it in `DEV.md`.
+3. **Kit include** after `kit.inc` with the other `c*_kit.inc`.
+4. **Tile dispatch** (`grep -n "gtamsC10Near\|gtamsC10Far" src/gtams.cpp`): the `TK_GTAMS`
+   near case exists **twice** — inside `#ifdef __EMSCRIPTEN__` (with a timing slot: grow the
+   `ts[]` array, add `msC11` to `struct TileAudit`, and add it to the accumulation and to the
+   `kitMsPerGtamsTile` JSON that publishes `window.__tileAudit`; keep the format string and the
+   argument list in step)
+   and in the `#else` branch — and once in the far case. Add to all three or a build silently
+   skips the unit.
+5. **`query.inc` query loops**: every function that walks unit arrays (water, water gap, way
+   width, aside, street distance, `gtamsInsideMass`, corridor, `gtamsCamOpen`, street names,
+   bridges, snap-to-street). Keep chain semantics: "all clear" chains are all `&&`, "inside any"
+   chains are all `||`.
+6. **`roads.inc`**: road graph from `C11_WAYS` (copy the C10 block).
+7. **`chart.inc`**: `massOf`, `drawWay`, waters, `bridgeOf`, the audit `scan(...)`, `nameWay`.
+8. **`kit.inc`**: bike-rack rows (`row(C10_WAYS, ...)` in `gtamsBikeRacks`), block shopfronts
+   (`gtamsShops` mass loop), `gtamsRetailSnap` `consider(...)`, the two way loops in
+   `gtamsStreetLife`, and the `scan(..., gi.wOff[9])` in `gtamsTowardStreet`.
+9. **`src/gtams.cpp` misc**: dev probes (`wasm_dev_scene`: `scanM`, `scanW`, `scanQ`), and the
+   loops listed in 7.3.
+10. **Harness**: add the unit to `tools/harness/deadend.cpp`, `seal.cpp`, `anchor.cpp`,
+    `probe.cpp` (they enumerate units by hand) so the gates see it.
+11. **Retail** follows automatically once masses exist; check it with `run.sh` (§11.1).
+
+### 7.3 Known hook gaps (verify before relying on them)
+
+At `98eb29f` these `src/gtams.cpp` loops enumerate only some units; a new unit should be added,
+and filling the older gaps is a separate `fix/` PR, not part of your unit:
+
+- sidewalk ribbon loop and facade bike rows (`grep -n "C05_WAYS\[i\]" src/gtams.cpp`): base,
+  C01–C03, C05 — no C04, C08–C10;
+- quay parking (`parkQuay(C04_WAYS[i])`): up to C04 — no C08–C10;
+- title-flight way table (`const int wayN = GTAMS_WAYS_N + ...`): up to C04 — no C08–C10;
+- `tools/gtams_place.py` parses base and C01–C05, C08, C09 — not C06, C10.
+
+### 7.4 Perf gates
+
+A healthy tile assembles in under ~12 ms (`window.__tileAudit` in the browser console). Never add
+a full-table scan inside a per-tile or per-candidate loop (go through the box index). Never call
+`W.stream(..., true)` with a radius over 55 m. Keep the unit-bounds early-out at the top of
+`gtamsC11Near` / `gtamsC11Far`. Don't raise furniture caps without measuring.
+
+---
+
+## 8. Worked example: placing a branded shop
+
+1. **Research** (§5.4). Example row (real, in the file):
+   ```json
+   {"id": "damrak-maoz-40", "brand": "Maoz", "address": "Damrak 40, 1012 LK Amsterdam",
+    "sign": "Maoz", "x": -279.8, "z": -338.3, "inside": 1, "coverage": "current_slice",
+    "status": 0, "street": "Damrak", "keep": true,
+    "note": "OSM node 3290909258 at (-285.2,-341.0) snapped to the Oudebrugsteeg side wall; anchor moved 5.6 m to the Damrak facade (C03#208 e1)."}
+   ```
+   `status`: 0 operating, 1 moved/former, 2 ambiguous/deferred. `coverage`: `current_slice`,
+   `around_slice`, `next_west_north`, `later_south`. `keep: true` passes the row through verbatim.
+2. **Check the wall** with `anchor --at x z` (§11.3): it must print `DRAWN` and name the street
+   you expect. `REJECTED span<4.2` or `NO WALL` means move the anchor onto a longer street wall.
+3. **Add the row** to `data/gtams/retail_placements.json`, then regenerate:
+   `python3 tools/gtams_place.py` → rewrites `src/gtams/retail.inc` and
+   `data/gtams/retail_placed.json`, printing every `DEFER` with its reason.
+   `python3 tools/gtams_candidates.py "<street>"` lists valid spots along a street.
+4. **Give it a board.** `gtamsRetailFascia(brand)` in `src/gtams/kit.inc` looks the brand up by
+   exact name in `fascias()` (`src/gtams.cpp`, `grep -n "static const std::vector<Fascia> &fascias"`).
+   **A brand with no board draws nothing.** Either append a `Fascia`
+   `{trade, "NAME", "SUB LINE", bg, fg, trim, font, look}` **after the last named entry** (never
+   insert: indices must keep their meaning; `look` 0 framed, 1 raised letters on dark, 2 split
+   colour, 3 stripes, 4 roundel, 5 plain with a rule), or add an alias line in
+   `gtamsRetailFascia` (e.g. a brown café → `named("BRUIN CAFE")`, an accented name → its ASCII
+   board). The first `GTAMS_GENERIC_FASCIA = 16` boards are the generic trades that random fronts
+   deal; everything after is drawn only at an address.
+5. **Verify**: `tools/harness/run.sh` → the id must not be listed as `undrawn`, with
+   `overlapping boards: 0`, `mirrored frames: 0`, `facing into a building: 0`; then
+   `tools/harness/diff.sh main` must exit 0 (a row inside the Nieuwmarkt zone needs the user's OK
+   and an `ALLOW` entry, like Manneken Pis / Maoz / Henri Willig).
+6. **Never trust `gtams_place.py` as proof it draws** — it has no box index, a 14 m give-up,
+   skips C06/C10 and passes `keep: true` rows unchecked. The harness compiles the engine's code.
+
+Coffeeshops are not retail rows: they come from `data/gtams/coffeeshops.json` →
+`tools/bake_gtams_shops.py` → `src/gtams/shops.inc`, and a front near a real coffeeshop wears its
+own name (`gtamsCoffeeFasciaAt`). They are story destinations: real name and brand look, dark
+tinted windows (target look; not built yet), never dealt at random.
+
+### 8.1 Hotels
+
+Hotels are buildings, not boards. A hotel anchor uses `Kit::hotelDoor` (canopy, name, flagpoles,
+carpet, HOTEL blade sign) and owns its frontage (`gtamsHotelOwnsWall`: no generic fronts on its
+mass or the continuing facade within `GTAMS_HOTEL_FRONTAGE = 30` m). To add one: append its name
+and address line to `HOTEL_NAMES` / `HOTEL_SUBS` in `fascias()` (and the loop count), append an
+`inns()` entry **in the same order** after the existing ones (`GTAMS_INN0 = 6`: NYC deals the
+first six with `% 6`), add the retail row with `brand` = the board name (e.g. `"HOTEL VICTORIA"`),
+and check `retail_audit`'s `hotel entrances` count. Consider adding it to `MUST` in
+`tools/harness/retail_audit.cpp`.
+
+---
+
+## 9. Worked example: a plaza from OSM (Beursplein)
+
+The Beursplein pass (commit `162f7ce`) is the template for any square or small public space:
+
+1. **Fetch** with the area query in §5.1 into `data/gtams/beursplein_osm.json`.
+2. **Bake** with a small dedicated baker, `tools/bake_gtams_beursplein.py` (83 lines): outline
+   from way 10503781 via `A01.xz`, cleaned, forced counter-clockwise (`A01.area(ring) < 0` →
+   reverse, like `DAM_SQUARE` / `GTAMS_SQUARE`), `A01.earclip` triangulation, centroid, and one
+   `vec2` table per furniture kind (`TREES`, `BENCHES`, `LAMPS`, `FOUNTAINS`, `BINS`, `BULL`).
+   It writes the Overpass query into the output header so anyone can re-fetch.
+3. **Output** `src/gtams/beurs_data.inc`, included in `src/gtams.cpp` before `query.inc`.
+4. **Draw** in a kit function, `gtamsBeurspleinLife(x0, x1, z0, z1, fine)` in
+   `src/gtams/dam_kit.inc`: early-out on the square's bbox; paving cap with `gtamsCap`; each item
+   drawn only by the tile that owns it (`gtamsBeursOwned`: half-open `[x0, x1)`); items pushed off
+   travel lanes with `gtamsAside`; reused engine pieces (`gtamsLampPost`, `prop(PR_TREE_*)`,
+   `bench(...)`, `gtamsBinColumn`) plus small new meshes (`gtamsPleinFountain`,
+   `gtamsChargingBull`, `gtamsTreeGrate`); small/solid detail only when `fine`.
+5. **Hook** the call in all three dispatch sites (two near copies with `true`, far with `false`).
+6. **Verify**: re-run the baker and `cmp` (§11.4), harness gates, browser check via
+   `Module._wasm_teleport(7)` (`BEURSPLEIN`). A `tp()` into the middle of the square snaps to the
+   Beursplein street edge (§12), which is fine for a look.
+
+Dam Square (`dam_data.inc`, C-07a) is the hand-authored counterpart: the comment in that file
+says how its ring was derived. Prefer the Beursplein route (baked, re-fetchable) for new squares.
+
+---
+
+## 10. Reusing assets
+
+Prefer adapting an existing builder over new geometry. `ASSETS.md` inventories the NYC set
+(vehicles, `PROPS[]`, landmarks, `park()`, people, sound). Useful pieces not listed there:
+`Kit::hotelDoor`, `lobby`, `bladeSign`, `flagpole`, `fountainAt`, `bench`, `wTable` (terrace
+table + chairs), the shop joinery `shopLite` / `facade()`, and in `src/gtams/kit.inc` / `dam_kit.inc`:
+`gtamsLampPost`, `gtamsBollard`, `gtamsBinColumn`, `gtamsBasket`, `gtamsStreetPlate`,
+`gtamsDutchSignal`, `gtamsNietjes`, `gtamsFlowerStall`, `gtamsFlagPole`, `gtamsMonument`.
+Find each with `grep -n "void <name>(" src/gtams.cpp src/gtams/*.inc`. Keep NYC originals
+intact behind `#if GTAMS`.
+
+---
+
+## 11. Verification (mandatory, exact commands)
+
+Run everything from the repo root. Paste the measured lines into the PR (§13).
+
+### 11.1 `tools/harness/run.sh` — the native gates (~3 min)
+
+Compiles the engine's own `query.inc` prelude and the storefront code extracted verbatim from
+`kit.inc` with native clang (macOS frameworks), then runs:
+
+- `retail_audit`: lists `undrawn` anchors and `MISSING` must-draw anchors (the four station-front
+  hotels), `overlap` pairs and `INWARD` boards. Summary line, baseline at `98eb29f`:
+  `retail: 110 of 146 status-0 anchors drawn (4 hotel entrances); must-draw missing: 0; overlapping boards: 0; mirrored frames: 0; facing into a building: 0`.
+  **Exits 1** on a missing must-draw, a mirrored frame or a board facing into a building.
+- dead-end and seal scans (they print, they do **not** fail the script):
+  baseline `dead ends into a wall: 34`, `blocking (way, mass) pairs: 9, of which across units: 1`.
+  **Your PR must not add any in its area**, and should remove the ones it touches.
+- `query_audit`: 15 queries × 454,338 grid samples, indexed vs exact. **Every line must read
+  `0 differ`**, else exit 1.
+- builds `anchor`, `probe`, `deadend`, `seal` into `$TMPDIR/gtams_harness/`.
+
+### 11.2 `tools/harness/diff.sh main` — the regression gate
+
+Extracts `main`'s `src/` with `git archive`, builds `dump` + `fronts` for `main` and your tree,
+then:
+
+- `diff.py`: per query, how many grid points changed, and how many inside the
+  **pure-Nieuwmarkt zone** (grid points with no non-base mass/way/water/bridge within 30 m). Any
+  change there fails, except boxes in `ALLOW_BOXES` (currently the Prinsenhofssteeg passage). Also
+  lists every retail `GAINED` / `LOST` / `MOVED`.
+- `fronts_diff.py`: replays the real per-tile storefront pass; fails on any front added/removed in
+  the pure zone unless it is in `ALLOW` (`(kind, seed): "reason"`) or a fixed collision, and fails
+  on any `board collisions` on your branch.
+- prints `main frames:` / `branch frames:` (fronts, mirrored, facing-into-a-building, collisions).
+
+A user-approved change in the zone goes into `ALLOW` / `ALLOW_BOXES` **in the same PR**, with the
+reason and the date of the approval. Never add an entry without the user's OK.
+
+### 11.3 Point tools (after `run.sh`; `H=$TMPDIR/gtams_harness`)
+
+```sh
+$H/anchor --at -279.8 -338.3     # which wall an anchor here would win and the street its kerb point faces:
+                                 #   (-279.8,-338.3) -> C03#209 e1 mid(-281.0,-339.2) kerb(-279.3,-337.9)
+                                 #   faces 'Oudebrugsteeg' 5.3m dist 1.5 span 4.9 DRAWN
+                                 #   (else "REJECTED span<4.2" or "NO WALL")
+$H/anchor maoz                   # every candidate wall for matching retail ids/brands and the
+                                 #   first gate that rejects each (edge<3m, out inside a mass,
+                                 #   out in water, corridor<6.2, OK-but-span<4.2, OK)
+$H/probe -494.5 -175.4 -480 -160 # nearest street name/kind/width/dist, streetDist, corridor,
+                                 #   inside a mass, in water — several points per call
+$H/deadend -560 -380 -230 -82    # dead-end scan limited to a bbox x0 x1 z0 z1
+$H/seal                          # every (way, mass) pair where a way centreline is inside a mass
+```
+
+Read the `faces` name critically: it is the nearest qualifying way to the kerb point. Maoz above
+is a corner shop (Damrak 40 at the Oudebrugsteeg corner), so the steeg wins; for a mid-block
+address the name must be the address's street, or the anchor is on the wrong wall.
+
+Use `probe` to prove a "gap" or a "wall across a street" before and after your change, e.g.
+`$H/probe -494.5 -170` → `street 'Gravenstraat' kind 2 width 3.4 dist 0.3 ... inside 0 water 0`.
+
+### 11.4 `cmp` — prove the baker reproduces before you change it
+
+```sh
+mkdir -p /tmp/before && cp src/gtams/c10_data.inc data/gtams/c10_sources.json /tmp/before/
+python3 tools/bake_gtams_c10.py
+cmp /tmp/before/c10_data.inc src/gtams/c10_data.inc && cmp /tmp/before/c10_sources.json data/gtams/c10_sources.json && echo REPRODUCES
+```
+
+If an unchanged baker does not reproduce its committed output, **stop**: someone hand-edited the
+data or the cache changed. Find out which before changing anything (`git log -p` on the file).
+Checked on 2026-12-29: `bake_gtams_c10.py`, `bake_gtams_beursplein.py` and `gtams_place.py`
+reproduce byte for byte. After your change, the diff of the generated file must be exactly what
+you intended (`git diff --stat`, then read it).
+
+### 11.5 Compile checks
+
+```sh
+em++ -std=c++17 -fsyntax-only src/gtams.cpp     # fast; must add no new errors or warnings
+./build.sh wasm                                 # full bundle; maintainer's job, see §13
+```
+
+`./build.sh wasm` writes `web/gtams.<hash>.js` + `web/gtams.<hash>.wasm` and `web/version.json`
+(`{"build", "commit", "built", "js", "wasm"}`). Cache busting is automatic: no `?v=` edits, no
+`sw.js` bump. Never run `./build.sh macos` during development.
+
+---
+
+## 12. Browser test protocol
+
+- Test server: **`http://moysas-mac-studio:8777/index.html`** — never `127.0.0.1` in anything you
+  hand to the user. It serves the maintainer's checkout `web/`. Check what it serves first:
+  `curl -s http://moysas-mac-studio:8777/version.json` → `build` hash, `commit`, `built` (UTC).
+  The loading ticket also shows the build time.
+- To test your own branch on this machine, build in your worktree and serve it on another port:
+  `python3 web/serve.py 8778` (binds every interface, prints the `moysas-mac-studio` URL). Do not
+  commit the bundle you built (§13).
+- Console helper (paste first; developer-only, no key bindings, never shown in game):
 
 ```js
 const P = Module._malloc(64);
@@ -219,150 +631,198 @@ scene = () => { Module._wasm_dev_scene(P); return F(10).map(v => v.toFixed(1)).j
 tp    = (x, z, y) => { Module._wasm_dev_tp(x, z, y); setTimeout(() => console.log(pose(), '|', scene()), 1500); };
 ```
 
-- `tp(x, z, yaw)` / `Module._wasm_dev_tp(x, z, yaw)`: leaves the title, warps, and **snaps to the
-  nearest carriageway or >= 3.2 m shopping street within 40 m**. A warp beside a wall can land
-  on the alley behind it; pick the target with the harness `tp` logic (DEV.md).
-  `yaw = atan2(dz, dx)` faces the direction (dx, dz).
-- `pose()`: x, z, yaw. `scene()`: corridor, nearest mass, nearest way, anchors within 30 m,
-  draw tally, way kind, raw vs box carriageway distance, index ready, way count.
-- `Module._wasm_dev_hour(h)` freezes the clock (13 = daylight). `_wasm_teleport(spot)` takes a
-  fast-travel spot index. Also `_wasm_road_counts()`, `_wasm_toggle_audit()`,
-  `_wasm_fascia_probe(k)`.
+- `tp(x, z, yaw)` leaves the title screen and warps. The target is **snapped to the nearest
+  carriageway or ≥ 3.2 m pedestrian street within 40 m** (`gtamsSnapToStreet`), then to dry
+  pavement. A warp beside a wall can land on the street behind it: pick a point on the street in
+  front of what you want to see (`probe` shows the street at that point) and face it with
+  `yaw = atan2(targetZ - z, targetX - x)`.
+- `pose()` → x, z, yaw. `scene()` → `[0]` corridor width, `[1]` distance to nearest mass,
+  `[2]` distance to nearest way, `[3]` retail anchors within 30 m, `[4]` drawn fronts tally,
+  `[5]` nearest way kind, `[6]` raw vs `[7]` box-indexed carriageway distance (must agree),
+  `[8]` index ready, `[9]` way box count.
+- Other dev exports: `Module._wasm_dev_hour(13)` (freeze daylight), `Module._wasm_teleport(i)`
+  (0 Nieuwmarkt, 1 De Waag, 2 Geldersekade, 3 Kloveniersburgwal, 4 Prins Hendrikkade,
+  5 Warmoesstraat, 6 Damstraat, 7 Beursplein, 8 Stromarkt, 9 Wide water),
+  `_wasm_road_counts()` (`oneWay*1000 + twoWay`), `_wasm_toggle_audit()` (magenta/cyan street
+  overlay), `_wasm_fascia_probe(k)`, `_wasm_retail_counts()`, `_wasm_weather()`,
+  `window.__tileAudit` (tile assemble ms).
+- Hidden shortcut: map (M) → drop a pin → **T** warps there.
 
-Do not mark a strip done in DEV.md until this browser pass happened. Record what still looks
-wrong in `DEV-C<unit>.md`.
+Checklist for every PR touching the map:
 
-## 8. Division of labour
+- walk the seam streets: no gaps, no overlapping walls, no double buildings, ribbons meet;
+- walk the stegen and passages in your area end to end; no dead end, no thin wall between two
+  streets, the direction line never points through a wall;
+- drive the main street: parking rows, one-way signs, traffic not jammed;
+- open the map (M): new streets present with correct names, Amsterdam plan;
+- storefronts read the right way round, sit on the street facade, never on a party wall or a back
+  alley, no flicker (overlap);
+- compare against your reference photos: facade line continuous where the real one is,
+  open where the real street is.
 
-- **Expansion agent**: pick one open strip from the DEV.md board, claim it (name on the board),
-  fetch/cache OSM, write the baker, run it, audit to 0, write `_sources.json` and `DEV-C<unit>.md`
-  with hook instructions. Deliver on a `city/cXX-...` branch as a bake PR (§9). Do NOT touch
-  `src/gtams.cpp`, `kit.inc`, `query.inc`, `roads.inc`, `chart.inc`, `web/`, or the cache. Do NOT
-  build WASM. Do NOT commit to `main`. Deliver in one block: one strip per delivery, never batch
-  two strips.
-- **Parent session**: review the bake, apply the hooks (§6), build, bump cache, browser-test,
-  update DEV.md board and handover log, schedule the next contiguous strip.
-- **Detailing pass** (separate, usually parent): storefront fronts, named fascias, gable
-  dressing, planting, furniture, plaza life. Skeleton-plus-accurate-massing is all expansion
-  owes. Dress a strip when the user prioritises it or the ring is covered.
-- Recycling: prefer adapting existing builders from `ASSETS.md` over new geometry
-  (pushcarts, sandwich boards, planters, `park()` for green space, church spires / water
-  towers as small landmarks, `subway()` adapted to undergronde). Keep NYC originals intact
-  behind `#if GTAMS`.
+---
 
-## 9. Git workflow: branches and PRs (mandatory)
+## 13. Git and PR workflow
 
-The remote is GitHub (`tessika/gtams-wasm`), `gh` CLI is installed and authenticated. Every
-city extension lands through a branch and a pull request — never commit strip work directly
-to `main`.
+Remote: GitHub `tessika/gtams-wasm`; `gh` is installed. Never commit to `main`, never
+`git push origin main`, never force-push a branch with an open PR. Before starting, check
+`git status`, `git branch -a` and the board in `DEV.md`: a half-finished branch may already exist.
 
-### Branch naming
+### 13.1 Branches
 
-| Work | Branch | Example |
+| Work | Branch | Contents |
 | --- | --- | --- |
-| Strip bake (expansion agent) | `city/cXX-short-name` | `city/c06-jordaan-west` |
-| Engine hook + build (parent) | `hook/cXX-short-name` | `hook/c06-jordaan-west` |
-| Detailing pass | `dress/<area-or-topic>` | `dress/dam-square-facades` |
+| New strip bake | `city/<unit>-<name>` (e.g. `city/c11-jordaan-west`) | only the unit's own new files: baker, `_osm.json`, `_sources.json`, `_data.inc`, `_kit.inc`, `DEV-<UNIT>.md` |
+| Hooking a unit | `hook/<unit>-<name>` | §7 edits to shared files; **one hook PR open at a time** (they touch the same loops) |
+| Detail pass | `dress/<area-or-topic>` (e.g. `dress/dam-square-facades`) | retail rows, fascias, plazas, kits |
+| Defect fix | `fix/<topic>` | one defect, root cause in the PR |
 
-One branch per strip, two PRs per strip, in this order — data first, hook second:
+A small unit may combine bake + hook in one `city/` PR if no other hook PR is open; say so.
 
-1. **Bake PR (expansion agent).** Branch off `main`. The PR contains only new/own files:
-   `tools/bake_gtams_cXX.py`, `src/gtams/cXX_data.inc`, `src/gtams/cXX_kit.inc`,
-   `data/gtams/cXX_osm.json`, `data/gtams/cXX_sources.json`, `DEV-CXX.md`. **No edits to
-   shared files** (`src/gtams.cpp`, `kit.inc`, `query.inc`, `roads.inc`, `chart.inc`, `web/`)
-   — those belong to the hook PR, so bake PRs never conflict with each other. Commit message:
-   `GTAms: C-XX <strip name> — <counts>, audit 0 sealed`. Open with
-   `gh pr create --title "GTAms: C-XX <strip name>" --body ...` (body: counts, strip rect,
-   audit result, hook instructions summary, link to `DEV-CXX.md`). Leave it for parent review.
-2. **Hook PR (parent session).** After the bake PR merges, branch `hook/cXX-...` off `main`.
-   It contains the §6 hook edits, the grown `MAP_*` bounds, the rebuilt `web/gtams.js` /
-   `web/gtams.wasm`, and the lockstep cache bump (`sw.js` + every `?v=` in `index.html`).
-   Commit message: `GTAms: hook C-XX — MAP_<axis>=<value>, v=<n>`. Only one hook PR is open
-   at a time: hooks touch the same shared loops and would conflict, so serialize them.
-3. Merge the hook PR only after the §7 browser pass. If the review finds strip defects, send
-   them back as a fix commit on the **bake** branch and re-bake; do not patch generated data
-   by hand.
+### 13.2 Commits
 
-Rules that keep history elegant:
+- One commit per action, with a message that says what changed and why
+  (e.g. `C-11: bake Jordaan west strip — 212 ways, 340 masses, audit 0`,
+  `C-11: box-index slot 10 and query loops`, `Café Belgique: retail row and fascia alias`).
+- **No AI/Claude attribution**: no `Co-Authored-By` trailer, no "Generated with" line, in commits
+  or PR bodies.
+- **Do not commit the WASM bundle** (`web/gtams.*.js`, `web/gtams.*.wasm`, `web/version.json`).
+  The maintainer rebuilds after merging and commits the bundle as its own commit
+  (`Rebuilt WASM bundle: <what>`), then hands the user a test checkpoint.
+- Generated `.inc` / `.json` outputs **are** committed, regenerated by the tool, never hand-edited.
 
-- Never `git push origin main`. Never force-push a branch with an open PR.
-- Generated `.inc` data and baked `web/gtams.js` / `web/gtams.wasm` are committed (the game
-  ships as static files), but they are never hand-edited — regenerate or rebuild.
-- Keep each PR scoped to one strip. Do not mix two strips, or a strip with unrelated cleanup,
-  into one PR.
-- Update the DEV.md task board row in the hook PR, not the bake PR (the board tracks delivery
-  status, which lands with the hook).
-- If a previous agent died mid-strip leaving uncommitted work (C-04 pattern), check
-  `git status` and `git stash list` before starting; salvage what exists onto a new branch
-  instead of re-baking blind.
+### 13.3 PR description (required sections)
 
-## 10. Acceptance criteria (hard gates)
+```
+## What changed
+<area, unit, files; what the player will see>
 
-1. OSM accuracy: street positions, canal polylines, and bridge locations verified against OSM.
-2. Sealed-route audit = 0 samples inside masses; steegs and sidewalks stay walkable.
-3. Seams: strip edges snap to neighbours' coordinates exactly; no gaps, no overlaps.
-4. No stacked duplicates of footprints owned by other units.
-5. WASM builds clean (`em++` with no new warnings); `#define GTAMS 1` stays on.
-5a. `tools/harness/run.sh` exits 0 (`0 differ` on every query; no missing must-draw anchor,
-    0 mirrored frames, 0 boards facing into a building) and `tools/harness/diff.sh main` exits 0
-    (no unexplained change in the pure-Nieuwmarkt zone).
-6. Browser pass done; defects recorded honestly in `DEV-C<unit>.md` and DEV.md.
-7. Provenance file exists; every macro-block traceable to OSM ids and a visual reference.
-8. `window.__tileAudit` after the hook: tile assemble stays under ~12 ms average and no new
-   long tasks (>100 ms) appear outside the loader (see DEV.md "Streaming performance audit").
+## Sources
+<OSM way/node ids, Overpass query or cache, street-view addresses / photos used>
 
-## 11. Failure modes we have already paid for
+## Harness (measured on this branch)
+run.sh:     retail: ... ; dead ends into a wall: N (was M) ; seal pairs: N (was M) ; query_audit all 0 differ
+diff.sh main: <pure-Nieuwmarkt lines, retail gained/lost/moved, frames line> -> exit 0
+cmp:        <baker> reproduces before change: yes
+em++ -fsyntax-only: clean
 
-- **Agents editing shared hooks blind** duplicated function bodies in `chart.inc` (C-03's first
-  attempt) and left the tree uncompilable. Only the parent hooks, and only in the hook PR (§9).
-- **Blind re-bakes after an agent died.** C-04 was claimed twice; both agents died on provider
-  errors and left nothing. Before re-tasking a dead strip, check the branch list
-  (`git branch -r | grep city/`) and `git status` — a half-finished branch may hold usable work.
-- **Midpoint-only footprint rejection** sealed dozens of stegen and bike paths. That is what
-  the corridor guard exists to prevent — never regress to the midpoint test.
-- **Building a storefront frame from the edge tangent** mirrored boards. The v59 rule ("flip
-  tangent and normal together") was only right for counter-clockwise footprints. About half the
-  C-unit footprints are clockwise, and 69 boards came out mirrored. Always take the street
-  normal (`-inward`) and get the right vector from `Kit::gtamsFrontRight(inward)`. The harness
-  counts `mirrored frames`, which must be 0.
-- **Box-index offsets hoisted out of the push loop** (all 0): every C-unit query used
-  Nieuwmarkt's boxes. Most fronts outside Nieuwmarkt vanished or were drawn inside blocks, and
-  later agents widened global gates to compensate. See §6 step 5.
-- **Widening a global gate to fix one area** (`be16f8b`: shop reach 11 -> 24 m, corridor give-up
-  14 -> 26 m) treated a symptom and risked every working street. Find the rejecting gate first
-  (`anchor <id>`), fix the data when it's the data, and fix the engine only with proof.
-- **Trusting `tools/gtams_place.py` as the engine.** It skips C06/C10, uses a 14 m give-up, has
-  no box index and passes `keep: true` rows unchecked. "Placed" there doesn't mean drawn.
-- **Anchors on party walls or short edges.** The engine takes the nearest edge that passes
-  the corridor gate and only then requires 4.2 m of span, so an anchor beside a short or shared
-  wall never draws (or draws inside the block). Place anchors in front of the real street
-  facade; check with `anchor --at x z`.
-- **Hand-editing generated `*_data.inc`.** Two bridge fixes (`48a8aca` Stationsplein, `ac90e8b`
-  Sint Nicolaasbrug) were edits to `c03_data.inc`; the next re-bake (`910fe47`) silently undid
-  both. Generated data is output: fix the baker, re-bake, and check that the re-bake of an
-  unchanged baker reproduces the file byte for byte (`cmp`) before trusting it.
-- **One crossing baked as parallel lane decks.** OSM draws a wide bridge as several `bridge=yes`
-  ways (road, tram, service, footways). Baked separately they overlap with different arches:
-  false floors, and rails and side walls through the middle. Bakers call
-  `tools/gtams_bridges.merge_parallel_decks()`, which turns each group into one flat deck.
-- **Treating a neighbour's fetched extract as its claim.** C03/C04/C05 skipped every id in
-  `base_osm.json`, but base only emits buildings whose centroid lies in its box. Real buildings in
-  between were drawn by nobody: two holes (~56 m and ~47 m) in the Damrak west facade, 93
-  buildings and three street segments missing in all. Ownership is what a unit **emitted**:
-  read `data/gtams/<unit>_sources.json` (`osm_way_ids`). Base writes `base_sources.json` now.
-  Never infer ownership from another unit's OSM cache.
-- **Dropping building passages but keeping the building.** `tunnel`/`covered=building_passage`
-  ways are public routes under a building (Dirk van Hasseltssteeg, Beurspassage, a stretch of
-  Nieuwendijk). Treated as "indoor", they became walls and dead ends. Bakers call
-  `tools/gtams_passages.apply_building_passages(osm)` right after `fetch_osm()`: the passage is
-  emitted as a street and the building is split along it (every piece kept). Centraal's own
-  tunnels are left to the station work. Check with the harness dead-end and seal scans.
-- **Mixing `&&` and `||`** in per-unit scan chains (`gtamsCamOpen`): "all clear" chains are
-  all `&&`, "inside any" chains are all `||`.
-- **Hotels as shop boards.** Hotels use the hotel entrance (`hotelDoor`, `inns()` from
-  `GTAMS_INN0`) and own their frontage. Coffeeshops are story destinations: real brand, dark
-  tinted windows, never dealt to a random wall.
-- **Split cache bumps** (bumping `gtams.js` but not `gtams.wasm`'s `?v=`) produce a mixed pair
-  that fails at load. Bump every reference together.
-- **Skipping shops to avoid seals** was rejected by the user: keep the real connection, clip
-  the footprint, and if the footprint is mostly corridor, drop it — but never delete the way.
+## Test spots
+tp(-494.5, -170.0, -1.57)   // Gravenstraat, looking at Café Belgique (Gravenstraat 2)
+...
+
+## Not done / open
+<what still looks wrong, what you could not verify, questions for the user>
+```
+
+The maintainer reviews, rebuilds, gets the user's browser OK and merges. Defects found in review
+come back as fix commits on the same branch (re-bake; never patch generated data).
+
+---
+
+## 14. Acceptance criteria (hard gates for a PR)
+
+1. Geometry verified against OSM **and** a map / street view; sources recorded.
+2. `corridor.audit` prints 0 for a new bake; `run.sh` shows no new dead ends or seal pairs in
+   the area.
+3. Seams snap exactly; no gaps, overlaps or stacked duplicates; ownership from `_sources.json`.
+4. `tools/harness/run.sh` exits 0: every query `0 differ`; must-draw missing 0; mirrored 0;
+   facing into a building 0; overlapping boards 0.
+5. `tools/harness/diff.sh main` exits 0; any pure-Nieuwmarkt change is user-approved and
+   allow-listed with a reason.
+6. `cmp` reproduction shown for every baker changed.
+7. `em++ -std=c++17 -fsyntax-only src/gtams.cpp` clean; `#define GTAMS 1` stays on.
+8. Tile assemble stays under ~12 ms (`window.__tileAudit`) — maintainer measures after build.
+9. Browser pass (§12) done by the user on the maintainer's build; open defects recorded in the PR
+   and `DEV-<UNIT>.md` / `DEV.md`.
+
+---
+
+## 15. Do / Don't
+
+### Do
+
+- **Do** look at the real place (OSM, map, street view) before claiming a gap or a fix — the
+  "gap" may be a real street that must stay open, or a building nobody emitted.
+- **Do** use `corridor`, `passages`, `frontage` and `merge_parallel_decks` in every baker — each
+  one fixes a defect we shipped.
+- **Do** read ownership from `<unit>_sources.json` (`osm_way_ids`) — what a unit emitted is its
+  claim, nothing else.
+- **Do** keep real connections: clip the footprint, drop it only when it is mostly corridor —
+  the user rejected "skip shops to avoid seals" and rejects dead ends.
+- **Do** `cmp` an unchanged re-bake before editing a baker — it proves the committed data still
+  comes from the baker.
+- **Do** find the rejecting gate with `anchor` / `probe` before touching engine code — the fix
+  is usually in the data.
+- **Do** build storefront frames with `Kit::gtamsFrontRight(inward)` — it is right-handed for
+  any footprint winding.
+- **Do** put anchors in front of the real street facade, on a wall ≥ 4.2 m — the engine takes
+  the nearest edge that passes the corridor gate and only then checks span.
+- **Do** append fascias and inns at the end — indices (coffee base, hotel base, `% 6` inns) must
+  keep their meaning.
+- **Do** keep commits separate per action and paste measured harness output in the PR.
+
+### Don't
+
+- **Don't hoist box-index offsets out of the push loop** — every offset stayed 0 and all units
+  were tested against Nieuwmarkt's boxes; fronts vanished silently.
+- **Don't widen a global gate** (reach, corridor give-up, `GTAMS_WAY_PAD`) to fix one area — it
+  treats a symptom and re-shapes every street, Nieuwmarkt included (`be16f8b`).
+- **Don't trust `tools/gtams_place.py` as the engine** — it skips C06/C10, has a 14 m give-up,
+  no box index, and passes `keep: true` rows unchecked; "placed" is not "drawn".
+- **Don't anchor on a party wall or a short edge** — the front never draws, or draws inside the
+  block.
+- **Don't mix `&&` and `||`** in per-unit scan chains (`gtamsCamOpen`) — a clear scan in one
+  unit overrode a wall in another.
+- **Don't draw hotels as shop boards** — a hotel is the whole building: `hotelDoor`, `inns()`
+  from `GTAMS_INN0`, and it owns its frontage.
+- **Don't build a `facade()` frame from an edge tangent** — on clockwise footprints (about half
+  the C-units) it mirrors the board; 69 boards came out backwards.
+- **Don't hand-edit generated `*_data.inc` or `retail.inc`** — the next re-bake silently undoes
+  it (`48a8aca`, `ac90e8b` undone by `910fe47`).
+- **Don't bake one crossing as parallel lane decks** — overlapping arches make false floors and
+  rails through the middle of the bridge.
+- **Don't infer ownership from another unit's OSM cache** — extracts are larger than what a unit
+  emits; that left two holes in the Damrak facade and 93 buildings undrawn.
+- **Don't measure frontage from the centroid** — deep buildings with a street facade get dropped
+  (Rokin east side).
+- **Don't drop building passages as "indoor"** — the building on top becomes a wall and both
+  streets dead-end.
+- **Don't let boards overlap** — two boards on one wall plane z-fight (flicker); the layout pass
+  and `fronts_diff.py` enforce 0 collisions.
+- **Don't let random fronts deal named brands** — random fronts use the first
+  `GTAMS_GENERIC_FASCIA` generic trades only; brands, coffeeshops and hotels draw only at their
+  address.
+- **Don't touch the Nieuwmarkt reference zone without the user's OK** — the user calls it
+  perfect; `diff.sh` fails on any change there.
+- **Don't deal coffeeshops at random or give them a generic look** — they are story
+  destinations: real name and brand look, dark tinted windows.
+- **Don't delete a way, or turn collision off, to fix a seal** — the player must see and walk
+  the real open alley.
+- **Don't add full-table scans in per-tile/per-candidate loops, or blocking streams over 55 m**
+  — that is what cost 25 ms/tile and 700–1700 ms freezes.
+- **Don't commit the WASM bundle, bump `?v=`, or edit `sw.js` for caching** — `build.sh` names
+  artifacts by hash and the maintainer rebuilds.
+- **Don't edit another unit's generated data or kit, or move the origin** — units would no
+  longer meet at their seams.
+- **Don't re-task a dead strip blind** — check `git branch -a` and `git status` first (C-04 was
+  lost twice to provider errors).
+- **Don't put AI attribution in commits or PRs.**
+
+---
+
+## 16. Open questions and known inconsistencies (2026-12-29)
+
+- C-10's own corridor audit prints `audit C-10: 1 centre samples inside a mass` (not 0). Logged,
+  not yet investigated.
+- `src/gtams.cpp` sidewalk/bike/quay-parking/title-flight loops miss some units (§7.3).
+- Water box index: the ternary chain maps slot 5 (C06, no water) to C10's waters, so C10 water is
+  tested twice. Harmless; fix when the chain is next edited. Also, null water polygons are skipped
+  when pushing boxes but indexed by position when querying; it only stays aligned while null
+  entries are trailing or absent.
+- The `tp` target finder used during the Damrak work (`tp.cpp`) and several other probes
+  (`line`, `xsec`, `edges`, ...) live only in `$TMPDIR/gtams_harness/`; they are not in
+  `tools/harness/`. Ask the maintainer before relying on them.
+- `build.sh`'s comment still says the loader cache-busts with `?v=<id>`; the loader does append
+  `?v=` itself from `version.json`, so no manual step is involved.
+- Coffeeshop "dark tinted windows" is the required look but not implemented as a distinct front
+  yet (roadmap item 9).
