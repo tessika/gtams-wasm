@@ -1,0 +1,86 @@
+// ---- Landmark registry: which baked masses draw their own model (see landmarks.inc) ----
+// Global scope, after query.inc: the shop passes and the harness ask gtamsLandmarkOf too.
+#include <unordered_map>
+
+enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED };  // retired: a superseded mass, drawn by nothing
+struct GtamsLandmark {
+  const char *name;
+  const char *unit;  // the unit whose mass it claims (GTAMS_UNITS tag), nullptr: any
+  float x, z;        // a point inside the footprint it claims
+  float minArea;  // m², so a small building that happens to hold the point is never claimed
+  int style;
+};
+static const GtamsLandmark *gtamsLandmarks(int &n) {
+  static const GtamsLandmark L[] = {
+      {"Paleis op de Dam", "C11", -612.f, -40.f, 3000.f, LM_PALACE},
+      {"Amsterdam Centraal", "C06", 0.f, -630.f, 15000.f, LM_CENTRAAL},
+      {"Centraal train shed", "C06", 61.f, -738.f, 15000.f, LM_SHED},
+      // C-03 baked the station and its sheds as one 40 m stone monolith; C-06 re-baked them as the
+      // building and the shed, but the monolith kept drawing around them. Retired here.
+      {"C-03 station monolith", "C03", 0.f, -630.f, 40000.f, LM_RETIRED},
+      // C-06's placeholder tower block (60 m) inside the station footprint: the towers are modelled.
+      {"C-06 placeholder tower", "C06", -6.8f, -614.4f, 10.f, LM_RETIRED},
+  };
+  n = (int)(sizeof L / sizeof L[0]);
+  return L;
+}
+static float gtamsLmArea(const vec2 *p, int n) {
+  float a = 0;
+  for (int k = 0; k < n; k++) a += p[k].x * p[(k + 1) % n].y - p[(k + 1) % n].x * p[k].y;
+  return fabsf(a) * .5f;
+}
+// The landmark this mass is (or -1); drawer: whether this copy draws it.
+static int gtamsLandmarkOf(const GtamsMass &b, bool *drawer = nullptr) {
+  static std::unordered_map<const GtamsMass *, int> claim;
+  static bool built = false;
+  if (!built) {
+    built = true;
+    int n;
+    const GtamsLandmark *L = gtamsLandmarks(n);
+    std::vector<bool> taken(n, false);
+    for (const GtamsUnit &u : GTAMS_UNITS)
+      for (int i = 0; i < u.massN; i++) {
+        const GtamsMass &m = u.masses[i];
+        for (int l = 0; l < n; l++)
+          if ((!L[l].unit || !strcmp(L[l].unit, u.tag)) && gtamsPointIn(L[l].x, L[l].z, m.p, m.n) && gtamsLmArea(m.p, m.n) >= L[l].minArea) {
+            claim[&m] = l * 2 + (taken[l] ? 0 : 1);
+            taken[l] = true;
+            break;
+          }
+      }
+  }
+  auto it = claim.find(&b);
+  if (it == claim.end()) return -1;
+  if (drawer) *drawer = it->second & 1;
+  return it->second >> 1;
+}
+
+// The footprint's oriented box: u the long axis, v the short one; hu, hv half extents.
+struct GtamsLmBox {
+  vec2 c, u, v;
+  float hu, hv;
+};
+static GtamsLmBox gtamsLmBoxOf(const GtamsMass &b) {
+  vec2 m{0, 0};
+  for (int k = 0; k < b.n; k++) m = m + b.p[k];
+  m = m * (1.f / b.n);
+  float xx = 0, zz = 0, xz = 0;
+  for (int k = 0; k < b.n; k++) {
+    vec2 d = b.p[k] - m;
+    xx += d.x * d.x, zz += d.y * d.y, xz += d.x * d.y;
+  }
+  const float th = .5f * atan2f(2 * xz, xx - zz);
+  GtamsLmBox o;
+  o.u = {cosf(th), sinf(th)};
+  o.v = {-o.u.y, o.u.x};
+  float u0 = 1e9f, u1 = -1e9f, v0 = 1e9f, v1 = -1e9f;
+  for (int k = 0; k < b.n; k++) {
+    vec2 d = b.p[k] - m;
+    u0 = std::min(u0, dot(d, o.u)), u1 = std::max(u1, dot(d, o.u));
+    v0 = std::min(v0, dot(d, o.v)), v1 = std::max(v1, dot(d, o.v));
+  }
+  o.c = m + o.u * ((u0 + u1) * .5f) + o.v * ((v0 + v1) * .5f);
+  o.hu = (u1 - u0) * .5f, o.hv = (v1 - v0) * .5f;
+  return o;
+}
+

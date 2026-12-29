@@ -4994,6 +4994,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/beurs_data.inc"  // Beursplein outline and furniture, baked from OSM (tools/bake_gtams_beursplein.py)
 #include "gtams/query.inc"
 #include "gtams/nav.inc"  // the GPS and career-stop graph: every street joined where it meets another
+#include "gtams/landmarks_registry.inc"  // which baked masses are landmarks (the models: landmarks.inc)
 static inline bool inRiver(float x, float z = 0) { return gtamsInWater(x, z); }
 #else
 static inline bool inRiver(float x, float z = 0) { return (x < SHORE_W && x > NJ_SHORE) || (x > SHORE_E && !inTahlia(x, z)); }

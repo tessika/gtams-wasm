@@ -4,8 +4,9 @@
 set -euo pipefail
 H="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$H/../.." && pwd)"; OUT="${TMPDIR:-/tmp}/gtams_harness"
 mkdir -p "$OUT"
-# Engine prelude: everything up to and including the query.inc include, unmodified.
-L=$(grep -n '#include "gtams/query.inc"' "$ROOT/src/gtams.cpp" | cut -d: -f1)
+# Engine prelude: everything up to and including the landmark registry include (after query.inc), unmodified.
+L=$(grep -n '#include "gtams/landmarks_registry.inc"' "$ROOT/src/gtams.cpp" | cut -d: -f1)
+[ -n "$L" ] || L=$(grep -n '#include "gtams/query.inc"' "$ROOT/src/gtams.cpp" | cut -d: -f1)  # refs from before the landmark registry
 { head -n "$L" "$ROOT/src/gtams.cpp"; echo "#endif"; } > "$OUT/harness_prelude.inc"
 # gtamsRetailFronts, verbatim from kit.inc (from its signature to the closing brace before gtamsStreetLife).
 awk '/static vec2 gtamsFrontRight\(|void gtamsRetailFronts\(/{p=1} /void gtamsStreetLife\(/{p=0} p' "$ROOT/src/gtams/kit.inc" > "$OUT/retail_fronts.inc"
