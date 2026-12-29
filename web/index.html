@@ -734,29 +734,18 @@
     .ticket-logo-mark span:nth-child(2) { width: 75%; }
     .ticket-logo-mark span:nth-child(3) { width: 55%; }
 
-    /* Build badge: always-visible proof of which version this page is running.
-       Bottom-center: clear of the touch stick (left) and action cluster (right). */
-    #build-badge {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      bottom: calc(8px + var(--safe-bottom));
-      z-index: 24;
-      padding: 4px 9px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 5px;
-      background: rgba(0, 0, 0, 0.55);
-      color: rgba(255, 255, 255, 0.85);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
+    /* Build stamp on the loading ticket: always-visible proof of which version is loading */
+    .ticket-build {
+      margin: 10px 0 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.03em;
-      pointer-events: none;
+      letter-spacing: .04em;
+      color: rgba(255, 255, 255, .75);
       text-transform: lowercase;
     }
-    #build-badge.is-stale {
-      border-color: var(--accent);
-      color: var(--accent);
+    .ticket-build.is-stale {
+      color: #ffd27a;
     }
 
     #boot-retry,
@@ -1056,6 +1045,7 @@
           <p class="ticket-instructions" id="ticket-instructions">
             Effies geduld, ouwe. Zelfs Mokum moet ff opstarten.
           </p>
+          <p class="ticket-build" id="ticket-build">build …</p>
 
           <div id="boot-progress-wrap" class="ticket-progress">
             <div class="progress-row">
@@ -1298,23 +1288,22 @@
         </div>
       </div>
     </div>
-    <div id="build-badge" aria-label="Build version">build …</div>
   </main>
 
   <script>
     (function () {
       'use strict';
 
-      // Build badge: shows which version this page is running, and re-checks version.json while
-      // the page is open. When a newer build ships, the page force-reloads once so players never
-      // sit on a stale bundle without knowing it.
-      const buildBadge = document.getElementById('build-badge');
+      // Build stamp on the loading ticket: shows which version is loading, and re-checks
+      // version.json while the page is open. When a newer build ships, the page force-reloads
+      // once so players never sit on a stale bundle without knowing it.
+      const buildStamp = document.getElementById('ticket-build');
       const UPDATE_KEY = 'gtams_update_reloaded';
       let runningBuild = '';
       function setBadge(text, stale) {
-        if (!buildBadge) return;
-        buildBadge.textContent = text;
-        buildBadge.classList.toggle('is-stale', !!stale);
+        if (!buildStamp) return;
+        buildStamp.textContent = text;
+        buildStamp.classList.toggle('is-stale', !!stale);
       }
       function checkForUpdate() {
         if (!runningBuild) return;
