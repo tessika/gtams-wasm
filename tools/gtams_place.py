@@ -32,12 +32,14 @@ DATA = os.path.join(ROOT, "data", "gtams", "retail_placements.json")
 INC = os.path.join(ROOT, "src", "gtams", "retail.inc")
 
 # Live map bounds, kept in sync with src/gtams.cpp MAP_*.
-MAP_X0, MAP_X1, MAP_Z0, MAP_Z1 = -470.0, 320.0, -800.0, 360.0
+MAP_X0, MAP_X1, MAP_Z0, MAP_Z1 = -560.0, 320.0, -800.0, 360.0
 
 # The hard rule from DEV.md: storefronts need at least this much corridor.
 CORRIDOR_MIN = 6.2
-# The engine snaps a retail entry onto the nearest mass edge within this radius.
-MASS_SNAP = 18.0
+# The engine snaps a retail entry onto the nearest building face within this reach
+# (gtamsRetailFronts `float best = 34.f`), and the joinery needs an edge this long.
+FRONT_REACH = 34.0
+FRONT_MIN_SPAN = 4.2
 CELL = 24.0  # mass grid cell, metres
 
 COVERAGE = {"current_slice": 0, "around_slice": 1, "next_west_north": 2, "later_south": 3}
@@ -135,7 +137,9 @@ class MassGrid:
 def load_baked():
     ways, masses = [], []
     for prefix, path in [("GTAMS", "src/gtams/base_data.inc"), ("C01", "src/gtams/c01_data.inc"),
-                         ("C02", "src/gtams/c02_data.inc"), ("C03", "src/gtams/c03_data.inc")]:
+                         ("C02", "src/gtams/c02_data.inc"), ("C03", "src/gtams/c03_data.inc"),
+                         ("C04", "src/gtams/c04_data.inc"), ("C05", "src/gtams/c05_data.inc"),
+                         ("C08", "src/gtams/c08_data.inc"), ("C09", "src/gtams/c09_data.inc")]:
         w, m = parse_inc(os.path.join(ROOT, path), prefix)
         ways += w
         masses += m
@@ -146,7 +150,9 @@ def load_waters():
     """Water polygons, for the canal-wall stop in the corridor mirror."""
     polys = []
     for prefix, path in [("GTAMS", "src/gtams/base_data.inc"), ("C01", "src/gtams/c01_data.inc"),
-                         ("C02", "src/gtams/c02_data.inc"), ("C03", "src/gtams/c03_data.inc")]:
+                         ("C02", "src/gtams/c02_data.inc"), ("C03", "src/gtams/c03_data.inc"),
+                         ("C04", "src/gtams/c04_data.inc"), ("C05", "src/gtams/c05_data.inc"),
+                         ("C08", "src/gtams/c08_data.inc"), ("C09", "src/gtams/c09_data.inc")]:
         full = os.path.join(ROOT, path)
         if not os.path.exists(full):
             continue
@@ -181,11 +187,17 @@ def carriage(kind):
     return kind in (0, 3, 4)
 
 
+def shopStreet(w):
+    """Mirror of the engine's corridor gate: wide pedestrian ways (Nieuwendijk, Kalverstraat,
+    the Rokin promenade) count for storefront placement too, not just carriageways."""
+    return w["kind"] == 2 and w["width"] >= 3.2
+
+
 def street_corridor(x, z, ways, grid, waters, reach=10.0):
     """Mirror of gtamsStreetCorridor: carriageway width plus the real gap to facades and canal walls."""
     best, best_d, direction = 0.0, 1e9, (0.0, 1.0)
     for w in ways:
-        if not carriage(w["kind"]):
+        if not carriage(w["kind"]) and not shopStreet(w):
             continue
         pts = w["pts"]
         for i in range(len(pts) - 1):
@@ -225,7 +237,7 @@ def street_corridor(x, z, ways, grid, waters, reach=10.0):
 def nearest_street_point(x, z, ways, name):
     best = (1e9, None, None, None, None)
     for w in ways:
-        if not carriage(w["kind"]) or not w["name"]:
+        if (not carriage(w["kind"]) and not shopStreet(w)) or not w["name"]:
             continue
         if name and w["name"] != name and STREET_ALIAS.get(w["name"], w["name"]) != name:
             continue
@@ -242,6 +254,49 @@ def nearest_street_point(x, z, ways, name):
 
 def cstr(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def retail_front(x, z, ways, masses, grid, waters):
+    """Mirror of the engine's gtamsRetailFronts snap: the nearest building face within
+    FRONT_REACH whose outward side has corridor >= CORRIDOR_MIN and a joinery-spanning
+    edge >= FRONT_MIN_SPAN. Returns the winning face info, or None when the engine
+    would skip this entry."""
+    best, win = FRONT_REACH, None
+    for m in masses:
+        pts = m["pts"]
+        n = len(pts)
+        cx, cz = m["cx"], m["cz"]
+        reach = max(math.hypot(p[0] - cx, p[1] - cz) for p in pts)
+        if abs(cx - x) > reach + 26.0 or abs(cz - z) > reach + 26.0:
+            continue
+        area = 0.0
+        for k in range(n):
+            p0, p1 = pts[k], pts[(k + 1) % n]
+            area += p0[0] * p1[1] - p1[0] * p0[1]
+        for e in range(n):
+            a, b = pts[e], pts[(e + 1) % n]
+            w = math.hypot(b[0] - a[0], b[1] - a[1])
+            if w < 3.0:
+                continue
+            d, t = seg_dist(x, z, a, b)
+            if d >= best:
+                continue
+            tl = ((b[0] - a[0]) / w, (b[1] - a[1]) / w)
+            inn = (-tl[1], tl[0])
+            if area < 0:
+                inn = (-inn[0], -inn[1])
+            mx, mz = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+            ox, oz = mx - inn[0] * 2.1, mz - inn[1] * 2.1
+            if grid.inside(ox, oz) or any(point_in(ox, oz, poly) for poly in waters):
+                continue
+            cor = min(street_corridor(mx, mz, ways, grid, waters), street_corridor(ox, oz, ways, grid, waters))
+            if cor < CORRIDOR_MIN:
+                continue
+            best = d
+            win = {"mid": (mx, mz), "corridor": cor, "span": w, "dist": d}
+    if win is None or win["span"] < FRONT_MIN_SPAN:
+        return None
+    return win
 
 
 def main():
@@ -286,18 +341,22 @@ def main():
         else:
             street = p.get("street", "")
         why = None
+        front = None
         if not (MAP_X0 + 4 <= x <= MAP_X1 - 4 and MAP_Z0 + 4 <= z <= MAP_Z1 - 4):
             why = f"outside live MAP at {x:.1f},{z:.1f}"
         else:
-            cor = street_corridor(x, z, ways, grid, waters)
-            dmass = grid.dist(x, z, MASS_SNAP + 4)
             key = (brand, street)
             per_street[key] = per_street.get(key, 0) + 1
             limit = PER_STREET_LIMIT.get(brand, 2)
-            if cor < CORRIDOR_MIN:
-                why = f"corridor {cor:.2f} m < {CORRIDOR_MIN} m on {street}"
-            elif dmass > MASS_SNAP:
-                why = f"nearest mass {dmass:.1f} m > {MASS_SNAP} m"
+            # The engine draws a front from the anchor onto the nearest building face;
+            # mirror that gate exactly so a row is only kept when it will render.
+            front = retail_front(x, z, ways, masses, grid, waters)
+            if front is None:
+                dmass = grid.dist(x, z, FRONT_REACH + 4)
+                if dmass > FRONT_REACH:
+                    why = f"nearest mass {dmass:.1f} m > {FRONT_REACH:.0f} m front reach"
+                else:
+                    why = f"no building face within {FRONT_REACH:.0f} m passes corridor {CORRIDOR_MIN} m / span {FRONT_MIN_SPAN} m"
             elif per_street[key] > limit:
                 why = f"{per_street[key]}th {brand} on {street} exceeds limit {limit}"
         if why:

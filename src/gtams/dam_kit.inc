@@ -45,14 +45,61 @@ void gtamsFlagPole(vec2 c, int variant, bool solidOn) {
   }
   if (solidOn) solid(SOL_CYL, {c.x, 0, c.y}, {.1f, 0, .1f}, 0, 0, 9.f, 9.f, SF_METAL, true);
 }
+// The Nationaal Monument, Oud's 22 m travertine column on its stepped platform, mid-square.
+// Position and platform radius from OSM way 168680619 (ring centroid -453.5, -9.0, r ~ 18.5);
+// the real column wears a torch basket and bronze groups around the base, kept here to the
+// column, a wreath and two stone benches — stylised low-poly, proportions and colours only.
+// The mesh is drawn on every tile it straddles, the metro pavilion's convention; collision emits
+// once, on the tile that owns the anchor point, like the C-02 mass rule.
+void gtamsMonument(float x0, float x1, float z0, float z1, bool fine) {
+  const vec2 c{-453.5f, -9.f};
+  if (x1 <= c.x - 11.f || x0 >= c.x + 11.f || z1 <= c.y - 11.f || z0 >= c.y + 11.f) return;
+  MB m = mb();
+  m.X = mAt({c.x, 0, c.y});
+  m.st = S(0xcabba2, M_STONE, .6f);
+  m.cyl({0, 0, 0}, {0, .3f, 0}, 9.5f, 9.5f, 28);   // lowest step, flush with the paving
+  m.cyl({0, .3f, 0}, {0, .62f, 0}, 8.8f, 8.8f, 28);  // upper step
+  m.cyl({0, .62f, 0}, {0, 1.9f, 0}, 3.6f, 3.1f, 20);  // pedestal drum under the column
+  m.st = S(0xd2c4ab, M_STONE, .55f);
+  m.cyl({0, 1.9f, 0}, {0, 21.4f, 0}, 1.05f, .55f, 16);  // the tapered column itself
+  m.st = S(0xb3a48c, M_STONE, .5f);
+  m.cyl({0, 21.4f, 0}, {0, 22.1f, 0}, .62f, .3f, 12);   // capital collar
+  m.st = S(0x6a5a3a, M_METAL, .45f);
+  m.ball({0, 22.45f, 0}, {.34f, .3f, .34f}, 10, 6);  // the wreath at the top
+  const bool own = c.x >= x0 && c.x < x1 && c.y >= z0 && c.y < z1;
+  if (fine && own) {
+    solid(SOL_CYL, {c.x, 0, c.y}, {9.5f, 0, 9.5f}, 0, 0, .62f, .62f, SF_BRICK);
+    solid(SOL_CYL, {c.x, 0, c.y}, {3.3f, 0, 3.3f}, 0, .62f, 22.1f, 1.0f, SF_BRICK);
+  }
+  if (!fine || !own) return;
+  // Two stone benches on the platform's south shoulder, facing the square like the real ones.
+  for (float s : {-1.f, 1.f}) {
+    vec2 b{c.x + 1.5f + s * 3.0f, c.y + 8.2f};
+    float yaw = atan2f(c.y - b.y, c.x - b.x) + PI * .5f;
+    MB bm = mb();
+    bm.X = mAt({b.x, 0.f, b.y}, yaw);
+    bm.st = S(0xbdb098, M_STONE, .65f);
+    bm.box({0, .46f, 0}, {1.1f, .1f, .28f});
+    bm.box({-.85f, .23f, 0}, {.12f, .23f, .24f});
+    bm.box({.85f, .23f, 0}, {.12f, .23f, .24f});
+    solidBox({b.x - 1.1f, 0, b.y - .5f}, {b.x + 1.1f, .56f, b.y + .5f}, SF_BRICK);
+  }
+}
 // The whole C-07a dressing pass, gated to the Dam Square bounds like every other kit pass;
 // tiles that miss the square return immediately, so no other district pays for it.
-// fine = false is the far view: lamps and poles only, the silhouette that reads at distance.
+// fine = false is the far view: the monument silhouette, lamps and poles — what reads at distance.
 void gtamsDamLife(float x0, float x1, float z0, float z1, bool fine) {
   if (x1 <= -556.f || x0 >= -398.9f || z1 <= -112.f || z0 >= 37.5f) return;
+  // The plaza's own paving cap, like the Nieuwmarkt's: the square reads as one paved surface
+  // instead of street ribbon patches. Drawn on every tile that touches the ring.
+  if (gtamsHitsTile(DAM_SQUARE, DAM_SQUARE_N, x0, x1, z0, z1))
+    gtamsCap(DAM_SQUARE, DAM_SQUARE_TRI, DAM_SQUARE_TRI_N, .028f, S(0x6a5346, M_PAVER, .84f));
   auto stand = [&](vec2 &c, float margin) {
     return gtamsDamOwned(c, x0, x1, z0, z1) && gtamsAside(&c.x, &c.y, margin) && gtamsDressOpen(c.x, c.y);
   };
+  // The monument is the square's own: it gets its own tile window so the column always rises,
+  // whatever tile edge cuts through the platform.
+  gtamsMonument(x0, x1, z0, z1, fine);
   const vec2 mid{-502.7f, -45.5f};  // ring centroid: terraces and stands angle toward it, the way they face the square
   // Rim lamps from the pre-proven table, each turned to face the square centre.
   for (int i = 0; i < DAM_LAMPS_N; i++) {
@@ -60,8 +107,9 @@ void gtamsDamLife(float x0, float x1, float z0, float z1, bool fine) {
     if (!stand(c, .45f)) continue;
     gtamsLampPost(c, atan2f(mid.y - c.y, mid.x - c.x), true);
   }
-  // Flag poles in an arc east of the National Monument, as in ceremony photos.
-  static const vec2 poles[3] = {{-468.f, -3.f}, {-460.5f, -13.f}, {-450.f, -3.f}};
+  // Flag poles east of the National Monument, in an arc facing the square, as in ceremony
+  // photos. Pushed clear of the monument platform (9.5 m steps around -453.5, -9).
+  static const vec2 poles[3] = {{-468.f, -3.f}, {-440.5f, -13.5f}, {-442.5f, -2.5f}};
   for (int i = 0; i < 3; i++) {
     vec2 c = poles[i];
     if (!stand(c, .6f)) continue;

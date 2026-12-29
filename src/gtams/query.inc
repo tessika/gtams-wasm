@@ -408,15 +408,18 @@ static bool gtamsInsideMass(float x, float z) {
          scan(C09_MASSES, C09_MASSES_N, gi.mOff[8]);
 }
 // The real paved corridor across a street at (x, z), measured perpendicular to the nearest
-// carriageway and stopped by a façade or a canal wall. This is the space a storefront module or
+// street ribbon and stopped by a façade or a canal wall. This is the space a storefront module or
 // a vehicle actually has. Narrow alleys return a small number so nothing bulky is ever placed there.
+// Pedestrian shopping streets count too: Nieuwendijk and the Rokin promenade are kind-2 ribbons
+// wide enough to walk a storefront on; the narrow side-pavement ribbons (2.0-2.5 m) stay out.
 static float gtamsStreetCorridor(float x, float z, float reach = 10.f) {
   float best = 0, bestD = 1e9f;
   vec2 dir{0, 1};
   auto scan = [&](const GtamsWay *ways, int n, int off) {
     for (int i = 0; i < n; i++) {
       const GtamsWay &w = ways[i];
-      if (!gtamsCarriage(w.kind)) continue;
+      const bool shopStreet = w.kind == 2 && w.width >= 3.2f;
+      if (!gtamsCarriage(w.kind) && !shopStreet) continue;
       if (!gtamsBoxHit(gi.way[off + i], x, z)) continue;
       for (int k = 0; k + 1 < w.n; k++) {
         vec2 a = w.p[k], b = w.p[k + 1], d = b - a;

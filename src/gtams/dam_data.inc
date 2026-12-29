@@ -11,6 +11,23 @@ static const vec2 DAM_SQUARE[] = {
 };
 static const int DAM_SQUARE_N = 13;
 
+// Ear-clip triangulation of the ring above, generated with tools/bake_gtams_a01.py's earclip
+// (the same routine that cuts GTAMS_SQUARE_TRI), so the plaza cap draws like the Nieuwmarkt's.
+static const int DAM_SQUARE_TRI[][3] = {
+    {0, 1, 2},
+    {0, 2, 3},
+    {12, 0, 3},
+    {12, 3, 4},
+    {12, 4, 5},
+    {12, 5, 6},
+    {12, 6, 7},
+    {12, 7, 8},
+    {8, 9, 10},
+    {8, 10, 11},
+    {8, 11, 12},
+};
+static const int DAM_SQUARE_TRI_N = 11;
+
 // Rim lamp posts walked ~19 m along the ring and stepped 3 m inside, pre-checked inside the
 // polygon when authored. The kit pass still gates every one through the dry-pavement and
 // clearance tests, so a later street bake may silently drop any that ends up in a wall.
