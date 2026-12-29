@@ -746,6 +746,20 @@
     if (!strcmp(brand, "De Bijenkorf")) return named("de Bijenkorf");
     // Accented real names keep their spelling in the data, but draw with the ASCII board.
     if (!strcmp(brand, "Herm\u00e8s")) return named("Hermes");
+    if (!strcmp(brand, "D\u00e9lifrance")) return named("Delifrance");
+    if (!strcmp(brand, "Hunkem\u00f6ller")) return named("Hunkemoller");
+    // Data keeps the trading name; the board shows the fascia lettering the shop really wears.
+    if (!strcmp(brand, "Snipes")) return named("SNIPES");
+    if (!strcmp(brand, "Gucci")) return named("GUCCI");
+    if (!strcmp(brand, "Hugo Boss")) return named("BOSS");
+    if (!strcmp(brand, "Vans")) return named("VANS");
+    if (!strcmp(brand, "Normal")) return named("NORMAL");
+    if (!strcmp(brand, "New Yorker")) return named("NEW YORKER");
+    if (!strcmp(brand, "Sacha")) return named("SACHA");
+    if (!strcmp(brand, "Zara")) return named("ZARA");
+    if (!strcmp(brand, "Subway")) return named("SUBWAY");
+    if (!strcmp(brand, "Uniqlo")) return named("UNIQLO");
+    if (!strcmp(brand, "Pull & Bear")) return named("PULL&BEAR");
     // Historic brown cafés, lunchrooms and souvenir shops keep their real names in
     // the data and minimap, but draw with the classic Dutch trade fascia boards.
     if (!strcmp(brand, "'t Loosje") || !strcmp(brand, "Café Fonteyn") ||

@@ -11850,7 +11850,33 @@ struct Kit {
                                           {'c', "H&M", "MODE", 0x0c0c10, 0xffffff, 0xd0121a, 1, 1},
                                           {'c', "Hermes", "MODE", 0xe86a1a, 0xffffff, 0xffffff, 2, 1},
                                           {'c', "Peek & Cloppenburg", "WARENHUIS", 0x141414, 0xe8d7b0, 0xc8a050, 2, 1},
-                                          {'b', "Damstraat Rentabike", "FIETSEN * HUUR", 0x2a1810, 0xe8c070, 0xc8a050, 5, 5}};
+                                          {'b', "Damstraat Rentabike", "FIETSEN * HUUR", 0x2a1810, 0xe8c070, 0xc8a050, 5, 5},
+                                          // Chains and Amsterdam icons on Damrak, Nieuwendijk, Damstraat, Rokin,
+                                          // Prins Hendrikkade and Warmoesstraat (OSM brand nodes, 2026-12-29).
+                                          // House colours, plausible rather than exact. Still before the coffeeshop
+                                          // and hotel blocks, so gtamsFasciaBase / gtamsFasciaHotel stay the boundaries.
+                                          {'h', "SNIPES", "SNEAKERS * STREETWEAR", 0x111111, 0xffffff, 0xffffff, 2, 1},
+                                          {'d', "Jamin", "SNOEP * CHOCOLADE", 0xd6006e, 0xffffff, 0xffd200, 0, 0},
+                                          {'c', "GUCCI", "FIRENZE 1921", 0x141414, 0xe8d7b0, 0xc8a050, 5, 5},
+                                          {'c', "BOSS", "HUGO BOSS", 0x0c0c0c, 0xffffff, 0xffffff, 1, 1},
+                                          {'y', "Delifrance", "BOULANGERIE * CAFE", 0x14306a, 0xffffff, 0xd0121a, 3, 2},
+                                          {'p', "New York Pizza", "PIZZA * BEZORGEN", 0x0f6b3a, 0xffffff, 0xd0121a, 2, 1},
+                                          {'h', "VANS", "OFF THE WALL", 0xc8102e, 0xffffff, 0x111111, 2, 1},
+                                          {'m', "Dille & Kamille", "KOKEN * WONEN * TUIN", 0xf4ecd8, 0x3a5a2a, 0x3a5a2a, 3, 5},
+                                          {'d', "Leonidas", "BELGIAN CHOCOLATES", 0x14306a, 0xe8c870, 0xe8c870, 5, 0},
+                                          {'x', "NORMAL", "NORMALE PRIJZEN", 0xf7f7f2, 0x111111, 0xe0004d, 1, 5},
+                                          {'c', "Hunkemoller", "LINGERIE", 0x111111, 0xf2b8c6, 0xf2b8c6, 5, 1},
+                                          {'c', "NEW YORKER", "FASHION", 0x111111, 0xffffff, 0xffffff, 1, 1},
+                                          {'c', "Bershka", "MODA", 0x111111, 0xffffff, 0xffffff, 1, 1},
+                                          {'h', "SACHA", "SCHOENEN * TASSEN", 0x111111, 0xffffff, 0xc8a050, 1, 5},
+                                          {'c', "ZARA", "WOMAN * MAN * KIDS", 0xefeae2, 0x111111, 0x111111, 5, 5},
+                                          {'d', "SUBWAY", "SANDWICHES * SALADES", 0x008938, 0xffc20e, 0xffffff, 2, 1},
+                                          {'d', "Cheese & More", "BY HENRI WILLIG", 0x1a1a1a, 0xf5c518, 0xe36b12, 3, 0},
+                                          {'c', "UNIQLO", "LIFEWEAR", 0xe60012, 0xffffff, 0xffffff, 1, 1},
+                                          {'c', "PULL&BEAR", "MODA", 0x111111, 0xffffff, 0xffffff, 1, 1},
+                                          {'e', "Amac", "APPLE PREMIUM PARTNER", 0xffffff, 0x111111, 0x9a9a9a, 1, 5},
+                                          {'t', "Stromma", "RONDVAART * CANAL CRUISES", 0x0a3a6a, 0xffffff, 0xf5c518, 1, 1},
+                                          {'y', "The Stroopist", "VERSE STROOPWAFELS", 0x3a2418, 0xf5c518, 0xe8c070, 4, 0}};
 #if GTAMS
     // One named board per real Amsterdam coffeeshop inside the built map, appended after the
     // generic trade boards so every existing fascia index keeps its meaning. Built once.
