@@ -36,7 +36,10 @@ build_wasm() {
   rm -f "$ROOT/web"/gtams.*.js "$ROOT/web"/gtams.*.wasm
   mv "$ROOT/web/gtams.js" "$ROOT/web/gtams.$HASH.js"
   mv "$ROOT/web/gtams.wasm" "$ROOT/web/gtams.$HASH.wasm"
-  printf '{"build":"%s","commit":"%s","js":"gtams.%s.js","wasm":"gtams.%s.wasm"}\n' "$HASH" "$COMMIT" "$HASH" "$HASH" > "$ROOT/web/version.json"
+  # Build time (UTC, ISO 8601) so the loading ticket can show when this bundle was made.
+  local BUILT
+  BUILT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  printf '{"build":"%s","commit":"%s","built":"%s","js":"gtams.%s.js","wasm":"gtams.%s.wasm"}\n' "$HASH" "$COMMIT" "$BUILT" "$HASH" "$HASH" > "$ROOT/web/version.json"
   echo "Build id: $HASH -> web/gtams.$HASH.{js,wasm} + web/version.json"
   ls -lh "$ROOT/web/gtams.$HASH.js" "$ROOT/web/gtams.$HASH.wasm" "$ROOT/web/version.json"
 }
