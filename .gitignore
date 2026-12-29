@@ -3,3 +3,4 @@
 *.dSYM/
 /gridlock
 __pycache__/
+/tmp/
