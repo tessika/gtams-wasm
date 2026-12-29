@@ -23,7 +23,8 @@ ANGLE_DEG = 12.0      # parallel enough to be lanes of one crossing
 GAP_M = 3.0           # side-by-side decks closer than this are one structure (Sint Nicolaasbrug: 2.78 m slots)
 OVERLAP_FRAC = 0.5    # share at least half the shorter deck's length
 STRAIGHT_M = 1.5      # only near-straight decks merge (bent tram lanes deviate 1.1 m over 33 m)
-ABSORB_FRAC = 0.6     # a deck this much inside a merged crossing (e.g. a sideways connector) is part of it
+ABSORB_FRAC = 0.6
+OVERLAP_MERGED = 0.3  # merged decks sharing more than this of the smaller one's area are one structure     # a deck this much inside a merged crossing (e.g. a sideways connector) is part of it
 
 # A flat deck: the engine's arch is end + (crown - end) * sin(u * pi) with
 # crown = WATER_Y + clear + GTAMS_BRIDGE_DECK and end = 0.08 (src/gtams/query.inc).
@@ -169,6 +170,46 @@ def merge_parallel_decks(bridges: list[dict], log=print) -> list[dict]:
         log(f"  bridge merge: {len(members)} parallel decks {sorted(set(merged['ids']))} -> one flat deck "
             f"'{merged['name']}' {t1 - t0:.1f} m x {s1 - s0:.1f} m at ({(a[0] + b[0]) / 2:.1f},{(a[1] + b[1]) / 2:.1f})")
         out.append(merged)
+    # Overlapping crossings: two merged decks that share > OVERLAP_MERGED of the smaller one's area
+    # are one structure whose lane groups meet at an angle (Muntplein, a bridge square). Combine
+    # them along the larger deck's axis; repeat until stable.
+    changed = True
+    while changed:
+        changed = False
+        merged_ix = [i for i, m in enumerate(out) if m.get("merged")]
+        for ia in range(len(merged_ix)):
+            for ib in range(ia + 1, len(merged_ix)):
+                A, B = out[merged_ix[ia]], out[merged_ix[ib]]
+                pa, pb = Polygon(_rect(A)), Polygon(_rect(B))
+                inter = pa.intersection(pb).area
+                if inter <= OVERLAP_MERGED * min(pa.area, pb.area):
+                    continue
+                big, small = (A, B) if pa.area >= pb.area else (B, A)
+                (ax, az), (bx, bz) = big["pts"][0], big["pts"][-1]
+                L = math.hypot(bx - ax, bz - az)
+                d = ((bx - ax) / L, (bz - az) / L)
+                nrm = (-d[1], d[0])
+                o = ((ax + bx) / 2, (az + bz) / 2)
+                corners = _rect(A) + _rect(B)
+                ts = [(x - o[0]) * d[0] + (z - o[1]) * d[1] for x, z in corners]
+                ss = [(x - o[0]) * nrm[0] + (z - o[1]) * nrm[1] for x, z in corners]
+                t0, t1, s0, s1 = min(ts), max(ts), min(ss), max(ss)
+                sm = (s0 + s1) / 2
+                big = dict(big)
+                big["pts"] = [(o[0] + d[0] * t0 + nrm[0] * sm, o[1] + d[1] * t0 + nrm[1] * sm),
+                              (o[0] + d[0] * t1 + nrm[0] * sm, o[1] + d[1] * t1 + nrm[1] * sm)]
+                big["width"] = round(s1 - s0, 2)
+                big["ids"] = sorted(set(A.get("ids", [A["id"]])) | set(B.get("ids", [B["id"]])))
+                big["merged"] = A["merged"] + B["merged"]
+                log(f"  bridge merge: overlapping crossings '{A['name']}' + '{B['name']}' -> one deck {t1 - t0:.1f} m x {s1 - s0:.1f} m")
+                keep_at = min(merged_ix[ia], merged_ix[ib])
+                drop_at = max(merged_ix[ia], merged_ix[ib])
+                out[keep_at] = big
+                out.pop(drop_at)
+                changed = True
+                break
+            if changed:
+                break
     # Sideways connectors: a deck mostly inside a merged crossing's footprint belongs to it. Left
     # in, it is its own arch with rails across the merged deck (the "barricades").
     shells = [Polygon(_rect(m)).buffer(1.0) for m in out if m.get("merged")]

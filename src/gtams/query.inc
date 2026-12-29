@@ -69,6 +69,7 @@ static const GtamsUnit GTAMS_UNITS[] = {
     {"C09", 8, C09_MASSES, C09_MASSES_N, C09_WAYS, C09_WAYS_N, C09_BRIDGES, C09_BRIDGES_N, C09_WATERS, C09_WATERS_N, true, 24.f, 1 << 30},
     {"C10", 9, C10_MASSES, C10_MASSES_N, C10_WAYS, C10_WAYS_N, C10_BRIDGES, C10_BRIDGES_N, C10_WATERS, C10_WATERS_N, true, 11.f, 10},  // C10 bakes its own fronts tighter: 10 per tile, kerb within 11 m
     {"C11", 10, C11_MASSES, C11_MASSES_N, C11_WAYS, C11_WAYS_N, C11_BRIDGES, C11_BRIDGES_N, C11_WATERS, C11_WATERS_N, true, 24.f, 1 << 30},
+    {"C12", 11, C12_MASSES, C12_MASSES_N, C12_WAYS, C12_WAYS_N, C12_BRIDGES, C12_BRIDGES_N, C12_WATERS, C12_WATERS_N, true, 24.f, 1 << 30},
 };
 static const int GTAMS_UNIT_N = (int)(sizeof GTAMS_UNITS / sizeof GTAMS_UNITS[0]);
 static bool giReady = false;
