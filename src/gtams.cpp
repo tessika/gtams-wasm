@@ -80465,7 +80465,12 @@ void fastTravelTo(vec3 p, float yaw, const char *name) {
   }
 #endif
 #if GTAMS
-  p = Player::dryNear(p);  // a dropped pin can land inside a building mass or a canal: stand on the nearest dry pavement instead
+  // A transport always lands ON a street: snap to the nearest named carriageway or shopping
+  // street first, then dryNear is only the final safety net against water and building masses.
+  vec2 snapped = gtamsSnapToStreet(p.x, p.z);
+  p.x = snapped.x;
+  p.z = snapped.y;
+  p = Player::dryNear(p);
 #endif
   W.stream(p, {0, 0, 0}, true, 55.f);  // the ring underfoot lands solid at once; the wider ring streams in behind the arrival fade
   if (inTahlia(p.x, p.z)) gSandbox.spawnSaudiFleet();
