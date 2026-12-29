@@ -4,6 +4,23 @@ Handover for the next agent. Read this file before editing. GTAms is the working
 
 Other agents can take an open task from the board and build a different area in parallel, as long as they use the same methodology, the same coordinate origin, and the same quality bar.
 
+## Hard rules for every agent (read before touching the map)
+
+1. Nieuwmarkt and its canals are the reference area and must not change unless the user asks.
+   `tools/harness/diff.sh main` enforces this; it must exit 0.
+2. Find the root cause before changing anything. Never widen a global gate (reach, corridor,
+   pad) to make one area work. Prove which gate rejects a thing (`anchor`, `probe`) and fix the
+   data when the data is wrong.
+3. Hooking a unit: follow MAP_EXTEND.md §6 to the letter, especially the box-index slot rules
+   (step 5). `tools/harness/run.sh` must show `0 differ` for every query.
+4. Storefront and hotel frames come from the street normal via `Kit::gtamsFrontRight`. The
+   harness's `mirrored frames` must be 0.
+5. Hotels use the hotel entrance and own their frontage. Coffeeshops are story destinations:
+   real brand look, dark tinted windows.
+6. Separate commits per action. Rebuild WASM after each major commit and let the user test.
+7. Reuse the NYC engine assets where they fit (ASSETS.md, plus unlisted ones in `gtams.cpp`)
+   before building new ones.
+
 ## What the next agent should do first
 
 The city is playable enough to review, and several gameplay defects are still open. Do these in order unless the user redirects:
@@ -283,16 +300,20 @@ Street look reference: `data/gtams/street-look.md`. Asset inventory: `data/gtams
 
 ## Build and review
 
-This fork is reviewed only in the browser. Build the WASM bundle:
+This fork is reviewed only in the browser. The WASM build is what ships (GitHub Actions).
 
 ```sh
-./build.sh wasm
-python3 web/serve.py 8765
+./build.sh wasm              # writes web/gtams.<hash>.{js,wasm} + web/version.json (cache-busting is automatic)
+tools/harness/run.sh         # native gates: query_audit + retail_audit, must exit 0
+tools/harness/diff.sh main   # regression gate vs main: no unexplained change in the pure-Nieuwmarkt zone
 ```
 
-Do not run `./build.sh macos` during development.
+Do not run `./build.sh macos` during development. After every major source commit, rebuild,
+commit the `web/` bundle on its own, and give the user a test checkpoint at
+`http://moysas-mac-studio:8777/index.html` (never 127.0.0.1). Check `/version.json` there shows
+your build. Hand the user `tp(x, z, yaw)` lines (helper in MAP_EXTEND.md §7) for each spot to look at.
 
-After a rebuild, bump the cache version, open `http://127.0.0.1:8765/index.html?v=<n>`, and review:
+Review checklist:
 
 - title camera on a built street, not inside a wall
 - spawn on the square, looking at the Waag
@@ -302,6 +323,7 @@ After a rebuild, bump the cache version, open `http://127.0.0.1:8765/index.html?
 - walk one steeg that the last audit marked blocked
 - city map shows Amsterdam streets, not Manhattan
 - no stacked copies of the same building
+- storefront lettering reads the right way round; branded fronts on the street facade
 - Dutch names only where they would exist in the world
 
 Do not mark a unit `done` until that browser pass has happened. Record what still looks wrong in this file.
@@ -591,6 +613,10 @@ Flipping only the normal would have mirrored the fascia text, hence the paired f
 mind for any new storefront placement: the joinery always faces local +z, so the normal given to
 `facade()` must be the street-ward one, and the basis must stay right-handed.
 
+**Correction (2026-12-29):** the paired flip is only right-handed on counter-clockwise footprints.
+On clockwise ones (half the C-units) it mirrored the board. Use `Kit::gtamsFrontRight(inward)`;
+see "Mirrored storefronts" below.
+
 Developer probe added: `Module._wasm_fascia_probe(k)` packs whole-tile ink | name-band ink<<12 |
 (index+1)<<24. A healthy board reads in the thousands in the band; a blank board reads near 0.
 Paint now goes through one shared `Kit::paintFasciaTile()` so probe and game cannot drift. Not
@@ -861,5 +887,7 @@ the same building ("the full building is the hotel").
    areas can stay modern. This probably needs new procedural assets.
 8. **Flagship buildings** (optional): Centraal, Dam Square / Royal Palace, Damrak / Rokin, Red
    Light District, Bloemenmarkt.
-9. Follow-ups from the box-index work: station shops (C06), the five anchors with no qualifying
+9. **Coffeeshops** are focal story destinations: reflect each real shop's name, brand and style,
+   with dark tinted windows. Improve their look when touching fronts.
+10. Follow-ups from the box-index work: station shops (C06), the five anchors with no qualifying
    facade, three overlapping branded pairs.

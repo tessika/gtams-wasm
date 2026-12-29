@@ -127,14 +127,23 @@ A strip is not live until these hooks exist. `C-05` is the freshest worked examp
    `#ifdef __EMSCRIPTEN__` audit block (which also needs a matching `gAudit.msCXX` accumulator
    and a field in `TileAudit`/`auditPublish`) and one in the `#else` branch. Add the call to
    both or the native build silently skips the strip.
-5. **`src/gtams/query.inc` — box index FIRST.** Since v78 every hot query is guarded by a
-   bounding-box index built once at boot by `gtamsBuildIndex()`; the unit arrays there are
-   hardcoded to five units (`[5]` tables: `ms`, `mn`, `ws`, `wn`, `bs`, `bn`, water selects).
-   Adding a sixth unit means: grow those arrays to `[6]`, add the unit's tables and bounds to
-   `gtamsBuildIndex`, and extend every `for (int u = 0; u < 5; u++)` / unit-select ternary to 6.
-   **A unit hooked into the query loops but missed by the index will be invisible or misqueried**
-   (placements skip it, collision misses it) with no crash — check `gtamsBuildIndex` last, but
-   do not finish without it.
+5. **`src/gtams/query.inc` — box index FIRST.** Every hot query is guarded by a bounding-box
+   index built once at boot by `gtamsBuildIndex()`. Its unit tables (`ms`, `mn`, `ws`, `wn`,
+   `bs`, `bn`, the water selects) have one **slot** per unit, currently 10:
+   `GTAMS, C01, C02, C03, C05, C06, C04, C08, C09, C10`. Adding a unit means: grow every table
+   by one slot, append the unit at the **same slot in all of them**, and use that slot in every
+   `scan(..., gi.wOff[slot])` / `gi.mOff[slot]` / `gi.brOff[slot]` call. Rules learnt the hard way
+   (DEV.md "Box index — the invisible-objects defect"):
+   - **Take each offset inside the loop that pushes that unit's boxes.** Hoisting
+     `gi.xOff[u] = size()` into its own loop above the push loop left every offset at 0 for
+     months, so every C-unit was box-tested against Nieuwmarkt's boxes. The symptom was buildings,
+     shops and hotels silently missing or drawn inside blocks, with no crash.
+   - A unit in the query loops but missing from the index (or at the wrong slot) is invisible or
+     misqueried. Run `tools/harness/run.sh` after hooking; `query_audit` must print `0 differ`
+     for every query.
+   - **The way-box pad (`GTAMS_WAY_PAD`, 18 m past the kerb) is load-bearing.** Don't raise it,
+     and don't add a query or gate that reaches farther expecting to see more ways. It can't,
+     and changing the pad re-shapes storefronts city-wide, Nieuwmarkt included.
 6. **`src/gtams/query.inc` query loops** — add the unit to every loop that walks unit arrays:
    waters (`gtamsInWater`), water gap edges, way width, aside push, street distance,
    `gtamsInsideMass`, street corridor, camera-open test, facade parking, street names, bridges
@@ -150,7 +159,14 @@ A strip is not live until these hooks exist. `C-05` is the freshest worked examp
     title-flight way table (`grep -n "C05_WAYS" src/gtams.cpp` finds the concatenated way-index
     lookup in `Front::fly`).
 11. **Retail + shops** follow automatically once masses exist (they snap to faces within
-    ~34 m); no per-strip edit needed unless you add named fascia boards.
+    ~34 m). Check the result instead of assuming it: `tools/harness/run.sh` lists every
+    undrawn anchor, mirrored frame, board facing into a building and overlapping pair, and
+    `anchor <id>` / `anchor --at x z` names the gate that rejects a front.
+12. **Regression gate before the hook PR:** `tools/harness/diff.sh main` rebuilds `main` and
+    your tree natively, diffs every query answer and replays the real per-tile storefront
+    pass. It **fails on any change inside the pure-Nieuwmarkt zone** (the reference area the user
+    calls perfect). A user-requested change there goes in the `ALLOW` table of
+    `tools/harness/fronts_diff.py`, with a reason, in the same PR.
 
 **Perf gates (v78 audit, DEV.md "Streaming performance audit"):** a healthy Amsterdam tile
 assembles in under ~12 ms — measure with `window.__tileAudit` after hooking. Never call
@@ -165,17 +181,23 @@ previous unit's tag and mirror each hit by hand.
 ## 7. Build, cache, test (parent session only)
 
 ```sh
-./build.sh wasm                 # em++, writes web/gtams.js + web/gtams.wasm
-python3 web/serve.py 8766       # or the long-running server already on :8766
+./build.sh wasm                 # em++ -> web/gtams.<hash>.js + web/gtams.<hash>.wasm + web/version.json
+tools/harness/run.sh            # native gates: query_audit + retail_audit (must exit 0)
+tools/harness/diff.sh main      # regression gate vs main (must exit 0)
 ```
 
-After every rebuild the cache must be busted in lockstep — the service worker is cache-first:
+WASM is the shipped build (GitHub Actions). The native harness only measures; it compiles the
+engine's own `query.inc` and the storefront code extracted verbatim from `kit.inc`.
 
-1. `web/sw.js`: bump `CACHE_NAME = 'gtams-vNN'` (one past the current value).
-2. `web/index.html`: bump **every** `?v=NN` query (`gtams.js`, `gtams.wasm` — both, together,
-   or the mismatched JS/WASM pair throws `ASM_CONSTS is not a function`).
+Cache busting is automatic: every build renames the artifacts to `gtams.<hash>.*` and
+`version.json` points the loader at the pair, so no manual `?v=` or `sw.js` bump is needed.
+Commit the rebuilt `web/` bundle as its own commit after each major source commit, then hand
+the user a test checkpoint. The user tests every major change in the browser before the next one.
 
-Review checklist in the browser (`http://100.87.103.107:8766/index.html?v=NN`):
+Test server: `http://moysas-mac-studio:8777/index.html` (never 127.0.0.1). It serves this
+checkout's `web/`; confirm `curl http://moysas-mac-studio:8777/version.json` shows your build.
+
+Review checklist in the browser:
 
 - walk the seam streets between the new strip and its neighbour: no gaps, no overlapping
   walls, no double buildings, road ribbons meet
@@ -184,12 +206,28 @@ Review checklist in the browser (`http://100.87.103.107:8766/index.html?v=NN`):
 - open the map (M): the new streets appear, names correct, Amsterdam plan not Manhattan
 - title camera finds a built street in the new strip
 - no player can be sealed in; spawn and one fast-travel spot still work
-- coffeeshop/retail fronts appear where the table places them (they snap when masses exist)
+- storefront lettering reads the right way round (mirrored boards = a left-handed frame)
+- branded fronts appear on the street-facing wall, never on a party wall or a back alley
 
-Console dev tools (no key bindings, never show in game): `Module._wasm_state()`,
-`_wasm_road_counts()`, `_wasm_retail_counts()`, `_wasm_fascia_probe(k)`, `_wasm_teleport(spot)`.
-Note `wasm_teleport` takes a fixed spot **index**, not coordinates; the "go to pin" trick
-(map open → drop pin → press T) is the way to reach arbitrary points.
+Console dev tools (no key bindings, never shown in game). Paste this helper first:
+
+```js
+const P = Module._malloc(64);
+const F = (n) => Array.from(Module.HEAPF32.subarray(P >> 2, (P >> 2) + n));
+pose  = () => { Module._wasm_dev_pose(P); const [x, z, y] = F(3); return `x=${x.toFixed(1)} z=${z.toFixed(1)} yaw=${y.toFixed(2)}`; };
+scene = () => { Module._wasm_dev_scene(P); return F(10).map(v => v.toFixed(1)).join(' '); };
+tp    = (x, z, y) => { Module._wasm_dev_tp(x, z, y); setTimeout(() => console.log(pose(), '|', scene()), 1500); };
+```
+
+- `tp(x, z, yaw)` / `Module._wasm_dev_tp(x, z, yaw)`: leaves the title, warps, and **snaps to the
+  nearest carriageway or >= 3.2 m shopping street within 40 m**. A warp beside a wall can land
+  on the alley behind it; pick the target with the harness `tp` logic (DEV.md).
+  `yaw = atan2(dz, dx)` faces the direction (dx, dz).
+- `pose()`: x, z, yaw. `scene()`: corridor, nearest mass, nearest way, anchors within 30 m,
+  draw tally, way kind, raw vs box carriageway distance, index ready, way count.
+- `Module._wasm_dev_hour(h)` freezes the clock (13 = daylight). `_wasm_teleport(spot)` takes a
+  fast-travel spot index. Also `_wasm_road_counts()`, `_wasm_toggle_audit()`,
+  `_wasm_fascia_probe(k)`.
 
 Do not mark a strip done in DEV.md until this browser pass happened. Record what still looks
 wrong in `DEV-C<unit>.md`.
@@ -265,6 +303,9 @@ Rules that keep history elegant:
 3. Seams: strip edges snap to neighbours' coordinates exactly; no gaps, no overlaps.
 4. No stacked duplicates of footprints owned by other units.
 5. WASM builds clean (`em++` with no new warnings); `#define GTAMS 1` stays on.
+5a. `tools/harness/run.sh` exits 0 (`0 differ` on every query; no missing must-draw anchor,
+    0 mirrored frames, 0 boards facing into a building) and `tools/harness/diff.sh main` exits 0
+    (no unexplained change in the pure-Nieuwmarkt zone).
 6. Browser pass done; defects recorded honestly in `DEV-C<unit>.md` and DEV.md.
 7. Provenance file exists; every macro-block traceable to OSM ids and a visual reference.
 8. `window.__tileAudit` after the hook: tile assemble stays under ~12 ms average and no new
@@ -279,9 +320,28 @@ Rules that keep history elegant:
   (`git branch -r | grep city/`) and `git status` — a half-finished branch may hold usable work.
 - **Midpoint-only footprint rejection** sealed dozens of stegen and bike paths. That is what
   the corridor guard exists to prevent — never regress to the midpoint test.
-- **Flipping only the wall normal** when placing storefronts mirrored the fascia text; the
-  joinery faces local +z, so tangent AND normal flip together (`kit.inc` v59 fix). Any new
-  front-placement code must keep the basis right-handed.
+- **Building a storefront frame from the edge tangent** mirrored boards. The v59 rule ("flip
+  tangent and normal together") was only right for counter-clockwise footprints. About half the
+  C-unit footprints are clockwise, and 69 boards came out mirrored. Always take the street
+  normal (`-inward`) and get the right vector from `Kit::gtamsFrontRight(inward)`. The harness
+  counts `mirrored frames`, which must be 0.
+- **Box-index offsets hoisted out of the push loop** (all 0): every C-unit query used
+  Nieuwmarkt's boxes. Most fronts outside Nieuwmarkt vanished or were drawn inside blocks, and
+  later agents widened global gates to compensate. See §6 step 5.
+- **Widening a global gate to fix one area** (`be16f8b`: shop reach 11 -> 24 m, corridor give-up
+  14 -> 26 m) treated a symptom and risked every working street. Find the rejecting gate first
+  (`anchor <id>`), fix the data when it's the data, and fix the engine only with proof.
+- **Trusting `tools/gtams_place.py` as the engine.** It skips C06/C10, uses a 14 m give-up, has
+  no box index and passes `keep: true` rows unchecked. "Placed" there doesn't mean drawn.
+- **Anchors on party walls or short edges.** The engine takes the nearest edge that passes
+  the corridor gate and only then requires 4.2 m of span, so an anchor beside a short or shared
+  wall never draws (or draws inside the block). Place anchors in front of the real street
+  facade; check with `anchor --at x z`.
+- **Mixing `&&` and `||`** in per-unit scan chains (`gtamsCamOpen`): "all clear" chains are
+  all `&&`, "inside any" chains are all `||`.
+- **Hotels as shop boards.** Hotels use the hotel entrance (`hotelDoor`, `inns()` from
+  `GTAMS_INN0`) and own their frontage. Coffeeshops are story destinations: real brand, dark
+  tinted windows, never dealt to a random wall.
 - **Split cache bumps** (bumping `gtams.js` but not `gtams.wasm`'s `?v=`) produce a mixed pair
   that fails at load. Bump every reference together.
 - **Skipping shops to avoid seals** was rejected by the user: keep the real connection, clip
