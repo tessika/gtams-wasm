@@ -22,6 +22,9 @@ Output: src/gtams/c05_data.inc
 from __future__ import annotations
 
 import json
+import sys as _psys
+_psys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from gtams_passages import apply_building_passages
 import math
 import os
 from importlib.machinery import SourceFileLoader
@@ -81,6 +84,8 @@ def add_way(ways, pts, width, kind, offset=0.0, name=""):
 
 def is_indoor_way(tags: dict) -> bool:
     """True for ways that are not outdoor public routes."""
+    if tags.get("_building_passage"):  # a public route under a building: outdoor (gtams_passages.py)
+        return False
     if tags.get("indoor") == "yes":
         return True
     if tags.get("covered") == "building_passage":
@@ -305,6 +310,8 @@ def load_id_set(path: str, key: str | None = None) -> set[int]:
 
 def main() -> None:
     osm = fetch_osm()
+    # Public routes under buildings: open them and split the buildings they cross (tools/gtams_passages.py).
+    osm = apply_building_passages(osm)
     # Base owns only what it emitted (base_sources.json), not its whole fetched extract.
     base_ids = load_id_set(BASE_SOURCES, "sources") if os.path.exists(BASE_SOURCES) else load_id_set(BASE_OSM)
     prior_ids = load_id_set(C01_SOURCES, "sources") | load_id_set(C02_SOURCES, "sources") | load_id_set(C03_SOURCES, "sources")

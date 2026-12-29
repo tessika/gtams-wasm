@@ -17,6 +17,9 @@ Output: src/gtams/c01_data.inc
 from __future__ import annotations
 
 import json
+import sys as _psys
+_psys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from gtams_passages import apply_building_passages
 import math
 import os
 from importlib.machinery import SourceFileLoader
@@ -295,6 +298,8 @@ def covers_square(pts, squares) -> bool:
 
 def main() -> None:
     osm = fetch_osm()
+    # Public routes under buildings: open them and split the buildings they cross (tools/gtams_passages.py).
+    osm = apply_building_passages(osm)
     base_ids = set()
     if os.path.exists(BASE_OSM):
         base_ids = {el["id"] for el in json.load(open(BASE_OSM)).get("elements", []) if el.get("type") == "way"}

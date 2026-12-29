@@ -8,11 +8,19 @@ pts = [(float(a), float(b)) for a, b in re.findall(r"\{([-\d.]+)f, ([-\d.]+)f\}"
 xs = [p[0] for p in pts if abs(p[0]) < 2000]; zs = [p[1] for p in pts if abs(p[1]) < 2000]
 bx0, bx1, bz0, bz1 = min(xs), max(xs), min(zs), max(zs)
 a = open(os.path.join(ref, "grid.bin"), "rb").read(); b = open(os.path.join(cur, "grid.bin"), "rb").read()
+ALLOW_BOXES = [
+    # Prinsenhofssteeg is a building passage (tunnel=building_passage) from the base area into
+    # C01/C02; opening it (tools/gtams_passages.py) removes the wall the corridor used to stop at.
+    (-321.0, -307.0, 144.0, 153.5, "Prinsenhofssteeg passage opened"),
+]
 rec = struct.Struct("9f"); n = len(a) // rec.size
 chg = [0] * 6; chgBase = [0] * 6; ex = [[] for _ in range(6)]
 for i in range(n):
     va = rec.unpack_from(a, i * rec.size); vb = rec.unpack_from(b, i * rec.size)
     inBase = vb[8] > .5
+    # Intended changes at the zone's edge, each with its reason. Anything else still fails.
+    if any(x0 <= va[0] <= x1 and z0 <= va[1] <= z1 for x0, x1, z0, z1, _ in ALLOW_BOXES):
+        inBase = False
     for q in range(6):
         if abs(va[2 + q] - vb[2 + q]) > 1e-4:
             chg[q] += 1; chgBase[q] += inBase

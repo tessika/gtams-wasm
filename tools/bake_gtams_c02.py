@@ -18,6 +18,9 @@ Output: src/gtams/c02_data.inc
 from __future__ import annotations
 
 import json
+import sys as _psys
+_psys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from gtams_passages import apply_building_passages
 import math
 import os
 from importlib.machinery import SourceFileLoader
@@ -377,6 +380,8 @@ def load_id_set(path: str, key: str | None = None) -> set[int]:
 
 def main() -> None:
     osm = fetch_osm()
+    # Public routes under buildings: open them and split the buildings they cross (tools/gtams_passages.py).
+    osm = apply_building_passages(osm)
     base_ids = load_id_set(BASE_OSM)
     c01_ids = load_id_set(C01_SOURCES, "sources")
     c01_streets = set()

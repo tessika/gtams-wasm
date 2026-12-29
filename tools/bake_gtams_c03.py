@@ -24,6 +24,9 @@ Output: src/gtams/c03_data.inc
 from __future__ import annotations
 
 import json
+import sys as _psys
+_psys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from gtams_passages import apply_building_passages
 import math
 import os
 from importlib.machinery import SourceFileLoader
@@ -110,6 +113,8 @@ def is_indoor_way(tags: dict) -> bool:
     the IJ tunnels and the station steps all live inside the Centraal shell; emitting them
     as street ribbons would create unreachable pavement inside a solid mass (the sealed-route
     defect). They stay out of the street graph, the corridor guard, and the swallow audit."""
+    if tags.get("_building_passage"):  # a public route under a building: outdoor (gtams_passages.py)
+        return False
     if tags.get("indoor") == "yes":
         return True
     if tags.get("covered") == "building_passage":
@@ -410,6 +415,8 @@ def load_id_set(path: str, key: str | None = None) -> set[int]:
 
 def main() -> None:
     osm = fetch_osm()
+    # Public routes under buildings: open them and split the buildings they cross (tools/gtams_passages.py).
+    osm = apply_building_passages(osm)
     # Base OWNS only what it emitted (base_sources.json), not everything in its fetched extract.
     # The old rule (every id in base_osm.json) dropped real buildings nobody drew: two holes in the
     # Damrak west facade line. Fall back to the extract only if base has never written its sources.

@@ -30,6 +30,9 @@ Output: src/gtams/c04_data.inc
 from __future__ import annotations
 
 import json
+import sys as _psys
+_psys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from gtams_passages import apply_building_passages
 import math
 import os
 from importlib.machinery import SourceFileLoader
@@ -97,6 +100,8 @@ def is_indoor_way(tags: dict) -> bool:
     passages, tunnels, elevated decks (layer != 0) and underground levels. Emitting
     them as street ribbons would bury pavement inside a solid mass (the sealed-route
     defect), so they stay out of the street graph, the corridor guard and the audit."""
+    if tags.get("_building_passage"):  # a public route under a building: outdoor (gtams_passages.py)
+        return False
     if tags.get("indoor") == "yes":
         return True
     if tags.get("covered") == "building_passage":
@@ -335,6 +340,8 @@ def load_base_ids() -> set[int]:
 
 def main() -> None:
     osm = fetch_osm()
+    # Public routes under buildings: open them and split the buildings they cross (tools/gtams_passages.py).
+    osm = apply_building_passages(osm)
     base_ids = load_base_ids()
     prior_ids = load_emitted_ids(C01_SOURCES, C02_SOURCES, C03_SOURCES, C05_SOURCES, C06_SOURCES)
 

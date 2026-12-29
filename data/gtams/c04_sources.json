@@ -97,6 +97,7 @@
       183945794,
       184359931,
       266639446,
+      266648373,
       266648375,
       330690122,
       330690222,
@@ -625,16 +626,6 @@
     },
     {
       "reason": "street-indoor",
-      "id": 266639445,
-      "name": "Nieuwendijk"
-    },
-    {
-      "reason": "street-indoor",
-      "id": 266648373,
-      "name": "Dirk van Hasseltssteeg"
-    },
-    {
-      "reason": "street-indoor",
       "id": 321133063,
       "name": "Prins Hendrikkade"
     },
@@ -759,7 +750,7 @@
       "name": ""
     },
     {
-      "reason": "building-corridor-dropped",
+      "reason": "building-corridor-thin",
       "id": 266626099,
       "name": ""
     }

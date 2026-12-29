@@ -18,6 +18,8 @@ for t in anchor probe; do
     -framework Cocoa -framework OpenGL -framework AudioToolbox -framework CoreText -framework CoreGraphics -framework CoreFoundation
 done
 echo "tools: $OUT/anchor --at x z | $OUT/anchor <brand/id> | $OUT/probe x z"
+for t in deadend seal; do clang++ -std=c++17 -O2 -w -I"$ROOT/src" -I"$OUT" "$H/$t.cpp" -o "$OUT/$t" -framework Cocoa -framework OpenGL -framework AudioToolbox -framework CoreText -framework CoreGraphics -framework CoreFoundation; done
+echo "dead-end scan: $("$OUT/deadend" | tail -1)   seal scan: $("$OUT/seal" | tail -1)"
 clang++ -std=c++17 -O2 -w -I"$ROOT/src" -I"$OUT" "$H/query_audit.cpp" -o "$OUT/query_audit" \
   -framework Cocoa -framework OpenGL -framework AudioToolbox -framework CoreText -framework CoreGraphics -framework CoreFoundation
 "$OUT/query_audit"

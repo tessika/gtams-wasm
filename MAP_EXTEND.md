@@ -351,6 +351,12 @@ Rules that keep history elegant:
   buildings and three street segments missing in all. Ownership is what a unit **emitted**:
   read `data/gtams/<unit>_sources.json` (`osm_way_ids`). Base writes `base_sources.json` now.
   Never infer ownership from another unit's OSM cache.
+- **Dropping building passages but keeping the building.** `tunnel`/`covered=building_passage`
+  ways are public routes under a building (Dirk van Hasseltssteeg, Beurspassage, a stretch of
+  Nieuwendijk). Treated as "indoor", they became walls and dead ends. Bakers call
+  `tools/gtams_passages.apply_building_passages(osm)` right after `fetch_osm()`: the passage is
+  emitted as a street and the building is split along it (every piece kept). Centraal's own
+  tunnels are left to the station work. Check with the harness dead-end and seal scans.
 - **Mixing `&&` and `||`** in per-unit scan chains (`gtamsCamOpen`): "all clear" chains are
   all `&&`, "inside any" chains are all `||`.
 - **Hotels as shop boards.** Hotels use the hotel entrance (`hotelDoor`, `inns()` from

@@ -38,6 +38,9 @@ Output: src/gtams/c09_data.inc
 from __future__ import annotations
 
 import json
+import sys as _psys
+_psys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from gtams_passages import apply_building_passages
 import sys as _sys
 _sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from gtams_frontage import wall_fronts_street
@@ -128,6 +131,8 @@ def is_indoor_way(tags: dict) -> bool:
     A bridge=yes deck with layer=1 is NOT indoor: the layer simply says the deck rises
     over water (a raised canal bridge), which is exactly what a welfbrug does. Only a
     layer!=0 deck that is not tagged bridge=yes is an elevated walkway/ramp to skip."""
+    if tags.get("_building_passage"):  # a public route under a building: outdoor (gtams_passages.py)
+        return False
     if tags.get("bridge") == "yes":
         return False
     if tags.get("indoor") == "yes":
@@ -394,6 +399,8 @@ def load_base_ids() -> set[int]:
 
 def main() -> None:
     osm = fetch_osm()
+    # Public routes under buildings: open them and split the buildings they cross (tools/gtams_passages.py).
+    osm = apply_building_passages(osm)
     base_ids = load_base_ids()
     prior_ids = load_emitted_ids(*PRIOR_SOURCES)
 

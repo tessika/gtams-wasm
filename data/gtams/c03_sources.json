@@ -68,6 +68,7 @@
       142895466,
       180236785,
       222749023,
+      266648377,
       266648390,
       311811691,
       311811694,
@@ -953,7 +954,7 @@
       "name": ""
     },
     {
-      "reason": "street-indoor",
+      "reason": "street-skip",
       "id": 266639445,
       "name": "Nieuwendijk"
     },
@@ -961,16 +962,6 @@
       "reason": "street-skip",
       "id": 266639446,
       "name": "Nieuwendijk"
-    },
-    {
-      "reason": "street-indoor",
-      "id": 266648373,
-      "name": "Dirk van Hasseltssteeg"
-    },
-    {
-      "reason": "street-indoor",
-      "id": 266648377,
-      "name": "Hasselaerssteeg"
     },
     {
       "reason": "street-indoor",
