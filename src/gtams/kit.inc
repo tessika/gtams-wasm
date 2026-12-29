@@ -637,6 +637,7 @@
         placed++;
         return;
       }
+      if (!gtamsBoardBacked(o, r, inward, shopW)) return;  // never past the building's corner
       MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
       // Random fronts deal only the generic trade boards (the first GTAMS_GENERIC_FASCIA entries of
       // fascias()). Named brands belong to their real addresses only: dealing them at random put a
@@ -834,12 +835,13 @@
         const float W0 = std::min(span - .3f, hotel ? 9.5f : 6.6f), Wmin = std::min(W0, 4.f);
         for (float W = W0; W >= Wmin - 1e-3f && !placed; W -= .5f) {
           const float umin = lo + W * .5f + GTAMS_BOARD_INSET, umax = hi - W * .5f - GTAMS_BOARD_INSET;
-          // The snap point itself always stays allowed: a board that fits there keeps its place
-          // exactly (so nothing moves where nothing collided). Only a board that has to make room
-          // is slid, and then it must stay on its own wall.
-          const float u0 = 0;
+          // The board stays as close to its address as it can, but always on its own wall: an
+          // address near a corner used to keep the snap point and run the board past the corner,
+          // a slice of shopfront standing in the air beside the building.
+          if (umin > umax + 1e-4f) continue;  // this width does not fit the wall: try narrower
+          const float u0 = clampf(0.f, umin, umax);
           auto freeAt = [&](float u) {
-            if (u != u0 && (u < umin - 1e-4f || u > umax + 1e-4f)) return false;
+            if (u < umin - 1e-4f || u > umax + 1e-4f) return false;
             for (auto &b : busy)
               if (u + W * .5f > b.first && u - W * .5f < b.second) return false;
             return true;
@@ -870,6 +872,15 @@
       return out;
     }();
     return v;
+  }
+  // Is there building behind both ends of a board (origin o, right r, width w)? A board whose end
+  // has nothing behind it hangs past the corner. Used at layout and at draw time, and by the harness.
+  static bool gtamsBoardBacked(vec2 o, vec2 r, vec2 inward, float w) {
+    for (float u : {.1f, w - .1f}) {
+      vec2 p = o + r * u + inward * .4f;
+      if (!gtamsInsideMass(p.x, p.y)) return false;
+    }
+    return true;
   }
   // Does a generic board (origin o, right r, street normal n, width w) overlap any branded board?
   static bool gtamsBrandSpanHits(vec2 o, vec2 r, vec2 inward, float w) {
@@ -911,6 +922,8 @@
       if (cf >= 0) fascia = cf;
       const vec2 o = sl.o, r = sl.r;
       if (o.x < x0 - 4 || o.x >= x1 + 4 || o.y < z0 - 4 || o.y >= z1 + 4) continue;
+      // Draw-time sanity: both ends of the board must have building behind them.
+      if (!gtamsBoardBacked(o, r, sl.inward, sl.w)) continue;
       if (gRetailTally) gRetailTally[4]++;
       MB mesh = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-sl.inward.x, 0, -sl.inward.y});
       if (sl.hotel) {

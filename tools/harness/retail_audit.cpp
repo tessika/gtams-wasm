@@ -40,8 +40,19 @@ int main() {
         ov++;
         printf("overlap %s / %s %.1f m\n", GTAMS_RETAIL[i].id, GTAMS_RETAIL[j].id, hypotf(gAt[i][0] - gAt[j][0], gAt[i][1] - gAt[j][1]));
       }
-  int hotels = 0;
+  int hotels = 0, past = 0;
   for (auto &f : gFronts) hotels += f.kind == 'H';
+  // A board whose end has no building behind it hangs past the corner (a slice in the air).
+  for (auto &f : gFronts)
+    for (float u : {.1f, f.w - .1f}) {
+      vec3 p = f.o + f.r * u - f.n * .4f;
+      if (!gtamsInsideMass(p.x, p.z)) {
+        past++;
+        printf("PAST CORNER seed %d at (%.1f,%.1f)\n", f.seed, p.x, p.z);
+        break;
+      }
+    }
+  printf("boards past a building corner: %d\n", past);
   printf("retail: %d of %d status-0 anchors drawn (%d hotel entrances); must-draw missing: %d; overlapping boards: %d; mirrored frames: %d; facing into a building: %d\n",
          drawn, live, hotels, fail, ov, gMirrored, gInward);
   return fail || gMirrored || gInward ? 1 : 0;
