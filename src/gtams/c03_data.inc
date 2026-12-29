@@ -3647,13 +3647,34 @@ static const vec2 C03_BRIDGE_3[] = {
 };
 static const int C03_BRIDGE_3_N = 3;
 
+static const vec2 C03_BRIDGE_4[] = {
+    {-186.584f, -699.974f},
+    {-183.241f, -697.337f}
+};
+static const int C03_BRIDGE_4_N = 2;
+
+static const vec2 C03_BRIDGE_5[] = {
+    {-47.055f, -458.534f},
+    {-49.494f, -473.602f}
+};
+static const int C03_BRIDGE_5_N = 2;
+
+static const vec2 C03_BRIDGE_6[] = {
+    {-54.697f, -471.355f},
+    {-19.751f, -476.292f}
+};
+static const int C03_BRIDGE_6_N = 2;
+
 static const GtamsBridge C03_BRIDGES[] = {
     {C03_BRIDGE_0, C03_BRIDGE_0_N, 30.57f, 1.86f},
     {C03_BRIDGE_1, C03_BRIDGE_1_N, 20.54f, 1.86f},
     {C03_BRIDGE_2, C03_BRIDGE_2_N, 24.81f, 1.86f},
     {C03_BRIDGE_3, C03_BRIDGE_3_N, 3.40f, 2.20f},
+    {C03_BRIDGE_4, C03_BRIDGE_4_N, 3.30f, 1.86f},
+    {C03_BRIDGE_5, C03_BRIDGE_5_N, 3.30f, 1.86f},
+    {C03_BRIDGE_6, C03_BRIDGE_6_N, 3.30f, 1.86f},
 };
-static const int C03_BRIDGES_N = 4;
+static const int C03_BRIDGES_N = 7;
 
 static const vec2 C03_WATER_0[] = {
     {-198.442f, -660.866f},

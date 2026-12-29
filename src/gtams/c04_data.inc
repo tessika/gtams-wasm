@@ -1708,8 +1708,8 @@ static const GtamsWay C04_WAYS[] = {
 static const int C04_WAYS_N = 175;
 
 static const vec2 C04_BRIDGE_0[] = {
-    {-400.240f, -705.043f},
-    {-405.328f, -709.738f}
+    {-401.935f, -703.172f},
+    {-407.106f, -707.857f}
 };
 static const int C04_BRIDGE_0_N = 2;
 
@@ -1725,19 +1725,12 @@ static const vec2 C04_BRIDGE_2[] = {
 };
 static const int C04_BRIDGE_2_N = 2;
 
-static const vec2 C04_BRIDGE_3[] = {
-    {-403.768f, -701.293f},
-    {-408.910f, -705.866f}
-};
-static const int C04_BRIDGE_3_N = 2;
-
 static const GtamsBridge C04_BRIDGES[] = {
-    {C04_BRIDGE_0, C04_BRIDGE_0_N, 3.60f, 2.20f},
+    {C04_BRIDGE_0, C04_BRIDGE_0_N, 8.71f, 1.86f},
     {C04_BRIDGE_1, C04_BRIDGE_1_N, 8.00f, 2.20f},
     {C04_BRIDGE_2, C04_BRIDGE_2_N, 8.00f, 2.20f},
-    {C04_BRIDGE_3, C04_BRIDGE_3_N, 3.40f, 2.20f},
 };
-static const int C04_BRIDGES_N = 4;
+static const int C04_BRIDGES_N = 3;
 
 static const vec2 C04_WATER_0[] = {
     {-553.077f, -714.367f},

@@ -33,6 +33,7 @@ import json
 import sys as _psys
 _psys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from gtams_passages import apply_building_passages
+from gtams_bridges import merge_parallel_decks, cover_water_crossings
 from gtams_relations import add_building_relations
 import math
 import os
@@ -474,6 +475,10 @@ def main() -> None:
             continue
         waters.append({"id": el["id"], "pts": pts, "tris": tris})
         source_waters.append(el["id"])
+
+    # No street of this strip crosses open water without a deck (locks, quay crossings): tools/gtams_bridges.py.
+    bridges = cover_water_crossings(ways, waters, bridges, osm=osm)
+    bridges = merge_parallel_decks(bridges)
 
     # ---- masses, with the corridor guard ----
     guard_corridors, _pieces = corridor.build_corridors(ways)

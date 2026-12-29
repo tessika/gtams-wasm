@@ -25,7 +25,7 @@ import json
 import sys as _psys
 _psys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from gtams_passages import apply_building_passages
-from gtams_bridges import merge_parallel_decks
+from gtams_bridges import merge_parallel_decks, cover_water_crossings
 from gtams_relations import relation_buildings_as_ways
 import sys as _sys
 _sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
@@ -593,6 +593,10 @@ def main() -> None:
             continue
         waters.append({"id": el["id"], "pts": pts, "tris": tris})
         source_waters.append(el["id"])
+
+    # No street of this strip crosses open water without a deck (locks, quay crossings): tools/gtams_bridges.py.
+    bridges = cover_water_crossings(ways, waters, bridges, osm=osm)
+    bridges = merge_parallel_decks(bridges)
 
     # ---- masses, with the frontage rule and the corridor guard ----
     # The guard sees this unit's emitted ways AND the base/prior ways that cross the strip

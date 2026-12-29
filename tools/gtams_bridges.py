@@ -229,3 +229,57 @@ def _rect(b):
     L = math.hypot(bx - ax, bz - az)
     nx, nz = -(bz - az) / L * b["width"] * .5, (bx - ax) / L * b["width"] * .5
     return [(ax + nx, az + nz), (bx + nx, bz + nz), (bx - nx, bz - nz), (ax - nx, az - nz)]
+
+
+def cover_water_crossings(ways, waters, bridges, log=print, min_len=0.02, land=1.5, osm=None):  # any wet stretch: a 0.38 m sliver of lock chamber still dropped a wheel to the canal bed
+    """No street of this strip may cross open water without a deck.
+
+    OSM maps locks (Heiligewegssluis, Sint Antoniesluis...) and some quay crossings as lock /
+    structure ways, not bridge=yes, so no deck was baked and vehicles fell to the canal bed. For
+    every stretch of this strip's way centrelines that lies inside a water polygon and outside
+    every existing deck, add a flat deck along it (extended `land` m onto each quay), wide enough
+    for the way. Run merge_parallel_decks() afterwards to unify neighbours.
+    ways: dicts with pts/width/offset; waters: dicts with pts; bridges: the deck dicts (pts, width).
+    Returns the new deck list (existing decks first, unchanged)."""
+    from shapely.geometry import LineString, Polygon
+    from shapely.ops import unary_union
+    wat = [Polygon(w["pts"]).buffer(0) for w in waters if w.get("pts") and len(w["pts"]) >= 3]
+    # A street can cross water another strip owns (the Singel at Heiligewegssluis): read every water
+    # ring in the baker's extract too, not only the waters this strip emitted.
+    if osm is not None:
+        from importlib.machinery import SourceFileLoader
+        import os
+        a01 = SourceFileLoader("bake_gtams_a01", os.path.join(os.path.dirname(os.path.abspath(__file__)), "bake_gtams_a01.py")).load_module()
+        for e in osm.get("elements", []):
+            t = e.get("tags") or {}
+            if e.get("type") == "way" and e.get("geometry") and (t.get("natural") == "water" or t.get("water") or t.get("waterway") in ("canal", "river", "riverbank")):
+                ring = [a01.xz(p["lat"], p["lon"]) for p in e["geometry"]]
+                if len(ring) >= 4 and abs(ring[0][0] - ring[-1][0]) < .1 and abs(ring[0][1] - ring[-1][1]) < .1:
+                    wat.append(Polygon(ring).buffer(0))
+    if not wat:
+        return bridges
+    water = unary_union(wat)
+    decks = unary_union([LineString(b["pts"]).buffer(b["width"] * 0.5 + 0.3, cap_style="flat") for b in bridges if len(b["pts"]) >= 2]) if bridges else None
+    out, added = list(bridges), 0
+    for w in ways:
+        if abs(w.get("offset", 0.0)) > 0.01 or len(w["pts"]) < 2:
+            continue  # centrelines only; the sidewalk ribbons ride on the same deck
+        line = LineString(w["pts"])
+        wet = line.intersection(water)
+        if decks is not None:
+            wet = wet.difference(decks)
+        for g in getattr(wet, "geoms", [wet]):
+            if g.is_empty or g.geom_type != "LineString" or g.length < min_len:
+                continue
+            (ax, az), (bx, bz) = g.coords[0], g.coords[-1]
+            L = math.hypot(bx - ax, bz - az)
+            if L < 1e-3:
+                continue
+            ux, uz = (bx - ax) / L, (bz - az) / L
+            pts = [(ax - ux * land, az - uz * land), (bx + ux * land, bz + uz * land)]
+            out.append({"id": f"cover:{w.get('name') or 'way'}", "name": w.get("name") or "BRIDGE", "pts": pts,
+                        "width": max(w["width"] + 1.0, 3.0), "clear": FLAT_CLEAR, "cover": True})
+            added += 1
+    if added:
+        log(f"  water crossings: {added} uncovered stretches got a flat deck")
+    return out

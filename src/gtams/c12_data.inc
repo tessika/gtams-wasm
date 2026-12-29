@@ -4144,6 +4144,48 @@ static const vec2 C12_BRIDGE_10[] = {
 };
 static const int C12_BRIDGE_10_N = 2;
 
+static const vec2 C12_BRIDGE_11[] = {
+    {-451.891f, 580.968f},
+    {-454.315f, 582.789f}
+};
+static const int C12_BRIDGE_11_N = 2;
+
+static const vec2 C12_BRIDGE_12[] = {
+    {-384.206f, 291.128f},
+    {-407.886f, 286.503f}
+};
+static const int C12_BRIDGE_12_N = 2;
+
+static const vec2 C12_BRIDGE_13[] = {
+    {-392.836f, 219.429f},
+    {-370.298f, 223.293f}
+};
+static const int C12_BRIDGE_13_N = 2;
+
+static const vec2 C12_BRIDGE_14[] = {
+    {-720.681f, 609.691f},
+    {-718.347f, 607.246f}
+};
+static const int C12_BRIDGE_14_N = 2;
+
+static const vec2 C12_BRIDGE_15[] = {
+    {-480.060f, 641.201f},
+    {-484.705f, 639.511f}
+};
+static const int C12_BRIDGE_15_N = 2;
+
+static const vec2 C12_BRIDGE_16[] = {
+    {-732.389f, 594.515f},
+    {-733.565f, 598.755f}
+};
+static const int C12_BRIDGE_16_N = 2;
+
+static const vec2 C12_BRIDGE_17[] = {
+    {-732.260f, 595.135f},
+    {-736.930f, 594.924f}
+};
+static const int C12_BRIDGE_17_N = 2;
+
 static const GtamsBridge C12_BRIDGES[] = {
     {C12_BRIDGE_0, C12_BRIDGE_0_N, 8.00f, 2.20f},
     {C12_BRIDGE_1, C12_BRIDGE_1_N, 8.00f, 2.20f},
@@ -4156,8 +4198,15 @@ static const GtamsBridge C12_BRIDGES[] = {
     {C12_BRIDGE_8, C12_BRIDGE_8_N, 12.45f, 1.86f},
     {C12_BRIDGE_9, C12_BRIDGE_9_N, 24.79f, 1.86f},
     {C12_BRIDGE_10, C12_BRIDGE_10_N, 3.40f, 2.20f},
+    {C12_BRIDGE_11, C12_BRIDGE_11_N, 6.20f, 1.86f},
+    {C12_BRIDGE_12, C12_BRIDGE_12_N, 3.30f, 1.86f},
+    {C12_BRIDGE_13, C12_BRIDGE_13_N, 3.30f, 1.86f},
+    {C12_BRIDGE_14, C12_BRIDGE_14_N, 6.20f, 1.86f},
+    {C12_BRIDGE_15, C12_BRIDGE_15_N, 3.30f, 1.86f},
+    {C12_BRIDGE_16, C12_BRIDGE_16_N, 4.40f, 1.86f},
+    {C12_BRIDGE_17, C12_BRIDGE_17_N, 3.30f, 1.86f},
 };
-static const int C12_BRIDGES_N = 11;
+static const int C12_BRIDGES_N = 18;
 
 static const vec2 C12_WATER_0[] = {
     {-491.897f, 648.934f},
