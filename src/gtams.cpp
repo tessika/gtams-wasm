@@ -4973,7 +4973,6 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c02_data.inc"
 #include "gtams/c03_data.inc"
 #include "gtams/c05_data.inc"
-#include "gtams/c06_data.inc"
 #include "gtams/greens_data.inc"
 #include "gtams/metro_data.inc"
 #include "gtams/street_data.inc"
@@ -30654,7 +30653,6 @@ struct Kit {
 #include "gtams/c02_kit.inc"
 #include "gtams/c03_kit.inc"
 #include "gtams/c05_kit.inc"
-#include "gtams/c06_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31038,9 +31036,6 @@ struct World {
           gAudit.msC02 += ts[3] - ts[2];
           gAudit.msC03 += ts[4] - ts[3];
           gAudit.msC05 += ts[5] - ts[4];
-          // C-06a Centraal silhouette masses: drawn with the strip passes, no
-          // audit slot of its own (three masses, a fraction of a ms).
-          k.gtamsC06Near(t.x0, t.x1, t.z0, t.z1);
           // G-01 greens: flat caps and rim props, drawn after the street passes so the
           // turf sits on top of the ground plane. No timing slot: it is a fraction of a ms.
           k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
@@ -31053,7 +31048,6 @@ struct World {
         k.gtamsC02Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC03Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC05Near(t.x0, t.x1, t.z0, t.z1);
-        k.gtamsC06Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
 #endif
@@ -31100,7 +31094,6 @@ struct World {
         k.gtamsC02Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC03Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC05Far(t.x0, t.x1, t.z0, t.z1);
-        k.gtamsC06Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         break;
@@ -80300,12 +80293,12 @@ EMSCRIPTEN_KEEPALIVE void wasm_select_weapon(int w) {
 void fastTravelTo(vec3 p, float yaw, const char *name) {
   if (!WasmApp::ready) return;
 #if GTAMS
-  // SUSPENDED for stray triggers: players kept getting yanked across the map by a
-  // phantom caller ("FAST TRAVEL COMPLETE" with no button press). Explicit dev and
-  // map fast-travel still run; every other caller is logged so the trigger can be found.
-  if (name && strcmp(name, "DEV TP") != 0) {
+  // SUSPENDED: players keep getting yanked across the map by a stray trigger ("FAST TRAVEL
+  // COMPLETE" back with no button press). The function is parked; every caller is logged to the
+  // console so the real trigger can be found before this is re-enabled.
+  {
     char msg[256];
-    snprintf(msg, sizeof(msg), "[fastTravel] SUSPENDED call from '%s' -> (%.1f, %.1f)\n", name, p.x, p.z);
+    snprintf(msg, sizeof(msg), "[fastTravel] SUSPENDED call from '%s' -> (%.1f, %.1f)\n", name ? name : "?", p.x, p.z);
     emscripten_log(EM_LOG_CONSOLE, msg);
     return;
   }
@@ -80355,7 +80348,6 @@ EMSCRIPTEN_KEEPALIVE void wasm_teleport(int spot) {
       {{-168, 0, -269}, -PI / 2, "WARMOESSTRAAT"},
       {{-368, 0, 64}, PI, "DAMSTRAAT"},
       {{-370, 0, -150}, -PI / 2, "BEURSPLEIN"},
-      {{0, 0, -560}, 1.9, "CENTRAAL"},
       {{282, WATER_Y, -54}, 0, "WIDE WATER"},
 #else
       {{2560, 0, 224}, -PI / 2, "AL-TAHLIA BLVD"},

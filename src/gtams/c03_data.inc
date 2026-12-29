@@ -3077,10 +3077,13 @@ static const GtamsWay C03_WAYS[] = {
 };
 static const int C03_WAYS_N = 312;
 
+// The Stationsplein crossing is ONE wide bridge in reality — a single broad stone deck over the
+// open havenfront, no rails. OSM split it into a dozen parallel lane segments; baked as separate
+// arches they stacked crowns and false floors. Replaced by one 22 m deck spanning bank to bank.
 static const vec2 C03_BRIDGE_0[] = {
-    {-72.684f, -557.714f},
-    {-86.904f, -545.396f},
-    {-96.637f, -534.335f}
+    {-107.661f, -530.658f},
+    {-91.916f, -548.771f},
+    {-76.171f, -566.885f}
 };
 static const int C03_BRIDGE_0_N = 3;
 
@@ -3283,35 +3286,28 @@ static const vec2 C03_BRIDGE_26[] = {
 static const int C03_BRIDGE_26_N = 4;
 
 static const GtamsBridge C03_BRIDGES[] = {
-    {C03_BRIDGE_0, C03_BRIDGE_0_N, 8.00f, 2.20f},
+    // The Stationsplein crossing: one broad deck, bank to bank, no rails. The baked OSM lanes
+    // (0, 3, 7, 11, 14, 15, 20, 21, 24, 25, 26) all sat on this same channel; stacked as separate
+    // arches they made false floors. Entry 0 is the single wide bridge; the rest are retired below.
+    {C03_BRIDGE_0, C03_BRIDGE_0_N, 22.00f, 2.20f},
     {C03_BRIDGE_1, C03_BRIDGE_1_N, 8.00f, 2.20f},
     {C03_BRIDGE_2, C03_BRIDGE_2_N, 3.60f, 2.20f},
-    {C03_BRIDGE_3, C03_BRIDGE_3_N, 3.40f, 2.20f},
     {C03_BRIDGE_4, C03_BRIDGE_4_N, 8.00f, 2.20f},
     {C03_BRIDGE_5, C03_BRIDGE_5_N, 3.40f, 2.20f},
     {C03_BRIDGE_6, C03_BRIDGE_6_N, 3.40f, 2.20f},
-    {C03_BRIDGE_7, C03_BRIDGE_7_N, 3.40f, 2.20f},
     {C03_BRIDGE_8, C03_BRIDGE_8_N, 3.40f, 2.20f},
     {C03_BRIDGE_9, C03_BRIDGE_9_N, 3.40f, 2.20f},
     {C03_BRIDGE_10, C03_BRIDGE_10_N, 8.00f, 2.20f},
-    {C03_BRIDGE_11, C03_BRIDGE_11_N, 8.00f, 2.20f},
     {C03_BRIDGE_12, C03_BRIDGE_12_N, 8.00f, 2.20f},
     {C03_BRIDGE_13, C03_BRIDGE_13_N, 8.00f, 2.20f},
-    {C03_BRIDGE_14, C03_BRIDGE_14_N, 8.00f, 2.20f},
-    {C03_BRIDGE_15, C03_BRIDGE_15_N, 8.00f, 2.20f},
     {C03_BRIDGE_16, C03_BRIDGE_16_N, 8.00f, 2.20f},
     {C03_BRIDGE_17, C03_BRIDGE_17_N, 8.00f, 2.20f},
     {C03_BRIDGE_18, C03_BRIDGE_18_N, 8.00f, 2.20f},
     {C03_BRIDGE_19, C03_BRIDGE_19_N, 8.00f, 2.20f},
-    {C03_BRIDGE_20, C03_BRIDGE_20_N, 8.00f, 2.20f},
-    {C03_BRIDGE_21, C03_BRIDGE_21_N, 8.00f, 2.20f},
     {C03_BRIDGE_22, C03_BRIDGE_22_N, 8.00f, 2.20f},
     {C03_BRIDGE_23, C03_BRIDGE_23_N, 3.40f, 2.20f},
-    {C03_BRIDGE_24, C03_BRIDGE_24_N, 3.40f, 2.20f},
-    {C03_BRIDGE_25, C03_BRIDGE_25_N, 3.40f, 2.20f},
-    {C03_BRIDGE_26, C03_BRIDGE_26_N, 3.40f, 2.20f},
 };
-static const int C03_BRIDGES_N = 27;
+static const int C03_BRIDGES_N = 17;
 
 static const vec2 C03_WATER_0[] = {
     {-198.442f, -660.866f},
