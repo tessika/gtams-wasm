@@ -4974,6 +4974,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c03_data.inc"
 #include "gtams/c05_data.inc"
 #include "gtams/c06_data.inc"
+#include "gtams/c04_data.inc"
 #include "gtams/greens_data.inc"
 #include "gtams/metro_data.inc"
 #include "gtams/street_data.inc"
@@ -6919,7 +6920,7 @@ static int gRetailTally[6];
 struct TileAudit {
   double builds = 0, gtamsBuilds = 0;
   double msAssemble = 0, msCook = 0;
-  double msBase = 0, msC01 = 0, msC02 = 0, msC03 = 0, msC05 = 0, msC06 = 0;
+  double msBase = 0, msC01 = 0, msC02 = 0, msC03 = 0, msC05 = 0, msC06 = 0, msC04 = 0;
   long verts = 0, glassVerts = 0, solids = 0, props = 0, lights = 0;
   double worstMs = 0;
   int worstKind = -1;
@@ -6937,11 +6938,11 @@ static void auditPublish() {
   char buf[640];
   snprintf(buf, sizeof buf,
            "{\"builds\":%.0f,\"gtamsTiles\":%.0f,\"msAssemble\":%.1f,\"msCook\":%.1f,"
-           "\"kitMsPerGtamsTile\":{\"base\":%.1f,\"c01\":%.1f,\"c02\":%.1f,\"c03\":%.1f,\"c05\":%.1f,\"c06\":%.1f},"
+           "\"kitMsPerGtamsTile\":{\"base\":%.1f,\"c01\":%.1f,\"c02\":%.1f,\"c03\":%.1f,\"c05\":%.1f,\"c06\":%.1f,\"c04\":%.1f},"
            "avgVerts\":%.0f,\"avgGlass\":%.0f,\"avgSolids\":%.0f,\"avgProps\":%.0f,\"avgLights\":%.1f,"
            "\"worstMs\":%.1f,\"worstKind\":%d}",
            gAudit.builds, gAudit.gtamsBuilds, gAudit.msAssemble / gAudit.builds, gAudit.msCook / gAudit.builds,
-           gAudit.msBase / gt, gAudit.msC01 / gt, gAudit.msC02 / gt, gAudit.msC03 / gt, gAudit.msC05 / gt, gAudit.msC06 / gt,
+           gAudit.msBase / gt, gAudit.msC01 / gt, gAudit.msC02 / gt, gAudit.msC03 / gt, gAudit.msC05 / gt, gAudit.msC06 / gt, gAudit.msC04 / gt,
            (double)gAudit.verts / gAudit.builds, (double)gAudit.glassVerts / gAudit.builds,
            (double)gAudit.solids / gAudit.builds, (double)gAudit.props / gAudit.builds,
            (double)gAudit.lights / gAudit.builds, gAudit.worstMs, gAudit.worstKind);
@@ -30655,6 +30656,7 @@ struct Kit {
 #include "gtams/c03_kit.inc"
 #include "gtams/c05_kit.inc"
 #include "gtams/c06_kit.inc"
+#include "gtams/c04_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31021,7 +31023,7 @@ struct World {
         {
           // Per-kit-pass timing: the five Amsterdam passes each rescan the baked tables, so the
           // audit needs to know which pass actually costs the milliseconds in a tile build.
-          double ts[7];
+          double ts[8];
           ts[0] = emscripten_get_now();
           k.gtamsNear(t.x0, t.x1, t.z0, t.z1);
           ts[1] = emscripten_get_now();
@@ -31035,12 +31037,15 @@ struct World {
           ts[5] = emscripten_get_now();
           k.gtamsC06Near(t.x0, t.x1, t.z0, t.z1);
           ts[6] = emscripten_get_now();
+          k.gtamsC04Near(t.x0, t.x1, t.z0, t.z1);
+          ts[7] = emscripten_get_now();
           gAudit.msBase += ts[1] - ts[0];
           gAudit.msC01 += ts[2] - ts[1];
           gAudit.msC02 += ts[3] - ts[2];
           gAudit.msC03 += ts[4] - ts[3];
           gAudit.msC05 += ts[5] - ts[4];
           gAudit.msC06 += ts[6] - ts[5];
+          gAudit.msC04 += ts[7] - ts[6];
           // G-01 greens: flat caps and rim props, drawn after the street passes so the
           // turf sits on top of the ground plane. No timing slot: it is a fraction of a ms.
           k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
@@ -31054,6 +31059,7 @@ struct World {
         k.gtamsC03Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC05Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC06Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC04Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
 #endif
@@ -31101,6 +31107,7 @@ struct World {
         k.gtamsC03Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC05Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC06Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC04Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         break;
@@ -53793,6 +53800,28 @@ struct WalkNet {
       }
       if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
     }
+    for (int i = 0; i < C04_WAYS_N; i++) {
+      const GtamsWay &w = C04_WAYS[i];
+      if (w.kind != 2 || w.n < 2) continue;
+      std::vector<vec3> line;
+      for (int k = 0; k + 1 < w.n; k++) {
+        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
+        float L = len(d);
+        if (L < .6f) continue;
+        vec2 n{-d.y / L, d.x / L};
+        vec2 p = a + n * w.offset;
+        vec2 q = b + n * w.offset;
+        vec2 mid = (p + q) * .5f;
+        if (!gtamsWalkDry(p.x, p.y) || !gtamsWalkDry(q.x, q.y) || !gtamsWalkDry(mid.x, mid.y)) {
+          if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
+          line.clear();
+          continue;
+        }
+        if (line.empty() || len(vec2{line.back().x, line.back().z} - p) > .4f) line.push_back({p.x, .07f, p.y});
+        line.push_back({q.x, .07f, q.y});
+      }
+      if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
+    }
     // Sidewalk ribbons stop at each OSM way. Tie nearby ends so people can keep walking and cross a street.
     const int ends = (int)node.size();
     for (int i = 0; i < ends; i++) {
@@ -68076,6 +68105,27 @@ inline void Traffic::init() {
         gap = 0;
       }
     }
+    for (int i = 0; i < C04_WAYS_N; i++) {
+      const GtamsWay &w = C04_WAYS[i];
+      if (w.kind != 2 || w.n < 2 || !wayFits(w.width)) continue;
+      float gap = q.r(8.f, 16.f);
+      for (int k = 0; k + 1 < w.n; k++) {
+        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
+        float L = len(d);
+        if (L < 2.f) continue;
+        vec2 t = d * (1.f / L), n{-t.y, t.x};
+        for (float s = gap; s < L - 2.f; s += q.r(18.f, 28.f)) {
+          if (!q.chance(.55f)) continue;
+          int row = q.chance(.45f) ? 2 : 1;
+          for (int e = 0; e < row; e++) {
+            vec2 c = a + t * (s + e * 1.85f) + n * w.offset;
+            float px = c.x, pz = c.y, yaw = atan2f(t.y, t.x);
+            if (gtamsFacadePark(c.x, c.y, &px, &pz, &yaw)) parkBike({px, pz}, yaw);
+          }
+        }
+        gap = 0;
+      }
+    }
     for (int i = 0; i < GTAMS_RACK_N; i++) {
       vec2 c = GTAMS_RACK[i];
       // Bikes only stand at a rack on a pavement wide enough to walk past. A rack mapped
@@ -68139,6 +68189,7 @@ inline void Traffic::init() {
     for (int i = 0; i < C02_WAYS_N; i++) parkQuay(C02_WAYS[i]);
     for (int i = 0; i < C03_WAYS_N; i++) parkQuay(C03_WAYS[i]);
     for (int i = 0; i < C05_WAYS_N; i++) parkQuay(C05_WAYS[i]);
+    for (int i = 0; i < C04_WAYS_N; i++) parkQuay(C04_WAYS[i]);
   }
 #endif
   Rng keep = cars.r;
@@ -78280,13 +78331,14 @@ struct Front {
       };
       for (int n = 0; n < 48 && (int)paths.size() < 4; n++) {
         int pick = -1, seen = 0;
-        const int wayN = GTAMS_WAYS_N + C01_WAYS_N + C02_WAYS_N + C03_WAYS_N + C05_WAYS_N;
+        const int wayN = GTAMS_WAYS_N + C01_WAYS_N + C02_WAYS_N + C03_WAYS_N + C05_WAYS_N + C04_WAYS_N;
         auto wayAt = [&](int i) -> const GtamsWay & {
           if (i < GTAMS_WAYS_N) return GTAMS_WAYS[i];
           if (i < GTAMS_WAYS_N + C01_WAYS_N) return C01_WAYS[i - GTAMS_WAYS_N];
           if (i < GTAMS_WAYS_N + C01_WAYS_N + C02_WAYS_N) return C02_WAYS[i - GTAMS_WAYS_N - C01_WAYS_N];
           if (i < GTAMS_WAYS_N + C01_WAYS_N + C02_WAYS_N + C03_WAYS_N) return C03_WAYS[i - GTAMS_WAYS_N - C01_WAYS_N - C02_WAYS_N];
-          return C05_WAYS[i - GTAMS_WAYS_N - C01_WAYS_N - C02_WAYS_N - C03_WAYS_N];
+          if (i < GTAMS_WAYS_N + C01_WAYS_N + C02_WAYS_N + C03_WAYS_N + C05_WAYS_N) return C05_WAYS[i - GTAMS_WAYS_N - C01_WAYS_N - C02_WAYS_N - C03_WAYS_N];
+          return C04_WAYS[i - GTAMS_WAYS_N - C01_WAYS_N - C02_WAYS_N - C03_WAYS_N - C05_WAYS_N];
         };
         for (int i = 0; i < wayN; i++) {
           const GtamsWay &w = wayAt(i);
@@ -80358,6 +80410,7 @@ EMSCRIPTEN_KEEPALIVE void wasm_teleport(int spot) {
       {{-168, 0, -269}, -PI / 2, "WARMOESSTRAAT"},
       {{-368, 0, 64}, PI, "DAMSTRAAT"},
       {{-370, 0, -150}, -PI / 2, "BEURSPLEIN"},
+      {{-416.9f, 0, -643.5f}, 0, "STROMARKT"},
       {{282, WATER_Y, -54}, 0, "WIDE WATER"},
 #else
       {{2560, 0, 224}, -PI / 2, "AL-TAHLIA BLVD"},
