@@ -32,6 +32,8 @@ struct GtamsCareer {
   const char *loadLost;       // HUD line when the load goes with him
   float bumpPenalty;          // share of the pay lost per crash while carrying (0: none)
   unsigned color;             // drop beacon / blip colour
+  int ride;                   // the vehicle the career provides in front of the player (-1: none)
+  unsigned rideCol;           // its paint
 };
 
 // ---- shared place helpers ----
@@ -189,25 +191,63 @@ static const GtamsCareer GTAMS_CAREERS[] = {
      nullptr, "COLLECT", "GOODS", "Packs in the bag. Move.", "DELIVERED",
      {"Smooth. The shop sends its thanks — and the next one is already ringing.", "Good run. Keep it up and the good drops stay yours."},
      "The shop bought elsewhere. Try not to make a habit of it.", "Word is you got away. The shops notice.", 25, 8,
-     "The packs went with you. The shops remember.", 0, 0x7af08a},
+     "The packs went with you. The shops remember.", 0, 0x7af08a, -1, 0},
     {"taxi", "TAXI DRIVER", "Dot's dispatch: pick up fares across the centre, drive them where they ask. Smooth rides tip.", C_DOT, C_FARE, false,
      gtamsTaxiPlan, gtamsTaxiNeeds, "PICKUP", "FARE", "Evening. And easy on the corners, please.", "FARE PAID",
      {"Good ride. Dispatch has another one coming.", "Fare's happy. Stay on the line."}, "The fare took a tram. Faster next time.", nullptr, 15, 8,
-     "Your fare ran off.", .12f, 0xf5c518},
+     "Your fare ran off.", .12f, 0xf5c518, VK_CAB, 0xeee8da},
     {"courier", "FIETSFOOD COURIER", "Bea's FietsFood: collect orders at the food counters, get them to the door while they are hot.", C_BEA,
      C_BEA, false, gtamsCourierPlan, gtamsCourierNeeds, "COLLECT", "ORDER", "Bag's closed. Go go go.", "DELIVERED",
      {"Five stars. Next order's in.", "Customer says thanks. Keep pedalling."}, "Order went cold. They cancelled.", nullptr, 10, 6,
-     "The order is lost.", .08f, 0xff7a3a},
+     "The order is lost.", .08f, 0xff7a3a, VK_SCOOTER, 0xff7a3a},
 };
 static const int GTAMS_CAREER_N = (int)(sizeof GTAMS_CAREERS / sizeof GTAMS_CAREERS[0]);
 static_assert(GTAMS_CAREER_N <= Missions::CAREER_SLOTS, "grow Missions::CAREER_SLOTS");
 
 // ---- the shared loop ----
+// The career's own ride: a cab for the taxi shift, a scooter for FietsFood. It is handed over in
+// front of the player when the career starts (menu pick, NEW GAME, CONTINUE), is kept by the
+// streamer (mission flag), and any other suitable vehicle works too. Wreck it during a job and
+// the job is lost; a fresh one is provided.
+bool Missions::careerRideOk() const {
+  return careerRide.i >= 0 && cars.v[careerRide.i].on && cars.v[careerRide.i].gen == careerRide.gen;
+}
+void Missions::careerDropRide() {
+  if (careerRideOk() && hero.veh != careerRide.i) {
+    cars.v[careerRide.i].mission = false;
+    cars.remove(careerRide.i);
+  }
+  careerRide = Slot();
+}
+void Missions::careerProvide() {
+  const GtamsCareer &C = GTAMS_CAREERS[career];
+  if (C.ride < 0) return;
+  if (careerRideOk() && !cars.v[careerRide.i].wrecked && len(cars.v[careerRide.i].p - hero.p) < 60) return;  // still at hand
+  if (hero.riding() && hero.veh >= 0 && cars.v[hero.veh].kind == C.ride) return;  // already in one
+  careerDropRide();
+  // A free spot a few metres ahead, else to either side or behind: dry, open, off the buildings.
+  const vec3 f = yawDir(hero.yaw), sd{-f.z, 0, f.x};
+  const vec3 tries[4] = {f * 5.5f, sd * 4.5f, sd * -4.5f, f * -5.f};
+  for (const vec3 &o : tries) {
+    vec3 p = hero.p + o;
+    if (!gtamsAside(&p.x, &p.z, VEH[C.ride].half.x + .4f) || gtamsInWater(p.x, p.z) || gtamsInsideMass(p.x, p.z)) continue;
+    for (auto &c : cars.v)
+      if (c.on && c.driver < 0 && c.id != hero.veh && !c.mission && len(c.p - p) < VEH[C.ride].half.x + c.s().half.x + .6f) cars.remove(c.id);
+    const int i = cars.spawn(C.ride, onLand(p), hero.yaw, VM_PARKED, rgb(C.rideCol));
+    if (i < 0) continue;
+    cars.v[i].mission = true;
+    careerRide = {i, cars.v[i].gen};
+    gDash.hint(fmt("Your %s is here. Hop in.", VEH[C.ride].name), 4);
+    return;
+  }
+}
 void Missions::careerPick(int i) {
   GtamsCareerJob &q = cs[career].job;
   q.on = q.carry = false;
   gDash.timer = -1;
   gDash.countName.clear();
+  careerDropRide();
+  rideDue = true;
   career = (i % GTAMS_CAREER_N + GTAMS_CAREER_N) % GTAMS_CAREER_N;
   pickedCareer = career;  // survives NEW GAME / CONTINUE (Saves::apply)
   scripted = GTAMS_CAREERS[career].afterTutorial;
@@ -245,6 +285,22 @@ void Missions::careerStep(float dt) {
   GtamsCareerState &S = cs[career];
   GtamsCareerJob &q = S.job;
   if (C.afterTutorial && !(done & 1)) return;
+  if (rideDue && inPlay && !hero.dead && !hero.busted) {
+    careerProvide();
+    rideDue = false;
+  }
+  if (q.on && C.ride >= 0 && careerRideOk() && cars.v[careerRide.i].wrecked && !(hero.riding() && hero.veh >= 0 && hero.veh != careerRide.i)) {
+    // The career's own ride is wrecked and he is not driving another: the job goes with it.
+    q.on = q.carry = false;
+    gDash.timer = -1;
+    gDash.countName.clear();
+    S.cool = 12;
+    S.rep = std::max(0.f, S.rep - 6);
+    gDash.say("JOB LOST", fmt("The %s is wrecked. Dispatch pulled the job.", VEH[C.ride].name), 0xff5a4a, 4);
+    snd.play(SX_FAILED, .5f);
+    rideDue = true;  // a fresh one in front of him
+    return;
+  }
   if (q.on) {
     q.left -= dt;
     q.bumpT = std::max(0.f, q.bumpT - dt);

@@ -71606,6 +71606,13 @@ struct Missions {
     uint32_t gen = 0;
   };
   Slot car[12];
+#if GTAMS
+  Slot careerRide;      // the vehicle the active career provided (careers.inc)
+  bool rideDue = true;  // provide it as soon as the player is in play
+  bool careerRideOk() const;
+  void careerProvide();
+  void careerDropRide();
+#endif
   CastMember act[8];
   Race race;
   Driver drv[8];
@@ -79242,6 +79249,8 @@ void Saves::apply(const SaveData &d) {
   M.cs[0].runs = d.runs;
   M.career = std::max(0, std::min(M.pickedCareer >= 0 ? M.pickedCareer : d.career, GTAMS_CAREER_N - 1));
   M.scripted = GTAMS_CAREERS[M.career].afterTutorial;
+  M.careerRide = Missions::Slot();
+  M.rideDue = true;  // the career's own ride appears in front of him once he is in play
   places.tapes = places.jumps = places.rage = 0;
   for (int i = 0; i < TAPE_N; i++) places.tapes += places.tape[i] = d.tapes >> i & 1;
   for (int i = 0; i < JUMP_N; i++) places.jumps += places.jump[i] = d.jumps >> i & 1;
