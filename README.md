@@ -1,13 +1,12 @@
-# GTAms — Amsterdam Lifestyle Sim in WASM
-
+# GTAmsterdam: Vibe City
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/637706be-d18c-420d-9914-07dcff929ae0" />
 
 
-Modern Amsterdam, starting on the Nieuwmarkt. Walk the square, ride Dutch bikes, take a cream taxi through the Binnenstad, and run roadie jobs to coffeeshops. English UI and story; Dutch lettering on street plates, shop fascia, and vehicle liveries.
+Amsterdam is your city. Walk the streets, ride Dutch bikes, explore the city and run roadie jobs to coffeeshops
 
-**Play it in the browser**, on a computer or a phone.
+**[Play it in the browser](https://tessika.github.io/gtams-wasm/)** on any modern machine
 
-The original game is from Bijan Bowen’s Claude Opus 5.6 test: [OminousIndustries/gridlock-02](https://github.com/OminousIndustries/gridlock-02). This fork runs it in the browser and rebuilds the city as Amsterdam. The engine still lives mainly in [`src/gtams.cpp`](src/gtams.cpp), which generates the streets, vehicles, people, sound effects and music at startup.
+> The original game is from Bijan Bowen’s Claude Opus 5.6 test: [OminousIndustries/gridlock-02](https://github.com/OminousIndustries/gridlock-02). This fork runs it in the browser and rebuilds the city as Amsterdam using Qwen4 and other open models.
 
 ## Zero libraries, zero assets
 
