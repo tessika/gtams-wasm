@@ -281,3 +281,59 @@ void gtamsBeurspleinLife(float x0, float x1, float z0, float z1, bool fine) {
     if (gtamsBeursOwned(c, x0, x1, z0, z1)) gtamsBinColumn(c, i % 4, 0, true);
   }
 }
+// ---- Gravenstraat: street art around Café Belgique ----
+// The steeg behind the Nieuwe Kerk is plastered with stickers, tags and paste-ups, with a big
+// painted piece across from the café (street-level photos). Reuses the NYC atlas art: tTags,
+// tPosters (sticker / paste-up clusters at hand height) and tGraf (one crew piece). Walls are
+// the ones that line Gravenstraat (C05_WAYS[3]) within this window; branded boards are skipped.
+void gtamsGravenstraatArt(float x0, float x1, float z0, float z1) {
+  static const float WX0 = -530.f, WX1 = -474.f, WZ0 = -192.f, WZ1 = -150.f;
+  if (x1 <= WX0 || x0 >= WX1 || z1 <= WZ0 || z0 >= WZ1) return;
+  const GtamsWay &street = C05_WAYS[3];
+  auto streetD = [&](vec2 p) {
+    float best = 1e9f;
+    for (int k = 0; k + 1 < street.n; k++) {
+      float t;
+      best = fminf(best, gtamsSegDist(p.x, p.y, street.p[k], street.p[k + 1], t));
+    }
+    return best;
+  };
+  bool mural = false;
+  for (const GtamsUnit &u : GTAMS_UNITS) {
+    if (!u.fronts) continue;
+    for (int i = 0; i < u.massN; i++) {
+      const GtamsMass &b = u.masses[i];
+      if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;  // owner tile draws it
+      if (b.cx < WX0 || b.cx > WX1 || b.cz < WZ0 - 20 || b.cz > WZ1 + 20) continue;
+      for (int e = 0; e < b.n; e++) {
+        vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
+        float w = len(d);
+        if (w < 2.5f) continue;
+        vec2 t = d * (1.f / w), inward{-t.y, t.x};
+        if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
+        vec2 mid = (a + c) * .5f, kerb = mid - inward * 1.2f;
+        if (kerb.x < WX0 || kerb.x > WX1 || streetD(kerb) > 3.f) continue;  // faces Gravenstraat
+        if (gtamsInsideMass(kerb.x, kerb.y)) continue;
+        vec2 r = gtamsFrontRight(inward), o = mid - r * (w * .5f);
+        if (gtamsBrandSpanHits(o, r, inward, w)) continue;  // a branded board owns this wall
+        MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
+        Rng rng(b.seed * 31 + e * 7 + 5);
+        // One crew piece on the first long wall across the street from the café (north side).
+        if (!mural && w >= 5.f && mid.y < -171.f) {
+          float mw = fminf(w - .4f, 4.6f), mh = mw * 520.f / 1700.f;
+          decal(m, {(w - mw) * .5f, .55f, .035f}, {mw, 0, 0}, {0, mh, 0}, tGraf);
+          mural = true;
+          continue;
+        }
+        // Sticker and paste-up clusters, a few per metre of wall, at hand height.
+        const int n = std::min(14, (int)(w * 1.6f));
+        for (int k = 0; k < n; k++) {
+          float sw = rng.r(.16f, .42f), sh = sw * rng.r(.9f, 1.4f);
+          float x = rng.r(.15f, fmaxf(.2f, w - sw - .15f)), y = rng.r(.7f, 2.4f);
+          vec4 uv = rng.chance(.5f) ? tTags[rng.i(8)] : tPosters[rng.i(12)];
+          decal(m, {x, y, .03f + k * .0015f}, {sw, 0, 0}, {0, sh, 0}, uv);
+        }
+      }
+    }
+  }
+}

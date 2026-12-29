@@ -1991,5 +1991,19 @@
   "street": "Warmoesstraat",
   "keep": true,
   "note": "OSM node 4268096195. Nieuwmarkt-zone exception approved by the user."
+ },
+ {
+  "id": "gravenstraat-cafe-belgique-2",
+  "brand": "Caf\u00e9 Belgique",
+  "address": "Gravenstraat 2, 1012 NM Amsterdam",
+  "sign": "Caf\u00e9 Belgique",
+  "x": -494.0,
+  "z": -175.0,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Gravenstraat",
+  "keep": true,
+  "note": "OSM pub node; snaps to the Gravenstraat facade (C05#21 e2). Street art on the walls around it: gtamsGravenstraatArt."
  }
 ]

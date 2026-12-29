@@ -687,6 +687,7 @@
     if (!strcmp(brand, "Subway")) return named("SUBWAY");
     if (!strcmp(brand, "Uniqlo")) return named("UNIQLO");
     if (!strcmp(brand, "Pull & Bear")) return named("PULL&BEAR");
+    if (!strcmp(brand, "Caf\u00e9 Belgique")) return named("Cafe Belgique");
     // Historic brown cafés, lunchrooms and souvenir shops keep their real names in
     // the data and minimap, but draw with the classic Dutch trade fascia boards.
     if (!strcmp(brand, "'t Loosje") || !strcmp(brand, "Café Fonteyn") ||

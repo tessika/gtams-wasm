@@ -1962,6 +1962,19 @@
    "status": 0,
    "street": "Warmoesstraat",
    "corridor": -1.0
+  },
+  {
+   "id": "gravenstraat-cafe-belgique-2",
+   "brand": "Caf\u00e9 Belgique",
+   "address": "Gravenstraat 2, 1012 NM Amsterdam",
+   "sign": "Caf\u00e9 Belgique",
+   "x": -494.0,
+   "z": -175.0,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Gravenstraat",
+   "corridor": -1.0
   }
  ],
  "deferred": [

@@ -11884,7 +11884,9 @@ struct Kit {
                                           // 4268096195). Placed inside the Nieuwmarkt zone with the user's OK.
                                           {'r', "Manneken Pis", "VLAAMSE FRITES", 0xffd100, 0xc8102e, 0xc8102e, 2, 1},
                                           {'r', "Maoz", "FALAFEL * VEGETARIAN", 0x1f7a3a, 0xffffff, 0xf5c518, 2, 1},
-                                          {'d', "Henri Willig", "KAAS * CHEESE", 0x1a1a1a, 0xf5c518, 0xe36b12, 3, 0}};
+                                          {'d', "Henri Willig", "KAAS * CHEESE", 0x1a1a1a, 0xf5c518, 0xe36b12, 3, 0},
+                                          // Gravenstraat 2 (OSM node, pub): red board, white letters, as in street-level photos.
+                                          {'b', "Cafe Belgique", "BELGISCH BIER", 0xb3141b, 0xffffff, 0xf5c518, 5, 5}};
 #if GTAMS
     // One named board per real Amsterdam coffeeshop inside the built map, appended after the
     // generic trade boards so every existing fascia index keeps its meaning. Built once.
@@ -31191,6 +31193,7 @@ struct World {
           // C-07a: Dam Square plaza life over the skeleton ring C-05 left open.
           k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
           k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, true);  // dev only, no-op unless switched on
         }
 #else
@@ -31210,6 +31213,7 @@ struct World {
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, true);
 #endif
         break;
