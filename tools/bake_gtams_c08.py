@@ -38,6 +38,9 @@ Output: src/gtams/c08_data.inc
 from __future__ import annotations
 
 import json
+import sys as _sys
+_sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+from gtams_frontage import wall_fronts_street
 import math
 import os
 from importlib.machinery import SourceFileLoader
@@ -50,6 +53,7 @@ OUT = os.path.join(ROOT, "src", "gtams", "c08_data.inc")
 CACHE = os.path.join(ROOT, "data", "gtams", "c08_osm.json")
 SOURCES = os.path.join(ROOT, "data", "gtams", "c08_sources.json")
 BASE_OSM = os.path.join(ROOT, "data", "gtams", "base_osm.json")
+BASE_SOURCES = os.path.join(ROOT, "data", "gtams", "base_sources.json")
 PRIOR_SOURCES = [
     os.path.join(ROOT, "data", "gtams", "c01_sources.json"),
     os.path.join(ROOT, "data", "gtams", "c02_sources.json"),
@@ -369,6 +373,12 @@ def load_emitted_ids(*paths) -> set[int]:
 
 
 def load_base_ids() -> set[int]:
+    # Base owns only what it emitted (base_sources.json), not its whole fetched extract.
+    if os.path.exists(BASE_SOURCES):
+        ids: set[int] = set()
+        for group in (json.load(open(BASE_SOURCES)).get("osm_way_ids") or {}).values():
+            ids.update(group)
+        return ids
     if not os.path.exists(BASE_OSM):
         return set()
     data = json.load(open(BASE_OSM))
@@ -540,7 +550,8 @@ def main() -> None:
             continue
         # Frontage rule (light map): skip footprints whose centroid sits in a block
         # interior the player cannot reach — courtyards, garden courts, back yards.
-        if not frontage_ok(cx, cz, outdoor_centres):
+        # Frontage measured from the nearest wall, not the centroid (tools/gtams_frontage.py).
+        if not wall_fronts_street(pts, outdoor_centres, FRONTAGE_M):
             skipped.append(("building-interior", el["id"], tags.get("name") or ""))
             n_frontage_skip += 1
             continue

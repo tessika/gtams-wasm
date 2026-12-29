@@ -26,7 +26,7 @@
   },
   "frontage_rule": {
     "frontage_m": 16.0,
-    "skipped_interior": 5
+    "skipped_interior": 1
   },
   "seam_continuation_way_ids": [
     26649036,
@@ -289,12 +289,15 @@
     ],
     "masses_emitted": [
       57859248,
+      174996833,
       266944017,
+      266944019,
       266944028,
       266944029,
       266944046,
       266944047,
       266944060,
+      266944063,
       266944067,
       266944081,
       266944089,
@@ -316,6 +319,7 @@
       267108063,
       267108210,
       267108224,
+      267108227,
       761319371
     ]
   },
@@ -583,26 +587,6 @@
     {
       "reason": "water-prior",
       "id": 74082407,
-      "name": ""
-    },
-    {
-      "reason": "building-interior",
-      "id": 174996833,
-      "name": "Co-kathedrale Basiliek van Sint Nicolaas"
-    },
-    {
-      "reason": "building-interior",
-      "id": 266944019,
-      "name": ""
-    },
-    {
-      "reason": "building-interior",
-      "id": 266944063,
-      "name": ""
-    },
-    {
-      "reason": "building-interior",
-      "id": 267108227,
       "name": ""
     },
     {

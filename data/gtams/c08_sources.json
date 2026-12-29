@@ -26,7 +26,7 @@
   },
   "frontage_rule": {
     "frontage_m": 16.0,
-    "skipped_interior": 11
+    "skipped_interior": 1
   },
   "seam_continuation_way_ids": [
     7371219
@@ -74,39 +74,60 @@
       74079370
     ],
     "masses_emitted": [
+      57859598,
+      158853695,
       266903839,
       266903845,
       266903867,
       266903887,
+      266903990,
       266904020,
       266904023,
       266904036,
       266904039,
       266904044,
+      266922802,
+      266922808,
+      266922823,
+      266922829,
+      266922832,
+      266922849,
+      266932372,
       266932374,
       266932377,
+      266932380,
       266932381,
       266932382,
       266932383,
       266932384,
+      266932386,
       266932387,
       266932388,
+      266932389,
       266932391,
+      266932392,
+      266932393,
+      266932394,
       266932395,
+      266932397,
       266932398,
       266932399,
       266932401,
       266932402,
       266932403,
       266932405,
+      266932407,
       266932410,
       266932411,
+      266932413,
       266932417,
       266932418,
       266932419,
       266932420,
+      266932422,
       266932426,
       266932431,
+      266932432,
       266932433,
       266932434,
       266932435,
@@ -115,22 +136,31 @@
       266932439,
       266932440,
       266932442,
+      266932443,
       266932444,
       266932447,
       266932448,
       266932449,
       266932450,
+      266932451,
+      266932453,
+      266932454,
+      266932455,
       266932457,
       266932458,
       266932459,
       266932460,
+      266932461,
       266932462,
       266932463,
       266932464,
       266934442,
       266934452,
       266934470,
-      266934487
+      266934487,
+      266934511,
+      1043272665,
+      1043272667
     ]
   },
   "skipped": [
@@ -271,157 +301,7 @@
     },
     {
       "reason": "building-interior",
-      "id": 57859598,
-      "name": "Vlaams Cultuurhuis de Brakke Grond"
-    },
-    {
-      "reason": "building-prior",
-      "id": 158853695,
-      "name": "Agnietenkapel (UvA)"
-    },
-    {
-      "reason": "building-interior",
-      "id": 266903990,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266922802,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266922808,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266922823,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266922829,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266922832,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266922849,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266932372,
-      "name": ""
-    },
-    {
-      "reason": "building-interior",
-      "id": 266932380,
-      "name": ""
-    },
-    {
-      "reason": "building-interior",
-      "id": 266932386,
-      "name": ""
-    },
-    {
-      "reason": "building-interior",
-      "id": 266932389,
-      "name": ""
-    },
-    {
-      "reason": "building-interior",
-      "id": 266932392,
-      "name": ""
-    },
-    {
-      "reason": "building-interior",
-      "id": 266932393,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266932394,
-      "name": ""
-    },
-    {
-      "reason": "building-interior",
-      "id": 266932397,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266932407,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266932413,
-      "name": ""
-    },
-    {
-      "reason": "building-interior",
       "id": 266932416,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266932422,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266932432,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266932443,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266932451,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266932453,
-      "name": ""
-    },
-    {
-      "reason": "building-interior",
-      "id": 266932454,
-      "name": ""
-    },
-    {
-      "reason": "building-interior",
-      "id": 266932455,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266932461,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 266934511,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 1043272665,
-      "name": ""
-    },
-    {
-      "reason": "building-prior",
-      "id": 1043272667,
       "name": ""
     },
     {

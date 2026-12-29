@@ -1368,6 +1368,50 @@ static const int C09_MASS_10_TRI[][3] = {
 static const int C09_MASS_10_TRI_N = 40;
 
 static const vec2 C09_MASS_11[] = {
+    {-533.578f, 179.719f},
+    {-534.103f, 182.924f},
+    {-534.477f, 182.868f},
+    {-534.668f, 183.992f},
+    {-534.287f, 184.048f},
+    {-534.341f, 184.393f},
+    {-534.368f, 184.449f},
+    {-547.411f, 183.302f},
+    {-547.554f, 184.482f},
+    {-552.553f, 184.037f},
+    {-573.039f, 182.223f},
+    {-572.951f, 181.856f},
+    {-573.039f, 181.834f},
+    {-570.403f, 169.604f},
+    {-570.328f, 169.616f},
+    {-570.172f, 168.915f},
+    {-558.893f, 170.072f},
+    {-559.738f, 176.915f},
+    {-533.503f, 179.597f}
+};
+static const int C09_MASS_11_N = 19;
+
+static const int C09_MASS_11_TRI[][3] = {
+    {0, 1, 2},
+    {3, 4, 5},
+    {3, 5, 6},
+    {3, 6, 7},
+    {2, 3, 7},
+    {0, 2, 7},
+    {18, 0, 7},
+    {7, 8, 9},
+    {18, 7, 9},
+    {18, 9, 10},
+    {18, 10, 11},
+    {18, 11, 12},
+    {12, 13, 14},
+    {12, 14, 15},
+    {12, 15, 16},
+    {12, 16, 17},
+    {12, 17, 18}
+};
+static const int C09_MASS_11_TRI_N = 17;
+
+static const vec2 C09_MASS_12[] = {
     {-540.144f, 77.046f},
     {-540.144f, 79.516f},
     {-540.178f, 79.816f},
@@ -1390,9 +1434,9 @@ static const vec2 C09_MASS_11[] = {
     {-540.137f, 75.577f},
     {-540.144f, 76.556f}
 };
-static const int C09_MASS_11_N = 21;
+static const int C09_MASS_12_N = 21;
 
-static const int C09_MASS_11_TRI[][3] = {
+static const int C09_MASS_12_TRI[][3] = {
     {0, 1, 2},
     {20, 0, 2},
     {20, 2, 3},
@@ -1413,9 +1457,9 @@ static const int C09_MASS_11_TRI[][3] = {
     {20, 17, 18},
     {18, 19, 20}
 };
-static const int C09_MASS_11_TRI_N = 19;
+static const int C09_MASS_12_TRI_N = 19;
 
-static const vec2 C09_MASS_12[] = {
+static const vec2 C09_MASS_13[] = {
     {-527.367f, 123.815f},
     {-527.074f, 120.832f},
     {-526.237f, 120.913f},
@@ -1448,9 +1492,9 @@ static const vec2 C09_MASS_12[] = {
     {-526.655f, 125.508f},
     {-526.503f, 123.898f}
 };
-static const int C09_MASS_12_N = 31;
+static const int C09_MASS_13_N = 31;
 
-static const int C09_MASS_12_TRI[][3] = {
+static const int C09_MASS_13_TRI[][3] = {
     {0, 29, 30},
     {0, 28, 29},
     {27, 25, 26},
@@ -1481,37 +1525,37 @@ static const int C09_MASS_12_TRI[][3] = {
     {4, 1, 2},
     {4, 0, 1}
 };
-static const int C09_MASS_12_TRI_N = 29;
+static const int C09_MASS_13_TRI_N = 29;
 
-static const vec2 C09_MASS_13[] = {
+static const vec2 C09_MASS_14[] = {
     {-547.581f, 69.701f},
     {-547.588f, 73.184f},
     {-563.634f, 73.162f},
     {-563.491f, 69.701f}
 };
-static const int C09_MASS_13_N = 4;
+static const int C09_MASS_14_N = 4;
 
-static const int C09_MASS_13_TRI[][3] = {
+static const int C09_MASS_14_TRI[][3] = {
     {3, 0, 1},
     {1, 2, 3}
 };
-static const int C09_MASS_13_TRI_N = 2;
+static const int C09_MASS_14_TRI_N = 2;
 
-static const vec2 C09_MASS_14[] = {
+static const vec2 C09_MASS_15[] = {
     {-544.210f, 108.570f},
     {-539.408f, 108.648f},
     {-539.208f, 103.834f},
     {-544.013f, 103.878f}
 };
-static const int C09_MASS_14_N = 4;
+static const int C09_MASS_15_N = 4;
 
-static const int C09_MASS_14_TRI[][3] = {
+static const int C09_MASS_15_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C09_MASS_14_TRI_N = 2;
+static const int C09_MASS_15_TRI_N = 2;
 
-static const vec2 C09_MASS_15[] = {
+static const vec2 C09_MASS_16[] = {
     {-566.065f, 144.078f},
     {-566.957f, 150.632f},
     {-566.882f, 150.643f},
@@ -1522,9 +1566,9 @@ static const vec2 C09_MASS_15[] = {
     {-560.148f, 145.220f},
     {-560.093f, 144.518f}
 };
-static const int C09_MASS_15_N = 9;
+static const int C09_MASS_16_N = 9;
 
-static const int C09_MASS_15_TRI[][3] = {
+static const int C09_MASS_16_TRI[][3] = {
     {0, 7, 8},
     {0, 6, 7},
     {5, 3, 4},
@@ -1533,30 +1577,14 @@ static const int C09_MASS_15_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C09_MASS_15_TRI_N = 7;
-
-static const vec2 C09_MASS_16[] = {
-    {-544.039f, 130.346f},
-    {-544.135f, 131.838f},
-    {-544.462f, 136.800f},
-    {-527.822f, 137.885f},
-    {-527.214f, 131.440f}
-};
-static const int C09_MASS_16_N = 5;
-
-static const int C09_MASS_16_TRI[][3] = {
-    {0, 3, 4},
-    {3, 1, 2},
-    {3, 0, 1}
-};
-static const int C09_MASS_16_TRI_N = 3;
+static const int C09_MASS_16_TRI_N = 7;
 
 static const vec2 C09_MASS_17[] = {
-    {-544.550f, 78.036f},
-    {-544.564f, 83.110f},
+    {-540.879f, 83.110f},
+    {-540.893f, 88.195f},
+    {-563.811f, 88.474f},
     {-563.920f, 83.110f},
-    {-563.838f, 78.058f},
-    {-544.646f, 78.036f}
+    {-544.564f, 83.110f}
 };
 static const int C09_MASS_17_N = 5;
 
@@ -1568,6 +1596,38 @@ static const int C09_MASS_17_TRI[][3] = {
 static const int C09_MASS_17_TRI_N = 3;
 
 static const vec2 C09_MASS_18[] = {
+    {-544.039f, 130.346f},
+    {-544.135f, 131.838f},
+    {-544.462f, 136.800f},
+    {-527.822f, 137.885f},
+    {-527.214f, 131.440f}
+};
+static const int C09_MASS_18_N = 5;
+
+static const int C09_MASS_18_TRI[][3] = {
+    {0, 3, 4},
+    {3, 1, 2},
+    {3, 0, 1}
+};
+static const int C09_MASS_18_TRI_N = 3;
+
+static const vec2 C09_MASS_19[] = {
+    {-544.550f, 78.036f},
+    {-544.564f, 83.110f},
+    {-563.920f, 83.110f},
+    {-563.838f, 78.058f},
+    {-544.646f, 78.036f}
+};
+static const int C09_MASS_19_N = 5;
+
+static const int C09_MASS_19_TRI[][3] = {
+    {4, 0, 1},
+    {4, 1, 2},
+    {2, 3, 4}
+};
+static const int C09_MASS_19_TRI_N = 3;
+
+static const vec2 C09_MASS_20[] = {
     {-550.877f, 165.554f},
     {-551.524f, 170.828f},
     {-558.893f, 170.072f},
@@ -1575,31 +1635,31 @@ static const vec2 C09_MASS_18[] = {
     {-570.281f, 168.892f},
     {-569.252f, 163.640f}
 };
-static const int C09_MASS_18_N = 6;
+static const int C09_MASS_20_N = 6;
 
-static const int C09_MASS_18_TRI[][3] = {
+static const int C09_MASS_20_TRI[][3] = {
     {5, 0, 1},
     {5, 1, 2},
     {5, 2, 3},
     {3, 4, 5}
 };
-static const int C09_MASS_18_TRI_N = 4;
+static const int C09_MASS_20_TRI_N = 4;
 
-static const vec2 C09_MASS_19[] = {
+static const vec2 C09_MASS_21[] = {
     {-537.726f, 88.462f},
     {-537.719f, 94.538f},
     {-524.191f, 94.359f},
     {-523.759f, 88.462f}
 };
-static const int C09_MASS_19_N = 4;
+static const int C09_MASS_21_N = 4;
 
-static const int C09_MASS_19_TRI[][3] = {
+static const int C09_MASS_21_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C09_MASS_19_TRI_N = 2;
+static const int C09_MASS_21_TRI_N = 2;
 
-static const vec2 C09_MASS_20[] = {
+static const vec2 C09_MASS_22[] = {
     {-523.097f, 77.569f},
     {-522.962f, 77.575f},
     {-522.786f, 75.169f},
@@ -1633,9 +1693,9 @@ static const vec2 C09_MASS_20[] = {
     {-523.759f, 88.462f},
     {-523.162f, 80.307f}
 };
-static const int C09_MASS_20_N = 32;
+static const int C09_MASS_22_N = 32;
 
-static const int C09_MASS_20_TRI[][3] = {
+static const int C09_MASS_22_TRI[][3] = {
     {0, 30, 31},
     {0, 29, 30},
     {0, 28, 29},
@@ -1667,9 +1727,9 @@ static const int C09_MASS_20_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C09_MASS_20_TRI_N = 30;
+static const int C09_MASS_22_TRI_N = 30;
 
-static const vec2 C09_MASS_21[] = {
+static const vec2 C09_MASS_23[] = {
     {-562.530f, 28.541f},
     {-562.830f, 39.067f},
     {-541.881f, 40.725f},
@@ -1690,9 +1750,9 @@ static const vec2 C09_MASS_21[] = {
     {-542.400f, 35.110f},
     {-544.958f, 29.941f}
 };
-static const int C09_MASS_21_N = 19;
+static const int C09_MASS_23_N = 19;
 
-static const int C09_MASS_21_TRI[][3] = {
+static const int C09_MASS_23_TRI[][3] = {
     {0, 17, 18},
     {0, 16, 17},
     {0, 15, 16},
@@ -1711,9 +1771,9 @@ static const int C09_MASS_21_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C09_MASS_21_TRI_N = 17;
+static const int C09_MASS_23_TRI_N = 17;
 
-static const vec2 C09_MASS_22[] = {
+static const vec2 C09_MASS_24[] = {
     {-530.827f, 159.790f},
     {-530.003f, 154.215f},
     {-529.860f, 154.237f},
@@ -1725,9 +1785,9 @@ static const vec2 C09_MASS_22[] = {
     {-530.813f, 160.508f},
     {-530.707f, 159.807f}
 };
-static const int C09_MASS_22_N = 10;
+static const int C09_MASS_24_N = 10;
 
-static const int C09_MASS_22_TRI[][3] = {
+static const int C09_MASS_24_TRI[][3] = {
     {0, 8, 9},
     {0, 7, 8},
     {0, 6, 7},
@@ -1737,9 +1797,9 @@ static const int C09_MASS_22_TRI[][3] = {
     {4, 1, 3},
     {4, 0, 1}
 };
-static const int C09_MASS_22_TRI_N = 8;
+static const int C09_MASS_24_TRI_N = 8;
 
-static const vec2 C09_MASS_23[] = {
+static const vec2 C09_MASS_25[] = {
     {-547.125f, 152.223f},
     {-546.144f, 152.301f},
     {-529.764f, 153.607f},
@@ -1763,9 +1823,9 @@ static const vec2 C09_MASS_23[] = {
     {-529.292f, 147.646f},
     {-546.655f, 146.286f}
 };
-static const int C09_MASS_23_N = 22;
+static const int C09_MASS_25_N = 22;
 
-static const int C09_MASS_23_TRI[][3] = {
+static const int C09_MASS_25_TRI[][3] = {
     {0, 20, 21},
     {0, 19, 20},
     {0, 18, 19},
@@ -1787,9 +1847,9 @@ static const int C09_MASS_23_TRI[][3] = {
     {3, 1, 2},
     {3, 0, 1}
 };
-static const int C09_MASS_23_TRI_N = 20;
+static const int C09_MASS_25_TRI_N = 20;
 
-static const vec2 C09_MASS_24[] = {
+static const vec2 C09_MASS_26[] = {
     {-542.773f, 44.264f},
     {-542.902f, 46.434f},
     {-537.351f, 46.756f},
@@ -1800,9 +1860,9 @@ static const vec2 C09_MASS_24[] = {
     {-563.123f, 43.084f},
     {-563.027f, 43.084f}
 };
-static const int C09_MASS_24_N = 9;
+static const int C09_MASS_26_N = 9;
 
-static const int C09_MASS_24_TRI[][3] = {
+static const int C09_MASS_26_TRI[][3] = {
     {8, 0, 1},
     {1, 2, 3},
     {8, 1, 3},
@@ -1811,9 +1871,9 @@ static const int C09_MASS_24_TRI[][3] = {
     {8, 5, 6},
     {6, 7, 8}
 };
-static const int C09_MASS_24_TRI_N = 7;
+static const int C09_MASS_26_TRI_N = 7;
 
-static const vec2 C09_MASS_25[] = {
+static const vec2 C09_MASS_27[] = {
     {-539.408f, 108.648f},
     {-525.293f, 108.882f},
     {-524.921f, 104.140f},
@@ -1836,9 +1896,9 @@ static const vec2 C09_MASS_25[] = {
     {-525.323f, 103.708f},
     {-539.208f, 103.834f}
 };
-static const int C09_MASS_25_N = 21;
+static const int C09_MASS_27_N = 21;
 
-static const int C09_MASS_25_TRI[][3] = {
+static const int C09_MASS_27_TRI[][3] = {
     {0, 19, 20},
     {0, 18, 19},
     {0, 17, 18},
@@ -1859,9 +1919,9 @@ static const int C09_MASS_25_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C09_MASS_25_TRI_N = 19;
+static const int C09_MASS_27_TRI_N = 19;
 
-static const vec2 C09_MASS_26[] = {
+static const vec2 C09_MASS_28[] = {
     {-563.327f, 65.651f},
     {-563.491f, 69.701f},
     {-547.581f, 69.701f},
@@ -1873,9 +1933,9 @@ static const vec2 C09_MASS_26[] = {
     {-560.008f, 66.296f},
     {-560.005f, 65.670f}
 };
-static const int C09_MASS_26_N = 10;
+static const int C09_MASS_28_N = 10;
 
-static const int C09_MASS_26_TRI[][3] = {
+static const int C09_MASS_28_TRI[][3] = {
     {0, 8, 9},
     {0, 7, 8},
     {5, 3, 4},
@@ -1885,9 +1945,9 @@ static const int C09_MASS_26_TRI[][3] = {
     {0, 2, 7},
     {2, 0, 1}
 };
-static const int C09_MASS_26_TRI_N = 8;
+static const int C09_MASS_28_TRI_N = 8;
 
-static const vec2 C09_MASS_27[] = {
+static const vec2 C09_MASS_29[] = {
     {-541.881f, 40.725f},
     {-562.830f, 39.067f},
     {-562.987f, 39.056f},
@@ -1899,9 +1959,9 @@ static const vec2 C09_MASS_27[] = {
     {-539.102f, 39.293f},
     {-539.130f, 39.275f}
 };
-static const int C09_MASS_27_N = 10;
+static const int C09_MASS_29_N = 10;
 
-static const int C09_MASS_27_TRI[][3] = {
+static const int C09_MASS_29_TRI[][3] = {
     {0, 8, 9},
     {0, 7, 8},
     {0, 6, 7},
@@ -1911,9 +1971,9 @@ static const int C09_MASS_27_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C09_MASS_27_TRI_N = 8;
+static const int C09_MASS_29_TRI_N = 8;
 
-static const vec2 C09_MASS_28[] = {
+static const vec2 C09_MASS_30[] = {
     {-473.223f, 59.675f},
     {-473.536f, 59.609f},
     {-473.543f, 59.653f},
@@ -2003,9 +2063,9 @@ static const vec2 C09_MASS_28[] = {
     {-471.398f, 55.675f},
     {-472.265f, 55.448f}
 };
-static const int C09_MASS_28_N = 88;
+static const int C09_MASS_30_N = 88;
 
-static const int C09_MASS_28_TRI[][3] = {
+static const int C09_MASS_30_TRI[][3] = {
     {0, 86, 87},
     {0, 85, 86},
     {84, 82, 83},
@@ -2093,9 +2153,9 @@ static const int C09_MASS_28_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C09_MASS_28_TRI_N = 86;
+static const int C09_MASS_30_TRI_N = 86;
 
-static const vec2 C09_MASS_29[] = {
+static const vec2 C09_MASS_31[] = {
     {-495.275f, 43.240f},
     {-495.384f, 43.830f},
     {-494.131f, 44.052f},
@@ -2126,9 +2186,9 @@ static const vec2 C09_MASS_29[] = {
     {-494.167f, 34.411f},
     {-495.541f, 43.191f}
 };
-static const int C09_MASS_29_N = 29;
+static const int C09_MASS_31_N = 29;
 
-static const int C09_MASS_29_TRI[][3] = {
+static const int C09_MASS_31_TRI[][3] = {
     {0, 27, 28},
     {0, 26, 27},
     {0, 25, 26},
@@ -2157,9 +2217,9 @@ static const int C09_MASS_29_TRI[][3] = {
     {0, 2, 4},
     {2, 0, 1}
 };
-static const int C09_MASS_29_TRI_N = 27;
+static const int C09_MASS_31_TRI_N = 27;
 
-static const vec2 C09_MASS_30[] = {
+static const vec2 C09_MASS_32[] = {
     {-477.541f, 77.302f},
     {-477.670f, 77.268f},
     {-479.103f, 87.694f},
@@ -2189,9 +2249,9 @@ static const vec2 C09_MASS_30[] = {
     {-454.879f, 92.331f},
     {-452.946f, 82.713f}
 };
-static const int C09_MASS_30_N = 28;
+static const int C09_MASS_32_N = 28;
 
-static const int C09_MASS_30_TRI[][3] = {
+static const int C09_MASS_32_TRI[][3] = {
     {0, 26, 27},
     {0, 25, 26},
     {0, 24, 25},
@@ -2219,9 +2279,9 @@ static const int C09_MASS_30_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C09_MASS_30_TRI_N = 26;
+static const int C09_MASS_32_TRI_N = 26;
 
-static const vec2 C09_MASS_31[] = {
+static const vec2 C09_MASS_33[] = {
     {-488.485f, 149.708f},
     {-488.656f, 149.964f},
     {-488.805f, 150.231f},
@@ -2283,9 +2343,9 @@ static const vec2 C09_MASS_31[] = {
     {-486.308f, 134.457f},
     {-488.803f, 149.337f}
 };
-static const int C09_MASS_31_N = 60;
+static const int C09_MASS_33_N = 60;
 
-static const int C09_MASS_31_TRI[][3] = {
+static const int C09_MASS_33_TRI[][3] = {
     {0, 58, 59},
     {0, 57, 58},
     {0, 56, 57},
@@ -2345,9 +2405,9 @@ static const int C09_MASS_31_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C09_MASS_31_TRI_N = 58;
+static const int C09_MASS_33_TRI_N = 58;
 
-static const vec2 C09_MASS_32[] = {
+static const vec2 C09_MASS_34[] = {
     {-480.694f, 102.027f},
     {-485.428f, 130.173f},
     {-485.425f, 130.175f},
@@ -2398,9 +2458,9 @@ static const vec2 C09_MASS_32[] = {
     {-467.867f, 97.196f},
     {-479.433f, 94.769f}
 };
-static const int C09_MASS_32_N = 49;
+static const int C09_MASS_34_N = 49;
 
-static const int C09_MASS_32_TRI[][3] = {
+static const int C09_MASS_34_TRI[][3] = {
     {0, 47, 48},
     {0, 46, 47},
     {0, 45, 46},
@@ -2449,9 +2509,9 @@ static const int C09_MASS_32_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C09_MASS_32_TRI_N = 47;
+static const int C09_MASS_34_TRI_N = 47;
 
-static const vec2 C09_MASS_33[] = {
+static const vec2 C09_MASS_35[] = {
     {-545.170f, 25.158f},
     {-562.326f, 23.767f},
     {-562.530f, 28.541f},
@@ -2461,9 +2521,9 @@ static const vec2 C09_MASS_33[] = {
     {-545.495f, 28.834f},
     {-544.472f, 28.327f}
 };
-static const int C09_MASS_33_N = 8;
+static const int C09_MASS_35_N = 8;
 
-static const int C09_MASS_33_TRI[][3] = {
+static const int C09_MASS_35_TRI[][3] = {
     {0, 6, 7},
     {0, 5, 6},
     {4, 2, 3},
@@ -2471,7 +2531,7 @@ static const int C09_MASS_33_TRI[][3] = {
     {0, 2, 5},
     {2, 0, 1}
 };
-static const int C09_MASS_33_TRI_N = 6;
+static const int C09_MASS_35_TRI_N = 6;
 
 static const GtamsMass C09_MASSES[] = {
     {C09_MASS_0, C09_MASS_0_N, C09_MASS_0_TRI, C09_MASS_0_TRI_N, 14.90f, -533.108f, 18.154f, 96},
@@ -2485,28 +2545,30 @@ static const GtamsMass C09_MASSES[] = {
     {C09_MASS_8, C09_MASS_8_N, C09_MASS_8_TRI, C09_MASS_8_TRI_N, 18.40f, -536.395f, 167.528f, 35},
     {C09_MASS_9, C09_MASS_9_N, C09_MASS_9_TRI, C09_MASS_9_TRI_N, 16.00f, -560.473f, 158.024f, 36},
     {C09_MASS_10, C09_MASS_10_N, C09_MASS_10_TRI, C09_MASS_10_TRI_N, 17.80f, -529.911f, 44.840f, 52},
-    {C09_MASS_11, C09_MASS_11_N, C09_MASS_11_TRI, C09_MASS_11_TRI_N, 29.60f, -541.566f, 79.398f, 55},
-    {C09_MASS_12, C09_MASS_12_N, C09_MASS_12_TRI, C09_MASS_12_TRI_N, 17.80f, -551.908f, 121.933f, 66},
-    {C09_MASS_13, C09_MASS_13_N, C09_MASS_13_TRI, C09_MASS_13_TRI_N, 23.30f, -555.573f, 71.437f, 88},
-    {C09_MASS_14, C09_MASS_14_N, C09_MASS_14_TRI, C09_MASS_14_TRI_N, 16.80f, -541.690f, 105.749f, 10},
-    {C09_MASS_15, C09_MASS_15_N, C09_MASS_15_TRI, C09_MASS_15_TRI_N, 17.30f, -558.725f, 148.618f, 23},
-    {C09_MASS_16, C09_MASS_16_N, C09_MASS_16_TRI, C09_MASS_16_TRI_N, 16.50f, -537.082f, 133.691f, 33},
-    {C09_MASS_17, C09_MASS_17_N, C09_MASS_17_TRI, C09_MASS_17_TRI_N, 11.60f, -552.303f, 80.070f, 37},
-    {C09_MASS_18, C09_MASS_18_N, C09_MASS_18_TRI, C09_MASS_18_TRI_N, 16.20f, -561.833f, 167.984f, 55},
-    {C09_MASS_19, C09_MASS_19_N, C09_MASS_19_TRI, C09_MASS_19_TRI_N, 16.10f, -528.080f, 91.441f, 59},
-    {C09_MASS_20, C09_MASS_20_N, C09_MASS_20_TRI, C09_MASS_20_TRI_N, 9.30f, -536.725f, 67.950f, 75},
-    {C09_MASS_21, C09_MASS_21_N, C09_MASS_21_TRI, C09_MASS_21_TRI_N, 18.10f, -549.080f, 34.596f, 88},
-    {C09_MASS_22, C09_MASS_22_N, C09_MASS_22_TRI, C09_MASS_22_TRI_N, 20.60f, -533.618f, 157.171f, 2},
-    {C09_MASS_23, C09_MASS_23_N, C09_MASS_23_TRI, C09_MASS_23_TRI_N, 24.10f, -534.800f, 150.993f, 7},
-    {C09_MASS_24, C09_MASS_24_N, C09_MASS_24_TRI, C09_MASS_24_TRI_N, 9.30f, -548.533f, 46.190f, 10},
-    {C09_MASS_25, C09_MASS_25_N, C09_MASS_25_TRI, C09_MASS_25_TRI_N, 16.10f, -528.717f, 106.422f, 21},
-    {C09_MASS_26, C09_MASS_26_N, C09_MASS_26_TRI, C09_MASS_26_TRI_N, 14.90f, -554.392f, 65.773f, 23},
-    {C09_MASS_27, C09_MASS_27_N, C09_MASS_27_TRI, C09_MASS_27_TRI_N, 9.30f, -548.222f, 41.327f, 24},
-    {C09_MASS_28, C09_MASS_28_N, C09_MASS_28_TRI, C09_MASS_28_TRI_N, 25.10f, -473.667f, 67.086f, 47},
-    {C09_MASS_29, C09_MASS_29_N, C09_MASS_29_TRI, C09_MASS_29_TRI_N, 15.50f, -485.481f, 34.972f, 64},
-    {C09_MASS_30, C09_MASS_30_N, C09_MASS_30_TRI, C09_MASS_30_TRI_N, 20.20f, -473.188f, 88.115f, 14},
-    {C09_MASS_31, C09_MASS_31_N, C09_MASS_31_TRI, C09_MASS_31_TRI_N, 14.90f, -477.480f, 155.550f, 32},
-    {C09_MASS_32, C09_MASS_32_N, C09_MASS_32_TRI, C09_MASS_32_TRI_N, 31.00f, -470.799f, 107.177f, 89},
-    {C09_MASS_33, C09_MASS_33_N, C09_MASS_33_TRI, C09_MASS_33_TRI_N, 9.30f, -553.532f, 26.869f, 82},
+    {C09_MASS_11, C09_MASS_11_N, C09_MASS_11_TRI, C09_MASS_11_TRI_N, 20.00f, -551.021f, 179.729f, 53},
+    {C09_MASS_12, C09_MASS_12_N, C09_MASS_12_TRI, C09_MASS_12_TRI_N, 29.60f, -541.566f, 79.398f, 55},
+    {C09_MASS_13, C09_MASS_13_N, C09_MASS_13_TRI, C09_MASS_13_TRI_N, 17.80f, -551.908f, 121.933f, 66},
+    {C09_MASS_14, C09_MASS_14_N, C09_MASS_14_TRI, C09_MASS_14_TRI_N, 23.30f, -555.573f, 71.437f, 88},
+    {C09_MASS_15, C09_MASS_15_N, C09_MASS_15_TRI, C09_MASS_15_TRI_N, 16.80f, -541.690f, 105.749f, 10},
+    {C09_MASS_16, C09_MASS_16_N, C09_MASS_16_TRI, C09_MASS_16_TRI_N, 17.30f, -558.725f, 148.618f, 23},
+    {C09_MASS_17, C09_MASS_17_N, C09_MASS_17_TRI, C09_MASS_17_TRI_N, 10.30f, -550.813f, 85.200f, 29},
+    {C09_MASS_18, C09_MASS_18_N, C09_MASS_18_TRI, C09_MASS_18_TRI_N, 16.50f, -537.082f, 133.691f, 33},
+    {C09_MASS_19, C09_MASS_19_N, C09_MASS_19_TRI, C09_MASS_19_TRI_N, 11.60f, -552.303f, 80.070f, 37},
+    {C09_MASS_20, C09_MASS_20_N, C09_MASS_20_TRI, C09_MASS_20_TRI_N, 16.20f, -561.833f, 167.984f, 55},
+    {C09_MASS_21, C09_MASS_21_N, C09_MASS_21_TRI, C09_MASS_21_TRI_N, 16.10f, -528.080f, 91.441f, 59},
+    {C09_MASS_22, C09_MASS_22_N, C09_MASS_22_TRI, C09_MASS_22_TRI_N, 9.30f, -536.725f, 67.950f, 75},
+    {C09_MASS_23, C09_MASS_23_N, C09_MASS_23_TRI, C09_MASS_23_TRI_N, 18.10f, -549.080f, 34.596f, 88},
+    {C09_MASS_24, C09_MASS_24_N, C09_MASS_24_TRI, C09_MASS_24_TRI_N, 20.60f, -533.618f, 157.171f, 2},
+    {C09_MASS_25, C09_MASS_25_N, C09_MASS_25_TRI, C09_MASS_25_TRI_N, 24.10f, -534.800f, 150.993f, 7},
+    {C09_MASS_26, C09_MASS_26_N, C09_MASS_26_TRI, C09_MASS_26_TRI_N, 9.30f, -548.533f, 46.190f, 10},
+    {C09_MASS_27, C09_MASS_27_N, C09_MASS_27_TRI, C09_MASS_27_TRI_N, 16.10f, -528.717f, 106.422f, 21},
+    {C09_MASS_28, C09_MASS_28_N, C09_MASS_28_TRI, C09_MASS_28_TRI_N, 14.90f, -554.392f, 65.773f, 23},
+    {C09_MASS_29, C09_MASS_29_N, C09_MASS_29_TRI, C09_MASS_29_TRI_N, 9.30f, -548.222f, 41.327f, 24},
+    {C09_MASS_30, C09_MASS_30_N, C09_MASS_30_TRI, C09_MASS_30_TRI_N, 25.10f, -473.667f, 67.086f, 47},
+    {C09_MASS_31, C09_MASS_31_N, C09_MASS_31_TRI, C09_MASS_31_TRI_N, 15.50f, -485.481f, 34.972f, 64},
+    {C09_MASS_32, C09_MASS_32_N, C09_MASS_32_TRI, C09_MASS_32_TRI_N, 20.20f, -473.188f, 88.115f, 14},
+    {C09_MASS_33, C09_MASS_33_N, C09_MASS_33_TRI, C09_MASS_33_TRI_N, 14.90f, -477.480f, 155.550f, 32},
+    {C09_MASS_34, C09_MASS_34_N, C09_MASS_34_TRI, C09_MASS_34_TRI_N, 31.00f, -470.799f, 107.177f, 89},
+    {C09_MASS_35, C09_MASS_35_N, C09_MASS_35_TRI, C09_MASS_35_TRI_N, 9.30f, -553.532f, 26.869f, 82},
 };
-static const int C09_MASSES_N = 34;
+static const int C09_MASSES_N = 36;
