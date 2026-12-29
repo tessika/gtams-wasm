@@ -1101,7 +1101,10 @@
     m.box({0, 5.14f, 0}, {.07f, .05f, .07f});
     m.st = S(0xffe2b0, M_GLOW, .4f, .5f);
     m.box({0, 4.86f, 0}, {.12f, .1f, .12f});
-    if (solidOn) solid(SOL_CYL, {c.x, 0, c.y}, {.1f, 0, .1f}, 0, 0, 4.8f, 4.8f, SF_METAL, true);
+    if (solidOn) {
+      solid(SOL_CYL, {c.x, 0, c.y}, {.1f, 0, .1f}, 0, 0, 4.8f, 4.8f, SF_METAL, true);
+      emit.push_back({5, {c.x, 4.8f, c.y}});  // after dark: a pool of warm light under it (lanternLights)
+    }
   }
   void gtamsDutchSignal(vec2 c, float yaw, bool solidOn) {
     MB m = mb();
@@ -1185,6 +1188,36 @@
       vec2 c = GTAMS_LAMP[i];
       if (!stand(c, .42f)) continue;
       gtamsLampPost(c, gtamsTowardStreet(c.x, c.y), fine);
+    }
+    // Lamps where the street furniture extract has none: GTAMS_LAMP only covers the original
+    // Nieuwmarkt-east box, so Damrak, the Dam, Rokin and the west were dark at night. A post
+    // every 30 m along each street, alternating sides, on the pavement beside the carriageway.
+    {
+      auto inLampData = [](vec2 c) { return c.x > -320 && c.x < 320 && c.y > -340 && c.y < 358; };
+      int lit = 0;
+      for (const GtamsUnit &u : GTAMS_UNITS)
+        for (int i = 0; i < u.wayN && lit < 10; i++) {
+          const GtamsWay &w = u.ways[i];
+          if (fabsf(w.offset) > .01f || !(gtamsCarriage(w.kind) || (w.kind == 2 && w.width >= 4.f))) continue;
+          if (!gtamsHitsTile(w.p, w.n, x0 - 4, x1 + 4, z0 - 4, z1 + 4)) continue;
+          float walked = (float)(i % 5) * 6.f;  // phase, so neighbouring streets do not line up
+          int side = i & 1;
+          for (int k = 0; k + 1 < w.n && lit < 10; k++) {
+            vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
+            const float L = len(d);
+            if (L < .5f) continue;
+            const vec2 t = d * (1.f / L), n{-t.y, t.x};
+            for (float s0 = 30.f - walked; s0 < L; s0 += 30.f) {
+              side ^= 1;
+              vec2 c = a + t * s0 + n * ((side ? 1.f : -1.f) * (w.width * .5f + 1.1f));
+              if (inLampData(c) || gtamsStreetCorridor(c.x, c.y) < 7.f) continue;
+              if (!stand(c, .42f)) continue;
+              gtamsLampPost(c, gtamsTowardStreet(c.x, c.y), fine);
+              lit++;
+            }
+            walked = fmodf(walked + L, 30.f);
+          }
+        }
     }
     for (int i = 0; i < GTAMS_SIGNAL_N; i++) {
       vec2 c = GTAMS_SIGNAL[i];

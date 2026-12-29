@@ -31792,7 +31792,7 @@ static void lanternLights(vec3 eye) {
       float d = len(e.p - eye);
       if (d < 75) v.push_back({d, e.p});
     }
-  size_t n = std::min<size_t>(v.size(), 12);
+  size_t n = std::min<size_t>(v.size(), 16);  // Amsterdam streets are lit post to post: a few more pools near the camera
   std::partial_sort(v.begin(), v.begin() + n, v.end(), [](auto &a, auto &b) { return a.first < b.first; });
   for (size_t i = 0; i < n; i++) R.light(v[i].second, vec3{1.f, .80f, .52f} * (2.2f * smooth(75, 55, v[i].first)), 13);
 }
