@@ -16,14 +16,13 @@ int main(int argc, char **argv) {
   };
   auto foreign = [&](float x, float z) {
     const float R = 30.f;
-#define MS(U) for (int i = 0; i < U##_MASSES_N; i++) if (nearPoly(U##_MASSES[i].p, U##_MASSES[i].n, x, z, R, true) || gtamsPointIn(x, z, U##_MASSES[i].p, U##_MASSES[i].n)) return true;
-#define WS(U) for (int i = 0; i < U##_WAYS_N; i++) if (nearPoly(U##_WAYS[i].p, U##_WAYS[i].n, x, z, R, false)) return true;
-#define BS(U) for (int i = 0; i < U##_BRIDGES_N; i++) if (nearPoly(U##_BRIDGES[i].p, U##_BRIDGES[i].n, x, z, R, false)) return true;
-#define WA(U) for (int i = 0; i < U##_WATERS_N; i++) if (U##_WATERS[i].p && (nearPoly(U##_WATERS[i].p, U##_WATERS[i].n, x, z, R, true) || gtamsPointIn(x, z, U##_WATERS[i].p, U##_WATERS[i].n))) return true;
-    MS(C01) MS(C02) MS(C03) MS(C05) MS(C06) MS(C04) MS(C08) MS(C09) MS(C10)
-    WS(C01) WS(C02) WS(C03) WS(C05) WS(C04) WS(C08) WS(C09) WS(C10)
-    BS(C01) BS(C02) BS(C03) BS(C04) BS(C08) BS(C09) BS(C10)
-    WA(C01) WA(C02) WA(C03) WA(C05) WA(C04) WA(C08) WA(C09) WA(C10)
+    for (const GtamsUnit &u : GTAMS_UNITS) {
+      if (u.slot == 0) continue;  // the base itself
+      for (int i = 0; i < u.massN; i++) if (nearPoly(u.masses[i].p, u.masses[i].n, x, z, R, true) || gtamsPointIn(x, z, u.masses[i].p, u.masses[i].n)) return true;
+      for (int i = 0; i < u.wayN; i++) if (nearPoly(u.ways[i].p, u.ways[i].n, x, z, R, false)) return true;
+      for (int i = 0; i < u.bridgeN; i++) if (nearPoly(u.bridges[i].p, u.bridges[i].n, x, z, R, false)) return true;
+      for (int i = 0; i < u.waterN; i++) if (u.waters[i].p && (nearPoly(u.waters[i].p, u.waters[i].n, x, z, R, true) || gtamsPointIn(x, z, u.waters[i].p, u.waters[i].n))) return true;
+    }
     return false;
   };
   for (float z = MAP_Z0; z <= MAP_Z1; z += 1.5f)

@@ -6,8 +6,9 @@ struct W { const char *u; int i; const GtamsWay *w; };
 int main(int c, char **v) {
   gtamsBuildIndex();
   std::vector<W> all;
-#define ADD(U) for (int i = 0; i < U##_WAYS_N; i++) if (fabsf(U##_WAYS[i].offset) < .01f && U##_WAYS[i].n >= 2) all.push_back({#U, i, &U##_WAYS[i]});
-  ADD(GTAMS) ADD(C01) ADD(C02) ADD(C03) ADD(C05) ADD(C04) ADD(C08) ADD(C09) ADD(C10)
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.wayN; i++)
+      if (fabsf(u.ways[i].offset) < .01f && u.ways[i].n >= 2) all.push_back({u.tag, i, &u.ways[i]});
   float bx0 = c > 4 ? atof(v[1]) : -1e9f, bx1 = c > 4 ? atof(v[2]) : 1e9f, bz0 = c > 4 ? atof(v[3]) : -1e9f, bz1 = c > 4 ? atof(v[4]) : 1e9f;
   int n = 0;
   for (auto &a : all)

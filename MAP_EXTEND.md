@@ -354,76 +354,55 @@ baker uses all four.
 
 ## 7. Hooking a unit into the engine
 
-`C-10` is the freshest complete example in the shared loops:
-`grep -n "C10" src/gtams.cpp src/gtams/{query,kit,roads,chart}.inc` lists every hook site. For
-sites that C-10 is missing from (see 7.3), mirror `C05` / `C04` instead.
+Since `69e1698` / `c06ff4e` every per-area loop in the engine (queries, box index, storefronts,
+retail snap, street life, racks, road graph, chart, walk network, parking, title flight, dev
+probes) and in the harness iterates one table: **`GTAMS_UNITS[]` in `src/gtams/query.inc`**.
+Hooking a unit is therefore a handful of edits, not sixty. Do NOT write a new per-area list
+anywhere: that pattern is how areas were silently left out for months (no walkers, no parked
+cars on Rokin) and how the box-index offsets broke.
 
-### 7.1 Box index FIRST (`src/gtams/query.inc`, `gtamsBuildIndex`)
+### 7.1 Add the registry row (`src/gtams/query.inc`, `GTAMS_UNITS[]`)
 
-Every hot query is guarded by a bounding-box index built once at boot. Units have fixed **slots**:
+Append one row in slot order (the next free slot; C-11 is slot **10**):
 
+```cpp
+    {"C11", 10, C11_MASSES, C11_MASSES_N, C11_WAYS, C11_WAYS_N, C11_BRIDGES, C11_BRIDGES_N,
+     C11_WATERS, C11_WATERS_N, true, 24.f, 1 << 30},
 ```
-slot: 0      1    2    3    4    5    6    7    8    9
-unit: GTAMS  C01  C02  C03  C05  C06  C04  C08  C09  C10
-```
 
-Adding a unit (C-11 takes slot **10**) means, in one commit:
+Fields: tag, slot, masses, ways, bridges, waters (`nullptr, 0` for a table the unit lacks),
+`fronts` (storefront and retail passes run on its masses; false only for special shells like
+C06), `shopStreetReach` (24 m default; how close a front's kerb point must be to a carriageway)
+and `shopCap` (`1 << 30` = the tile default). The box index (`gtamsBuildIndex`) takes every offset
+inside its push loop from this table, so there is nothing else to do there. The offset arrays
+hold 16 slots; grow `GtamsBoxIndex`'s `[16]` if you ever pass that. Don't touch `GTAMS_WAY_PAD`.
 
-1. Grow `int mOff[10], wOff[10], brOff[10], waOff[10]` in `struct GtamsBoxIndex` to `[11]`.
-2. Grow the local tables `ms`, `mn`, `ws`, `wn`, `bs`, `bn` to 11 and append C11 **at index 10
-   in every one** (use `nullptr` / `0` for a table the unit lacks, like C06's ways).
-3. Change every `for (int u = 0; u < 10; u++)` / `u = 1; u < 10` in `gtamsBuildIndex` and in the
-   water queries (`gtamsInWaterPoly`, the water-gap edge loop) to 11, and extend the water
-   ternary chain with `u == 10 ? C11_WATERS : ...` (and `_N`). Note the existing chain's final
-   `else` is C10, so slot 5 (C06, no water) currently re-tests C10's water: harmless today,
-   but put the new unit in an explicit branch.
-4. Use slot 10 in every `scan(C11_..., gi.wOff[10])`, `gi.mOff[10]`, `gi.brOff[10]` call.
-5. **Take each offset inside the loop that pushes that unit's boxes** — exactly as the existing
-   code does. Hoisting `gi.xOff[u] = size()` above the push loop left every offset at 0 for
-   months: every C-unit was box-tested against Nieuwmarkt's boxes and fronts vanished city-wide
-   with no crash.
-6. Don't touch `GTAMS_WAY_PAD` (18 m). It is load-bearing for the whole city's storefronts.
+### 7.2 The remaining hook edits
 
-### 7.2 The rest of the hook, in order
+1. **Data include** in `src/gtams.cpp`, with the other `c*_data.inc` and before
+   `#include "gtams/query.inc"` (`grep -n '#include "gtams/' src/gtams.cpp`).
+2. **`MAP_*` bounds**, if the unit reaches past them. Keep them on the 40 m tile grid
+   (`MAP_X0` moves in multiples of 40 so no existing tile shifts). Keep the copies in
+   `tools/gtams_place.py` and the `X0..Z1` in `tools/harness/fronts_diff.py` in sync, and record
+   the change in `DEV.md`.
+3. **Kit include** after `kit.inc` with the other `c*_kit.inc` (the unit's own renderer:
+   `gtamsC11Near/Far`, with its unit-bounds early-out).
+4. **Tile dispatch** (`grep -n "gtamsC10Near\|gtamsC10Far" src/gtams.cpp`): the `TK_GTAMS` near
+   case exists **twice** (inside `#ifdef __EMSCRIPTEN__` with a timing slot: grow `ts[]`, add
+   `msC11` to `struct TileAudit`, its accumulation and the `kitMsPerGtamsTile` JSON; and in the
+   `#else` branch), plus once in the far case. Add the call to all three.
+5. Nothing else: queries, storefronts, roads, chart, walkers, parking, title flight and every
+   harness tool pick the unit up from the registry. Run `tools/harness/run.sh` and check that the
+   unit appears in the scans.
 
-1. **Data include** in `src/gtams.cpp` with the other `c*_data.inc` (before
-   `#include "gtams/query.inc"`; `grep -n '#include "gtams/' src/gtams.cpp`).
-2. **`MAP_*` bounds** if the unit reaches past them (and keep `MAP_*` in
-   `tools/gtams_place.py` and the `X0..Z1` in `tools/harness/fronts_diff.py` in sync — they are
-   copies). Record it in `DEV.md`.
-3. **Kit include** after `kit.inc` with the other `c*_kit.inc`.
-4. **Tile dispatch** (`grep -n "gtamsC10Near\|gtamsC10Far" src/gtams.cpp`): the `TK_GTAMS`
-   near case exists **twice** — inside `#ifdef __EMSCRIPTEN__` (with a timing slot: grow the
-   `ts[]` array, add `msC11` to `struct TileAudit`, and add it to the accumulation and to the
-   `kitMsPerGtamsTile` JSON that publishes `window.__tileAudit`; keep the format string and the
-   argument list in step)
-   and in the `#else` branch — and once in the far case. Add to all three or a build silently
-   skips the unit.
-5. **`query.inc` query loops**: every function that walks unit arrays (water, water gap, way
-   width, aside, street distance, `gtamsInsideMass`, corridor, `gtamsCamOpen`, street names,
-   bridges, snap-to-street). Keep chain semantics: "all clear" chains are all `&&`, "inside any"
-   chains are all `||`.
-6. **`roads.inc`**: road graph from `C11_WAYS` (copy the C10 block).
-7. **`chart.inc`**: `massOf`, `drawWay`, waters, `bridgeOf`, the audit `scan(...)`, `nameWay`.
-8. **`kit.inc`**: bike-rack rows (`row(C10_WAYS, ...)` in `gtamsBikeRacks`), block shopfronts
-   (`gtamsShops` mass loop), `gtamsRetailSnap` `consider(...)`, the two way loops in
-   `gtamsStreetLife`, and the `scan(..., gi.wOff[9])` in `gtamsTowardStreet`.
-9. **`src/gtams.cpp` misc**: dev probes (`wasm_dev_scene`: `scanM`, `scanW`, `scanQ`), and the
-   loops listed in 7.3.
-10. **Harness**: add the unit to `tools/harness/deadend.cpp`, `seal.cpp`, `anchor.cpp`,
-    `probe.cpp` (they enumerate units by hand) so the gates see it.
-11. **Retail** follows automatically once masses exist; check it with `run.sh` (§11.1).
+### 7.3 Things the registry does not cover
 
-### 7.3 Known hook gaps (verify before relying on them)
-
-At `98eb29f` these `src/gtams.cpp` loops enumerate only some units; a new unit should be added,
-and filling the older gaps is a separate `fix/` PR, not part of your unit:
-
-- sidewalk ribbon loop and facade bike rows (`grep -n "C05_WAYS\[i\]" src/gtams.cpp`): base,
-  C01–C03, C05 — no C04, C08–C10;
-- quay parking (`parkQuay(C04_WAYS[i])`): up to C04 — no C08–C10;
-- title-flight way table (`const int wayN = GTAMS_WAYS_N + ...`): up to C04 — no C08–C10;
-- `tools/gtams_place.py` parses base and C01–C05, C08, C09 — not C06, C10.
+- `tools/gtams_place.py` (the Python placement mirror) parses only base, C01–C05, C08 and C09.
+  It is not the engine (see §15); placement is verified with the harness.
+- The base area's own renderers (`gtamsWays`, `gtamsMasses` in `kit.inc`) and each unit's kit
+  draw only their own unit, by design.
+- `tools/harness/diff.sh <ref>` compiles the current harness against `<ref>`, so `<ref>` must
+  contain the registry (any commit from `69e1698` on).
 
 ### 7.4 Perf gates
 
@@ -739,6 +718,10 @@ come back as fix commits on the same branch (re-bake; never patch generated data
 ---
 
 ## 15. Do / Don't
+
+- **Don't write a hand-enumerated per-area list** (`scan(C01_...); scan(C02_...); ...`). Loop over
+  `GTAMS_UNITS`. Hand lists silently stopped growing: C08–C10 had no walkers or parked cars, C10
+  was missing from the cycle-path check and ran its street life twice.
 
 ### Do
 

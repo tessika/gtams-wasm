@@ -2,14 +2,17 @@
 // centreline, checked against every unit's masses. Reports each blocking (way, mass) pair once.
 #include "harness_prelude.inc"
 #include <set>
+#include <vector>
 #include <string>
 struct U { const char *n; const GtamsWay *w; int wn; };
 struct M { const char *n; const GtamsMass *m; int mn; };
 int main(int c, char **v) {
-  U us[] = {{"GTAMS", GTAMS_WAYS, GTAMS_WAYS_N}, {"C01", C01_WAYS, C01_WAYS_N}, {"C02", C02_WAYS, C02_WAYS_N}, {"C03", C03_WAYS, C03_WAYS_N}, {"C05", C05_WAYS, C05_WAYS_N},
-            {"C04", C04_WAYS, C04_WAYS_N}, {"C08", C08_WAYS, C08_WAYS_N}, {"C09", C09_WAYS, C09_WAYS_N}, {"C10", C10_WAYS, C10_WAYS_N}};
-  M ms[] = {{"GTAMS", GTAMS_MASSES, GTAMS_MASSES_N}, {"C01", C01_MASSES, C01_MASSES_N}, {"C02", C02_MASSES, C02_MASSES_N}, {"C03", C03_MASSES, C03_MASSES_N}, {"C05", C05_MASSES, C05_MASSES_N},
-            {"C06", C06_MASSES, C06_MASSES_N}, {"C04", C04_MASSES, C04_MASSES_N}, {"C08", C08_MASSES, C08_MASSES_N}, {"C09", C09_MASSES, C09_MASSES_N}, {"C10", C10_MASSES, C10_MASSES_N}};
+  std::vector<U> us;
+  std::vector<M> ms;
+  for (const GtamsUnit &u : GTAMS_UNITS) {
+    if (u.wayN) us.push_back({u.tag, u.ways, u.wayN});
+    ms.push_back({u.tag, u.masses, u.massN});
+  }
   std::set<std::string> seen;
   int total = 0, cross = 0;
   for (auto &u : us)

@@ -34,8 +34,7 @@ int main() {
         for (int k = 0; k + 1 < w.n; k++) { float t, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t); bd = std::min(bd, d); }
       }
     };
-    scan(GTAMS_WAYS, GTAMS_WAYS_N); scan(C01_WAYS, C01_WAYS_N); scan(C02_WAYS, C02_WAYS_N); scan(C03_WAYS, C03_WAYS_N); scan(C05_WAYS, C05_WAYS_N);
-    scan(C04_WAYS, C04_WAYS_N); scan(C08_WAYS, C08_WAYS_N); scan(C09_WAYS, C09_WAYS_N); scan(C10_WAYS, C10_WAYS_N);
+    for (const GtamsUnit &g : GTAMS_UNITS) scan(g.ways, g.wayN);
     return bd;
   };
   check("gtamsStreetCorridor(<=pad)", [&](float x, float z) { return nearQual(x, z) <= GTAMS_WAY_PAD ? gtamsStreetCorridor(x, z) : 0.f; });

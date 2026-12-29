@@ -4,11 +4,14 @@
 // anchor --at x z: evaluate a hypothetical anchor and print the wall the engine would pick
 // (nearest edge that passes the gates, then the 4.2 m span check), to place data that works.
 #include "harness_prelude.inc"
+#include <vector>
 static float area(const vec2 *p, int n) { float a = 0; for (int i = 0; i < n; i++) a += p[i].x * p[(i + 1) % n].y - p[(i + 1) % n].x * p[i].y; return a; }
 int main(int c, char **v) {
   gtamsBuildIndex();
-  struct U { const char *n; const GtamsMass *m; int k; } us[] = {{"GTAMS", GTAMS_MASSES, GTAMS_MASSES_N}, {"C01", C01_MASSES, C01_MASSES_N}, {"C02", C02_MASSES, C02_MASSES_N},
-    {"C03", C03_MASSES, C03_MASSES_N}, {"C05", C05_MASSES, C05_MASSES_N}, {"C04", C04_MASSES, C04_MASSES_N}, {"C08", C08_MASSES, C08_MASSES_N}, {"C09", C09_MASSES, C09_MASSES_N}, {"C10", C10_MASSES, C10_MASSES_N}};
+  struct U { const char *n; const GtamsMass *m; int k; };
+  std::vector<U> us;
+  for (const GtamsUnit &g : GTAMS_UNITS)
+    if (g.fronts) us.push_back({g.tag, g.masses, g.massN});
   if (!strcmp(v[1], "--at")) {
     float x = atof(v[2]), z = atof(v[3]), best = 34.f, span = 0; vec2 hit{}; const char *un = "-"; int bm = -1, be = -1; vec2 outP{};
     for (auto &u : us)
@@ -33,8 +36,7 @@ int main(int c, char **v) {
     auto sc = [&](const GtamsWay *ws, int n) { for (int i = 0; i < n; i++) { const GtamsWay &w = ws[i];
       if (!gtamsCarriage(w.kind) && !(w.kind == 2 && w.width >= 3.2f)) continue;
       for (int k = 0; k + 1 < w.n; k++) { float t, d = gtamsSegDist(outP.x, outP.y, w.p[k], w.p[k + 1], t); if (d < sd) { sd = d; sn = w.name; } } } };
-    sc(GTAMS_WAYS, GTAMS_WAYS_N); sc(C01_WAYS, C01_WAYS_N); sc(C02_WAYS, C02_WAYS_N); sc(C03_WAYS, C03_WAYS_N); sc(C05_WAYS, C05_WAYS_N);
-    sc(C04_WAYS, C04_WAYS_N); sc(C08_WAYS, C08_WAYS_N); sc(C09_WAYS, C09_WAYS_N); sc(C10_WAYS, C10_WAYS_N);
+    for (const GtamsUnit &g : GTAMS_UNITS) sc(g.ways, g.wayN);
     printf("(%.1f,%.1f) -> %s#%d e%d mid(%.1f,%.1f) kerb(%.1f,%.1f) faces '%s' %.1fm dist %.1f span %.1f %s\n", x, z, un, bm, be, hit.x, hit.y, outP.x, outP.y, sn, sd, best, span,
            bm < 0 ? "NO WALL" : span < 4.2f ? "REJECTED span<4.2" : "DRAWN");
     return 0;
