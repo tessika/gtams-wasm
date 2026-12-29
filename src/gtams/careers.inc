@@ -1,0 +1,319 @@
+// ---- Careers: modular ways to make a living in the city ----
+//
+// A career is a job loop the player picks: roadie runs to the coffeeshops, a taxi shift, food
+// courier work. Every career shares ONE loop, written once below:
+//
+//     the phone rings -> collect at the pickup -> carry it, against the clock -> deliver -> paid
+//
+// with reputation as the stake (fast, clean runs build it; losing the load, or being too slow,
+// costs it; low rep means fewer, cheaper calls). A career supplies only what is its own: where
+// its jobs come from (plan), what it needs to do them (needs), its words, and how it reacts to
+// trouble. Adding a career is one GTAMS_CAREERS row plus its plan() — see MAP_EXTEND.md /
+// DEV.md "Careers". Rows are append-only: the save file stores the active career's index.
+//
+// Places come from the map data, never hardcoded spots: coffeeshops (GTAMS_SHOPS), branded
+// fronts (GTAMS_RETAIL: food brands, hotels, landmarks), and street points found with the
+// queries. A career can name a special kind of place it needs and get it from the same tables.
+
+// GtamsCareerJob / GtamsCareerState live in careers_state.inc (Missions stores them).
+struct GtamsCareer {
+  const char *id, *title, *pitch;
+  int caller, sayer;          // who phones with the jobs; who speaks at the pickup
+  bool afterTutorial;         // only once the ROADIE RUN tutorial is done
+  bool (*plan)(GtamsCareerState &, GtamsCareerJob &);  // the next job; false = try again shortly
+  const char *(*needs)();     // the rule at the pickup: nullptr when met, else the hint shown
+  const char *chipCollect, *chipCarry;  // HUD clock chip while collecting / carrying
+  const char *collectSay;     // said at the pickup
+  const char *doneTitle;      // HUD title on delivery
+  const char *thanks[2];      // phone after a delivery
+  const char *lostLine;       // too slow
+  const char *escapeLine;     // a get-away from the police builds rep (nullptr: it does not)
+  float repBustCarrying, repBust;  // rep lost when busted or wiped out with / without the load
+  const char *loadLost;       // HUD line when the load goes with him
+  float bumpPenalty;          // share of the pay lost per crash while carrying (0: none)
+  unsigned color;             // drop beacon / blip colour
+};
+
+// ---- shared place helpers ----
+// A point on dry pavement near a carriageway, dmin..dmax from `around`, at least `avoidR` from
+// `avoid`. The roadie's pickup rule, now shared.
+static bool gtamsCareerStreetPoint(Rng &r, vec3 around, float dmin, float dmax, vec3 avoid, float avoidR, vec3 &out) {
+  for (int tries = 0; tries < 24; tries++) {
+    float a = r.r(0, TAU), d = r.r(dmin, dmax);
+    vec2 c{around.x + cosf(a) * d, around.z + sinf(a) * d};
+    if (c.x < MAP_X0 + 20 || c.x > MAP_X1 - 20 || c.y < MAP_Z0 + 20 || c.y > MAP_Z1 - 20) continue;
+    if (gtamsInWater(c.x, c.y) || gtamsInsideMass(c.x, c.y)) continue;
+    float street = gtamsStreetDist(c.x, c.y);
+    if (street > 24) continue;  // a street-side point, not the middle of a park
+    vec3 p{c.x, 1.f, c.y};
+    p = Player::dryNear(p);
+    if (len2(flat(p - avoid)) < avoidR * avoidR) continue;
+    out = p;
+    return true;
+  }
+  return false;
+}
+// A door's standing point: escaped to open ground with the whole arrival circle clear.
+static vec3 gtamsCareerDoor(float x, float z) {
+  gtamsOpenGround(x, z);
+  return {x, 1.f, z};
+}
+static bool gtamsCareerInMap(float x, float z, float m = 24) {
+  return x > MAP_X0 + m && x < MAP_X1 - m && z > MAP_Z0 + m && z < MAP_Z1 - m;
+}
+static std::string gtamsCareerWhere(vec3 p, const char *name) {
+  const char *street = gtamsStreetName(p.x, p.z);
+  return std::string(name) + (street[0] ? std::string(", ") + street : std::string());
+}
+
+// Coffeeshops with open, reachable ground around the door (cached per shop; failures only).
+static std::array<uint8_t, GTAMS_SHOPS_N> gtamsShopReach{};
+static bool gtamsShopReachable(int i) {
+  if (gtamsShopReach[i]) return gtamsShopReach[i] == 1;
+  const GtamsShop &s = GTAMS_SHOPS[i];
+  float x = s.x, z = s.z;
+  gtamsShopReach[i] = gtamsOpenGround(x, z) ? 1 : 2;
+  return gtamsShopReach[i] == 1;
+}
+// Branded places by kind, from GTAMS_RETAIL: the food counters a courier collects at, and the
+// destinations a taxi fare asks for (hotels first, then the big names).
+static bool gtamsIsFoodBrand(const char *b) {
+  static const char *FOOD[] = {"McDonald's", "KFC", "Burger King", "FEBO", "Smullers", "Subway", "New York Pizza",
+                               "Manneken Pis", "Maoz", "D\u00e9lifrance", "Wok to Walk", "Wok To Go", "Five Guys", "Domino's",
+                               "Chipsy King", "The Mexican", "Dragon City", "La Stego", "Leonidas", "Jamin", "The Stroopist"};
+  for (const char *f : FOOD)
+    if (!strcmp(b, f)) return true;
+  return false;
+}
+static bool gtamsIsHotelBrand(const char *b) { return !strncmp(b, "HOTEL", 5) || !strcmp(b, "BARBIZON PALACE") || !strcmp(b, "ART'OTEL"); }
+static std::vector<const GtamsRetail *> gtamsRetailWhere(bool (*keep)(const char *)) {
+  std::vector<const GtamsRetail *> v;
+  for (int i = 0; i < GTAMS_RETAIL_N; i++) {
+    const GtamsRetail &s = GTAMS_RETAIL[i];
+    if (s.status == 0 && gtamsCareerInMap(s.x, s.z) && keep(s.brand)) v.push_back(&s);
+  }
+  return v;
+}
+
+// ---- career: ROADIE (the coffeeshop runs; behaviour as before the registry) ----
+static bool gtamsRoadiePlan(GtamsCareerState &S, GtamsCareerJob &q) {
+  const float rep = sat(S.rep / 100);
+  std::vector<const GtamsShop *> pool;
+  for (int i = 0; i < GTAMS_SHOPS_N; i++) {
+    const GtamsShop &s = GTAMS_SHOPS[i];
+    if (s.status != 0 || !gtamsCareerInMap(s.x, s.z) || !gtamsShopReachable(i)) continue;
+    if (q.last == &s) continue;
+    pool.push_back(&s);
+  }
+  if (pool.empty()) return false;
+  const GtamsShop *s = pool[S.r.i((int)pool.size())];
+  q.drop = gtamsCareerDoor(s->x, s->z);
+  if (!gtamsCareerStreetPoint(S.r, q.drop, 50, 230, q.drop, 40, q.pickup)) return false;  // nowhere to collect: another shop shortly
+  q.last = s;
+  float dist = len(flat(q.drop - q.pickup));
+  q.pay = (long)(60 + dist * .45f + S.runs * 4) * (long)(.55f + .45f * rep);
+  q.left = 70 + dist * .55f + 40 * rep;
+  const char *street = gtamsStreetName(q.drop.x, q.drop.z);
+  q.call = fmt("%s is low. Collect the packs and bring them over. %s%s on the line.", s->name, street[0] ? street : "The marked spot",
+               q.left > 150 ? " You have a while." : " Clock is running.");
+  q.what = gtamsCareerWhere(q.drop, s->name);
+  q.collectGoal = fmt("Collect the packs for %s", s->name);
+  q.deliverGoal = fmt("Deliver to %s", s->name);
+  q.dropName = s->name;
+  q.payNote = fmt("Roadie run: %s", s->name);
+  return true;
+}
+
+// ---- career: TAXI (fares hail from the street and ask for a real destination) ----
+static const char *gtamsTaxiNeeds() { return hero.mode == PM_CAR && hero.veh >= 0 ? nullptr : "Get a car: fares do not walk."; }
+static bool gtamsTaxiPlan(GtamsCareerState &S, GtamsCareerJob &q) {
+  const float rep = sat(S.rep / 100);
+  if (!gtamsCareerStreetPoint(S.r, hero.p, 60, 260, hero.p, 30, q.pickup)) return false;
+  // Destinations: hotels and branded places 250..1100 m away; a hotel when one is in range.
+  std::vector<const GtamsRetail *> hotels = gtamsRetailWhere(gtamsIsHotelBrand), any = gtamsRetailWhere([](const char *) { return true; });
+  std::vector<const GtamsRetail *> pool;
+  for (auto *v : {&hotels, &any}) {
+    for (const GtamsRetail *s : *v) {
+      float d = len(vec2{s->x - q.pickup.x, s->z - q.pickup.z});
+      if (d > 250 && d < 1100 && s != q.last) pool.push_back(s);
+    }
+    if (!pool.empty() && S.r.chance(.4f)) break;  // often a hotel, not always
+  }
+  if (pool.empty()) return false;
+  const GtamsRetail *s = pool[S.r.i((int)pool.size())];
+  vec2 kerb = gtamsSnapToStreet(s->x, s->z);  // a cab stops at the kerb, not the door
+  q.drop = onLand({kerb.x, 1.f, kerb.y});
+  q.last = s;
+  float dist = len(flat(q.drop - q.pickup));
+  q.pay = (long)((18 + dist * .32f) * (.7f + .3f * rep));
+  q.left = 45 + dist * .12f + 20 * rep;
+  q.call = fmt("Fare waiting on %s. Wants %s. Pick them up.", gtamsStreetName(q.pickup.x, q.pickup.z)[0] ? gtamsStreetName(q.pickup.x, q.pickup.z) : "the marked corner", s->sign);
+  q.what = "Fare to " + gtamsCareerWhere(q.drop, s->sign);
+  q.collectGoal = "Pick up the fare";
+  q.deliverGoal = fmt("Drive the fare to %s", s->sign);
+  q.dropName = s->sign;
+  q.payNote = fmt("Taxi fare: %s", s->sign);
+  return true;
+}
+
+// ---- career: FIETSFOOD courier (collect at a real food counter, deliver to a doorstep) ----
+static const char *gtamsCourierNeeds() { return hero.mode == PM_BIKE ? nullptr : "Orders go on two wheels: grab a bike or a scooter."; }
+static bool gtamsCourierPlan(GtamsCareerState &S, GtamsCareerJob &q) {
+  const float rep = sat(S.rep / 100);
+  std::vector<const GtamsRetail *> food = gtamsRetailWhere(gtamsIsFoodBrand), pool;
+  for (const GtamsRetail *s : food) {
+    float d = len(vec2{s->x - hero.p.x, s->z - hero.p.z});
+    if (d < 700 && s != q.last) pool.push_back(s);
+  }
+  if (pool.empty()) return false;
+  const GtamsRetail *s = pool[S.r.i((int)pool.size())];
+  q.pickup = gtamsCareerDoor(s->x, s->z);
+  if (!gtamsCareerStreetPoint(S.r, q.pickup, 140, 600, q.pickup, 100, q.drop)) return false;  // the customer's doorstep
+  q.last = s;
+  float dist = len(flat(q.drop - q.pickup));
+  q.pay = (long)((9 + dist * .06f + S.runs * .5f) * (.6f + .4f * rep));
+  q.left = 40 + dist * .16f + 15 * rep;
+  q.call = fmt("New order at %s. Pick it up hot.", s->sign);
+  q.what = "Order from " + gtamsCareerWhere(q.pickup, s->sign);
+  q.collectGoal = fmt("Collect the order at %s", s->sign);
+  const char *street = gtamsStreetName(q.drop.x, q.drop.z);
+  q.deliverGoal = fmt("Deliver the order%s%s", street[0] ? " to " : "", street);
+  q.dropName = "CUSTOMER";
+  q.payNote = fmt("FietsFood order: %s", s->sign);
+  return true;
+}
+
+// The registry. Append only: the save file stores the active career's index.
+static const GtamsCareer GTAMS_CAREERS[] = {
+    {"roadie", "ROADIE", "Coffeeshop runs for Mina: collect the packs, deliver, stay out of sight.", C_MINA, C_DEX, true, gtamsRoadiePlan,
+     nullptr, "COLLECT", "GOODS", "Packs in the bag. Move.", "DELIVERED",
+     {"Smooth. The shop sends its thanks — and the next one is already ringing.", "Good run. Keep it up and the good drops stay yours."},
+     "The shop bought elsewhere. Try not to make a habit of it.", "Word is you got away. The shops notice.", 25, 8,
+     "The packs went with you. The shops remember.", 0, 0x7af08a},
+    {"taxi", "TAXI DRIVER", "Dot's dispatch: pick up fares across the centre, drive them where they ask. Smooth rides tip.", C_DOT, C_FARE, false,
+     gtamsTaxiPlan, gtamsTaxiNeeds, "PICKUP", "FARE", "Evening. And easy on the corners, please.", "FARE PAID",
+     {"Good ride. Dispatch has another one coming.", "Fare's happy. Stay on the line."}, "The fare took a tram. Faster next time.", nullptr, 15, 8,
+     "Your fare ran off.", .12f, 0xf5c518},
+    {"courier", "FIETSFOOD COURIER", "Bea's FietsFood: collect orders at the food counters, get them to the door while they are hot.", C_BEA,
+     C_BEA, false, gtamsCourierPlan, gtamsCourierNeeds, "COLLECT", "ORDER", "Bag's closed. Go go go.", "DELIVERED",
+     {"Five stars. Next order's in.", "Customer says thanks. Keep pedalling."}, "Order went cold. They cancelled.", nullptr, 10, 6,
+     "The order is lost.", .08f, 0xff7a3a},
+};
+static const int GTAMS_CAREER_N = (int)(sizeof GTAMS_CAREERS / sizeof GTAMS_CAREERS[0]);
+static_assert(GTAMS_CAREER_N <= Missions::CAREER_SLOTS, "grow Missions::CAREER_SLOTS");
+
+// ---- the shared loop ----
+void Missions::careerPick(int i) {
+  GtamsCareerJob &q = cs[career].job;
+  q.on = q.carry = false;
+  gDash.timer = -1;
+  gDash.countName.clear();
+  career = (i % GTAMS_CAREER_N + GTAMS_CAREER_N) % GTAMS_CAREER_N;
+  cs[career].cool = 4;
+  const GtamsCareer &C = GTAMS_CAREERS[career];
+  gDash.say("CAREER", C.title, C.color, 3);
+}
+void Missions::careerStart() {
+  const GtamsCareer &C = GTAMS_CAREERS[career];
+  GtamsCareerState &S = cs[career];
+  GtamsCareerJob q;
+  q.last = S.job.last;
+  if (!C.plan(S, q)) {
+    S.cool = 6;  // no job could be planned around here: try again shortly
+    return;
+  }
+  q.on = true;
+  S.job = q;
+  phone(C.caller, q.call);
+  gDash.say("NEW JOB", q.what, 0xffd040, 3.5f);
+  snd.play(SX_PAGER, .5f);
+}
+void Missions::careerStep(float dt) {
+  const GtamsCareer &C = GTAMS_CAREERS[career];
+  GtamsCareerState &S = cs[career];
+  GtamsCareerJob &q = S.job;
+  if (C.afterTutorial && !(done & 1)) return;
+  if (q.on) {
+    q.left -= dt;
+    q.bumpT = std::max(0.f, q.bumpT - dt);
+    gDash.timer = std::max(0.f, q.left);
+    gDash.countName = q.carry ? C.chipCarry : C.chipCollect;
+    gDash.countMax = 0;
+    if (q.left <= 0) {
+      q.on = q.carry = false;
+      gDash.timer = -1;
+      gDash.countName.clear();
+      S.cool = 20 + (1 - sat(S.rep / 100)) * 25;
+      S.rep = std::max(0.f, S.rep - 6);
+      gDash.say("JOB LOST", C.lostLine, 0xff5a4a, 4);
+      snd.play(SX_FAILED, .5f);
+      return;
+    }
+    if (!q.carry) {
+      const vec3 p = onLand(q.pickup);
+      goal(p, q.collectGoal, 2.6f);
+      const char *need = C.needs ? C.needs() : nullptr;
+      if (need && len2(flat(p - hero.p)) < 40 * 40) gDash.hint(need, .2f);
+      if (!need && at(p, 3.2f)) {
+        q.carry = true;
+        snd.play(SX_CHECKPOINT, .55f);
+        say(C.sayer, C.collectSay);
+      }
+      return;
+    }
+    // Carrying: the drop stays tracked hard (big ring, named blip, the route line).
+    const vec3 d = onLand(q.drop);
+    goal(d, q.deliverGoal, 5.f);
+    beacons.add(d, 5.f, C.color);
+    gDash.blip(d, C.color, BI_GOAL, true, q.dropName.c_str());
+    if (at(d, 4.2f)) {
+      q.on = q.carry = false;
+      gDash.timer = -1;
+      gDash.countName.clear();
+      S.runs++;
+      S.rep = std::min(100.f, S.rep + 5);
+      long pay = (long)(q.pay * std::max(.4f, 1 - q.bumps * C.bumpPenalty));
+      S.cool = 8 + (1 - sat(S.rep / 100)) * 20;
+      places.pay(pay, q.payNote.c_str());
+      gDash.say(C.doneTitle, fmt("%s%s  ·  rep %d", GTAMS_CUR, commas(pay).c_str(), (int)lroundf(S.rep)), C.color, 4);
+      snd.play(SX_CASH, .6f);
+      phone(C.caller, C.thanks[S.r.chance(.5f) ? 0 : 1]);
+    }
+    return;
+  }
+  // Between jobs: the clock chip is off, rep trickles back, then the phone rings again.
+  gDash.timer = -1;
+  gDash.countName.clear();
+  S.rep = std::min(100.f, S.rep + dt * .12f);
+  S.cool -= dt;
+  if (S.cool <= 0 && inPlay && cur < 0 && !hero.dead && !hero.busted && restT <= 0) careerStart();
+}
+void Missions::careerEvents() {
+  const GtamsCareer &C = GTAMS_CAREERS[career];
+  GtamsCareerState &S = cs[career];
+  GtamsCareerJob &q = S.job;
+  for (auto &e : gEvents.last) {
+    if (e.type == EV_ESCAPED && e.by == 0 && C.escapeLine) {
+      S.rep = std::min(100.f, S.rep + 2);
+      gDash.hint(fmt("%s  ·  rep +2", C.escapeLine), 3);
+    }
+    if (e.type == EV_CRASH && e.by == 0 && q.on && q.carry && C.bumpPenalty > 0 && q.bumpT <= 0) {
+      q.bumps++;
+      q.bumpT = 1.5f;
+      gDash.hint(fmt("Easy. That one comes off the pay  ·  -%d%%", (int)lroundf(C.bumpPenalty * 100)), 2);
+    }
+    // Wasted and busted are hero-only events; both arrive with by = -1.
+    if (e.type == EV_BUSTED || e.type == EV_WASTED) {
+      if (q.on && q.carry) {
+        q.on = q.carry = false;
+        S.cool = 18;
+        S.rep = std::max(0.f, S.rep - C.repBustCarrying);
+        gDash.say("LOAD LOST", fmt("%s  ·  rep -%d", C.loadLost, (int)C.repBustCarrying), 0xff5a4a, 4.5f);
+      } else if (q.on) {
+        q.on = q.carry = false;
+        S.cool = 12;
+        S.rep = std::max(0.f, S.rep - C.repBust);
+      }
+    }
+  }
+}

@@ -71574,6 +71574,9 @@ static const std::vector<vec3> RUN_BIKES = {{440, 1, 166},    {440, 1, 330},    
 static const std::vector<vec3> RUN_CARS = {{1804, 1, -763}, {1584, 1, -765}, {1232, 1, -765}, {880, 1, -765}, {792, 1, -646}, {792, 1, -266}, {792, 1, 38},
                                            {792, 1, 330},   {704, 1, 375},   {352, 1, 375},   {0, 1, 375},    {-350, 1, 375}, {-434, 1, 260}, {-434, 1, 86}};
 
+#if GTAMS
+#include "gtams/careers_state.inc"
+#endif
 struct Missions {
   enum { TAXI = 20, VIGIL, STREET, CROSS, TRICKS };
   int cur = -1, st = 0;
@@ -71585,20 +71588,11 @@ struct Missions {
   bool story = false;
   int calls = 0;
   bool inPlay = false;  // the game loop sets this every tick: true only while he is actually playing
-  // ---- the roadie loop: the endless semi-random delivery job after the tutorial ----
-  // Reputation is the stake. A safe delivery builds it; getting busted or going down with the
-  // goods dents it. Low rep means the shops call less often and pay worse. It rebuilds on clean
-  // runs and trickles slowly back on its own, so one bad night is not a death spiral.
-  struct Roadie {
-    bool on = false, carry = false;   // a job is live; the packs are in his hands
-    const GtamsShop *shop = nullptr;  // the coffeeshop that called
-    int runs = 0;                     // deliveries done; the pay creeps up a little
-    vec3 pickup, drop;
-    float left = 0, cool = 12;  // seconds on the clock; seconds until the next call
-    long pay = 0;
-    float rep = 100;  // 0..100. Starts high; a bust or a wipe with the goods costs a good slice.
-    Rng r{(uint32_t)time(nullptr)};  // semi-random: a different set of errands every boot
-  } roadie;
+  // ---- careers (careers.inc): the endless jobs after the tutorial, one active at a time ----
+  // career indexes GTAMS_CAREERS; cs holds each career's reputation, runs and live job.
+  static constexpr int CAREER_SLOTS = 8;
+  int career = 0;
+  GtamsCareerState cs[CAREER_SLOTS];
   struct Slot {
     int i = -1;
     uint32_t gen = 0;
@@ -71634,10 +71628,11 @@ struct Missions {
   Look dex;
 
   void init() { places.init(); }
-  // The endless roadie loop (story.inc): the semi-random delivery job after the tutorial.
-  void roadieStart();
-  void roadieStep(float dt);
-  void roadieEvents();
+  // The career loop (careers.inc): plan, call, collect, carry, deliver.
+  void careerStart();
+  void careerStep(float dt);
+  void careerEvents();
+  void careerPick(int i);
   // ---- what the scripts are written with ----
   void next(int s = -1) {
     st = s < 0 ? st + 1 : s;
@@ -73903,6 +73898,7 @@ void Missions::side(float dt) {
 
 #if GTAMS
 #include "gtams/story.inc"
+#include "gtams/careers.inc"  // the career registry and the shared job loop
 #endif
 // Nothing is running: people who have work stand about, phones ring, and whatever he sits in may be worth a living.
 void Missions::offers(float dt) {
@@ -74023,7 +74019,12 @@ void Missions::idle(float dt) {
       sideBegin(TRICKS, i);
       return;
     }
-  if (c && (c->kind == VK_CAB || c->kind == VK_POLICE) && !c->wrecked && restT <= 0) {
+#if GTAMS
+  const bool sideCab = false;  // taxi work is the TAXI DRIVER career (careers.inc), not the NYC shift
+#else
+  const bool sideCab = true;
+#endif
+  if (c && ((sideCab && c->kind == VK_CAB) || c->kind == VK_POLICE) && !c->wrecked && restT <= 0) {
     giftT = giftT < 0 ? 0 : giftT + dt;
     if (giftT < 7) gDash.hint(c->kind == VK_CAB ? "E: start a taxi shift" : "E: answer police calls", .2f);
     if (gKeys.act) {
@@ -74041,11 +74042,11 @@ void Missions::step(float dt) {
   if (awake >= 0) awake += dt;
   restT = std::max(0.f, restT - dt);
   callT = std::max(0.f, callT - dt);
-  roadieEvents();  // rep: get-aways and being lifted with the goods
 #if GTAMS
-  // The endless roadie loop runs outside the scripted jobs. The tutorial (ROADIE RUN,
-  // done bit 0) is the only hardcoded one; after it the city's work rings all day.
-  if (cur < 0 && (done & 1)) roadieStep(dt);
+  careerEvents();  // rep: get-aways, crashes with a fare aboard, being lifted with the load
+  // The active career's job loop runs outside the scripted jobs (the roadie career waits for
+  // the ROADIE RUN tutorial, done bit 0; the others are open from the start).
+  if (cur < 0) careerStep(dt);
 #endif
   places.step(dt);
   sceneStep(dt);
@@ -77736,6 +77737,9 @@ struct SaveData {
   int gain = 2, sky = 0, view[2] = {}, quality = 2, tonemap = 1, mblur = 1;  // the options, which outlive a game. mute: car radios stay off; view: the cameras
   float rep = 100;  // roadie reputation, 0..100: what the shops think of him. Fewer calls and worse pay when it is low; rebuilt on clean runs and get-aways
   int runs = 0;     // roadie deliveries done; the pay creeps up with them
+  int career = 0;   // the active career (index into GTAMS_CAREERS, append-only)
+  float careerRep[8] = {100, 100, 100, 100, 100, 100, 100, 100};  // per career; slot 0 mirrors rep
+  int careerRuns[8] = {};
   float pos[3] = {};  // where he stood when the game was last saved: x, z, yaw. CONTINUE puts him back here
   bool begun() const { return jobs || secs >= 1; }
   // Every line of the file: written, read and compared through this one list, what matters most first.
@@ -77790,6 +77794,9 @@ struct SaveData {
     v.row("camera", view, 2, 0, 3);
     v.num("rep", rep, 0, 100);
     v.num("runs", runs, 0, 999999);
+    v.num("career", career, 0, 7);
+    v.row("career_rep", careerRep, 8, 0, 100);
+    v.row("career_runs", careerRuns, 8, 0, 999999);
     v.row("pos", pos, 3, -9999, 9999);
   }
   // What fits by itself but not together.
@@ -78491,16 +78498,34 @@ struct Front {
   };
   std::vector<Spot> spots;  // spots: what the mouse can hit, as drawn last
   std::vector<std::pair<const char *, int>> items() const {
+#if GTAMS
+    // CAREER cycles through the career registry (careers.inc); its pitch is the small print.
+    static std::string careerLabel;
+    careerLabel = std::string("CAREER: ") + GTAMS_CAREERS[missions.career].title;
+    const char *car = careerLabel.c_str();
+    if (!title)
+      return {{"RESUME", 0}, {"MAP", 1},     {car, 8},     {"CONTROLS", 2},
+              {"STATS", 3},  {"OPTIONS", 4}, {!asked ? "QUIT" : saves.lost ? "QUIT AND LOSE IT?" : "SAVE AND QUIT?", 5}};
+    if (saves.held.begun()) return {{"CONTINUE", 6}, {asked ? "START OVER?" : "NEW GAME", 7}, {car, 8}, {"CONTROLS", 2}, {"OPTIONS", 4}, {"QUIT", 5}};
+    return {{"PLAY", 0}, {car, 8}, {"CONTROLS", 2}, {"OPTIONS", 4}, {"QUIT", 5}};
+#else
     if (!title)
       return {{"RESUME", 0}, {"MAP", 1},     {"CONTROLS", 2},
               {"STATS", 3},  {"OPTIONS", 4}, {!asked ? "QUIT" : saves.lost ? "QUIT AND LOSE IT?" : "SAVE AND QUIT?", 5}};
     if (saves.held.begun()) return {{"CONTINUE", 6}, {asked ? "START OVER?" : "NEW GAME", 7}, {"CONTROLS", 2}, {"OPTIONS", 4}, {"QUIT", 5}};
     return {{"PLAY", 0}, {"CONTROLS", 2}, {"OPTIONS", 4}, {"QUIT", 5}};
+#endif
   }
   // The small print under an entry of the column.
   std::string note(int id) const {
     if (page != HOME) return "";
     if (id == 6) return Saves::line(saves.held);
+#if GTAMS
+    if (id == 8) {
+      const GtamsCareer &C = GTAMS_CAREERS[missions.career];
+      return std::string(C.pitch) + (C.afterTutorial && !(missions.done & 1) ? " (after the first run)" : "");
+    }
+#endif
     if (!asked) return "";
     if (id == 7) return "The new game takes the place of the saved one.";
     if (id == 5 && !title)
@@ -78608,6 +78633,11 @@ struct Front {
             saves.resume();
             act = RESUME;
             break;
+#if GTAMS
+          case 8:  // next career in the registry; the live job (if any) ends without penalty
+            missions.careerPick(missions.career + 1);
+            break;
+#endif
           case 7:
             if (asked) {
               saves.anew();
@@ -79089,7 +79119,7 @@ std::array<long, 11> Saves::marks() const {
           places.tapes,
           places.jumps,
           places.spent,
-          (long)(missions.roadie.rep / 5.f)};  // rep is the story's stake. Quantised to the delivery reward, so a real change writes at once but the slow
+          (long)(missions.cs[missions.career].rep / 5.f)};  // rep is the story's stake. Quantised to the delivery reward, so a real change writes at once but the slow
 }                                              // trickle back does not spam the disk every few seconds
 SaveData Saves::take() const {
   SaveData d;
@@ -79138,8 +79168,13 @@ SaveData Saves::take() const {
   d.coach[0] = hud.hint;
   d.coach[1] = (int)hud.did;
   d.coach[2] = (int)std::min(99.f, hud.prompts);
-  d.rep = M.roadie.rep;
-  d.runs = M.roadie.runs;
+  d.rep = M.cs[0].rep;  // the roadie keeps its original keys
+  d.runs = M.cs[0].runs;
+  d.career = M.career;
+  for (int i = 0; i < Missions::CAREER_SLOTS; i++) {
+    d.careerRep[i] = M.cs[i].rep;
+    d.careerRuns[i] = M.cs[i].runs;
+  }
   d.pinned = gDash.pinOn;
   d.pin[0] = gDash.pin.x;
   d.pin[1] = gDash.pin.z;
@@ -79188,11 +79223,15 @@ void Saves::apply(const SaveData &d) {
   M.giftGone = d.gone && d.rides.empty();
   // Roadie state: reputation and the tally of runs outlive the session. A live job does not
   // resume — like every other job, a loaded game starts between calls, and the next one rings.
-  M.roadie.rep = d.rep;
-  M.roadie.runs = d.runs;
-  M.roadie.on = M.roadie.carry = false;
-  M.roadie.shop = nullptr;
-  M.roadie.cool = 6;  // a short wait before the city calls again
+  for (int i = 0; i < Missions::CAREER_SLOTS; i++) {
+    M.cs[i].rep = d.careerRep[i];
+    M.cs[i].runs = d.careerRuns[i];
+    M.cs[i].job = GtamsCareerJob();
+    M.cs[i].cool = 6;  // a short wait before the city calls again
+  }
+  M.cs[0].rep = d.rep;  // the roadie: its original keys win (files from before the career registry)
+  M.cs[0].runs = d.runs;
+  M.career = std::max(0, std::min(d.career, GTAMS_CAREER_N - 1));
   places.tapes = places.jumps = places.rage = 0;
   for (int i = 0; i < TAPE_N; i++) places.tapes += places.tape[i] = d.tapes >> i & 1;
   for (int i = 0; i < JUMP_N; i++) places.jumps += places.jump[i] = d.jumps >> i & 1;

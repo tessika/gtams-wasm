@@ -97,6 +97,38 @@ off travel lanes by `gtamsAside`.
 worker), `web/serve.py`. The loader fetches `version.json` with `no-store` and loads the
 hash-named `gtams.<hash>.js` / `.wasm` it names.
 
+### 1.2b Careers (story / game modes)
+
+The endless jobs after the ROADIE RUN tutorial are **careers**: `src/gtams/careers.inc`, with the
+runtime/saved state in `src/gtams/careers_state.inc`. One shared loop runs the active career
+(`Missions::careerStep`): the phone rings → collect at the pickup → carry it against the clock →
+deliver → paid, with reputation as the stake. The player picks a career from the **CAREER: …**
+entry in the pause and title menus (it cycles through the registry; a live job ends without
+penalty).
+
+| Career | Places (from the map data) | Rule | Notes |
+| --- | --- | --- | --- |
+| ROADIE (`roadie`) | coffeeshops (`GTAMS_SHOPS`) + a street pickup | none | after the tutorial; behaviour as before |
+| TAXI DRIVER (`taxi`) | a street pickup near the player → a hotel or branded place 250–1100 m away, dropped at the kerb | in a car | crashes with a fare aboard cost 12% of the pay each |
+| FIETSFOOD COURIER (`courier`) | a food counter (`GTAMS_RETAIL` food brands) → a doorstep 140–600 m away | on two wheels | parody brand; crashes cost 8% each |
+
+**Adding a career** (contributors: one `careers/` PR, see `MAP_EXTEND.md` §13):
+1. Write `static bool gtamsXxxPlan(GtamsCareerState &S, GtamsCareerJob &q)`. Pick the two ends
+   from map data (`GTAMS_SHOPS`, `gtamsRetailWhere(kind)`, `gtamsCareerStreetPoint`,
+   `gtamsCareerDoor`, `gtamsSnapToStreet`), and set `pickup`, `drop`, `pay`, `left`, `call`,
+   `what`, `collectGoal`, `deliverGoal`, `dropName` and `payNote`. Return false to retry shortly.
+2. Optionally write a `needs()` rule (the vehicle or mode required at the pickup; return the hint
+   text when it is not met).
+3. **Append** one row to `GTAMS_CAREERS` with its words, reactions (rep on bust, crash penalty,
+   whether an escape counts), colour and caller. Never reorder rows: saves store the index.
+   `CAREER_SLOTS` (8) bounds the count. Saves keep `career`, `career_rep[8]` and `career_runs[8]`;
+   the roadie also keeps its original `rep` / `runs` keys.
+4. Special places for a career (a taxi rank, a depot) come from data: add a kind to
+   `gtamsRetailWhere`, or a small baked table, never coordinates inside the career code.
+
+Next steps for the system: career-specific HUD props (a passenger in the cab, a delivery box on
+the bike), ratings, multi-stop jobs, and career unlocks.
+
 ### 1.3 Live map
 
 ```
