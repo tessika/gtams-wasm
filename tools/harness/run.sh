@@ -8,7 +8,8 @@ mkdir -p "$OUT"
 L=$(grep -n '#include "gtams/query.inc"' "$ROOT/src/gtams.cpp" | cut -d: -f1)
 { head -n "$L" "$ROOT/src/gtams.cpp"; echo "#endif"; } > "$OUT/harness_prelude.inc"
 # gtamsRetailFronts, verbatim from kit.inc (from its signature to the closing brace before gtamsStreetLife).
-awk '/void gtamsRetailFronts\(/{p=1} /void gtamsStreetLife\(/{p=0} p' "$ROOT/src/gtams/kit.inc" > "$OUT/retail_fronts.inc"
+awk '/static vec2 gtamsFrontRight\(|void gtamsRetailFronts\(/{p=1} /void gtamsStreetLife\(/{p=0} p' "$ROOT/src/gtams/kit.inc" > "$OUT/retail_fronts.inc"
+awk '/static bool gtamsRetailOwnsWall\(/{p=1} /static int gtamsRetailFascia\(/{p=0} p' "$ROOT/src/gtams/kit.inc" > "$OUT/shops.inc"
 clang++ -std=c++17 -O2 -w -I"$ROOT/src" -I"$OUT" "$H/retail_audit.cpp" -o "$OUT/retail_audit" \
   -framework Cocoa -framework OpenGL -framework AudioToolbox -framework CoreText -framework CoreGraphics -framework CoreFoundation
 "$OUT/retail_audit"

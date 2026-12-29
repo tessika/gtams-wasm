@@ -795,3 +795,26 @@ where it was: its only free qualifying wall is on the wrong (odd) side of Damstr
 - 34 of 85 drawn anchors are emitted by two tiles (both pass the +-12 m window); identical geometry,
   pre-existing.
 
+
+## Mirrored storefronts (2026-12-29)
+
+**Symptom.** After the box-index fix, many newly visible shopfronts read backwards
+("JAAKOLFEORP" for PROEFLOKAAL), joinery included.
+
+**Root cause.** All storefront sites built the frame from the *edge direction*:
+`facade(o, -t, -inward)`, with `inward` flipped when the footprint is clockwise
+(`gtamsArea < 0`) but `t` not. On a clockwise footprint the frame came out left-handed, so the
+board mirrored. The v=59 fix ("joinery built inside-out") was checked on base-unit footprints, and
+those are almost all counter-clockwise (5 of 1485). About half the C-unit footprints are clockwise
+(C03 89/262, C04 243/400, C05 30/42, C08 29/57, C09 28/34, C10 18/29), and most of those walls
+were hidden by the box-index bug until now. Measured on `main`: 69 of 1803 drawn fronts mirrored.
+
+**Fix.** `Kit::gtamsFrontRight(inward)` derives the right vector from the street normal,
+`r = (-inward.y, inward.x)`, which is right-handed for any winding (`r x up == -inward`). It's used
+at every storefront site. Occupancy checks (`spotTaken`, `gtamsRetailOwnsWall`) keep their old
+key (`mid + t * w/2`), so every accept/reject decision is unchanged and only the drawn frame moves.
+Measured: 0 mirrored frames in 2299 fronts; pure-Nieuwmarkt zone 1414 -> 1414.
+
+**Rule.** Never build a `facade()` frame from an edge tangent. Take the street normal and call
+`gtamsFrontRight`. `tools/harness` stubs `facade()` and counts any frame where `r x up != n`
+(`mirrored frames` in `retail_audit` / `diff.sh`). It must stay 0.
