@@ -685,6 +685,8 @@ Frame tracing plus a tile-build audit (`window.__tileAudit`, published once a se
    in `src/gtams/query.inc`, built by `gtamsBuildIndex()` at boot): a query skips any entry whose
    box cannot hold an answer. Tile assemble dropped 25.2 ms -> ~9 ms, p99 frame 61 ms -> ~30 ms.
    Results are identical — the boxes only ever skip what provably cannot matter.
+   **Correction (2026-12-29):** that claim was false for every unit but the base until the
+   offset fix in the section below; see "Box index — the invisible-objects defect".
 2. **Blocking streams must stay underfoot-only.** Every teleport / resume / boot stream passes
    `blockR = 55` so only the ring under the player blocks; the rest arrives through the budgeted
    streamer (4.5 ms/frame, nearest first). Never call `W.stream(..., true)` with the default
@@ -711,3 +713,85 @@ Frame tracing plus a tile-build audit (`window.__tileAudit`, published once a se
 - Measure before and after with `window.__tileAudit` (assemble ms per tile, worst tile, avg verts).
   A healthy Amsterdam tile assembles in under ~12 ms; if a new pass pushes it past that, split the
   pass or thin the density instead of shipping it.
+
+## Box index — the invisible-objects defect (2026-12-29, branch `fix/station-front-invisible-fronts`)
+
+**Symptom.** Hotel Victoria, art'otel and dozens of other branded and generic shopfronts were
+missing near Centraal, on Damrak, Nieuwendijk, Kalverstraat and Dam, while Nieuwmarkt looked
+perfect. Others were drawn but *invisible*: their board sat on a party wall inside a block.
+
+**Root cause (engine).** `gtamsBuildIndex()` set the per-unit offsets `gi.mOff/wOff/brOff[u]`
+in a loop *before* any box was pushed, so all ten were 0. Every query on C01..C10 therefore
+box-tested entry *i* of that unit against the box of **base** entry *i* — an unrelated
+Nieuwmarkt building or street. Ways, buildings and bridges were skipped or kept at random
+outside the base unit. Base offsets were 0 by right, which is why Nieuwmarkt was the one area
+that always worked. The bug dates from the index's introduction (`9248f79`) and every unit
+hook after it copied the pattern. Later "fixes" that widened gates (`be16f8b`: shop street
+reach 11 -> 24 m, corridor give-up 14 -> 26 m) were working around it. A second slip in the same
+file: `gtamsCamOpen` mixed `&&` and `||`, so a clear C08..C10 scan overrode a wall elsewhere.
+
+**Fix.** Offsets are now taken inside the unit loop (`src/gtams/query.inc`). Measured with the
+native harness against `main`:
+
+- every box-indexed query in `query.inc` gives the same answer indexed and unindexed at all
+  454,338 points of a 1.5 m grid over the map (inside the way-box reach, see below);
+- **pure-Nieuwmarkt zone (no non-base data within 30 m, 208,302 points): 0 changed answers,
+  storefronts 1414 -> 1414.** The canals and the original slice are untouched;
+- branded fronts drawn 34 -> 85 of 120 live anchors; Victoria and art'otel now face Prins
+  Hendrikkade (verified they do not depend on Hasselaerssteeg: with that alley disqualified
+  the same walls win via the PHK roadway). Barbizon and The Exchange were already drawn;
+- the 155 generic fronts `main` drew that are now gone **all** faced into a neighbouring
+  building (hidden inside the block). Nothing visible was lost; 582 visible ones were added.
+
+Data, adapted to the engine (not the other way round): Dragon City, La Stego, Damstraat
+Rentabike and Nelson Schoenen were nudged 2.5–4 m onto a facade on their own street that is
+long enough for the joinery (`note` field in `retail_placements.json`). The Mexican was left
+where it was: its only free qualifying wall is on the wrong (odd) side of Damstraat.
+
+**Rules for builders (do not repeat this):**
+
+1. **A new unit goes into every index array at the same slot**, in `gtamsBuildIndex` (`ms`,
+   `mn`, `ws`, `wn`, `bs`, `bn`, waters) *and* in every `scan(..., gi.xOff[slot])` call. Never
+   hoist an offset assignment out of the loop that pushes the boxes.
+2. **The way-box pad (`GTAMS_WAY_PAD = 18 m` past the ribbon edge) is load-bearing.** A
+   "nearest way" question asked farther than that only sees ways whose box covers the point,
+   and the whole city's storefronts are tuned to exactly that. Raising a gate past it (a 24 m
+   street reach, a 26 m corridor give-up) does nothing beyond the box; raising the pad
+   re-shapes block fronts everywhere, Nieuwmarkt included (measured: +3 back-wall shops there).
+   Do not change it without running `tools/harness/diff.sh` and getting the user's OK.
+3. **Do not widen a global gate to fix one area.** If a front is missing, find out *which*
+   gate rejects it first (`anchor <id>` / `anchor --at x z`, below). Fix the data when the
+   data is wrong; fix the engine only with proof that the engine is wrong.
+4. **`tools/gtams_place.py` is not the engine.** It skips C06/C10, uses a 14 m give-up, has no
+   box index and passes `keep: true` rows through unchecked. Use it to write `retail.inc`,
+   never as proof that a front draws. The native harness compiles the engine's own code.
+5. **An anchor must sit in front of a street-facing wall**, not on a party wall between two
+   masses, and its winning edge must be >= 4.2 m. The engine takes the *nearest* edge that
+   passes the corridor gate and only then checks the span, so a short edge closer to the
+   anchor kills the whole front.
+6. **Watch `&&`/`||` chains** over per-unit scans: "all clear" is `&&`, "inside any" is `||`.
+
+**Tools (`tools/harness/`, native clang on macOS; WASM stays the ship build):**
+
+- `run.sh` — gates: `retail_audit` (lists undrawn status-0 anchors and overlapping boards; fails
+  if a must-draw anchor is missing) and `query_audit` (indexed == exact over the whole map).
+  Also builds `anchor` and `probe` into `$TMPDIR/gtams_harness/`.
+- `diff.sh [ref]` — rebuilds `ref` (default `main`) and the working tree, diffs every query
+  answer and replays the real per-tile storefront pass; **fails on any change inside the
+  pure-Nieuwmarkt zone**. Run it before every PR that touches `query.inc`, `kit.inc` or data.
+- `anchor <brand|id>` lists every candidate wall and the gate that rejects it;
+  `anchor --at x z` shows which wall a hypothetical anchor would win and what street it faces.
+- `probe x z` prints nearest street, corridor, inside/water at a point.
+
+**Still open (not this defect):**
+
+- Centraal Stationsplein shops (Burger King, AH to go x4, HEMA, Etos x2, Smullers x2, Bruna,
+  Rituals) never draw: `gtamsRetailFronts` does not scan `C06_MASSES` (the station). Whether
+  station shops should wear boards on the station facade is a user decision.
+- The Mexican, H&M Dam 4, P&C Dam 20, McDonald's Nieuwendijk 212, The Boots Nieuwendijk 172: no
+  qualifying >= 4.2 m facade on their own street within 6 m in the baked geometry.
+- Four overlapping branded pairs (two boards on one wall), all pre-existing: AH/Geldmaat
+  Nieuwmarkt, Bijenkorf/Bruna Dam 1, ICI Paris/KIKO, Eye Wish/KPN.
+- 34 of 85 drawn anchors are emitted by two tiles (both pass the +-12 m window); identical geometry,
+  pre-existing.
+

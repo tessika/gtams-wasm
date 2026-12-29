@@ -21,6 +21,12 @@ static float gtamsSegDist(float x, float z, vec2 a, vec2 b, float &t) {
 // hold an answer. The padding keeps every threshold used below exact (street names 14 m, corridor
 // reach 10 m, canal bank 8 m, camera radius 1.15 m): an entry is skipped only when no answer could
 // hide inside it, so results do not change, they just stop being re-proven thousands of times.
+// Way boxes reach GTAMS_WAY_PAD past each ribbon edge. Any "nearest way" question asked beyond
+// that (gtamsStreetCorridor gives up at 26 m, gtamsShops reads gtamsStreetDist out to 24 m) is
+// answered only by ways whose box covers the point, and the whole city's storefronts were tuned
+// against exactly that. Do not change the pad to chase a wider gate: it re-shapes every block
+// front on the map, Nieuwmarkt included (measured: tools/harness/diff.sh). See DEV.md "Box index".
+static const float GTAMS_WAY_PAD = 18.f;
 struct GtamsBBox {
   float x0, x1, z0, z1;
 };
@@ -58,26 +64,32 @@ static void gtamsBuildIndex() {
   const int wn[10] = {GTAMS_WAYS_N, C01_WAYS_N, C02_WAYS_N, C03_WAYS_N, C05_WAYS_N, 0, C04_WAYS_N, C08_WAYS_N, C09_WAYS_N, C10_WAYS_N};
   const GtamsBridge *bs[10] = {GTAMS_BRIDGES, C01_BRIDGES, C02_BRIDGES, C03_BRIDGES, nullptr, nullptr, C04_BRIDGES, C08_BRIDGES, C09_BRIDGES, C10_BRIDGES};
   const int bn[10] = {GTAMS_BRIDGES_N, C01_BRIDGES_N, C02_BRIDGES_N, C03_BRIDGES_N, 0, 0, C04_BRIDGES_N, C08_BRIDGES_N, C09_BRIDGES_N, C10_BRIDGES_N};
-  for (int u = 0; u < 10; u++) gi.mOff[u] = (int)gi.massIn.size();
-  for (int u = 0; u < 10; u++)
+  // Each unit's offset is the size of the table *before* that unit's entries go in. Setting all ten
+  // up front (as this used to) left every offset at 0, so C01..C10 were box-tested against the base
+  // unit's boxes at the same index: queries silently skipped real ways and masses everywhere outside
+  // the Nieuwmarkt (station-front hotels, half of Damrak/Kalverstraat lost their shopfronts).
+  for (int u = 0; u < 10; u++) {
+    gi.mOff[u] = (int)gi.massIn.size();
     for (int i = 0; i < mn[u]; i++) {
       gi.massIn.push_back(gtamsPolyBox(ms[u][i].p, ms[u][i].n, .02f));
       // The padded twin answers "is this point near the polygon" for the camera clearance and the
       // bike parking, both of which only ever ask within a few metres of a footprint.
       gi.mass.push_back(gtamsPolyBox(ms[u][i].p, ms[u][i].n, 5.f));
     }
-  for (int u = 0; u < 10; u++) gi.wOff[u] = (int)gi.way.size();
-  for (int u = 0; u < 10; u++)
+  }
+  for (int u = 0; u < 10; u++) {
+    gi.wOff[u] = (int)gi.way.size();
     for (int i = 0; i < wn[u]; i++) {
       const GtamsWay &w = ws[u][i];
-      // A way box has to cover every segment's offset centreline plus the reach of the widest
-      // question anyone asks of ways: corridor 10 m, street name 14 m, parked rows and racks a few
-      // metres. 18 m covers all of them; it only has to be an upper bound on what can matter.
-      float pad = 18.f + w.width * .5f + fabsf(w.offset);
+      // A way box has to cover every segment's offset centreline plus the reach of the questions
+      // asked of ways: corridor 10 m, street name 14 m, parked rows and racks a few metres.
+      // tools/harness/run.sh proves indexed == exact for every query inside this reach.
+      float pad = GTAMS_WAY_PAD + w.width * .5f + fabsf(w.offset);
       gi.way.push_back(gtamsPolyBox(w.p, w.n, pad));
     }
-  for (int u = 0; u < 10; u++) gi.brOff[u] = (int)gi.bridge.size();
+  }
   for (int u = 0; u < 10; u++) {
+    gi.brOff[u] = (int)gi.bridge.size();
     if (!bs[u]) continue;
     for (int i = 0; i < bn[u]; i++) {
       const GtamsBridge &b = bs[u][i];
@@ -594,9 +606,9 @@ static bool gtamsCamOpen(float x, float z, float rad = 1.15f) {
   return scan(GTAMS_MASSES, GTAMS_MASSES_N, gi.mOff[0]) && scan(C01_MASSES, C01_MASSES_N, gi.mOff[1]) &&
          scan(C02_MASSES, C02_MASSES_N, gi.mOff[2]) && scan(C03_MASSES, C03_MASSES_N, gi.mOff[3]) &&
          scan(C05_MASSES, C05_MASSES_N, gi.mOff[4]) && scan(C06_MASSES, C06_MASSES_N, gi.mOff[5]) &&
-         scan(C04_MASSES, C04_MASSES_N, gi.mOff[6]) ||
-         scan(C08_MASSES, C08_MASSES_N, gi.mOff[7]) ||
-         scan(C09_MASSES, C09_MASSES_N, gi.mOff[8]) ||
+         scan(C04_MASSES, C04_MASSES_N, gi.mOff[6]) &&
+         scan(C08_MASSES, C08_MASSES_N, gi.mOff[7]) &&
+         scan(C09_MASSES, C09_MASSES_N, gi.mOff[8]) &&
          scan(C10_MASSES, C10_MASSES_N, gi.mOff[9]);
 }
 // Stand a bike side-on to the nearest façade. Door gaps stay empty. Returns false when no wall is close enough.
