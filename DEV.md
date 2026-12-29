@@ -363,6 +363,10 @@ Conversion code (lat/lon ↔ x/z) with examples: `MAP_EXTEND.md` §2.
 
 ## 6. Task board
 
+> **Historical (statuses as of 2026-12-28).** The current, maintained list is **§1.7 Current
+> roadmap**. Everything below predates the 2026-12-29 session: C-01..C-10 are all hooked and
+> live, and the Stationsplein / Sint Nicolaasbrug bridges are fixed (§1.7 Done).
+
 Status values: `open`, `in progress`, `review`, `done`, `blocked`.
 
 The table below was last fully updated on 2026-12-28; rows for units added since then are at
