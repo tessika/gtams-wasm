@@ -45,6 +45,8 @@ For the browser, install [Emscripten](https://emscripten.org/) and run
 
 Development builds stay on WASM. Do not treat a native macOS binary as the GTAms target.
 
+Extending the city? Follow the rulebook in [`MAP_EXTEND.md`](MAP_EXTEND.md); the developer handbook is [`DEV.md`](DEV.md).
+
 ## Controls
 
 Press **G** to grab your skateboard, **W** to push and **Space** to ollie. Land a trick or wreck a car, then hit **Z** to watch the replay.
