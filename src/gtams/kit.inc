@@ -342,6 +342,12 @@
           if (walked < spacing) continue;
           walked = 0;
           vec2 c = (a + b) * .5f + nrm * w.offset;
+          if (fabsf(w.offset) < .01f) {
+            // A pedestrian street of its own (not a sidewalk ribbon): the rack goes to its edge,
+            // and only where the street is 8 m between the buildings, so the middle stays walkable.
+            if (w.width < 4.f || gtamsStreetCorridor(c.x, c.y) < 8.f) continue;
+            c = c + nrm * (((i + k) & 1 ? 1.f : -1.f) * (w.width * .5f - .6f));
+          }
           if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
           if (gtamsInWater(c.x, c.y) || gtamsOnBridge(c.x, c.y)) continue;
           if (gtamsOnSquare(c.x, c.y) && len(c) < 16.f) continue;
@@ -954,7 +960,9 @@
       const GtamsWay &w = u.ways[i];
       // Benches, planters and trees only on pedestrian ways wide enough to hold them: a steeg
       // (under 3.2 m, the engine's narrow-way line) stays clear (user: no trees in thin alleys).
-      if (w.kind != 2 || w.width < 3.2f || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
+      // They stand at the walkway's edge, never in its middle: the way must be 4 m wide so 3 m stays
+      // clear to walk, and the street 8 m between the buildings (user: small streets unobstructed).
+      if (w.kind != 2 || w.width < 4.f || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
       float walked = 0;
       for (int k = 0; k + 1 < w.n; k++) {
         vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
@@ -964,10 +972,13 @@
         walked += L;
         if (walked < 7.f) continue;
         walked = 0;
-        vec2 c = (a + b) * .5f + n * w.offset;
+        const vec2 mid = (a + b) * .5f + n * w.offset;
+        if (gtamsStreetCorridor(mid.x, mid.y) < 8.f) continue;
+        vec2 c = mid + n * (((i + k) & 1 ? 1.f : -1.f) * (w.width * .5f - .55f));
         if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
         if (gtamsInWater(c.x, c.y) || gtamsOnBridge(c.x, c.y) || gtamsInsideMass(c.x, c.y)) continue;
         if (!gtamsAside(&c.x, &c.y, .7f)) continue;
+        if (len(c - mid) < w.width * .5f - 1.2f) continue;  // pushed back into the middle: leave it out
         float yaw = atan2f(t.y, t.x);
         int roll = (i * 13 + k * 7) & 7;
         if (seats < 3 && roll == 2) {
