@@ -114,7 +114,14 @@ struct GtamsBusStop {
   float x, z; int kind; const char *name;
 };
 // kind: 0 = bus bay (post + sign), 1 = tram platform (shelter + boards)
+// GVB platforms on the Damrak spine, from the Overpass stop_position/platform pull
+// (data/gtams research, Dec 2026): tram 9/14 split at Dam, the Rokin platform serves
+// lines 2/12 south of the square, and Nieuwezijds Kolk feeds the northbound platform.
 static const GtamsBusStop GTAMS_BUSSTOPS[] = {
   {281.0f, -197.2f, 0, "Prins Hendrikkade"},
+  {-456.7f, -88.5f, 1, "Dam"},
+  {-338.5f, -237.0f, 1, "Dam"},
+  {-523.5f, 247.7f, 1, "Rokin"},
+  {-386.4f, -455.0f, 1, "Nieuwezijds Kolk"},
 };
-static const int GTAMS_BUSSTOPS_N = 1;
+static const int GTAMS_BUSSTOPS_N = 5;
