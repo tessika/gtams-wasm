@@ -60732,7 +60732,10 @@ struct Player {
       canalT = 0;
       return;
     }
-    if (climbable && in.hit[K_OLLIE]) gDash.hint("Swim to the wall and jump out", 1.8f);
+    if (climbable && in.hit[K_OLLIE]) {
+      if (rescueToStreet()) return;
+      gDash.hint("Swim to the wall and jump out", 1.8f);
+    }
 #else
     if ((in.hit[K_OLLIE] || (wl > .1f && fmodf(clock, .2f) < dt)) && climbOut(wl > .1f ? norm(w) : yawDir(hero.yaw))) return;
 #endif
@@ -60764,6 +60767,27 @@ struct Player {
     }
     if (!found) return false;
     toFoot(land, atan2f(land.z - hero.p.z, land.x - hero.p.x));
+    canalT = 0;
+    canalDeath = false;
+    snd.play(SX_PUSH, .35f, 0, .9f);
+    return true;
+  }
+  // Jumping beside any quay wall gets him out: the nearest walkable street (nav.inc), when the
+  // haul-out found no dry ledge to climb onto (high quays, boats, bridge piers in the way).
+  bool rescueToStreet() {
+    bool wall = false;
+    for (int i = 0; i < 12 && !wall; i++) {
+      const float a = i * TAU / 12;
+      const float x = hero.p.x + cosf(a) * 2.6f, z = hero.p.z + sinf(a) * 2.6f;
+      wall = !gtamsInWater(x, z);
+    }
+    if (!wall) return false;  // out in open water: swim to the side first
+    vec3 q;
+    if (!gtamsNavStop(GTAMS_NAV_FOOT, hero.p.x, hero.p.z, 40, q)) return false;
+    q.y = floorAt(q, 1.4f);
+    if (q.y < -.35f) return false;
+    W.stream(q, {0, 0, 0}, true, 30.f);
+    toFoot(q, atan2f(q.z - hero.p.z, q.x - hero.p.x));
     canalT = 0;
     canalDeath = false;
     snd.play(SX_PUSH, .35f, 0, .9f);
