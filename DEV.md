@@ -818,3 +818,48 @@ Measured: 0 mirrored frames in 2299 fronts; pure-Nieuwmarkt zone 1414 -> 1414.
 **Rule.** Never build a `facade()` frame from an edge tangent. Take the street normal and call
 `gtamsFrontRight`. `tools/harness` stubs `facade()` and counts any frame where `r x up != n`
 (`mirrored frames` in `retail_audit` / `diff.sh`). It must stay 0.
+
+## Hotels are buildings, not shopfronts (2026-12-29)
+
+**User report.** Hotel Victoria showed up as a shop-style board, with a generic shop next to it on
+the same building ("the full building is the hotel").
+
+**Change.**
+- The four station-front hotels (Victoria, Barbizon Palace, art'otel, The Exchange) now build the
+  engine's dedicated hotel entrance, `Kit::hotelDoor`. That's the NYC asset: a canopy with the
+  hotel's name, gold rails, two flagpoles, a red carpet and a vertical HOTEL blade sign, up to 9.5 m
+  wide. They're registered in `inns()` after the six NYC inns, starting at `GTAMS_INN0 = 6` (NYC
+  picks inns with a fixed `% 6`, so appending never re-deals them).
+- A hotel owns its frontage (`gtamsHotelOwnsWall`). Random block fronts stay off every wall of the
+  hotel's mass within 30 m of the entrance, and off walls of other masses that continue the facade
+  (facing the same way, within 3 m of its line). OSM splits the Barbizon into a row of houses.
+  Walls round the corner on a side street keep their shops.
+- Coffeeshop name override no longer applies to hotel anchors.
+- Measured: Victoria and art'otel have no generic fronts within 30 m. Pure-Nieuwmarkt zone is
+  unchanged except The Exchange (base mass GTAMS#10 on Damrak), whose board became the entrance
+  and whose neighbouring generic front was removed. That's allow-listed with reasons in
+  `tools/harness/fronts_diff.py`.
+
+**Rule.** A new hotel anchor gets an `inns()` entry in the same order as `HOTEL_NAMES` in
+`fascias()`. Check it with `retail_audit` (`hotel entrances` count).
+
+## Roadmap from the user (2026-12-29), in order, separate branch and commits per item
+
+1. **Stationsplein bridge.** Replace the fake, uncrossable deck west of Centraal with the real
+   flat bridge: OSM way 38572026 (`name=Stationsplein`, `bridge=yes`, centroid (-184.6, -664.3)),
+   plus the unnamed sibling decks 313316013, 1069648859, 1087004424, 1102692700, all in
+   x[-196,-168] z[-676,-648]. It carries Stationsplein over the water towards Damrak and the city.
+2. **More bikes**: more bike traffic and more parked bikes.
+3. **Lively tourist areas**: crowds, stalls, restaurants and terraces. Reuse the NYC assets that
+   fit (see ASSETS.md; there are more unlisted ones in `gtams.cpp`, e.g. `hotelDoor`, `lobby`,
+   `bladeSign`, `flagpole`, canopies, docks).
+4. **Weather**: changes more often, rains more often.
+5. **More real Amsterdam shop variety** on the streets.
+6. **Main hotels across the centre** at their real addresses, especially around Dam Square (use
+   the hotel entrance above).
+7. **Classic Dutch canal-house fronts** in the centre (gables, cornices, hoist beams). The outer
+   areas can stay modern. This probably needs new procedural assets.
+8. **Flagship buildings** (optional): Centraal, Dam Square / Royal Palace, Damrak / Rokin, Red
+   Light District, Bloemenmarkt.
+9. Follow-ups from the box-index work: station shops (C06), the five anchors with no qualifying
+   facade, three overlapping branded pairs.

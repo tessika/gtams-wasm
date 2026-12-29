@@ -630,7 +630,7 @@
       // Occupancy is keyed on the edge-direction end of the span (where the origin used to sit), so
       // every accept/reject decision stays exactly what it was; only the drawn frame changed.
       vec2 key = mid + t * (shopW * .5f);
-      if (spotTaken(key.x, key.y) || gtamsRetailOwnsWall(key.x, key.y)) return;  // wall already has a front
+      if (spotTaken(key.x, key.y) || gtamsRetailOwnsWall(key.x, key.y) || gtamsHotelOwnsWall(b, mid, inward)) return;  // wall already has a front
       MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
       int fascia = (b.seed + e) % std::min(fasN, 16);
       if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
@@ -707,7 +707,7 @@
         float shopW = std::min(w - .3f, 7.2f);
         // Right vector from the street normal (see gtamsFrontRight): winding-independent, never mirrored.
         vec2 r = gtamsFrontRight(inward), o = mid - r * (shopW * .5f), key = mid + t * (shopW * .5f);  // key: see place()
-        if (spotTaken(key.x, key.y) || gtamsRetailOwnsWall(key.x, key.y)) continue;  // wall already has a front
+        if (spotTaken(key.x, key.y) || gtamsRetailOwnsWall(key.x, key.y) || gtamsHotelOwnsWall(b, mid, inward)) continue;  // wall already has a front
         MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
         int fascia = (b.seed + e) % std::min(fasN, 16);
         if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
@@ -756,7 +756,7 @@
   static vec2 gtamsFrontRight(vec2 inward) { return {-inward.y, inward.x}; }
   // The wall a branded anchor snaps to: the nearest building edge within 34 m whose kerb point is
   // open street with at least 6.2 m of corridor. span is that edge's length; the caller decides
-  // whether it is long enough. Anything that must agree with the draw pass calls this.
+  // whether it is long enough. Shared by the draw pass and the hotel wall table so they agree.
   static bool gtamsRetailSnap(const GtamsRetail &s, const GtamsMass *&mass, vec2 &hit, vec2 &inward, float &span) {
     float best = 34.f;  // how far from the placed point a building face may be
     mass = nullptr;
@@ -800,6 +800,42 @@
     for (int m = 0; m < C10_MASSES_N; m++) consider(C10_MASSES[m]);
     return mass != nullptr;
   }
+  static bool gtamsIsHotelFascia(int fascia) { return gtamsFasciaHotel >= 0 && fascia >= gtamsFasciaHotel; }
+  // A hotel is the building, not a shop in it: it takes its whole frontage, so the random block
+  // fronts stay off every wall of the hotel's mass within this reach of its entrance.
+  static constexpr float GTAMS_HOTEL_FRONTAGE = 30.f;
+  struct GtamsHotelWall {
+    const GtamsMass *mass;
+    vec2 at, inward;
+  };
+  static const std::vector<GtamsHotelWall> &gtamsHotelWalls() {
+    static const std::vector<GtamsHotelWall> v = [] {
+      std::vector<GtamsHotelWall> out;
+      for (int i = 0; i < GTAMS_RETAIL_N; i++) {
+        const GtamsRetail &s = GTAMS_RETAIL[i];
+        if (s.status != 0 || !gtamsIsHotelFascia(gtamsRetailFascia(s.brand))) continue;
+        const GtamsMass *m = nullptr;
+        vec2 hit{}, inward{};
+        float span = 0;
+        if (gtamsRetailSnap(s, m, hit, inward, span) && span >= 4.2f) out.push_back({m, hit, inward});
+      }
+      return out;
+    }();
+    return v;
+  }
+  // OSM often splits one hotel into several building parts (the Barbizon is a row of canal
+  // houses), so a wall belongs to the hotel when it is on the hotel's own mass, or when it continues
+  // the hotel's facade: facing the same way and in line with it. Corner walls on a side street stay.
+  static bool gtamsHotelOwnsWall(const GtamsMass &b, vec2 p, vec2 inward) {
+    for (auto &h : gtamsHotelWalls()) {
+      if (len(p - h.at) >= GTAMS_HOTEL_FRONTAGE) continue;
+      if (h.mass == &b) return true;
+      const bool sameFacing = dot(inward, h.inward) > .9f;
+      const bool inLine = fabsf(dot(p - h.at, h.inward)) < 3.f;  // within 3 m of the hotel's facade line
+      if (sameFacing && inLine) return true;
+    }
+    return false;
+  }
   void gtamsRetailFronts(float x0, float x1, float z0, float z1) {
     for (int i = 0; i < GTAMS_RETAIL_N; i++) {
       const GtamsRetail &s = GTAMS_RETAIL[i];
@@ -819,7 +855,8 @@
       if (s.x < x0 - 12 || s.x >= x1 + 12 || s.z < z0 - 12 || s.z >= z1 + 12) continue;
       int fascia = gtamsRetailFascia(s.brand);
       if (fascia < 0) continue;
-      int cf = gtamsCoffeeFasciaAt(s.x, s.z);  // the real coffeeshop keeps its own name on this wall
+      const bool hotel = gtamsIsHotelFascia(fascia);
+      int cf = hotel ? -1 : gtamsCoffeeFasciaAt(s.x, s.z);  // the real coffeeshop keeps its own name on this wall
       if (cf >= 0) fascia = cf;
       const GtamsMass *mass = nullptr;
       vec2 hit{}, inward{};
@@ -830,12 +867,31 @@
         else if (span < 4.2f) gRetailTally[3]++;  // the nearest qualifying edge is too short for a front
       }
       if (!found || span < 4.2f) continue;
-      float shopW = std::min(span - .3f, 6.6f);
+      // A hotel gets the full entrance (canopy with its name, rails, flags, carpet, blade sign),
+      // not a shopfront; it is wider, up to the 9.5 m lobby the city blocks give a hotel.
+      float shopW = std::min(span - .3f, hotel ? 9.5f : 6.6f);
       vec2 r = gtamsFrontRight(inward), o = hit - r * (shopW * .5f);
       if (o.x < x0 - 4 || o.x >= x1 + 4 || o.y < z0 - 4 || o.y >= z1 + 4) continue;
       if (gRetailTally) gRetailTally[4]++;
       MB mesh = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
-      shopLite(mesh, 0, shopW, 12.f, fascia, 0xc8b8a0, 9100 + i);
+      if (hotel) {
+        Lot l;
+        l.wall = 0xb89a7a;
+        l.trim = 0xe4d8c2;
+        l.style = 0;
+        l.mat = M_FACADE;
+        l.G = 4.3f;
+        l.F = 3.3f;
+        l.H = std::max(mass->h, 12.f);
+        l.seed = 9100 + i;
+        l.floors = std::max(1, (int)((l.H - l.G) / l.F));
+        l.use = US_HOTEL;
+        l.corner = false;
+        l.main = true;
+        hotelDoor(mesh, 0, shopW, l, GTAMS_INN0 + (fascia - gtamsFasciaHotel));
+      } else {
+        shopLite(mesh, 0, shopW, 12.f, fascia, 0xc8b8a0, 9100 + i);
+      }
     }
   }
   void gtamsStreetLife(float x0, float x1, float z0, float z1) {

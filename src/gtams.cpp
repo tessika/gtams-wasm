@@ -12004,9 +12004,18 @@ struct Kit {
   static const std::vector<Inn> &inns() {
     static const std::vector<Inn> s = {{"HOTEL WINTHROP", 0x14301f, 0xe8d8a0, 5},   {"THE BELCOURT", 0x4a1020, 0xf0dcb0, 5},
                                        {"HOTEL EDGEMONT", 0x101a3a, 0xff6a5a, 2},   {"MIDTOWN PLAZA INN", 0x1f5fae, 0xffffff, 1},
-                                       {"THE COLLINS ARMS", 0x26262c, 0xf0d070, 5}, {"HOTEL ST. CLAIR", 0x8a1a1a, 0xffffff, 3}};
+                                       {"THE COLLINS ARMS", 0x26262c, 0xf0d070, 5}, {"HOTEL ST. CLAIR", 0x8a1a1a, 0xffffff, 3},
+#if GTAMS
+                                       // Amsterdam's station-front hotels, after the six NYC inns (those are
+                                       // dealt with a fixed % 6, so appending never re-deals them). Same order
+                                       // as HOTEL_NAMES in fascias(): index = GTAMS_INN0 + (fascia - gtamsFasciaHotel).
+                                       {"HOTEL VICTORIA", 0x14305c, 0xe8c870, 5},   {"BARBIZON PALACE", 0x1c2a22, 0xe8c870, 5},
+                                       {"ART'OTEL", 0x141414, 0xf2f2f2, 1},        {"HOTEL THE EXCHANGE", 0x2a2630, 0xf0e0c0, 5}
+#endif
+    };
     return s;
   }
+  static constexpr int GTAMS_INN0 = 6;
   static const char *face(int k) {
     const char *f[] = {F_COND, F_FUTURA, F_IMPACT, F_ROCK, F_BRUSH, F_COPPER};
     return f[k];
@@ -12240,9 +12249,12 @@ struct Kit {
       if (q != std::string::npos) t = t.substr(0, q);
       tHouse.push_back(upright(t.c_str(), s.hot == 0xffe04a ? 0x8a1420 : 0x141c3a, 0xffe9a8, 2, 76, 400));
     }
-    for (auto &s : inns())
-      tInnUp.push_back(
-          upright(strstr(s.name, "HOTEL") || strstr(s.name, "INN") ? "HOTEL" : strrchr(s.name, ' ') + 1, s.bg, s.fg, s.font == 5 ? 2 : s.font, 76, 400));
+    for (size_t i = 0; i < inns().size(); i++) {
+      const Inn &s = inns()[i];
+      // Blade sign: HOTEL for every Amsterdam hotel (ART'OTEL has no space to split on), the NYC rule otherwise.
+      const char *up = i >= (size_t)GTAMS_INN0 || strstr(s.name, "HOTEL") || strstr(s.name, "INN") ? "HOTEL" : strrchr(s.name, ' ') + 1;
+      tInnUp.push_back(upright(up, s.bg, s.fg, s.font == 5 ? 2 : s.font, 76, 400));
+    }
 #if GTAMS
     tPark = upright("P", 0x1a4fa0, 0xffffff, 0, 100, 400);
 #else
