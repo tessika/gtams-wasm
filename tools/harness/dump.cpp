@@ -1,22 +1,8 @@
 // Dumps the answers of the box-indexed queries on a 1.5 m grid (index live, as the game runs) and
 // the retail front each anchor draws, so two source trees can be diffed: tools/harness/diff.sh.
 #include "harness_prelude.inc"
-static int gRetailTally[6];
-static int gDrawn[512];
-static float gHit[512][2];
-struct Kit {
-  static float gtamsArea(const vec2 *p, int n) {
-    float a = 0;
-    for (int i = 0; i < n; i++) a += p[i].x * p[(i + 1) % n].y - p[(i + 1) % n].x * p[i].y;
-    return a * .5f;
-  }
-  int gtamsRetailFascia(const char *) { return 0; }
-  int gtamsCoffeeFasciaAt(float, float) { return -1; }
-  vec3 lastO;
-  MB facade(vec3 o, vec3, vec3) { lastO = o; return MB(nullptr); }
-  void shopLite(MB &, int, float, float, int, unsigned, int seed) { gDrawn[seed - 9100]++; gHit[seed - 9100][0] = lastO.x; gHit[seed - 9100][1] = lastO.z; }
-#include "retail_fronts.inc"
-};
+#include <vector>
+#include "kit_stub.h"
 int main(int argc, char **argv) {
   gtamsBuildIndex();
   FILE *f = fopen(argv[1], "wb");
@@ -49,6 +35,9 @@ int main(int argc, char **argv) {
   fclose(f);
   Kit k;
   k.gtamsRetailFronts(MAP_X0, MAP_X1, MAP_Z0, MAP_Z1);
+  static int gDrawn[512];
+  static float gHit[512][2];
+  for (auto &f : gFronts) { gDrawn[f.seed - 9100]++; gHit[f.seed - 9100][0] = f.o.x; gHit[f.seed - 9100][1] = f.o.z; }
   for (int i = 0; i < GTAMS_RETAIL_N; i++)
     printf("%d|%s|%.1f|%.1f|%d|%.2f|%.2f\n", i, GTAMS_RETAIL[i].brand, GTAMS_RETAIL[i].x, GTAMS_RETAIL[i].z, gDrawn[i], gHit[i][0], gHit[i][1]);
 }

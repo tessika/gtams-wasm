@@ -624,17 +624,20 @@
       if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) return;
       float shopW = std::min(w - .3f, 7.2f);
       // The joinery is built facing local +z, so the facade normal must point at the street and the
-      // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
-      // block, so flip the tangent and the normal together and take the far end as the origin.
-      vec2 o = mid + t * (shopW * .5f);
-      if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) return;  // sanity: wall already has a front
-      MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
+      // frame must stay right-handed (r x up = n) or the lettering mirrors. The right vector comes
+      // from the street normal, never from the edge direction: footprints are wound either way.
+      vec2 r = gtamsFrontRight(inward), o = mid - r * (shopW * .5f);
+      // Occupancy is keyed on the edge-direction end of the span (where the origin used to sit), so
+      // every accept/reject decision stays exactly what it was; only the drawn frame changed.
+      vec2 key = mid + t * (shopW * .5f);
+      if (spotTaken(key.x, key.y) || gtamsRetailOwnsWall(key.x, key.y)) return;  // wall already has a front
+      MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
       int fascia = (b.seed + e) % std::min(fasN, 16);
       if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
       int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
       if (cf >= 0) fascia = cf;
       shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
-      taken.push_back({o.x, o.y});
+      taken.push_back({key.x, key.y});
       placed++;
     };
     // Budget per tile: the dense corridor fills every viable front, a normal tile keeps its ten.
@@ -702,18 +705,16 @@
         if (gtamsStreetDist(out.x, out.y) > 11.f) continue;
         if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) continue;
         float shopW = std::min(w - .3f, 7.2f);
-        // The joinery is built facing local +z, so the facade normal must point at the street and the
-        // frame must stay right-handed (r x up = n) or the lettering mirrors. inward points into the
-        // block, so flip the tangent and the normal together and take the far end as the origin.
-        vec2 o = mid + t * (shopW * .5f);
-        if (spotTaken(o.x, o.y) || gtamsRetailOwnsWall(o.x, o.y)) continue;  // sanity: wall already has a front
-        MB m = facade({o.x, 0, o.y}, {-t.x, 0, -t.y}, {-inward.x, 0, -inward.y});
+        // Right vector from the street normal (see gtamsFrontRight): winding-independent, never mirrored.
+        vec2 r = gtamsFrontRight(inward), o = mid - r * (shopW * .5f), key = mid + t * (shopW * .5f);  // key: see place()
+        if (spotTaken(key.x, key.y) || gtamsRetailOwnsWall(key.x, key.y)) continue;  // wall already has a front
+        MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
         int fascia = (b.seed + e) % std::min(fasN, 16);
         if (fasN > 16 && ((b.seed + e) % 6) == 0) fascia = 16 + (b.seed + e) % (fasN - 16);
         int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
         if (cf >= 0) fascia = cf;
         shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
-        taken.push_back({o.x, o.y});
+        taken.push_back({key.x, key.y});
         placed++;
       }
     }
@@ -748,8 +749,18 @@
       return named("SOUVENIRS");
     return -1;
   }
-  void gtamsRetailFronts(float x0, float x1, float z0, float z1) {
-    auto consider = [&](const GtamsMass &b, const GtamsRetail &s, float &best, int &edge, vec2 &hit, vec2 &along, vec2 &inward, float &span) {
+  // Storefront frame from the street normal alone. facade(o, r, n) needs r x up = n with n the
+  // street-ward normal (-inward); r = (-inward.y, inward.x) satisfies that for any footprint
+  // winding. Deriving r from the edge direction instead (as this used to) mirrored every board on
+  // a clockwise footprint: about half of C03/C04/C05/C08/C09/C10 (DEV.md "Mirrored storefronts").
+  static vec2 gtamsFrontRight(vec2 inward) { return {-inward.y, inward.x}; }
+  // The wall a branded anchor snaps to: the nearest building edge within 34 m whose kerb point is
+  // open street with at least 6.2 m of corridor. span is that edge's length; the caller decides
+  // whether it is long enough. Anything that must agree with the draw pass calls this.
+  static bool gtamsRetailSnap(const GtamsRetail &s, const GtamsMass *&mass, vec2 &hit, vec2 &inward, float &span) {
+    float best = 34.f;  // how far from the placed point a building face may be
+    mass = nullptr;
+    auto consider = [&](const GtamsMass &b) {
       // Reach to a building face. A block centre can be far from any wall it has, so this is the
       // block's half extent plus the search radius, not the centre distance alone.
       float reach = 0.f;
@@ -772,13 +783,24 @@
         float cor = std::min(gtamsStreetCorridor(mid.x, mid.y), gtamsStreetCorridor(out.x, out.y));
         if (cor < 6.2f) continue;
         best = dist;
-        edge = e;
+        mass = &b;
         hit = mid;
-        along = tangent;
         inward = inn;
         span = w;
       }
     };
+    for (int m = 0; m < GTAMS_MASSES_N; m++) consider(GTAMS_MASSES[m]);
+    for (int m = 0; m < C01_MASSES_N; m++) consider(C01_MASSES[m]);
+    for (int m = 0; m < C02_MASSES_N; m++) consider(C02_MASSES[m]);
+    for (int m = 0; m < C03_MASSES_N; m++) consider(C03_MASSES[m]);
+    for (int m = 0; m < C05_MASSES_N; m++) consider(C05_MASSES[m]);
+    for (int m = 0; m < C04_MASSES_N; m++) consider(C04_MASSES[m]);
+    for (int m = 0; m < C08_MASSES_N; m++) consider(C08_MASSES[m]);
+    for (int m = 0; m < C09_MASSES_N; m++) consider(C09_MASSES[m]);
+    for (int m = 0; m < C10_MASSES_N; m++) consider(C10_MASSES[m]);
+    return mass != nullptr;
+  }
+  void gtamsRetailFronts(float x0, float x1, float z0, float z1) {
     for (int i = 0; i < GTAMS_RETAIL_N; i++) {
       const GtamsRetail &s = GTAMS_RETAIL[i];
       if (s.status != 0) continue;
@@ -799,31 +821,20 @@
       if (fascia < 0) continue;
       int cf = gtamsCoffeeFasciaAt(s.x, s.z);  // the real coffeeshop keeps its own name on this wall
       if (cf >= 0) fascia = cf;
-      float best = 34.f;  // how far from the placed point a building face may be
-      int edge = -1;
-      vec2 hit{}, along{}, inward{};
+      const GtamsMass *mass = nullptr;
+      vec2 hit{}, inward{};
       float span = 0;
-      for (int m = 0; m < GTAMS_MASSES_N; m++) consider(GTAMS_MASSES[m], s, best, edge, hit, along, inward, span);
-      for (int m = 0; m < C01_MASSES_N; m++) consider(C01_MASSES[m], s, best, edge, hit, along, inward, span);
-      for (int m = 0; m < C02_MASSES_N; m++) consider(C02_MASSES[m], s, best, edge, hit, along, inward, span);
-      for (int m = 0; m < C03_MASSES_N; m++) consider(C03_MASSES[m], s, best, edge, hit, along, inward, span);
-      for (int m = 0; m < C05_MASSES_N; m++) consider(C05_MASSES[m], s, best, edge, hit, along, inward, span);
-      for (int m = 0; m < C04_MASSES_N; m++) consider(C04_MASSES[m], s, best, edge, hit, along, inward, span);
-      for (int m = 0; m < C08_MASSES_N; m++) consider(C08_MASSES[m], s, best, edge, hit, along, inward, span);
-      for (int m = 0; m < C09_MASSES_N; m++) consider(C09_MASSES[m], s, best, edge, hit, along, inward, span);
-      for (int m = 0; m < C10_MASSES_N; m++) consider(C10_MASSES[m], s, best, edge, hit, along, inward, span);
+      bool found = gtamsRetailSnap(s, mass, hit, inward, span);
       if (gRetailTally) {
-        if (edge < 0) gRetailTally[2]++;        // no building edge inside 18 m
-        else if (span < 4.2f) gRetailTally[3]++;  // every edge too short for a front
+        if (!found) gRetailTally[2]++;            // no building edge inside 34 m
+        else if (span < 4.2f) gRetailTally[3]++;  // the nearest qualifying edge is too short for a front
       }
-      if (edge < 0 || span < 4.2f) continue;
+      if (!found || span < 4.2f) continue;
       float shopW = std::min(span - .3f, 6.6f);
-      // Same as the block shops above: the joinery faces local +z, so the normal must face the street
-      // and the frame stays right-handed. inward points into the block, so flip tangent and normal.
-      vec2 o = hit + along * (shopW * .5f);
+      vec2 r = gtamsFrontRight(inward), o = hit - r * (shopW * .5f);
       if (o.x < x0 - 4 || o.x >= x1 + 4 || o.y < z0 - 4 || o.y >= z1 + 4) continue;
       if (gRetailTally) gRetailTally[4]++;
-      MB mesh = facade({o.x, 0, o.y}, {-along.x, 0, -along.y}, {-inward.x, 0, -inward.y});
+      MB mesh = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
       shopLite(mesh, 0, shopW, 12.f, fascia, 0xc8b8a0, 9100 + i);
     }
   }

@@ -20,8 +20,17 @@ for name, ks in (("removed", lost), ("added", gain)):
     pz = [k for k in ks if pure(k[2], k[3])]
     print(f"{name:8s} {len(ks):5d} fronts ({sum(k[0]=='S' for k in ks)} block, {sum(k[0]=='R' for k in ks)} branded); in pure-Nieuwmarkt zone: {len(pz)}")
     for k in pz[:20]: print("   ", k)
+mir = [l.split() for l in open(os.path.join(ref, "fronts.txt")) if len(l.split()) > 6 and l.split()[6] == "1"]
+mz = [m for m in mir if pure(float(m[2]), float(m[3]))]
+print(f"mirrored on {os.path.basename(ref)}: {len(mir)}, in pure-Nieuwmarkt zone: {len(mz)} {[(m[0], m[1], m[2], m[3]) for m in mz]}")
 print(f"pure-Nieuwmarkt fronts: main {sum(pure(k[2],k[3]) for k in a)}  branch {sum(pure(k[2],k[3]) for k in b)}")
-bad = sum(pure(k[2], k[3]) for k in lost + gain)
+# Intended, user-requested changes inside the zone (each line says why). Anything else fails.
+ALLOW = {
+    ("R", 9224): "Hotel The Exchange (Damrak 50, base mass GTAMS#10): shop board replaced by the hotel entrance",
+    ("H", 9224): "Hotel The Exchange: dedicated hotel entrance (hotelDoor)",
+    ("S", 1244): "generic shop on The Exchange's building: a hotel owns its frontage",
+}
+bad = sum(pure(k[2], k[3]) and (k[0], k[1]) not in ALLOW for k in lost + gain)
 if bad: print(f"FAIL: {bad} storefronts changed inside the pure-Nieuwmarkt zone")
 sys.exit(1 if bad else 0)
 
