@@ -34,26 +34,24 @@ struct GtamsCareer {
   unsigned color;             // drop beacon / blip colour
   int ride;                   // the vehicle the career provides in front of the player (-1: none)
   unsigned rideCol;           // its paint
+  int outfit;                 // what the player wears on the job (gHeroOutfit: 0 own clothes, 1 driver's suit, 2 courier hi-vis + cube bag)
 };
 
 // ---- shared place helpers ----
-// A point on dry pavement near a carriageway, dmin..dmax from `around`, at least `avoidR` from
-// `avoid`. The roadie's pickup rule, now shared.
-static bool gtamsCareerStreetPoint(Rng &r, vec3 around, float dmin, float dmax, vec3 avoid, float avoidR, vec3 &out) {
+// A stop dmin..dmax from `around`, at least `avoidR` from `avoid`, snapped onto the reachable
+// navigation graph (nav.inc) for `mode`: a taxi's stops on a street a car can reach from the
+// rest of the city, a courier's or roadie's anywhere reachable on foot. Never on water, never on
+// a bridge deck, never inside a building.
+static bool gtamsCareerStreetPoint(Rng &r, vec3 around, float dmin, float dmax, vec3 avoid, float avoidR, vec3 &out,
+                                   int mode = GTAMS_NAV_FOOT) {
   for (int tries = 0; tries < 24; tries++) {
     float a = r.r(0, TAU), d = r.r(dmin, dmax);
     vec2 c{around.x + cosf(a) * d, around.z + sinf(a) * d};
     if (c.x < MAP_X0 + 20 || c.x > MAP_X1 - 20 || c.y < MAP_Z0 + 20 || c.y > MAP_Z1 - 20) continue;
     if (gtamsInWater(c.x, c.y) || gtamsInsideMass(c.x, c.y)) continue;
-    float street = gtamsStreetDist(c.x, c.y);
-    if (street > 24) continue;  // a street-side point, not the middle of a park
-    vec3 p{c.x, 1.f, c.y};
-    p = Player::dryNear(p);
+    vec3 p;
+    if (!gtamsNavStop(mode, c.x, c.y, 30, p)) continue;  // y = 1: a probe height for onLand, so the beacon stands on the pavement
     if (len2(flat(p - avoid)) < avoidR * avoidR) continue;
-    // y is a probe height for onLand ("the highest ground to stand on"), like every story stop:
-    // dryNear returns terrain level, which sits under the pavement and street ribbons, and the
-    // beacon resolved to the ground beneath them, buried (seen on the map, not in the world).
-    p.y = 1.f;
     out = p;
     return true;
   }
@@ -134,9 +132,8 @@ static bool gtamsRoadiePlan(GtamsCareerState &S, GtamsCareerJob &q) {
 static const char *gtamsTaxiNeeds() { return hero.mode == PM_CAR && hero.veh >= 0 ? nullptr : "Get a car: fares do not walk."; }
 static bool gtamsTaxiPlan(GtamsCareerState &S, GtamsCareerJob &q) {
   const float rep = sat(S.rep / 100);
-  if (!gtamsCareerStreetPoint(S.r, hero.p, 60, 260, hero.p, 30, q.pickup)) return false;
-  vec2 hail = gtamsSnapToStreet(q.pickup.x, q.pickup.z);  // the fare waits at the kerb, where a car can stop
-  q.pickup = {hail.x, 1.f, hail.y};
+  // The fare waits on a street a car can reach (the car graph's connected streets).
+  if (!gtamsCareerStreetPoint(S.r, hero.p, 60, 260, hero.p, 30, q.pickup, GTAMS_NAV_CAR)) return false;
   // Destinations: hotels and branded places 250..1100 m away; a hotel when one is in range.
   std::vector<const GtamsRetail *> hotels = gtamsRetailWhere(gtamsIsHotelBrand), any = gtamsRetailWhere([](const char *) { return true; });
   std::vector<const GtamsRetail *> pool;
@@ -147,10 +144,15 @@ static bool gtamsTaxiPlan(GtamsCareerState &S, GtamsCareerJob &q) {
     }
     if (!pool.empty() && S.r.chance(.4f)) break;  // often a hotel, not always
   }
-  if (pool.empty()) return false;
-  const GtamsRetail *s = pool[S.r.i((int)pool.size())];
-  vec2 kerb = gtamsSnapToStreet(s->x, s->z);  // a cab stops at the kerb, not the door
-  q.drop = onLand({kerb.x, 1.f, kerb.y});
+  // A cab stops in the street outside, not at the door: the destination must have a car-reachable
+  // street within 45 m, or it is not offered.
+  const GtamsRetail *s = nullptr;
+  for (int tries = 0; tries < 16 && !pool.empty() && !s; tries++) {
+    const int k = S.r.i((int)pool.size());
+    if (gtamsNavStop(GTAMS_NAV_CAR, pool[k]->x, pool[k]->z, 45, q.drop)) s = pool[k];
+    else pool.erase(pool.begin() + k);
+  }
+  if (!s) return false;
   q.last = s;
   float dist = len(flat(q.drop - q.pickup));
   q.pay = (long)((18 + dist * .32f) * (.7f + .3f * rep));
@@ -173,8 +175,15 @@ static bool gtamsCourierPlan(GtamsCareerState &S, GtamsCareerJob &q) {
     float d = len(vec2{s->x - hero.p.x, s->z - hero.p.z});
     if (d < 700 && s != q.last) pool.push_back(s);
   }
-  if (pool.empty()) return false;
-  const GtamsRetail *s = pool[S.r.i((int)pool.size())];
+  // The counter must open onto something reachable on foot.
+  const GtamsRetail *s = nullptr;
+  vec3 path;
+  for (int tries = 0; tries < 16 && !pool.empty() && !s; tries++) {
+    const int k = S.r.i((int)pool.size());
+    if (gtamsNavStop(GTAMS_NAV_FOOT, pool[k]->x, pool[k]->z, 25, path)) s = pool[k];
+    else pool.erase(pool.begin() + k);
+  }
+  if (!s) return false;
   q.pickup = gtamsCareerDoor(s->x, s->z);
   if (!gtamsCareerStreetPoint(S.r, q.pickup, 140, 600, q.pickup, 100, q.drop)) return false;  // the customer's doorstep
   q.last = s;
@@ -197,15 +206,15 @@ static const GtamsCareer GTAMS_CAREERS[] = {
      nullptr, "COLLECT", "GOODS", "Packs in the bag. Move.", "DELIVERED",
      {"Smooth. The shop sends its thanks — and the next one is already ringing.", "Good run. Keep it up and the good drops stay yours."},
      "The shop bought elsewhere. Try not to make a habit of it.", "Word is you got away. The shops notice.", 25, 8,
-     "The packs went with you. The shops remember.", 0, 0x7af08a, -1, 0},
+     "The packs went with you. The shops remember.", 0, 0x7af08a, -1, 0, 0},
     {"taxi", "TAXI DRIVER", "Dot's dispatch: pick up fares across the centre, drive them where they ask. Smooth rides tip.", C_DOT, C_FARE, false,
      gtamsTaxiPlan, gtamsTaxiNeeds, "PICKUP", "FARE", "Evening. And easy on the corners, please.", "FARE PAID",
      {"Good ride. Dispatch has another one coming.", "Fare's happy. Stay on the line."}, "The fare took a tram. Faster next time.", nullptr, 15, 8,
-     "Your fare ran off.", .12f, 0xf5c518, VK_CAB, 0xeee8da},
+     "Your fare ran off.", .12f, 0xf5c518, VK_CAB, 0xeee8da, 1},
     {"courier", "FIETSFOOD COURIER", "Bea's FietsFood: collect orders at the food counters, get them to the door while they are hot.", C_BEA,
      C_BEA, false, gtamsCourierPlan, gtamsCourierNeeds, "COLLECT", "ORDER", "Bag's closed. Go go go.", "DELIVERED",
      {"Five stars. Next order's in.", "Customer says thanks. Keep pedalling."}, "Order went cold. They cancelled.", nullptr, 10, 6,
-     "The order is lost.", .08f, 0xff7a3a, VK_SCOOTER, 0xff7a3a},
+     "The order is lost.", .08f, 0xff7a3a, VK_SCOOTER, 0xff7a3a, 2},
 };
 static const int GTAMS_CAREER_N = (int)(sizeof GTAMS_CAREERS / sizeof GTAMS_CAREERS[0]);
 static_assert(GTAMS_CAREER_N <= Missions::CAREER_SLOTS, "grow Missions::CAREER_SLOTS");

@@ -23,3 +23,9 @@ echo "dead-end scan: $("$OUT/deadend" | tail -1)   seal scan: $("$OUT/seal" | ta
 clang++ -std=c++17 -O2 -w -I"$ROOT/src" -I"$OUT" "$H/query_audit.cpp" -o "$OUT/query_audit" \
   -framework Cocoa -framework OpenGL -framework AudioToolbox -framework CoreText -framework CoreGraphics -framework CoreFoundation
 "$OUT/query_audit"
+# GPS / career-stop navigation graph (nav.inc): the prelude runs to the traffic RoadMap global.
+L=$(grep -n '^static RoadMap gMap;' "$ROOT/src/gtams.cpp" | cut -d: -f1)
+head -n "$L" "$ROOT/src/gtams.cpp" > "$OUT/nav_prelude.inc"
+clang++ -std=c++17 -O2 -w -I"$ROOT/src" -I"$OUT" "$H/nav.cpp" -o "$OUT/nav" \
+  -framework Cocoa -framework OpenGL -framework AudioToolbox -framework CoreText -framework CoreGraphics -framework CoreFoundation
+"$OUT/nav"

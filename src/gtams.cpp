@@ -4993,6 +4993,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/dam_data.inc"  // C-07a: the Dam Square ring, hand-authored because GTAMS_SQUARE is Nieuwmarkt
 #include "gtams/beurs_data.inc"  // Beursplein outline and furniture, baked from OSM (tools/bake_gtams_beursplein.py)
 #include "gtams/query.inc"
+#include "gtams/nav.inc"  // the GPS and career-stop graph: every street joined where it meets another
 static inline bool inRiver(float x, float z = 0) { return gtamsInWater(x, z); }
 #else
 static inline bool inRiver(float x, float z = 0) { return (x < SHORE_W && x > NJ_SHORE) || (x > SHORE_E && !inTahlia(x, z)); }
@@ -77256,6 +77257,12 @@ struct Chart {
     if (!job.valid() && (len(to - wayTo) > 4 || wayT > 1.6f || (off > 30 && wayT > .5f))) {
       wayT = 0;
       wayAsk = to;
+#if GTAMS
+      // Amsterdam: the GPS walks the navigation graph (nav.inc), where every street is joined to
+      // the ones it meets. A car follows the streets a car fits down; on foot or two wheels, every path.
+      const int navMode = hero.mode == PM_CAR ? GTAMS_NAV_CAR : GTAMS_NAV_FOOT;
+      auto solve = [from, to, navMode] { return gtamsNavRoute(navMode, from, to); };
+#else
       auto solve = [from, to, head] {
         auto w = gMap.route(from, to, head);
         if (!w.empty()) return w;
@@ -77268,6 +77275,7 @@ struct Chart {
           }
         return gMap.route(from, q, head);
       };
+#endif
 #ifdef __EMSCRIPTEN__
       way = solve();
       wayTo = wayAsk;
