@@ -4438,6 +4438,24 @@ static const int C10_MASS_32_TRI[][3] = {
 };
 static const int C10_MASS_32_TRI_N = 162;
 
+static const vec2 C10_MASS_33[] = {
+    {93.168f, -373.887f},
+    {87.223f, -367.266f},
+    {89.606f, -365.130f},
+    {97.119f, -358.386f},
+    {101.026f, -357.077f},
+    {103.633f, -364.889f}
+};
+static const int C10_MASS_33_N = 6;
+
+static const int C10_MASS_33_TRI[][3] = {
+    {0, 4, 5},
+    {0, 3, 4},
+    {0, 2, 3},
+    {2, 0, 1}
+};
+static const int C10_MASS_33_TRI_N = 4;
+
 static const GtamsMass C10_MASSES[] = {
     {C10_MASS_0, C10_MASS_0_N, C10_MASS_0_TRI, C10_MASS_0_TRI_N, 20.00f, 132.100f, -408.111f, 9},
     {C10_MASS_1, C10_MASS_1_N, C10_MASS_1_TRI, C10_MASS_1_TRI_N, 9.30f, 60.204f, -403.738f, 6},
@@ -4472,5 +4490,6 @@ static const GtamsMass C10_MASSES[] = {
     {C10_MASS_30, C10_MASS_30_N, C10_MASS_30_TRI, C10_MASS_30_TRI_N, 15.70f, 159.538f, -358.072f, 3},
     {C10_MASS_31, C10_MASS_31_N, C10_MASS_31_TRI, C10_MASS_31_TRI_N, 18.10f, 159.822f, -344.086f, 6},
     {C10_MASS_32, C10_MASS_32_N, C10_MASS_32_TRI, C10_MASS_32_TRI_N, 40.00f, 321.942f, -437.809f, 30},
+    {C10_MASS_33, C10_MASS_33_N, C10_MASS_33_TRI, C10_MASS_33_TRI_N, 9.30f, 95.502f, -364.321f, 82},
 };
-static const int C10_MASSES_N = 33;
+static const int C10_MASSES_N = 34;

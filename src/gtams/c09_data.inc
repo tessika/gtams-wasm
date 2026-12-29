@@ -2559,6 +2559,80 @@ static const int C09_MASS_35_TRI[][3] = {
 };
 static const int C09_MASS_35_TRI_N = 6;
 
+static const vec2 C09_MASS_36[] = {
+    {-532.843f, 174.378f},
+    {-533.408f, 177.972f},
+    {-533.898f, 177.894f},
+    {-534.062f, 178.952f},
+    {-533.374f, 179.063f},
+    {-533.435f, 179.486f},
+    {-533.503f, 179.597f},
+    {-559.738f, 176.915f},
+    {-558.893f, 170.072f},
+    {-551.524f, 170.828f},
+    {-532.387f, 172.787f},
+    {-532.482f, 173.377f},
+    {-533.170f, 173.265f},
+    {-533.333f, 174.300f}
+};
+static const int C09_MASS_36_N = 14;
+
+static const int C09_MASS_36_TRI[][3] = {
+    {13, 0, 1},
+    {13, 1, 2},
+    {3, 4, 5},
+    {3, 5, 6},
+    {3, 6, 7},
+    {2, 3, 7},
+    {13, 2, 7},
+    {13, 7, 8},
+    {13, 8, 9},
+    {10, 11, 12},
+    {9, 10, 12},
+    {9, 12, 13}
+};
+static const int C09_MASS_36_TRI_N = 12;
+
+static const vec2 C09_MASS_37[] = {
+    {-543.651f, 124.393f},
+    {-544.039f, 130.346f},
+    {-527.214f, 131.440f},
+    {-526.655f, 125.508f}
+};
+static const int C09_MASS_37_N = 4;
+
+static const int C09_MASS_37_TRI[][3] = {
+    {0, 2, 3},
+    {2, 0, 1}
+};
+static const int C09_MASS_37_TRI_N = 2;
+
+static const vec2 C09_MASS_38[] = {
+    {-563.273f, 102.795f},
+    {-563.266f, 112.854f},
+    {-563.382f, 112.910f},
+    {-544.400f, 113.232f},
+    {-544.210f, 108.570f},
+    {-544.013f, 103.878f},
+    {-559.973f, 104.023f},
+    {-559.982f, 104.023f},
+    {-559.983f, 104.013f},
+    {-559.994f, 102.808f}
+};
+static const int C09_MASS_38_N = 10;
+
+static const int C09_MASS_38_TRI[][3] = {
+    {0, 8, 9},
+    {0, 7, 8},
+    {6, 4, 5},
+    {7, 4, 6},
+    {7, 3, 4},
+    {0, 3, 7},
+    {3, 1, 2},
+    {3, 0, 1}
+};
+static const int C09_MASS_38_TRI_N = 8;
+
 static const GtamsMass C09_MASSES[] = {
     {C09_MASS_0, C09_MASS_0_N, C09_MASS_0_TRI, C09_MASS_0_TRI_N, 14.90f, -533.108f, 18.154f, 96},
     {C09_MASS_1, C09_MASS_1_N, C09_MASS_1_TRI, C09_MASS_1_TRI_N, 23.50f, -514.187f, -81.009f, 38},
@@ -2596,5 +2670,8 @@ static const GtamsMass C09_MASSES[] = {
     {C09_MASS_33, C09_MASS_33_N, C09_MASS_33_TRI, C09_MASS_33_TRI_N, 14.90f, -477.480f, 155.550f, 32},
     {C09_MASS_34, C09_MASS_34_N, C09_MASS_34_TRI, C09_MASS_34_TRI_N, 31.00f, -470.799f, 107.177f, 89},
     {C09_MASS_35, C09_MASS_35_N, C09_MASS_35_TRI, C09_MASS_35_TRI_N, 9.30f, -553.532f, 26.869f, 82},
+    {C09_MASS_36, C09_MASS_36_N, C09_MASS_36_TRI, C09_MASS_36_TRI_N, 20.70f, -538.289f, 175.635f, 49},
+    {C09_MASS_37, C09_MASS_37_N, C09_MASS_37_TRI, C09_MASS_37_TRI_N, 21.80f, -534.770f, 127.962f, 48},
+    {C09_MASS_38, C09_MASS_38_N, C09_MASS_38_TRI, C09_MASS_38_TRI_N, 14.70f, -553.750f, 108.872f, 46},
 };
-static const int C09_MASSES_N = 36;
+static const int C09_MASSES_N = 39;

@@ -21,6 +21,7 @@ import json
 import sys as _psys
 _psys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 from gtams_passages import apply_building_passages
+from gtams_relations import add_building_relations
 import math
 import os
 from importlib.machinery import SourceFileLoader
@@ -381,6 +382,9 @@ def load_id_set(path: str, key: str | None = None) -> set[int]:
 def main() -> None:
     osm = fetch_osm()
     # Public routes under buildings: open them and split the buildings they cross (tools/gtams_passages.py).
+    # Building relations (multipolygon landmarks), fetched into their own cache so the original
+    # extract stays byte-identical (tools/gtams_relations.py).
+    osm = add_building_relations(osm, CACHE.replace("_osm.json", "_rel_osm.json"), OSM_BBOX)
     osm = apply_building_passages(osm)
     base_ids = load_id_set(BASE_OSM)
     c01_ids = load_id_set(C01_SOURCES, "sources")

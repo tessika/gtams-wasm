@@ -70,3 +70,37 @@ def relation_buildings_as_ways(osm: dict, log=print) -> dict:
     osm["elements"] = list(osm.get("elements", [])) + out
     log(f"  building relations: {n_rel} turned into {n_rings} building outlines")
     return osm
+
+
+def add_building_relations(osm: dict, cache_path: str, bbox, log=print) -> dict:
+    """For bakers whose cached extract predates relation support: fetch ONLY the building
+    relations of the same bbox into their own cache file (so the original extract, and every
+    building way in it, stays byte-identical), then add them as building outlines.
+    bbox = (south, west, north, east), the baker's OSM_BBOX."""
+    import json, os, urllib.parse, urllib.request
+    south, west, north, east = bbox
+    stamp = f"{south:.4f},{west:.4f},{north:.4f},{east:.4f}"
+    data = None
+    if os.path.exists(cache_path):
+        data = json.load(open(cache_path))
+        if data.get("gtams_bbox") != stamp:
+            data = None
+    if data is None:
+        q = f'[out:json][timeout:120];relation["building"]({south},{west},{north},{east});out geom;'
+        req = urllib.request.Request("https://overpass-api.de/api/interpreter", data=urllib.parse.urlencode({"data": q}).encode(),
+                                     headers={"User-Agent": "gtams-map-tool"})
+        data = json.load(urllib.request.urlopen(req, timeout=180))
+        data["gtams_bbox"] = stamp
+        with open(cache_path, "w") as f:
+            json.dump(data, f)
+    # A relation already in the extract counts only if it carries member geometry: extracts fetched
+    # with `out geom tags` hold building relations as bare tags, which is why they never baked.
+    def _geo(e):
+        return any(m.get("geometry") for m in e.get("members", []))
+    have = {e["id"] for e in osm.get("elements", []) if e.get("type") == "relation" and _geo(e)}
+    extra = [e for e in data.get("elements", []) if e.get("type") == "relation" and e["id"] not in have]
+    drop = {e["id"] for e in extra}
+    osm = dict(osm)
+    osm["elements"] = [e for e in osm.get("elements", []) if not (e.get("type") == "relation" and e["id"] in drop)] + extra
+    return relation_buildings_as_ways(osm, log=log)
+
