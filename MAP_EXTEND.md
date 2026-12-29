@@ -337,6 +337,14 @@ Rules that keep history elegant:
   the corridor gate and only then requires 4.2 m of span, so an anchor beside a short or shared
   wall never draws (or draws inside the block). Place anchors in front of the real street
   facade; check with `anchor --at x z`.
+- **Hand-editing generated `*_data.inc`.** Two bridge fixes (`48a8aca` Stationsplein, `ac90e8b`
+  Sint Nicolaasbrug) were edits to `c03_data.inc`; the next re-bake (`910fe47`) silently undid
+  both. Generated data is output: fix the baker, re-bake, and check that the re-bake of an
+  unchanged baker reproduces the file byte for byte (`cmp`) before trusting it.
+- **One crossing baked as parallel lane decks.** OSM draws a wide bridge as several `bridge=yes`
+  ways (road, tram, service, footways). Baked separately they overlap with different arches:
+  false floors, and rails and side walls through the middle. Bakers call
+  `tools/gtams_bridges.merge_parallel_decks()`, which turns each group into one flat deck.
 - **Mixing `&&` and `||`** in per-unit scan chains (`gtamsCamOpen`): "all clear" chains are
   all `&&`, "inside any" chains are all `||`.
 - **Hotels as shop boards.** Hotels use the hotel entrance (`hotelDoor`, `inns()` from

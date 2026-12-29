@@ -871,7 +871,10 @@ the same building ("the full building is the hotel").
 
 ## Roadmap from the user (2026-12-29), in order, separate branch and commits per item
 
-1. **Stationsplein bridge.** Replace the fake, uncrossable deck west of Centraal with the real
+1. **Stationsplein bridge (done 2026-12-29, C03 baker merge).** C10 still has 10 candidate lane
+   groups (`merge_parallel_decks` dry run), including 72–77 m merges to review against photos
+   before enabling it in `bake_gtams_c10.py`. Base has 2 candidates that are deliberately
+   untouched (Nieuwmarkt reference area). Original request: replace the fake, uncrossable deck west of Centraal with the real
    flat bridge: OSM way 38572026 (`name=Stationsplein`, `bridge=yes`, centroid (-184.6, -664.3)),
    plus the unnamed sibling decks 313316013, 1069648859, 1087004424, 1102692700, all in
    x[-196,-168] z[-676,-648]. It carries Stationsplein over the water towards Damrak and the city.

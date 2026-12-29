@@ -1,0 +1,147 @@
+"""Shared bridge post-processing for the GTAms strip bakers.
+
+OSM draws one wide road bridge as several parallel `bridge=yes` ways: the carriageway, the tram
+track, a service lane and a footway on each side. Baked one by one, each becomes its own arched
+deck: the arches overlap, their crowns disagree, the ground query snaps between them (false
+floors, falls into the canal) and every deck draws side walls and rails through the middle of
+the crossing. The Stationsplein bridge west of Centraal and the Sint Nicolaasbrug in front of it
+were both like that. Hand-editing the generated data fixed them once, then the next re-bake
+silently put them back.
+
+merge_parallel_decks() runs in the baker, so the fix is part of every bake. Decks that run the
+same way (within ANGLE_DEG), touch or overlap side by side (gap <= GAP_M) and share most of their
+length (>= OVERLAP_FRAC of the shorter) are replaced by ONE flat deck covering their union. Outer
+rails stay; nothing runs through the middle.
+"""
+from __future__ import annotations
+
+import math
+
+ANGLE_DEG = 12.0      # parallel enough to be lanes of one crossing
+GAP_M = 0.75          # side-by-side decks closer than this are one structure
+OVERLAP_FRAC = 0.5    # share at least half the shorter deck's length
+STRAIGHT_M = 1.0      # only straight decks (max deviation from their chord) are merged
+
+# A flat deck: the engine's arch is end + (crown - end) * sin(u * pi) with
+# crown = WATER_Y + clear + GTAMS_BRIDGE_DECK and end = 0.08 (src/gtams/query.inc).
+# WATER_Y = -2.2, GTAMS_BRIDGE_DECK = 0.42, so clear = 1.86 puts the crown at the ends: flat.
+FLAT_CLEAR = 0.08 + 2.2 - 0.42
+
+
+def _chord(pts):
+    (ax, az), (bx, bz) = pts[0], pts[-1]
+    L = math.hypot(bx - ax, bz - az)
+    return (ax, az), ((bx - ax) / L, (bz - az) / L) if L > 1e-6 else (1.0, 0.0), L
+
+
+def _straight(pts) -> bool:
+    a, d, L = _chord(pts)
+    if L < 1e-6:
+        return False
+    for x, z in pts[1:-1]:
+        if abs((x - a[0]) * -d[1] + (z - a[1]) * d[0]) > STRAIGHT_M:
+            return False
+    return True
+
+
+def _frame(b, axis_o, axis_d):
+    """Deck b in the (t along, s across) frame of an axis: t-interval and s-interval."""
+    n = (-axis_d[1], axis_d[0])
+    ts = [(x - axis_o[0]) * axis_d[0] + (z - axis_o[1]) * axis_d[1] for x, z in b["pts"]]
+    mx = sum(p[0] for p in b["pts"]) / len(b["pts"])
+    mz = sum(p[1] for p in b["pts"]) / len(b["pts"])
+    s = (mx - axis_o[0]) * n[0] + (mz - axis_o[1]) * n[1]
+    hw = b["width"] * 0.5
+    return (min(ts), max(ts)), (s - hw, s + hw)
+
+
+def _related(a, b) -> bool:
+    oa, da, La = _chord(a["pts"])
+    ob, db, Lb = _chord(b["pts"])
+    if La < 2.0 or Lb < 2.0:
+        return False
+    cosang = abs(da[0] * db[0] + da[1] * db[1])
+    if cosang < math.cos(math.radians(ANGLE_DEG)):
+        return False
+    (ta, sa) = _frame(a, oa, da)
+    (tb, sb) = _frame(b, oa, da)
+    gap = max(sa[0], sb[0]) - min(sa[1], sb[1])  # > 0: lateral gap; < 0: overlap
+    if gap > GAP_M:
+        return False
+    along = min(ta[1], tb[1]) - max(ta[0], tb[0])
+    return along >= OVERLAP_FRAC * min(ta[1] - ta[0], tb[1] - tb[0])
+
+
+def merge_parallel_decks(bridges: list[dict], log=print) -> list[dict]:
+    """Return bridges with each group of parallel lane decks replaced by one flat deck.
+
+    Each bridge is a dict with "pts" (list of (x, z)), "width", "clear", "id", "name".
+    Order is kept: a merged deck takes the slot of its first member. Unmerged decks are untouched.
+    """
+    n = len(bridges)
+    parent = list(range(n))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    straight = [_straight(b["pts"]) for b in bridges]
+    for i in range(n):
+        for j in range(i + 1, n):
+            if straight[i] and straight[j] and _related(bridges[i], bridges[j]):
+                parent[find(i)] = find(j)
+
+    groups: dict[int, list[int]] = {}
+    for i in range(n):
+        groups.setdefault(find(i), []).append(i)
+
+    out, done = [], set()
+    for i in range(n):
+        g = groups[find(i)]
+        if len(g) == 1:
+            out.append(bridges[i])
+            continue
+        if i in done:
+            continue
+        done.update(g)
+        members = [bridges[k] for k in g]
+        # Axis: length-weighted mean direction, signs aligned to the longest member.
+        ref = max(members, key=lambda b: _chord(b["pts"])[2])
+        _, rd, _ = _chord(ref["pts"])
+        sx = sz = 0.0
+        for b in members:
+            _, d, L = _chord(b["pts"])
+            if d[0] * rd[0] + d[1] * rd[1] < 0:
+                d = (-d[0], -d[1])
+            sx += d[0] * L
+            sz += d[1] * L
+        k = math.hypot(sx, sz)
+        ad = (sx / k, sz / k)
+        ao = (sum(p[0] for b in members for p in b["pts"]) / sum(len(b["pts"]) for b in members),
+              sum(p[1] for b in members for p in b["pts"]) / sum(len(b["pts"]) for b in members))
+        t0 = s0 = math.inf
+        t1 = s1 = -math.inf
+        for b in members:
+            (ta, sa) = _frame(b, ao, ad)
+            t0, t1 = min(t0, ta[0]), max(t1, ta[1])
+            s0, s1 = min(s0, sa[0]), max(s1, sa[1])
+        nrm = (-ad[1], ad[0])
+        sm = (s0 + s1) * 0.5
+        a = (ao[0] + ad[0] * t0 + nrm[0] * sm, ao[1] + ad[1] * t0 + nrm[1] * sm)
+        b = (ao[0] + ad[0] * t1 + nrm[0] * sm, ao[1] + ad[1] * t1 + nrm[1] * sm)
+        names = sorted({m["name"] for m in members if m.get("name") and m["name"] != "BRIDGE"})
+        merged = {
+            "id": members[0]["id"],
+            "ids": [m["id"] for m in members],
+            "name": names[0] if names else "BRIDGE",
+            "pts": [a, b],
+            "width": round(s1 - s0, 2),
+            "clear": FLAT_CLEAR,
+            "merged": len(members),
+        }
+        log(f"  bridge merge: {len(members)} parallel decks {sorted(set(merged['ids']))} -> one flat deck "
+            f"'{merged['name']}' {t1 - t0:.1f} m x {s1 - s0:.1f} m at ({(a[0] + b[0]) / 2:.1f},{(a[1] + b[1]) / 2:.1f})")
+        out.append(merged)
+    return out

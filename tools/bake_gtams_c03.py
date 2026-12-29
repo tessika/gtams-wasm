@@ -29,6 +29,7 @@ import os
 from importlib.machinery import SourceFileLoader
 
 import gtams_corridor as corridor
+from gtams_bridges import merge_parallel_decks
 from shapely.geometry import Polygon
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -559,6 +560,10 @@ def main() -> None:
             waters.append({"id": el["id"], "pts": pts, "tris": tris})
             source_waters.append(el["id"])
             continue
+
+    # One wide crossing = one deck. OSM lanes of the same bridge baked as separate arches made false
+    # floors and a cage of side walls (Stationsplein, Sint Nicolaasbrug). See tools/gtams_bridges.py.
+    bridges = merge_parallel_decks(bridges)
 
     # ---- masses, with the corridor guard ----
     guard_corridors, _pieces = corridor.build_corridors(ways)
