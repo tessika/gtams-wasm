@@ -72,6 +72,7 @@ STREET_W = {
     "secondary": 9.0,
     "living_street": 6.0,
     "pedestrian": 5.5,
+    "busway": 8.0,
     "cycleway": 2.6,
     "footway": 2.4,
     "path": 2.2,

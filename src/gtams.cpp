@@ -80533,7 +80533,105 @@ EMSCRIPTEN_KEEPALIVE void wasm_teleport(int spot) {
 // fill passes (greens, seam blocks) can be judged block by block from the browser console.
 EMSCRIPTEN_KEEPALIVE void wasm_dev_tp(float x, float z, float yaw) {
   if (!WasmApp::ready) return;
+  // Unattended checks: a warp means "put me in the street now", so if the title is still
+  // up, leave it instead of warping behind the menu.
+  if (game.mode == Game::TITLE) {
+    front.leave();
+    game.acc = DT;
+    game.mode = Game::PLAY;
+  }
   fastTravelTo({x, 0, z}, yaw, "DEV TP");
+}
+// Dev probe only: describe the scene around the hero — corridor width at the standing point,
+// the nearest building mass, the nearest street way, and the branded retail anchors within 30 m.
+// Returns a packed struct through a caller-allocated float array:
+//   [0] corridor width at hero  [1] dist to nearest mass edge  [2] dist to nearest way centre
+//   [3] retail anchors within 30 m  [4] drawn fronts count (tally)  [5] nearest way kind
+EMSCRIPTEN_KEEPALIVE void wasm_dev_scene(float *out) {
+  if (!WasmApp::ready || !out) return;
+  const float x = hero.p.x, z = hero.p.z;
+  out[0] = gtamsStreetCorridor(x, z);
+  float bestMass = 1e9f;
+  auto scanM = [&](const GtamsMass *ms, int n) {
+    for (int i = 0; i < n; i++) {
+      for (int e = 0; e < ms[i].n; e++) {
+        vec2 a = ms[i].p[e], b = ms[i].p[(e + 1) % ms[i].n];
+        float t = 0;
+        float d = gtamsSegDist(x, z, a, b, t);
+        if (d < bestMass) bestMass = d;
+      }
+    }
+  };
+  scanM(GTAMS_MASSES, GTAMS_MASSES_N);
+  scanM(C01_MASSES, C01_MASSES_N);
+  scanM(C02_MASSES, C02_MASSES_N);
+  scanM(C03_MASSES, C03_MASSES_N);
+  scanM(C05_MASSES, C05_MASSES_N);
+  scanM(C04_MASSES, C04_MASSES_N);
+  scanM(C08_MASSES, C08_MASSES_N);
+  scanM(C09_MASSES, C09_MASSES_N);
+  scanM(C10_MASSES, C10_MASSES_N);
+  out[1] = bestMass > 1e8f ? -1 : bestMass;
+  float bestWay = 1e9f;
+  int bestKind = -1;
+  auto scanW = [&](const GtamsWay *ws, int n) {
+    for (int i = 0; i < n; i++) {
+      for (int k = 0; k + 1 < ws[i].n; k++) {
+        float t = 0;
+        float d = gtamsSegDist(x, z, ws[i].p[k], ws[i].p[k + 1], t);
+        if (d < bestWay) {
+          bestWay = d;
+          bestKind = ws[i].kind;
+        }
+      }
+    }
+  };
+  scanW(GTAMS_WAYS, GTAMS_WAYS_N);
+  scanW(C01_WAYS, C01_WAYS_N);
+  scanW(C02_WAYS, C02_WAYS_N);
+  scanW(C03_WAYS, C03_WAYS_N);
+  scanW(C05_WAYS, C05_WAYS_N);
+  scanW(C04_WAYS, C04_WAYS_N);
+  scanW(C08_WAYS, C08_WAYS_N);
+  scanW(C09_WAYS, C09_WAYS_N);
+  scanW(C10_WAYS, C10_WAYS_N);
+  out[2] = bestWay > 1e8f ? -1 : bestWay;
+  out[5] = (float)bestKind;
+  int near = 0;
+  for (int i = 0; i < GTAMS_RETAIL_N; i++) {
+    float dx = GTAMS_RETAIL[i].x - x, dz = GTAMS_RETAIL[i].z - z;
+    if (dx * dx + dz * dz < 900.f) near++;
+  }
+  out[3] = (float)near;
+  out[4] = (float)(gRetailTally[4] & 0xff);
+  // Diagnostic tail: nearest kind-3/0/4 carriageway distance WITHOUT the box filter, and the
+  // same with it, plus the box index state. Tells us whether a corridor miss is data or lookup.
+  float rawD = 1e9f, boxD = 1e9f;
+  auto scanQ = [&](const GtamsWay *ways, int n, int off) {
+    for (int i = 0; i < n; i++) {
+      const GtamsWay &w = ways[i];
+      if (!gtamsCarriage(w.kind)) continue;
+      bool inBox = gtamsBoxHit(gi.way[off + i], x, z);
+      for (int k = 0; k + 1 < w.n; k++) {
+        float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
+        if (d < rawD) rawD = d;
+        if (inBox && d < boxD) boxD = d;
+      }
+    }
+  };
+  scanQ(GTAMS_WAYS, GTAMS_WAYS_N, gi.wOff[0]);
+  scanQ(C01_WAYS, C01_WAYS_N, gi.wOff[1]);
+  scanQ(C02_WAYS, C02_WAYS_N, gi.wOff[2]);
+  scanQ(C03_WAYS, C03_WAYS_N, gi.wOff[3]);
+  scanQ(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
+  scanQ(C04_WAYS, C04_WAYS_N, gi.wOff[6]);
+  scanQ(C08_WAYS, C08_WAYS_N, gi.wOff[7]);
+  scanQ(C09_WAYS, C09_WAYS_N, gi.wOff[8]);
+  scanQ(C10_WAYS, C10_WAYS_N, gi.wOff[9]);
+  out[6] = rawD > 1e8f ? -1 : rawD;
+  out[7] = boxD > 1e8f ? -1 : boxD;
+  out[8] = giReady ? 1 : 0;
+  out[9] = (float)gi.way.size();
 }
 // Dev probe only: freeze the clock at a given hour (e.g. 13 = early afternoon) so
 // visual checks of new fills happen in daylight instead of whatever the sim rolled.
