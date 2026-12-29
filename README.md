@@ -4,7 +4,7 @@
 
 Amsterdam is your city. Walk the streets, ride Dutch bikes, explore the city and run roadie jobs to coffeeshops
 
-**[Play it in the browser](https://tessika.github.io/gtams-wasm/)** on any modern machine
+**[Play it in the browser](https://tessika.github.io/gtams-wasm/)** on any modern browser w/ GPU support
 
 > The original game is from Bijan Bowen’s Claude Opus 5.6 test: [OminousIndustries/gridlock-02](https://github.com/OminousIndustries/gridlock-02). This fork runs it in the browser and rebuilds the city as Amsterdam using Qwen4 and other open models.
 
