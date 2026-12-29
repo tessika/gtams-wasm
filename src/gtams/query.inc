@@ -26,7 +26,7 @@ struct GtamsBBox {
 };
 struct GtamsBoxIndex {
   std::vector<GtamsBBox> mass, massIn, way, water, bridge;
-  int mOff[7] {}, wOff[7] {}, brOff[7] {}, waOff[7] {};
+  int mOff[8] {}, wOff[8] {}, brOff[8] {}, waOff[8] {};
   GtamsBBox gel {}, klv {}, square {}, waag {};
 };
 static GtamsBoxIndex gi;
@@ -52,22 +52,22 @@ static GtamsBBox gtamsPolyBox(const vec2 *p, int n, float pad) {
 static void gtamsBuildIndex() {
   if (giReady) return;
   giReady = true;
-  const GtamsMass *ms[7] = {GTAMS_MASSES, C01_MASSES, C02_MASSES, C03_MASSES, C05_MASSES, C06_MASSES, C04_MASSES};
-  const int mn[7] = {GTAMS_MASSES_N, C01_MASSES_N, C02_MASSES_N, C03_MASSES_N, C05_MASSES_N, C06_MASSES_N, C04_MASSES_N};
-  const GtamsWay *ws[7] = {GTAMS_WAYS, C01_WAYS, C02_WAYS, C03_WAYS, C05_WAYS, nullptr, C04_WAYS};
-  const int wn[7] = {GTAMS_WAYS_N, C01_WAYS_N, C02_WAYS_N, C03_WAYS_N, C05_WAYS_N, 0, C04_WAYS_N};
-  const GtamsBridge *bs[7] = {GTAMS_BRIDGES, C01_BRIDGES, C02_BRIDGES, C03_BRIDGES, nullptr, nullptr, C04_BRIDGES};
-  const int bn[7] = {GTAMS_BRIDGES_N, C01_BRIDGES_N, C02_BRIDGES_N, C03_BRIDGES_N, 0, 0, C04_BRIDGES_N};
-  for (int u = 0; u < 7; u++) gi.mOff[u] = (int)gi.massIn.size();
-  for (int u = 0; u < 7; u++)
+  const GtamsMass *ms[8] = {GTAMS_MASSES, C01_MASSES, C02_MASSES, C03_MASSES, C05_MASSES, C06_MASSES, C04_MASSES, C08_MASSES};
+  const int mn[8] = {GTAMS_MASSES_N, C01_MASSES_N, C02_MASSES_N, C03_MASSES_N, C05_MASSES_N, C06_MASSES_N, C04_MASSES_N, C08_MASSES_N};
+  const GtamsWay *ws[8] = {GTAMS_WAYS, C01_WAYS, C02_WAYS, C03_WAYS, C05_WAYS, nullptr, C04_WAYS, C08_WAYS};
+  const int wn[8] = {GTAMS_WAYS_N, C01_WAYS_N, C02_WAYS_N, C03_WAYS_N, C05_WAYS_N, 0, C04_WAYS_N, C08_WAYS_N};
+  const GtamsBridge *bs[8] = {GTAMS_BRIDGES, C01_BRIDGES, C02_BRIDGES, C03_BRIDGES, nullptr, nullptr, C04_BRIDGES, C08_BRIDGES};
+  const int bn[8] = {GTAMS_BRIDGES_N, C01_BRIDGES_N, C02_BRIDGES_N, C03_BRIDGES_N, 0, 0, C04_BRIDGES_N, C08_BRIDGES_N};
+  for (int u = 0; u < 8; u++) gi.mOff[u] = (int)gi.massIn.size();
+  for (int u = 0; u < 8; u++)
     for (int i = 0; i < mn[u]; i++) {
       gi.massIn.push_back(gtamsPolyBox(ms[u][i].p, ms[u][i].n, .02f));
       // The padded twin answers "is this point near the polygon" for the camera clearance and the
       // bike parking, both of which only ever ask within a few metres of a footprint.
       gi.mass.push_back(gtamsPolyBox(ms[u][i].p, ms[u][i].n, 5.f));
     }
-  for (int u = 0; u < 7; u++) gi.wOff[u] = (int)gi.way.size();
-  for (int u = 0; u < 7; u++)
+  for (int u = 0; u < 8; u++) gi.wOff[u] = (int)gi.way.size();
+  for (int u = 0; u < 8; u++)
     for (int i = 0; i < wn[u]; i++) {
       const GtamsWay &w = ws[u][i];
       // A way box has to cover every segment's offset centreline plus the reach of the widest
@@ -76,8 +76,8 @@ static void gtamsBuildIndex() {
       float pad = 18.f + w.width * .5f + fabsf(w.offset);
       gi.way.push_back(gtamsPolyBox(w.p, w.n, pad));
     }
-  for (int u = 0; u < 7; u++) gi.brOff[u] = (int)gi.bridge.size();
-  for (int u = 0; u < 7; u++) {
+  for (int u = 0; u < 8; u++) gi.brOff[u] = (int)gi.bridge.size();
+  for (int u = 0; u < 8; u++) {
     if (!bs[u]) continue;
     for (int i = 0; i < bn[u]; i++) {
       const GtamsBridge &b = bs[u][i];
@@ -94,10 +94,10 @@ static void gtamsBuildIndex() {
   gi.waag = gtamsPolyBox(GTAMS_WAAG, GTAMS_WAAG_N, 1.3f);
   gi.waOff[0] = (int)gi.water.size();
   for (int i = 0; i < GTAMS_WATERS_N; i++) gi.water.push_back(gtamsPolyBox(GTAMS_WATERS[i].p, GTAMS_WATERS[i].n, 8.f));
-  for (int u = 1; u < 7; u++) {
+  for (int u = 1; u < 8; u++) {
     gi.waOff[u] = (int)gi.water.size();
-    const GtamsWater *wa = u == 1 ? C01_WATERS : u == 2 ? C02_WATERS : u == 3 ? C03_WATERS : u == 4 ? C05_WATERS : C04_WATERS;
-    const int wmn = u == 1 ? C01_WATERS_N : u == 2 ? C02_WATERS_N : u == 3 ? C03_WATERS_N : u == 4 ? C05_WATERS_N : C04_WATERS_N;
+    const GtamsWater *wa = u == 1 ? C01_WATERS : u == 2 ? C02_WATERS : u == 3 ? C03_WATERS : u == 4 ? C05_WATERS : u == 6 ? C04_WATERS : C08_WATERS;
+    const int wmn = u == 1 ? C01_WATERS_N : u == 2 ? C02_WATERS_N : u == 3 ? C03_WATERS_N : u == 4 ? C05_WATERS_N : u == 6 ? C04_WATERS_N : C08_WATERS_N;
     for (int i = 0; i < wmn; i++)
       if (wa[i].p) gi.water.push_back(gtamsPolyBox(wa[i].p, wa[i].n, 8.f));
   }
@@ -148,6 +148,7 @@ static bool gtamsOnBridge(float x, float z, float *yOut = nullptr) {
   scan(C02_BRIDGES, C02_BRIDGES_N, gi.brOff[2]);
   scan(C03_BRIDGES, C03_BRIDGES_N, gi.brOff[3]);
   scan(C04_BRIDGES, C04_BRIDGES_N, gi.brOff[6]);
+  scan(C08_BRIDGES, C08_BRIDGES_N, gi.brOff[7]);
   if (hit && yOut) *yOut = y;
   return hit;
 }
@@ -156,9 +157,9 @@ static bool gtamsInWaterPoly(float x, float z) {
   if (gtamsBoxHit(gi.klv, x, z) && gtamsPointIn(x, z, GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N)) return true;
   for (int i = 0; i < GTAMS_WATERS_N; i++)
     if (gtamsBoxHit(gi.water[i], x, z) && gtamsPointIn(x, z, GTAMS_WATERS[i].p, GTAMS_WATERS[i].n)) return true;
-  for (int u = 1; u < 7; u++) {
-    const GtamsWater *wa = u == 1 ? C01_WATERS : u == 2 ? C02_WATERS : u == 3 ? C03_WATERS : u == 4 ? C05_WATERS : C04_WATERS;
-    const int wmn = u == 1 ? C01_WATERS_N : u == 2 ? C02_WATERS_N : u == 3 ? C03_WATERS_N : u == 4 ? C05_WATERS_N : C04_WATERS_N;
+  for (int u = 1; u < 8; u++) {
+    const GtamsWater *wa = u == 1 ? C01_WATERS : u == 2 ? C02_WATERS : u == 3 ? C03_WATERS : u == 4 ? C05_WATERS : u == 6 ? C04_WATERS : C08_WATERS;
+    const int wmn = u == 1 ? C01_WATERS_N : u == 2 ? C02_WATERS_N : u == 3 ? C03_WATERS_N : u == 4 ? C05_WATERS_N : u == 6 ? C04_WATERS_N : C08_WATERS_N;
     for (int i = 0; i < wmn; i++)
       if (wa[i].p && gtamsBoxHit(gi.water[gi.waOff[u] + i], x, z) && gtamsPointIn(x, z, wa[i].p, wa[i].n)) return true;
   }
@@ -212,9 +213,9 @@ static float gtamsWaterGap(float x, float z) {
   edge(GTAMS_GELDERSEKADE, GTAMS_GELDERSEKADE_N, gi.gel);
   edge(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N, gi.klv);
   for (int i = 0; i < GTAMS_WATERS_N; i++) edge(GTAMS_WATERS[i].p, GTAMS_WATERS[i].n, gi.water[i]);
-  for (int u = 1; u < 7; u++) {
-    const GtamsWater *wa = u == 1 ? C01_WATERS : u == 2 ? C02_WATERS : u == 3 ? C03_WATERS : u == 4 ? C05_WATERS : C04_WATERS;
-    const int wmn = u == 1 ? C01_WATERS_N : u == 2 ? C02_WATERS_N : u == 3 ? C03_WATERS_N : u == 4 ? C05_WATERS_N : C04_WATERS_N;
+  for (int u = 1; u < 8; u++) {
+    const GtamsWater *wa = u == 1 ? C01_WATERS : u == 2 ? C02_WATERS : u == 3 ? C03_WATERS : u == 4 ? C05_WATERS : u == 6 ? C04_WATERS : C08_WATERS;
+    const int wmn = u == 1 ? C01_WATERS_N : u == 2 ? C02_WATERS_N : u == 3 ? C03_WATERS_N : u == 4 ? C05_WATERS_N : u == 6 ? C04_WATERS_N : C08_WATERS_N;
     for (int i = 0; i < wmn; i++)
       if (wa[i].p) edge(wa[i].p, wa[i].n, gi.water[gi.waOff[u] + i]);
   }
@@ -251,6 +252,7 @@ static float gtamsWayWidthAt(float x, float z, int kind) {
   scan(C03_WAYS, C03_WAYS_N, gi.wOff[3]);
   scan(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
   scan(C04_WAYS, C04_WAYS_N, gi.wOff[6]);
+  scan(C08_WAYS, C08_WAYS_N, gi.wOff[7]);
   return best;
 }
 // A fietsnietje box reaches ~1 m in any direction. True when a NARROW way (under 3.2 m — a
@@ -274,7 +276,9 @@ static bool gtamsNarrowNear(float x, float z) {
   };
   return scan(GTAMS_WAYS, GTAMS_WAYS_N, gi.wOff[0]) || scan(C01_WAYS, C01_WAYS_N, gi.wOff[1]) ||
          scan(C02_WAYS, C02_WAYS_N, gi.wOff[2]) || scan(C03_WAYS, C03_WAYS_N, gi.wOff[3]) || scan(C05_WAYS, C05_WAYS_N, gi.wOff[4]) ||
-         scan(C04_WAYS, C04_WAYS_N, gi.wOff[6]);
+         scan(C04_WAYS, C04_WAYS_N, gi.wOff[6]) ||
+         scan(C08_WAYS, C08_WAYS_N, gi.wOff[7]);
+  scan(C08_WAYS, C08_WAYS_N, gi.wOff[7]);
 }
 static const float GTAMS_CANAL_BED = -3.2f;
 static bool gtamsCarriage(int kind) { return kind == 0 || kind == 3 || kind == 4; }
@@ -301,7 +305,8 @@ static bool gtamsOnTravel(float x, float z, float margin) {
   // extra units cost one box test each on a miss.
   return hit(GTAMS_WAYS, GTAMS_WAYS_N, gi.wOff[0]) || hit(C01_WAYS, C01_WAYS_N, gi.wOff[1]) ||
          hit(C02_WAYS, C02_WAYS_N, gi.wOff[2]) || hit(C03_WAYS, C03_WAYS_N, gi.wOff[3]) ||
-         hit(C05_WAYS, C05_WAYS_N, gi.wOff[4]) || hit(C04_WAYS, C04_WAYS_N, gi.wOff[6]);
+         hit(C05_WAYS, C05_WAYS_N, gi.wOff[4]) || hit(C04_WAYS, C04_WAYS_N, gi.wOff[6]) ||
+         hit(C08_WAYS, C08_WAYS_N, gi.wOff[7]);
 }
 static bool gtamsAside(float *x, float *z, float margin) {
   auto open = [&](float px, float pz) {
@@ -348,6 +353,7 @@ static bool gtamsAside(float *x, float *z, float margin) {
   scan(C03_WAYS, C03_WAYS_N, gi.wOff[3]);
   scan(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
   scan(C04_WAYS, C04_WAYS_N, gi.wOff[6]);
+  scan(C08_WAYS, C08_WAYS_N, gi.wOff[7]);
   if (!found) return false;
   *x = bx;
   *z = bz;
@@ -372,6 +378,7 @@ static float gtamsStreetDist(float x, float z) {
   scan(C03_WAYS, C03_WAYS_N, gi.wOff[3]);
   scan(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
   scan(C04_WAYS, C04_WAYS_N, gi.wOff[6]);
+  scan(C08_WAYS, C08_WAYS_N, gi.wOff[7]);
   return best;
 }
 static bool gtamsInsideMass(float x, float z) {
@@ -383,7 +390,8 @@ static bool gtamsInsideMass(float x, float z) {
   return scan(GTAMS_MASSES, GTAMS_MASSES_N, gi.mOff[0]) || scan(C01_MASSES, C01_MASSES_N, gi.mOff[1]) ||
          scan(C02_MASSES, C02_MASSES_N, gi.mOff[2]) || scan(C03_MASSES, C03_MASSES_N, gi.mOff[3]) ||
          scan(C05_MASSES, C05_MASSES_N, gi.mOff[4]) || scan(C06_MASSES, C06_MASSES_N, gi.mOff[5]) ||
-         scan(C04_MASSES, C04_MASSES_N, gi.mOff[6]);
+         scan(C04_MASSES, C04_MASSES_N, gi.mOff[6]) ||
+         scan(C08_MASSES, C08_MASSES_N, gi.mOff[7]);
 }
 // The real paved corridor across a street at (x, z), measured perpendicular to the nearest
 // carriageway and stopped by a façade or a canal wall. This is the space a storefront module or
@@ -415,6 +423,7 @@ static float gtamsStreetCorridor(float x, float z, float reach = 10.f) {
   scan(C03_WAYS, C03_WAYS_N, gi.wOff[3]);
   scan(C05_WAYS, C05_WAYS_N, gi.wOff[4]);
   scan(C04_WAYS, C04_WAYS_N, gi.wOff[6]);
+  scan(C08_WAYS, C08_WAYS_N, gi.wOff[7]);
   if (bestD > 14.f) return 0;
   // Widen the baked ribbon by the real gap to the façades, the way gtamsCorridor does.
   float extra = 0;
@@ -524,7 +533,8 @@ static bool gtamsCamOpen(float x, float z, float rad = 1.15f) {
   return scan(GTAMS_MASSES, GTAMS_MASSES_N, gi.mOff[0]) && scan(C01_MASSES, C01_MASSES_N, gi.mOff[1]) &&
          scan(C02_MASSES, C02_MASSES_N, gi.mOff[2]) && scan(C03_MASSES, C03_MASSES_N, gi.mOff[3]) &&
          scan(C05_MASSES, C05_MASSES_N, gi.mOff[4]) && scan(C06_MASSES, C06_MASSES_N, gi.mOff[5]) &&
-         scan(C04_MASSES, C04_MASSES_N, gi.mOff[6]);
+         scan(C04_MASSES, C04_MASSES_N, gi.mOff[6]) ||
+         scan(C08_MASSES, C08_MASSES_N, gi.mOff[7]);
 }
 // Stand a bike side-on to the nearest façade. Door gaps stay empty. Returns false when no wall is close enough.
 static bool gtamsFacadePark(float x, float z, float *ox, float *oz, float *yaw) {
@@ -565,6 +575,7 @@ static bool gtamsFacadePark(float x, float z, float *ox, float *oz, float *yaw) 
   for (int i = 0; i < C05_MASSES_N; i++) consider(C05_MASSES[i]);
   for (int i = 0; i < C06_MASSES_N; i++) consider(C06_MASSES[i]);
   for (int i = 0; i < C04_MASSES_N; i++) consider(C04_MASSES[i]);
+  for (int i = 0; i < C08_MASSES_N; i++) consider(C08_MASSES[i]);
   if (!found) return false;
   *ox = hit.x;
   *oz = hit.y;
@@ -593,5 +604,6 @@ static const char *gtamsStreetName(float x, float z) {
   scan(C03_WAYS, C03_WAYS_N);
   scan(C05_WAYS, C05_WAYS_N);
   scan(C04_WAYS, C04_WAYS_N);
+  scan(C08_WAYS, C08_WAYS_N);
   return best;
 }
