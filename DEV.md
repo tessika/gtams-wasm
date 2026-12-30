@@ -284,8 +284,14 @@ Gridlock names (district ids like `DS_HELLS`, `DS_JERSEY`, `DS_THEATER`; the tra
 (e.g. districts as data per zone) so they stop confusing development; keep the NYC build working
 behind `#if !GTAMS` or drop it.
 
-**Rocks-e (2026-12-30):** first version in (`VK_ROCKS`): body shape and spec only; lamps, the
-black lower body, the lime trim, Opel-style wheels and its bike-lane driving are to come.
+**Rocks-e (2026-12-30): REVERTED** (`28851f4`). The first version (`b299a7a`: `VK_ROCKS` after the
+Ittifaq, every per-kind table extended, a save migration, a CarDef profile and a bare `rocks()`)
+gave a black screen in the browser while the game ran on (music). Most likely its body/hull
+meshes produced NaN vertices: once one car is in view, NaNs spread through the post passes and
+blank the frame. Note: a scenery-only shot (`wasm_dev_shot` hides vehicles) still rendered;
+always check new vehicles with `--game`. Redo it starting from a COPY of the compact's CarDef
+scaled to the Rocks-e size, test with a spawned one in view, and check `wheels[]`, `gHull` and the
+far/mid LODs for the new kind before adding the details.
 
 **Player screenshots (user, 2026-12-30, later):** the dev shot path (`wasm_dev_shot`,
 `wasm_dev_cam`, the capture in `tools/shots/shot.mjs`) could become an in-game photo mode: hide
