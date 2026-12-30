@@ -201,7 +201,8 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
   node tools/shots/shot.mjs stop                  # or let it stop itself after 30 min idle
   ```
   About 1 s a view (3 views in under 3 s) on the running session. It reloads by itself when
-  `version.json` changes. `--showcase` turns on the facade showcase, `--game` keeps the HUD and
+  `version.json` changes. Smaller files for cheaper reading: `--scale 0.5` (320x180), `--width 400`,
+  `--jpeg [Q]`. `--showcase` turns on the facade showcase, `--game` keeps the HUD and
   people, `--once` runs a private Chrome and kills it afterwards. Dev exports behind it (off unless
   called): `_wasm_dev_shot(on)`, `_wasm_dev_cam(ex,ey,ez,tx,ty,tz,fov)` (fov <= 0 hands the camera
   back), `_wasm_dev_settle()` (builds the near ring now, returns the tiles still missing).

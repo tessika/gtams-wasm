@@ -15,6 +15,9 @@
 // Shot options:
 //   --hour H       hour for views without one (default 13)
 //   --showcase     facade showcase on (view it with -157,-755,-1.571); --no-showcase turns it off
+//   --scale R      downscale the saved image by R (0.1-1, e.g. 0.5 gives 320x180 from 640x360)
+//   --width PX     or: the saved image width in pixels (height keeps the aspect)
+//   --jpeg [Q]     save JPEG (quality Q, default 80) instead of PNG; much smaller files
 //   --game         keep the HUD, hero, people and traffic for these views (default: scenery only)
 //   --once         no session: boot a private Chrome, shoot, kill it (slow, ~25 s)
 //   --timeout S    hard limit for the call (default 30 + 3 s a view, or 90 when it has to boot)
@@ -36,7 +39,7 @@ const T0 = Date.now();
 
 // ---------------- arguments ----------------
 const args = process.argv.slice(2);
-const opt = { url: 'http://127.0.0.1:8777/index.html', size: '640x360', hour: 13, timeout: 0, idle: 30, showcase: null, game: false, once: false, swiftshader: false, verbose: false };
+const opt = { url: 'http://127.0.0.1:8777/index.html', size: '640x360', hour: 13, timeout: 0, idle: 30, showcase: null, scale: 1, width: 0, jpeg: 0, game: false, once: false, swiftshader: false, verbose: false };
 const pos = [];
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
@@ -47,11 +50,14 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--idle') opt.idle = Number(args[++i]);
   else if (a === '--showcase') opt.showcase = true;
   else if (a === '--no-showcase') opt.showcase = false;
+  else if (a === '--scale') opt.scale = Number(args[++i]);
+  else if (a === '--width') opt.width = Number(args[++i]);
+  else if (a === '--jpeg') opt.jpeg = /^\d+$/.test(args[i + 1] || '') ? Number(args[++i]) : 80;
   else if (a === '--game') opt.game = true;
   else if (a === '--once') opt.once = true;
   else if (a === '--swiftshader') opt.swiftshader = true;
   else if (a === '--verbose' || a === '-v') opt.verbose = true;
-  else if (a === '-h' || a === '--help') { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 25).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(0); }
+  else if (a === '-h' || a === '--help') { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 28).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(0); }
   else pos.push(a);
 }
 const log = (...m) => opt.verbose && console.log(`[${((Date.now() - T0) / 1000).toFixed(1)}s]`, ...m);
@@ -180,9 +186,13 @@ async function shoot(c, s, out, views) {
     } else {
       await c.frames(150);  // older builds: the streamer adds ~4.5 ms of tiles per frame
     }
-    const r = await c.send('Page.captureScreenshot', { format: 'png' });
+    // The session renders at its --size; the capture is downscaled by the compositor (no extra tools).
+    const k = Math.min(1, Math.max(0.05, opt.width > 0 ? opt.width / s.W : opt.scale || 1));
+    const shot = { format: opt.jpeg ? 'jpeg' : 'png', ...(opt.jpeg ? { quality: Math.min(100, opt.jpeg) } : {}) };
+    shot.clip = { x: 0, y: 0, width: s.W, height: s.H, scale: k };  // always clip: a scaled capture otherwise leaves the next one cropped
+    const r = await c.send('Page.captureScreenshot', shot);
     if (!r.result?.data) throw new Error('screenshot failed: ' + JSON.stringify(r.error || r));
-    const file = `${out}_${n++}.png`;
+    const file = `${out}_${n++}.${opt.jpeg ? 'jpg' : 'png'}`;
     fs.writeFileSync(file, Buffer.from(r.result.data, 'base64'));
     console.log(`${file}  ${v.src}  ${((Date.now() - t) / 1000).toFixed(1)}s`);
   }
