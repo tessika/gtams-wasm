@@ -54892,7 +54892,13 @@ struct Life {
     const float h = gEnv.hour;
     float a;
 #if GTAMS
-    a = (gtamsOnSquare(p.x, p.z) || gtamsOnDam(p.x, p.z)) ? hourly(h, .62f, .70f, .22f) : hourly(h, .40f, .44f, .14f);
+    {
+      // The tourist heart is always busy: Centraal and Stationsplein, Damrak to the Dam and Rokin,
+      // Kalverstraat (user: always busy, lively with tourists). The Nieuwmarkt square keeps its own.
+      const bool station = p.x > -330 && p.x < 120 && p.z > -780 && p.z < -560;
+      const bool heart = station || gtamsOnDam(p.x, p.z) || Kit::gtamsCorridorDense(p.x, p.z);
+      a = heart ? hourly(h, .80f, .90f, .34f) : gtamsOnSquare(p.x, p.z) ? hourly(h, .62f, .70f, .22f) : hourly(h, .40f, .44f, .14f);
+    }
     return a * (1 - .28f * gEnv.rain);
 #endif
     if (p.x > 262 && p.x < 640 && p.z > -10 && p.z < 400)
@@ -55016,7 +55022,9 @@ struct Life {
       const int ds = districtAt(c + vec3{0, 5, 0});
       if (l.kind == WalkNet::SIDE && inPark(l.p.x, l.p.z)) w = .6f;
       if (ds == DS_THEATER && c.x > 264 && c.x < 616 && ave) w = c.z > -90 ? 3.2f : 2.2f;
-      if (c.x < -98 && l.kind == WalkNet::SIDE) w *= .7f;
+#if !GTAMS
+      if (c.x < -98 && l.kind == WalkNet::SIDE) w *= .7f;  // NYC: thinner west of Broadway (in Amsterdam this thinned Damrak and the Dam)
+#endif
       v.push_back({i, w * bustle(c), q, off});
     });
     auto span = [&](const Run &u, float R) {
@@ -68291,6 +68299,9 @@ inline float Traffic::density(int id) const {
   if (q.kind == RK_STREET) k *= stHW(33) < q.hw ? .85f : ds == DS_HELLS || ds == DS_TURTLE ? .55f : .72f;
   if (q.kind == RK_BROADWAY) k *= 1.05f;
   if (l.spd > 16) k = std::min(k, 3.4f);
+#if GTAMS
+  k *= 1.5f;  // Amsterdam: two thirds of the mix are bikes (kindFor), so a busier street is mostly more cyclists
+#endif
   return k * day * .01f * geo[id].ease;
 }
 inline int Traffic::kindFor(int id) {
