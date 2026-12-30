@@ -618,6 +618,26 @@ address the name must be the address's street, or the anchor is on the wrong wal
 Use `probe` to prove a "gap" or a "wall across a street" before and after your change, e.g.
 `$H/probe -494.5 -170` → `street 'Gravenstraat' kind 2 width 3.4 dist 0.3 ... inside 0 water 0`.
 
+### 11.3b Visual self-check: `tools/shots/shot.mjs` (do this for everything you build)
+
+Look at your work before you open the PR, and paste one or two shots into it. The tool keeps the
+game booted in a headless Chrome and saves scenery-only shots (no HUD, people or traffic) in
+about a second each:
+
+```sh
+./build.sh wasm                                   # your tree's bundle into web/
+python3 -m http.server 8790 -d web &              # serve it (the maintainer's 8777 serves main)
+node tools/shots/shot.mjs --url http://127.0.0.1:8790/index.html /tmp/me -700,-100,0 --width 320
+node tools/shots/shot.mjs /tmp/wall cam:-372,3,64,-369,7,58 --width 240   # eye x,y,z -> target x,y,z
+node tools/shots/shot.mjs stop                    # always stop it (and your http.server) when done
+```
+
+- Views are `x,z,yaw[,hour]` (yaw: 0 east, 1.5708 south, 3.1416 west, -1.5708 north) or
+  `cam:ex,ey,ez,tx,ty,tz[,hour[,fov]]`. For a facade, stand ~7 m out from the wall middle.
+- Keep them small (`--width 200`–`320`). `--showcase` shows the facade library rows.
+- Check: no holes or slices, fronts on the right side of the wall, signs readable, nothing in the
+  middle of a street, your strip's edges meet the neighbours'.
+
 ### 11.4 `cmp` — prove the baker reproduces before you change it
 
 ```sh

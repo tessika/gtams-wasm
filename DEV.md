@@ -202,7 +202,9 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
   ```
   About 1 s a view (3 views in under 3 s) on the running session. It reloads by itself when
   `version.json` changes. Smaller files for cheaper reading: `--scale 0.5` (320x180), `--width 400`,
-  `--jpeg [Q]`. `--showcase` turns on the facade showcase, `--game` keeps the HUD and
+  `--jpeg [Q]`. **Use `--width 200`–`320` for checks** (image tokens scale with pixels); aim a
+  `cam:` view from ~7 m in front of a wall at its middle (eye y 3, target y 7). Several small shots
+  can be tiled into one image before reading. `--showcase` turns on the facade showcase, `--game` keeps the HUD and
   people, `--once` runs a private Chrome and kills it afterwards. Dev exports behind it (off unless
   called): `_wasm_dev_shot(on)`, `_wasm_dev_cam(ex,ey,ez,tx,ty,tz,fov)` (fov <= 0 hands the camera
   back), `_wasm_dev_settle()` (builds the near ring now, returns the tiles still missing).
@@ -231,7 +233,7 @@ Work on `main`, one commit per action, no AI attribution; commit AND push after 
 feature; rebuild WASM and give the user a test checkpoint. Run `tools/harness/run.sh` and
 `tools/harness/diff.sh <ref>` before every commit that touches the city (Nieuwmarkt changes need
 the user's OK). Visual self-check: headless Chrome over CDP + `Module._wasm_dev_tp` (see the
-testing memory / `$TMPDIR/shots/shot.mjs`).
+`tools/shots/shot.mjs`, §1.5).
 
 **MAJOR: the future map (user, 2026-12-30).** The game will cover greater Amsterdam: the centre,
 West, Nieuw-West (Geuzenveld, Osdorp, De Aker, Nieuw Sloten, Sloterplas), Bos en Lommer,
@@ -263,6 +265,10 @@ undeveloped areas are hidden like undiscovered GTA map areas.
   `hotelDoor`, the `inns()` table).
 - **Royal Palace:** remove the extra dark shape on the roof; the rear and sides need work so the
   building sits right in its surroundings (nothing fancy).
+
+**Player screenshots (user, 2026-12-30, later):** the dev shot path (`wasm_dev_shot`,
+`wasm_dev_cam`, the capture in `tools/shots/shot.mjs`) could become an in-game photo mode: hide
+the HUD, free camera, save a PNG from the canvas.
 
 **Character editor (user, 2026-12-30, not urgent):** players ask for one. Start small but design
 it to extend: the player's `Look` (skin, hair, top/pants/shoes and their colours, hat, bag,
