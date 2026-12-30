@@ -185,29 +185,62 @@ static void gtamsChartBuild(Chart &c) {
   gtamsChartFog(c);  // the undiscovered future districts, over everything
 }
 
-// Undiscovered areas, as on a GTA map: every zone of the future map that is not live lies under a
-// fog of soft overlapping clouds, so the city ends in haze rather than at a hard edge. Called at the
-// end of gtamsChartBuild, so it lies over everything else.
+// Undiscovered areas, as on a GTA map: the unbuilt parts of the future zones are a flat grey with
+// the district names on them (cloud discs read as blotches); built parts always show.
+// Called at the end of gtamsChartBuild, so it lies over everything else.
 static void gtamsChartFog(Chart &c) {
-  Rng r(0xf06);
-  for (int i = 0; i < GTAMS_ZONES_N; i++) {
-    const GtamsZone &z = GTAMS_ZONES[i];
+  // Where the city really is: a 25 m grid marking every cell any building, street or canal
+  // touches, grown by one cell. The fog fills only unmarked cells, so it follows the city's own
+  // outline (no rectangle) and never hides anything that is built, even past the map bounds.
+  const GtamsExtent &fut = gtamsZonesExtent();
+  const float C = 25.f;
+  const int NX = (int)((fut.x1 - fut.x0) / C) + 2, NZ = (int)((fut.z1 - fut.z0) / C) + 2;
+  std::vector<uint8_t> built(NX * NZ, 0);
+  auto mark = [&](float x, float z) {
+    const int i = (int)((x - fut.x0) / C), j = (int)((z - fut.z0) / C);
+    if (i >= 0 && j >= 0 && i < NX && j < NZ) built[j * NX + i] = 1;
+  };
+  auto line = [&](vec2 a, vec2 b) {
+    const float L = std::max(len(b - a), 1e-3f);
+    for (float t = 0; t <= L; t += C * .5f) mark(a.x + (b.x - a.x) * (t / L), a.y + (b.y - a.y) * (t / L));
+    mark(b.x, b.y);
+  };
+  auto ringOf = [&](const vec2 *p, int n) {
+    for (int k = 0; k < n; k++) line(p[k], p[(k + 1) % n]);
+  };
+  for (const GtamsUnit &u : GTAMS_UNITS) {
+    for (int i = 0; i < u.massN; i++) ringOf(u.masses[i].p, u.masses[i].n);
+    for (int i = 0; i < u.wayN; i++)
+      for (int k = 0; k + 1 < u.ways[i].n; k++) line(u.ways[i].p[k], u.ways[i].p[k + 1]);
+    for (int i = 0; i < u.waterN; i++) ringOf(u.waters[i].p, u.waters[i].n);
+  }
+  std::vector<uint8_t> near_ = built;  // grown by one cell
+  for (int j = 0; j < NZ; j++)
+    for (int i = 0; i < NX; i++)
+      if (built[j * NX + i])
+        for (int dj = -1; dj <= 1; dj++)
+          for (int di = -1; di <= 1; di++) {
+            const int a = i + di, b = j + dj;
+            if (a >= 0 && b >= 0 && a < NX && b < NZ) near_[b * NX + a] = 1;
+          }
+  for (int zi = 0; zi < GTAMS_ZONES_N; zi++) {
+    const GtamsZone &z = GTAMS_ZONES[zi];
     if (z.status >= 3) continue;
-    const vec2 lo{z.x0, z.z0}, hi{z.x1, z.z1}, mid = (lo + hi) * .5f;
-    // the zone itself: land, then the haze over it
-    c.rect(z.x0, z.z0, z.x1, z.z1, Ink::C(0x5c5650));
-    c.rect(z.x0, z.z0, z.x1, z.z1, Ink::C(0xb9bcc0, z.status == 2 ? .55f : .78f));
-    // clouds: discs of light haze scattered over it, so it reads blurred, not flat
-    const float area = (z.x1 - z.x0) * (z.z1 - z.z0);
-    const int n = std::min(60, 6 + (int)(area / 250000.f));
-    for (int k = 0; k < n; k++) {
-      const vec2 cc{r.r(z.x0, z.x1), r.r(z.z0, z.z1)};
-      const float rad = r.r(120.f, 420.f);
-      vec2 ring[14];
-      for (int q = 0; q < 14; q++) ring[q] = cc + vec2{cosf(q * TAU / 14), sinf(q * TAU / 14)} * rad;
-      gtamsMapFill(c, ring, 14, Ink::C(0xe4e6e8, r.r(.10f, .22f)));
+    const vec4 col = Ink::C(z.status == 2 ? 0x8c9096 : 0x9a9ea4);  // one flat, opaque haze
+    const int i0 = std::max(0, (int)((z.x0 - fut.x0) / C)), i1 = std::min(NX - 1, (int)((z.x1 - fut.x0) / C));
+    const int j0 = std::max(0, (int)((z.z0 - fut.z0) / C)), j1 = std::min(NZ - 1, (int)((z.z1 - fut.z0) / C));
+    for (int j = j0; j <= j1; j++) {
+      int run = -1;
+      for (int i = i0; i <= i1 + 1; i++) {
+        const bool fog = i <= i1 && !near_[j * NX + i];
+        if (fog && run < 0) run = i;
+        if (!fog && run >= 0) {
+          c.rect(std::max(z.x0, fut.x0 + run * C), std::max(z.z0, fut.z0 + j * C), std::min(z.x1, fut.x0 + i * C), std::min(z.z1, fut.z0 + (j + 1) * C), col);
+          run = -1;
+        }
+      }
     }
-    c.cut(mid, len(hi - lo) * .5f + 450);
+    c.cut({(z.x0 + z.x1) * .5f, (z.z0 + z.z1) * .5f}, len(vec2{z.x1 - z.x0, z.z1 - z.z0}) * .5f + 50);
   }
 }
 static void gtamsChartMarks(Chart &c) {
