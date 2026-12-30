@@ -36,7 +36,7 @@ build_wasm() {
   # Rename the artifacts with the build hash as suffix: every build lives at its own unique URL,
   # so no cache slot (browser, CDN, service worker, proxy) can ever serve an old bundle under a
   # current name. version.json points the loader at the current pair.
-  rm -f "$ROOT/web"/gtams.*.js "$ROOT/web"/gtams.*.wasm
+  rm -f "$WEB"/gtams.*.js "$WEB"/gtams.*.wasm
   mv "$WEB/gtams.js" "$WEB/gtams.$HASH.js"
   mv "$WEB/gtams.wasm" "$WEB/gtams.$HASH.wasm"
   # Build time (UTC, ISO 8601) so the loading ticket can show when this bundle was made.

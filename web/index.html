@@ -1468,6 +1468,7 @@
         go.style.cssText = 'background:#f5c518;color:#111;border:0;border-radius:7px;padding:6px 12px;font:700 13px system-ui;cursor:pointer';
         go.onclick = function () {
           if (build) sessionStorage.setItem(UPDATE_KEY, build);
+          try { if (Module._wasm_save) Module._wasm_save(); } catch (_) {}
           window.location.reload();
         };
         var later = document.createElement('button');

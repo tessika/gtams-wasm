@@ -78626,6 +78626,12 @@ struct Saves {
       const ssize_t k = ::write(f, s.data() + n, s.size() - n);
       if (k > 0)
         n += (size_t)k;
+  // seconds between two saves of just the place and the time; in the browser it is a short text in localStorage
+#ifdef __EMSCRIPTEN__
+  static constexpr float EVERY = 10;
+#else
+  static constexpr float EVERY = 60;
+#endif
       else if (k == 0 || errno != EINTR)
         break;
     }
@@ -78751,8 +78757,8 @@ struct Saves {
     }
     if (due > 0) {
       if ((due -= dt) <= 0) due = put(true) ? -1 : .05f;
-    } else if ((t += dt) > 60)
-      t = put(false) ? 0 : 59;
+    } else if ((t += dt) > EVERY)
+      t = put(false) ? 0 : EVERY - 1;
   }
   // The last word, on every way out. A new game that has hardly begun leaves the old one alone.
   void quit() {
@@ -78760,6 +78766,9 @@ struct Saves {
     if (pen.joinable()) pen.join();
     if (result.exchange(0) == 2) last.clear();
     SaveData d = held;
+#ifdef __EMSCRIPTEN__
+    js_save_claim();
+#endif
     if (on && (ours || take().secs > 60)) d = take();
     keep(d);
     const std::string s = text(d);
@@ -81636,8 +81645,9 @@ EMSCRIPTEN_KEEPALIVE void wasm_toggle_slowmo() {
   gSand.announce(gSand.slowMo ? "SLOW-MO ON" : "SLOW-MO OFF", gSand.slowMo ? "CINEMATIC BULLET-TIME" : "FULL SPEED", 0xf6c94c, 1.5f);
 }
 EMSCRIPTEN_KEEPALIVE void wasm_save() {  // the page is being hidden or closed
-  // as in quit(): a new game that has hardly begun leaves the old one alone
-  if (WasmApp::ready && saves.on && !saves.off && (saves.ours || saves.take().secs > 60)) saves.put(false);
+  // A new game counts from its third second (START OVER asks twice): it used to be dropped for a whole minute, and a
+  // reload in that time went on with the game before it, somewhere else in the city.
+  if (WasmApp::ready && saves.on && !saves.off && (saves.ours || saves.take().secs > 3)) saves.put(false);
 }
 EMSCRIPTEN_KEEPALIVE void wasm_award_cash(int amt) {
   if (!WasmApp::ready || amt <= 0) return;

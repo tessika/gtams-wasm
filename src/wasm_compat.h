@@ -518,7 +518,19 @@ static inline void CGContextSetTextPosition(CGContextRef g, double x, double y) 
 
 // LocalStorage save bridge
 EM_JS(void, js_save_write, (const char *txt), {
-  try { localStorage.setItem('gridlock02_save_v1', UTF8ToString(txt)); } catch (e) {}
+  try {
+    var owner = localStorage.getItem('gtams_save_owner');
+    if (owner && owner !== Module.gtamsTab) {
+      if (!document.hasFocus()) return;
+      localStorage.setItem('gtams_save_owner', Module.gtamsTab = Module.gtamsTab || Date.now() + '-' + Math.random());
+    }
+    localStorage.setItem('gridlock02_save_v1', UTF8ToString(txt));
+  } catch (e) {}
+// Several tabs of the game share one save. The tab that was played last owns it: an old tab that is closed or put
+// away later must not write its older place over the newer one.
+EM_JS(void, js_save_claim, (), {
+  try { localStorage.setItem('gtams_save_owner', Module.gtamsTab = Module.gtamsTab || Date.now() + '-' + Math.random()); } catch (e) {}
+});
 });
 EM_JS(char *, js_save_read, (), {
   try {
