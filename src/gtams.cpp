@@ -47034,6 +47034,7 @@ struct Mixer {
   Radio radio;
   std::atomic<bool> music{true};
   std::atomic<int> station{0};
+  std::atomic<bool> world{false};  // an internet station plays instead, see setWorld
   AudioUnit unit = nullptr;
   std::vector<Wave> bank[SX_N];
   std::atomic<bool> up[SX_N] = {}, songUp{false}, talkUp{false};
@@ -47767,10 +47768,11 @@ struct Mixer {
     ease(sPan, in.boomPan, 9);
     ease(sTape, in.tape, 7);
     ease(sCut, lerp(.16f, .72f, sat(in.boom)), 6);
-    const int SN = songUp.load(std::memory_order_acquire) ? (int)song.size() : 0, st = station.load(std::memory_order_relaxed);
+    const int SN = songUp.load(std::memory_order_acquire) ? (int)song.size() : 0;
+    const int st = world ? (int)ST_OFF : station.load(std::memory_order_relaxed);
     const float dk = 1.9f * (1 - .7f * (1 - duck));
-    const float b0 = ease(g[6], music ? in.boom : 0.f, 5);
-    const float th0 = ease(themeG, in.theme, 1.6f);
+    const float b0 = ease(g[6], music && !world ? in.boom : 0.f, 5);
+    const float th0 = ease(themeG, world ? 0.f : in.theme, 1.6f);
     const bool box = (g[6] > 0 || themeG > .001f) && SN > 4;
     // turning the dial: a burst of static and a whistle that slides away
     if (st != heard) {
@@ -47965,7 +47967,14 @@ struct Audio : Mixer {
   void tune(int st) {
     station = st;
     tuned = gTime;
-    radio.want.store(++serial << 8 | st, std::memory_order_release);
+    radio.want.store(++serial << 8 | (world ? ST_OFF : st), std::memory_order_release);
+  }
+  // An internet station plays on the page (web/radio.js): the car radio, the tape and the theme keep quiet meanwhile,
+  // and the studio composes nothing.
+  void setWorld(bool on) {
+    if (world == on) return;
+    world = on;
+    radio.want.store(++serial << 8 | (on ? ST_OFF : (int)station), std::memory_order_release);
   }
   // The B key: the next station at the wheel, the tape on or off anywhere else.
   void button() {
@@ -77100,8 +77109,8 @@ struct Hud {
     }
     {
       const bool dial = (hero.mode == PM_CAR || hero.mode == PM_BIKE) && hero.veh >= 0 && cars.v[hero.veh].s().cls != VC_BICYCLE;
-      gDash.station = dial ? snd.stationName() : "";
-      gDash.song = dial ? snd.stationStyle() : "";
+      gDash.station = !dial ? "" : snd.world ? "WORLD RADIO" : snd.stationName();
+      gDash.song = !dial || snd.world ? "" : snd.stationStyle();
     }
     if (gDash.station != station || gDash.song != song) {
       bool st = gDash.station != station;
@@ -82147,6 +82156,7 @@ EMSCRIPTEN_KEEPALIVE void wasm_set_quality(int q) {
   R.envBakeValid = false;
 }
 EMSCRIPTEN_KEEPALIVE void wasm_toggle_mute() { ears.mute = !ears.mute; }
+EMSCRIPTEN_KEEPALIVE void wasm_world_radio(int on) { snd.setWorld(on != 0); }
 EMSCRIPTEN_KEEPALIVE void wasm_set_mobile(int m) { WasmApp::isMobile = m != 0; }
 EMSCRIPTEN_KEEPALIVE void wasm_set_touch_ui(int on) { gWasmTouchUi = on != 0; }
 EMSCRIPTEN_KEEPALIVE void wasm_set_cover(float top, float foot, float left, float right) {

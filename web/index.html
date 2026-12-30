@@ -1295,6 +1295,7 @@
         <div class="tool-row">
           <button type="button" class="rail-btn" id="btn-cam">Camera</button>
           <button type="button" class="rail-btn" id="btn-radio">Radio</button>
+          <button type="button" class="rail-btn" id="btn-world">World radio</button>
           <button type="button" class="rail-btn" id="btn-help">Controls</button>
           <button type="button" class="rail-btn" id="btn-char">Character</button>
           <button type="button" class="rail-btn" id="btn-install">Install App</button>
@@ -2116,6 +2117,32 @@
         }
       }
 
+      // Real internet stations (radio.js): fetched the first time a player opens the panel, nothing of it runs before.
+      let worldRadio = null;
+      function openWorldRadio() {
+        setMoreOpen(false);
+        if (worldRadio) { worldRadio.open(true); return; }
+        const js = document.createElement('script');
+        js.src = 'radio.js?v=' + (window.__gtamsBuild || '0');
+        js.onload = function () {
+          if (worldRadio) return;
+          worldRadio = window.WorldRadio({
+            stage: stage,
+            playing: function (on) { if (Module._wasm_world_radio) Module._wasm_world_radio(on ? 1 : 0); },
+            opened: function (on) {
+              if (!on) return;
+              if (document.pointerLockElement === canvas) document.exitPointerLock();
+              if (Module._wasm_release_all) Module._wasm_release_all();
+            }
+          });
+          hushWorldRadio();
+          worldRadio.open(true);
+        };
+        js.onerror = function () { js.remove(); };
+        document.head.appendChild(js);
+      }
+      function hushWorldRadio() { if (worldRadio) worldRadio.hush(audioMuted || asleep); }
+
       // Top rail & drawer actions. Every handler blurs its button afterwards:
       // a focused <button> re-fires click on Space/Enter, and the player presses
       // those constantly while walking and driving - a stale focus on a Fast
@@ -2136,7 +2163,8 @@
       });
 
       btnCam.addEventListener('click', function (ev) { unfocus(ev); setMoreOpen(false); initAudio(); pulseKey(K.CAM, 1); });
-      btnRadio.addEventListener('click', function (ev) { unfocus(ev); setMoreOpen(false); initAudio(); pulseKey(K.MUSIC, 1); });
+      btnRadio.addEventListener('click', function (ev) { unfocus(ev); setMoreOpen(false); initAudio(); if (worldRadio && worldRadio.on) worldRadio.next(); else pulseKey(K.MUSIC, 1); });
+      document.getElementById('btn-world').addEventListener('click', function (ev) { unfocus(ev); initAudio(); openWorldRadio(); });
       btnSlowmo.addEventListener('click', function (ev) {
         unfocus(ev);
         setMoreOpen(false);
@@ -2608,6 +2636,13 @@
           charKey(ev);
           return;
         }
+        if (worldRadio && worldRadio.isOpen) {
+          if (ev.code === 'Escape') {
+            ev.preventDefault();
+            worldRadio.open(false);
+          }
+          return;
+        }
         if (dailyOpen) {
           if (ev.code === 'Escape') {
             ev.preventDefault();
@@ -2641,6 +2676,10 @@
         if (ev.repeat) return;
         noteInput(false);
         initAudio();
+        if (k === K.MUSIC && worldRadio && worldRadio.on) {
+          worldRadio.next();
+          return;
+        }
         setKey(k, true, 0);
       });
 
@@ -2680,6 +2719,7 @@
         Module._wasm_sleep(on ? 1 : 0);
         if (audioCtx) (on ? audioCtx.suspend() : audioCtx.resume()).catch(function () {});
         window.__gtamsAsleep = on;
+        hushWorldRadio();
       }
       window.addEventListener('focus', function () { sleepGame(false); });
       document.addEventListener('visibilitychange', function () { sleepGame(document.hidden); });
@@ -3196,6 +3236,7 @@
         stage.classList.toggle('is-title', gMode === 0);
         stage.classList.toggle('is-map', inChart);
         audioMuted = isMuted;
+        hushWorldRadio();
         updateAudioButton();
         btnSlowmo.setAttribute('aria-pressed', currentSlowMo ? 'true' : 'false');
 
