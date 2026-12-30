@@ -842,6 +842,202 @@ void lmBeurs(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fi
   }
 }
 
+// ---- Hirsch building (Leidseplein 25) ----
+// The former Hirsch & Cie department store (1912) with the Apple Store: pale sandstone, round-arched shop windows under a
+// balustrade, three floors of windows with iron balconies between tall pilasters, a heavy cornice, and the round corner on
+// the square. The store has the corner entrance and the windows next to it on both streets, each a lit room behind glass.
+void lmAppleLogo(MB &m, float cx, float cy, float s, float z) {
+  const int N = 40;
+  vec2 p[N];
+  for (int i = 0; i < N; i++) {
+    const float a = TAU * i / N, dx = cosf(a), dy = sinf(a);
+    float r = .5f + .03f * fabsf(dx) - .09f * expf(-16.f * (a - PI * .5f) * (a - PI * .5f)) - .05f * expf(-25.f * (a - PI * 1.5f) * (a - PI * 1.5f));
+    const float bx = .66f, by = .1f, br = .25f, t = bx * dx + by * dy, d2 = bx * bx + by * by - t * t;  // the bite
+    if (t > 0 && d2 < br * br) r = std::min(r, t - sqrtf(br * br - d2));
+    p[i] = {cx + dx * r * s, cy + dy * r * s};
+  }
+  for (int i = 0; i < N; i++) gfTri(m, {cx, cy}, p[i], p[(i + 1) % N], z);
+  const vec2 a{cx, cy + .5f * s}, b{cx + .2f * s, cy + .76f * s};
+  gfTri(m, a, {cx + .17f * s, cy + .54f * s}, b, z);
+  gfTri(m, a, b, {cx + .02f * s, cy + .67f * s}, z);
+}
+void lmHirsch(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
+  const unsigned stone = 0xc6b99f, pale = 0xd6cab2, iron = 0x26282a;
+  const float H = 19.8f, G = 6.4f;  // the cornice, the top of the shop floor
+  const vec2 corner{-1212.4f, 1013.85f};
+  GtamsFacadeStyle st;
+  st.wallMat = M_STONE;
+  st.wall = stone;
+  st.stone = pale;
+  st.frame = 0xe8e4da;
+  st.smallPanes = false;
+  const Finish wallF = S(stone, M_STONE, .9f, 0, .2f), stoneF = S(pale, M_STONE, .85f, 0, .3f), ironF = S(iron, M_METAL, .5f);
+  // The shop-floor wall from xa to xb with an arched opening: 0 a shop window, 1 an Apple window, 2 the Apple entrance.
+  auto shop = [&](MB &m, float xa, float xb, float aw, float ay, int kind, int k) {
+    const int N = fine ? 12 : 6;
+    const float cx = (xa + xb) * .5f, top = ay + aw;
+    std::vector<vec2> arc(N + 1);
+    for (int i = 0; i <= N; i++) arc[i] = {cx + cosf(PI * i / N) * aw, ay + sinf(PI * i / N) * aw};
+    m.st = wallF;
+    gfRect(m, xa, 0, cx - aw, G, 0);
+    gfRect(m, cx + aw, 0, xb, G, 0);
+    for (int i = 0; i < N; i++) {
+      gfTri(m, arc[i], arc[i + 1], {arc[i].x, G}, 0);
+      gfTri(m, arc[i + 1], {arc[i + 1].x, G}, {arc[i].x, G}, 0);
+    }
+    if (fine) {
+      m.st = stoneF;
+      for (int i = 0; i < N; i++) gfBand(m, arc[i], arc[i + 1], .16f, {cx, ay}, -.5f, .08f);
+      for (float s : {-1.f, 1.f}) m.bbox({cx + s * (aw - .08f) - .08f, 0, -.5f}, {cx + s * (aw - .08f) + .08f, ay, .08f});
+      m.bbox({cx - .22f, top - .1f, 0}, {cx + .22f, top + .5f, .2f}, 16);  // keystone
+    }
+    if (!kind) {
+      m.st = S(0xffffff, M_SHOPWIN, .1f);
+      m.quadUV({cx - aw, .5f, -.3f}, {cx + aw, .5f, -.3f}, {cx + aw, ay, -.3f}, {cx - aw, ay, -.3f}, {k * 4.f, 0, k * 4.f + aw * 2, 3.9f});
+      m.st = S(0x2a2f33, M_PLAIN, .25f);
+      for (int i = 0; i < N; i++) gfTri(m, {cx, ay}, arc[i], arc[i + 1], -.3f);
+      m.st = wallF;
+      m.bbox({cx - aw, 0, -.4f}, {cx + aw, .5f, 0}, 16 | 4);
+    } else if (!fine) {
+      m.st = S(0xc9c6bd, M_GLOW, .6f, .06f);
+      gfRect(m, cx - aw, 0, cx + aw, ay, -.3f);
+      for (int i = 0; i < N; i++) gfTri(m, {cx, ay}, arc[i], arc[i + 1], -.3f);
+    } else {  // the store: a white room with light lines, oak tables and trees
+      const float B = kind == 2 ? -6.f : -4.f, X0 = cx - aw - .3f, X1 = cx + aw + .3f;
+      m.st = S(0xa9a69e, M_PLAIN, .85f, .02f);
+      m.bbox({X0, 0, B - .1f}, {X1, top + .2f, B});
+      m.bbox({X0 - .1f, 0, B}, {X0, top + .2f, -.05f});
+      m.bbox({X1, 0, B}, {X1 + .1f, top + .2f, -.05f});
+      m.bbox({X0, top + .1f, B}, {X1, top + .2f, -.05f});
+      m.st = S(0x9a958b, M_STONE, .6f, .02f);
+      m.bbox({X0, 0, B}, {X1, .05f, 0});
+      m.st = S(0xffffff, M_GLOW, .4f, .25f);
+      for (float z = B + .7f; z < -.6f; z += 1.2f) m.bbox({X0 + .2f, top - .02f, z}, {X1 - .2f, top + .06f, z + .14f});
+      static const unsigned pic[] = {0x2f6fd0, 0xe07a34, 0x7a4fc0, 0x2f9a78};
+      m.st = S(pic[k & 3], M_GLOW, .5f, .03f);  // the picture wall
+      gfRect(m, cx - aw * .62f, 1.5f, cx + aw * .62f, 3.3f, B + .03f);
+      for (float z = -1.7f; z > B + .8f; z -= 2.2f) {
+        const float tw = aw * .62f, tx = kind == 2 && z > -2.f ? 99.f : cx;  // clear floor inside the doors
+        if (tx > 98.f) continue;
+        m.st = S(0xb98a55, M_WOOD, .5f, .05f);
+        m.bbox({tx - tw, .82f, z - .4f}, {tx + tw, .92f, z + .4f});
+        for (float s : {-1.f, 1.f}) m.bbox({tx + s * (tw - .12f) - .06f, .05f, z - .32f}, {tx + s * (tw - .12f) + .06f, .82f, z + .32f});
+        for (int i = 0; i < 5; i++) {
+          const float x = tx - tw + .25f + i * (tw * 2 - .5f) / 4;
+          m.st = S(i & 1 ? 0x17181a : 0xc9ccd0, M_METAL, .3f);
+          m.bbox({x - .13f, .92f, z - .1f}, {x + .13f, i & 1 ? .95f : 1.12f, z - .07f});
+        }
+      }
+      if (kind == 1 && (k & 1)) {  // a tree in a round planter
+        const vec3 q{cx + aw * .7f, 0, -1.f};
+        m.st = S(0xe4e1da, M_STONE, .7f);
+        m.cyl(q, q + vec3{0, .5f, 0}, .34f, .34f, 12, true);
+        m.st = S(0x5c4630, M_WOOD, .9f);
+        m.cyl(q, q + vec3{0, 2.3f, 0}, .05f, .04f, 6, false);
+        m.st = S(0x4f8a3c, M_PLAIN, .9f, .04f);
+        m.ball(q + vec3{0, 2.7f, 0}, {.62f, .75f, .62f}, 8, 6);
+      }
+      m.st = S(0x3a342e, M_METAL, .45f);  // slim bronze frames
+      for (float s : {-1.f, 1.f}) m.bbox({cx + s * aw * .5f - .03f, 0, -.42f}, {cx + s * aw * .5f + .03f, ay + aw * .84f, -.36f});
+      m.bbox({cx - aw, kind == 2 ? 2.75f : ay, -.42f}, {cx + aw, (kind == 2 ? 2.75f : ay) + .07f, -.36f});
+      if (kind == 2) {  // the glass doors, standing open
+        for (float s : {-1.f, 1.f}) {
+          const float x = cx + s * aw * .5f;
+          m.bbox({x - .03f, .05f, -1.5f}, {x + .03f, .12f, -.4f});
+          m.bbox({x - .03f, 2.6f, -1.5f}, {x + .03f, 2.67f, -.4f});
+          m.bbox({x - .03f, .05f, -1.5f}, {x + .03f, 2.67f, -1.44f});
+        }
+      }
+      m.st = S(0xffffff, M_GLOW, .3f, .12f);
+      lmAppleLogo(m, cx, kind == 2 ? ay + .75f : 2.9f, kind == 2 ? 1.25f : .7f, -.33f);
+    }
+  };
+  // The three upper floors of one bay: n windows side by side, iron balconies on every floor.
+  auto floors = [&](MB &m, float cx, float ww, int n, int k) {
+    for (int f = 0; f < 3; f++) {
+      const float y = 7.7f + f * 3.95f, wh = f == 2 ? 2.4f : 2.8f, hw = n * ww * .5f + (n - 1) * .12f;
+      for (int i = 0; i < n; i++) gfWindow(m, cx - hw + i * (ww + .24f), y, ww, wh, st, fine, k + i, b.seed + f * 7);
+      m.st = ironF;
+      m.bbox({cx - hw - .25f, y - .12f, 0}, {cx + hw + .25f, y - .04f, .5f});
+      m.bbox({cx - hw - .25f, y + .82f, .44f}, {cx + hw + .25f, y + .88f, .5f});
+      if (fine)
+        for (float x = cx - hw - .22f; x < cx + hw + .25f; x += .2f) m.bbox({x - .012f, y - .04f, .46f}, {x + .012f, y + .82f, .485f}, 16 | 1 | 2);
+    }
+  };
+  auto bands = [&](MB &m, float xa, float xb) {  // the balustrade over the shops, the cornice, the parapet
+    m.st = stoneF;
+    m.bbox({xa, G - .1f, 0}, {xb, G + .3f, .55f}, 16 | 1 | 2 | 4 | 8);
+    m.bbox({xa, G + .95f, .35f}, {xb, G + 1.1f, .55f});
+    if (fine)
+      for (float x = xa + .15f; x < xb; x += .32f) m.bbox({x - .06f, G + .3f, .39f}, {x + .06f, G + .95f, .51f}, 16 | 1 | 2 | 32);
+    gfCornice(m, xa, xb, H, .95f, st, fine, fine);
+    m.st = wallF;
+    m.bbox({xa, H, -.5f}, {xb, H + 1.5f, 0});
+    m.st = stoneF;
+    m.bbox({xa, H + 1.5f, -.6f}, {xb, H + 1.7f, .1f});
+  };
+  int seq = 0;
+  lmBays(b, 9.f, x0, x1, z0, z1, [&](MB &m, float xa, float xb, float, vec2 nrm, int k, int) {
+    const float w = xb - xa, cx = (xa + xb) * .5f;
+    const vec3 q = xform(m.X, {cx, 0, 0});
+    const vec2 d = vec2{q.x, q.z} - corner;
+    if (fabsf(d.x) < 3.1f && d.y < 3.f) return;  // the corner bay stands in front of these
+    const bool front = nrm.y < -.4f;             // the two street sides
+    seq = (int)(fabsf(d.x) / 5.f);
+    m.st = wallF;
+    if (front && w > 3.6f) {
+      gfRect(m, xa, G, xb, H, 0);
+      shop(m, xa, xb, std::min(1.75f, w * .42f), 3.5f, len(d) < 32.f ? 1 : 0, seq);
+    } else
+      gfRect(m, xa, 0, xb, H, 0);
+    if (w > 3.6f) floors(m, cx, 1.1f, 2, seq + k);
+    else if (w > 1.f && front) {  // a pilaster with its base and capital
+      m.st = stoneF;
+      m.bbox({cx - w * .32f, G + 1.1f, 0}, {cx + w * .32f, H - 1.3f, .16f}, 16 | 1 | 2);
+      m.bbox({cx - w * .42f, H - 1.3f, 0}, {cx + w * .42f, H - .7f, .3f}, 16 | 1 | 2 | 8);
+      m.bbox({xa, 0, 0}, {xb, .9f, .1f}, 16 | 1 | 2 | 4);
+    }
+    bands(m, xa, xb);
+  });
+  {
+    MB m = mb();
+    m.st = S(0x55595c, M_ROOF, .7f);
+    lmFootCap(m, b, H + .2f, x0, x1, z0, z1);
+  }
+  if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, H);
+  if (!lmIn(corner + vec2{0, 1}, x0, x1, z0, z1)) return;
+  // ---- the corner on the square ----
+  const vec2 r = gtamsFrontRight({0, 1});
+  const float W = 6.8f;
+  const vec2 o = corner - r * (W * .5f);
+  MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {0, 0, -1});
+  shop(m, 0, W, 2.35f, 3.3f, 2, 0);
+  m.st = wallF;
+  gfRect(m, 0, G, W, H, 0);
+  for (float x : {0.f, W - .1f}) m.bbox({x, 0, -1.4f}, {x + .1f, H + 1.5f, 0});
+  for (float s : {0.f, 1.f}) {  // the round of the corner either side of the bay (its footprint edges are too short for lmBays)
+    const float a = s ? W : -.8f, c2 = s ? W + .8f : -1.7f;
+    m.bbox({a, 0, -3.f}, {a + .8f, H + 1.5f, -.75f});
+    m.bbox({c2, 0, -3.5f}, {c2 + .9f, H + 1.5f, -1.3f});
+  }
+  floors(m, W * .5f, 1.15f, 3, 40);
+  bands(m, -.1f, W + .1f);
+  m.st = stoneF;
+  for (float x : {.1f, W - .9f}) {
+    m.bbox({x, G + 1.1f, 0}, {x + .8f, H - 1.3f, .2f}, 16 | 1 | 2);
+    m.bbox({x - .08f, H - 1.3f, 0}, {x + .88f, H - .7f, .34f}, 16 | 1 | 2 | 8);
+  }
+  // the round attic with its low dome
+  const vec3 c{corner.x, H, corner.y + 4.6f};
+  m = mb();
+  m.st = wallF;
+  m.cyl(c, c + vec3{0, 4.f, 0}, 4.f, 4.f, 24, true);
+  m.st = stoneF;
+  m.cyl(c + vec3{0, 3.6f, 0}, c + vec3{0, 4.1f, 0}, 4.35f, 4.35f, 24, true);
+  m.st = S(0x5d6a66, M_ROOF, .5f, 0, .25f);
+  m.ball(c + vec3{0, 4.1f, 0}, {3.8f, 1.7f, 3.8f}, 16, 6);
+}
+
 // Draws the landmark mass b claims (only from its drawing copy).
 void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
   bool drawer = false;
@@ -861,6 +1057,7 @@ void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, b
     case LM_INDUSTRIA: lmCivic(b, x0, x1, z0, z1, fine, 0x8a4a36, 0xd8c8a6, 26.f, {-450.f, 0.f}, false, true, true); break;
     case LM_BEURSPLEIN5: lmCivic(b, x0, x1, z0, z1, fine, 0x7c4636, 0xd6c6a4, 21.f, {-330.f, -190.f}, true, false); break;
     case LM_AMERICAN: lmCivic(b, x0, x1, z0, z1, fine, 0x9a5a3a, 0xd8c4a0, 21.f, {-1240.f, 975.f}, false, true); break;
+    case LM_HIRSCH: lmHirsch(b, x0, x1, z0, z1, fine); break;
     case LM_RIJKS: lmCivic(b, x0, x1, z0, z1, fine, 0x8a3a2c, 0xd9cba8, 24.f, {-1043.f, 1300.f}, false, false); break;  // Cuypers' brick, sandstone bands
   }
 }

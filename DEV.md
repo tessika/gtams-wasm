@@ -379,9 +379,7 @@ between stops; boats on the larger canals and near Centraal; Museumplein set pie
 coffeeshops, hotels and attractions per strip; expansion into West.
 
 **Proposed from GitHub (awaiting approval)** (triage only: nobody starts one before the user approves it by number):
-- #9 "apple store" (roccosavant-ship-it, 2026-12-30): model the Apple Store building at the Leidseplein (Hirsch building). Feature, with a
-  reference photo and a debug report of the spot. Medium. Recommended: a real landmark on a square already built, and the brand is
-  one of the known ones that find no wall there.
+- (none; #9 "apple store" was approved and shipped on 2026-12-30)
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
@@ -859,6 +857,11 @@ where it was: its only free qualifying wall is on the wrong (odd) side of Damstr
 - **Traffic lights (next):** the engine's junction signals work but no Amsterdam junction has `signal = true`, and
   `Kit::signalHeads` looks for Manhattan corners. Plan: group OSM `highway=traffic_signals` nodes (24 m), keep groups of four
   or more, gate only the lanes that enter the group, one axis and one offset per group, live lamps on the Dutch pole.
+
+### 7.2e Hirsch building / Apple Store (2026-12-30, issue #9)
+`lmHirsch` (landmarks.inc) draws the sandstone block at Leidseplein 25 on its baked footprint. The Apple Store has the corner
+entrance and every arched window within 32 m of the corner; each is a real room (tables, light lines, picture wall) behind the
+wall. The brand has no retail board there, so the retail audit lists `lp-apple-leidseplein-25` as undrawn: that is expected.
 
 ### 7.2d Hand-placed buildings and streets of homes (2026-12-30)
 - `src/gtams/hand_data.inc` (unit `HAND`, slot 33) holds buildings placed by hand where a rebake is not worth it; `gtamsHandMasses` draws them. First one: the Dirk hall at Tweede Hugo de Grootstraat 43, one floor high, 0.6 m in front of the flats above.
