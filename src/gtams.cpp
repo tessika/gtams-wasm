@@ -69061,6 +69061,13 @@ inline void Traffic::parked(vec3 c) {
         vec3 q = p + f * u + vec3{0, .25f, 0}, nn;
         if (W.collide(q, wide, .3f, 1.2f, nn)) blocked = true;
       }
+      // nor may any corner of it stand inside a building (a bike half in a façade cannot be taken)
+      const vec3 sd{-f.z, 0, f.x};
+      for (float u : {-1.f, 1.f})
+        for (float v : {-1.f, 1.f}) {
+          const vec3 c = p + f * (u * VEH[k.kind].half.x) + sd * (v * VEH[k.kind].half.z);
+          if (gtamsInsideMass(c.x, c.z)) blocked = true;
+        }
       if (blocked) {
         k.kind = -1;
         continue;
@@ -69690,8 +69697,10 @@ inline void Traffic::sync(int i, float dt) {
   vec3 F = a.F, T = a.T;
   if (!geo[a.plan[0]].level)
     for (vec3 *q : {&F, &T}) {
-      Ground g = W.ground(q->x, q->z, q->y + .5f);
-      if (fabsf(g.y - q->y) < .4f) q->y = g.y;
+      // Probe from 3 m up: an arched canal bridge rises well above its flat lane, and a probe
+      // from just over the lane started under the deck, so riders sank into the bridge.
+      Ground g = W.ground(q->x, q->z, q->y + 3.f);
+      if (g.y - q->y > -.4f && g.y - q->y < 2.8f) q->y = g.y;
     }
   const vec3 f = norm(F - T);
   c.p = T - f * sp.axR;
@@ -80872,6 +80881,25 @@ EMSCRIPTEN_KEEPALIVE int wasm_dev_wetbikes(float *out, int max) {  // max < 0: e
   return n;
 }
 EMSCRIPTEN_KEEPALIVE int wasm_dev_bails() { return gDevBails; }
+// Dev only: vehicle i -> out[0] kind, [1] footprint corners inside a building (of 8: ends and
+// sides at full and half length), [2] room at its home-side door spot, [3] room at the other.
+EMSCRIPTEN_KEEPALIVE void wasm_dev_veh_info(int i, float *out) {
+  if (i < 0 || i >= VEH_MAX || !cars.v[i].on) {
+    out[0] = -1;
+    return;
+  }
+  const Vehicle &c = cars.v[i];
+  const vec3 h = c.s().half;
+  int in = 0;
+  for (float u : {-1.f, -.5f, .5f, 1.f})
+    for (float v : {-1.f, 1.f}) {
+      const vec3 q = c.at({u * h.x, 0, v * h.z});
+      in += gtamsInsideMass(q.x, q.z);
+    }
+  const float hs = player.homeSide(c);
+  out[4] = c.locked ? 1.f : 0.f;
+  out[0] = (float)c.kind, out[1] = (float)in, out[2] = Player::roomAt(player.doorSpot(c, hs), i), out[3] = Player::roomAt(player.doorSpot(c, -hs), i);
+}
 EMSCRIPTEN_KEEPALIVE void wasm_dev_hero_at(float x, float z) {  // dev only: step the walker to a spot, no street snap
   if (hero.mode != PM_FOOT) return;
   hero.p = {x, W.ground(x, z, hero.p.y + 2).y, z};
