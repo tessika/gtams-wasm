@@ -860,6 +860,12 @@ where it was: its only free qualifying wall is on the wrong (odd) side of Damstr
   `Kit::signalHeads` looks for Manhattan corners. Plan: group OSM `highway=traffic_signals` nodes (24 m), keep groups of four
   or more, gate only the lanes that enter the group, one axis and one offset per group, live lamps on the Dutch pole.
 
+### 7.2d Hand-placed buildings and streets of homes (2026-12-30)
+- `src/gtams/hand_data.inc` (unit `HAND`, slot 33) holds buildings placed by hand where a rebake is not worth it; `gtamsHandMasses` draws them. First one: the Dirk hall at Tweede Hugo de Grootstraat 43, one floor high, 0.6 m in front of the flats above.
+- A building under 6 m high is all shop: its branded front runs the whole wall (up to 30 m), with three signs above 16 m.
+- `gtamsHomeStreet` (query.inc) lists streets of homes by name: no invented shop fronts, only real ones, and parked cars along both kerbs. First one: Gillis van Ledenberchstraat (the Sensemillia side street).
+- A shop front never attaches to a wall that another building stands right against (`gtamsRetailSnap`).
+
 ### 7.2c Buildings split by a passage can lose a half (2026-12-30)
 
 `apply_building_passages()` cuts a building along the public route under it, and each half is then kept or refused by its own

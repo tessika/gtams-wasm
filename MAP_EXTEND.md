@@ -181,9 +181,10 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 30 | C-25 | [-2320, -1520] × [-320, 160] | Bilderdijkpark, Hugo de Grootplein |
 | 31 | C-26 | [-2160, -1520] × [160, 720] | Da Costabuurt, Kinkerstraat |
 | 32 | C-27 | [-2120, -1320] × [720, 1200] | Helmersbuurt, Overtoom |
+| 33 | HAND | single buildings | placed by hand in `hand_data.inc` (Dirk, Tweede Hugo de Grootstraat); see DEV.md §7.2d |
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-34+. The next free slot is 33; the box index holds 64.
+south-west series continues at C-34+. The next free slot is 34; the box index holds 64.
 Live bounds (2026-12-30): `MAP_X0 = -2440, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680` (C-33 moved the
 west edge from -1640). West of x = -1640 only C-33's strip is built so far: the greens baker keeps a
 green wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on

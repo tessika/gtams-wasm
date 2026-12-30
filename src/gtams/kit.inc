@@ -796,6 +796,7 @@
       if (const int tb = gtamsTradeBoard(mid, b.seed + e); tb >= 0) fascia = tb;
       const int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
       if (cf < 0 && gtamsRedLight(mid.x, mid.y) && gfHash(b.seed, e + 31u) % 100 < 72) return;  // De Wallen: red windows instead (red.inc)
+      if (cf < 0 && gtamsOnHomeStreet(mid, inward)) return;
       if (cf >= 0) fascia = cf;
       shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
       gtamsShopsAt.push_back({mid, inward, shopW, fascia});
@@ -915,7 +916,8 @@
         if (gtamsArea(b.p, b.n) < 0) inn = inn * -1.f;
         vec2 mid = a + d * t;
         vec2 out = mid - inn * 2.1f;
-        if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;
+        const vec2 skin = mid - inn * .3f;  // another building stands right against this wall: nobody sees it
+        if (gtamsInsideMass(skin.x, skin.y) || gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;
         // Branded fronts belong on the larger roads. A steeg or alley keeps its plain house wall.
         // The corridor is read from the kerb the shopper stands on, not from a point inside the wall:
         // measuring 2.1 m in from the facade throws out fronts on every narrow-ish street.
@@ -1012,7 +1014,8 @@
           busy.push_back({u - q.w * .5f - GTAMS_BOARD_GAP, u + q.w * .5f + GTAMS_BOARD_GAP});
         }
         bool placed = false;
-        const float W0 = std::min(span - .3f, hotel ? 9.5f : 6.6f), Wmin = std::min(W0, 4.f);
+        const bool wide = mass->h < 6.f;  // a hall one floor high is all shop (hand_data.inc: Dirk)
+        const float W0 = std::min(span - .3f, wide ? 30.f : hotel ? 9.5f : 6.6f), Wmin = std::min(W0, 4.f);
         for (float W = W0; W >= Wmin - 1e-3f && !placed; W -= .5f) {
           const float umin = lo + W * .5f + GTAMS_BOARD_INSET, umax = hi - W * .5f - GTAMS_BOARD_INSET;
           // The board stays as close to its address as it can, but always on its own wall: an
@@ -1127,7 +1130,7 @@
         l.main = true;
         hotelDoor(mesh, 0, sl.w, l, GTAMS_INN0 + (fascia - gtamsFasciaHotel));
       } else {
-        shopLite(mesh, 0, sl.w, 12.f, fascia, 0xc8b8a0, 9100 + i);
+        shopLite(mesh, 0, sl.w, sl.w > 16.f ? sl.h : 12.f, fascia, 0xc8b8a0, 9100 + i);
         gtamsShopsAt.push_back({o + r * (sl.w * .5f), sl.inward, sl.w, fascia});
       }
     }

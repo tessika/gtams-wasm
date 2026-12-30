@@ -104,10 +104,11 @@ void gtamsC27Bridges(float x0, float x1, float z0, float z1, bool fine) {
     }
   }
 }
-void gtamsC27Masses(float x0, float x1, float z0, float z1, bool fine) {
+// Also draws the hand-placed buildings (hand_data.inc), which have no kit of their own.
+void gtamsC27Masses(float x0, float x1, float z0, float z1, bool fine, const GtamsMass *masses = C27_MASSES, int massN = C27_MASSES_N) {
   static const unsigned brick[] = {0x8d5b43, 0x7a4638, 0x9a6248, 0x6e4034, 0xa56a4c, 0x84503c, 0x734838};
-  for (int i = 0; i < C27_MASSES_N; i++) {
-    const GtamsMass &b = C27_MASSES[i];
+  for (int i = 0; i < massN; i++) {
+    const GtamsMass &b = masses[i];
     if (gtamsLandmarkOf(b) >= 0) {  // a landmark draws its own model (landmarks.inc)
       gtamsLandmark(b, x0, x1, z0, z1, fine);
       continue;
@@ -199,3 +200,4 @@ void gtamsC27Far(float x0, float x1, float z0, float z1) {
   if (x1 < C27_X0 || x0 > C27_X1 || z1 < C27_Z0 || z0 > C27_Z1) return;
   gtamsC27Baseline(x0, x1, z0, z1, false);
 }
+void gtamsHandMasses(float x0, float x1, float z0, float z1, bool fine) { gtamsC27Masses(x0, x1, z0, z1, fine, HAND_MASSES, HAND_MASSES_N); }

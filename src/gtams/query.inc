@@ -91,6 +91,7 @@ static const GtamsUnit GTAMS_UNITS[] = {
     {"C25", 30, C25_MASSES, C25_MASSES_N, C25_WAYS, C25_WAYS_N, C25_BRIDGES, C25_BRIDGES_N, C25_WATERS, C25_WATERS_N, true, 24.f, 1 << 30},
     {"C26", 31, C26_MASSES, C26_MASSES_N, C26_WAYS, C26_WAYS_N, C26_BRIDGES, C26_BRIDGES_N, C26_WATERS, C26_WATERS_N, true, 24.f, 1 << 30},
     {"C27", 32, C27_MASSES, C27_MASSES_N, C27_WAYS, C27_WAYS_N, C27_BRIDGES, C27_BRIDGES_N, C27_WATERS, C27_WATERS_N, true, 24.f, 1 << 30},
+    {"HAND", 33, HAND_MASSES, HAND_MASSES_N, nullptr, 0, nullptr, 0, nullptr, 0, true, 24.f, 1 << 30},  // placed by hand (hand_data.inc)
 };
 static const int GTAMS_UNIT_N = (int)(sizeof GTAMS_UNITS / sizeof GTAMS_UNITS[0]);
 static bool giReady = false;
@@ -322,6 +323,25 @@ static bool gtamsOnSquare(float x, float z) {
 }
 // C-07a: the Dam Square ring lives in dam_data.inc, hand-authored because GTAMS_SQUARE is the
 // Nieuwmarkt. Thirteen corners, so no box-index entry; bustle asks per walk link, not per frame.
+// Streets of homes, where only the real shops have a front and cars line both kerbs.
+static bool gtamsHomeStreet(const GtamsWay &w) { return w.name && !strcmp(w.name, "Gillis van Ledenberchstraat"); }
+// Does the wall at `mid`, with the building behind it at `inward`, stand on such a street?
+static bool gtamsOnHomeStreet(vec2 mid, vec2 inward) {
+  static const std::vector<const GtamsWay *> home = [] {
+    std::vector<const GtamsWay *> o;
+    for (const GtamsUnit &u : GTAMS_UNITS)
+      for (int i = 0; i < u.wayN; i++)
+        if (gtamsParkableQuay(u.ways[i]) && gtamsHomeStreet(u.ways[i])) o.push_back(&u.ways[i]);
+    return o;
+  }();
+  for (const GtamsWay *w : home)
+    for (int k = 0; k + 1 < w->n; k++) {
+      float t = 0;
+      const vec2 d = w->p[k + 1] - w->p[k];
+      if (gtamsSegDist(mid.x, mid.y, w->p[k], w->p[k + 1], t) < 16.f && fabsf(dot(d, inward)) < .5f * len(d)) return true;
+    }
+  return false;
+}
 // The Red Light District: within `w` metres of the Oudezijds Achterburgwal from its head down to the Damstraat, of the
 // Oude Kerk, or of the lanes between them. The Nieuwmarkt square and its own streets stay out of it.
 static const vec2 GTAMS_REDLIGHT[] = {{-12, -176}, {-46, -122}, {-84, -74}, {-118, -30}, {-152, 24}, {-196, 62}};

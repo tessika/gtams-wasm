@@ -5169,6 +5169,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c25_data.inc"
 #include "gtams/c26_data.inc"
 #include "gtams/c27_data.inc"
+#include "gtams/hand_data.inc"
 #include "gtams/greens_data.inc"
 #include "gtams/metro_data.inc"
 #include "gtams/street_data.inc"
@@ -13820,8 +13821,12 @@ struct Kit {
     flatWall(m, x0, x0 + w, st, G);
     float c = x0 + w * .5f;
     m.st = S({.82f, .82f, .82f}, M_SIGN, .5f, .05f, 1);
-    m.quadUV({c - sw * .5f, sg + .03f, .226f}, {c + sw * .5f, sg + .03f, .226f}, {c + sw * .5f, sg + .03f + sw / 8, .226f},
-             {c - sw * .5f, sg + .03f + sw / 8, .226f}, tFascia[k]);
+    const int signs = w > 16 ? 3 : 1;  // a store as wide as the block says its name at both ends too
+    for (int q = 0; q < signs; q++) {
+      const float c1 = c + (q - signs / 2) * (w / 3);
+      m.quadUV({c1 - sw * .5f, sg + .03f, .226f}, {c1 + sw * .5f, sg + .03f, .226f}, {c1 + sw * .5f, sg + .03f + sw / 8, .226f},
+               {c1 - sw * .5f, sg + .03f + sw / 8, .226f}, tFascia[k]);
+    }
     if (shut) {
       rollGate(m, a, 0, b - a, gt - .3f, tGate, r.chance(.7f) ? r.i(8) : -1);
       return;
@@ -31526,6 +31531,7 @@ struct World {
           k.gtamsC25Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC26Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC27Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
           ts[18] = emscripten_get_now();
           gAudit.msBase += ts[1] - ts[0];
           gAudit.msC01 += ts[2] - ts[1];
@@ -31594,6 +31600,7 @@ struct World {
         k.gtamsC25Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC26Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC27Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
@@ -31677,6 +31684,7 @@ struct World {
         k.gtamsC25Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC26Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC27Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, false);
@@ -68753,6 +68761,37 @@ inline void Traffic::init() {
     };
     for (const GtamsUnit &u : GTAMS_UNITS)
       for (int i = 0; i < u.wayN; i++) parkQuay(u.ways[i]);
+    // Streets of homes: cars nose to tail along both kerbs, in what room the rows above left. A dice of its own, so
+    // nothing parked elsewhere moves.
+    Rng hq(1052);
+    for (const GtamsUnit &u : GTAMS_UNITS)
+      for (int i = 0; i < u.wayN; i++) {
+        const GtamsWay &w = u.ways[i];
+        if (!gtamsParkableQuay(w) || !gtamsHomeStreet(w)) continue;
+        for (int k = 0; k + 1 < w.n; k++) {
+          const vec2 a = w.p[k], d = w.p[k + 1] - a;
+          const float L = len(d);
+          if (L < 16.f) continue;
+          const vec2 t = d * (1.f / L), n{-t.y, t.x};
+          for (float side : {1.f, -1.f})
+            for (float s = 9.f; s < L - 9.f; s += hq.r(5.4f, 6.1f)) {
+              const int kind = hq.f() < .7f ? VK_COMPACT : VK_SEDAN;
+              const float half = kind == VK_COMPACT ? .84f : .97f;
+              const vec2 c = a + t * s + n * (side * (w.width * .5f + half - .35f)), o1 = c + n * (side * (half + .5f));
+              if (hq.f() > .9f || c.x < MAP_X0 + 8 || c.x > MAP_X1 - 8 || c.y < MAP_Z0 + 8 || c.y > MAP_Z1 - 8) continue;
+              if (gtamsInsideMass(c.x, c.y) || gtamsInsideMass(o1.x, o1.y) || gtamsInWater(c.x, c.y) || gtamsOnBridge(c.x, c.y) || Kit::gtamsOnCycle(c.x, c.y)) continue;
+              bool hit = false;
+              for (const Spot &q2 : spot) hit |= fabsf(q2.p.x - c.x) < 6 && fabsf(q2.p.z - c.y) < 6 && fabsf(dot(vec2{q2.p.x, q2.p.z} - c, t)) < 4.9f && fabsf(dot(vec2{q2.p.x, q2.p.z} - c, n)) < 2.2f;
+              if (hit) continue;
+              Spot o;
+              o.p = {c.x, 0, c.y};
+              o.yaw = atan2f(t.y, t.x) + hq.r(-.02f, .02f);
+              o.kind = (int8_t)kind;
+              o.locked = hq.chance(.5f);
+              spot.push_back(o);
+            }
+        }
+      }
     parkTwos();
   }
 #endif
