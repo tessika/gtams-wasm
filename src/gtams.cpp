@@ -68882,6 +68882,29 @@ inline void Traffic::parked(vec3 c) {
         taken |= fabsf(l.x) < h.x + R * .9f && fabsf(l.z) < h.z + VEH[k.kind].half.z * .8f;
       }
     if (taken) continue;
+#if GTAMS
+    // The spots were laid out before the street furniture: a lamp post, tree or bollard can stand
+    // in one. Once the tile there is built, test the car's length against its solids, and drop a
+    // spot that is blocked for good (a parked car stuck on a pole can never be moved).
+    {
+      bool live = false;
+      for (auto &t : W.tile) live |= t->state == Tile::LIVE && t->dist(p) <= 0;
+      if (!live) continue;  // wait until the tile with its furniture is built
+    }
+    {
+      const vec3 f = yawDir(k.yaw);
+      const float half = VEH[k.kind].half.x * .8f, wide = VEH[k.kind].half.z * .85f;
+      bool blocked = false;
+      for (float u : {-half, 0.f, half}) {
+        vec3 q = p + f * u + vec3{0, .25f, 0}, nn;
+        if (W.collide(q, wide, .3f, 1.2f, nn)) blocked = true;
+      }
+      if (blocked) {
+        k.kind = -1;
+        continue;
+      }
+    }
+#endif
     const int i = cars.spawn(k.kind, p, k.yaw, VM_PARKED, k.col);
     if (i < 0) break;
     cars.v[i].gen = PARKED + o[e].second;
