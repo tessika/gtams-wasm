@@ -315,6 +315,35 @@ static bool gtamsNarrowNear(float x, float z) {
 static const float GTAMS_CANAL_BED = -3.2f;
 static bool gtamsCarriage(int kind) { return kind == 0 || kind == 3 || kind == 4; }
 static bool gtamsInsideMass(float x, float z);
+// The travel ways (kinds 0, 1, 3, 4) whose box-index box reaches into each 16 m cell, in registry
+// then way order, built once. A query walks its cell's list with the same box test, so it answers
+// exactly what the whole-city scan answered (the profile had gtamsOnTravel at a quarter of the
+// frame: every call box-tested every way of every unit). Outside the grid, or before the box index
+// exists, callers fall back to the full scan. Entries pack (unit index << 16) | way index.
+static const std::vector<int> *gtamsTravelCell(float x, float z) {
+  static std::vector<std::vector<int>> cell;
+  static const float C = 16.f, X0 = MAP_X0 - 80, Z0 = MAP_Z0 - 80;
+  static const int NX = (int)((MAP_X1 - MAP_X0 + 160) / C) + 1, NZ = (int)((MAP_Z1 - MAP_Z0 + 160) / C) + 1;
+  if (!giReady) return nullptr;
+  if (cell.empty()) {
+    cell.assign(NX * NZ, {});
+    for (int u = 0; u < GTAMS_UNIT_N; u++) {
+      const GtamsUnit &U = GTAMS_UNITS[u];
+      for (int i = 0; i < U.wayN; i++) {
+        const int kd = U.ways[i].kind;
+        if (kd != 0 && kd != 1 && kd != 3 && kd != 4) continue;
+        const GtamsBBox &b = gi.way[gi.wOff[U.slot] + i];
+        const int i0 = std::max(0, (int)floorf((b.x0 - X0) / C)), i1 = std::min(NX - 1, (int)floorf((b.x1 - X0) / C));
+        const int j0 = std::max(0, (int)floorf((b.z0 - Z0) / C)), j1 = std::min(NZ - 1, (int)floorf((b.z1 - Z0) / C));
+        for (int jj = j0; jj <= j1; jj++)
+          for (int ii = i0; ii <= i1; ii++) cell[jj * NX + ii].push_back(u << 16 | i);
+      }
+    }
+  }
+  const int ci = (int)floorf((x - X0) / C), cj = (int)floorf((z - Z0) / C);
+  if (ci < 0 || cj < 0 || ci >= NX || cj >= NZ) return nullptr;
+  return &cell[cj * NX + ci];
+}
 // Carriageways and bike paths stay clear. Fixed furniture is pushed onto the side.
 static bool gtamsOnTravel(float x, float z, float margin) {
   auto hit = [&](const GtamsWay *ways, int n, int off) {
@@ -335,6 +364,14 @@ static bool gtamsOnTravel(float x, float z, float margin) {
   // Every unit's carriageways count as travel ways, not just base and C-01: a lamp pushed
   // off a Nieuwmarkt lane must also stay off a Jordaan steeg mouth. Box-index guarded, so the
   // extra units cost one box test each on a miss.
+  if (const std::vector<int> *c = gtamsTravelCell(x, z)) {
+    for (int e : *c) {
+      const GtamsUnit &u = GTAMS_UNITS[e >> 16];
+      const int i = e & 0xffff;
+      if (hit(u.ways + i, 1, gi.wOff[u.slot] + i)) return true;
+    }
+    return false;
+  }
   for (const GtamsUnit &u : GTAMS_UNITS)
     if (hit(u.ways, u.wayN, gi.wOff[u.slot])) return true;
   return false;
@@ -378,7 +415,14 @@ static bool gtamsAside(float *x, float *z, float margin) {
       }
     }
   };
-  for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN, gi.wOff[u.slot]);
+  if (const std::vector<int> *c = gtamsTravelCell(*x, *z)) {
+    for (int e : *c) {
+      const GtamsUnit &u = GTAMS_UNITS[e >> 16];
+      const int i = e & 0xffff;
+      scan(u.ways + i, 1, gi.wOff[u.slot] + i);
+    }
+  } else
+    for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN, gi.wOff[u.slot]);
   if (!found) return false;
   *x = bx;
   *z = bz;
