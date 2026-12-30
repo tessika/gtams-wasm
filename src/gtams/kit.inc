@@ -1282,13 +1282,14 @@
     }
     for (int i = 0; i < GTAMS_PLATE_N; i++) {
       vec2 origin = GTAMS_PLATE[i].p;
+      if (!owned(origin)) continue;  // first: every tile build used to pay for every plate in the city
       float yaw = gtamsTowardStreet(origin.x, origin.y);
       vec2 c = origin + vec2{-sinf(yaw), cosf(yaw)} * 4.2f;
       if (!gtamsAside(&c.x, &c.y, .4f)) {
         c = origin - vec2{-sinf(yaw), cosf(yaw)} * 4.2f;
         if (!gtamsAside(&c.x, &c.y, .4f)) continue;
       }
-      if (!owned(origin) || !gtamsDressOpen(c.x, c.y)) continue;
+      if (!gtamsDressOpen(c.x, c.y)) continue;
       gtamsStreetPlate(c, yaw, GTAMS_PLATE[i].name);
     }
     auto quay = [&](const vec2 *p, int n) {
@@ -1298,10 +1299,13 @@
         vec2 a = p[i], b = p[(i + 1) % n], d = b - a;
         float L = len(d);
         if (L < 2.2f) continue;
+        if (std::max(a.x, b.x) + 1.2f < x0 || std::min(a.x, b.x) - 1.2f >= x1 || std::max(a.y, b.y) + 1.2f < z0 || std::min(a.y, b.y) - 1.2f >= z1)
+          continue;  // every stud stands within 1.15 m of its edge: an edge clear of the tile has none here
         vec2 t = d * (1.f / L), nrm{-t.y, t.x};
         for (float s = 1.2f; s < L - .6f; s += 2.4f) {
           vec2 mid = a + t * s;
           vec2 c = mid + nrm * 1.15f;
+          if (!owned(c) && !owned(mid - nrm * 1.15f)) continue;  // neither side in this tile: skip the water test
           if (gtamsInWaterPoly(c.x, c.y)) c = mid - nrm * 1.15f;
           if (!owned(c) || !gtamsAside(&c.x, &c.y, .35f) || !gtamsDressOpen(c.x, c.y)) continue;
           gtamsBollard(c, fine);
