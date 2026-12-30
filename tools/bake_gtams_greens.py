@@ -39,7 +39,7 @@ LIVE = os.path.join(ROOT, "data", "gtams", "live_map_osm.json")
 # The map grew past the original greens extract (C-11..C-31): a second extract for the whole live
 # map, merged by OSM id after the first, so greens already baked keep their exact geometry.
 GREENS_EXT = os.path.join(ROOT, "data", "gtams", "greens_ext_osm.json")
-GREENS_EXT_BBOX = (52.35762, 4.86395, 52.38013, 4.90501)  # south, west, north, east (live map + 20 m)
+GREENS_EXT_BBOX = (52.35762, 4.83050, 52.39100, 4.90501)  # south, west, north, east: the whole route to Station Sloterdijk (docs/briefs/ROUTE.md); delete the extract when this grows
 
 
 def fetch_ext():

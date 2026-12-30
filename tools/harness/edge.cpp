@@ -17,12 +17,13 @@ int main(int argc, char **argv) {
         if (d < 3 && bad++ < 8) printf("  street point (%.0f,%.0f) %s %s is %.1f m from the wall\n", p.x, p.y, u.tag, u.ways[i].name, d);
       }
   // driving straight at the wall with the throttle held (8 m/s2), every tick: how deep, and the hardest jolt
+  // (the three starts must face an open edge: move them when the city grows there)
   float deep = 1e9f, jolt = 0, rest = 0;
   for (float sp : {3.f, 8.f, 20.f, 40.f, 70.f})
-    for (vec2 o : {vec2{MAP_X0 + 120, 1459}, vec2{-1990, 1290}, vec2{MAP_X1 - 120, 100}}) {
+    for (vec2 o : {vec2{MAP_X0 + 120, 1459}, vec2{0, 1090}, vec2{MAP_X1 - 120, 100}}) {
       vec2 g;
       gtamsEdgeDist(o.x, o.y, &g);
-      vec3 p{o.x, 0, o.y}, dir{o.x < -2000 ? -1.f : o.x > 0 ? 1.f : 0.f, 0, o.x == -1990 ? -1.f : 0.f}, v = dir * sp;
+      vec3 p{o.x, 0, o.y}, dir{o.x < -2000 ? -1.f : o.x > 0 ? 1.f : 0.f, 0, o.x == 0 ? 1.f : 0.f}, v = dir * sp;
       for (int k = 0; k < 120 * 60; k++) {
         const vec3 a = v;
         gtamsSoftWall(p, v, 1 / 120.f);

@@ -1,0 +1,5980 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API via overpass-rust v.0.5.0",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-30T17:02:21Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 34044748,
+  "lat": 52.3816138,
+  "lon": 4.8888813,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1",
+    "addr:postcode": "1013JZ",
+    "addr:street": "Haarlemmerdijk",
+    "brand": "Albert Heijn",
+    "brand:website": "https://www.ah.nl/",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "check_date:opening_hours": "2025-09-26",
+    "name": "Albert Heijn",
+    "opening_hours": "08:00-22:00",
+    "operator": "Albert Heijn",
+    "payment:cash": "yes",
+    "phone": "+31 20 625 6931",
+    "ref": "1425",
+    "shop": "supermarket",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://www.ah.nl/winkel/1425",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 34044750,
+  "lat": 52.3738812,
+  "lon": 4.8839268,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "21",
+    "addr:postcode": "1016DJ",
+    "addr:street": "Westermarkt",
+    "branch": "Westermarkt",
+    "brand": "Albert Heijn",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "building:levels": "1",
+    "currency:EUR": "yes",
+    "level": "0",
+    "name": "Albert Heijn",
+    "opening_hours": "Mo-Sa 08:00-22:00; Su 09:00-22:00",
+    "organic": "yes",
+    "outdoor_seating": "no",
+    "phone": "+31 20 421 4000",
+    "ref": "1458",
+    "self_checkout": "yes",
+    "shop": "supermarket",
+    "stroller": "yes",
+    "website": "https://www.ah.nl/winkel/1458",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 34044751,
+  "lat": 52.3784456,
+  "lon": 4.8844536,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "79",
+    "addr:postcode": "1015LW",
+    "addr:street": "Westerstraat",
+    "brand": "Albert Heijn",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "check_date": "2026-01-13",
+    "name": "Albert Heijn",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "panoramax": "44fa29e7-812d-446c-a133-2fae247dc80c",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+31 20 623 6852",
+    "ref": "1482",
+    "shop": "supermarket",
+    "toilets:wheelchair": "no",
+    "website": "https://www.ah.nl/winkel/1482",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 34044772,
+  "lat": 52.3698562,
+  "lon": 4.8818702,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "13A",
+    "addr:postcode": "1016TM",
+    "addr:street": "Elandsgracht",
+    "brand": "Albert Heijn",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "check_date": "2025-02-23",
+    "name": "Albert Heijn",
+    "opening_hours": "Mo-Su 07:30-22:00",
+    "phone": "+31 20 623 6574",
+    "ref": "8684",
+    "shop": "supermarket",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://www.ah.nl/winkel/8684",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 34045960,
+  "lat": 52.3825550,
+  "lon": 4.8778677,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "23",
+    "addr:postcode": "1052BK",
+    "addr:street": "Tweede Nassaustraat",
+    "branch": "Amsterdam 2e Nassaustraat",
+    "brand": "Dirk",
+    "brand:website": "https://www.dirk.nl",
+    "brand:wikidata": "Q17502722",
+    "brand:wikipedia": "nl:Dirk (supermarkt)",
+    "check_date:opening_hours": "2025-05-17",
+    "name": "Dirk",
+    "old_name": "Dirk van den Broek",
+    "opening_hours": "Mo-Sa 08:00-22:00; Su 09:00-22:00",
+    "phone": "+31 88 313 4280",
+    "shop": "supermarket",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://www.dirk.nl/winkels/amsterdam/2e-nassaustraat",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 34050787,
+  "lat": 52.3755212,
+  "lon": 4.8826878,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "16",
+    "addr:postcode": "1015TA",
+    "addr:street": "Eerste Leliedwarsstraat",
+    "fee": "yes",
+    "museum": "person",
+    "name": "Theo Thijssen Museum",
+    "opening_hours": "Th-Su 12:00-17:00",
+    "phone": "+31 20 420 7119",
+    "tourism": "museum",
+    "website": "https://theothijssenmuseum.nl",
+    "wikidata": "Q111154596",
+    "wikipedia": "nl:Theo Thijssen Museum"
+  }
+},
+{
+  "type": "node",
+  "id": 34050790,
+  "lat": 52.3704312,
+  "lon": 4.8904288,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "92",
+    "addr:postcode": "1012PH",
+    "addr:street": "Kalverstraat",
+    "alt_name": "AHM",
+    "description": "museum over de geschiedenis van Amsterdam",
+    "description:en": "museum about the history of Amsterdam",
+    "designation": "Historical museum",
+    "email": "info@amsterdammuseum.nl",
+    "fee": "yes",
+    "name": "Amsterdam Museum",
+    "name:en": "Amsterdam Museum",
+    "name:es": "Museo de Historia de la Ciudad",
+    "name:nl": "Amsterdam Museum",
+    "name:ru": "Амстердамский исторический музей",
+    "name:zh": "阿姆斯特丹博物館",
+    "note": "Locatie tijdelijk gesloten vanwege renovatie, verhuisd naar gebouw Hermitage",
+    "note:en": "Location temporarily closed for renovation, moved to Hermitage building",
+    "old_name": "Amsterdams Historisch Museum",
+    "opening_hours": "Mo-Su 10:00-17:00",
+    "source": "http://www.amsterdammuseum.nl/",
+    "toilets:wheelchair": "yes",
+    "tourism": "museum",
+    "website": "https://www.amsterdammuseum.nl/",
+    "wheelchair": "yes",
+    "wikidata": "Q1820897",
+    "wikimedia_commons": "Category:Amsterdam Museum",
+    "wikipedia": "nl:Amsterdam Museum"
+  }
+},
+{
+  "type": "node",
+  "id": 237904890,
+  "lat": 52.3756802,
+  "lon": 4.8923093,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "100",
+    "addr:postcode": "1012SG",
+    "addr:street": "Nieuwezijds Voorburgwal",
+    "name": "The Highlander",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hotel",
+    "website": "https://www.thehighlanderhotel.com/nl/hotel-citadel-is-the-highlander"
+  }
+},
+{
+  "type": "node",
+  "id": 250224485,
+  "lat": 52.3726582,
+  "lon": 4.8352937,
+  "tags": {
+    "departures_board": "realtime",
+    "name": "Jan van Galenstraat",
+    "network": "Amsterdamse metro",
+    "operator": "GVB",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1997-05-28",
+    "station": "subway",
+    "subway": "yes",
+    "website": "https://www.gvb.nl/reisinformatie/halte/NL:Q:30003203",
+    "wheelchair": "yes",
+    "wikidata": "Q3273303",
+    "wikimedia_commons": "Category:Metrostation Jan van Galenstraat",
+    "wikipedia": "nl:Jan van Galenstraat (metrostation)",
+    "zone": "5713"
+  }
+},
+{
+  "type": "node",
+  "id": 251528285,
+  "lat": 52.3707199,
+  "lon": 4.8923394,
+  "tags": {
+    "check_date": "2026-11-21",
+    "name": "Cordial",
+    "tourism": "hotel",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 251528292,
+  "lat": 52.3701984,
+  "lon": 4.8921680,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "78",
+    "addr:postcode": "1012KW",
+    "addr:street": "Rokin",
+    "email": "info@theamsterdamdungeon.nl",
+    "name": "The Amsterdam Dungeon",
+    "name:en": "The Amsterdam Dungeon",
+    "name:ru": "Амстердамское подземелье",
+    "opening_hours": "Su-Th 11:00-18:00; Fr-Sa 11:00-19:00",
+    "phone": "+31 20 530 8500",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "attraction",
+    "website": "https://www.thedungeons.com/amsterdam/en/",
+    "wheelchair": "no",
+    "wikidata": "Q2134254",
+    "wikipedia": "nl:Amsterdam Dungeon"
+  }
+},
+{
+  "type": "node",
+  "id": 251528300,
+  "lat": 52.3692848,
+  "lon": 4.8917604,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "104",
+    "addr:postcode": "1012KZ",
+    "addr:street": "Rokin",
+    "email": "info@hotelpagi.com",
+    "image": "https://www.hotelpagi.com/images/speasyimagegallery/albums/2/images/hotel-pagi-nov18-008.jpg",
+    "name": "Hotel Pagi",
+    "phone": "+31 20 7768074",
+    "tourism": "hotel",
+    "website": "https://www.hotelpagi.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 274971292,
+  "lat": 52.3837271,
+  "lon": 4.8460083,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "80",
+    "addr:postcode": "1055LD",
+    "addr:street": "Sara Burgerhartstraat",
+    "brand": "Lidl",
+    "brand:website": "https://www.lidl.nl/",
+    "brand:wikidata": "Q151954",
+    "brand:wikipedia": "nl:Lidl",
+    "name": "Lidl",
+    "opening_hours": "Mo-Sa 08:00-21:00; Su 09:00-21:00",
+    "operator": "Lidl Nederland GmbH",
+    "payment:coins": "yes",
+    "payment:maestro": "yes",
+    "payment:notes": "yes",
+    "shop": "supermarket",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://www.lidl.nl/s/nl-NL/filialen/amsterdam/sara-burgerhartstraat-80/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 292367162,
+  "lat": 52.3692964,
+  "lon": 4.8896053,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "30",
+    "addr:postcode": "1012WT",
+    "addr:street": "Begijnhof",
+    "amenity": "place_of_worship",
+    "check_date": "2026-07-05",
+    "denomination": "roman_catholic",
+    "name": "Begijnhofkapel",
+    "note": "Johannes en Ursula-kerk",
+    "religion": "christian",
+    "website": "https://begijnhofkapelamsterdam.nl/",
+    "wheelchair": "yes",
+    "wikidata": "Q2740663",
+    "wikimedia_commons": "Category:Begijnhofkapel (Amsterdam)",
+    "wikipedia": "nl:Begijnhofkapel (Amsterdam)"
+  }
+},
+{
+  "type": "node",
+  "id": 331630133,
+  "lat": 52.3728089,
+  "lon": 4.8834291,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "323",
+    "addr:postcode": "1016GZ",
+    "addr:street": "Prinsengracht",
+    "email": "info@pulitzeramsterdam.com",
+    "name": "Pulitzer",
+    "phone": "+31 20 523 5235",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "stars": "5s",
+    "tourism": "hotel",
+    "website": "https://www.pulitzeramsterdam.com/",
+    "wheelchair": "yes",
+    "wikidata": "Q4500456",
+    "wikimedia_commons": "Category:Hotel Pulitzer",
+    "wikipedia": "nl:Hotel Pulitzer"
+  }
+},
+{
+  "type": "node",
+  "id": 418044454,
+  "lat": 52.3847078,
+  "lon": 4.8601724,
+  "tags": {
+    "building": "yes",
+    "description": "Korenmolen",
+    "dhm_id": "1151",
+    "man_made": "windmill",
+    "mdb_id": "635",
+    "name": "De Bloem",
+    "source": "wikipedia",
+    "wikidata": "Q1822494",
+    "wikimedia_commons": "Category:De Bloem, Amsterdam",
+    "wikipedia": "nl:De Bloem"
+  }
+},
+{
+  "type": "node",
+  "id": 428078543,
+  "lat": 52.3786576,
+  "lon": 4.8467614,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "5",
+    "addr:postcode": "1055EK",
+    "addr:street": "Gulden Winckelplantsoen",
+    "brand": "Albert Heijn",
+    "brand:website": "https://www.ah.nl/",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "name": "Albert Heijn",
+    "opening_hours": "Mo-Sa 08:00-22:00; Su 10:00-20:00",
+    "phone": "+31 20 686 5065",
+    "ref": "1105",
+    "shop": "supermarket",
+    "website": "https://www.ah.nl/winkel/1105",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 428078545,
+  "lat": 52.3818418,
+  "lon": 4.8559805,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "117",
+    "addr:postcode": "1055DR",
+    "addr:street": "Bos en Lommerweg",
+    "brand": "Albert Heijn",
+    "brand:website": "https://www.ah.nl/",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "name": "Albert Heijn",
+    "opening_hours": "Mo-Sa 08:00-22:00; Su 10:00-20:00",
+    "phone": "+31 20 486 8080",
+    "ref": "1276",
+    "shop": "supermarket",
+    "website": "https://www.ah.nl/winkel/1276",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 440088177,
+  "lat": 52.3698407,
+  "lon": 4.8886879,
+  "tags": {
+    "check_date": "2023-06-27",
+    "contact:email": "nhcitycentre@nh-hotels.com",
+    "contact:phone": "+31 20 420 4545",
+    "contact:website": "http://www.nh-hotels.com/hotel/nh-city-centre-amsterdam",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "NH City Centre Amsterdam",
+    "old_name": "Tulip Inn",
+    "operator": "NH",
+    "rooms": "209",
+    "stars": "3",
+    "tourism": "hotel",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 441327444,
+  "lat": 52.3904885,
+  "lon": 4.8737264,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "45",
+    "addr:postcode": "1013WG",
+    "addr:street": "Oostzaanstraat",
+    "building:architecture": "amsterdam_school",
+    "description": "museum of architecture (\"Amsterdam School\" style - Dutch expressionism) with former post office and historic museum appartement.",
+    "email": "info@hetschip.nl",
+    "fee": "yes",
+    "museum": "history",
+    "name": "Museum Het Schip",
+    "opening_hours": "Tu-Su 11:00-17:00",
+    "phone": "+31 20 686 8595",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "tourism": "museum",
+    "website": "https://www.hetschip.nl",
+    "wheelchair": "yes",
+    "wikidata": "Q1616115",
+    "wikimedia_commons": "Category:Het Schip",
+    "wikipedia": "nl:Museum Het Schip"
+  }
+},
+{
+  "type": "node",
+  "id": 473485017,
+  "lat": 52.3786438,
+  "lon": 4.8838068,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "98-102",
+    "addr:postcode": "1015MN",
+    "addr:street": "Westerstraat",
+    "branch": "Amsterdam Westerstraat",
+    "brand": "Jumbo",
+    "brand:website": "https://www.jumbo.com",
+    "brand:wikidata": "Q2262314",
+    "brand:wikipedia": "nl:Jumbo Supermarkten",
+    "check_date": "2025-03-14",
+    "name": "Jumbo",
+    "opening_hours": "Mo-Sa 07:30-22:00; Su 08:00-22:00",
+    "payment:cash:machine": "cashier",
+    "phone": "+31 20 6245947",
+    "shop": "supermarket",
+    "toilets:wheelchair": "no",
+    "website": "https://www.jumbo.com/winkel/amsterdam/jumbo-amsterdam-westerstraat",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 538534956,
+  "lat": 52.3734139,
+  "lon": 4.8883416,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "8",
+    "addr:postcode": "1016DE",
+    "addr:street": "Raadhuisstraat",
+    "check_date": "2025-12-05",
+    "name": "Rockland",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 559471074,
+  "lat": 52.3863104,
+  "lon": 4.8736349,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "4",
+    "addr:postcode": "1014DB",
+    "addr:street": "Pazzanistraat",
+    "amenity": "cinema",
+    "name": "Ketelhuis",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.ketelhuis.nl/",
+    "wheelchair": "yes",
+    "wikidata": "Q4805072",
+    "wikipedia": "nl:Het Ketelhuis"
+  }
+},
+{
+  "type": "node",
+  "id": 595259170,
+  "lat": 52.3696784,
+  "lon": 4.8524335,
+  "tags": {
+    "check_date": "2009-12-17",
+    "name": "Coffeeshop 158",
+    "shop": "cannabis"
+  }
+},
+{
+  "type": "node",
+  "id": 595264886,
+  "lat": 52.3699963,
+  "lon": 4.8491284,
+  "tags": {
+    "amenity": "cafe",
+    "check_date": "2009-12-17",
+    "cuisine": "coffee_shop",
+    "name": "Happiness"
+  }
+},
+{
+  "type": "node",
+  "id": 603367748,
+  "lat": 52.3718100,
+  "lon": 4.8873904,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "255",
+    "addr:postcode": "1016BJ",
+    "addr:street": "Herengracht",
+    "brand": "The Hoxton",
+    "brand:wikidata": "Q24039229",
+    "name": "The Hoxton",
+    "phone": "+31 20 888 5555",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hotel",
+    "website": "https://thehoxton.com/amsterdam/herengracht/",
+    "wikidata": "Q111410297"
+  }
+},
+{
+  "type": "node",
+  "id": 803513066,
+  "lat": 52.3840904,
+  "lon": 4.8839824,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "7",
+    "addr:postcode": "1013HP",
+    "addr:street": "Haarlemmerplein",
+    "amenity": "theatre",
+    "check_date": "2026-10-06",
+    "name": "Roode Bioscoop",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 936580930,
+  "lat": 52.3819740,
+  "lon": 4.8703107,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "52-I",
+    "addr:postcode": "1051HH",
+    "addr:street": "Van Hallstraat",
+    "alt_name": "Cavia",
+    "amenity": "cinema",
+    "contact:instagram": "filmhuiscavia",
+    "email": "info@filmhuiscavia.nl",
+    "internet_access": "wlan",
+    "name": "Filmhuis Cavia",
+    "phone": "+31 20 681 14 19",
+    "website": "https://www.filmhuiscavia.nl",
+    "wheelchair": "limited",
+    "wikidata": "Q1965640",
+    "wikimedia_commons": "Category:Filmhuis Cavia",
+    "wikipedia": "nl:Filmhuis Cavia"
+  }
+},
+{
+  "type": "node",
+  "id": 1049853312,
+  "lat": 52.3748034,
+  "lon": 4.8800920,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1089777293,
+  "lat": 52.3694252,
+  "lon": 4.8792830,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "118",
+    "addr:postcode": "1016VB",
+    "addr:street": "Elandsgracht",
+    "brand": "Ekoplaza",
+    "brand:wikidata": "Q47017915",
+    "brand:wikipedia": "nl:Ekoplaza",
+    "check_date": "2026-12-09",
+    "name": "Ekoplaza",
+    "opening_hours": "Mo-Sa 08:00-20:00; Su 10:00-19:00",
+    "organic": "only",
+    "phone": "+31 20 412 4696",
+    "shop": "supermarket",
+    "website": "https://www.ekoplaza.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 1221172897,
+  "lat": 52.3824923,
+  "lon": 4.8876873,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "62",
+    "addr:postcode": "1013JE",
+    "addr:street": "Haarlemmerdijk",
+    "amenity": "cafe",
+    "brand": "Coffee Company",
+    "brand:wikidata": "Q108927063",
+    "check_date": "2025-11-12",
+    "cuisine": "coffee_shop",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "internet_access": "wlan",
+    "internet_access:max_duration": "1h",
+    "name": "Coffee Company",
+    "note": "wifi 1h with each purchase.",
+    "opening_hours": "Mo-Fr 07:30-18:00; Sa 08:30-19:00; Su 08:30-18:00",
+    "outdoor_seating": "yes",
+    "payment:cash": "no",
+    "phone": "+31 20 235 1131",
+    "takeaway": "yes",
+    "website": "https://coffeecompany.nl/locations/haarlemmerdijk-62/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1222424050,
+  "lat": 52.3820501,
+  "lon": 4.8881269,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "37",
+    "addr:postcode": "1013KA",
+    "addr:street": "Haarlemmerdijk",
+    "amenity": "cafe",
+    "check_date": "2024-08-18",
+    "contact:instagram": "https://www.instagram.com/mister_nata/",
+    "cuisine": "coffee_shop",
+    "description": "Portuguese Custard Tarts (Pastel de Nata)",
+    "name": "Mr. Nata",
+    "opening_hours": "Mo-Fr 08:00-18:00; Sa-Su 09:00-18:00",
+    "outdoor_seating": "no",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://misternata.com",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1281519186,
+  "lat": 52.3892221,
+  "lon": 4.8375161,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "103",
+    "addr:postcode": "1043DT",
+    "addr:street": "Orlyplein",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "en:Starbucks",
+    "check_date": "2026-02-15",
+    "cuisine": "coffee_shop",
+    "indoor_seating": "yes",
+    "layer": "1",
+    "level": "1",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "opening_hours": "Mo-Fr 07:00-21:00; Sa-Su 08:00-21:00",
+    "outdoor_seating": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "takeaway": "yes",
+    "website": "https://www.starbucks.nl",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1289051062,
+  "lat": 52.3745362,
+  "lon": 4.8812511,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "2-HR",
+    "addr:postcode": "1016KS",
+    "addr:street": "Eerste Bloemdwarsstraat",
+    "alt_name": "Paradox",
+    "contact:facebook": "https://www.facebook.com/paradoxcoffeeshop/",
+    "contact:instagram": "https://www.instagram.com/paradox.coffeeshop/",
+    "drink:coffee": "yes",
+    "int_name": "Koffiehuis Paradox",
+    "min_age": "18",
+    "name": "Coffeeshop Paradox",
+    "opening_hours": "Mo-Su 11:00-20:00",
+    "phone": "+31 20 623 5639",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2022-06-22",
+    "website": "https://paradoxcoffeeshop.com"
+  }
+},
+{
+  "type": "node",
+  "id": 1293163366,
+  "lat": 52.3774872,
+  "lon": 4.8911258,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "20",
+    "addr:postcode": "1015AR",
+    "addr:street": "Korsjespoortsteeg",
+    "fee": "yes",
+    "museum": "person",
+    "name": "Multatuli Museum",
+    "opening_hours": "Fr 10:00-17:00, Sa-Su 12:00-17:00, PH off",
+    "payment:museumkaart": "yes",
+    "tourism": "museum",
+    "website": "https://www.multatuli-museum.nl",
+    "wheelchair": "no",
+    "wikidata": "Q18169482",
+    "wikimedia_commons": "Category:Multatulimuseum",
+    "wikipedia": "nl:Multatuli Museum"
+  }
+},
+{
+  "type": "node",
+  "id": 1309535974,
+  "lat": 52.3792941,
+  "lon": 4.8458988,
+  "tags": {
+    "email": "info@xohotelsbluetower.com",
+    "fax": "+31 20 580 0360",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "XO Hotels Blue Tower",
+    "operator": "XO Hotels",
+    "phone": "+31 20 580 0365",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "https://xohotels.com/hotel/xo-hotels-blue-tower-amsterdam/"
+  }
+},
+{
+  "type": "node",
+  "id": 1348470819,
+  "lat": 52.3723947,
+  "lon": 4.8863398,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "8",
+    "addr:postcode": "1016CB",
+    "addr:street": "Hartenstraat",
+    "check_date": "2024-07-27",
+    "email": "info@hotelixamsterdam.com",
+    "name": "Hotel IX",
+    "phone": "+31 20 845 8451",
+    "tourism": "hotel",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1348523695,
+  "lat": 52.3722413,
+  "lon": 4.8852934,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "233",
+    "addr:street": "Keizersgracht",
+    "name": "Pina Apartments",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1453909590,
+  "lat": 52.3790436,
+  "lon": 4.8465500,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "13-17",
+    "addr:postcode": "1055EK",
+    "addr:street": "Gulden Winckelplantsoen",
+    "brand": "Vomar",
+    "brand:website": "https://www.vomar.nl",
+    "brand:wikidata": "Q3202837",
+    "brand:wikipedia": "nl:Vomar",
+    "check_date": "2024-08-27",
+    "name": "Vomar",
+    "opening_hours": "Mo-Sa 07:30-22:00; Su 08:00-22:00",
+    "phone": "+31 20 687 0190",
+    "shop": "supermarket",
+    "website": "https://www.vomar.nl/winkels/vomar-g-winckelplantsoen-13-17-amsterdam.htm",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1453925355,
+  "lat": 52.3785627,
+  "lon": 4.8457849,
+  "tags": {
+    "addr:housenumber": "23b",
+    "addr:postcode": "1055JE",
+    "addr:street": "Leeuwendalersweg",
+    "amenity": "marketplace",
+    "contact:facebook": "bosenlommerplein",
+    "contact:instagram": "bosenlommer_plein",
+    "email": "info@bosenlommerplein.com",
+    "name": "Bos en Lommerplein markt",
+    "opening_hours": "Mo-We, Fr 09:00-18:00; Th 09:00-20:00; Sa 09:00-17:00",
+    "website": "https://www.bosenlommerplein.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1456331226,
+  "lat": 52.3731192,
+  "lon": 4.8845416,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "220",
+    "addr:postcode": "1016DZ",
+    "addr:street": "Keizersgracht",
+    "amenity": "place_of_worship",
+    "check_date": "2026-05-10",
+    "denomination": "syriac_orthodox",
+    "name": "Moeder Godskerk",
+    "religion": "christian",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://olvkerk.nl/en/liturgy/mass-times"
+  }
+},
+{
+  "type": "node",
+  "id": 1588299492,
+  "lat": 52.3730536,
+  "lon": 4.8784792,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2026-01-13",
+    "name": "Fatih",
+    "religion": "muslim",
+    "wikidata": "Q674125",
+    "wikimedia_commons": "Category:Fatih Mosque (Amsterdam)"
+  }
+},
+{
+  "type": "node",
+  "id": 1590646925,
+  "lat": 52.3793932,
+  "lon": 4.8805089,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "251",
+    "addr:postcode": "1015KH",
+    "addr:street": "Lindengracht",
+    "email": "info@lindenhotel.nl",
+    "name": "Linden",
+    "old_name": "Acacia",
+    "phone": "+31 20 622 1460",
+    "stars": "3",
+    "tourism": "hotel",
+    "website": "https://lindenhotel.nl",
+    "wikidata": "Q111410344"
+  }
+},
+{
+  "type": "node",
+  "id": 1591108293,
+  "lat": 52.3728080,
+  "lon": 4.8790090,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "117",
+    "addr:postcode": "1016LV",
+    "addr:street": "Rozengracht",
+    "amenity": "theatre",
+    "contact:instagram": "https://www.instagram.com/boomchicago/",
+    "contact:linkedin": "https://www.linkedin.com/company/boomchicago",
+    "contact:tripadvisor": "https://www.tripadvisor.com/Attraction_Review-g188590-d245172-Reviews-or20-Boom_Chicago-Amsterdam_North_Holland_Province.html",
+    "contact:youtube": "https://www.youtube.com/user/boomchicago",
+    "name": "Boom Chicago",
+    "note": "Improv comedy theater and bar",
+    "operator": "Boom Chicago",
+    "phone": "+31 20 217 0400",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://www.boomchicago.nl",
+    "wheelchair": "yes",
+    "wikidata": "Q13583637",
+    "wikimedia_commons": "File:Rozentheater.JPG",
+    "wikipedia": "en:Boom Chicago"
+  }
+},
+{
+  "type": "node",
+  "id": 1598225523,
+  "lat": 52.3693004,
+  "lon": 4.8790616,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "122 (bg)",
+    "addr:postcode": "1016VB",
+    "addr:street": "Elandsgracht",
+    "check_date": "2026-12-09",
+    "cuisine": "coffee_shop",
+    "name": "Vlaamsch Broodhuys",
+    "name:nl": "Vlaamsch Broodhuys",
+    "name:tr": "beğenilen fırın",
+    "opening_hours": "Mo-Sa 08:00-18:00; Su 09:00-18:00",
+    "shop": "bakery",
+    "website": "https://www.vlaamschbroodhuys.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 1704735201,
+  "lat": 52.3704636,
+  "lon": 4.8840108,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "6",
+    "addr:postcode": "1016GH",
+    "addr:street": "Berenstraat",
+    "amenity": "cafe",
+    "brand": "Coffee Company",
+    "brand:wikidata": "Q108927063",
+    "check_date": "2025-02-15",
+    "cuisine": "coffee_shop",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Coffee Company",
+    "opening_hours": "Mo-Fr 07:30-17:00; Sa-Su 08:30-17:00",
+    "payment:cash": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+31 20 303 3878",
+    "takeaway": "yes",
+    "website": "https://www.coffeecompany.nl/locations/berenstraat-6",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 1727571380,
+  "lat": 52.3701526,
+  "lon": 4.8826020,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "296K",
+    "addr:postcode": "1016HW",
+    "addr:street": "Prinsengracht",
+    "alt_name": "Woonbootmuseum",
+    "check_date": "2025-08-29",
+    "fee": "yes",
+    "name": "Houseboat Museum",
+    "name:ru": "Музей-лодка",
+    "note": "on a houseboat",
+    "opening_hours": "Mo-Su 10:00-17:00",
+    "tourism": "museum",
+    "website": "https://www.houseboatmuseum.nl",
+    "wheelchair": "no",
+    "wikidata": "Q14544962",
+    "wikimedia_commons": "Category:Woonbootmuseum"
+  }
+},
+{
+  "type": "node",
+  "id": 1824494186,
+  "lat": 52.3713243,
+  "lon": 4.8617903,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "56c",
+    "addr:postcode": "1056GL",
+    "addr:street": "Admiraal De Ruijterweg",
+    "brand": "ALDI",
+    "brand:wikidata": "Q41171373",
+    "brand:wikipedia": "en:Aldi",
+    "name": "ALDI",
+    "opening_hours": "Mo-Sa 08:00-20:00; Su 10:00-20:00",
+    "phone": "+31 79 344 0440",
+    "shop": "supermarket",
+    "website": "https://www.aldi.nl/?cid=OS_NL_GMB_Homepage_amsterdam_admiraal-de-ruijterweg",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1865902235,
+  "lat": 52.3881556,
+  "lon": 4.8376202,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "3",
+    "addr:postcode": "1043EH",
+    "addr:street": "Zaventemweg",
+    "brand": "Holiday Inn Express",
+    "brand:wikidata": "Q5880423",
+    "brand:wikipedia": "en:Holiday Inn Express",
+    "check_date": "2025-10-21",
+    "contact:email": "info.amsop@hiex.nl",
+    "contact:phone": "+31 20 820 1520",
+    "contact:website": "https://www.ihg.com/holidayinnexpress/hotels/de/de/amsterdam/amsop/hoteldetail",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Holiday Inn Express - Amsterdam Sloterdijk",
+    "smoking": "no",
+    "tourism": "hotel",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1886938081,
+  "lat": 52.3743295,
+  "lon": 4.8924485,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "12-16",
+    "addr:postcode": "1012NM",
+    "addr:street": "Gravenstraat",
+    "brand": "Best Western",
+    "brand:wikidata": "Q830334",
+    "brand:wikipedia": "en:Best Western",
+    "name": "Dam Square Inn",
+    "operator": "Best Western",
+    "phone": "+31 20 623 3716",
+    "tourism": "hotel",
+    "website": "https://bestwesterndamsquareinn.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1907019944,
+  "lat": 52.3744950,
+  "lon": 4.8911049,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "160",
+    "addr:postcode": "1012SJ",
+    "addr:street": "Nieuwezijds Voorburgwal",
+    "contact:email": "hotelmevlana@hotmail.com",
+    "contact:fax": "+31 20 330 8010",
+    "contact:phone": "+31 20 330 6641",
+    "contact:website": "https://www.mevlanahotel.com",
+    "name": "Hotel Mevlana",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hostel",
+    "website": "https://www.mevlanahotel.com"
+  }
+},
+{
+  "type": "node",
+  "id": 1982750021,
+  "lat": 52.3786190,
+  "lon": 4.8836352,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "106",
+    "addr:postcode": "1015MN",
+    "addr:street": "Westerstraat",
+    "alt_name": "Pianolamuseum",
+    "check_date": "2023-06-19",
+    "name": "Pianola Museum",
+    "name:en": "Pianola Museum",
+    "name:es": "Museo de las Pianolas",
+    "name:nl": "Pianola Museum",
+    "opening_hours": "Fr,Sa 13:00-17:00; Su 13:00-16:00",
+    "tourism": "museum",
+    "website": "https://www.pianola.nl",
+    "wikidata": "Q15124806",
+    "wikimedia_commons": "Category:Pianola Museum"
+  }
+},
+{
+  "type": "node",
+  "id": 2079965410,
+  "lat": 52.3861480,
+  "lon": 4.8735482,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "15",
+    "addr:postcode": "1014DB",
+    "addr:street": "Pazzanistraat",
+    "amenity": "theatre",
+    "name": "De Krakeling",
+    "source": "BAG",
+    "source:date": "2023-01-13",
+    "website": "https://krakeling.nl/",
+    "wheelchair": "yes",
+    "wikidata": "Q17291570",
+    "wikimedia_commons": "Category:De Krakeling"
+  }
+},
+{
+  "type": "node",
+  "id": 2161457972,
+  "lat": 52.3740616,
+  "lon": 4.8906010,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "176",
+    "addr:postcode": "1012SJ",
+    "addr:street": "Nieuwezijds Voorburgwal",
+    "contact:facebook": "WixStudio",
+    "contact:instagram": "wix",
+    "designation": "4",
+    "email": "reservations@dieportvancleve.com",
+    "internet_access": "wlan",
+    "name": "Die Port van Cleve",
+    "phone": "+31 20 714 2000",
+    "tourism": "hotel",
+    "website": "https://www.dieportvancleve.com/",
+    "wikidata": "Q2482159",
+    "wikimedia_commons": "Category:Spuistraat 129-131, Amsterdam",
+    "wikipedia": "nl:Hotel Die Port van Cleve"
+  }
+},
+{
+  "type": "node",
+  "id": 2190003045,
+  "lat": 52.3836237,
+  "lon": 4.8760256,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "44",
+    "addr:postcode": "1051BC",
+    "addr:street": "Van Limburg Stirumstraat",
+    "brand": "Albert Heijn",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "name": "Albert Heijn",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "phone": "+31 20 681 2187",
+    "shop": "supermarket",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://www.ah.nl/winkel/1490",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2237721918,
+  "lat": 52.3796134,
+  "lon": 4.8382223,
+  "tags": {
+    "name": "De Vlugtlaan",
+    "network": "Amsterdamse metro",
+    "operator": "GVB",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1997-05-28",
+    "station": "subway",
+    "subway": "yes",
+    "website": "https://www.gvb.nl/reisinformatie/halte/NL:Q:30003205",
+    "wheelchair": "yes",
+    "wikidata": "Q2061210",
+    "wikimedia_commons": "Category:Metrostation De Vlugtlaan",
+    "wikipedia": "nl:De Vlugtlaan (metrostation)"
+  }
+},
+{
+  "type": "node",
+  "id": 2250232376,
+  "lat": 52.3811954,
+  "lon": 4.8896101,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "165",
+    "addr:postcode": "1013EP",
+    "addr:street": "Haarlemmerstraat",
+    "branch": "Haarlemmerstraat",
+    "brand": "Ekoplaza Foodmarqt",
+    "brand:website": "https://www.ekoplaza.nl/nl/foodmarqt",
+    "brand:wikidata": "Q140024015",
+    "check_date": "2024-07-04",
+    "email": "haarlemmerstraat@ekoplaza.nl",
+    "name": "Ekoplaza Foodmarqt",
+    "not:brand:wikidata": "Q47017915",
+    "opening_hours": "Mo-Sa 08:00-21:00; Su 09:00-20:00",
+    "operator": "Ekoplaza",
+    "operator:wikidata": "Q47017915",
+    "organic": "only",
+    "payment:cards": "yes",
+    "payment:cash": "no",
+    "payment:contactless": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+31 20 820 8792",
+    "shop": "supermarket",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://www.ekoplaza.nl/nl/winkels/ekoplaza-foodmarqt-haarlemmerstraat",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2261724827,
+  "lat": 52.3754277,
+  "lon": 4.8889488,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "135-137",
+    "addr:postcode": "1015BG",
+    "addr:street": "Herengracht",
+    "designation": "3",
+    "name": "The Times",
+    "phone": "+31 20 330 6030",
+    "source": "survey",
+    "tourism": "hotel",
+    "website": "https://thetimeshotel.nl/nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2418915252,
+  "lat": 52.3706647,
+  "lon": 4.8885927,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "301",
+    "addr:postcode": "1012WH",
+    "addr:street": "Singel",
+    "check_date": "2023-06-27",
+    "name": "Hoksbergen",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hotel",
+    "website": "https://hotelhoksbergen.com"
+  }
+},
+{
+  "type": "node",
+  "id": 2440119832,
+  "lat": 52.3690026,
+  "lon": 4.8822280,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "328-332",
+    "addr:postcode": "1016HX",
+    "addr:street": "Prinsengracht",
+    "contact:facebook": "https://www.facebook.com/Wiechmann328",
+    "contact:instagram": "https//www.instagram.com/hotelwiechmann/",
+    "email": "info@hotelwiechmann.nl",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Amsterdam Wiechmann Hotel",
+    "phone": "+31 20 626 3321",
+    "rooms": "37",
+    "smoking": "no",
+    "stars": "2",
+    "tourism": "hotel",
+    "website": "https://www.hotelwiechmann.nl",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2626560698,
+  "lat": 52.3704166,
+  "lon": 4.8851104,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "32",
+    "addr:postcode": "1016EP",
+    "addr:street": "Wolvenstraat",
+    "branch": "Amsterdam Wolvenstraat",
+    "brand": "Jumbo",
+    "brand:website": "https://www.jumbo.com",
+    "brand:wikidata": "Q2262314",
+    "brand:wikipedia": "nl:Jumbo Supermarkten",
+    "check_date": "2026-07-18",
+    "diet:halal": "yes",
+    "diet:kosher": "yes",
+    "name": "Jumbo",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "operator": "Jumbo",
+    "payment:cards": "yes",
+    "payment:cash:machine": "cashier",
+    "payment:contactless": "yes",
+    "payment:visa": "yes",
+    "phone": "+31 20 280 9370",
+    "self_checkout": "yes",
+    "shop": "supermarket",
+    "website": "https://www.jumbo.com/winkel/amsterdam/jumbo-amsterdam-wolvenstraat",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2628741158,
+  "lat": 52.3907677,
+  "lon": 4.8490109,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "21",
+    "addr:postcode": "1014AW",
+    "addr:street": "Schakelstraat",
+    "amenity": "place_of_worship",
+    "name": "Shri Guru Nanak Gurdwara Sahib",
+    "religion": "sikh",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "url": "http://www.sikhs.nl/gurudwara_in_nederland_amsterdam.htm"
+  }
+},
+{
+  "type": "node",
+  "id": 2631625098,
+  "lat": 52.3756175,
+  "lon": 4.8807964,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "5",
+    "addr:postcode": "1015TB",
+    "addr:street": "Tweede Leliedwarsstraat",
+    "email": "electriclady21@hotmail.com",
+    "fee": "yes",
+    "name": "Electric Ladyland",
+    "opening_hours": "Tu-Sa 14:00-18:00",
+    "phone": "+31 20 420 3776",
+    "reservation": "required",
+    "reservation:website": "https://electricladyland.appointy.com/",
+    "tourism": "museum",
+    "website": "http://electric-lady-land.com/",
+    "wikidata": "Q41574019",
+    "wikimedia_commons": "Category:Electric Ladyland (museum)",
+    "wikipedia": "en:Electric Ladyland (museum)"
+  }
+},
+{
+  "type": "node",
+  "id": 2699719970,
+  "lat": 52.3902742,
+  "lon": 4.8870701,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "410",
+    "addr:postcode": "1013CR",
+    "addr:street": "Van Diemenstraat",
+    "amenity": "theatre",
+    "check_date": "2026-12-19",
+    "name": "Het Veem Theater",
+    "website": "https://hetveemtheater.nl",
+    "wikidata": "Q2728164",
+    "wikipedia": "nl:Veem House for Performance"
+  }
+},
+{
+  "type": "node",
+  "id": 2720811704,
+  "lat": 52.3803636,
+  "lon": 4.8846350,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "148-H",
+    "addr:postcode": "1015KK",
+    "addr:street": "Lindengracht",
+    "fee": "no",
+    "name": "Kersgallery",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 2720881874,
+  "lat": 52.3789229,
+  "lon": 4.8854055,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "28-H",
+    "addr:postcode": "1015MK",
+    "addr:street": "Westerstraat",
+    "name": "Marion Bloem",
+    "panoramax": "3eebfb67-7093-4edb-875c-368538bd5d20",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 2720883245,
+  "lat": 52.3778512,
+  "lon": 4.8834893,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "36",
+    "addr:postcode": "1015NR",
+    "addr:street": "Eerste Anjeliersdwarsstraat",
+    "check_date": "2024-05-20",
+    "name": "KochxBos Gallery",
+    "opening_hours": "We-Sa 13:00-18:00",
+    "phone": "+31 20 681 4567",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "gallery",
+    "website": "https://kochxbos.com"
+  }
+},
+{
+  "type": "node",
+  "id": 2720888389,
+  "lat": 52.3772027,
+  "lon": 4.8790909,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "66-H",
+    "addr:postcode": "1015GV",
+    "addr:street": "Lijnbaansgracht",
+    "name": "Atelier Jérôme Schlomoff",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 2720969322,
+  "lat": 52.3763849,
+  "lon": 4.8842327,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "112",
+    "addr:postcode": "1015EA",
+    "addr:street": "Prinsengracht",
+    "contact:facebook": "AmsterdamCheeseMuseum",
+    "contact:instagram": "cheesemuseumamsterdam",
+    "email": "info@cheesemuseumamsterdam.com",
+    "fee": "no",
+    "level": "-1",
+    "name": "Amsterdam Cheese Museum",
+    "note": "Museum in basement, shop in ground floor",
+    "opening_hours": "Mo-Sa 09:00-22:00; Su 09:00-21:00",
+    "opening_hours:signed": "no",
+    "phone": "+31 20 331 6605",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "toilets:wheelchair": "no",
+    "tourism": "museum",
+    "website": "https://www.cheesemuseumamsterdam.com/",
+    "wheelchair": "no",
+    "wheelchair:description": "too small"
+  }
+},
+{
+  "type": "node",
+  "id": 2720969403,
+  "lat": 52.3763169,
+  "lon": 4.8841751,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "116",
+    "addr:postcode": "1015EA",
+    "addr:street": "Prinsengracht",
+    "fee": "yes",
+    "name": "Amsterdam Tulip Museum",
+    "opening_hours": "Mo-Su 10:00-18:00",
+    "phone": "+31 20 421 0095",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "museum",
+    "website": "https://amsterdamtulipmuseum.com",
+    "wheelchair": "no",
+    "wikidata": "Q2020907",
+    "wikimedia_commons": "Category:Amsterdam Tulip Museum",
+    "wikipedia": "nl:Amsterdam Tulip Museum"
+  }
+},
+{
+  "type": "node",
+  "id": 2721294151,
+  "lat": 52.3846736,
+  "lon": 4.8844204,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "10",
+    "addr:postcode": "1013HS",
+    "addr:street": "Haarlemmerplein",
+    "brand": "HEMA",
+    "brand:wikidata": "Q903805",
+    "check_date:opening_hours": "2026-10-06",
+    "name": "HEMA",
+    "opening_hours": "Mo-Fr 09:00-18:30; Sa 09:00-18:00; Su 10:00-18:00",
+    "phone": "+31 20 423 2553",
+    "shop": "department_store",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "toilets": "no",
+    "website": "https://winkels.hema.nl/nl/amsterdam/hema-amsterdam-haarlemmerplein",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2721294421,
+  "lat": 52.3819924,
+  "lon": 4.8893466,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "12",
+    "addr:postcode": "1013GS",
+    "addr:street": "Korte Prinsengracht",
+    "brand": "B&B Hotels",
+    "brand:wikidata": "Q794939",
+    "name": "Bed & Breakfast of Art",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hotel",
+    "website": "https://eatbu.nl/bed-and-breakfast-of-art-netherlands"
+  }
+},
+{
+  "type": "node",
+  "id": 2721294926,
+  "lat": 52.3840090,
+  "lon": 4.8846118,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "161",
+    "addr:postcode": "1013KH",
+    "addr:street": "Haarlemmerdijk",
+    "amenity": "cinema",
+    "name": "The Movies",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://www.themovies.nl",
+    "wheelchair": "no",
+    "wikidata": "Q1864855",
+    "wikipedia": "nl:The Movies (Amsterdam)"
+  }
+},
+{
+  "type": "node",
+  "id": 2721294954,
+  "lat": 52.3838987,
+  "lon": 4.8851780,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "164",
+    "addr:postcode": "1013JK",
+    "addr:street": "Haarlemmerdijk",
+    "brand": "Ekoplaza",
+    "brand:wikidata": "Q47017915",
+    "email": "haarlemmerdijk@ekoplaza.nl",
+    "name": "Ekoplaza",
+    "opening_hours": "Mo-Sa 08:30-20:00; Su 10:00-19:00",
+    "organic": "only",
+    "phone": "+31 20 626 6310",
+    "shop": "supermarket",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://www.ekoplaza.nl/nl/winkels/ekoplaza-haarlemmerdijk",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2721299387,
+  "lat": 52.3823796,
+  "lon": 4.8878764,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "54-H",
+    "addr:postcode": "1013JE",
+    "addr:street": "Haarlemmerdijk",
+    "fee": "no",
+    "name": "Hooffzaak",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "gallery",
+    "website": "http://www.hooffzaak.nl",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2721299940,
+  "lat": 52.3821894,
+  "lon": 4.8871855,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "9-H",
+    "addr:postcode": "1013HZ",
+    "addr:street": "Binnen Oranjestraat",
+    "cannabis:medical": "yes",
+    "cannabis:recreational": "yes",
+    "check_date": "2025-11-12",
+    "indoor_seating": "yes",
+    "name": "Coffeeshop Relax",
+    "opening_hours": "Mo-Su 08:00-01:00",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://www.coffeeshop-relax.nl",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2721354834,
+  "lat": 52.3791276,
+  "lon": 4.8898928,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "15",
+    "addr:postcode": "1015CC",
+    "addr:street": "Keizersgracht",
+    "check_date": "2025-03-14",
+    "email": "info@hotelsebastians.nl",
+    "fax": "+31 20 622 6905",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Sebastian's",
+    "phone": "+31 20 423 2342",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hotel",
+    "website": "https://www.hotelsebastians.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2721355260,
+  "lat": 52.3758754,
+  "lon": 4.8859642,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "164",
+    "addr:postcode": "1015CZ",
+    "addr:street": "Keizersgracht",
+    "currency:BCH": "yes",
+    "name": "The Toren",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hotel",
+    "website": "https://www.pavilionshotels.com/amsterdam/thetoren/"
+  }
+},
+{
+  "type": "node",
+  "id": 2721355412,
+  "lat": 52.3751614,
+  "lon": 4.8871471,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "18",
+    "addr:postcode": "1015DE",
+    "addr:street": "Leliegracht",
+    "internet_access": "wlan",
+    "name": "´t Hotel",
+    "opening_hours": "Mo-Su 09:00-18:00",
+    "phone": "+31 20 422 2741",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hotel",
+    "website": "https://thotel.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2721472939,
+  "lat": 52.3738713,
+  "lon": 4.8882041,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "5-H",
+    "addr:postcode": "1016AL",
+    "addr:street": "Driekoningenstraat",
+    "amenity": "theatre",
+    "name": "Ver. Maatschappij Discordia",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2721519223,
+  "lat": 52.3746084,
+  "lon": 4.8902812,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "118",
+    "addr:postcode": "1012VA",
+    "addr:street": "Spuistraat",
+    "name": "Green Planet Coffeeshop",
+    "note": "Dutch coffeeshop (marihuana)",
+    "old_name": "Monaco",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2721519917,
+  "lat": 52.3750993,
+  "lon": 4.8916121,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "132",
+    "addr:postcode": "1012SH",
+    "addr:street": "Nieuwezijds Voorburgwal",
+    "name": "Hotel Utopia",
+    "name:nl": "Hotel Utopia",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 2721522157,
+  "lat": 52.3761988,
+  "lon": 4.8922460,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "52",
+    "addr:postcode": "1012TV",
+    "addr:street": "Spuistraat",
+    "name": "Budget Hotel Tourist Inn",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hostel",
+    "website": "https://www.tourist-inn.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2721522835,
+  "lat": 52.3765029,
+  "lon": 4.8919782,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "69",
+    "addr:postcode": "1012VE",
+    "addr:street": "Singel",
+    "internet_access": "wlan",
+    "name": "Hotel Tourist INN",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2721523192,
+  "lat": 52.3762678,
+  "lon": 4.8917251,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "83",
+    "addr:postcode": "1012VE",
+    "addr:street": "Singel",
+    "check_date": "2025-11-16",
+    "check_date:internet_access": "2025-11-16",
+    "internet_access": "wlan",
+    "name": "Hotel The Craftsmen",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hotel",
+    "website": "https://hotelthecraftsmen.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2721575004,
+  "lat": 52.3806590,
+  "lon": 4.8909197,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "100-H",
+    "addr:postcode": "1013EW",
+    "addr:street": "Haarlemmerstraat",
+    "fee": "no",
+    "name": "Gallery 100",
+    "opening_hours": "Th-Su 13:00-18:00",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "gallery",
+    "website": "https://www.gallery100.com",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2721575087,
+  "lat": 52.3806900,
+  "lon": 4.8908797,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "102-H",
+    "addr:postcode": "1013EW",
+    "addr:street": "Haarlemmerstraat",
+    "cannabis:medical": "yes",
+    "cannabis:recreational": "yes",
+    "check_date": "2024-07-27",
+    "name": "Barney's Coffeeshop",
+    "opening_hours": "Mo-Su 07:00-01:00; Dec 25 closed; Dec 31 09:00-01:00; Jan 01 10:00-01:00",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://www.barneysamsterdam.com",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2721820327,
+  "lat": 52.3727214,
+  "lon": 4.8786062,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "139",
+    "addr:postcode": "1016LV",
+    "addr:street": "Rozengracht",
+    "name": "Flower Power",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2721822615,
+  "lat": 52.3701480,
+  "lon": 4.8818232,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "16",
+    "addr:postcode": "1016TW",
+    "addr:street": "Elandsgracht",
+    "check_date": "2024-05-31",
+    "contact:instagram": "https://www.instagram.com/galerie_bart",
+    "name": "Galerie Bart",
+    "opening_hours": "Mo-We off; Th-Su 13:00-18:00",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "gallery",
+    "website": "https://www.galeriebart.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 2721823575,
+  "lat": 52.3737037,
+  "lon": 4.8825670,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1A-H",
+    "addr:postcode": "1016LP",
+    "addr:street": "Rozengracht",
+    "amenity": "cafe",
+    "check_date": "2018-07-20",
+    "cuisine": "coffee_shop",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2721825212,
+  "lat": 52.3699089,
+  "lon": 4.8820968,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "3-H",
+    "addr:postcode": "1016TM",
+    "addr:street": "Elandsgracht",
+    "check_date": "2026-12-27",
+    "name": "Coffeeshop Johnny",
+    "name:nl": "Coffeeshop Johnny",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2014-02-11"
+  }
+},
+{
+  "type": "node",
+  "id": 2721827993,
+  "lat": 52.3694181,
+  "lon": 4.8805680,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "53-H",
+    "addr:postcode": "1016TN",
+    "addr:street": "Elandsgracht",
+    "amenity": "cafe",
+    "check_date": "2026-11-01",
+    "cuisine": "coffee_shop",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Koffiespot",
+    "opening_hours": "Mo-Fr 08:00 - 18:00; Sa 09:00-18:00; Su 10:00-18:00",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://www.koffiespot.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2721828207,
+  "lat": 52.3700951,
+  "lon": 4.8802156,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "54-H",
+    "addr:postcode": "1016SR",
+    "addr:street": "Hazenstraat",
+    "contact:instagram": "galeriecarolineobreen",
+    "email": "caroline@carolineobreen.com",
+    "name": "Galerie Carolien O'Breen",
+    "opening_hours": "We-Fr 12:00-18:00; Sa 13:00-18:00",
+    "phone": "+31 6 47104484",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "gallery",
+    "website": "https://carolineobreen.com"
+  }
+},
+{
+  "type": "node",
+  "id": 2721942970,
+  "lat": 52.3699902,
+  "lon": 4.8842540,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "324",
+    "addr:postcode": "1016EZ",
+    "addr:street": "Keizersgracht",
+    "amenity": "community_centre",
+    "contact:facebook": "felixmeritisamsterdam",
+    "contact:instagram": "felixmeritisamsterdam",
+    "contact:twitter": "felixmeritis",
+    "description": "European Centre for Arts, Culture and Science",
+    "email": "info@felix-meritis.nl",
+    "name": "Felix Meritis",
+    "opening_hours": "\"depends on the even\"",
+    "phone": "+31 20 6279477",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "attraction",
+    "website": "https://felixmeritis.nl",
+    "wheelchair": "yes",
+    "wikidata": "Q2920003",
+    "wikimedia_commons": "Category:Felix Meritis",
+    "wikipedia": "nl:Felix Meritis"
+  }
+},
+{
+  "type": "node",
+  "id": 2721943212,
+  "lat": 52.3733852,
+  "lon": 4.8861710,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "33-2",
+    "addr:postcode": "1016DC",
+    "addr:street": "Raadhuisstraat",
+    "name": "Sharm Hotel",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "stars": "2",
+    "tourism": "hotel",
+    "website": "http://www.sharmhotel.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 2721944405,
+  "lat": 52.3734073,
+  "lon": 4.8860925,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "35-2",
+    "addr:postcode": "1016DC",
+    "addr:street": "Raadhuisstraat",
+    "email": "info@hotelwestertoren.nl",
+    "name": "Hotel de Westertoren",
+    "phone": "+31 20 624 4639",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "stars": "2",
+    "tourism": "hotel",
+    "website": "https://www.hotelwestertoren.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 2722191691,
+  "lat": 52.3714144,
+  "lon": 4.8873362,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "269",
+    "addr:postcode": "1016BJ",
+    "addr:street": "Herengracht",
+    "name": "Hotel Hegra",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2722192144,
+  "lat": 52.3693735,
+  "lon": 4.8871830,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "341",
+    "addr:postcode": "1016AZ",
+    "addr:street": "Herengracht",
+    "check_date": "2026-10-29",
+    "name": "Ambassade Hotel",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "stars": "4",
+    "tourism": "hotel",
+    "website": "https://www.ambassade-hotel.nl/nl/home"
+  }
+},
+{
+  "type": "node",
+  "id": 2722208772,
+  "lat": 52.3720757,
+  "lon": 4.8892294,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "210",
+    "addr:postcode": "1012VT",
+    "addr:street": "Spuistraat",
+    "brand:wikidata": "Q7554758",
+    "name": "Soho House",
+    "phone": "+31 20 888 0300",
+    "smoking": "no",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hotel",
+    "website": "https://www.sohohouseamsterdam.com/",
+    "wheelchair": "no",
+    "wikimedia_commons": "Category:Soho House (club)",
+    "wikipedia": "en:Soho House (club)"
+  }
+},
+{
+  "type": "node",
+  "id": 2722210188,
+  "lat": 52.3705649,
+  "lon": 4.8889467,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "260-H",
+    "addr:postcode": "1012VW",
+    "addr:street": "Spuistraat",
+    "check_date": "2026-04-26",
+    "name": "New Times",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2722210445,
+  "lat": 52.3704249,
+  "lon": 4.8888961,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "266-H",
+    "addr:postcode": "1012VW",
+    "addr:street": "Spuistraat",
+    "amenity": "cafe",
+    "brand": "Le Pain Quotidien",
+    "brand:wikidata": "Q2046903",
+    "brand:wikipedia": "en:Le Pain Quotidien",
+    "cuisine": "coffee_shop",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "name": "Le Pain Quotidien",
+    "opening_hours": "Mo-Su 09:00-16:00",
+    "outdoor_seating": "yes",
+    "phone": "+31 20 622 2555",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "takeaway": "yes",
+    "website": "https://www.lepainquotidien.com/nl/nl/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2722210891,
+  "lat": 52.3711377,
+  "lon": 4.8900858,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "282-H",
+    "addr:postcode": "1012RT",
+    "addr:street": "Nieuwezijds Voorburgwal",
+    "amenity": "theatre",
+    "name": "Theater De Richel",
+    "old_name": "Betty Asfalt Complex",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://theaterderichel.nl",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2722211473,
+  "lat": 52.3701923,
+  "lon": 4.8895378,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "310",
+    "addr:postcode": "1012RV",
+    "addr:street": "Nieuwezijds Voorburgwal",
+    "description": "open on appointment",
+    "name": "The Amsterdam Toy Museum",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "museum",
+    "website": "https://theamsterdamtoymuseum.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2722212673,
+  "lat": 52.3703176,
+  "lon": 4.8894189,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "9",
+    "addr:postcode": "1012RP",
+    "addr:street": "Rosmarijnsteeg",
+    "check_date": "2024-05-09",
+    "name": "Kadinsky Coffeeshop",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2724000727,
+  "lat": 52.3691145,
+  "lon": 4.8897114,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "34",
+    "addr:postcode": "1012WV",
+    "addr:street": "Begijnhof",
+    "name": "Houten Huis",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "attraction",
+    "wikidata": "Q2200239",
+    "wikimedia_commons": "Category:Het Houten Huys (Begijnhof)",
+    "wikipedia": "nl:Het Houten Huys"
+  }
+},
+{
+  "type": "node",
+  "id": 2724001437,
+  "lat": 52.3702754,
+  "lon": 4.8921946,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "74",
+    "addr:postcode": "1012KW",
+    "addr:street": "Rokin",
+    "amenity": "cafe",
+    "brand": "Starbucks",
+    "brand:wikidata": "Q37158",
+    "brand:wikipedia": "en:Starbucks",
+    "check_date": "2026-12-07",
+    "cuisine": "coffee_shop",
+    "name": "Starbucks",
+    "official_name": "Starbucks Coffee",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "phone": "+31 20 217 0700",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "takeaway": "yes",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.starbucks.nl",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2738006435,
+  "lat": 52.3873970,
+  "lon": 4.8356378,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1",
+    "addr:postcode": "1043BP",
+    "addr:street": "Naritaweg",
+    "air_conditioning": "yes",
+    "bar": "yes",
+    "branch": "Amsterdam Sloterdijk Station",
+    "brand": "Mercure",
+    "brand:wikidata": "Q1709809",
+    "brand:wikipedia": "en:Mercure (hotel)",
+    "email": "H9844@accor.com",
+    "fax": "+31 20 820 2998",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Mercure Hotel Amsterdam Sloterdijk Station",
+    "operator": "Accor",
+    "phone": "+31 20 820 2999",
+    "rooms": "172",
+    "smoking": "no",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hotel",
+    "website": "https://all.accor.com/hotel/9844/index.nl.shtml",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2738010027,
+  "lat": 52.3903578,
+  "lon": 4.8322542,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "6-10",
+    "addr:postcode": "1043AH",
+    "addr:street": "Rhôneweg",
+    "amenity": "theatre",
+    "capacity": "182",
+    "email": "info@desloot.nl",
+    "mobile": "+31 6 279 244 71",
+    "name": "De Sloot",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "website": "https://www.desloot.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2738010035,
+  "lat": 52.3868954,
+  "lon": 4.8395129,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "2",
+    "addr:postcode": "1043EC",
+    "addr:street": "Tempelhofstraat",
+    "name": "Hotel2Stay",
+    "phone": "+31 20 229 6345",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "tourism": "hotel",
+    "website": "https://hotel2stay.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2738247421,
+  "lat": 52.3901522,
+  "lon": 4.8538590,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "5",
+    "addr:postcode": "1014CC",
+    "addr:street": "Magneetstraat",
+    "check_date": "2024-05-02",
+    "currency:EUR": "yes",
+    "email": "info@blastgalaxy.nl",
+    "leisure": "amusement_arcade",
+    "name": "Blast Galaxy",
+    "opening_hours": "Mo-Tu off; We 12:00-18:00; Th 16:00-23:00; Fr 16:00-00:30; Sa 12:00-00:30; Su 12:00-20:00",
+    "operator": "Blast Galaxy",
+    "payment:maestro": "yes",
+    "phone": "+31 6 18743090",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "survey:date": "2024-03-08",
+    "tourism": "attraction",
+    "website": "https://blastgalaxy.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 2743668776,
+  "lat": 52.3795902,
+  "lon": 4.8796701,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "74-H",
+    "addr:postcode": "1015VX",
+    "addr:street": "Marnixstraat",
+    "check_date:opening_hours": "2025-05-14",
+    "contact:facebook": "https://www.facebook.com/CoffeeshoptKeteltje/",
+    "contact:instagram": "https://www.instagram.com/coffeeshopketeltje/",
+    "name": "Coffeeshop 't Keteltje",
+    "opening_hours": "09:00-01:00",
+    "phone": "+31 20 622 6998",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2014-03-24"
+  }
+},
+{
+  "type": "node",
+  "id": 2743670684,
+  "lat": 52.3795335,
+  "lon": 4.8796333,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "76",
+    "addr:street": "Marnixstraat",
+    "name": "Coffeeshop Bronx",
+    "opening_hours": "10:00-24:00",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2014-03-24"
+  }
+},
+{
+  "type": "node",
+  "id": 2745485742,
+  "lat": 52.3842727,
+  "lon": 4.8887335,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "10",
+    "addr:postcode": "1013LE",
+    "addr:street": "Bickersgracht",
+    "amenity": "theatre",
+    "name": "Salon De IJzerstaven",
+    "phone": "+31 20 622 40 37",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://www.ijzerstaven.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2745499790,
+  "lat": 52.3874910,
+  "lon": 4.8855372,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "9A",
+    "addr:postcode": "1013MD",
+    "addr:street": "Planciusstraat",
+    "alt_name": "The Bifrons Publisher",
+    "name": "Galerie Van Gelder",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "tourism": "gallery",
+    "website": "http://www.galerievangelder.com"
+  }
+},
+{
+  "type": "node",
+  "id": 2788129913,
+  "lat": 52.3893851,
+  "lon": 4.8796428,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "544",
+    "addr:postcode": "1013TH",
+    "addr:street": "Spaarndammerstraat",
+    "branch": "Amsterdam Spaarndammerstraat",
+    "brand": "Jumbo",
+    "brand:website": "https://www.jumbo.com",
+    "brand:wikidata": "Q2262314",
+    "check_date": "2025-05-03",
+    "name": "Jumbo",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+31 20 5818160",
+    "shop": "supermarket",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://www.jumbo.com/winkel/amsterdam/jumbo-amsterdam-spaarndammerstraat",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2788282388,
+  "lat": 52.3908091,
+  "lon": 4.8766285,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "174",
+    "addr:postcode": "1013WC",
+    "addr:street": "Polanenstraat",
+    "amenity": "theatre",
+    "name": "Polanentheater",
+    "phone": "+31 20 6821311",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://polanentheater.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 2788283158,
+  "lat": 52.3906109,
+  "lon": 4.8763973,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "197",
+    "addr:postcode": "1013VV",
+    "addr:street": "Polanenstraat",
+    "amenity": "place_of_worship",
+    "denomination": "protestant",
+    "name": "Hebron",
+    "operator": "Protestantse Kerk Amsterdam",
+    "religion": "christian",
+    "service_times": "Su 11:00",
+    "source": "BAG",
+    "source:date": "2014-03-24"
+  }
+},
+{
+  "type": "node",
+  "id": 2788449124,
+  "lat": 52.3861071,
+  "lon": 4.8721438,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "37",
+    "addr:postcode": "1014DB",
+    "addr:street": "Pazzanistraat",
+    "email": "service@fabrique-lumieres.com",
+    "fee": "yes",
+    "name": "Fabrique des Lumières",
+    "opening_hours": "Mo-Th 09:30-17:00; Fr-Sa 09:30-21:00; Su 09:30-18:00",
+    "phone": "+31 20 247 9500",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "tourism": "attraction",
+    "website": "https://www.fabrique-lumieres.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2793838056,
+  "lat": 52.3720548,
+  "lon": 4.8363406,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "4",
+    "addr:postcode": "1061AG",
+    "addr:street": "Van de Sande Bakhuijzenstraat",
+    "branch": "Amsterdam West",
+    "brand": "The Social Hub",
+    "brand:website": "https://www.thesocialhub.co",
+    "brand:wikidata": "Q60742778",
+    "name": "The Social Hub",
+    "old_name": "The Student Hotel",
+    "operator": "The Social Hub",
+    "operator:wikidata": "Q60742778",
+    "phone": "+31 20 422 8669",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "tourism": "hotel",
+    "website": "https://www.thesocialhub.co/amsterdam-west/",
+    "wikidata": "Q124806899"
+  }
+},
+{
+  "type": "node",
+  "id": 2808528575,
+  "lat": 52.3785766,
+  "lon": 4.8464177,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "124",
+    "addr:postcode": "1055EK",
+    "addr:street": "Bos en Lommerplein",
+    "brand": "HEMA",
+    "brand:wikidata": "Q903805",
+    "brand:wikipedia": "nl:HEMA",
+    "name": "HEMA",
+    "opening_hours": "Mo-Sa 09:00-18:00; Su 12:00-17:00",
+    "operator": "HEMA",
+    "phone": "+31 20 261 0870",
+    "shop": "department_store",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://winkels.hema.nl/nl/amsterdam/hema-amsterdam-bos-en-lommerplein",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2808548556,
+  "lat": 52.3839035,
+  "lon": 4.8467181,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "7",
+    "addr:postcode": "1055KB",
+    "addr:street": "Willem Leevendstraat",
+    "amenity": "place_of_worship",
+    "name": "Moskee Badr",
+    "religion": "muslim",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://moskeebadr.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 2808551139,
+  "lat": 52.3830728,
+  "lon": 4.8428032,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "74",
+    "addr:postcode": "1061HW",
+    "addr:street": "Ferdinand Huyckstraat",
+    "name": "De Bouwput",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "tourism": "gallery",
+    "website": "https://debouwput.com"
+  }
+},
+{
+  "type": "node",
+  "id": 2808738029,
+  "lat": 52.3779627,
+  "lon": 4.8475802,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1",
+    "addr:postcode": "1055AD",
+    "addr:street": "Bos en Lommerplein",
+    "branch": "Amsterdam Bos en Lommerplein",
+    "brand": "Dirk",
+    "brand:website": "https://www.dirk.nl",
+    "brand:wikidata": "Q17502722",
+    "name": "Dirk",
+    "old_name": "Dirk van den Broek",
+    "opening_hours": "Mo-Sa 08:00-21:00; Su 09:00-21:00",
+    "phone": "+31 88 313 4325",
+    "shop": "supermarket",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://www.dirk.nl/winkels/amsterdam/bos-en-lommerplein",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2808851953,
+  "lat": 52.3809949,
+  "lon": 4.8553760,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "163A",
+    "addr:postcode": "1055DS",
+    "addr:street": "Bos en Lommerweg",
+    "name": "Risky Business",
+    "opening_hours": "Mo-Sa 09:00-23:00; Su 10:00-23:00",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://coffeeshopriskybusiness.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2808939168,
+  "lat": 52.3819502,
+  "lon": 4.8697469,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "11B",
+    "addr:postcode": "1051CJ",
+    "addr:street": "De Kempenaerstraat",
+    "amenity": "theatre",
+    "email": "info@kempenaerstudio.nl",
+    "mobile": "+31 6 55 84 08 51",
+    "name": "Kempenaerstudio",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://www.kempenaerstudio.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2808942179,
+  "lat": 52.3793953,
+  "lon": 4.8714575,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "268",
+    "addr:postcode": "1051HM",
+    "addr:street": "Van Hallstraat",
+    "amenity": "cafe",
+    "check_date": "2024-06-26",
+    "cuisine": "coffee_shop",
+    "internet_access": "wlan",
+    "name": "Back to Black",
+    "opening_hours": "Mo-Fr 08:00-18:00; Sa-Su 09:00-18:00",
+    "phone": "+31 20 337 7588",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://backtoblackcoffee.nl/locaties/koffiebar-amsterdam-west",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2808998760,
+  "lat": 52.3823631,
+  "lon": 4.8730538,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "31-H",
+    "addr:postcode": "1051CT",
+    "addr:street": "Van Boetzelaerstraat",
+    "name": "Chapiteau",
+    "phone": "+31 20 6822548",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2014-03-24"
+  }
+},
+{
+  "type": "node",
+  "id": 2808999569,
+  "lat": 52.3837020,
+  "lon": 4.8709232,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "38",
+    "addr:postcode": "1051GV",
+    "addr:street": "Cliffordstraat",
+    "amenity": "theatre",
+    "email": "info@cliffordstudio.nl",
+    "name": "Clifford Studio",
+    "phone": "+31 20 682 8509",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://www.cliffordstudio.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 2809201108,
+  "lat": 52.3698485,
+  "lon": 4.8660187,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "115-H",
+    "addr:postcode": "1053AJ",
+    "addr:street": "De Clercqstraat",
+    "amenity": "restaurant",
+    "check_date": "2024-10-02",
+    "name": "Hotel Larende",
+    "opening_hours": "24/7",
+    "opening_hours:url": "https://www.hotellarende.com/hotel-facilities",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "tourism": "hotel",
+    "website": "https://www.hotellarende.com/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2809236856,
+  "lat": 52.3710163,
+  "lon": 4.8699990,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "50-1",
+    "addr:postcode": "1052NH",
+    "addr:street": "De Clercqstraat",
+    "cuisine": "coffee_shop",
+    "diet:vegan": "only",
+    "diet:vegetarian": "yes",
+    "disused:shop": "cafe",
+    "shop": "vacant",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2809522183,
+  "lat": 52.3817896,
+  "lon": 4.8793346,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "50",
+    "addr:postcode": "1052CN",
+    "addr:street": "Nassaukade",
+    "check_date": "2026-08-09",
+    "name": "Sweets Hotel Kattenslootbrug",
+    "source": "BAG",
+    "source:date": "2021-08-08",
+    "tourism": "hotel",
+    "website": "https://sweetshotel.amsterdam/locations/sweets-hotel-amsterdam-kattenslootbrug/"
+  }
+},
+{
+  "type": "node",
+  "id": 2809576572,
+  "lat": 52.3751114,
+  "lon": 4.8713175,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "135-H",
+    "addr:postcode": "1052VE",
+    "addr:street": "Gillis van Ledenberchstraat",
+    "name": "Sensemillia",
+    "shop": "cannabis",
+    "source": "BAG",
+    "source:date": "2014-03-24"
+  }
+},
+{
+  "type": "node",
+  "id": 2811984970,
+  "lat": 52.3704157,
+  "lon": 4.8516120,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "136-H",
+    "addr:postcode": "1056EK",
+    "addr:street": "Jan Evertsenstraat",
+    "amenity": "cafe",
+    "changing_table": "no",
+    "cost:coffee": "2.50 EUR",
+    "cuisine": "coffee_shop",
+    "dog": "yes",
+    "email": "west@whitelabelcoffee.nl",
+    "handwashing:soap": "yes",
+    "indoor_seating": "yes",
+    "internet_access": "yes",
+    "name": "White Label Coffee",
+    "opening_hours": "Mo-Fr 08:00-18:00; Sa-Su 09:00-18:00",
+    "outdoor_seating": "yes",
+    "payment:cards": "yes",
+    "payment:cash": "no",
+    "payment:qr_code": "no",
+    "service:electricity": "no",
+    "smoking": "outside",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "toilets": "yes",
+    "toilets:access": "customers",
+    "toilets:disposal": "flush",
+    "toilets:fee": "no",
+    "toilets:gender_segregated": "no",
+    "toilets:handwashing": "yes",
+    "toilets:paper_supplied": "yes",
+    "toilets:position": "seated",
+    "website": "https://whitelabelcoffee.nl",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2811994743,
+  "lat": 52.3726680,
+  "lon": 4.8494805,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "285-H",
+    "addr:postcode": "1056CA",
+    "addr:street": "Jan van Galenstraat",
+    "description": "Coffeeshop",
+    "name": "Loft",
+    "opening_hours": "Mo-Su 08:00-01:00",
+    "outdoor_seating": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+31 20 616 5134",
+    "shop": "cannabis",
+    "website": "https://thecoffeeshops.com",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2812161270,
+  "lat": 52.3749380,
+  "lon": 4.8625225,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "55",
+    "addr:postcode": "1056BH",
+    "addr:street": "Jan van Galenstraat",
+    "amenity": "cafe",
+    "check_date": "2025-09-15",
+    "check_date:currency:XBT": "2025-09-15",
+    "contact:facebook": "Benditocafe.nl",
+    "contact:instagram": "benditocafe.nl",
+    "cuisine": "coffee_shop",
+    "currency:XBT": "yes",
+    "name": "Bendito",
+    "opening_hours": "Mo-Th 08:30-18:00; Fr 10:00-18:00; Sa,Su 09:00-18:30",
+    "payment:lightning": "yes",
+    "payment:lightning_contactless": "no",
+    "payment:onchain": "no",
+    "phone": "+31 20 771 5772",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://www.benditocafe-amsterdam.nl",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2814022665,
+  "lat": 52.3694820,
+  "lon": 4.8517204,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "10-H",
+    "addr:postcode": "1057CB",
+    "addr:street": "Mercatorplein",
+    "branch": "Amsterdam Mercatorplein",
+    "brand": "Dirk",
+    "brand:website": "https://www.dirk.nl",
+    "brand:wikidata": "Q17502722",
+    "check_date": "2025-01-07",
+    "name": "Dirk",
+    "old_name": "Dirk van den Broek",
+    "opening_hours": "Mo-Sa 08:00-22:00; Su 09:00-22:00",
+    "phone": "+31 88 313 4275",
+    "shop": "supermarket",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "website": "https://www.dirk.nl/winkels/amsterdam/mercatorplein",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2920145841,
+  "lat": 52.3849020,
+  "lon": 4.8840567,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "34",
+    "addr:postcode": "1013HS",
+    "addr:street": "Haarlemmerplein",
+    "brand": "Albert Heijn",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "check_date": "2025-05-31",
+    "check_date:opening_hours": "2025-05-31",
+    "name": "Albert Heijn",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "phone": "+31 20 330 4410",
+    "shop": "supermarket",
+    "website": "https://www.ah.nl/winkel/8598",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2923891636,
+  "lat": 52.3749089,
+  "lon": 4.8708140,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "43",
+    "addr:postcode": "1052LB",
+    "addr:street": "Tweede Hugo de Grootstraat",
+    "branch": "Amsterdam 2e Hugo de Grootstraat",
+    "brand": "Dirk",
+    "brand:website": "https://www.dirk.nl",
+    "brand:wikidata": "Q17502722",
+    "name": "Dirk",
+    "old_name": "Dirk van den Broek",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "panoramax": "533cb449-5f4e-4369-9d6f-e04c1eb454ab",
+    "phone": "+31 88 313 4320",
+    "shop": "supermarket",
+    "source": "BAG",
+    "source:date": "2022-04-09",
+    "website": "https://www.dirk.nl/winkels/amsterdam/2e-hugo-de-grootstraat",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2925732501,
+  "lat": 52.3846865,
+  "lon": 4.8824615,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "43",
+    "addr:postcode": "1013HR",
+    "addr:street": "Haarlemmerplein",
+    "amenity": "cafe",
+    "bar": "yes",
+    "check_date:opening_hours": "2026-08-09",
+    "cuisine": "coffee_shop",
+    "indoor_seating": "yes",
+    "name": "Wakuli",
+    "opening_hours": "Mo-Fr 07:00-18:00; Sa,Su 08:00-18:00",
+    "outdoor_seating": "yes",
+    "takeaway": "yes",
+    "toilets": "yes",
+    "toilets:access": "customers",
+    "toilets:wheelchair": "no",
+    "website": "https://www.wakuli.com/nl/pages/bezoek-een-koffiebar",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 2925733001,
+  "lat": 52.3843887,
+  "lon": 4.8831699,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "29",
+    "addr:postcode": "1013HP",
+    "addr:street": "Haarlemmerplein",
+    "amenity": "cafe",
+    "check_date": "2026-06-20",
+    "cuisine": "coffee_shop",
+    "indoor_seating": "yes",
+    "level": "0",
+    "name": "Nous",
+    "opening_hours": "Mo-Fr 08:00-16:00; Sa-Su 08:00-17:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "takeaway": "yes",
+    "toilets": "yes",
+    "toilets:access": "customers",
+    "toilets:wheelchair": "no",
+    "website": "https://www.cafenous.com",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 3518116394,
+  "lat": 52.3906788,
+  "lon": 4.8374505,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "1-67",
+    "addr:postcode": "1043DR",
+    "addr:street": "Orlyplein",
+    "brand": "Meininger",
+    "brand:wikidata": "Q42773330",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Meininger Hotel Amsterdam City West",
+    "official_name": "Meininger Hotels",
+    "operator": "Meininger",
+    "payment:cash": "no",
+    "payment:visa": "yes",
+    "smoking": "no",
+    "stars": "3",
+    "toilets:wheelchair": "yes",
+    "tourism": "hotel",
+    "website": "https://www.meininger-hotels.com/nl/hotels/amsterdam/hotel-amsterdam-sloterdijk/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3694922528,
+  "lat": 52.3706116,
+  "lon": 4.8885734,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "303",
+    "addr:postcode": "1012WJ",
+    "addr:street": "Singel",
+    "name": "Estheréa",
+    "tourism": "hotel",
+    "website": "https://www.estherea.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 3721693221,
+  "lat": 52.3708588,
+  "lon": 4.8706860,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "37",
+    "addr:postcode": "1053KK",
+    "addr:street": "Bilderdijkstraat",
+    "brand": "Albert Heijn",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "check_date": "2026-04-26",
+    "diet:gluten_free": "yes",
+    "name": "Albert Heijn",
+    "opening_hours": "Mo-Sa 08:00-22:00; Su,PH 09:00-22:00",
+    "phone": "+31 20 683 3040",
+    "shop": "supermarket",
+    "website": "https://www.ah.nl/winkel/1117",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3769174083,
+  "lat": 52.3702059,
+  "lon": 4.8919252,
+  "tags": {
+    "building": "yes",
+    "historic": "yes",
+    "name": "Nieuwzijds Kapel",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 3771893614,
+  "lat": 52.3715043,
+  "lon": 4.8577207,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "24",
+    "addr:postcode": "1056EC",
+    "addr:street": "Jan Evertsenstraat",
+    "brand": "Albert Heijn",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "check_date": "2026-05-08",
+    "check_date:opening_hours": "2026-05-08",
+    "name": "Albert Heijn",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "operator": "Lindeman",
+    "phone": "+31 20 612 6887",
+    "ref": "8760",
+    "shop": "supermarket",
+    "website": "https://www.ah.nl/winkel/8760",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3938547498,
+  "lat": 52.3890317,
+  "lon": 4.8381062,
+  "tags": {
+    "departures_board": "realtime",
+    "name": "Amsterdam Sloterdijk",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:ref": "Ass",
+    "start_date": "1983-05-29",
+    "train": "yes",
+    "website": "https://www.ns.nl/stationsinformatie/ass/amsterdam-sloterdijk",
+    "wheelchair": "yes",
+    "wikidata": "Q50721",
+    "wikimedia_commons": "Category:Station Amsterdam Sloterdijk",
+    "wikipedia": "nl:Station Amsterdam Sloterdijk"
+  }
+},
+{
+  "type": "node",
+  "id": 3974788765,
+  "lat": 52.3846706,
+  "lon": 4.8643022,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "8",
+    "addr:postcode": "1051DD",
+    "addr:street": "Van Slingelandtplein",
+    "name": "Banksy museum",
+    "opening_hours": "Mo-Fr 07:00-17:00",
+    "source": "BAG",
+    "source:date": "2016-01-28",
+    "tourism": "museum",
+    "website": "https://museumbanksy.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 4268735847,
+  "lat": 52.3747276,
+  "lon": 4.8607837,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "87",
+    "addr:postcode": "1056BJ",
+    "addr:street": "Jan van Galenstraat",
+    "brand": "Albert Heijn",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "level": "0",
+    "name": "Albert Heijn",
+    "opening_hours": "Mo-Su 08:00-20:00",
+    "phone": "+31 20 616 2098",
+    "shop": "supermarket",
+    "website": "https://www.ah.nl/winkel/1282",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4294260128,
+  "lat": 52.3781224,
+  "lon": 4.8483110,
+  "tags": {
+    "amenity": "cafe",
+    "branch": "Amsterdam Bos en Lommerweg",
+    "brand": "Bagels & Beans",
+    "brand:website": "https://www.bagelsbeans.nl/",
+    "brand:wikidata": "Q13433690",
+    "brand:wikipedia": "nl:Bagels & Beans",
+    "cuisine": "coffee_shop",
+    "name": "Bagels & Beans",
+    "operator": "Bagels & Beans",
+    "takeaway": "yes",
+    "website": "https://www.bagelsbeans.nl/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4294260129,
+  "lat": 52.3753100,
+  "lon": 4.8623504,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "161",
+    "addr:postcode": "1056JM",
+    "addr:street": "Willem de Zwijgerlaan",
+    "amenity": "cafe",
+    "branch": "Amsterdam  Willem de Zwijgerlaan",
+    "brand": "Bagels & Beans",
+    "brand:wikidata": "Q13433690",
+    "cuisine": "coffee_shop",
+    "indoor_seating": "yes",
+    "name": "Bagels & Beans",
+    "not:brand:wikidata": "Q5140923",
+    "opening_hours": "Mo-Fr 08:30-17:00; Sa-Su 09:00-17:00",
+    "operator": "Bagels & Beans",
+    "phone": "+31 20 737 2563",
+    "takeaway": "yes",
+    "toilets": "yes",
+    "toilets:access": "customers",
+    "toilets:wheelchair": "no",
+    "website": "https://www.bagelsbeans.nl/vestigingen/amsterdam-willem-de-zwijgerlaan/?place_id=ChIJVzbyMXHixUcR8Iu0SVrV-jE",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 4356201546,
+  "lat": 52.3788703,
+  "lon": 4.8921727,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "13-19",
+    "addr:street": "Herengracht",
+    "check_date": "2025-07-09",
+    "name": "Max Brown Hotel",
+    "phone": "+31 20 522 2345",
+    "tourism": "hotel",
+    "website": "https://maxbrownhotels.com/",
+    "wikidata": "Q111410289"
+  }
+},
+{
+  "type": "node",
+  "id": 4379625093,
+  "lat": 52.3782591,
+  "lon": 4.8462212,
+  "tags": {
+    "amenity": "cafe",
+    "brand": "Coffee Company",
+    "brand:wikidata": "Q108927063",
+    "cuisine": "coffee_shop",
+    "diet:vegan": "no",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "name": "Coffee Company",
+    "opening_hours": "Mo-Fr 08:00-18:00; Sa,Su 09:00-18:00",
+    "opening_hours:url": "https://coffeecompany.nl/locations/bos-en-lommerplein-116/",
+    "outdoor_seating": "yes",
+    "payment:cash": "no",
+    "takeaway": "yes",
+    "website": "https://www.coffeecompany.nl/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4396190563,
+  "lat": 52.3755253,
+  "lon": 4.8736025,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "81",
+    "addr:postcode": "1052HM",
+    "addr:street": "Frederik Hendrikstraat",
+    "brand": "Albert Heijn",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "check_date": "2023-06-11",
+    "check_date:opening_hours": "2024-06-21",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Albert Heijn",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+31 20 582 9860",
+    "shop": "supermarket",
+    "website": "https://www.ah.nl/winkel/8636",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4421025309,
+  "lat": 52.3832235,
+  "lon": 4.8332743,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2025-01-19",
+    "denomination": "salvation_army",
+    "name": "Leger des Heils",
+    "note": "Leger des Heils, Korps Amsterdam-West",
+    "religion": "christian",
+    "website": "https://www.legerdesheils.nl/korpsamsterdamwest"
+  }
+},
+{
+  "type": "node",
+  "id": 4421084891,
+  "lat": 52.3771418,
+  "lon": 4.8747473,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2026-07-08",
+    "name": "Assoena Moskee",
+    "religion": "muslim"
+  }
+},
+{
+  "type": "node",
+  "id": 4438891989,
+  "lat": 52.3781714,
+  "lon": 4.8829411,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "121",
+    "addr:street": "Westerstraat",
+    "name": "Spirit",
+    "shop": "cannabis"
+  }
+},
+{
+  "type": "node",
+  "id": 4453950322,
+  "lat": 52.3726762,
+  "lon": 4.8893099,
+  "tags": {
+    "brand": "W Hotels",
+    "brand:wikidata": "Q7958488",
+    "brand:wikipedia": "en:W Hotels",
+    "check_date": "2025-03-17",
+    "check_date:internet_access": "2025-03-17",
+    "internet_access": "wlan",
+    "name": "W",
+    "short_name": "W",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4453950324,
+  "lat": 52.3727483,
+  "lon": 4.8898462,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "175",
+    "addr:postcode": "1012VN",
+    "addr:street": "Spuistraat",
+    "brand": "W Hotels",
+    "brand:wikidata": "Q7958488",
+    "brand:wikipedia": "en:W Hotels",
+    "check_date": "2026-01-13",
+    "email": "reservations.Wamsterdam@whotels.com",
+    "fax": "+31 20 811 2580",
+    "name": "W Amsterdam",
+    "phone": "+31 20 811 2500",
+    "short_name": "W",
+    "tourism": "hotel",
+    "website": "https://www.marriott.com/hotels/travel/amswh-w-amsterdam/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4453950325,
+  "lat": 52.3728416,
+  "lon": 4.8902458,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "226",
+    "addr:postcode": "1012RR",
+    "addr:street": "Nieuwezijds Voorburgwal",
+    "brand": "Albert Heijn",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "check_date": "2026-01-13",
+    "check_date:opening_hours": "2026-01-13",
+    "name": "Albert Heijn",
+    "opening_hours": "Mo-Fr 07:00-22:00; Sa,Su,PH 08:00-22:00",
+    "operator": "Albert Heijn",
+    "phone": "+31 20 421 8344",
+    "ref": "1001",
+    "shop": "supermarket",
+    "website": "https://www.ah.nl/winkel/1001",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4485079889,
+  "lat": 52.3734462,
+  "lon": 4.8879869,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "18",
+    "addr:postcode": "1016DE",
+    "addr:street": "Raadhuisstraat",
+    "amenity": "cafe",
+    "brand": "Bagels & Beans",
+    "brand:wikidata": "Q13433690",
+    "check_date": "2025-12-05",
+    "contact:facebook": "https://www.facebook.com/BagelsBeansRaadhuisstraatAmsterdam",
+    "cuisine": "coffee_shop",
+    "indoor_seating": "yes",
+    "name": "Bagels & Beans",
+    "not:brand:wikidata": "Q5140923",
+    "opening_hours": "Mo-Fr 08:00-18:00; Sa,Su 09:00-18:00",
+    "operator": "Bagels & Beans",
+    "outdoor_seating": "yes",
+    "phone": "+31 20 638 0788",
+    "takeaway": "yes",
+    "website": "https://www.bagelsbeans.nl/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4518913689,
+  "lat": 52.3707139,
+  "lon": 4.8788140,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "99C",
+    "addr:postcode": "1016RJ",
+    "addr:street": "Lauriergracht",
+    "amenity": "theatre",
+    "check_date": "2026-07-14",
+    "email": "info@toneelmakerij.nl",
+    "name": "De Toneelmakerij",
+    "phone": "+31 20 522 6070",
+    "website": "https://toneelmakerij.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 4548194081,
+  "lat": 52.3692835,
+  "lon": 4.8840074,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "384",
+    "addr:postcode": "1016GB",
+    "addr:street": "Keizersgracht",
+    "bar": "yes",
+    "email": "hotel@dylanamsterdam.com",
+    "name": "The Dylan",
+    "note": "boutique hotel (wtm)",
+    "phone": "+31 20 530 2010",
+    "service:bicycle:rental": "yes",
+    "stars": "5",
+    "tourism": "hotel",
+    "website": "https://www.dylanamsterdam.com/",
+    "wikidata": "Q111410305"
+  }
+},
+{
+  "type": "node",
+  "id": 4639822553,
+  "lat": 52.3847489,
+  "lon": 4.8681920,
+  "tags": {
+    "check_date": "2025-06-01",
+    "name": "Windketel",
+    "tourism": "hotel",
+    "website": "https://www.windketel.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 4672250949,
+  "lat": 52.3739231,
+  "lon": 4.8916924,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "12",
+    "addr:postcode": "1012NP",
+    "addr:street": "Dam",
+    "check_date": "2026-07-13",
+    "fee": "yes",
+    "name": "Nieuwe Kerk",
+    "name:de": "Neue Kirche",
+    "name:en": "New Church",
+    "name:es": "Iglesia Nueva",
+    "name:nl": "Nieuwe Kerk",
+    "name:ru": "Новая церковь",
+    "name:zh": "新教堂",
+    "opening_hours": "Mo-Su 10:00-17:00",
+    "payment:museumkaart": "yes",
+    "toilets:wheelchair": "yes",
+    "tourism": "museum",
+    "website": "https://www.nieuwekerk.nl/",
+    "wheelchair": "yes",
+    "wikidata": "Q1419675",
+    "wikimedia_commons": "Category:Nieuwe Kerk (Amsterdam)",
+    "wikipedia": "nl:Nieuwe Kerk (Amsterdam)"
+  }
+},
+{
+  "type": "node",
+  "id": 4716327833,
+  "lat": 52.3830202,
+  "lon": 4.8780599,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "100",
+    "addr:postcode": "1052BA",
+    "addr:street": "De Wittenstraat",
+    "amenity": "theatre",
+    "check_date": "2025-12-26",
+    "name": "Zaal 100",
+    "website": "https://zaal100.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 4738035264,
+  "lat": 52.3716472,
+  "lon": 4.8728334,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "22HS",
+    "addr:postcode": "1052ND",
+    "addr:street": "De Clercqstraat",
+    "amenity": "cafe",
+    "brand": "Bagels & Beans",
+    "brand:wikidata": "Q13433690",
+    "cuisine": "coffee_shop",
+    "name": "Bagels & Beans",
+    "not:brand:wikidata": "Q5140923",
+    "opening_hours": "Mo-Fr 08:00-17:00",
+    "phone": "+31 20 760 2868",
+    "source": "BAG",
+    "takeaway": "yes",
+    "website": "https://www.bagelsbeans.nl/winkel_amsterdam_clercqstraat.shtml",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4771444718,
+  "lat": 52.3854514,
+  "lon": 4.8334586,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "3-5",
+    "addr:postcode": "1043CE",
+    "addr:street": "Heathrowstraat",
+    "designation": "3 stars",
+    "name": "Amsterdam Teleport Hotel",
+    "phone": "+31 20 210 3535",
+    "source": "survey",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4785073316,
+  "lat": 52.3746905,
+  "lon": 4.8888723,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "2",
+    "addr:postcode": "1015AW",
+    "addr:street": "Oude Leliestraat",
+    "alt_name": "Grey Area",
+    "cuisine": "coffee_shop",
+    "min_age": "18",
+    "name": "Grey Area Coffeeshop",
+    "name:en": "Grey Area Coffeeshop",
+    "name:nl": "Grey Area Coffeeshop",
+    "name:ru": "Кофешоп",
+    "shop": "cannabis",
+    "website": "https://www.greyarea.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 4851205229,
+  "lat": 52.3747507,
+  "lon": 4.8801095,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "102",
+    "addr:street": "Bloemgracht",
+    "check_date": "2025-10-21",
+    "name": "Mr Jordaan",
+    "tourism": "hotel",
+    "website": "https://mrjordaan.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 4869724563,
+  "lat": 52.3720587,
+  "lon": 4.8911669,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "12-14",
+    "addr:postcode": "1012PL",
+    "addr:street": "Jonge Roelensteeg",
+    "description:ru": "Кофешоп в 2 этажа",
+    "name": "Abraxas",
+    "opening_hours": "Mo-Su 08:00-01:00",
+    "shop": "cannabis",
+    "website": "https://www.abraxas.tv"
+  }
+},
+{
+  "type": "node",
+  "id": 4952719221,
+  "lat": 52.3691751,
+  "lon": 4.8923071,
+  "tags": {
+    "artist_name": "Theresia van der Pant",
+    "direction": "263",
+    "historic": "memorial",
+    "memorial": "statue",
+    "name": "Ruiterstandbeeld van Koningin Wilhelmina",
+    "name:en": "Equestrian statue of Queen Wilhelmina",
+    "name:ru": "Памятник Вильгельмине",
+    "source": "survey",
+    "start_date": "1972",
+    "statue": "equestrian",
+    "tourism": "attraction",
+    "wheelchair": "yes",
+    "wikidata": "Q1993531",
+    "wikimedia_commons": "Category:Wilhelmina by Theresia van der Pant",
+    "wikipedia": "nl:Ruiterstandbeeld koningin Wilhelmina (Amsterdam)"
+  }
+},
+{
+  "type": "node",
+  "id": 5040911439,
+  "lat": 52.3800375,
+  "lon": 4.8834586,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Lindenmarkt",
+    "opening_hours": "Sa 09:00-16:00",
+    "website": "https://www.jordaanmarkten.nl/lindenmarkt.html"
+  }
+},
+{
+  "type": "node",
+  "id": 5057656611,
+  "lat": 52.3762564,
+  "lon": 4.8443896,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "45A",
+    "addr:postcode": "1055AA",
+    "addr:street": "Bos en Lommerplantsoen",
+    "name": "Cityden BoLo District",
+    "source": "BAG;local knowledge",
+    "source:date": "2017-08-25",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5267675296,
+  "lat": 52.3890161,
+  "lon": 4.8388770,
+  "tags": {
+    "departures_board": "realtime",
+    "name": "Station Sloterdijk",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1997-05-28",
+    "station": "subway",
+    "subway": "yes",
+    "website": "https://gvb.nl/reisinformatie/halte/NL:S:30002294",
+    "wheelchair": "yes",
+    "wikidata": "Q50721",
+    "wikimedia_commons": "Category:Station Amsterdam Sloterdijk",
+    "wikipedia": "nl:Station Amsterdam Sloterdijk"
+  }
+},
+{
+  "type": "node",
+  "id": 5414879011,
+  "lat": 52.3890929,
+  "lon": 4.8875812,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "130",
+    "addr:postcode": "1013NS",
+    "addr:street": "Barentszstraat",
+    "name": "Baba Coffeeshop",
+    "shop": "cannabis",
+    "tourism": "yes",
+    "website": "https://www.babashops.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 5563094882,
+  "lat": 52.3785165,
+  "lon": 4.8840784,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Lapjesmarkt",
+    "opening_hours": "Mo 09:00-13:00",
+    "website": "https://www.jordaanmarkten.nl/westerstraatmarktmarkt.html"
+  }
+},
+{
+  "type": "node",
+  "id": 5563094883,
+  "lat": 52.3802820,
+  "lon": 4.8851175,
+  "tags": {
+    "amenity": "marketplace",
+    "name": "Lindenmarkt",
+    "opening_hours": "Sa 09:00-16:00",
+    "website": "https://www.jordaanmarkten.nl/lindenmarkt.html"
+  }
+},
+{
+  "type": "node",
+  "id": 5588589721,
+  "lat": 52.3787873,
+  "lon": 4.8862080,
+  "tags": {
+    "amenity": "cafe",
+    "check_date": "2025-09-26",
+    "contact:instagram": "https://www.instagram.com/luuks.coffee/",
+    "cuisine": "coffee_shop",
+    "name": "Luuk's Coffee",
+    "opening_hours": "Mo-Fr 07:30-16:30; Sa 08:30-17:00; Su 09:00-17:00",
+    "website": "https://luukscoffee.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 5761681652,
+  "lat": 52.3736304,
+  "lon": 4.8857380,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "43",
+    "addr:street": "Raadhuisstraat",
+    "name": "Hotel Galerij",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5768607654,
+  "lat": 52.3769771,
+  "lon": 4.8840192,
+  "tags": {
+    "name": "Guy Olivier",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 5771329668,
+  "lat": 52.3734671,
+  "lon": 4.8859942,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "37",
+    "addr:postcode": "1016DC",
+    "addr:street": "Raadhuisstraat",
+    "contact:phone": "+31 20 779 5560",
+    "contact:website": "https://hotel-labellevue.com/",
+    "internet_access": "wlan",
+    "internet_access:fee": "yes",
+    "name": "La Belle Vue",
+    "payment:maestro": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "smoking": "no",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5771329669,
+  "lat": 52.3737314,
+  "lon": 4.8855471,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "51",
+    "addr:postcode": "1016DD",
+    "addr:street": "Raadhuisstraat",
+    "contact:phone": "+31 20 620 1550",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "name": "Nadia Hotel",
+    "opening_hours": "24/7",
+    "payment:american_express": "yes",
+    "rooms": "52",
+    "smoking": "no",
+    "stars": "2s",
+    "stars:system": "Hotelstars.eu",
+    "start_date": "1998",
+    "tourism": "hotel",
+    "website": "https://www.nadia.nl",
+    "wheelchair": "no",
+    "wheelchair:description": "steep stairs"
+  }
+},
+{
+  "type": "node",
+  "id": 5779398053,
+  "lat": 52.3695771,
+  "lon": 4.8924716,
+  "tags": {
+    "level": "-1",
+    "name": "Rokin",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5782829374,
+  "lat": 52.3741647,
+  "lon": 4.8591920,
+  "tags": {
+    "amenity": "place_of_worship",
+    "denomination": "protestant",
+    "name": "Westerwijk",
+    "religion": "christian",
+    "website": "https://westerwijkamsterdam.nl/",
+    "wikidata": "Q24073966",
+    "wikimedia_commons": "Category:Admiraal de Ruijterweg 148-152, Amsterdam"
+  }
+},
+{
+  "type": "node",
+  "id": 5922532238,
+  "lat": 52.3790129,
+  "lon": 4.8385358,
+  "tags": {
+    "alt_name": "The New Kit Hotel",
+    "name": "New Kit",
+    "tourism": "hotel",
+    "website": "https://hotelnewkit.nl/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5965568155,
+  "lat": 52.3902023,
+  "lon": 4.8424076,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "59",
+    "addr:postcode": "1043DE",
+    "addr:street": "La Guardiaweg",
+    "alt_name": "Park Inn by Radisson Amsterdam City West",
+    "brand": "Park Inn",
+    "brand:wikidata": "Q60711675",
+    "brand:wikipedia": "ru:Park Inn by Radisson",
+    "check_date": "2026-10-27",
+    "name": "Park Inn",
+    "source": "BAG",
+    "source:date": "2018-10-08",
+    "tourism": "hotel",
+    "website": "https://www.parkinn.nl/hotel-amsterdam-west"
+  }
+},
+{
+  "type": "node",
+  "id": 6283559592,
+  "lat": 52.3826878,
+  "lon": 4.8770408,
+  "tags": {
+    "amenity": "place_of_worship",
+    "check_date": "2025-10-06",
+    "denomination": "protestant",
+    "name": "Nassaukerk",
+    "religion": "christian",
+    "service_times": "Su 10:30",
+    "website": "https://www.nassaukerk.nl/",
+    "wikidata": "Q21011336",
+    "wikimedia_commons": "Category:Nassaukerk (Amsterdam)",
+    "wikipedia": "nl:Nassaukerk"
+  }
+},
+{
+  "type": "node",
+  "id": 6488693364,
+  "lat": 52.3733486,
+  "lon": 4.8862551,
+  "tags": {
+    "name": "La Belle Vue",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6488693367,
+  "lat": 52.3735240,
+  "lon": 4.8859157,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "39",
+    "addr:postcode": "1016DC",
+    "addr:street": "Raadhuisstraat",
+    "internet_access": "wlan",
+    "name": "Hotel Clemens",
+    "phone": "+31 20 624 6089",
+    "stars": "2s",
+    "tourism": "hotel",
+    "website": "https://www.clemenshotel.nl",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6796010524,
+  "lat": 52.3827475,
+  "lon": 4.8577833,
+  "tags": {
+    "name": "G Experience Hotel",
+    "old_name": "Hotel Camp-Inn",
+    "tourism": "hotel",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7097359732,
+  "lat": 52.3874798,
+  "lon": 4.8343025,
+  "tags": {
+    "check_date": "2026-09-30",
+    "name": "Amsterdam ID Aparthotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7415876377,
+  "lat": 52.3845406,
+  "lon": 4.8618217,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "369",
+    "addr:postcode": "1051LH",
+    "addr:street": "Haarlemmerweg",
+    "check_date": "2025-06-21",
+    "name": "WesterVilla",
+    "source": "BAG",
+    "source:date": "2021-01-28",
+    "tourism": "hotel",
+    "website": "https://westervilla.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 7487206400,
+  "lat": 52.3695841,
+  "lon": 4.8800704,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "92",
+    "addr:postcode": "1016TZ",
+    "addr:street": "Elandsgracht",
+    "check_date": "2026-12-09",
+    "name": "Melrose",
+    "source": "BAG",
+    "source:date": "2021-01-29",
+    "tourism": "hotel",
+    "website": "https://www.melrosehotelamsterdam.com"
+  }
+},
+{
+  "type": "node",
+  "id": 7800877214,
+  "lat": 52.3763420,
+  "lon": 4.8874494,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "123",
+    "addr:postcode": "1015CJ",
+    "addr:street": "Keizersgracht",
+    "contact:facebook": "https://www.facebook.com/embassyofthefreemind/",
+    "contact:instagram": "https://www.instagram.com/embassyofthefreemind/",
+    "fee": "yes",
+    "name": "Embassy of the Free Mind",
+    "opening_hours": "We-Su 10:00-17:00",
+    "payment:museumkaart": "yes",
+    "phone": "+31 20 625 8079",
+    "source": "survey",
+    "tourism": "museum",
+    "website": "https://embassyofthefreemind.com",
+    "wheelchair": "no",
+    "wikidata": "Q56452182",
+    "wikimedia_commons": "Category:Embassy of the Free Mind",
+    "wikipedia": "nl:Embassy of the Free Mind"
+  }
+},
+{
+  "type": "node",
+  "id": 8373466071,
+  "lat": 52.3712392,
+  "lon": 4.8900868,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "276",
+    "addr:postcode": "1012RS",
+    "addr:street": "Nieuwezijds Voorburgwal",
+    "name": "Nova Hotel",
+    "source": "BAG",
+    "source:date": "2021-01-08",
+    "tourism": "hotel",
+    "website": "https://www.novahotel.nl/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 8662842554,
+  "lat": 52.3768487,
+  "lon": 4.8536272,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Diaconie Evangelisch Lutherse Gemeente Amsterdam",
+    "note": "kapel",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 9039148431,
+  "lat": 52.3698530,
+  "lon": 4.8617163,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "64",
+    "addr:postcode": "1057JJ",
+    "addr:street": "Chasséstraat",
+    "name": "Chassé Hotel",
+    "smoking": "outside",
+    "source": "BAG",
+    "source:date": "2021-08-08",
+    "tourism": "hotel",
+    "website": "https://chassehotel.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 9039148604,
+  "lat": 52.3699499,
+  "lon": 4.8707125,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "69-H5",
+    "addr:postcode": "1053KM",
+    "addr:street": "Bilderdijkstraat",
+    "bicycle:type": "road;gravel",
+    "brand": "time;sensa;apex;factor",
+    "name": "Echelon Cycle Sport",
+    "opening_hours": "Tu-Fr 09:00-17:30; Sa 10:00-16:00",
+    "operator": "Wim Essers",
+    "phone": "+31 20 7795508",
+    "service:bicycle:bike_fit": "yes",
+    "service:bicycle:maintenance": "yes",
+    "service:bicycle:repair": "yes",
+    "shop": "bicycle",
+    "source": "BAG",
+    "source:date": "2021-08-08"
+  }
+},
+{
+  "type": "node",
+  "id": 9041202333,
+  "lat": 52.3867529,
+  "lon": 4.8752625,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "10",
+    "addr:postcode": "1014BE",
+    "addr:street": "Haarlemmerweg",
+    "check_date": "2024-09-02",
+    "name": "Conscious Hotel Westerpark",
+    "operator": "Conscious Hotel",
+    "source": "BAG",
+    "source:date": "2021-08-08",
+    "tourism": "hotel",
+    "website": "https://www.conscioushotels.com/nl/hotels/westerpark-amsterdam/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9071291762,
+  "lat": 52.3842161,
+  "lon": 4.8566315,
+  "tags": {
+    "brand": "Albert Heijn",
+    "brand:wikidata": "Q1653985",
+    "brand:wikipedia": "nl:Albert Heijn (supermarkt)",
+    "name": "Albert Heijn",
+    "opening_hours": "Mo-Sa 08:00-22:00; Su 09:00-22:00",
+    "shop": "supermarket",
+    "website": "https://www.ah.nl/winkel/2205"
+  }
+},
+{
+  "type": "node",
+  "id": 9142767672,
+  "lat": 52.3887340,
+  "lon": 4.8414595,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "121",
+    "addr:postcode": "1043DZ",
+    "addr:street": "Changiweg",
+    "contact:facebook": "https://www.facebook.com/TrainLodgeAmsterdam/",
+    "contact:instagram": "https://www.instagram.com/trainlodge/",
+    "email": "info@trainlodge.com",
+    "historic": "railway_car",
+    "internet_access": "wlan",
+    "internet_access:fee": "no",
+    "man_made": "railway_car",
+    "name": "Train Lodge Hostel",
+    "outdoor_seating": "yes",
+    "phone": "+31 20 684 9224",
+    "source": "BAG",
+    "source:date": "2022-10-04",
+    "start_date": "2016",
+    "tourism": "hostel",
+    "website": "https://trainlodge.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 9204846474,
+  "lat": 52.3816348,
+  "lon": 4.8711817,
+  "tags": {
+    "addr:housenumber": "97",
+    "addr:street": "Van Hallstraat",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Ferment Wine & Coffee bar",
+    "opening_hours": "Mo-Su 08:30-23:00",
+    "outdoor_seating": "yes",
+    "website": "https://www.instagram.com/ferment.ams/"
+  }
+},
+{
+  "type": "node",
+  "id": 9816716629,
+  "lat": 52.3804568,
+  "lon": 4.8915358,
+  "tags": {
+    "contact:facebook": "https://www.facebook.com/AmsterdamHotelMyHome",
+    "contact:phone": "+31 20 624 2320",
+    "name": "Hotel My Home",
+    "tourism": "hotel",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 9895805918,
+  "lat": 52.3809581,
+  "lon": 4.8904327,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "120",
+    "addr:postcode": "1013EX",
+    "addr:street": "Haarlemmerstraat",
+    "check_date": "2025-06-08",
+    "name": "The Bank Hotel",
+    "tourism": "hotel",
+    "website": "https://www.thebankhotel.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 10075322745,
+  "lat": 52.3874884,
+  "lon": 4.8366240,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "76",
+    "addr:postcode": "1043EJ",
+    "addr:street": "Teleportboulevard",
+    "brand": "Jumbo",
+    "brand:wikidata": "Q2262314",
+    "internet_access": "wlan",
+    "name": "Jumbo",
+    "opening_hours": "Mo-Fr 07:00-22:00; Sa-Su 08:00-22:00",
+    "payment:account_cards": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "shop": "supermarket",
+    "source": "BAG",
+    "source:date": "2022-10-04",
+    "website": "https://www.jumbo.com/winkel/amsterdam/jumbo-amsterdam-teleportboulevard?storeId=6242"
+  }
+},
+{
+  "type": "node",
+  "id": 10589198689,
+  "lat": 52.3699836,
+  "lon": 4.8490682,
+  "tags": {
+    "name": "Hunter's",
+    "shop": "cannabis"
+  }
+},
+{
+  "type": "node",
+  "id": 10839796643,
+  "lat": 52.3802868,
+  "lon": 4.8921479,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "64",
+    "addr:postcode": "1013ET",
+    "addr:street": "Haarlemmerstraat",
+    "name": "Cookies",
+    "shop": "cannabis",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 10840075075,
+  "lat": 52.3801392,
+  "lon": 4.8875335,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "5",
+    "addr:postcode": "1015MV",
+    "addr:street": "Noordermarkt",
+    "amenity": "cafe",
+    "brand": "Joe & The Juice",
+    "brand:wikidata": "Q26221514",
+    "check_date": "2025-03-14",
+    "cuisine": "coffee_shop",
+    "indoor_seating": "yes",
+    "name": "Joe & The Juice",
+    "opening_hours": "Mo-Su 08:00-18:00",
+    "outdoor_seating": "yes",
+    "takeaway": "yes",
+    "website": "https://www.joe-the-juice.nl",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 10920278785,
+  "lat": 52.3746927,
+  "lon": 4.8813723,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "49",
+    "addr:postcode": "1016KD",
+    "addr:street": "Bloemgracht",
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Kafenion",
+    "opening_hours": "Mo-Fr 08:00-19:00; Sa-Su 09:00-19:30"
+  }
+},
+{
+  "type": "node",
+  "id": 11025463149,
+  "lat": 52.3733422,
+  "lon": 4.8864790,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "27",
+    "addr:postcode": "1016DC",
+    "addr:street": "Raadhuisstraat",
+    "name": "Di-Ann City Centre Hotel",
+    "phone": "+31 20 774 3430",
+    "stars": "2",
+    "tourism": "hotel",
+    "website": "https://www.di-ann-citycentre.com"
+  }
+},
+{
+  "type": "node",
+  "id": 11112639605,
+  "lat": 52.3753607,
+  "lon": 4.8839226,
+  "tags": {
+    "name": "Flagship Amsterdam",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 11134000559,
+  "lat": 52.3720703,
+  "lon": 4.8852219,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "241",
+    "addr:postcode": "1016EA",
+    "addr:street": "Keizersgracht",
+    "name": "Grimm",
+    "opening_hours": "\"by appointment\"",
+    "phone": "+31 20 675 2465",
+    "tourism": "gallery",
+    "website": "https://grimmgallery.com"
+  }
+},
+{
+  "type": "node",
+  "id": 11153530605,
+  "lat": 52.3738101,
+  "lon": 4.8901506,
+  "tags": {
+    "addr:housenumber": "137",
+    "addr:street": "Spuistraat",
+    "name": "Magna Plaza",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 11189859237,
+  "lat": 52.3717998,
+  "lon": 4.8790176,
+  "tags": {
+    "name": "Mr K Coffeeshop",
+    "shop": "cannabis"
+  }
+},
+{
+  "type": "node",
+  "id": 11191674883,
+  "lat": 52.3806885,
+  "lon": 4.8807131,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "127",
+    "addr:postcode": "1015VK",
+    "addr:street": "Marnixstraat",
+    "fee": "no",
+    "name": "The London Police x SUYE",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 11191726497,
+  "lat": 52.3781312,
+  "lon": 4.8826865,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "141",
+    "addr:postcode": "1015LZ",
+    "addr:street": "Westerstraat",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 11203006593,
+  "lat": 52.3733459,
+  "lon": 4.8403867,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "4",
+    "addr:postcode": "1061MA",
+    "addr:street": "Laan van Spartaan",
+    "amenity": "theatre",
+    "name": "DeLaMar (West)",
+    "operator": "DeLaMar",
+    "start_date": "2021",
+    "website": "https://delamar.nl/over-ons/over-delamar-west",
+    "wikidata": "Q122704367"
+  }
+},
+{
+  "type": "node",
+  "id": 11210934284,
+  "lat": 52.3809936,
+  "lon": 4.8839822,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "3",
+    "addr:postcode": "1015JX",
+    "addr:street": "Tweede Goudsbloemdwarsstraat",
+    "amenity": "cafe",
+    "contact:instagram": "https://www.instagram.com/brunosamsterdam/",
+    "cuisine": "coffee_shop",
+    "indoor_seating": "yes",
+    "name": "Bruno's coffee and tea",
+    "opening_hours": "Tu-Fr 07:30-14:00; Sa 07:30-16:00; Su 10:00-14:00; Mo off",
+    "outdoor_seating": "yes",
+    "website": "https://www.brunos.amsterdam/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 11211112314,
+  "lat": 52.3803999,
+  "lon": 4.8867852,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "9",
+    "addr:postcode": "1015KB",
+    "addr:street": "Lindengracht",
+    "name": "Kahmann Gallery",
+    "tourism": "gallery",
+    "website": "https://www.kahmanngallery.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 11235761544,
+  "lat": 52.3712723,
+  "lon": 4.8725466,
+  "tags": {
+    "addr:housenumber": "27-H",
+    "addr:street": "De Clercqstraat",
+    "amenity": "cafe",
+    "check_date": "2023-10-04",
+    "cuisine": "coffee_shop",
+    "name": "CoffeeRoastery DaCosta",
+    "opening_hours": "Mo-Fr 08:00-17:00; Sa-Su 09:00-17:00",
+    "outdoor_seating": "yes",
+    "phone": "+31 20 370 8495",
+    "website": "https://coffeeroastery.nl"
+  }
+},
+{
+  "type": "node",
+  "id": 11237741524,
+  "lat": 52.3823836,
+  "lon": 4.8872611,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "4",
+    "addr:postcode": "1013JA",
+    "addr:street": "Binnen Oranjestraat",
+    "amenity": "cafe",
+    "check_date": "2025-11-12",
+    "contact:instagram": "goodbeanscoffee",
+    "cuisine": "coffee_shop",
+    "email": "mrgoodbean@goodbeans.nl",
+    "name": "Good Beans",
+    "opening_hours": "Mo-Fr 08:30-17:00; Sa 09:00-18:00; Su 10:00-17:00",
+    "phone": "+31 6 5165 1895",
+    "website": "https://fuckingstrongcoffee.nl/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 11237949044,
+  "lat": 52.3814098,
+  "lon": 4.8862682,
+  "tags": {
+    "name": "7th heaven",
+    "shop": "cannabis",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 11237972779,
+  "lat": 52.3777643,
+  "lon": 4.8835582,
+  "tags": {
+    "addr:housenumber": "2A",
+    "addr:street": "Eerste Tuindwarsstraat",
+    "amenity": "cafe",
+    "check_date": "2025-09-28",
+    "check_date:diet:vegan": "2025-09-28",
+    "check_date:diet:vegetarian": "2025-09-28",
+    "check_date:opening_hours": "2025-09-28",
+    "cuisine": "coffee_shop",
+    "diet:vegan": "only",
+    "diet:vegetarian": "yes",
+    "indoor_seating": "yes",
+    "name": "Margo's",
+    "opening_hours": "Mo-Fr 09:00-16:00; Sa,Su 09:00-17:00",
+    "outdoor_seating": "sidewalk",
+    "payment:cash": "no",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "website": "https://www.margosamsterdam.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 11271449631,
+  "lat": 52.3821157,
+  "lon": 4.8786571,
+  "tags": {
+    "name": "De Republiek",
+    "shop": "cannabis"
+  }
+},
+{
+  "type": "node",
+  "id": 11377634987,
+  "lat": 52.3760556,
+  "lon": 4.8839293,
+  "tags": {
+    "name": "MenM",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 11414416006,
+  "lat": 52.3860656,
+  "lon": 4.8878972,
+  "tags": {
+    "name": "De Kleine Werf",
+    "tourism": "gallery",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 11415096963,
+  "lat": 52.3833300,
+  "lon": 4.8858433,
+  "tags": {
+    "fee": "no",
+    "name": "The Route",
+    "tourism": "gallery",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 11416885052,
+  "lat": 52.3818358,
+  "lon": 4.8855050,
+  "tags": {
+    "name": "Van Zijll Langhout",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 11747827418,
+  "lat": 52.3773021,
+  "lon": 4.8816897,
+  "tags": {
+    "name": "What Art Can Do",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 11747871779,
+  "lat": 52.3759328,
+  "lon": 4.8825160,
+  "tags": {
+    "name": "Galilea",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 11747878164,
+  "lat": 52.3755596,
+  "lon": 4.8828908,
+  "tags": {
+    "name": "atelier paradis",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 11747910235,
+  "lat": 52.3762875,
+  "lon": 4.8863183,
+  "tags": {
+    "name": "Canal House",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11871509445,
+  "lat": 52.3788686,
+  "lon": 4.8829108,
+  "tags": {
+    "name": "Arttra",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 11871516586,
+  "lat": 52.3786170,
+  "lon": 4.8830622,
+  "tags": {
+    "name": "Kleine Atelier",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 11873985015,
+  "lat": 52.3823716,
+  "lon": 4.8874609,
+  "tags": {
+    "name": "Calisto",
+    "tourism": "hotel",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "node",
+  "id": 11891253823,
+  "lat": 52.3703430,
+  "lon": 4.8888633,
+  "tags": {
+    "name": "Oxfort House Gallery",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 11919676210,
+  "lat": 52.3709061,
+  "lon": 4.8824288,
+  "tags": {
+    "addr:housenumber": "276",
+    "addr:street": "Prinsengracht",
+    "amenity": "cafe",
+    "check_date": "2026-12-19",
+    "contact:facebook": "https://www.facebook.com/cloudamsterdam",
+    "contact:instagram": "https://www.instagram.com/cloudamsterdam",
+    "cuisine": "coffee_shop",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Cloud",
+    "opening_hours": "Mo-Fr 09:00-17:00; Sa 11:00-18:00; Su 12:00-18:00",
+    "toilets": "yes",
+    "toilets:wheelchair": "no",
+    "website": "https://www.cloudamsterdam.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 11925139796,
+  "lat": 52.3794379,
+  "lon": 4.8828290,
+  "tags": {
+    "check_date:opening_hours": "2025-12-22",
+    "fee": "no",
+    "name": "Salon Petit Bonheur",
+    "opening_hours": "Sa 11:00-17:00",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 11941618050,
+  "lat": 52.3742539,
+  "lon": 4.8781226,
+  "tags": {
+    "fee": "no",
+    "name": "Galerie Staaf",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 11982866309,
+  "lat": 52.3822038,
+  "lon": 4.8859494,
+  "tags": {
+    "name": "Gallery238",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 12012299556,
+  "lat": 52.3823010,
+  "lon": 4.8880912,
+  "tags": {
+    "name": "Schröder",
+    "tourism": "hotel",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12041138783,
+  "lat": 52.3846819,
+  "lon": 4.8856850,
+  "tags": {
+    "fee": "no",
+    "name": "Elliott",
+    "opening_hours": "We-Sa 13:00-18:00",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 12041139481,
+  "lat": 52.3845970,
+  "lon": 4.8858491,
+  "tags": {
+    "name": "The Loft",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 12052976565,
+  "lat": 52.3800210,
+  "lon": 4.8743589,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Koninkrijkszaal van Jehova's Getuigen",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 12055399788,
+  "lat": 52.3758029,
+  "lon": 4.8737627,
+  "tags": {
+    "name": "Coffeeshop de Supermarkt",
+    "shop": "cannabis"
+  }
+},
+{
+  "type": "node",
+  "id": 12080425265,
+  "lat": 52.3844985,
+  "lon": 4.8732129,
+  "tags": {
+    "amenity": "cafe",
+    "cuisine": "coffee_shop",
+    "name": "Cheeky"
+  }
+},
+{
+  "type": "node",
+  "id": 12080452710,
+  "lat": 52.3843526,
+  "lon": 4.8742088,
+  "tags": {
+    "name": "Bastiaen",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 12085611883,
+  "lat": 52.3727112,
+  "lon": 4.8761245,
+  "tags": {
+    "name": "S.W.E.D.",
+    "shop": "cannabis"
+  }
+},
+{
+  "type": "node",
+  "id": 12103970981,
+  "lat": 52.3827738,
+  "lon": 4.8656185,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Yan Chuen Church"
+  }
+},
+{
+  "type": "node",
+  "id": 12104105335,
+  "lat": 52.3828009,
+  "lon": 4.8656010,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "LifeAccess"
+  }
+},
+{
+  "type": "node",
+  "id": 12104114110,
+  "lat": 52.3785603,
+  "lon": 4.8714277,
+  "tags": {
+    "name": "Kleur & Co",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 12117241457,
+  "lat": 52.3751206,
+  "lon": 4.8872874,
+  "tags": {
+    "fee": "no",
+    "name": "Casa Luna",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 12117262733,
+  "lat": 52.3746268,
+  "lon": 4.8899358,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "159",
+    "addr:postcode": "1012VK",
+    "addr:street": "Singel",
+    "name": "Oode",
+    "opening_hours": "Fr, Sa 12:00-17:00",
+    "tourism": "gallery",
+    "website": "https://www.oode.nl/"
+  }
+},
+{
+  "type": "node",
+  "id": 12181704717,
+  "lat": 52.3763320,
+  "lon": 4.8863726,
+  "tags": {
+    "name": "The Toren dependance",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12348470717,
+  "lat": 52.3722488,
+  "lon": 4.8787168,
+  "tags": {
+    "fee": "no",
+    "name": "Serieuze Zaken",
+    "opening_hours": "We-Sa 14:00-18:00",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 12951803297,
+  "lat": 52.3748748,
+  "lon": 4.8913682,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "144",
+    "addr:postcode": "1012SJ",
+    "addr:street": "Nieuwezijds Voorburgwal",
+    "image": "https://hotel-tamara.amsterdamhotele.com/data/Photos/OriginalPhoto/8506/850625/850625201.JPEG",
+    "name": "Hotel Tamara",
+    "tourism": "hotel",
+    "website": "https://hotel-tamara.amsterdamhotele.com/en/"
+  }
+},
+{
+  "type": "node",
+  "id": 12952173606,
+  "lat": 52.3897333,
+  "lon": 4.8495549,
+  "tags": {
+    "amenity": "theatre",
+    "name": "Black Cat Theater"
+  }
+},
+{
+  "type": "node",
+  "id": 13074712907,
+  "lat": 52.3746554,
+  "lon": 4.8799816,
+  "tags": {
+    "access": "yes",
+    "amenity": "bench",
+    "armrest": "yes",
+    "backrest": "yes",
+    "colour": "red",
+    "level": "0",
+    "material": "wood",
+    "name": "Best Bench in Town",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 13394945621,
+  "lat": 52.3800400,
+  "lon": 4.8860136,
+  "tags": {
+    "name": "boxxx",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 13790249844,
+  "lat": 52.3787632,
+  "lon": 4.8795037,
+  "tags": {
+    "name": "Marjan de Voogd Porcelain",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 13994515293,
+  "lat": 52.3848341,
+  "lon": 4.8708957,
+  "tags": {
+    "name": "Art Inside",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 14020119701,
+  "lat": 52.3856000,
+  "lon": 4.8345882,
+  "tags": {
+    "addr:housenumber": "14",
+    "addr:postcode": "1043",
+    "addr:street": "Arlandaweg",
+    "check_date": "2026-07-16",
+    "internet_access": "wlan",
+    "name": "Urban Lodge Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14020161727,
+  "lat": 52.3861311,
+  "lon": 4.8731555,
+  "tags": {
+    "check_date": "16-07-2026",
+    "name": "Museum Amsterdam in motion",
+    "tourism": "museum"
+  }
+},
+{
+  "type": "node",
+  "id": 14055796265,
+  "lat": 52.3906370,
+  "lon": 4.8740275,
+  "tags": {
+    "addr:housenumber": "96",
+    "addr:street": "Oostzaanstraat",
+    "amenity": "cafe",
+    "check_date": "2026-08-03",
+    "cuisine": "coffee_shop",
+    "name": "Crew De La Crema",
+    "opening_hours": "Mo,We-Sa 08:30-16:00; Tu off; Su 09:00-16:00",
+    "payment:cash": "yes",
+    "payment:contactless": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 14221980501,
+  "lat": 52.3705036,
+  "lon": 4.8645840,
+  "tags": {
+    "addr:housenumber": "4",
+    "addr:postcode": "1056CJ",
+    "addr:street": "Admiraal De Ruijterweg",
+    "amenity": "cafe",
+    "check_date": "2026-09-27",
+    "check_date:opening_hours": "2026-09-27",
+    "cuisine": "coffee_shop",
+    "name": "Zizou Coffee",
+    "opening_hours": "Mo-Sa 08:00-17:00; Su 09:00-17:00"
+  }
+},
+{
+  "type": "node",
+  "id": 14249467108,
+  "lat": 52.3794089,
+  "lon": 4.8856181,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "12-H",
+    "addr:postcode": "1015LC",
+    "addr:street": "Boomstraat",
+    "email": "info@galleryboomerang.com",
+    "name": "Gallery Boomerang",
+    "opening_hours": "Th-Sa 12:00-18:00",
+    "phone": "+31 20 420 3516",
+    "tourism": "gallery",
+    "website": "https://galleryboomerang.com"
+  }
+},
+{
+  "type": "node",
+  "id": 14252499048,
+  "lat": 52.3744570,
+  "lon": 4.8888009,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "188",
+    "addr:postcode": "1016AA",
+    "addr:street": "Singel",
+    "name": "Salon188",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 14274301203,
+  "lat": 52.3860045,
+  "lon": 4.8913576,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "61",
+    "addr:postcode": "1013AZ",
+    "addr:street": "Westerdok",
+    "email": "bednboat@gmail.com",
+    "internet_access": "wlan",
+    "name": "Amsterdam Bed and Boat",
+    "opening_hours": "24/7",
+    "phone": "+31626072047",
+    "self_service": "yes",
+    "tourism": "hotel",
+    "website": "http://www.amsterdambedandboat.com"
+  }
+},
+{
+  "type": "node",
+  "id": 14309242974,
+  "lat": 52.3696202,
+  "lon": 4.8811944,
+  "tags": {
+    "name": "WM gallery",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "node",
+  "id": 14352851829,
+  "lat": 52.3715527,
+  "lon": 4.8758463,
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "194",
+    "addr:street": "Marnixstraat",
+    "name": "Coffeeshop 1eHulp",
+    "shop": "cannabis"
+  }
+},
+{
+  "type": "way",
+  "id": 8891046,
+  "center": {
+    "lat": 52.3867166,
+    "lon": 4.8465463
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "protestant",
+    "height": "16.2",
+    "name": "Petruskerk",
+    "ref:bag": "0363100012163298",
+    "religion": "christian",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1850",
+    "wikidata": "Q2783900",
+    "wikimedia_commons": "Category:Petruskerk (Sloterdijk)",
+    "wikipedia": "nl:Petruskerk (Sloterdijk)"
+  }
+},
+{
+  "type": "way",
+  "id": 15498529,
+  "center": {
+    "lat": 52.3759967,
+    "lon": 4.8814936
+  },
+  "tags": {
+    "boat": "yes",
+    "name": "Egelantiersgracht",
+    "tourism": "attraction",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 26341034,
+  "center": {
+    "lat": 52.3687861,
+    "lon": 4.8898510
+  },
+  "tags": {
+    "name": "Spui",
+    "place": "square",
+    "tourism": "attraction",
+    "wheelchair": "yes",
+    "wikidata": "Q281703",
+    "wikimedia_commons": "Category:Spui, Amsterdam",
+    "wikipedia": "nl:Spui (Amsterdam)"
+  }
+},
+{
+  "type": "way",
+  "id": 26658363,
+  "center": {
+    "lat": 52.3694385,
+    "lon": 4.8900683
+  },
+  "tags": {
+    "area": "yes",
+    "check_date": "2026-04-10",
+    "check_date:opening_hours": "2026-04-10",
+    "layer": "-1",
+    "name": "Begijnhof",
+    "name:de": "Beginenhof",
+    "name:en": "Begijnhof",
+    "name:fr": "Béguinage",
+    "name:ko": "베긴호프",
+    "name:nl": "Begijnhof",
+    "opening_hours": "Mo-Su 10:00-18:00",
+    "tourism": "attraction",
+    "wheelchair": "yes",
+    "wikidata": "Q1629214",
+    "wikimedia_commons": "Category:Begijnhof, Amsterdam",
+    "wikipedia": "nl:Begijnhof (Amsterdam)"
+  }
+},
+{
+  "type": "way",
+  "id": 33739094,
+  "center": {
+    "lat": 52.3818195,
+    "lon": 4.8891006
+  },
+  "tags": {
+    "landuse": "retail",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 43040630,
+  "center": {
+    "lat": 52.3812736,
+    "lon": 4.8906050
+  },
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "124",
+    "addr:postcode": "1013EX",
+    "addr:street": "Haarlemmerstraat",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "name": "Posthoornkerk",
+    "note": "former roman catholic church, building is still named Posthoornkerk. NB: Reliwiki is not a reliable source.",
+    "ref:bag": "0363100012167529",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "start_date": "1673",
+    "wikidata": "Q2675099",
+    "wikimedia_commons": "Category:Posthoornkerk"
+  }
+},
+{
+  "type": "way",
+  "id": 57858493,
+  "center": {
+    "lat": 52.3693306,
+    "lon": 4.8901332
+  },
+  "tags": {
+    "addr:city": "Amsterdam",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "protestant",
+    "height": "18.7",
+    "heritage": "2",
+    "heritage:operator": "rce",
+    "name": "Engelse kerk",
+    "name:en": "English Reformed Church",
+    "name:lt": "Anglų reformatų bažnyčia",
+    "name:nl": "Engelse kerk",
+    "name:pl": "Angielski kosćiół reformowany",
+    "name:ru": "Реформированная английская церковь",
+    "note": "associated with Protestantse Kerk Nederland (PKN) & Church of Scotland (CoS).",
+    "ref:bag": "0363100012168141",
+    "ref:rce": "384",
+    "religion": "christian",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1665",
+    "wikidata": "Q2906260",
+    "wikimedia_commons": "Category:English Reformed Church (Amsterdam)",
+    "wikipedia": "nl:Engelse Hervormde Kerk (Amsterdam)"
+  }
+},
+{
+  "type": "way",
+  "id": 57865659,
+  "center": {
+    "lat": 52.3776345,
+    "lon": 4.8427540
+  },
+  "tags": {
+    "alt_name": "Kolenkit",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2025-07-04",
+    "denomination": "protestant",
+    "name": "Opstandingskerk",
+    "ref:bag": "0363100012133302",
+    "religion": "christian",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "start_date": "1955",
+    "website": "https://kolenkitkerk.nl",
+    "wikidata": "Q2027245",
+    "wikimedia_commons": "Category:Opstandingskerk (Amsterdam)",
+    "wikipedia": "nl:Opstandingskerk (Amsterdam)"
+  }
+},
+{
+  "type": "way",
+  "id": 57867539,
+  "center": {
+    "lat": 52.3800918,
+    "lon": 4.8543378
+  },
+  "tags": {
+    "amenity": "theatre",
+    "building": "yes",
+    "email": "info@podiummozaiek.nl",
+    "height": "22",
+    "name": "Podium Mozaïek",
+    "phone": "+31 20 580 0380",
+    "ref:bag": "0363100012122803",
+    "source": "BAG;website",
+    "source:date": "2014-03-24",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "source:url": "https://www.podiummozaiek.nl/",
+    "start_date": "1954",
+    "website": "https://www.podiummozaiek.nl/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 94756489,
+  "center": {
+    "lat": 52.3731226,
+    "lon": 4.8926093
+  },
+  "tags": {
+    "name": "Dam",
+    "name:ar": "سكوير الدام",
+    "name:cs": "Dam (Amsterdam)",
+    "name:de": "Damplatz",
+    "name:en": "Dam Square",
+    "name:it": "Piazza Dam",
+    "name:ja": "ダム広場",
+    "name:ko": "담광장",
+    "name:nl": "Dam",
+    "name:ru": "Площадь Дам",
+    "name:tr": "Dam Meydanı",
+    "name:uk": "Площа Дам",
+    "name:zh": "水壩廣場",
+    "name:zh-Hans": "水坝广场",
+    "old_name": "Vijgendam",
+    "place": "square",
+    "tourism": "attraction",
+    "wheelchair": "yes",
+    "wikidata": "Q839050",
+    "wikimedia_commons": "Category:Dam Square",
+    "wikipedia": "nl:Dam (Amsterdam)"
+  }
+},
+{
+  "type": "way",
+  "id": 99203577,
+  "center": {
+    "lat": 52.3745301,
+    "lon": 4.8835346
+  },
+  "tags": {
+    "building": "yes",
+    "historic": "yes",
+    "man_made": "tower",
+    "name": "Westertoren",
+    "note": "85 m",
+    "ref:bag": "0363100012174221",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "start_date": "1631",
+    "tourism": "attraction",
+    "tower:type": "bell_tower",
+    "wikipedia": "nl:Westertoren (Amsterdam)"
+  }
+},
+{
+  "type": "way",
+  "id": 99205257,
+  "center": {
+    "lat": 52.3745627,
+    "lon": 4.8839192
+  },
+  "tags": {
+    "alt_name:es": "Westerkerk",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "protestant",
+    "height": "35.2",
+    "name": "Westerkerk",
+    "name:ar": "كنيسه ويستيركيرك",
+    "name:en": "Westerkerk",
+    "name:nl": "Westerkerk",
+    "name:ru": "Церковь Вестеркерк",
+    "name:uk": "Вестеркерк",
+    "name:zh": "西教堂",
+    "opening_hours": "Mo-Fr 11:00-15:00",
+    "phone": "+31 20 6247766",
+    "ref:bag": "0363100012164998",
+    "religion": "christian",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1990",
+    "tourism": "attraction",
+    "website": "https://www.westerkerk.nl/",
+    "wheelchair": "yes",
+    "wikidata": "Q1130722",
+    "wikimedia_commons": "Category:Westerkerk (Amsterdam)",
+    "wikipedia": "nl:Westerkerk (Amsterdam)"
+  }
+},
+{
+  "type": "way",
+  "id": 174193863,
+  "center": {
+    "lat": 52.3740674,
+    "lon": 4.8867154
+  },
+  "tags": {
+    "alt_name": "Bartolottihuis",
+    "building": "yes",
+    "fee": "yes",
+    "height": "21.8",
+    "name": "Huis Bartolotti",
+    "opening_hours": "Th-Sa 10:00-16:00; Su 12:00-16:00",
+    "operator": "Vereniging Hendrick de Keyser",
+    "ref:bag": "0363100012176355",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1622",
+    "tourism": "museum",
+    "website": "https://www.museumhuizen.nl/nl/huis-bartolotti",
+    "wheelchair": "no",
+    "wikidata": "Q2205055",
+    "wikimedia_commons": "Category:Huis Bartolotti",
+    "wikipedia": "nl:Huis Bartolotti"
+  }
+},
+{
+  "type": "way",
+  "id": 174993841,
+  "center": {
+    "lat": 52.3702148,
+    "lon": 4.8905994
+  },
+  "tags": {
+    "source": "3dShapes",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 203190064,
+  "center": {
+    "lat": 52.3714411,
+    "lon": 4.8519538
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "protestant",
+    "name": "Jeruzalemkerk",
+    "ref:bag": "0363100012120412",
+    "religion": "christian",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "start_date": "1929",
+    "website": "https://www.jeruzalem-kerk.nl/",
+    "wikidata": "Q7476474",
+    "wikimedia_commons": "Category:Jeruzalemkerk (Amsterdam)",
+    "wikipedia": "nl:Jeruzalemkerk (Amsterdam)"
+  }
+},
+{
+  "type": "way",
+  "id": 220961710,
+  "center": {
+    "lat": 52.3796377,
+    "lon": 4.8864279
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "check_date": "2025-06-11",
+    "denomination": "protestant",
+    "heritage": "2",
+    "heritage:operator": "rce",
+    "name": "Noorderkerk",
+    "name:uk": "Нордеркерк",
+    "phone": "+31 20 626 6436",
+    "ref:bag": "0363100012177304",
+    "ref:rce": "3923",
+    "religion": "christian",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "start_date": "1622",
+    "website": "https://www.noorderkerk.org/diensten/algemene-informatie-over-de-diensten",
+    "wheelchair": "yes",
+    "wikidata": "Q613854",
+    "wikimedia_commons": "Category:Noorderkerk (Amsterdam)",
+    "wikipedia": "nl:Noorderkerk (Amsterdam)"
+  }
+},
+{
+  "type": "way",
+  "id": 266555973,
+  "center": {
+    "lat": 52.3790798,
+    "lon": 4.8804697
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "orthodox",
+    "height": "20.4",
+    "name": "Heilige Nikolaas van Myrakerk",
+    "ref:bag": "0363100012169397",
+    "religion": "christian",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1912",
+    "wikidata": "Q4635383",
+    "wikimedia_commons": "Category:Tichelkerk (Amsterdam)",
+    "wikipedia": "nl:H. Nicolaas van Myrakerk (Amsterdam)"
+  }
+},
+{
+  "type": "way",
+  "id": 266604553,
+  "center": {
+    "lat": 52.3763820,
+    "lon": 4.8874563
+  },
+  "tags": {
+    "building": "commercial",
+    "name": "Het Huis met den Hoofden",
+    "ref:bag": "0363100012177213",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "start_date": "1622",
+    "tourism": "attraction",
+    "wikidata": "Q961901",
+    "wikimedia_commons": "Category:Huis met de Hoofden, Amsterdam",
+    "wikipedia": "nl:Huis met de Hoofden"
+  }
+},
+{
+  "type": "way",
+  "id": 266903909,
+  "center": {
+    "lat": 52.3711773,
+    "lon": 4.8915156
+  },
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "58",
+    "addr:postcode": "1012PG",
+    "addr:street": "Kalverstraat",
+    "alt_name": "Sint-Jozefkerk;H. Petrus- en Pauluskerk",
+    "alt_name:en": "Saint Joseph",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "heritage": "2",
+    "heritage:operator": "rce",
+    "name": "De Papegaai",
+    "operator": "RK Parochie H. Nicolaas",
+    "operator:website": "https://www.nicolaas-parochie.nl/papegaai/",
+    "ref:bag": "0363100012167577",
+    "ref:rce": "2147",
+    "religion": "christian",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "start_date": "1917",
+    "website": "https://www.nicolaas-parochie.nl/papegaai/",
+    "wikidata": "Q2102894",
+    "wikimedia_commons": "Category:De Papegaai",
+    "wikipedia": "nl:De Papegaai (Amsterdam)"
+  }
+},
+{
+  "type": "way",
+  "id": 274684887,
+  "center": {
+    "lat": 52.3805181,
+    "lon": 4.8334681
+  },
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "30",
+    "addr:postcode": "1063TK",
+    "addr:street": "Johannes Poststraat",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "height": "7.9",
+    "name": "Mescid-I-Aksa Moskee",
+    "ref:bag": "0363100012125913",
+    "religion": "muslim",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1958"
+  }
+},
+{
+  "type": "way",
+  "id": 276233976,
+  "center": {
+    "lat": 52.3831515,
+    "lon": 4.8462416
+  },
+  "tags": {
+    "building": "yes",
+    "building:levels": "12",
+    "height": "45.5",
+    "name": "Dutchies Hostel",
+    "phone": "+31 20 233 7446",
+    "ref:bag": "0363100012125941",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1968",
+    "toilets:wheelchair": "yes",
+    "tourism": "hostel",
+    "website": "https://www.dutchieshostel.com",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 276234088,
+  "center": {
+    "lat": 52.3832575,
+    "lon": 4.8508103
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "church",
+    "denomination": "roman_catholic",
+    "name": "Boomkerk",
+    "ref:bag": "0363100012119680",
+    "religion": "christian",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "start_date": "1911",
+    "website": "https://www.rkamsterdamwest.nl/locaties/de-boom",
+    "wikidata": "Q5364180",
+    "wikimedia_commons": "Category:Boomkerk",
+    "wikipedia": "nl:De Boom (Amsterdam)"
+  }
+},
+{
+  "type": "way",
+  "id": 276248027,
+  "center": {
+    "lat": 52.3769630,
+    "lon": 4.8406959
+  },
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:housenumber": "2",
+    "addr:postcode": "1061DA",
+    "addr:street": "Ernest Staesplein",
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "denomination": "sunni",
+    "height": "4.2",
+    "name": "IGMG Mevlana Moskee",
+    "ref:bag": "0363100012064759",
+    "religion": "muslim",
+    "source": "BAG",
+    "source:date": "2017-08-25",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1962"
+  }
+},
+{
+  "type": "way",
+  "id": 276340032,
+  "center": {
+    "lat": 52.3761669,
+    "lon": 4.8709346
+  },
+  "tags": {
+    "building": "windmill",
+    "description": "Zaagmolen",
+    "dhm_id": "553",
+    "height": "17.5",
+    "heritage": "2",
+    "heritage:operator": "rce",
+    "man_made": "windmill",
+    "mdb_id": "637",
+    "name": "De Otter",
+    "ref:bag": "0363100012096312",
+    "ref:rce": "1198",
+    "source": "BAG",
+    "source:date": "2014-03-24",
+    "source:height": "3DBAG",
+    "source:height:date": "2025-09-03",
+    "start_date": "1631",
+    "wikidata": "Q2746079",
+    "wikimedia_commons": "Category:De Otter, Amsterdam",
+    "wikipedia": "nl:De Otter (Amsterdam)"
+  }
+},
+{
+  "type": "way",
+  "id": 493003731,
+  "center": {
+    "lat": 52.3793683,
+    "lon": 4.8867742
+  },
+  "tags": {
+    "amenity": "marketplace",
+    "check_date:opening_hours": "2023-03-05",
+    "name": "Noordermarkt",
+    "opening_hours": "Mo 09:00-13:00 open \"Brocante\"; Sa 09:00-16:00 open \"Biologische Boerenmarkt\"",
+    "website": "https://www.noordermarkt-amsterdam.nl/"
+  }
+},
+{
+  "type": "way",
+  "id": 601081859,
+  "center": {
+    "lat": 52.3751546,
+    "lon": 4.8840978
+  },
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "267",
+    "addr:postcode": "1016GV",
+    "addr:street": "Prinsengracht",
+    "check_date": "2025-03-17",
+    "check_date:opening_hours": "2026-12-02",
+    "description": "Alleen toegang met online geboekte tickets.",
+    "description:en": "Entry only with pre-booked online tickets",
+    "description:nl": "Alleen toegang met online geboekte tickets.",
+    "fax": "+31 20 620 7999",
+    "fee": "yes",
+    "name": "Anne Frank Huis",
+    "name:ca": "Casa d'Anne Frank",
+    "name:cs": "Dům Anny Frankové",
+    "name:cy": "Tŷ Anne Frank",
+    "name:da": "Anne Franks hus",
+    "name:de": "Anne-Frank-Haus",
+    "name:el": "Μουσείο Άννας Φρανκ",
+    "name:en": "Anne Frank House",
+    "name:es": "Casa Anna Frank",
+    "name:eu": "Anne Franken etxea",
+    "name:fi": "Anne Frankin talo",
+    "name:fr": "Maison Anne Frank",
+    "name:he": "בית אנה פרנק",
+    "name:is": "Hús Önnu Frank",
+    "name:it": "Casa di Anna Frank",
+    "name:ja": "アンネ・フランクの家",
+    "name:ko": "안네 프랑크의 집",
+    "name:nl": "Anne Frank Huis",
+    "name:no": "Anne Frank-huset",
+    "name:pl": "Dom Anny Frank",
+    "name:pt": "Casa de Anne Frank",
+    "name:ru": "Дом Анны Франк",
+    "name:sv": "Anne Frank-huset",
+    "name:uk": "Будинок Анни Франк",
+    "name:zh": "安妮·弗兰克之家",
+    "opening_hours": "Mo-Su,PH 09:00-22:00 open \"Online tickets only\"; Jan 01 12:00-22:00; Apr 27 Mo-Sa 09:00-17:00; Apr 26 Sa 09:00-17:00; May 04,Dec 25, Dec 31 09:00-17:00; 2027 Oct 10 09:00-17:00; 2027 Oct 11 off \"Jom Kipoer\"; 2027 Nov 06 09:00-18:30",
+    "opening_hours:url": "https://www.annefrank.org/museum/tickets",
+    "payment:museumkaart": "yes",
+    "phone": "+31 20 556 7105",
+    "reservation": "required",
+    "reservation:website": "https://www.annefrank.org/museum/tickets/kies-je-ticket",
+    "source:opening_hours": "website",
+    "surveillance": "indoor;outdoor",
+    "tourism": "museum",
+    "website": "https://www.annefrank.org/",
+    "wheelchair": "no",
+    "wikidata": "Q165366",
+    "wikimedia_commons": "Category:Wing Anne Frank House",
+    "wikipedia": "nl:Anne Frank Huis"
+  }
+},
+{
+  "type": "way",
+  "id": 934776965,
+  "center": {
+    "lat": 52.3854786,
+    "lon": 4.8466359
+  },
+  "tags": {
+    "area": "yes",
+    "check_date": "2024-05-19",
+    "name": "XO Hotels Park West",
+    "toilets:wheelchair": "yes",
+    "tourism": "hotel",
+    "website": "https://xohotels.com/nl/hotel/xo-hotels-park-west-amsterdam",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 935620035,
+  "center": {
+    "lat": 52.3831497,
+    "lon": 4.8461101
+  },
+  "tags": {
+    "area": "yes",
+    "name": "Dutchies Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 1073074102,
+  "center": {
+    "lat": 52.3711449,
+    "lon": 4.8904387
+  },
+  "tags": {
+    "area": "yes",
+    "highway": "pedestrian",
+    "name": "Postzegelmarkt",
+    "note": "\"Postzegelmarkt\" is the locally used name for this open space, it is not an official name.",
+    "surface": "paving_stones",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "way",
+  "id": 1308584522,
+  "center": {
+    "lat": 52.3752035,
+    "lon": 4.8777614
+  },
+  "tags": {
+    "boat": "yes",
+    "name": "Egelantiersgracht",
+    "seamark:bridge:category": "yes",
+    "tourism": "attraction",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 1308584541,
+  "center": {
+    "lat": 52.3754908,
+    "lon": 4.8791628
+  },
+  "tags": {
+    "boat": "yes",
+    "name": "Egelantiersgracht",
+    "tourism": "attraction",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 1308584542,
+  "center": {
+    "lat": 52.3757943,
+    "lon": 4.8805562
+  },
+  "tags": {
+    "boat": "yes",
+    "name": "Egelantiersgracht",
+    "seamark:bridge:category": "yes",
+    "tourism": "attraction",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 1308584543,
+  "center": {
+    "lat": 52.3752117,
+    "lon": 4.8776548
+  },
+  "tags": {
+    "boat": "yes",
+    "name": "Egelantiersgracht",
+    "tourism": "attraction",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 1308584544,
+  "center": {
+    "lat": 52.3761988,
+    "lon": 4.8824301
+  },
+  "tags": {
+    "boat": "yes",
+    "name": "Egelantiersgracht",
+    "seamark:bridge:category": "yes",
+    "tourism": "attraction",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 1308584545,
+  "center": {
+    "lat": 52.3764100,
+    "lon": 4.8834723
+  },
+  "tags": {
+    "boat": "yes",
+    "name": "Egelantiersgracht",
+    "tourism": "attraction",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 1308584546,
+  "center": {
+    "lat": 52.3765861,
+    "lon": 4.8845334
+  },
+  "tags": {
+    "boat": "yes",
+    "name": "Egelantiersgracht",
+    "seamark:bridge:category": "yes",
+    "tourism": "attraction",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "way",
+  "id": 1308584547,
+  "center": {
+    "lat": 52.3765366,
+    "lon": 4.8846833
+  },
+  "tags": {
+    "boat": "yes",
+    "name": "Egelantiersgracht",
+    "tourism": "attraction",
+    "waterway": "canal"
+  }
+},
+{
+  "type": "relation",
+  "id": 3580875,
+  "center": {
+    "lat": 52.3731449,
+    "lon": 4.8913360
+  },
+  "tags": {
+    "addr:city": "Amsterdam",
+    "addr:country": "NL",
+    "addr:housenumber": "147",
+    "addr:postcode": "1012RJ",
+    "addr:street": "Nieuwezijds Voorburgwal",
+    "alt_name": "Paleis op de Dam",
+    "building": "yes",
+    "building:levels": "5",
+    "castle_type": "palace",
+    "historic": "castle",
+    "name": "Koninklijk Paleis",
+    "name:de": "Königlicher Palast",
+    "name:en": "Royal Palace",
+    "name:ko": "암스테르담 왕궁",
+    "name:nl": "Koninklijk Paleis",
+    "name:uk": "Королівський палац",
+    "name:zh": "阿姆斯特丹王宫",
+    "old_name": "Stadhuis",
+    "opening_hours": "10:00-17:00",
+    "ref:bag": "0363100012167579",
+    "roof:shape": "flat",
+    "source": "BAG",
+    "source:date": "2014-02-11",
+    "start_date": "1655",
+    "toilets:wheelchair": "yes",
+    "tourism": "attraction",
+    "type": "multipolygon",
+    "website": "https://www.paleisamsterdam.nl/",
+    "wheelchair": "yes",
+    "wikidata": "Q1056152",
+    "wikimedia_commons": "Category:Royal Palace of Amsterdam",
+    "wikipedia": "nl:Paleis op de Dam"
+  }
+}
+
+  ]
+}
