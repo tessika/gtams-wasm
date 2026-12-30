@@ -2535,9 +2535,12 @@ struct Env {
   // a day is grey with a shower somewhere in it, a couple of hours are properly bright, and a storm
   // comes along once in a while. dt is real seconds.
   enum Wx { WX_CLEAR, WX_BUILD, WX_SHOWER, WX_STORM, WX_LULL };
-  // A session opens with a front already coming in: the first shower is never more than a minute away.
-  Wx wx = WX_BUILD;
-  float wxT = 25.f, wxTMax = 25.f;  // seconds left in this state, and how long it lasted
+  // Rain about a third of the time (user, 2026-12-30): now and then, some whole days dry, the odd
+  // hard storm. A session opens with a front coming in about one time in three (weather()).
+  Wx wx = WX_LULL;
+  float wxT = 0.f, wxTMax = 1.f;  // seconds left in this state, and how long it lasted
+  bool dryDay = false;            // rolled at every midnight: a dry day lets almost no front through
+  float lastHour = -1;
   float wxTarget = 0;               // rain intensity the front is easing towards
   Rng wxR{0x7a11eu ^ (uint32_t)time(nullptr)};  // a different sky every session
 
@@ -2549,27 +2552,32 @@ struct Env {
   float wxFrac() const { return 1.f - sat(wxT / std::max(1.f, wxTMax)); }
 
   void weather(float dt) {
+    if (lastHour < 0) {  // the first call: today's sky
+      dryDay = wxR.chance(.3f);
+      enter(wxR.chance(.35f) && !dryDay ? WX_BUILD : WX_LULL, wxR.r(30, 90));
+    } else if (hour < lastHour - 12)
+      dryDay = wxR.chance(.3f);  // past midnight: a new day, dry three times in ten
+    lastHour = hour;
     wxT -= dt;
     // A front that has run its time moves on to the next one. The rest of the switch just holds
     // each state's own character while it lasts.
     if (wxT <= 0) {
       switch (wx) {
         case WX_CLEAR:
-          // Dutch air: a bright spell is the exception, not the rule, and the next front is never far.
-          enter(wxR.chance(.6f) ? WX_BUILD : WX_LULL, wxR.r(30, 70));
+          enter(wxR.chance(dryDay ? .08f : .5f) ? WX_BUILD : WX_LULL, wxR.r(60, 150));
           break;
         case WX_BUILD:
           // One in three fronts turns into a proper storm.
-          if (wxR.chance(.3f)) enter(WX_STORM, wxR.r(60, 120));
-          else enter(WX_SHOWER, wxR.r(180, 380));
+          if (wxR.chance(.12f)) enter(WX_STORM, wxR.r(50, 110));  // the occasional hard storm
+          else enter(WX_SHOWER, wxR.r(150, 300));
           break;
         case WX_SHOWER:
         case WX_STORM:
-          enter(WX_LULL, wxR.r(20, 50));
+          enter(WX_LULL, wxR.r(40, 110));
           break;
         case WX_LULL:
-          if (wxR.chance(.15f)) enter(WX_CLEAR, wxR.r(60, 150));
-          else enter(WX_BUILD, wxR.r(30, 70));
+          if (dryDay || wxR.chance(.35f)) enter(WX_CLEAR, wxR.r(80, 200));
+          else enter(WX_BUILD, wxR.r(40, 90));
           break;
       }
     }
