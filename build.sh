@@ -6,11 +6,14 @@ ROOT="$(cd "$(dirname "$0")" && pwd)"
 
 build_wasm() {
   local EMXX="${EMXX:-em++}"
+  # Another bundle beside the shipped one, e.g. for profiling with function names:
+  #   WEB_OUT=tmp/prof EMXX_EXTRA=--profiling-funcs ./build.sh wasm
+  local WEB="${WEB_OUT:-$ROOT/web}"; mkdir -p "$WEB"; [ "$WEB" = "$ROOT/web" ] || cp "$ROOT"/web/{index.html,loadbg.png,manifest.json,sw.js,icon-192.png,icon-512.png} "$WEB/"
   echo "Building WebAssembly bundle -> web/gtams.js + web/gtams.wasm ..."
   # The extra pass option keeps functions apart that are called from one place. Without it the whole game loop becomes a
   # single function of half a megabyte, and Safari on a phone may close the page while it compiles that.
-  "$EMXX" -std=c++17 -O2 "$ROOT/src/gtams.cpp" \
-    -o "$ROOT/web/gtams.js" \
+  "$EMXX" -std=c++17 -O2 ${EMXX_EXTRA:-} "$ROOT/src/gtams.cpp" \
+    -o "$WEB/gtams.js" \
     -sUSE_WEBGL2=1 \
     -sFULL_ES3=1 \
     -sALLOW_MEMORY_GROWTH=1 \
@@ -27,21 +30,21 @@ build_wasm() {
   # hand a player a stale bundle — no hard reload required. Hash both artifacts; the wasm is the
   # big one but the loader glue changes too.
   local HASH
-  HASH=$(cat "$ROOT/web/gtams.js" "$ROOT/web/gtams.wasm" "$ROOT/web/index.html" | shasum -a 256 | cut -c1-12)
+  HASH=$(cat "$WEB/gtams.js" "$WEB/gtams.wasm" "$WEB/index.html" | shasum -a 256 | cut -c1-12)
   local COMMIT
   COMMIT=$(git -C "$ROOT" rev-parse --short HEAD 2>/dev/null || echo "unknown")
   # Rename the artifacts with the build hash as suffix: every build lives at its own unique URL,
   # so no cache slot (browser, CDN, service worker, proxy) can ever serve an old bundle under a
   # current name. version.json points the loader at the current pair.
   rm -f "$ROOT/web"/gtams.*.js "$ROOT/web"/gtams.*.wasm
-  mv "$ROOT/web/gtams.js" "$ROOT/web/gtams.$HASH.js"
-  mv "$ROOT/web/gtams.wasm" "$ROOT/web/gtams.$HASH.wasm"
+  mv "$WEB/gtams.js" "$WEB/gtams.$HASH.js"
+  mv "$WEB/gtams.wasm" "$WEB/gtams.$HASH.wasm"
   # Build time (UTC, ISO 8601) so the loading ticket can show when this bundle was made.
   local BUILT
   BUILT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-  printf '{"build":"%s","commit":"%s","built":"%s","js":"gtams.%s.js","wasm":"gtams.%s.wasm"}\n' "$HASH" "$COMMIT" "$BUILT" "$HASH" "$HASH" > "$ROOT/web/version.json"
+  printf '{"build":"%s","commit":"%s","built":"%s","js":"gtams.%s.js","wasm":"gtams.%s.wasm"}\n' "$HASH" "$COMMIT" "$BUILT" "$HASH" "$HASH" > "$WEB/version.json"
   echo "Build id: $HASH -> web/gtams.$HASH.{js,wasm} + web/version.json"
-  ls -lh "$ROOT/web/gtams.$HASH.js" "$ROOT/web/gtams.$HASH.wasm" "$ROOT/web/version.json"
+  ls -lh "$WEB/gtams.$HASH.js" "$WEB/gtams.$HASH.wasm" "$WEB/version.json"
 }
 
 build_macos() {

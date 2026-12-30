@@ -162,6 +162,10 @@
     gtamsQuayRing(p, n, !farView);
   }
   // Quay walls are seen from the street and from the water. One winding is culled from one of those sides.
+  // The tile being built (set by the TK_GTAMS cases). A canal touches dozens of tiles, and each used to draw
+  // the whole canal and all its quay walls; now each draws the triangles and edges that reach into it.
+  float tileX0 = -1e9f, tileX1 = 1e9f, tileZ0 = -1e9f, tileZ1 = 1e9f;
+  bool offTile(float ax0, float ax1, float az0, float az1) const { return ax1 < tileX0 - 1 || ax0 > tileX1 + 1 || az1 < tileZ0 - 1 || az0 > tileZ1 + 1; }
   void gtamsQuayRing(const vec2 *p, int n, bool solidOn) {
     MB wall = mb();
     wall.st = S(0x6d4336, M_BRICK, .88f);
@@ -170,6 +174,7 @@
     const bool flip = gtamsArea(p, n) > 0;
     for (int i = 0; i < n; i++) {
       vec2 a = p[i], b = p[(i + 1) % n];
+      if (offTile(std::min(a.x, b.x), std::max(a.x, b.x), std::min(a.y, b.y), std::max(a.y, b.y))) continue;
       if (flip) std::swap(a, b);
       vec3 a0{a.x, GTAMS_CANAL_BED, a.y}, b0{b.x, GTAMS_CANAL_BED, b.y}, b1{b.x, .18f, b.y}, a1{a.x, .18f, a.y};
       wall.quad(a0, b0, b1, a1);
@@ -493,6 +498,7 @@
     m.st = S(0x2a4a50, M_RIVER, .05f, 0, .3f);
     for (int i = 0; i < tn; i++) {
       vec2 a = p[tri[i][0]], b = p[tri[i][1]], c = p[tri[i][2]];
+      if (offTile(std::min({a.x, b.x, c.x}), std::max({a.x, b.x, c.x}), std::min({a.y, b.y, c.y}), std::max({a.y, b.y, c.y}))) continue;
       uint32_t i0 = m.vert({a.x, WATER_Y, a.y}, {0, 1, 0}, {a.x, a.y});
       m.vert({b.x, WATER_Y, b.y}, {0, 1, 0}, {b.x, b.y});
       m.vert({c.x, WATER_Y, c.y}, {0, 1, 0}, {c.x, c.y});

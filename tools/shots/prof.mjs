@@ -1,5 +1,8 @@
 #!/usr/bin/env node
 // Profile the GTAms intro panorama: node prof.mjs [--url URL] [--secs 30] [--size 1280x720] [--out DIR]
+// or real play: --play "x,z;x,z" [--at 5,120]: walks at each spot for 8 s, once at each of those seconds after
+// loading, and prints frame times and the hottest functions of each window (needs function names:
+// WEB_OUT=tmp/prof EMXX_EXTRA=--profiling-funcs ./build.sh wasm, then serve tmp/prof).
 import { spawn } from 'node:child_process';
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const a = process.argv.slice(2); const arg = (k, d) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : d; };
@@ -32,6 +35,34 @@ if (!ok) throw new Error('engine never ready');
 await ev('Module._wasm_set_mobile(0); Module._wasm_set_quality(2); 1');
 log('engine ready; state', await ev('Module._wasm_state()'), 'GL', await ev(`(() => { try { const g = GL.currentContext.GLctx; const d = g.getExtension('WEBGL_debug_renderer_info'); return g.getParameter(d.UNMASKED_RENDERER_WEBGL); } catch (e) { return '?'; } })()`));
 await sleep(1000);
+const PLAY = arg('--play', '');
+if (PLAY) {
+  await send('Profiler.enable'); await send('Profiler.setSamplingInterval', { interval: 200 });
+  await ev('window.__ft = []; (function f(t){ __ft.push(t); requestAnimationFrame(f); })(performance.now()); 1');
+  const T0 = Date.now(), spots = PLAY.split(';').map(q => q.split(',').map(Number));
+  for (const at of arg('--at', '5,120').split(',').map(Number)) {
+    await sleep(Math.max(0, at * 1000 - (Date.now() - T0)));
+    for (const [x, z] of spots) {
+      await ev(`Module._wasm_dev_tp(${x},${z},0); 1`); await sleep(2500);
+      await ev('Module._wasm_key(0,1,0); window.__s = performance.now(); 1'); await send('Profiler.start'); await sleep(8000);
+      const { result: { profile: P } } = await send('Profiler.stop');
+      const f = await ev('Module._wasm_key(0,0,0); __ft.filter(t => t >= __s)');
+      const d = f.slice(1).map((t, i) => t - f[i]).sort((p, q) => p - q), Q = p => d[Math.floor(p * (d.length - 1))].toFixed(1);
+      const by = new Map(P.nodes.map(n => [n.id, n])), par = new Map(); P.nodes.forEach(n => (n.children || []).forEach(c => par.set(c, n.id)));
+      const self = {}, tot = {}; let all = 0, idle = 0;
+      P.samples.forEach((id, i) => {
+        const dt = P.timeDeltas[i] / 1000; all += dt; let n = by.get(id), nm = n.callFrame.functionName || '(anon)';
+        if (nm === '(idle)') { idle += dt; return; }
+        self[nm] = (self[nm] || 0) + dt; const seen = new Set();
+        for (let k = id; k !== undefined; k = par.get(k)) { const m = by.get(k).callFrame.functionName; if (!seen.has(m)) { seen.add(m); tot[m] = (tot[m] || 0) + dt; } }
+      });
+      const N = f.length - 1, top = (o, n) => Object.entries(o).filter(([k]) => !/^\((root|program)\)$/.test(k)).sort((p, q) => q[1] - p[1]).slice(0, n).map(([k, v]) => `${(v / N).toFixed(2)} ${k.replace(/\(.*/, '').slice(0, 46)}`).join(' | ');
+      console.log(`\n== ${at} s after loading at ${x},${z}: ${N} frames, mean ${(d.reduce((p, q) => p + q, 0) / N).toFixed(1)} ms p50 ${Q(.5)} p95 ${Q(.95)} max ${Q(1)}, over 20 ms ${(100 * d.filter(t => t > 20).length / N).toFixed(0)}%, CPU ${((all - idle) / N).toFixed(1)} ms a frame`);
+      console.log(' self ms/frame: ' + top(self, 14)); console.log(' total ms/frame: ' + top(tot, 34));
+    }
+  }
+  ws.close(); kill(); process.exit(0);
+}
 // frame-time hook + heap probe
 await ev(`window.__ft = []; window.__heap = []; (function f(t){ __ft.push(t); requestAnimationFrame(f); })(performance.now()); 
   window.__hp = setInterval(() => __heap.push([performance.now(), (performance.memory||{}).usedJSHeapSize||0, wasmMemory ? wasmMemory.buffer.byteLength : 0]), 250); 1`);

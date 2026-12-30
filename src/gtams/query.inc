@@ -84,6 +84,30 @@ static inline bool gtamsBoxHit(const GtamsBBox &b, float x, float z) {
   // Before the index exists (or on a build without it) nothing is skipped, so queries stay exact.
   return !giReady || (x >= b.x0 && x <= b.x1 && z >= b.z0 && z <= b.z1);
 }
+// Which boxes of a kind reach into each 16 m cell, as (unit index << 16 | index), in registry order. A
+// point query walks its own cell's list with the same box test as the full scan, so it gives the same
+// answer (tools/harness/query_audit proves it) without looking at the whole city. Built with the index.
+struct GtamsCells {
+  static constexpr float C = 16;
+  std::vector<std::vector<int>> cell;
+  int nx = 0, nz = 0;
+  void open() {
+    nx = (int)((MAP_X1 - MAP_X0 + 160) / C) + 1, nz = (int)((MAP_Z1 - MAP_Z0 + 160) / C) + 1;
+    cell.assign(nx * nz, {});
+  }
+  void add(const GtamsBBox &b, int id) {
+    const int i0 = std::max(0, (int)floorf((b.x0 - MAP_X0 + 80) / C)), i1 = std::min(nx - 1, (int)floorf((b.x1 - MAP_X0 + 80) / C));
+    const int j0 = std::max(0, (int)floorf((b.z0 - MAP_Z0 + 80) / C)), j1 = std::min(nz - 1, (int)floorf((b.z1 - MAP_Z0 + 80) / C));
+    for (int j = j0; j <= j1; j++)
+      for (int i = i0; i <= i1; i++) cell[j * nx + i].push_back(id);
+  }
+  const std::vector<int> *at(float x, float z) const {  // null: no index yet or off the grid, scan everything
+    if (!giReady || cell.empty()) return nullptr;
+    const int i = (int)floorf((x - MAP_X0 + 80) / C), j = (int)floorf((z - MAP_Z0 + 80) / C);
+    return i < 0 || j < 0 || i >= nx || j >= nz ? nullptr : &cell[j * nx + i];
+  }
+};
+static GtamsCells gcMass, gcWater, gcBridge, gcStreet;  // gcStreet: carriageways and wide shopping streets
 static GtamsBBox gtamsPolyBox(const vec2 *p, int n, float pad) {
   float x0 = 1e9f, x1 = -1e9f, z0 = 1e9f, z1 = -1e9f;
   for (int i = 0; i < n; i++) {
@@ -144,6 +168,17 @@ static void gtamsBuildIndex() {
     for (int i = 0; i < u.waterN; i++)
       gi.water.push_back(u.waters[i].p ? gtamsPolyBox(u.waters[i].p, u.waters[i].n, 8.f) : GtamsBBox{0, 0, 0, 0});
   }
+  for (GtamsCells *c : {&gcMass, &gcWater, &gcBridge, &gcStreet}) c->open();
+  for (int u = 0; u < GTAMS_UNIT_N; u++) {
+    const GtamsUnit &U = GTAMS_UNITS[u];
+    for (int i = 0; i < U.massN; i++) gcMass.add(gi.massIn[gi.mOff[U.slot] + i], u << 16 | i);
+    for (int i = 0; i < U.waterN; i++) gcWater.add(gi.water[gi.waOff[U.slot] + i], u << 16 | i);
+    for (int i = 0; i < U.bridgeN; i++) gcBridge.add(gi.bridge[gi.brOff[U.slot] + i], u << 16 | i);
+    for (int i = 0; i < U.wayN; i++) {
+      const int k = U.ways[i].kind;
+      if (k == 0 || k == 3 || k == 4 || (k == 2 && U.ways[i].width >= 3.2f)) gcStreet.add(gi.way[gi.wOff[U.slot] + i], u << 16 | i);
+    }
+  }
 }
 static float gtamsBridgeSpan(const GtamsBridge &b) {
   float L = 0;
@@ -186,13 +221,24 @@ static bool gtamsOnBridge(float x, float z, float *yOut = nullptr) {
       }
     }
   };
-  for (const GtamsUnit &u : GTAMS_UNITS) scan(u.bridges, u.bridgeN, gi.brOff[u.slot]);
+  if (const std::vector<int> *c = gcBridge.at(x, z))
+    for (int e : *c) scan(GTAMS_UNITS[e >> 16].bridges + (e & 0xffff), 1, gi.brOff[GTAMS_UNITS[e >> 16].slot] + (e & 0xffff));
+  else
+    for (const GtamsUnit &u : GTAMS_UNITS) scan(u.bridges, u.bridgeN, gi.brOff[u.slot]);
   if (hit && yOut) *yOut = y;
   return hit;
 }
 static bool gtamsInWaterPoly(float x, float z) {
   if (gtamsBoxHit(gi.gel, x, z) && gtamsPointIn(x, z, GTAMS_GELDERSEKADE, GTAMS_GELDERSEKADE_N)) return true;
   if (gtamsBoxHit(gi.klv, x, z) && gtamsPointIn(x, z, GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N)) return true;
+  if (const std::vector<int> *c = gcWater.at(x, z)) {
+    for (int e : *c) {
+      const GtamsUnit &u = GTAMS_UNITS[e >> 16];
+      const GtamsWater &w = u.waters[e & 0xffff];
+      if (w.p && gtamsBoxHit(gi.water[gi.waOff[u.slot] + (e & 0xffff)], x, z) && gtamsPointIn(x, z, w.p, w.n)) return true;
+    }
+    return false;
+  }
   for (int i = 0; i < GTAMS_WATERS_N; i++)
     if (gtamsBoxHit(gi.water[gi.waOff[0] + i], x, z) && gtamsPointIn(x, z, GTAMS_WATERS[i].p, GTAMS_WATERS[i].n)) return true;
   for (const GtamsUnit &u : GTAMS_UNITS) {
@@ -484,7 +530,10 @@ static float gtamsStreetDist(float x, float z) {
       }
     }
   };
-  for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN, gi.wOff[u.slot]);
+  if (const std::vector<int> *c = gcStreet.at(x, z))
+    for (int e : *c) scan(GTAMS_UNITS[e >> 16].ways + (e & 0xffff), 1, gi.wOff[GTAMS_UNITS[e >> 16].slot] + (e & 0xffff));
+  else
+    for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN, gi.wOff[u.slot]);
   return best;
 }
 static bool gtamsInsideMass(float x, float z) {
@@ -493,6 +542,13 @@ static bool gtamsInsideMass(float x, float z) {
       if (gtamsBoxHit(gi.massIn[off + i], x, z) && gtamsPointIn(x, z, ms[i].p, ms[i].n)) return true;
     return false;
   };
+  if (const std::vector<int> *c = gcMass.at(x, z)) {
+    for (int e : *c) {
+      const GtamsUnit &u = GTAMS_UNITS[e >> 16];
+      if (scan(u.masses + (e & 0xffff), 1, gi.mOff[u.slot] + (e & 0xffff))) return true;
+    }
+    return false;
+  }
   for (const GtamsUnit &u : GTAMS_UNITS)
     if (scan(u.masses, u.massN, gi.mOff[u.slot])) return true;
   return false;
@@ -524,7 +580,10 @@ static float gtamsStreetCorridor(float x, float z, float reach = 10.f) {
       }
     }
   };
-  for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN, gi.wOff[u.slot]);
+  if (const std::vector<int> *c = gcStreet.at(x, z))
+    for (int e : *c) scan(GTAMS_UNITS[e >> 16].ways + (e & 0xffff), 1, gi.wOff[GTAMS_UNITS[e >> 16].slot] + (e & 0xffff));
+  else
+    for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN, gi.wOff[u.slot]);
   if (bestD > 26.f) return 0;  // wide streets (Damrak) set walls ~20 m from the ribbon; the corridor still measures across them
   // Widen the baked ribbon by the real gap to the façades, the way gtamsCorridor does.
   float extra = 0;

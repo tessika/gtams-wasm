@@ -221,6 +221,14 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
 - **Dev probes on `Module`** (never bound to keys): `_wasm_debug_dump` (the `*` JSON), `_wasm_dev_place` /
   `_wasm_dev_hero_at` (exact position), `_wasm_dev_wetbikes`, `_wasm_dev_veh_info`, `_wasm_dev_enter_why`
   (why F takes or refuses a vehicle), `_wasm_dev_spots` (parking spots by kind), `_wasm_dev_bails`.
+- **Performance in real play** (`tools/shots/prof.mjs --play "x,z;x,z" --at 5,100`): walks at busy spots at those
+  seconds after loading and prints frame times and the hottest functions. Needs names: `WEB_OUT=$PWD/tmp/prof
+  EMXX_EXTRA=--profiling-funcs ./build.sh wasm`, serve `tmp/prof`, pass its `--url`. 2026-12-30 finding: crowds
+  cost ~1.5 ms a frame; the stutter was the far city building in the background for ~100 s after loading
+  (10.5 ms a frame). Point queries now look in 16 m cells (`GtamsCells`, same answers: `query_audit`) and a
+  tile draws only its own part of a canal (`offTile`): 0.8 ms, 60 fps from the first second. A new per-tile
+  pass must test the tile first and must not scan `GTAMS_UNITS` per point.
+- **What people say** is `src/gtams/voices.inc` (about 85% English, ASCII only).
 - **Every release** clears `tmp/screenshots/` and scratch files in `tmp/`; open reports stay in
   `tmp/reports/`. GitHub issues are checked about every 20 minutes, fixed, and closed with the build id and
   an invitation to reopen with a new `*` report.
