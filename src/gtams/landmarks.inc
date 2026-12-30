@@ -117,7 +117,7 @@ void lmSkirt(MB &m, float xa, float xb, float y0, float y1, float d) { m.quad({x
 // ---- Paleis op de Dam ----
 void lmPalace(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
   const GtamsLmBox o = gtamsLmBoxOf(b);
-  const float H = 27.f, HT = 31.5f, D = 5.5f;  // eaves, top of the lead roof, how far in the roof rises
+  const float H = 27.f, HT = 29.6f, D = 4.5f;  // eaves, top of the low lead roof, how far in the roof rises: from the Dam it hides behind the cornice
   GtamsFacadeStyle st;
   st.kind = GFK_CANAL;
   st.wallMat = M_STONE;
@@ -125,7 +125,7 @@ void lmPalace(const GtamsMass &b, float x0, float x1, float z0, float z1, bool f
   st.stone = 0xc9b58f;  // the dressing a shade lighter
   st.frame = 0xe9e4d6;
   st.smallPanes = true;
-  const unsigned lead = 0x565c63;
+  const unsigned lead = 0x7b8287;  // weathered lead, light grey (it read as a black slab)
   lmBays(b, 3.55f, x0, x1, z0, z1, [&](MB &m, float xa, float xb, float L, vec2 nrm, int k, int nb) {
     const float w = xb - xa, cx = (xa + xb) * .5f;
     const bool front = fabsf(dot(nrm, o.v)) > .8f && L > 20;  // the Dam front and the back
@@ -177,7 +177,7 @@ void lmPalace(const GtamsMass &b, float x0, float x1, float z0, float z1, bool f
     gfCornice(m, xa, xb, H, .95f, st, fine, fine);
     // the lead roof rising from the cornice
     m.st = S(lead, M_ROOF, .55f, 0, .2f);
-    if (L > 6) lmSkirt(m, xa, xb, H, HT, D);
+    if (L > 14) lmSkirt(m, xa, xb, H, HT, D);  // the long walls only: skirts on the short jogs stuck out as dark wedges
   });
   // flat roof under the skirts, the lead top, and the pediments and cupola on the centre
   {
