@@ -166,6 +166,18 @@
   // the whole canal and all its quay walls; now each draws the triangles and edges that reach into it.
   float tileX0 = -1e9f, tileX1 = 1e9f, tileZ0 = -1e9f, tileZ1 = 1e9f;
   bool offTile(float ax0, float ax1, float az0, float az1) const { return ax1 < tileX0 - 1 || ax0 > tileX1 + 1 || az1 < tileZ0 - 1 || az0 > tileZ1 + 1; }
+  // The bank of a pond in a big park (the Vondelpark) has no quay railing. Point just outside the water.
+  static bool gtamsParkBank(vec2 o) {
+    static const std::vector<int> big = [] {
+      std::vector<int> v;
+      for (int i = 0; i < GREENS_N; i++)
+        if (GREENS[i].stage == 0 && std::fabs(gtamsArea(GREENS[i].p, GREENS[i].n)) > 20000.f) v.push_back(i);
+      return v;
+    }();
+    for (int i : big)
+      if (gtamsPointIn(o.x, o.y, GREENS[i].p, GREENS[i].n)) return true;
+    return false;
+  }
   void gtamsQuayRing(const vec2 *p, int n, bool solidOn) {
     MB wall = mb();
     wall.st = S(0x6d4336, M_BRICK, .88f);
@@ -218,7 +230,7 @@
         bool open_ = false;
         if (k < cuts) {
           const vec2 c = a + t * (L * (k + .5f) / cuts), o = c + outv * .4f, q = c - outv * .4f;
-          open_ = !gtamsOnBridge(c.x, c.y) && !(gtamsInWaterPoly(o.x, o.y) && gtamsInWaterPoly(q.x, q.y));
+          open_ = !gtamsOnBridge(c.x, c.y) && !gtamsParkBank(o) && !(gtamsInWaterPoly(o.x, o.y) && gtamsInWaterPoly(q.x, q.y));
         }
         if (open_ && from < 0) from = s0;
         if (open_ || from < 0) continue;

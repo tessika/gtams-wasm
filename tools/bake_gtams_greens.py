@@ -130,6 +130,91 @@ def load_mass_rings():
     return rings
 
 
+def ponds_out(greens):
+    """A lawn is one flat cap: drawn over a pond it hid the water (every pond of the Vondelpark). The water of
+    the map is cut out of any green it reaches into."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    from shapely.strtree import STRtree
+    from gtams_waters import _simple, baked_waters
+    W = baked_waters()
+    T, out = STRtree(W), []
+    for g in greens:
+        P = Polygon(g["pts"]).buffer(0)
+        wet = [W[i] for i in map(int, T.query(P))]
+        wet = unary_union([w for w in wet if w.intersects(P)]) if wet else Polygon()
+        if g["kind"] in (2, 3) or P.intersection(wet).area < 12:
+            out.append(g)
+            continue
+        for q in _simple(P.difference(wet).buffer(-.05).buffer(.05).simplify(.05)):
+            pts = [(float(a), float(b)) for a, b in list(q.exterior.coords)[:-1]]
+            if q.area < 6 or len(pts) < 3:
+                continue
+            if A01.area(pts) < 0:
+                pts.reverse()
+            tris = A01.earclip(pts)
+            if tris:
+                c = q.representative_point()
+                out.append({**g, "pts": pts, "tris": tris, "cx": c.x, "cz": c.y, "area": q.area})
+    return out
+
+
+FENCED = {"Vondelpark"}  # parks inside an iron fence, open only where a street or path goes in
+
+
+def park_fences(ext):
+    """The fence of each FENCED park: its outline, less every way through it (plus elbow room), water, houses and
+    land that is not built yet. Piers stand where a way wide enough for a carriage passes. Returns
+    ([segments a, b], [pier points])."""
+    from shapely.geometry import LineString, Point, Polygon, box
+    from shapely.ops import linemerge, unary_union
+    from shapely.strtree import STRtree
+    from gtams_waters import baked_waters
+    ways, houses = [], []
+    for fn in sorted(os.listdir(os.path.join(ROOT, "src", "gtams"))):
+        if not re.fullmatch(r"(c\d\d|base)_data\.inc", fn):
+            continue
+        src = open(os.path.join(ROOT, "src", "gtams", fn), encoding="utf-8").read()
+        P = {m.group(1): [(float(a), float(b)) for a, b in re.findall(r"\{(-?[\d.]+)f?,\s*(-?[\d.]+)f?\}", m.group(2))]
+             for m in re.finditer(r"static const vec2 (\w*WAY_\d+)\[\] = \{(.*?)\};", src, re.S)}
+        for m in re.finditer(r"\{(\w*WAY_\d+), \w+, ([\d.]+)f, (-?[\d.]+)f, (\d+), ", src):
+            if len(P.get(m.group(1), [])) > 1 and abs(float(m.group(3))) < .01:
+                ways.append((LineString(P[m.group(1)]), float(m.group(2))))
+    houses = [Polygon(r[2]).buffer(.8) for r in load_mass_rings() if r[0][:1] == "c"]
+    live = unary_union([box(b[0], b[2], b[1], b[3]) for b in BUILT])
+    WT, HT, waters = STRtree([w[0] for w in ways]), STRtree(houses), baked_waters()
+    segs, piers = [], []
+    for e in relations_as_ways(ext):
+        if (e.get("tags") or {}).get("name") not in FENCED:
+            continue
+        ring_ = Polygon(ring(e)).buffer(-.6).exterior
+        near = [ways[i] for i in map(int, WT.query(ring_.buffer(8)))]
+        # a way that goes through the line opens it; one that only runs alongside moves nothing
+        cross = [(w, r, ring_.intersection(w)) for w, r in near if ring_.intersects(w)]
+        openings = []
+        for w, r, hit in cross:
+            for h in getattr(hit, "geoms", [hit]):
+                c = h.representative_point()
+                openings.append((c, r, c.buffer(r / 2 + 1.0)))
+        cut = [o[2] for o in openings] + [w.buffer(.4) for w in waters if w.intersects(ring_)]
+        cut += [w.buffer(r / 2 + .1, cap_style=2) for w, r in near]  # a path brushing along it
+        cut += [houses[i] for i in map(int, HT.query(ring_))]
+        left = ring_.intersection(live).difference(unary_union(cut))
+        left = linemerge(left) if left.geom_type != "LineString" else left
+        for l in getattr(left, "geoms", [left]):
+            l = l.simplify(.15)
+            if l.length < 2:
+                continue
+            q = list(l.coords)
+            segs += [(a, b) for a, b in zip(q, q[1:]) if math.dist(a, b) > .3]
+            for end in (q[0], q[-1]):
+                if any(r >= 3 and Point(end).distance(c) < r / 2 + 2.2 for c, r, _ in openings) and all(math.dist(end, o) > 1.2 for o in piers):
+                    piers.append(end)
+        total = sum(math.dist(*x) for x in segs)
+        print(f"  fence {e['tags']['name']}: {total:.0f} m of {ring_.intersection(live).length:.0f} m, {len(openings)} ways through, {len(piers)} piers")
+    return segs, piers
+
+
 def main():
     greens = json.load(open(GREENS))
     known = {e["id"] for e in greens["elements"]}
@@ -225,6 +310,8 @@ def main():
         surface = 2 if surf == "asphalt" else 3 if surf in ("paving_stones", "artificial_turf") else 4
         consider(e, "pitch", surface, (t.get("sport") or "pitch") + (" " + surf if surf else ""))
 
+    out = ponds_out(out)
+    fences, gates = park_fences(ext)
     out.sort(key=lambda g: (g["cz"], g["cx"]))
 
     ux0 = min(bbox(g["pts"])[0] for g in out)
@@ -270,6 +357,9 @@ def main():
             )
         f.write("};\n")
         f.write(f"static const int GREENS_N = {len(out)};\n\n")
+        f.write("// The iron fence of the parks that have one: a, b per stretch; then the stone piers of its gates.\n")
+        for nm, q in (("GREENS_FENCE", [p for sg in fences for p in sg]), ("GREENS_PIER", gates)):
+            f.write(f"static const vec2 {nm}[] = {{\n" + "".join(f"    {{{x:.2f}f, {z:.2f}f}},\n" for x, z in q or [(0, 0)]) + f"}};\nstatic const int {nm}_N = {len(q)};\n")
         if marks:
             f.write("static const vec2 GREENS_MARK[] = {\n")
             for _, _, xa, za, xb, zb in marks:

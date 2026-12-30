@@ -752,6 +752,8 @@ def main() -> None:
         xs.extend(m["cx"] for m in masses)
         zs.extend(m["cz"] for m in masses)
     print(f"wrote {OUT}")
+    from gtams_heights import fix as fix_heights
+    fix_heights(["c25"])
     print(f"ways {len(ways)} bridges {len(bridges)} waters {len(waters)} masses {len(masses)}")
     print(f"frontage rule skipped {n_frontage_skip} interior footprints")
     print(f"seam continuations: {len(set(seam_continuations))} prior ways re-emitted clipped")

@@ -353,6 +353,14 @@ Museumplein included). Map bounds now x[-1640,320] z[-800,1680]. Open: 8 new dea
 the Max Euweplein brands (Hard Rock, Holland Casino, Wagamama, Apple) find no wall, C-30/C-31
 each have one way centre sample inside a mass, and the C-31 car streets are partly an island.
 
+**West, first half (2026-12-30):** C-14 and C-16 to C-28 (slots 19 to 32) from the Raadhuisstraat to the Kostverlorenvaart, plus the
+Haarlemmerstraat (C-28, was not on the route). All pass `check_map_pr.py` with 0 failures; GPS routes failed 0; dead ends 76.
+Next: the rest of `docs/briefs/ROUTE.md` (C-29 Westerpark, C-34 to C-39), where the A10 ring needs raised roads; landmarks to
+model: Westerkerk with its tower, Anne Frank Huis, Noorderkerk, the windmills De Otter and De Bloem, Station Sloterdijk.
+
+**Vondelpark (user, 2026-12-30, done):** iron fence with real openings, ponds with water and grass banks, big trees among the small
+ones, low pavilions instead of five-storey blocks (OSM had no height for them).
+
 **C-33 Vondelpark (2026-12-30):** x[-2440,-1640] z[1200,1680], slot 18: the park with its pond,
 path network and playgrounds, the Overtoom, Vondelstraat, the Helmersstraten. Map west edge now
 -2440; west of -1640 only C-33 is built (greens there are kept only where they reach a built

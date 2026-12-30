@@ -7,7 +7,109 @@
 // A big park is dressed per tile, not along its rim only: trees over the lawns, benches facing
 // the paths and a kiosk now and then where paths meet. Every pick is keyed to its world cell, so
 // neighbouring tiles agree and rebuilds never jitter. Paths and ways stay clear.
-void gtamsParkScatter(const GtamsMass &g, float x0, float x1, float z0, float z1) {
+// A full-grown park tree (the big trees of the park in New York, on flat ground): spreading, or an elm.
+void gtamsBigTree(vec2 at, float h, unsigned leaf, int seed, bool elm, bool fine) {
+  Rng r(seed);
+  MB m = mb();
+  const float R0 = h * (elm ? .34f : .30f), rt = h * .027f;
+  const vec3 b{at.x, .03f, at.y}, c = b + vec3{0, h * (elm ? .72f : .64f), 0}, e{R0, h * (elm ? .25f : .33f), R0};
+  m.st = S(0x51443a, M_WOOD, .95f, 0, 1);
+  if (!fine) {
+    m.cyl(b, b + vec3{0, h * .5f, 0}, h * .03f, h * .02f, 3, false);
+    m.crown(c, e, rgb(leaf), (float)seed);
+    return;
+  }
+  const vec3 lean{r.r(-.05f, .05f) * h, 0, r.r(-.05f, .05f) * h}, t1 = b + vec3{0, h * .38f, 0} + lean;
+  m.cyl(b - vec3{0, .3f, 0}, b + vec3{0, .5f, 0} + lean * .05f, rt * 1.7f, rt * 1.05f, 8, false);
+  m.cyl(b + vec3{0, .5f, 0} + lean * .05f, t1, rt * 1.05f, rt * .8f, 8, false);
+  const int limbs = elm ? 6 : 5;
+  for (int i = 0; i < limbs; i++) {
+    const float a = TAU * i / limbs + r.r(-.4f, .4f), q = r.r(.45f, .75f);
+    const vec3 t2 = lerp(t1, c, r.r(.2f, .5f)) + vec3{cosf(a) * R0 * q * .6f, 0, sinf(a) * R0 * q * .6f},
+               t3 = c + vec3{cosf(a) * R0 * q, e.y * r.r(.0f, .5f), sinf(a) * R0 * q};
+    m.cyl(t1 - vec3{0, h * .04f * (i & 1), 0}, t2, rt * .5f, rt * .32f, 5, false);
+    m.cyl(t2, t3, rt * .32f, rt * .1f, 4, false);
+  }
+  const vec3 lc = rgb(leaf);
+  for (int i = 0; i < 126; i++) {
+    const bool in = i >= 92;  // an inner, coarser layer closes the crown
+    const vec3 d = r.dir(), cc = in ? c + vec3{0, e.y * .1f, 0} : c, hh = in ? e * .7f : e;
+    const vec3 t = cc + d * hh * r.r(.72f, 1), nn = norm(d + r.dir() * .7f), u = norm(cross(nn, r.dir())), w = cross(nn, u), ln = norm(d * 1.3f + nn * .4f);
+    const float sz = h * (in ? .075f : .066f) * r.r(.75f, 1.25f), q = r.r(.70f, 1.14f) * (.86f + .16f * d.y);
+    m.st = S(vec3{lc.x * q, lc.y * q * r.r(.9f, 1.1f), lc.z * q}, M_LEAF, .8f);
+    const vec2 o{(float)r.i(9), (float)r.i(9)};
+    uint32_t a = 0;
+    for (int k = 0; k < 5; k++) {
+      const float x = cosf(TAU * k / 5) * 1.2f, y = sinf(TAU * k / 5) * 1.2f;
+      const uint32_t v = m.vert(t + u * (sz * x) + w * (sz * y), ln, {o.x + .5f + x * .41f, o.y + .5f + y * .41f});
+      if (!k) a = v;
+    }
+    for (uint32_t k = 1; k < 4; k++) m.tri(a, a + k, a + k + 1);
+  }
+  solid(SOL_CYL, b, {rt * 1.15f, 0, rt * 1.15f}, 0, -.5f, h * .5f, h * .5f, SF_WOOD);
+}
+// The Vondelpark's fence (GREENS_FENCE, baked with an opening at every way in): spear-headed iron bars on a
+// bluestone base, and at the carriage gates stone piers with a ball on top.
+void gtamsParkFence(float x0, float x1, float z0, float z1, bool fine) {
+  const float H = 1.75f, B = .28f;
+  for (int i = 0; i + 1 < GREENS_FENCE_N; i += 2) {
+    const vec2 a0 = GREENS_FENCE[i], b0 = GREENS_FENCE[i + 1], d = b0 - a0;
+    if (std::max(a0.x, b0.x) < x0 || std::min(a0.x, b0.x) > x1 || std::max(a0.y, b0.y) < z0 || std::min(a0.y, b0.y) > z1) continue;
+    const float L0 = len(d);
+    const int parts = std::max(1, (int)ceilf(L0 / 6));
+    const vec2 t = d * (1.f / L0);
+    for (int k = 0; k < parts; k++) {  // each stretch of up to 6 m belongs to the tile its middle is in
+      const vec2 a = a0 + d * ((float)k / parts), b = a0 + d * ((k + 1.f) / parts), c = (a + b) * .5f;
+      if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
+      const float L = L0 / parts, yaw = atan2f(t.y, t.x);
+      MB m = mb();
+      m.X = mAt({c.x, 0, c.y}, 0);
+      const vec3 u{t.x, 0, t.y}, s{-t.y, 0, t.x}, up{0, 1, 0}, A = u * (-L * .5f);
+      m.st = S(0x6d7072, M_STONE, .85f, 0, .5f);
+      for (float side : {-1.f, 1.f}) {
+        const vec3 p = A + s * (side * .13f), q = p + u * L;
+        side < 0 ? m.quad(p, q, q + up * B, p + up * B) : m.quad(q, p, p + up * B, q + up * B);
+      }
+      m.quad(A - s * .13f + up * B, A + u * L - s * .13f + up * B, A + u * L + s * .13f + up * B, A + s * .13f + up * B);
+      m.quad(A + s * .13f + up * B, A + u * L + s * .13f + up * B, A + u * L - s * .13f + up * B, A - s * .13f + up * B);
+      if (!fine) {
+        m.st = S(0x1b2420, M_FENCE);
+        m.quadUV(A + up * B, A + u * L + up * B, A + u * L + up * H, A + up * H, {0, 0, L, H - B});
+        continue;
+      }
+      m.st = S(0x1b2420, M_METAL, .45f);
+      for (float y : {B + .10f, H - .22f}) {
+        const vec3 p = A + up * y;
+        m.quad(p, p + u * L, p + u * L + up * .05f, p + up * .05f);
+        m.quad(p + u * L, p, p + up * .05f, p + u * L + up * .05f);
+      }
+      const int n = std::max(1, (int)(L / .17f));
+      for (int j = 0; j < n; j++) {
+        const vec3 p = A + u * (L * (j + .5f) / n) + up * B, e = u * .011f, g = s * .011f, h = up * (H - B);
+        m.quad(p - e, p + e, p + e * .2f + h, p - e * .2f + h);
+        m.quad(p + e, p - e, p - e * .2f + h, p + e * .2f + h);
+        m.quad(p - g, p + g, p + g * .2f + h, p - g * .2f + h);
+        m.quad(p + g, p - g, p - g * .2f + h, p + g * .2f + h);
+      }
+      m.box(A + up * (H * .53f), {.035f, H * .53f, .035f});
+      m.ball(A + up * (H * 1.08f), {.06f, .07f, .06f}, 6, 4);
+      solid(SOL_BOX, {c.x, 0, c.y}, {L * .5f, 0, .10f}, yaw, -.1f, H, H, SF_METAL, true);
+    }
+  }
+  for (int i = 0; i < GREENS_PIER_N; i++) {
+    const vec2 c = GREENS_PIER[i];
+    if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
+    MB m = mb();
+    m.X = mAt({c.x, 0, c.y}, 0);
+    m.st = S(0xb9b0a0, M_STONE, .8f, 0, .7f);
+    m.box({0, .25f, 0}, {.42f, .25f, .42f});
+    m.box({0, 1.35f, 0}, {.32f, 1.1f, .32f});
+    m.box({0, 2.52f, 0}, {.42f, .08f, .42f});
+    m.ball({0, 2.88f, 0}, {.27f, .28f, .27f}, 10, 7);
+    if (fine) solid(SOL_BOX, {c.x, 0, c.y}, {.4f, 0, .4f}, 0, -.1f, 2.6f, 2.6f, SF_BRICK);
+  }
+}
+void gtamsParkScatter(const GtamsMass &g, float x0, float x1, float z0, float z1, bool fine) {
   struct Seg {
     vec2 a, b;
     float r;
@@ -50,9 +152,17 @@ void gtamsParkScatter(const GtamsMass &g, float x0, float x1, float z0, float z1
       const uint32_t h = hash(ci, cj, 1);
       if (h % 100 >= 62) continue;
       const vec2 q{(ci + .15f + .7f * ((h >> 7) & 63) / 63.f) * C, (cj + .15f + .7f * ((h >> 1) & 63) / 63.f) * C};
+      const bool big = (h >> 9) % 5 < 2;  // two in five are full-grown, among the small ones
+      if (!big && !fine) continue;
       if (q.x < x0 || q.x >= x1 || q.y < z0 || q.y >= z1 || !clear(q) || pathGap(q, nullptr) < 2.5f) continue;
+      if (big) {
+        static const unsigned LEAF[4] = {0x4f6a2a, 0x5d7430, 0x44602c, 0x6f7a30};
+        gtamsBigTree(q, 10.5f + (h & 31) * .2f, LEAF[(h >> 3) & 3], (int)h * 7 + ci, (h >> 2) & 1, fine);
+        continue;
+      }
       prop(PR_TREE_A + (int)(h % 3), {q.x, .04f, q.y}, (float)(h % 6));
     }
+  if (!fine) return;
   // benches and bins along the paths, one chance per 16 m cell, set 1 m off the path edge facing it
   const float B = 16.f;
   for (int cj = (int)floorf(z0 / B); cj * B < z1; cj++)
@@ -121,7 +231,10 @@ void gtamsGreens(float x0, float x1, float z0, float z1, bool fine) {
       }
     } else
       gtamsCap(g.p, g.tri, g.tn, .035f + lift, top);
-    if (!fine) continue;
+    if (!fine) {
+      if (std::fabs(gtamsArea(g.p, g.n)) > 20000.f && kind == 0) gtamsParkScatter(g, x0, x1, z0, z1, false);
+      continue;
+    }
 
     // Court markings: painted pairs around the asphalt basketball court.
     if (kind == 2 && GREENS_MARK_N >= 2) {
@@ -135,7 +248,7 @@ void gtamsGreens(float x0, float x1, float z0, float z1, bool fine) {
 
     const float area = std::fabs(gtamsArea(g.p, g.n));
     if (area < 25.f) continue;  // tiny strips stay plain grass
-    if (area > 20000.f && kind == 0) gtamsParkScatter(g, x0, x1, z0, z1);
+    if (area > 20000.f && kind == 0) gtamsParkScatter(g, x0, x1, z0, z1, true);
     vec2 cen{g.cx, g.cz};
     int trees = 0, seats = 0, pots = 0;
     const int treeWant = kind == 1 ? 4 : (int)std::min(8.f, area / 130.f);
@@ -286,8 +399,10 @@ void gtamsGreens(float x0, float x1, float z0, float z1, bool fine) {
 void gtamsGreensNear(float x0, float x1, float z0, float z1) {
   if (x1 < GREENS_X0 || x0 > GREENS_X1 || z1 < GREENS_Z0 || z0 > GREENS_Z1) return;
   gtamsGreens(x0, x1, z0, z1, true);
+  gtamsParkFence(x0, x1, z0, z1, true);
 }
 void gtamsGreensFar(float x0, float x1, float z0, float z1) {
   if (x1 < GREENS_X0 || x0 > GREENS_X1 || z1 < GREENS_Z0 || z0 > GREENS_Z1) return;
   gtamsGreens(x0, x1, z0, z1, false);
+  gtamsParkFence(x0, x1, z0, z1, false);
 }

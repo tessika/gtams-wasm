@@ -167,10 +167,24 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 16 | C-13 | [-320, 320] × [360, 720] | Rembrandtplein north, Amstel west bank, Munt east |
 | 17 | C-32 | [-760, 320] × [720, 1200] | Rembrandtplein, Reguliersgracht, the Amstel, Magere Brug |
 | 18 | C-33 | [-2440, -1640] × [1200, 1680] | Vondelpark (pond, paths, playgrounds), Overtoom, Vondelstraat, Helmersstraten |
+| 19 | C-16 | [-1040, -880] × [-800, -400] | Brouwersgracht, canal ring north, Noorderkerk |
+| 20 | C-14 | [-1040, -880] × [-400, 180] | Raadhuisstraat, Huis Bartolotti |
+| 21 | C-17 | [-1200, -1040] × [-400, 180] | Westerkerk, Anne Frank Huis, Prinsengracht |
+| 22 | C-19 | [-1200, -1040] × [-800, -400] | Noordermarkt, Prinsengracht north |
+| 23 | C-18 | [-1520, -1040] × [180, 720] | Nine Streets west, Leidsegracht |
+| 24 | C-21 | [-1520, -1200] × [-400, 180] | Jordaan, Rozengracht |
+| 25 | C-20 | [-1520, -1200] × [-800, -400] | Jordaan north |
+| 26 | C-22 | [-1520, -1040] × [-1280, -800] | Haarlemmerdijk |
+| 27 | C-28 | [-1040, -380] × [-1280, -800] | Haarlemmerstraat, Westelijke Eilanden |
+| 28 | C-23 | [-2320, -1520] × [-1280, -800] | Staatsliedenbuurt |
+| 29 | C-24 | [-2320, -1520] × [-800, -320] | Frederik Hendrikbuurt |
+| 30 | C-25 | [-2320, -1520] × [-320, 160] | Bilderdijkpark, Hugo de Grootplein |
+| 31 | C-26 | [-2160, -1520] × [160, 720] | Da Costabuurt, Kinkerstraat |
+| 32 | C-27 | [-2120, -1320] × [720, 1200] | Helmersbuurt, Overtoom |
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-34+. The next free slot is 19; the box index holds 32.
-Live bounds (2026-12-30): `MAP_X0 = -2440, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 1680` (C-33 moved the
+south-west series continues at C-34+. The next free slot is 33; the box index holds 64.
+Live bounds (2026-12-30): `MAP_X0 = -2440, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680` (C-33 moved the
 west edge from -1640). West of x = -1640 only C-33's strip is built so far: the greens baker keeps a
 green wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on
 empty land, and the map fog covers the unbuilt cells. The next strips fill that column northward
@@ -403,6 +417,17 @@ passages + frontage; `c01`, `c02` use passages only; `base` uses none of them (i
 untouchable reference). Only `c03` calls `merge_parallel_decks`; C10 has 10 candidate lane groups
 still to review against photos before enabling it there (see `DEV.md` §1.7, roadmap item 1). A new
 baker uses all of them (`c13`, `c15`, `c30`, `c31`, `c32` are the current template).
+
+### 6.3b What the newest bakers do for you (template: `bake_gtams_c28.py`, copied by `new_strip.py`)
+
+- **Water** `gtams_waters.box_waters`: every OSM water area cut to the strip's box, minus the water already baked. No holes
+  and no doubles in any order. Older bakers still use the centroid rule: do not bake them again without checking their water.
+- **Buildings** `dry_masses` (houseboats out), `flat_masses` (a building inside one as tall is dropped, a tower stays),
+  `gtams_heights.fix` (no height in OSM: sheds, toilets, kiosks and park pavilions get 3 to 5 m, not a canal house).
+- **Bridges**: only `highway` ways become decks. Railway viaducts are not modelled.
+- **Bake again**: `python3 tools/rebake.py C14 C17 ...` bakes in that order and checks them side by side.
+- **Parks** `bake_gtams_greens.py` (after every strip): ponds are cut out of the lawn; a park named in `FENCED` gets its iron fence, open at
+  every street and path, with stone piers at the carriage gates. Big parks mix full-grown trees (`gtamsBigTree`) with the small ones.
 
 ### 6.4 Baker contract (checklist)
 
