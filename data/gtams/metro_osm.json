@@ -1,0 +1,429 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API via overpass-rust v.0.5.0",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-30T14:13:13Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 60868600,
+   "lat": 52.3678364,
+   "lon": 4.9021531,
+   "tags": {
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 60893869,
+   "lat": 52.3662234,
+   "lon": 4.9049175,
+   "tags": {
+    "level": "-1",
+    "name": "Ingang Nieuwe Herengracht",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 154721379,
+   "lat": 52.3705305,
+   "lon": 4.900338,
+   "tags": {
+    "name": "Nieuwmarkt",
+    "railway": "subway_entrance",
+    "toilets:wheelchair": "no",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 392227126,
+   "lat": 52.3704463,
+   "lon": 4.9007556,
+   "tags": {
+    "name": "Closed entrance Nieuwmarkt",
+    "note": "Former entrance Nieuwmarkt metro station now toyshop",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 442349251,
+   "lat": 52.3722981,
+   "lon": 4.9018885,
+   "tags": {
+    "check_date:wheelchair": "2026-10-27",
+    "name": "Nieuwmarkt",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 593739523,
+   "lat": 52.3767811,
+   "lon": 4.9014462,
+   "tags": {
+    "panoramax": "edfb929d-1c2e-4ac3-b6f6-23547fc18f16",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 593739526,
+   "lat": 52.3770787,
+   "lon": 4.901646,
+   "tags": {
+    "level": "-1",
+    "name": "Ingang Open Havenfront",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 593739535,
+   "lat": 52.3769403,
+   "lon": 4.9023349,
+   "tags": {
+    "name": "Ingang Oosterdokskade",
+    "panoramax": "8ac27278-b327-42e2-98fd-6ccee817e354",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3175419232,
+   "lat": 52.3778332,
+   "lon": 4.8992702,
+   "tags": {
+    "name": "Damrak/Prins Hendrikkade",
+    "railway": "subway_entrance",
+    "website:map": "https://assets.ctfassets.net/d6yaib7us1l3/6EhzfSoXpY4uvs1QjPVR4q/7a5d14ef85dac4a317d65b486b35d1fd/cs-stationsplein2023.pdf",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3175421569,
+   "lat": 52.3780857,
+   "lon": 4.9006779,
+   "tags": {
+    "panoramax": "43f6ea22-dced-41bb-9e86-9846f34105bd",
+    "railway": "subway_entrance",
+    "website:map": "https://assets.ctfassets.net/d6yaib7us1l3/6EhzfSoXpY4uvs1QjPVR4q/7a5d14ef85dac4a317d65b486b35d1fd/cs-stationsplein2023.pdf",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 3175727648,
+   "lat": 52.37854,
+   "lon": 4.8994201,
+   "tags": {
+    "level": "0;-1",
+    "railway": "subway_entrance",
+    "website:map": "https://assets.ctfassets.net/d6yaib7us1l3/6EhzfSoXpY4uvs1QjPVR4q/7a5d14ef85dac4a317d65b486b35d1fd/cs-stationsplein2023.pdf",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4073697565,
+   "lat": 52.3721187,
+   "lon": 4.9008212,
+   "tags": {
+    "name": "Nieuwmarkt",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4073743506,
+   "lat": 52.3713176,
+   "lon": 4.9008788,
+   "tags": {
+    "departures_board": "realtime",
+    "name": "Nieuwmarkt",
+    "name:de": "Neumarkt",
+    "network": "Amsterdamse metro",
+    "operator": "GVB",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1980-10-11",
+    "station": "subway",
+    "subway": "yes",
+    "website": "https://gvb.nl/reisinformatie/halte/NL:S:30009502",
+    "wikidata": "Q1913095",
+    "wikimedia_commons": "Category:Metrostation Nieuwmarkt",
+    "wikipedia": "nl:Nieuwmarkt (metrostation)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4475916048,
+   "lat": 52.3672415,
+   "lon": 4.9017898,
+   "tags": {
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 4475916049,
+   "lat": 52.3673671,
+   "lon": 4.9019277,
+   "tags": {
+    "layer": "-1",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5424713348,
+   "lat": 52.3774316,
+   "lon": 4.9009578,
+   "tags": {
+    "name": "Centraal Station",
+    "name:de": "Hauptbahnhof",
+    "network": "Amsterdamse metro",
+    "operator": "GVB",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1980-10-11",
+    "station": "subway",
+    "subway": "yes",
+    "toilets:wheelchair": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q9719923",
+    "wikimedia_commons": "Category:Metrostation Centraal Station (Amsterdam)",
+    "wikipedia": "nl:Metrostation Amsterdam Centraal"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5737467958,
+   "lat": 52.3608169,
+   "lon": 4.8911646,
+   "tags": {
+    "name": "Vijzelgracht",
+    "network": "Amsterdamse metro",
+    "operator": "GVB",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2018-07-21",
+    "station": "subway",
+    "subway": "yes",
+    "website": "https://www.gvb.nl/reisinformatie/halte/NL:Q:30009579",
+    "wheelchair": "yes",
+    "wikidata": "Q2722265",
+    "wikimedia_commons": "Category:Metrostation Vijzelgracht",
+    "wikipedia": "nl:Vijzelgracht (metrostation)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5779325562,
+   "lat": 52.3598804,
+   "lon": 4.8907363,
+   "tags": {
+    "name": "Lijnbaansgracht",
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5779325563,
+   "lat": 52.3618257,
+   "lon": 4.8914355,
+   "tags": {
+    "name": "Prinsengracht",
+    "railway": "subway_entrance",
+    "wheelchair": "no"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5779398053,
+   "lat": 52.3695771,
+   "lon": 4.8924716,
+   "tags": {
+    "level": "-1",
+    "name": "Rokin",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5779398054,
+   "lat": 52.3718117,
+   "lon": 4.8930505,
+   "tags": {
+    "name": "Rokin",
+    "panoramax": "18b22eee-f82c-4fd4-90da-d9529cc64857",
+    "railway": "subway_entrance",
+    "wheelchair": "yes",
+    "wikidata": "Q1865371",
+    "wikimedia_commons": "Category:Metrostation Rokin",
+    "wikipedia": "nl:Rokin (metrostation)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5792760551,
+   "lat": 52.3597631,
+   "lon": 4.8911314,
+   "tags": {
+    "bicycle": "yes",
+    "check_date:wheelchair": "2026-12-20",
+    "highway": "elevator",
+    "level": "-1,0",
+    "name": "Lift",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 5792762161,
+   "lat": 52.3595834,
+   "lon": 4.8916883,
+   "tags": {
+    "name": "Weteringcircuit",
+    "railway": "subway_entrance",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6302255558,
+   "lat": 52.3703521,
+   "lon": 4.9002362,
+   "tags": {
+    "bicycle": "yes",
+    "highway": "elevator",
+    "name": "Nieuwmarkt",
+    "note": "GVB Metro station Nieuwmarkt",
+    "railway": "subway_entrance",
+    "source": "survey",
+    "wheelchair": "yes"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7106869918,
+   "lat": 52.371353,
+   "lon": 4.9010846,
+   "tags": {
+    "name": "Nieuwmarkt",
+    "name:de": "Neumarkt",
+    "name:nl": "Nieuwmarkt",
+    "network": "Amsterdam Metro",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "zone": "5700"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7106870068,
+   "lat": 52.3666262,
+   "lon": 4.9036061,
+   "tags": {
+    "name": "Waterlooplein",
+    "network": "Amsterdam Metro",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "zone": "5700"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7106870071,
+   "lat": 52.3666905,
+   "lon": 4.9037527,
+   "tags": {
+    "name": "Waterlooplein",
+    "network": "Amsterdam Metro",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "zone": "5700"
+   }
+  },
+  {
+   "type": "node",
+   "id": 7106870124,
+   "lat": 52.3714238,
+   "lon": 4.9009379,
+   "tags": {
+    "name": "Nieuwmarkt",
+    "name:de": "Neumarkt",
+    "name:nl": "Nieuwmarkt",
+    "network": "Amsterdam Metro",
+    "public_transport": "stop_position",
+    "railway": "stop",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "zone": "5700"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9167352325,
+   "lat": 52.3791977,
+   "lon": 4.9009058,
+   "tags": {
+    "alt_name": "Amsterdam Centraal Station",
+    "layer": "-3",
+    "name": "Centraal Station",
+    "operator": "Gemeentelijk Vervoerbedrijf",
+    "public_transport": "station",
+    "railway": "station",
+    "station": "subway",
+    "subway": "yes",
+    "wheelchair": "yes",
+    "wikidata": "Q9719923",
+    "wikimedia_commons": "Category:Metrostation Centraal Station (Amsterdam)",
+    "wikipedia": "nl:Metrostation Amsterdam Centraal"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14455330282,
+   "lat": 52.3783802,
+   "lon": 4.9001481,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14455330283,
+   "lat": 52.3783937,
+   "lon": 4.9001113,
+   "tags": {
+    "railway": "subway_entrance"
+   }
+  }
+ ]
+}

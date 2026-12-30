@@ -22,7 +22,7 @@ static void gtamsRoundelCube(MB &m, float cy, float s) {
   decal(m, {-e, cy - s, e}, {2 * s, 0, 0}, {0, 2 * s, 0}, tMLogo, .10f);
 }
 
-void gtamsMetroPavilion(vec2 c, float yaw, bool fine) {
+void gtamsMetroPavilion(vec2 c, float yaw, bool fine, vec4 board) {
   const float hx = 4.6f, hz = 3.2f, h = 3.1f;  // half extents along the steps and across, wall height
   mat4 X = mAt({c.x, 0, c.y}, yaw);
   MB m = mb();
@@ -44,10 +44,19 @@ void gtamsMetroPavilion(vec2 c, float yaw, bool fine) {
   pane(0, hx, -hz);
   pane(-hx, 0, hz);
   pane(0, hx, hz);
-  // End walls solid stone.
-  for (float s : {-1.f, 1.f}) {
-    m.st = S(0x8a8a84, M_STONE, .85f);
-    m.quad({s * hx, 0, -hz}, {s * hx, 0, hz}, {s * hx, h, hz}, {s * hx, h, -hz});
+  // Both ends are open: he can walk in under the roof. Inside, a dark stair well drawn on the floor
+  // between two stone parapets, with steps fading down into it.
+  m.st = S(0x8a8a84, M_STONE, .85f);
+  for (float q : {-1.f, 1.f}) m.bbox({-hx, 0, q * hz - .12f}, {hx, .28f, q * hz + .12f}, 4);
+  for (int k = 0; k < 9; k++) {
+    const float u = -2.4f + k * .55f, f = 1 - k / 10.f;
+    m.st = S(rgb(0x8a8a84) * (f * f), M_STONE, .85f);
+    m.quad({u, .02f, 1.5f}, {u + .5f, .02f, 1.5f}, {u + .5f, .02f, -1.5f}, {u, .02f, -1.5f});
+  }
+  m.st = steel;
+  for (float q : {-1.6f, 1.6f}) {  // handrails either side of the steps
+    m.cyl({-2.4f, .95f, q}, {2.5f, .95f, q}, .035f, .035f, 6);
+    for (float u : {-2.4f, 0.f, 2.5f}) m.cyl({u, 0, q}, {u, .95f, q}, .03f, .03f, 6);
   }
   // Roof slab with an overhang.
   m.st = S(0x2e3236, M_METAL, .5f);
@@ -67,12 +76,20 @@ void gtamsMetroPavilion(vec2 c, float yaw, bool fine) {
   // sign() would ignore the transform and lose it in raw coordinates.
   const float nw = 4.6f, nh = .86f;
   m.st = S(0x141414, M_METAL, .5f);
-  m.bbox({-hx - .12f, h - nh - .3f, -nw * .5f}, {-hx - .02f, h - .3f, nw * .5f});
-  decal(m, {-hx - .13f, h - nh - .22f, -nw * .5f}, {0, 0, nw}, {0, nh, 0}, tMetro, .10f);
+  for (float e : {-1.f, 1.f}) {  // over both openings
+    const float u = e * (hx + .07f);
+    m.st = S(0x141414, M_METAL, .5f);
+    m.bbox({u - .05f, h - nh - .08f, -nw * .5f}, {u + .05f, h - .04f, nw * .5f});
+    decal(m, {u + e * .06f, h - nh - .04f, e * -nw * -.5f}, {0, 0, -e * nw}, {0, nh, 0}, board, .10f);
+  }
 
   if (!fine) return;
-  // Collision around the whole pavilion.
-  solid(SOL_BOX, {c.x, 0, c.y}, {hx + .1f, 0, hz + .1f}, yaw, 0, CURB, CURB + h + .3f, SF_METAL, true);
+  // The glass sides and the roof only: one box round it all was an invisible wall across the openings.
+  for (float q : {-1.f, 1.f}) {
+    const vec3 w = xform(X, {0, 0, q * hz});
+    solid(SOL_BOX, {w.x, 0, w.z}, {hx + .1f, 0, .12f}, yaw, 0, CURB + h, CURB + h, SF_METAL, true);
+  }
+  solid(SOL_BOX, {c.x, 0, c.y}, {hx + .5f, 0, hz + .5f}, yaw, h, CURB + h + .3f, CURB + h + .3f, SF_METAL);
   // Warm light under the roof so the entrance reads at night.
   lights.push_back({xform(X, {0, h - .4f, 0}), rgb(0xffe8c0), 12.f, .8f});
 }
@@ -112,7 +129,7 @@ void gtamsMetro(float x0, float x1, float z0, float z1, bool fine) {
       vec2 d = h[1] - h[2];  // long side of the hole quad, along the steps
       if (len(d) > 1e-3f) yaw = atan2f(d.y, d.x);
     }
-    gtamsMetroPavilion(c, yaw, fine);
+    gtamsMetroPavilion(c, yaw, fine, tMetro);
     if (!fine) continue;
     // Local frame around the pavilion: u along the steps, v across them.
     auto at = [&](float u, float v) {
@@ -133,6 +150,15 @@ void gtamsMetro(float x0, float x1, float z0, float z1, bool fine) {
     vec2 t1 = at(6.6f, 3.4f);
     if (gtamsAside(&t1.x, &t1.y, .7f)) put(PR_TREE_A, t1.x, t1.y, 1.2f);
   }
+  // The other stations at their real entrances (OSM railway=subway_entrance, data/gtams/metro_osm.json), each
+  // the nearest spot where the building fits clear of walls, water and lanes. board: tMetroAt index.
+  // A new strip adds its stations here and their name board in gtams.cpp.
+  static const struct {
+    int board;
+    float x, z, yaw;
+  } at_[] = {{0, -64, -577, .785f}, {0, 88, -481, 0}, {1, -537, 352, 0}, {1, -497, 103, 1.571f}, {2, -607, 1214, 0}, {2, -590, 1464, 0}, {3, 94, 619, 2.094f}, {3, 123, 545, 0}};
+  for (auto &s : at_)
+    if (s.x >= x0 && s.x < x1 && s.z >= z0 && s.z < z1) gtamsMetroPavilion({s.x, s.z}, s.yaw, fine, tMetroAt[s.board]);
   for (int i = 0; i < GTAMS_BUSSTOPS_N; i++) {
     const GtamsBusStop &s = GTAMS_BUSSTOPS[i];
     if (s.x < x0 || s.x >= x1 || s.z < z0 || s.z >= z1) continue;

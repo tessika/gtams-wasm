@@ -7245,6 +7245,7 @@ struct Kit {
       tFresh, tMeter, tCD, tHydro;
 #if GTAMS
   inline static vec4 tMLogo;  // Amsterdam metro roundel
+  inline static vec4 tMetroAt[4];  // name boards of the stations past the Nieuwmarkt
 #endif
   static vec3 mix3(unsigned a, unsigned b, float t) { return lerp(rgb(a), rgb(b), t); }
   static unsigned hex(vec3 c) { return (unsigned)(sat(c.x) * 255) << 16 | (unsigned)(sat(c.y) * 255) << 8 | (unsigned)(sat(c.z) * 255); }
@@ -7927,6 +7928,25 @@ struct Kit {
         p.text(l[i], F_HELV, 40, 474 + i * 62.f, 56, 0xffffff);
       }
     });
+#if GTAMS
+    // The same board for the other stations, in GTAMS_METRO_NAME order (metro_kit.inc).
+    static const struct {
+      const char *name, *line[4];
+    } MB_[] = {{"Centraal Station", {"51", "52", "53", "54"}}, {"Rokin", {"52"}}, {"Vijzelgracht", {"52"}}, {"Waterlooplein", {"51", "53", "54"}}};
+    for (int k = 0; k < 4; k++)
+      tMetroAt[k] = A.add(640, 130, [k](Paint &p) {
+        p.all(0x141414);
+        p.fill(0xffffff, 0, 112, 640, 5);
+        p.text(MB_[k].name, F_HELV, 52, 24, 62, 0xffffff, 350, -1);
+        int n = 0;
+        while (n < 4 && MB_[k].line[n]) n++;
+        for (int i = 0; i < n; i++) {
+          const char *l = MB_[k].line[i];
+          p.disc(l[1] == '1' ? 0x00a1de : l[1] == '3' ? 0xd0121a : l[1] == '4' ? 0x1a7a3c : 0x2a5caa, 598 - (n - 1 - i) * 62.f, 56, 27);
+          p.text(l, F_HELV, 40, 598 - (n - 1 - i) * 62.f, 56, 0xffffff);
+        }
+      });
+#endif
 #if GTAMS
     // The Amsterdam metro roundel: white M on GVB blue over a red foot. Square
     // so it reads at a distance from the pavilion roof and from the street.
