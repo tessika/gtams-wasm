@@ -205,7 +205,10 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
   `--jpeg [Q]`. **Use `--width 200`–`320` for checks** (image tokens scale with pixels); aim a
   `cam:` view from ~7 m in front of a wall at its middle (eye y 3, target y 7). Several small shots
   can be tiled into one image before reading. `--showcase` turns on the facade showcase, `--game` keeps the HUD and
-  people, `--once` runs a private Chrome and kills it afterwards. Dev exports behind it (off unless
+  people, `--once` runs a private Chrome and kills it afterwards (and leaves the shared session alone).
+  `--eval JS` runs JS after each view settles, before its capture, with `view` = the view index; with
+  `--game` it can e.g. `Module._wasm_spawn_cop()` (a warp clears it, so spawn per view) and aim
+  `Module._wasm_dev_cam(...)` at the car using `Module._wasm_dev_pose(ptr)` (x, z, yaw floats). Dev exports behind it (off unless
   called): `_wasm_dev_shot(on)`, `_wasm_dev_cam(ex,ey,ez,tx,ty,tz,fov)` (fov <= 0 hands the camera
   back), `_wasm_dev_settle()` (builds the near ring now, returns the tiles still missing).
 - Never run `./build.sh macos` during development (native builds only for GitHub releases).
@@ -1243,12 +1246,10 @@ these off-map emitters, not streamed geometry.
 
 ### Dutch Politie car polish + storefront awnings (v=62)
 
-**REVERTED 2026-12-28 (v64):** the Dutch police car look was rejected in play ("its terrible")
-and reverted to the original scheme. All the livery code (oog stripe texture, copWord rear-door
-decal, blue-only lightbar, band skip) is still in `src/gtams.cpp` behind `#if 0` guards with
-"Dutch politie livery reverted 2026-12-28" comments — do not delete, and do not re-enable until
-the user asks. The awning reduction and the `wasm_spawn_cop` export from this round stay.
-Original notes below are kept for the eventual retry.
+**REVERTED 2026-12-28 (v64), then REPLACED 2026-12-30** by the "Politie livery, second attempt"
+section below. The v62 stripe/wordmark code was deleted; only the blue-only lightbar variant is
+still behind `#if 0` ("Dutch politie livery reverted 2026-12-28") and stays off. The awning
+reduction and the `wasm_spawn_cop` export from this round stay. Original notes kept for history.
 
 Police car follow-up to v61:
 - **Oog livery on the whole flank.** The diagonal blue/red Politie stripes now sweep across
@@ -1266,3 +1267,23 @@ Storefront realism:
 
 Build: `wasm_spawn_cop` added to `EXPORTED_FUNCTIONS` in `build.sh` so the dev probe is
 callable. Cache bumped v61 -> v62 (`web/sw.js`, `web/index.html`).
+
+### Politie livery, second attempt (2026-12-30)
+
+The police car (`VK_POLICE`, `CarBuild::police()`) is unchanged as a model; only its print changed,
+under `#if GTAMS` (NYC keeps the blue bands and NYPD door decal behind `#else`):
+- **Stripe field.** `CarSigns::copDoor` is one picture of the front flank painted in car metres
+  (`CarSigns::FLANK_*`: x -0.30..2.34, w 0.30..1.12 round the skin, 280 px/m): broad red `0xdc1f2a`
+  and blue `0x1c3f94` bands (0.40 m, 0.10 m white gaps left transparent) leaning forward 0.8 m per
+  metre of height; the rearmost (blue) band meets the front door's rear shut line at the sill.
+  `CarSigns::flankCut(x0, x1, w0, w1)` returns the UVs of any part of it, so three decals share it
+  and the bands run on across the shut lines: front door (part, -0.17..0.95, sill to belt), wing
+  between door and arch (body), wing above the arch going over the shoulder onto the bonnet corner
+  (body, 1.17..2.32, w 0.72..1.12). On the left side the UVs are flipped so the bands lean toward
+  the nose on both sides (a plain `lr = -1` decal would mirror them backwards).
+- **Rear door.** `CarSigns::copWord`: gold flame emblem + POLITIE in dark blue `0x14286e` with
+  "Waakzaam en dienstbaar" above, readable on both sides.
+- **Removed** under GTAMS: the horizontal blue door bands, the NYC door decal, the "POLICE 0418"
+  quarter-panel decal. The boot lid flag (`copRear`) now reads POLITIE. Lightbar and siren as before.
+- Check it with `tools/shots/shot.mjs --game --eval ...` (§1.5): the eval spawns the car with
+  `Module._wasm_spawn_cop()` and aims `_wasm_dev_cam` at it from the side and three-quarter.

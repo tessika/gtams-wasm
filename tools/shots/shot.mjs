@@ -19,6 +19,8 @@
 //   --width PX     or: the saved image width in pixels (height keeps the aspect)
 //   --jpeg [Q]     save JPEG (quality Q, default 80) instead of PNG; much smaller files
 //   --game         keep the HUD, hero, people and traffic for these views (default: scenery only)
+//   --eval JS      run JS after each view settles, before its capture; `view` is the view index (with
+//                  --game, e.g. Module._wasm_spawn_cop() parks a police car 6.5 m ahead; a warp clears it)
 //   --once         no session: boot a private Chrome, shoot, kill it (slow, ~25 s)
 //   --timeout S    hard limit for the call (default 30 + 3 s a view, or 90 when it has to boot)
 //   --verbose      timings per step
@@ -54,10 +56,11 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--width') opt.width = Number(args[++i]);
   else if (a === '--jpeg') opt.jpeg = /^\d+$/.test(args[i + 1] || '') ? Number(args[++i]) : 80;
   else if (a === '--game') opt.game = true;
+  else if (a === '--eval') opt.eval = args[++i];
   else if (a === '--once') opt.once = true;
   else if (a === '--swiftshader') opt.swiftshader = true;
   else if (a === '--verbose' || a === '-v') opt.verbose = true;
-  else if (a === '-h' || a === '--help') { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 28).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(0); }
+  else if (a === '-h' || a === '--help') { console.log(fs.readFileSync(new URL(import.meta.url), 'utf8').split("\n").slice(1, 30).map(l => l.replace(/^\/\/ ?/, '')).join('\n')); process.exit(0); }
   else pos.push(a);
 }
 const log = (...m) => opt.verbose && console.log(`[${((Date.now() - T0) / 1000).toFixed(1)}s]`, ...m);
@@ -185,6 +188,10 @@ async function shoot(c, s, out, views) {
       log('settled, tiles missing:', left);
     } else {
       await c.frames(150);  // older builds: the streamer adds ~4.5 ms of tiles per frame
+    }
+    if (opt.eval) {  // after each view has settled; `view` is its index (0, 1, ...)
+      await c.ev(`((view) => { ${opt.eval}; })(${n}); 1`);
+      await c.frames(6);
     }
     // The session renders at its --size; the capture is downscaled by the compositor (no extra tools).
     const k = Math.min(1, Math.max(0.05, opt.width > 0 ? opt.width / s.W : opt.scale || 1));

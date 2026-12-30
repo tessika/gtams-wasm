@@ -6196,6 +6196,17 @@ struct CarSigns {
   static const int PLATES = 20;  // the last four are Saudi
   inline static vec4 plate[PLATES], cabDoor, cabRoof[2], cabMedal, cabAd[3], copDoor, copRear, copRoof, copWord, truck[4], truckRear, van[4], busAd[4], busDest[3],
       busNum, dials, radio, crack, shard, badge[9];
+  // The Politie stripe field (copDoor under GTAMS), in car metres: x from FLANK_XR (rear) to FLANK_XF (nose),
+  // w round the skin from FLANK_W0 up over the shoulder to FLANK_W1. The first band's rear edge meets the
+  // front door's rear shut line at the sill; bands lean forward by FLANK_LEAN metres per metre of height.
+  static constexpr float FLANK_XR = -.30f, FLANK_XF = 2.34f, FLANK_W0 = .30f, FLANK_W1 = 1.12f, FLANK_K = 280,
+                         FLANK_X0 = -.17f, FLANK_BAND = .40f, FLANK_GAP = .10f, FLANK_LEAN = .8f;
+  static vec4 flankCut(float x0, float x1, float w0, float w1) {  // the part of the stripe field over [x0, x1] x [w0, w1]
+    const vec4 &u = copDoor;
+    float a = (x0 - FLANK_XR) / (FLANK_XF - FLANK_XR), b = (x1 - FLANK_XR) / (FLANK_XF - FLANK_XR), c = (w0 - FLANK_W0) / (FLANK_W1 - FLANK_W0),
+          d = (w1 - FLANK_W0) / (FLANK_W1 - FLANK_W0);
+    return {lerp(u.x, u.z, a), lerp(u.y, u.w, c), lerp(u.x, u.z, b), lerp(u.y, u.w, d)};
+  }
   static std::string serial(Rng &r, const char *f) {
     std::string s;
     for (; *f; f++) s += *f == 'A' ? (char)"ABCDEFGHJKLMNPRSTUVWXYZ"[r.i(23)] : *f == '0' ? (char)('0' + r.i(10)) : *f;
@@ -6570,21 +6581,30 @@ struct CarSigns {
           p.text("zip cola", F_FUTURA, 72, 165, 52, 0xb0141c, 310);
         }
       });
-    copDoor = A.add(560, 200, [&](Paint &p) {
-#if 0  // Dutch politie livery reverted 2026-12-28: kept for a later, better attempt
-      // Dutch Politie "oog": diagonal blue and red stripes sweeping up toward the front on the lower
-      // flank. Stripes cover the lower portion; white above for the wordmark.
-      // 45-degree diagonals, blue/red alternating.
-      for (int i = -3; i < 12; i++) {
-        float x0 = i * 56.f;
-        // Blue stripe
-        p.poly(0x12306e, {{x0, 130}, {x0 + 24, 130}, {x0 + 154, 0}, {x0 + 130, 0}});
-        // Red stripe
-        p.poly(0xe8501e, {{x0 + 24, 130}, {x0 + 44, 130}, {x0 + 174, 0}, {x0 + 154, 0}});
+#if GTAMS
+    // Dutch Politie striping: one stripe field for the whole front flank, painted in car metres
+    // (x along the car, w round the skin) so the front wing, front door and bonnet pieces all cut
+    // their part from the same picture and the bands run on unbroken across the shut lines. Broad
+    // red and blue bands with white gaps, leaning forward at the top; the gaps stay transparent so
+    // the white paint shows through.
+    copDoor = A.add((int)((FLANK_XF - FLANK_XR) * FLANK_K), (int)((FLANK_W1 - FLANK_W0) * FLANK_K), [&](Paint &p) {
+      const float K = FLANK_K, H = (FLANK_W1 - FLANK_W0) * K, lean = FLANK_LEAN * H;
+      for (int k = 0; k < 8; k++) {
+        float e = (FLANK_X0 + k * (FLANK_BAND + FLANK_GAP) - FLANK_XR) * K, b = FLANK_BAND * K;
+        p.poly(k & 1 ? 0xdc1f2a : 0x1c3f94, {{e, 0}, {e + b, 0}, {e + b + lean, H}, {e + lean, H}});
       }
-      // Small "112" emergency number, lower right corner
-      p.text("112", F_FUTURA, 28, 520, 35, 0x12306e, 50);
+    });
+    // Rear door: the POLITIE wordmark with the gold flame, and the motto above it.
+    copWord = A.add(420, 196, [&](Paint &p) {
+      p.text("Waakzaam en dienstbaar", F_HELV, 24, 236, 138, 0x14286e, 300);
+      p.poly(0xd9a521, {{78, 118}, {60, 90}, {58, 66}, {70, 44}, {84, 34}, {98, 44}, {108, 66}, {104, 92}});
+      p.poly(0xb8661a, {{82, 98}, {72, 80}, {74, 62}, {84, 50}, {94, 62}, {94, 80}});
+      p.fill(0xd9a521, 62, 24, 44, 8);
+      p.text("POLITIE", F_FUTURA, 76, 262, 72, 0x14286e, 280);
+    });
+    copRear = A.add(400, 72, [&](Paint &p) { p.text("POLITIE", F_FUTURA, 58, 200, 36, 0x14286e, 390); });
 #else
+    copDoor = A.add(560, 200, [&](Paint &p) {
       p.text("POLICE", F_FUTURA, 96, 330, 140, 0x12306e, 440);
       p.text("CITY OF NEW YORK", F_HELV, 30, 330, 80, 0x12306e, 420);
       p.text("MIDTOWN WEST  -  CALL 911", F_HELV, 22, 330, 42, 0x12306e, 420);
@@ -6592,30 +6612,10 @@ struct CarSigns {
       p.poly(0xe0b440, {{27, 153}, {58, 167}, {89, 153}, {86, 88}, {58, 48}, {30, 88}});
       p.disc(0x12306e, 58, 112, 23);
       p.text("NY", F_COPPER, 25, 58, 112, 0xf2e2a8);
-#endif
     });
-    copRear = A.add(400, 72, [&](Paint &p) {
-#if 0  // Dutch politie livery reverted 2026-12-28
-      p.text("POLITIE   0418", F_COND, 54, 200, 36, 0x12306e, 390);
-#else
-      p.text("POLICE   0418", F_COND, 58, 200, 36, 0x12306e, 390);
+    copRear = A.add(400, 72, [&](Paint &p) { p.text("POLICE   0418", F_COND, 58, 200, 36, 0x12306e, 390); });
 #endif
-    });
     copRoof = A.add(260, 110, [&](Paint &p) { p.text("0418", F_COND, 104, 130, 55, 0x18181a, 250); });
-#if 0  // Dutch politie livery reverted 2026-12-28
-    // Rear-door panel: the same diagonal stripes on the lower flank plus the POLITIE wordmark on the
-    // clean white area above. Painted over the rear door in place of the stripe-only front texture so
-    // the wordmark appears once, on the rear passenger door, as on a real Politie wagon.
-    copWord = A.add(560, 200, [&](Paint &p) {
-      for (int i = -3; i < 12; i++) {
-        float x0 = i * 56.f;
-        p.poly(0x12306e, {{x0, 130}, {x0 + 24, 130}, {x0 + 154, 0}, {x0 + 130, 0}});
-        p.poly(0xe8501e, {{x0 + 24, 130}, {x0 + 44, 130}, {x0 + 174, 0}, {x0 + 154, 0}});
-      }
-      p.text("POLITIE", F_FUTURA, 66, 300, 150, 0x12306e, 300);
-      p.text("112", F_FUTURA, 28, 520, 35, 0x12306e, 50);
-    });
-#endif
     busDest[0] = A.add(520, 74, [&](Paint &p) {
       p.all(0x080808);
 #if GTAMS
@@ -36622,15 +36622,25 @@ struct CarBuild {
     mirrors(.80f, 1.02f, trim);
     antenna({-1.98f, 1.01f, .30f}, .55f, {-.1f, 1, 0});
     antenna({-1.98f, 1.01f, -.35f}, .30f, {0, 1, 0});
-#if 0  // Dutch Politie livery reverted 2026-12-28: kept for a later, better attempt
-    // Dutch Politie livery: white body with the diagonal blue/orange-red stripes ("oog") that sweep
-    // across the flanks. Colours follow the real cars; the stripes themselves are painted on the
-    // flank decal below.
-    Finish blue = S(0x12306e, M_METAL, .28f, 0, .0f);
-    Finish stripe2 = S(0xe8501e, M_METAL, .28f, 0, .0f);
+#if GTAMS
+    // Dutch Politie livery on the white body: the diagonal red and blue stripe field across the front
+    // wing, the front door and the corner of the bonnet, and the POLITIE wordmark on the rear door. The
+    // pieces cut one picture (CarSigns::flankCut), so the bands run on across the shut lines. The
+    // stripes are mirrored on the left (uv flipped) so they lean toward the nose on both sides; the
+    // wordmark is not, so it reads on both sides.
+    auto stripes = [&](Mesh &d, float x0, float x1, float w0, float w1, int q_) {
+      vec4 uv = CarSigns::flankCut(x0, x1, w0, w1);
+      if (q_ < 0) std::swap(uv.x, uv.z);
+      decal(d, sh.uOf((x0 + x1) * .5f), (w0 + w1) * .5f, x1 - x0, w1 - w0, uv, q_, 0, {1, 1, 1}, .006f, 16);
+    };
+    for (int q_ : {1, -1}) {
+      stripes(o.part[q_ > 0 ? VP_DOOR_FR : VP_DOOR_FL], -.17f, .95f, .30f, .90f, q_);  // front door, sill to belt
+      stripes(o.body, .955f, 1.17f, .30f, .90f, q_);                                    // wing between door and arch
+      stripes(o.body, 1.17f, 2.32f, .72f, 1.12f, q_);                                   // wing above the arch, over onto the bonnet
+      decal(o.part[q_ > 0 ? VP_DOOR_RR : VP_DOOR_RL], sh.uOf(-.59f), .69f, .78f, .364f, CarSigns::copWord, q_);
+    }
 #else
     Finish blue = S(0x173a8a, M_METAL, .28f, 0, .0f);
-#endif
     const float y = .535f;
     auto band = [&](Pen &k, float a, float b, float yy, float h, Finish st) {
       k.m.st = st;
@@ -36638,25 +36648,14 @@ struct CarBuild {
     };
     for (float e : {0.f, 1.f}) {
       float yy = y - .055f * e, h = e > 0 ? .012f : .032f;
-#if 0  // Dutch politie livery reverted 2026-12-28
-      // GTAMS uses the diagonal oog decal for the flank livery; the old horizontal door bands are
-      // skipped so they don't fight the stripes.
-      Finish st = e > 0 ? stripe2 : blue;
-#else
-      Finish st = blue;
-#endif
-      pair(o.part[VP_DOOR_FL], o.part[VP_DOOR_FR], [&](Pen &k) { band(k, -.16f, .945f, yy, h, st); });
-      pair(o.part[VP_DOOR_RL], o.part[VP_DOOR_RR], [&](Pen &k) { band(k, -1.0f, -.185f, yy, h, st); });
+      pair(o.part[VP_DOOR_FL], o.part[VP_DOOR_FR], [&](Pen &k) { band(k, -.16f, .945f, yy, h, blue); });
+      pair(o.part[VP_DOOR_RL], o.part[VP_DOOR_RR], [&](Pen &k) { band(k, -1.0f, -.185f, yy, h, blue); });
     }
     for (int q_ : {1, -1}) {
       decal(o.part[q_ > 0 ? VP_DOOR_FR : VP_DOOR_FL], sh.uOf(.40f), .725f, .84f, .30f, CarSigns::copDoor, q_);
       if (hi) decal(o.body, sh.L - (sh.L - sh.uOf(-1.95f)), .74f, .30f, .055f, CarSigns::copRear, q_);
-#if 0  // Dutch politie livery reverted 2026-12-28
-      // Rear door carries the same stripes plus the POLITIE wordmark on the white upper field, so the
-      // name reads once on the rear passenger door as on a real wagon. Front door stays stripes-only.
-      decal(o.part[q_ > 0 ? VP_DOOR_RR : VP_DOOR_RL], sh.uOf(-.62f), .725f, .84f, .30f, CarSigns::copWord, q_);
-#endif
     }
+#endif
     {
       MB m(&o.part[VP_TRUNK]);
       flag(m, on(sh.L, .855f, .005f), .42f, .075f, CarSigns::copRear);
