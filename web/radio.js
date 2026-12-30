@@ -187,7 +187,7 @@ window.WorldRadio = function (host) {
   // ---- screen ----
   const css = document.createElement('style');
   css.textContent =
-    '#wr-note{position:absolute;left:50%;bottom:calc(14px + var(--safe-bottom));transform:translateX(-50%);max-width:min(440px,70%);padding:7px 12px;border-radius:6px;background:var(--surface-scrim);color:var(--ink);font:600 .84rem/1.3 var(--font-ui);z-index:20;pointer-events:none;opacity:0;transition:opacity .3s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+    '#wr-note{position:absolute;left:50%;bottom:calc(58px + var(--safe-bottom));transform:translateX(-50%);max-width:min(440px,70%);padding:7px 12px;border-radius:6px;background:var(--surface-scrim);color:var(--ink);font:600 .84rem/1.3 var(--font-ui);z-index:20;pointer-events:none;opacity:0;transition:opacity .3s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
     '#wr-note.on{opacity:1}' +
     '#wr .modal-dialog{display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-ui)}' +
     '#wr .wr-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}' +
