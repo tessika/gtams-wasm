@@ -581,7 +581,7 @@ def main() -> None:
         pts = ring(el)
         if len(pts) < 3:
             continue
-        if abs(A01.area(pts)) < 8 or not overlaps_box(pts, STRIP, 8.0):
+        if abs(A01.area(pts)) < 8 or not (overlaps_box(pts, STRIP, 8.0) or clip_line(pts, STRIP)):  # a long straight canal has no corner point in the strip
             continue
         cx, cz = centroid(pts)
         # Half-open seams: the units east of x = -560 own it inclusively, C-12 owns z >= 180,
@@ -600,6 +600,14 @@ def main() -> None:
     # No street of this strip crosses open water without a deck (locks, quay crossings): tools/gtams_bridges.py.
     bridges = cover_water_crossings(ways, waters, bridges, osm=osm)
     bridges = merge_parallel_decks(bridges)
+
+    # Water the centroid rule misses: relations (the Amstel) and big unowned water ways, clipped
+    # to the strip (tools/gtams_waters.py).
+    from gtams_waters import strip_waters
+    owned = set(prior_ids) | set(base_emitted) | {w["id"] for w in waters}
+    for w in strip_waters(osm, STRIP, owned, A01.xz, A01.earclip, centroid):
+        waters.append(w)
+        source_waters.append(w["id"])
 
     # ---- masses, with the frontage rule and the corridor guard ----
     # The guard sees this unit's emitted ways AND the base/prior ways that cross the strip

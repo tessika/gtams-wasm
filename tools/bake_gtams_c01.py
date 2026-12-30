@@ -396,7 +396,7 @@ def main() -> None:
             pts = ring(el)
             if len(pts) < 3:
                 continue
-            if abs(A01.area(pts)) < 8 or not overlaps_box(pts, STRIP, 8.0):
+            if abs(A01.area(pts)) < 8 or not (overlaps_box(pts, STRIP, 8.0) or clip_line(pts, STRIP)):  # a long straight canal has no corner point in the strip
                 continue
             if already_base:
                 skipped.append(("water-base", el["id"], tags.get("name") or ""))

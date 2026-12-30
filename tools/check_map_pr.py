@@ -184,6 +184,18 @@ def check(tag):
             if e["type"] != "way" or t.get("bridge") not in ("yes", "movable") or t.get("highway") not in ("primary", "secondary", "tertiary", "residential", "unclassified", "living_street", "pedestrian", "cycleway") or len(e.get("geometry") or []) < 2: continue
             m = LineString([((q["lon"] - LO) * W, -(q["lat"] - LA) * A) for q in e["geometry"]]).interpolate(.5, normalized=True)
             if B.contains(m) and wet(m) and not deck(m): FAIL("bridges", f"OSM bridge {e['id']} {t.get('name', '')} at {at(m.coords[0])} has no deck")
+    # every canal OSM draws through the strip has water under its centre line
+    if os.path.exists(f):
+        dry = collections.Counter(); spot = {}
+        for e in json.load(open(f))["elements"]:
+            t = e.get("tags") or {}; q = e.get("geometry") or []
+            if e["type"] != "way" or t.get("waterway") not in ("canal", "river") or t.get("tunnel") or len(q) < 2 or q[0] == q[-1]: continue
+            l = LineString([((c["lon"] - LO) * W, -(c["lat"] - LA) * A) for c in q]).intersection(B)
+            for i in range(int(l.length / 3)):
+                m = l.interpolate(i * 3 + 1.5)
+                if not wet(m) and not deck(m): dry[t.get("name", "(unnamed)")] += 3; spot[t.get("name", "(unnamed)")] = m
+        for n, d in dry.items():
+            if d > 15: (FAIL if d > 40 else WARN)("water", f"{n}: {d} m of canal has no water, near {at(spot[n].coords[0])}")
     if len(u.masses) < B.area / 1e4 * 2: WARN("content", f"only {len(u.masses)} buildings on {B.area / 1e4:.0f} hectares: a park or water, or a failed bake?")
     if stacked > 6: WARN("buildings", f"{stacked} pairs of buildings overlap in all")
 
