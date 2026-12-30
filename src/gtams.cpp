@@ -78449,6 +78449,11 @@ struct Front {
   // Called once per frame on the title. Cuts happen in the dark, where a moment's wait for the new surroundings does not show.
   View fly(float dt) {
 #if GTAMS
+    // A new flight every time one ends: the city at random, never the same few scenes on repeat.
+    if (leg >= 0 && !paths.empty() && legT >= paths[0].len) {
+      paths.clear();
+      leg = -1;
+    }
     if (paths.empty()) {
       unsigned seed = (unsigned)(emscripten_get_now() * 1000.0) ^ 0x9e3779b9u;
       auto rnd = [&]() {
@@ -78456,7 +78461,7 @@ struct Front {
         return seed;
       };
       auto open = [&](vec2 q) {
-        return q.x > MAP_X0 + 12 && q.x < MAP_X1 - 12 && q.y > MAP_Z0 + 12 && q.y < MAP_Z1 - 12 && gtamsCamOpen(q.x, q.y);
+        return q.x > MAP_X0 + 60 && q.x < MAP_X1 - 60 && q.y > MAP_Z0 + 60 && q.y < MAP_Z1 - 60 && gtamsCamOpen(q.x, q.y);  // well away from the edges
       };
       auto pathLen = [&](const std::vector<vec2> &p) {
         float s = 0;
@@ -78491,7 +78496,7 @@ struct Front {
         }
         flush();
       };
-      for (int n = 0; n < 48 && (int)paths.size() < 4; n++) {
+      for (int n = 0; n < 48 && (int)paths.size() < 1; n++) {
         int pick = -1, seen = 0;
         int wayN = 0;
         for (const GtamsUnit &u : GTAMS_UNITS) wayN += u.wayN;
@@ -78519,6 +78524,10 @@ struct Front {
         for (const FlyPath &old : paths)
           if (!old.p.empty() && len(old.p.front() - run.front()) < 18.f) dup = true;
         if (dup) continue;
+        // Fly inward: towards the middle of the city, never out towards an edge.
+        const GtamsExtent &ex = gtamsBuiltExtent();
+        const vec2 mid{(ex.x0 + ex.x1) * .5f, (ex.z0 + ex.z1) * .5f};
+        if (len(run.back() - mid) > len(run.front() - mid)) std::reverse(run.begin(), run.end());
         paths.push_back({run, 16.4f, 12.f, .88f});
       }
       if (paths.empty()) {
