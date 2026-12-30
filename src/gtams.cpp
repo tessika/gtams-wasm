@@ -44,6 +44,11 @@ static const char *GTAMS_CUR = "$";
 
 #if defined(__EMSCRIPTEN__)
 #include "wasm_compat.h"
+#ifdef __EMSCRIPTEN__
+#include <emscripten/heap.h>
+#include <malloc.h>
+#include <unistd.h>
+#endif
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -2324,6 +2329,42 @@ static Cooked cook(const Mesh &m, float grain, bool lod = true) {
   }
   return o;
 }
+#ifdef __EMSCRIPTEN__
+// On a phone: gives up the levels of detail finer than `from` and every point only they used. A third to a fifth of the memory is left.
+static void slim(Cooked &o, int from) {
+  if (gLite < 2) return;
+  std::vector<uint32_t> ix, to(o.v.size(), ~0u);
+  std::vector<GVtx> v;
+  for (auto &c : o.ch) {
+    if (!c.n[from] && c.n[0]) {  // nothing of it is left at that level: from afar it is not drawn, near by it stays as it was
+      if (from > 1) {
+        for (int l = 0; l < LODS; l++) c.first[l] = 0, c.n[l] = 0;
+        continue;
+      }
+    }
+    const int base = c.n[from] ? from : 0;
+    uint32_t f0[LODS], n0[LODS];
+    memcpy(f0, c.first, sizeof f0), memcpy(n0, c.n, sizeof n0);
+    for (int l = base; l < LODS; l++) {
+      int same = base;
+      while (same < l && !(f0[same] == f0[l] && n0[same] == n0[l])) same++;
+      if (same < l) {
+        c.first[l] = c.first[same];
+        continue;
+      }
+      c.first[l] = (uint32_t)ix.size();
+      for (uint32_t k = f0[l]; k < f0[l] + n0[l]; k++) {
+        uint32_t &t = to[o.i[k]];
+        if (t == ~0u) t = (uint32_t)v.size(), v.push_back(o.v[o.i[k]]);
+        ix.push_back(t);
+      }
+    }
+    for (int l = 0; l < base; l++) c.first[l] = c.first[base], c.n[l] = c.n[base];
+  }
+  o.v = std::vector<GVtx>(v);
+  o.i = std::vector<uint32_t>(ix);
+}
+#endif
 // The short form of cook() for the mesh of all that moves, which is made anew for every picture: one part per family, a single level, one box around
 // everything, and the memory is kept.
 static void brew(const Mesh &m, Cooked &o) {
@@ -2930,8 +2971,9 @@ struct GfxConfig {
   int ssrSteps() const { return quality <= 1 ? 18 : quality == 2 ? 28 : 34; }
   int shaftTaps() const { return !sunShafts ? 0 : quality <= 1 ? 12 : 20; }
   float maxWidth() const { return quality == 0 ? 1152.f : quality == 1 ? 1440.f : quality == 2 ? 1760.f : 2240.f; }
-  float blurAmt() const { return motionBlur == 0 ? 0.f : motionBlur == 1 ? 0.42f : 0.85f; }
+  float blurAmt() const { return motionBlur == 0 || gLite > 1 ? 0.f : motionBlur == 1 ? 0.42f : 0.85f; }
   void setPreset(int q) {
+    if (gLite > 1) q = 0;  // a phone stays at the lowest, whatever a save or the menu says: more, and the browser closes the page
     quality = std::max(0, std::min(3, q));
     ibl = true;
     gtao = quality >= 1;
@@ -4762,7 +4804,7 @@ struct Atlas {  // pages of a texture array. A UV's page is the whole part of it
   std::vector<CGContextRef> ctx;
   int cx = 4, cy = 4, rowH = 0;
 #ifdef __EMSCRIPTEN__
-  static int size() { return gLite ? N / 2 : N; }  // how large a page really is; everything is painted and measured as if it were N
+  static int size() { return gLite > 1 ? N * 3 / 8 : gLite ? N / 2 : N; }  // how large a page really is; everything is painted and measured as if it were N
   void seal() {                                    // a full page gives its canvas back at once: a phone cannot hold fifteen of them
     if (ctx.empty() || !ctx.back()) return;
     CGContextRelease(ctx.back());
@@ -31655,6 +31697,7 @@ struct World {
     t.cm = cook(k->mesh, 16);
     t.cg = cook(k->glass, 32);
 #ifdef __EMSCRIPTEN__
+    slim(t.cm, 1);
     const double t2 = emscripten_get_now();
     gAudit.builds++;
     gAudit.msAssemble += t1 - t0;
@@ -31982,7 +32025,7 @@ struct World {
 #ifdef __EMSCRIPTEN__
   // The simple shapes that stand for tiles far away take 160 MB for the whole map. Where that is too much, only those around p are kept.
   void scenery(vec3 p, bool block) {
-    static const float R0 = 800, R1 = 950;
+    static const float R0 = gLite > 2 ? 420 : 700, R1 = R0 + 90;
     std::vector<std::pair<float, Tile *>> want;
     for (auto &t : tile) {
       const float d = t->dist(p);
@@ -31996,7 +32039,8 @@ struct World {
     for (size_t i = 0; i < want.size() && (block || i < 3); i++) {
       Kit k;
       buildFar(*want[i].second, k);
-      const Cooked c = cook(k.mesh, 128);
+      Cooked c = cook(k.mesh, 128);
+      slim(c, 2);
       if (!c.i.empty()) want[i].second->far.commit(c);
       want[i].second->backdrop = true;
     }
@@ -81058,8 +81102,8 @@ static void bootStep() {
         R.gfx.setPreset(isMobile ? 1 : 2);
       if (gLite) {
         R.SM = 1024;
-        W.NEAR_R = gLite > 1 ? 90 : 120;
-        W.DROP_R = W.NEAR_R + 30;
+        W.NEAR_R = gLite > 2 ? 65 : gLite > 1 ? 85 : 120;
+        W.DROP_R = W.NEAR_R + (gLite > 1 ? 15 : 30);
       }
       ink.init();
       R.makeNoise();
@@ -81184,7 +81228,7 @@ static void tickFrame() {
     clearAllInput();
   }
 
-  float maxW = isMobile ? std::min(R.gfx.maxWidth(), gLite > 1 ? 960.f : 1280.f) : R.gfx.maxWidth();
+  float maxW = isMobile ? std::min(R.gfx.maxWidth(), gLite > 2 ? 720.f : gLite > 1 ? 960.f : 1280.f) : R.gfx.maxWidth();
   float baseScale = std::min(1.f, maxW / (float)std::max(1, pw));
   game.frame(dt, 0, pw, ph, baseScale * R.scale);
 }
@@ -81866,6 +81910,9 @@ EMSCRIPTEN_KEEPALIVE void wasm_audio_pull(float *L, float *R_, int n) {
   }
   snd.Mixer::render(L, R_, n);
 }
+EMSCRIPTEN_KEEPALIVE int wasm_dev_mem(int what) {  // MB: 0 in use, 1 the highest the heap has reached
+  return (int)((what ? (size_t)sbrk(0) : (size_t)mallinfo().uordblks) >> 20);
+}
 EMSCRIPTEN_KEEPALIVE void wasm_set_quality(int q) {
   R.gfx.setPreset(q);
   R.envBakeValid = false;
@@ -81917,6 +81964,7 @@ int main() {
   double dpr = std::min(2.0, emscripten_get_device_pixel_ratio());
   WasmApp::isMobile = (cw <= 900 || EM_ASM_INT({ return ('ontouchstart' in window || navigator.maxTouchPoints > 0) ? 1 : 0; }) != 0);
   gLite = EM_ASM_INT({ return window.gtamsLite | 0; });
+  if (!gLite) emscripten_resize_heap((size_t)512 << 20);  // a computer takes its memory in one go, before anything is in it; a phone only what it needs
   WasmApp::pw = std::max(320, (int)(cw * dpr));
   WasmApp::ph = std::max(240, (int)(ch * dpr));
   emscripten_set_canvas_element_size("#canvas", WasmApp::pw, WasmApp::ph);

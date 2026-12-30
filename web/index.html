@@ -1898,7 +1898,7 @@
       }
 
       function startEngine() {
-        window.gtamsLite = handheld ? (run.light ? 2 : 1) : 0;
+        window.gtamsLite = handheld ? (run.light ? 3 : 2) : 0;  // 2: every setting at its lowest; 3: less still, after a run that was cut short
         document.getElementById('boot-retry').classList.add('is-hidden');
         markRun('DOWNLOADING ENGINE');
         // version.json carries the build id and the artifact filenames (stamped by build.sh, which

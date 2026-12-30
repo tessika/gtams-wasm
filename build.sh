@@ -17,10 +17,10 @@ build_wasm() {
     -sUSE_WEBGL2=1 \
     -sFULL_ES3=1 \
     -sALLOW_MEMORY_GROWTH=1 \
-    -sINITIAL_MEMORY=536870912 \
+    -sINITIAL_MEMORY=134217728 \
     -sMAXIMUM_MEMORY=1073741824 \
     -sSTACK_SIZE=8388608 \
-    -sEXPORTED_FUNCTIONS="['_main','_malloc','_free','_wasm_key','_wasm_stick','_wasm_look','_wasm_pointer','_wasm_wheel','_wasm_resize','_wasm_state','_wasm_audio_pull','_wasm_set_quality','_wasm_toggle_mute','_wasm_set_mobile','_wasm_set_touch_ui','_wasm_set_cover','_wasm_save','_wasm_release_all','_wasm_sleep','_wasm_select_weapon','_wasm_teleport','_wasm_travel_name','_wasm_char_open','_wasm_char_schema','_wasm_char_get','_wasm_char_set','_wasm_char_default','_wasm_char_edited','_wasm_char_wheel','_wasm_char_random','_wasm_char_view','_wasm_tools_menu','_wasm_dev_tp','_wasm_dev_wetbikes','_wasm_dev_bails','_wasm_dev_bail_why','_wasm_dev_hero_at','_wasm_dev_veh_info','_wasm_dev_enter_why','_wasm_dev_spots','_wasm_debug_dump','_wasm_debug_shot','_wasm_dev_place','_wasm_dev_hour','_wasm_dev_pose','_wasm_dev_scene','_wasm_dev_facade_showcase','_wasm_dev_shot','_wasm_dev_cam','_wasm_dev_settle','_wasm_spawn_ride','_wasm_spawn_cop','_wasm_set_vibe','_wasm_toggle_slowmo','_wasm_award_cash','_wasm_refill_ammo','_wasm_get_stat','_wasm_weather']" \
+    -sEXPORTED_FUNCTIONS="['_main','_malloc','_free','_wasm_key','_wasm_stick','_wasm_look','_wasm_pointer','_wasm_wheel','_wasm_resize','_wasm_state','_wasm_audio_pull','_wasm_set_quality','_wasm_toggle_mute','_wasm_set_mobile','_wasm_set_touch_ui','_wasm_set_cover','_wasm_save','_wasm_release_all','_wasm_sleep','_wasm_select_weapon','_wasm_teleport','_wasm_travel_name','_wasm_char_open','_wasm_char_schema','_wasm_char_get','_wasm_char_set','_wasm_char_default','_wasm_char_edited','_wasm_char_wheel','_wasm_char_random','_wasm_char_view','_wasm_tools_menu','_wasm_dev_tp','_wasm_dev_wetbikes','_wasm_dev_bails','_wasm_dev_bail_why','_wasm_dev_hero_at','_wasm_dev_veh_info','_wasm_dev_enter_why','_wasm_dev_spots','_wasm_debug_dump','_wasm_debug_shot','_wasm_dev_place','_wasm_dev_hour','_wasm_dev_pose','_wasm_dev_scene','_wasm_dev_facade_showcase','_wasm_dev_shot','_wasm_dev_cam','_wasm_dev_settle','_wasm_dev_mem','_wasm_spawn_ride','_wasm_spawn_cop','_wasm_set_vibe','_wasm_toggle_slowmo','_wasm_award_cash','_wasm_refill_ammo','_wasm_get_stat','_wasm_weather']" \
     -sEXPORTED_RUNTIME_METHODS="['HEAPF32']" \
     -sENVIRONMENT=web \
     -sBINARYEN_EXTRA_PASSES=--one-caller-inline-max-function-size=400 \
