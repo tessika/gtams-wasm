@@ -1,26 +1,30 @@
-const M = Module, sleep = ms => new Promise(r => setTimeout(r, ms)), key = (k, d) => M._wasm_key(k, d, 0);
-const buf = M._malloc(16 * 64), out = [];
-const spots = [[-250,350],[-200,860],[-480,620],[-700,900],[-400,1100],[-900,700],[30,1000],[-1000,1300],[-600,250],[-1200,500]];
-const _x = [[-250,350],[-480,620],[-700,900],[-400,1100],[-900,700],[-150,900],[30,1000],[-1000,1300],[-600,250],[-220,620],[-1200,500],[-800,1200]];
-for (const [x, z] of spots) {
-  M._wasm_dev_tp(x, z, 0); await sleep(3500);
-  const n = M._wasm_dev_wetbikes(buf, -64), f = M.HEAPF32.slice(buf >> 2, (buf >> 2) + n * 4);
-  for (let i = 0; i < Math.min(n, 5); i++) {
-    const bx = f[i*4], bz = f[i*4+1];
-    let near = false;
-    for (const [ox, oz] of [[1.2,0],[-1.2,0],[0,1.2],[0,-1.2],[1.6,1.6],[-1.6,-1.6]]) {
-      M._wasm_dev_hero_at(bx + ox, bz + oz); await sleep(250);
-      if (M._wasm_state() & 256) { near = true; break; }
-    }
-    if (!near) { out.push(`(${bx.toFixed(1)},${bz.toFixed(1)}) not near`); continue; }
-    const b0 = M._wasm_dev_bails();
-    key(21, 1); await sleep(120); key(21, 0); await sleep(2500);
-    const mode = (M._wasm_state() >> 2) & 7;
-    const b1 = M._wasm_dev_bails();
-    key(0, 1); await sleep(1500); key(0, 0); await sleep(1200);
-    const b2 = M._wasm_dev_bails();
-    out.push(`(${bx.toFixed(1)},${bz.toFixed(1)}) mode=${mode} bailMount=${b1-b0} bailRide=${b2-b1} why=${b2>b0 ? (p => { const u = new Uint8Array(M.HEAPF32.buffer); let t = ''; while (u[p]) t += String.fromCharCode(u[p++]); return t; })(M._wasm_dev_bail_why()) : '-'}`);
-    if (((M._wasm_state() >> 2) & 7) != 0) { key(21, 1); await sleep(120); key(21, 0); await sleep(1500); }
+// Two-wheeler mount check (DEV.md): at each spot dump, stand beside the nearest parked two-wheelers, press the real F key, ride, count bails.
+// Never spawns anything. Every line should end "rides, bails 0"; "nearest drawn-only" should stay well beyond arm's reach.
+const M = Module, sleep = ms => new Promise(r => setTimeout(r, ms)), out = [], w = M._malloc(64);
+const key = async (code, k, ms) => { const e = t => window.dispatchEvent(new KeyboardEvent(t, { code, key: k, bubbles: true })); e('keydown'); await sleep(ms); e('keyup'); };
+const mode = () => (M._wasm_state() >> 2) & 7;
+const dump = () => { let u = new Uint8Array(M.HEAPF32.buffer), p = M._wasm_debug_dump(), t = ''; while (u[p]) t += String.fromCharCode(u[p++]); return JSON.parse(t); };
+const tot = { tried: 0, rode: 0, bails: 0 }, kinds = {};
+for (const [x, z] of [[-123.9, 331.3], [-89.9, 186], [-150, 262], [-480, 620], [-250, 350]]) {
+  M._wasm_dev_tp(x, z, 0); await sleep(1800);
+  let d = dump(); const hx = d.hero.x, hz = d.hero.z, far = v => Math.hypot(v.x - hx, v.z - hz);
+  const two = d.vehicles.filter(v => v.driver < 0 && v.kind >= 12 && v.mode == 0).sort((a, b) => far(a) - far(b));
+  const ghost = d.standIns.filter(v => v.parkedSpot >= 0).map(far).sort((a, b) => a - b)[0];
+  out.push(`${d.hero.street} (${hx.toFixed(0)},${hz.toFixed(0)}): parked two-wheelers <25 m ${two.length}, cars ${d.vehicles.filter(v => v.driver < 0 && v.kind < 12).length}, nearest drawn-only ${ghost ? ghost.toFixed(1) + ' m' : 'none'}`);
+  const pick = [...new Map(two.map(v => [v.kind, v])).values()].concat(two.slice(0, 1)).slice(0, 3);  // one of each kind first
+  for (const v of pick) {
+    if (mode() != 0) break;
+    const s = Math.sin(v.yaw), c = Math.cos(v.yaw); let ok = false;
+    for (const k of [1.3, -1.3]) { M._wasm_dev_hero_at(v.x - s * k, v.z + c * k); await sleep(180); M._wasm_dev_enter_why(v.id, w); if (M.HEAPF32[(w >> 2)] == v.id && !dump().hero.ground.includes('water')) { ok = true; break; } }
+    tot.tried++; const b0 = M._wasm_dev_bails();
+    await key('KeyF', 'f', 90); await sleep(300); if (mode() == 0 && v.locked) await key('KeyF', 'f', 90);
+    for (let i = 0; i < 16 && mode() != 3; i++) await sleep(150);
+    const on = mode() == 3; await key('KeyW', 'w', 900); await sleep(200);
+    const b = M._wasm_dev_bails() - b0, why = b ? dump().player.lastBail : ''; tot.rode += on; tot.bails += b; kinds[v.name] = (kinds[v.name] || 0) + (on ? 1 : 0);
+    out.push(`   ${v.name} at (${v.x.toFixed(1)},${v.z.toFixed(1)}) offered ${ok}: ${on ? 'rides' : 'NOT TAKEN mode ' + mode()}, bails ${b} ${why}`);
+    if (mode() == 3) { await key('Space', ' ', 500); await key('KeyF', 'f', 90); for (let i = 0; i < 12 && mode() != 0; i++) await sleep(150); }
+    else if (mode() != 0) await sleep(2500);
   }
 }
+out.push(`TOTAL tried ${tot.tried}, rode ${tot.rode}, bails ${tot.bails}; by type ${JSON.stringify(kinds)}`);
 return out.join('\n');

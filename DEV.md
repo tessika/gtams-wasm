@@ -209,13 +209,15 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
   build once with `--profiling-funcs`. 2026-12-30 baseline on the M3 Ultra: mean 41 ms, p50 33, p95 100
   -> after the plate/bollard skips, the travel-way cell grid and late-frame far baking: mean 22.5,
   p50 16.7, p95 50, p99 67. `node tools/shots/prof.mjs --url http://127.0.0.1:8777/index.html --notrace`
-- **Two-wheeler mount check** (`tools/shots/bikes_mount.js`, run through the shot tool's `--eval`; an async
-  eval's return value is printed): at 10 canal/street spots it steps the walker next to up to 5 parked
-  two-wheelers each (`wasm_dev_wetbikes(buf, -64)` lists all, a positive max only those with water or a
-  ground drop within 2.5 m), mounts, rides 1.5 s and reports every bail (`wasm_dev_bails/_bail_why`).
-  Must print no `bailMount=1`. `node tools/shots/shot.mjs tmp/screenshots/bk -250,350,0 --game --width 200
-  --timeout 580 --eval "$(cat tools/shots/bikes_mount.js)"`. (2026-12-30: kind -1 "bikes" parked in
-  dropped kerb spots threw every rider "Over the bars!" at quays and walls.)
+- **Two-wheeler mount check** (`tools/shots/bikes_mount.js`, about a minute; run it only when parking or
+  vehicle code changed): at 5 canal spots it takes existing parked two-wheelers (one of each kind first,
+  nothing is spawned) with the real F key, rides each and counts bails, and prints the nearest vehicle
+  that is only drawn (it must be out of reach). `node tools/shots/shot.mjs tmp/screenshots/mt -123.9,331.3,0
+  --game --width 200 --timeout 150 --eval "$(cat tools/shots/bikes_mount.js)"`.
+- **Where two-wheelers park**: `Traffic::parkTwos` (gtams.cpp) lays about 6,600 spots along every canal edge
+  (1.78 m off the water, inside the bollards) and against facades beside a street, after the car bays and
+  racks. New strips get theirs automatically. Never delete spots near water or walls to cure a bug there:
+  a dropped spot is `kind = -1` and must be skipped everywhere (`VEH[-1]` drew ghosts nobody could take).
 - **Scenery screenshots** (`tools/shots/shot.mjs`, `--help` for all options): one headless Chrome
   (Metal GPU, fresh profile) keeps the game booted in the background; each call warps, builds the
   tiles in range and saves 640x360 PNGs of the scenery only (no HUD, hero, people or traffic):

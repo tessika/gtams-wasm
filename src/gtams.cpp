@@ -58154,6 +58154,7 @@ struct Traffic {
     vec3 col;
     int car = -1;
     float gone = -INF;
+    bool posts = false;   // GTAMS: a canal or facade two-wheeler (parkTwos): must stand clear of posts and trees
     bool tested = false;  // GTAMS: checked against the built street furniture once, and moved clear of it
   };  // a parking space and the car in it; gone: when that car was taken away
   struct FarS {
@@ -58265,6 +58266,10 @@ struct Traffic {
   bool rejoin(Agent &a);
   void getOut(Agent &a, int mood);
   void parked(vec3 c);
+#if GTAMS
+  void parkTwos();
+  bool overlaps(int a, vec3 p) const;
+#endif
   void hear(vec3 c);
   void blow(Agent &a, float loud);
   void record();
@@ -68427,6 +68432,7 @@ inline void Traffic::init() {
     };
     for (const GtamsUnit &u : GTAMS_UNITS)
       for (int i = 0; i < u.wayN; i++) parkQuay(u.ways[i]);
+    parkTwos();
   }
 #endif
   Rng keep = cars.r;
@@ -68945,6 +68951,145 @@ inline void Traffic::promote(vec3 c) {
     sync(e.second, DT);
   }
 }
+#if GTAMS
+// Amsterdam is full of parked bikes: clusters of bikes, fatbikes, scooters and motorbikes along every
+// canal edge (between the bollards and the road) and against the facades of every street with room.
+// Runs after the car bays and racks and only appends, so those spots never move. A two-wheeler keeps
+// off cycle paths, bridges, doorways and car bays and leaves a car-width lane down the street.
+inline void Traffic::parkTwos() {
+  static const float C = 16, X0 = MAP_X0 - 40, Z0 = MAP_Z0 - 40;
+  const int NX = (int)((MAP_X1 - MAP_X0 + 80) / C) + 1, NZ = (int)((MAP_Z1 - MAP_Z0 + 80) / C) + 1;
+  auto at = [&](float x, float z) { return std::max(0, std::min(NZ - 1, (int)((z - Z0) / C))) * NX + std::max(0, std::min(NX - 1, (int)((x - X0) / C))); };
+  std::vector<std::vector<const GtamsMass *>> mass(NX * NZ);
+  std::vector<std::vector<int>> bay(NX * NZ);
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.massN; i++) {
+      const GtamsMass &m = u.masses[i];
+      const GtamsBBox b = gtamsPolyBox(m.p, m.n, 0);
+      const int a = at(b.x0, b.z0), e = at(b.x1, b.z1);
+      for (int j = a / NX; j <= e / NX; j++)
+        for (int k = a % NX; k <= e % NX; k++) mass[j * NX + k].push_back(&m);
+    }
+  for (int i = 0; i < (int)spot.size(); i++)
+    if (spot[i].kind >= 0) bay[at(spot[i].p.x, spot[i].p.z)].push_back(i);
+  auto walled = [&](vec2 q) {
+    for (const GtamsMass *m : mass[at(q.x, q.y)])
+      if (gtamsPointIn(q.x, q.y, m->p, m->n)) return true;
+    return false;
+  };
+  // distance to the nearest carriageway's middle line; -1 on a cycle path
+  auto street = [&](vec2 q) {
+    float best = 1e9f;
+    const std::vector<int> *c = gtamsTravelCell(q.x, q.y);
+    if (!c) return best;
+    for (int e : *c) {
+      const GtamsWay &w = GTAMS_UNITS[e >> 16].ways[e & 0xffff];
+      for (int k = 0; k + 1 < w.n; k++) {
+        const vec2 a = w.p[k], d = w.p[k + 1] - a;
+        const float L = len(d);
+        if (L < 1e-3f) continue;
+        const vec2 o = vec2{-d.y, d.x} * (w.offset / L);
+        float t = 0;
+        const float g = gtamsSegDist(q.x, q.y, a + o, a + d + o, t);
+        if (w.kind == 1) {
+          if (g < w.width * .5f + .35f) return -1.f;
+        } else
+          best = std::min(best, g);
+      }
+    }
+    return best;
+  };
+  Rng q(90210);
+  auto stand = [&](vec2 c, float yaw) {  // true when one was set down
+    if (c.x < MAP_X0 + 8 || c.x > MAP_X1 - 8 || c.y < MAP_Z0 + 8 || c.y > MAP_Z1 - 8 || (gtamsOnSquare(c.x, c.y) && len(c) < 12.f)) return false;
+    const float r = q.f(), sd = street(c);
+    if (sd < 2.1f || sd > 11.f) return false;
+    Spot o;
+    o.kind = (int8_t)(r < .64f ? VK_BMX : r < .86f ? VK_SCOOTER : r < .95f ? VK_SPORTBIKE : VK_CHOPPER);
+    o.p = {c.x, 0, c.y};
+    o.yaw = yaw + (q.chance(.5f) ? PI : 0) + q.r(-.05f, .05f);
+    o.locked = q.chance(.2f);
+    o.posts = true;
+    const vec3 f = yawDir(o.yaw), h = VEH[o.kind].half;
+    for (float u : {-1.f, 0.f, 1.f}) {
+      const vec2 e{c.x + f.x * h.x * u, c.y + f.z * h.x * u};
+      if (gtamsInWaterPoly(e.x, e.y) || gtamsOnBridge(e.x, e.y) || walled(e)) return false;
+    }
+    spot.push_back(o);
+    const int me = (int)spot.size() - 1, cc = at(c.x, c.y);
+    for (int j = -1; j <= 1; j++)
+      for (int k = -1; k <= 1; k++) {
+        const int n = cc + j * NX + k;
+        if (n < 0 || n >= NX * NZ) continue;
+        for (int b : bay[n]) {
+          const Spot &z = spot[b];
+          const vec3 zf = yawDir(z.yaw), d = o.p - z.p, zh = VEH[z.kind].half;
+          const float c_ = fabsf(dot(f, zf)), s_ = sqrtf(std::max(0.f, 1 - c_ * c_));
+          if (fabsf(dot(d, zf)) < zh.x + h.x * c_ + h.z * s_ + .12f && fabsf(d.z * zf.x - d.x * zf.z) < zh.z + h.x * s_ + h.z * c_ + .12f) {
+            spot.pop_back();
+            return false;
+          }
+        }
+      }
+    bay[cc].push_back(me);
+    return true;
+  };
+  // canals: rows of one to six, nose to tail along the edge, then a gap
+  auto canal = [&](const vec2 *p, int n) {
+    for (int i = 0; i < n; i++) {
+      const vec2 a = p[i], d = p[(i + 1) % n] - a;
+      const float L = len(d);
+      if (L < 2.4f) continue;
+      const vec2 t = d * (1 / L);
+      vec2 nn{-t.y, t.x};
+      const vec2 mid = a + d * .5f;
+      if (gtamsPointIn(mid.x + nn.x * .3f, mid.y + nn.y * .3f, p, n)) nn = nn * -1.f;
+      int row = 1 + q.i(6);
+      for (float s = q.r(1.2f, 4.f); s < L - 1.2f;) {
+        stand(a + t * s + nn * 1.78f, atan2f(t.y, t.x));  // the bollards stand 1.15 m off the edge
+        s += 2.25f + (--row > 0 ? 0 : q.r(3.f, 9.f));
+        if (row <= 0) row = 1 + q.i(6);
+      }
+    }
+  };
+  canal(GTAMS_GELDERSEKADE, GTAMS_GELDERSEKADE_N);
+  canal(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N);
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.waterN; i++)
+      if (u.waters[i].p && u.waters[i].n >= 3) canal(u.waters[i].p, u.waters[i].n);
+  // facades: beside the doors (one each 4.6 m, gtamsFacadePark), some bays in a row, then none for a while
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.massN; i++) {
+      const GtamsMass &m = u.masses[i];
+      for (int e = 0; e < m.n; e++) {
+        const vec2 a = m.p[e], d = m.p[(e + 1) % m.n] - a;
+        const float L = len(d);
+        if (L < 3.6f) continue;
+        const vec2 t = d * (1 / L);
+        vec2 nn{-t.y, t.x};
+        const vec2 mid = a + d * .5f;
+        if (gtamsPointIn(mid.x + nn.x * .1f, mid.y + nn.y * .1f, m.p, m.n)) nn = nn * -1.f;
+        for (float s = 2.9f; s < L - 1.1f; s += 4.6f)
+          if (q.chance(.30f)) stand(a + t * s + nn * .62f, atan2f(t.y, t.x));
+      }
+    }
+}
+// Would spot a, moved to p, stand in another space's vehicle?
+inline bool Traffic::overlaps(int a, vec3 p) const {
+  const Spot &k = spot[a];
+  const vec3 f = yawDir(k.yaw), h = VEH[k.kind].half;
+  for (int i : near_) {
+    const Spot &z = spot[i];
+    if (i == a || z.kind < 0) continue;
+    const vec3 d = p - z.p;
+    if (fabsf(d.x) > 6 || fabsf(d.z) > 6) continue;
+    const vec3 zf = yawDir(z.yaw), zh = VEH[z.kind].half;
+    const float c = fabsf(dot(f, zf)), s = sqrtf(std::max(0.f, 1 - c * c));
+    if (fabsf(dot(d, zf)) < zh.x + h.x * c + h.z * s && fabsf(d.z * zf.x - d.x * zf.z) < zh.z + h.x * s + h.z * c) return true;
+  }
+  return false;
+}
+#endif
 // The kerb. A space keeps its car; when somebody drives it away the space stays empty for a while.
 inline void Traffic::parked(vec3 c) {
   if (len(flat(c - spotMid)) > 9) {
@@ -69044,9 +69189,9 @@ inline void Traffic::parked(vec3 c) {
       if (!live) continue;  // wait until the tile with its furniture is built
       const vec3 f = yawDir(k.yaw), sd{-f.z, 0, f.x};
       const VehSpec &vs = VEH[k.kind];
-      const bool car = vs.cls == VC_CAR;
+      const bool solid = vs.cls == VC_CAR || k.posts;
       auto clear = [&](vec3 q0) {
-        if (car)
+        if (solid)
           for (float u : {-vs.half.x * .8f, 0.f, vs.half.x * .8f}) {
             vec3 q = q0 + f * u + vec3{0, .25f, 0}, nn;
             if (W.collide(q, vs.half.z * .85f, .3f, 1.2f, nn)) return false;
@@ -69054,17 +69199,22 @@ inline void Traffic::parked(vec3 c) {
         for (float u : {-1.f, 1.f})
           for (float v : {-1.f, 1.f}) {
             const vec3 c = q0 + f * (u * vs.half.x) + sd * (v * vs.half.z);
-            if (gtamsInsideMass(c.x, c.z) || (car && gtamsInWater(c.x, c.z))) return false;
+            if (gtamsInsideMass(c.x, c.z)) return false;
           }
         return true;
       };
+      // Nearest clear place first: along the kerb, and off it by up to a metre (a quay bay beside
+      // its bollard row moves over to stand clear of the posts, the way cars park there).
       bool ok = false;
-      for (float d : {0.f, .6f, -.6f, 1.2f, -1.2f, 1.8f, -1.8f, 2.4f, -2.4f})
-        if (clear(k.p + f * d)) {
-          k.p = k.p + f * d;
-          ok = true;
-          break;
-        }
+      for (float side : {0.f, .35f, -.35f, .7f, -.7f, 1.05f, -1.05f}) {
+        for (float d : {0.f, .6f, -.6f, 1.2f, -1.2f, 1.8f, -1.8f})
+          if (clear(k.p + f * d + sd * side) && (d + side == 0 || !overlaps(o[e].second, k.p + f * d + sd * side)) && !gtamsInWater(k.p.x + f.x * d + sd.x * side, k.p.z + f.z * d + sd.z * side)) {
+            k.p = k.p + f * d + sd * side;
+            ok = true;
+            break;
+          }
+        if (ok) break;
+      }
       k.tested = true;
       if (!ok) {
         k.kind = -1;
@@ -70241,6 +70391,7 @@ inline void Traffic::gather(const Snap &s, const View &v) {
   }
   for (int i : near_) {
     const Spot &k = spot[i];
+    if (k.kind >= 0 && VEH[k.kind].cls != VC_CAR && len(k.p - v.eye) > 130) continue;  // a bike is a few pixels out there
     if (k.kind < 0) continue;  // a spot dropped for good: no stand-in (VEH[-1] drew a ghost bike nobody could take)
     if ((s.t - k.gone < 900 && s.t > k.gone) || !inView(k.p, 4) || len(k.p - v.eye) > 250 || real(PARKED + i)) continue;
     VehS o;
