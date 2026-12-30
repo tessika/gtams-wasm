@@ -191,6 +191,12 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
   commit (`Rebuilt WASM bundle: <what>`) and gives the user a test checkpoint with `tp(x, z, yaw)`
   lines (console helper in `MAP_EXTEND.md` §12). The user tests every major change in the browser
   before the next one.
+- **Intro frame profile** (`tools/shots/prof.mjs`): headless Chrome lets the intro panorama play
+  for `--secs` (30) and prints frame stats (mean, p50/p95/p99, frames over 20/33 ms, spike times);
+  without `--notrace` it also saves a Chrome trace and a CPU profile in `--out`. For WASM names,
+  build once with `--profiling-funcs`. 2026-12-30 baseline on the M3 Ultra: mean 41 ms, p50 33, p95 100
+  -> after the plate/bollard skips, the travel-way cell grid and late-frame far baking: mean 22.5,
+  p50 16.7, p95 50, p99 67. `node tools/shots/prof.mjs --url http://127.0.0.1:8777/index.html --notrace`
 - **Two-wheeler mount check** (`tools/shots/bikes_mount.js`, run through the shot tool's `--eval`; an async
   eval's return value is printed): at 10 canal/street spots it steps the walker next to up to 5 parked
   two-wheelers each (`wasm_dev_wetbikes(buf, -64)` lists all, a positive max only those with water or a
