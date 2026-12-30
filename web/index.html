@@ -1238,6 +1238,9 @@
       <button type="button" class="rail-btn is-icon-only" id="btn-audio" aria-label="Toggle sound" aria-pressed="false" title="Sound">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
       </button>
+      <button type="button" class="rail-btn is-icon-only" id="btn-online" aria-label="Online radio" aria-pressed="false" title="Online radio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8 18 3"/><rect x="2" y="8" width="20" height="12" rx="2"/><circle cx="8" cy="14" r="2.6"/><path d="M14 12h5M14 16h5"/></svg>
+      </button>
       <button type="button" class="rail-btn is-icon-only" id="btn-pad" aria-label="Show touch buttons" aria-pressed="false" title="Touch buttons">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M15.5 13.5h.01M18 11.5h.01"/></svg>
       </button>
@@ -1295,7 +1298,7 @@
         <div class="tool-row">
           <button type="button" class="rail-btn" id="btn-cam">Camera</button>
           <button type="button" class="rail-btn" id="btn-radio">Radio</button>
-          <button type="button" class="rail-btn" id="btn-world">World radio</button>
+          <button type="button" class="rail-btn" id="btn-world">Online radio</button>
           <button type="button" class="rail-btn" id="btn-help">Controls</button>
           <button type="button" class="rail-btn" id="btn-char">Character</button>
           <button type="button" class="rail-btn" id="btn-install">Install App</button>
@@ -2128,7 +2131,7 @@
           if (worldRadio) return;
           worldRadio = window.WorldRadio({
             stage: stage,
-            playing: function (on) { if (Module._wasm_world_radio) Module._wasm_world_radio(on ? 1 : 0); },
+            playing: function (on) { btnOnline.setAttribute('aria-pressed', on ? 'true' : 'false'); if (Module._wasm_world_radio) Module._wasm_world_radio(on ? 1 : 0); },
             opened: function (on) {
               if (!on) return;
               if (document.pointerLockElement === canvas) document.exitPointerLock();
@@ -2164,7 +2167,10 @@
 
       btnCam.addEventListener('click', function (ev) { unfocus(ev); setMoreOpen(false); initAudio(); pulseKey(K.CAM, 1); });
       btnRadio.addEventListener('click', function (ev) { unfocus(ev); setMoreOpen(false); initAudio(); if (worldRadio && worldRadio.on) worldRadio.next(); else pulseKey(K.MUSIC, 1); });
-      document.getElementById('btn-world').addEventListener('click', function (ev) { unfocus(ev); initAudio(); openWorldRadio(); });
+      const btnOnline = document.getElementById('btn-online');
+      [btnOnline, document.getElementById('btn-world')].forEach(function (b) {
+        b.addEventListener('click', function (ev) { unfocus(ev); initAudio(); openWorldRadio(); });
+      });
       btnSlowmo.addEventListener('click', function (ev) {
         unfocus(ev);
         setMoreOpen(false);

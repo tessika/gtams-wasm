@@ -111,7 +111,7 @@ window.WorldRadio = function (host) {
       state = 'off';
       cur = null;
       host.playing(false);
-      note('World radio: no connection');
+      note('Online radio: no connection');
       draw();
       return;
     }
@@ -123,7 +123,8 @@ window.WorldRadio = function (host) {
   au.addEventListener('ended', function () { if (cur) lost(); });
   function play(s, list) {
     if (list) queue = list.slice();
-    cur = s;
+    cur = mine.last = s;
+    save();
     title = '';
     again = false;
     host.playing(true);
@@ -134,7 +135,7 @@ window.WorldRadio = function (host) {
     const l = queue.filter(function (s) { return s === cur || s.url === (cur && cur.url) || !mine.bad[s.url]; });
     const at = l.findIndex(function (s) { return cur && s.url === cur.url; });
     const s = l[(at + by + l.length) % l.length];
-    if (!s || mine.bad[s.url]) { stop(); note('World radio: no station left in this list'); return; }
+    if (!s || mine.bad[s.url]) { stop(); note('Online radio: no station left in this list'); return; }
     play(s);
   }
   function stop() {
@@ -190,6 +191,7 @@ window.WorldRadio = function (host) {
     '#wr-note.on{opacity:1}' +
     '#wr .modal-dialog{display:flex;flex-direction:column;overflow:hidden;font-family:var(--font-ui)}' +
     '#wr .wr-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}' +
+    '#wr .wr-switch button{flex:1}' +
     '#wr .wr-now{flex:1 1 200px;min-width:0}#wr .wr-now b,#wr .wr-now span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#wr .wr-now span{color:var(--ink-muted);font-size:.84rem}' +
     '#wr select,#wr input[type=search]{min-height:44px;padding:0 10px;border:2px solid var(--border);border-radius:6px;background:var(--elev);color:var(--ink);font:500 16px var(--font-ui);user-select:text;-webkit-user-select:text}' +
     '#wr input[type=search]{flex:1 1 150px;min-width:0}#wr input[type=range]{width:110px;min-height:44px;accent-color:var(--accent)}' +
@@ -205,7 +207,17 @@ window.WorldRadio = function (host) {
     return e;
   }
   const btn = function (text, fn) { return el('button', { type: 'button', className: 'rail-btn', textContent: text, onclick: fn }); };
-  const nowB = el('b'), nowS = el('span'), bPlay = btn('Stop', function () { stop(); }), bNext = btn('Next', function () { step(1); });
+  const nowB = el('b'), nowS = el('span'), bNext = btn('Next', function () { step(1); });
+  // The switch: the game's own radio, or online (the last station heard, else the first of the list).
+  const bGame = btn('Game radio', function () { stop(); });
+  const bOnline = btn('Online radio', function () {
+    if (cur) return;
+    fails = 0;
+    if (mine.last) play(mine.last, shown.length ? shown : [mine.last]);
+    else if (shown.length) play(shown[0], shown);
+    else { wantFirst = true; show(); }
+  });
+  let wantFirst = false;
   const vol = el('input', { type: 'range', min: 0, max: 1, step: 0.05, value: mine.vol, ariaLabel: 'Radio volume', oninput: function () { mine.vol = +vol.value; au.volume = mine.vol; save(); } });
   const view = el('select', { ariaLabel: 'Stations', onchange: function () { mine.view = view.value; save(); find.value = ''; show(); } });
   [['world', 'Top of the world'], ['fav', 'My stations']].concat(COUNTRIES).forEach(function (c) { view.appendChild(el('option', { value: c[0], textContent: c[1] })); });
@@ -216,10 +228,11 @@ window.WorldRadio = function (host) {
   const list = el('ul'), skipped = btn('', function () { mine.bad = {}; save(); show(); });
   const bClose = btn('Close', function () { open(false); });
   let typing = 0, shown = [], asked = 0, isOpen = false;
-  const panel = el('div', { id: 'wr', className: 'modal-backdrop is-hidden', role: 'dialog', ariaLabel: 'World radio', onclick: function (e) { if (e.target === panel) open(false); } }, [
+  const panel = el('div', { id: 'wr', className: 'modal-backdrop is-hidden', role: 'dialog', ariaLabel: 'Radio', onclick: function (e) { if (e.target === panel) open(false); } }, [
     el('div', { className: 'modal-dialog' }, [
-      el('div', { className: 'modal-head' }, [el('h2', { textContent: 'World radio' }), bClose]),
-      el('div', { className: 'wr-row' }, [el('div', { className: 'wr-now' }, [nowB, nowS]), vol, bNext, bPlay]),
+      el('div', { className: 'modal-head' }, [el('h2', { textContent: 'Radio' }), bClose]),
+      el('div', { className: 'wr-row wr-switch' }, [bGame, bOnline]),
+      el('div', { className: 'wr-row' }, [el('div', { className: 'wr-now' }, [nowB, nowS]), vol, bNext]),
       el('div', { className: 'wr-row' }, [view, by, find]),
       list,
       el('div', { className: 'wr-row', style: 'margin:8px 0 0' }, [skipped]),
@@ -238,9 +251,10 @@ window.WorldRadio = function (host) {
   }
   function line(s) { return [s.name, s.country, s.genre].filter(Boolean).join(' · '); }
   function draw() {
-    nowB.textContent = cur ? cur.name : 'Off';
-    nowS.textContent = !cur ? 'Pick a station' : state === 'tuning' ? 'Tuning in…' : title || [cur.country, cur.genre].filter(Boolean).join(' · ') || 'On air';
-    bPlay.disabled = !cur;
+    nowB.textContent = cur ? cur.name : 'Game radio';
+    nowS.textContent = !cur ? 'Switch to online radio, or pick a station below' : state === 'tuning' ? 'Tuning in…' : title || [cur.country, cur.genre].filter(Boolean).join(' · ') || 'On air';
+    bGame.setAttribute('aria-pressed', cur ? 'false' : 'true');
+    bOnline.setAttribute('aria-pressed', cur ? 'true' : 'false');
     bNext.disabled = !cur;
     const n = Object.keys(mine.bad).length;
     skipped.style.display = n ? '' : 'none';
@@ -270,7 +284,10 @@ window.WorldRadio = function (host) {
     fill([], 'Loading stations…');
     try {
       const l = (await get()).filter(function (s) { return !mine.bad[s.url]; });
-      if (me === asked) fill(l, 'No stations found');
+      if (me !== asked) return;
+      fill(l, 'No stations found');
+      if (wantFirst && l.length) play(l[0], l);
+      wantFirst = false;
     } catch (_) { if (me === asked) fill([], 'The station directory does not answer. Your own stations still work.'); }
   }
   function show() {
