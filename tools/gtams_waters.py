@@ -25,11 +25,31 @@ def _is_water(t):
     return t.get("natural") == "water" or bool(t.get("water")) or t.get("waterway") in ("canal", "riverbank", "river")
 
 
+import glob
+import json
+
+
+def built_strips(strip):
+    """Every strip already built (from data/gtams/*_sources.json) plus the Nieuwmarkt base and
+    this strip: a water way centred in one of them belongs to that strip (its centroid loop)."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out = [(-320.0, 320.0, -340.0, 360.0), tuple(strip)]  # the base box, this strip
+    for f in glob.glob(os.path.join(root, "data", "gtams", "*_sources.json")):
+        try:
+            st = json.load(open(f)).get("strip")
+        except Exception:
+            st = None
+        if st:
+            out.append((st["x0"], st["x1"], st["z0"], st["z1"]))
+    return out
+
+
 def strip_waters(osm, strip, owned_ids, xz, earclip, centroid, log=print):
     """strip: (x0, x1, z0, z1). owned_ids: ids already emitted by this or earlier units.
     xz(lat, lon) -> (x, z); earclip(pts) -> tris; centroid(pts) -> (cx, cz)."""
     x0, x1, z0, z1 = strip
     clipbox = box(x0, z0, x1, z1)
+    owners = built_strips(strip)
     rings = []  # (id, pts)
     for e in osm.get("elements", []):
         t = e.get("tags") or {}
@@ -59,7 +79,9 @@ def strip_waters(osm, strip, owned_ids, xz, earclip, centroid, log=print):
             pts = [xz(p["lat"], p["lon"]) for p in e["geometry"]]
             if len(pts) >= 3:
                 cx, cz = centroid(pts)
-                if not (x0 <= cx < x1 and z0 <= cz < z1):  # a way centred here is the strip's own loop
+                # only water no built strip owns: a way centred in a strip is that strip's (its
+                # centroid loop); taking it here stole it from its owner (the Lijnbaansgracht)
+                if not any(a0 <= cx < a1 and b0 <= cz < b1 for a0, a1, b0, b1 in owners):
                     rings.append((e["id"], pts))
     out = []
     for rid, pts in rings:

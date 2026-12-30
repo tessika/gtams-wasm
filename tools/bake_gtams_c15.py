@@ -593,6 +593,14 @@ def main() -> None:
         waters.append({"id": el["id"], "pts": pts, "tris": tris})
         source_waters.append(el["id"])
 
+    # Water the centroid rule misses: relations and big unowned water ways, clipped to the strip
+    # (tools/gtams_waters.py).
+    from gtams_waters import strip_waters
+    owned = set(prior_ids) | set(base_emitted) | {w["id"] for w in waters}
+    for w in strip_waters(osm, STRIP, owned, A01.xz, A01.earclip, centroid):
+        waters.append(w)
+        source_waters.append(w["id"])
+
     # No street of this strip crosses open water without a deck (locks, quay crossings): tools/gtams_bridges.py.
     bridges = cover_water_crossings(ways, waters, bridges, osm=osm)
     bridges = merge_parallel_decks(bridges)

@@ -2911,58 +2911,20 @@ static const int C13_WATER_6_TRI[][3] = {
 static const int C13_WATER_6_TRI_N = 89;
 
 static const vec2 C13_WATER_7[] = {
-    {285.269f, 717.525f},
-    {286.522f, 713.964f},
-    {284.165f, 710.392f},
-    {289.505f, 708.801f},
-    {286.379f, 698.975f},
-    {281.366f, 700.544f},
-    {281.223f, 700.555f},
-    {281.148f, 700.555f},
-    {281.080f, 700.488f},
-    {281.046f, 700.377f},
-    {281.100f, 700.188f},
-    {281.652f, 696.171f},
-    {279.854f, 694.457f},
-    {232.602f, 709.123f},
-    {197.381f, 720.000f},
-    {276.229f, 720.000f}
-};
-static const int C13_WATER_7_N = 16;
-
-static const int C13_WATER_7_TRI[][3] = {
-    {0, 14, 15},
-    {0, 13, 14},
-    {13, 11, 12},
-    {13, 10, 11},
-    {13, 9, 10},
-    {0, 9, 13},
-    {0, 8, 9},
-    {0, 7, 8},
-    {0, 6, 7},
-    {0, 5, 6},
-    {5, 3, 4},
-    {5, 2, 3},
-    {0, 2, 5},
-    {2, 0, 1}
-};
-static const int C13_WATER_7_TRI_N = 14;
-
-static const vec2 C13_WATER_8[] = {
     {229.176f, 387.827f},
     {251.726f, 384.377f},
     {287.251f, 360.000f},
     {266.376f, 360.000f}
 };
-static const int C13_WATER_8_N = 4;
+static const int C13_WATER_7_N = 4;
 
-static const int C13_WATER_8_TRI[][3] = {
+static const int C13_WATER_7_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C13_WATER_8_TRI_N = 2;
+static const int C13_WATER_7_TRI_N = 2;
 
-static const vec2 C13_WATER_9[] = {
+static const vec2 C13_WATER_8[] = {
     {8.764f, 707.899f},
     {9.806f, 708.979f},
     {14.143f, 720.000f},
@@ -2998,9 +2960,9 @@ static const vec2 C13_WATER_9[] = {
     {55.410f, 687.825f},
     {7.252f, 706.564f}
 };
-static const int C13_WATER_9_N = 34;
+static const int C13_WATER_8_N = 34;
 
-static const int C13_WATER_9_TRI[][3] = {
+static const int C13_WATER_8_TRI[][3] = {
     {33, 31, 32},
     {33, 30, 31},
     {27, 25, 26},
@@ -3034,21 +2996,21 @@ static const int C13_WATER_9_TRI[][3] = {
     {3, 1, 2},
     {3, 0, 1}
 };
-static const int C13_WATER_9_TRI_N = 32;
+static const int C13_WATER_8_TRI_N = 32;
 
-static const vec2 C13_WATER_10[] = {
+static const vec2 C13_WATER_9[] = {
     {315.160f, 689.917f},
     {318.286f, 699.765f},
     {320.000f, 699.236f},
     {320.000f, 688.353f}
 };
-static const int C13_WATER_10_N = 4;
+static const int C13_WATER_9_N = 4;
 
-static const int C13_WATER_10_TRI[][3] = {
+static const int C13_WATER_9_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C13_WATER_10_TRI_N = 2;
+static const int C13_WATER_9_TRI_N = 2;
 
 static const GtamsWater C13_WATERS[] = {
     {C13_WATER_0, C13_WATER_0_N, C13_WATER_0_TRI, C13_WATER_0_TRI_N},
@@ -3061,9 +3023,8 @@ static const GtamsWater C13_WATERS[] = {
     {C13_WATER_7, C13_WATER_7_N, C13_WATER_7_TRI, C13_WATER_7_TRI_N},
     {C13_WATER_8, C13_WATER_8_N, C13_WATER_8_TRI, C13_WATER_8_TRI_N},
     {C13_WATER_9, C13_WATER_9_N, C13_WATER_9_TRI, C13_WATER_9_TRI_N},
-    {C13_WATER_10, C13_WATER_10_N, C13_WATER_10_TRI, C13_WATER_10_TRI_N},
 };
-static const int C13_WATERS_N = 11;
+static const int C13_WATERS_N = 10;
 
 static const vec2 C13_MASS_0[] = {
     {261.411f, 639.153f},

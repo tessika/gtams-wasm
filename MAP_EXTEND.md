@@ -359,6 +359,8 @@ corridor.audit(audit_ways, audit_masses, label=" C-11")      # 7. must print 0
 | `tools/gtams_passages.py` | `osm = apply_building_passages(osm)` right after `fetch_osm()` | `tunnel`/`covered=building_passage` ways are public routes under a building (Dirk van Hasseltssteeg, Beurspassage, part of Nieuwendijk, Prinsenhofssteeg). The passage becomes a street and the building is split along it, every piece kept. Treated as "indoor", they became walls and dead ends. Centraal's own tunnels are left for the station work. |
 | `tools/gtams_frontage.py` | `wall_fronts_street(poly, streets, FRONTAGE_M)` | Light-map rule: bake a building only when its **nearest wall** is within `FRONTAGE_M` of an outdoor street. Measuring from the centroid dropped deep buildings whose facade is on the street (three on Rokin's east side). |
 | `tools/gtams_bridges.py` | `bridges = merge_parallel_decks(bridges)` before writing | OSM draws one wide crossing as several parallel `bridge=yes` ways. Baked separately they overlap with different arches: false floors, rails and side walls through the middle (Stationsplein, Sint Nicolaasbrug). |
+| `tools/gtams_bridges.py` | `bridges = cover_water_crossings(ways, waters, bridges, osm=osm)` before the merge | No street or path crosses open water without a deck (locks, thin quay slivers): a flat deck is laid wherever a centreline crosses any OSM water ring. Vehicles fell through at Heiligewegssluis. |
+| `tools/gtams_waters.py` | after the strip's water loop: `for w in strip_waters(osm, STRIP, owned, A01.xz, A01.earclip, centroid): waters.append(w); source_waters.append(w["id"])` | The centroid rule misses water mapped as a multipolygon **relation** (the Amstel, relation 8730108) and big water ways centred in no built strip. Relations are polygonised from their member lines (outers minus inners) and every strip they cross clips its own slice; plain ways are taken only when no built strip (from `*_sources.json`) owns their centroid. The Amstel was missing from C-13/C-32 without it. Check with a quay test (water beside the canal-named quay streets, ~90%). |
 | `data/gtams/<unit>_sources.json` | read every prior unit's `osm_way_ids`; read `base_sources.json` for base | Ownership is what a unit **emitted**. Inferring it from `base_osm.json` left two holes (~56 m and ~47 m) in the Damrak west facade and 93 buildings undrawn. |
 
 Current adoption (be aware when you touch an old baker): `c03` uses all of corridor, passages
@@ -366,7 +368,7 @@ and bridge merge; `c04`, `c05` use corridor + passages; `c08`, `c09`, `c10` use 
 passages + frontage; `c01`, `c02` use passages only; `base` uses none of them (it is the
 untouchable reference). Only `c03` calls `merge_parallel_decks`; C10 has 10 candidate lane groups
 still to review against photos before enabling it there (see `DEV.md` §1.7, roadmap item 1). A new
-baker uses all four.
+baker uses all of them (`c13`, `c15`, `c30`, `c31`, `c32` are the current template).
 
 ### 6.4 Baker contract (checklist)
 
