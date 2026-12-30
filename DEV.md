@@ -242,7 +242,9 @@ Build the skeleton and zoning now so areas can be assigned to builders later; on
 undeveloped areas are hidden like undiscovered GTA map areas.
 
 **Open bugs / issues:**
-1. Traffic road graph (`roads.inc`): ways join only at shared end points and one-way direction
+1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
+   crossings/T-junctions, dead-end one-way stubs two-way; the car network remains 44 pieces
+   because the car-free centre splits it). Remaining:  and one-way direction
    comes from the OSM drawing order, so traffic routes are mostly impossible and vehicles face the
    wrong way on one-ways (roadblocks). The GPS no longer uses it (`nav.inc`); traffic still does.
    Fix: split at crossings/T-junctions like `nav.inc`, real `oneway` tags from the bakers.
@@ -251,7 +253,13 @@ undeveloped areas are hidden like undiscovered GTA map areas.
 3. 16 street-over-water holes left in the Nieuwmarkt base data (e.g. Sint Antoniesluis) and one
    C04 footway: `tools/harness/holes.cpp`. Base needs the user's OK.
 4. 37 dead ends into a wall (`run.sh`): check against OSM, fix in the bakers.
-5. Nieuwe Kerk is a 6 m generic mass: model it as a landmark (`landmarks.inc`).
+5. ~~Nieuwe Kerk~~ done (landmark). Hotel Twenty Seven (Dam 27) and The Grand (OZ Voorburgwal 197)
+   find no qualifying wall: place their anchors by hand on a wall that passes `anchor <id>`
+   (relaxing the corridor gate for hotels moved Hotel The Exchange onto an inward wall: reverted).
+5b. `tools/shots/shot.mjs`: the first shot after a fresh boot has a black band in its lower ~40%
+   (later shots are fine). Not the CSS/visibility layout, not resize/mobile: still open.
+5c. Two-wheelers squeeze out of jams (2026-12-30, `Traffic::think`, `a.squeeze`): watch for bikes
+   riding through each other too often; cars still wait.
 6. Careers need a browser pass: courier box on the bike visible at all angles, ratings/tips,
    multi-stop jobs, a taxi rank at Centraal.
 7. Smaller: station shops (C06 not scanned for branded fronts); `gtams_place.py` doesn't parse
