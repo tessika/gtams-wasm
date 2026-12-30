@@ -1089,6 +1089,23 @@
     }
     #char-panel .modal-head { margin: 0; }
     #char-panel .modal-head h2 { font-size: 1.15rem; }
+    #char-who, #char-poses { position: absolute; left: calc(12px + var(--safe-left)); display: flex; gap: 6px; flex-wrap: wrap; cursor: auto; }
+    #char-who { top: calc(12px + var(--safe-top)); }
+    #char-who .rail-btn { min-width: 84px; }
+    #char-poses { bottom: calc(12px + var(--safe-bottom)); max-width: calc(100% - min(390px, 48%) - 36px); }
+    #char-who .rail-btn, #char-poses .rail-btn { background: var(--surface-scrim); }
+    #char-who [aria-pressed="true"], #char-poses [aria-pressed="true"] { background: var(--accent); color: #111; }
+    .char-lock { flex: 0 0 38px; padding: 0; opacity: .55; }
+    .char-lock[aria-pressed="true"] { opacity: 1; border-color: var(--accent); }
+    #char-panel .is-idle { display: none; }
+    @media (max-width: 700px) and (orientation: portrait) {
+      #char-poses { bottom: calc(56% + 14px + var(--safe-bottom)); max-width: 92px; flex-direction: column; }
+      #char-who { flex-direction: column; left: auto; right: calc(12px + var(--safe-right)); }
+    }
+    @media (max-height: 480px) {  /* a phone on its side: the room goes to the list */
+      #char-panel #char-note:not(.is-bad) { display: none; }
+      #char-panel .rail-btn, #char-panel .char-value { min-height: 34px; padding-block: 2px; }
+    }
     #char-tabs, .char-row { display: flex; gap: 6px; }
     #char-tabs .rail-btn, #char-foot .rail-btn { flex: 1 1 0; min-width: 0; padding: 0 4px; font-size: 0.78rem; }
     #char-body {
@@ -1358,6 +1375,17 @@
 
     <!-- Character editor: the controls are built from the engine's table (src/gtams/character.inc) -->
     <section id="char-editor" class="is-hidden" role="dialog" aria-modal="true" aria-labelledby="char-title">
+      <div id="char-who" role="group" aria-label="Man or woman">
+        <button type="button" class="rail-btn" data-woman="0">Man</button>
+        <button type="button" class="rail-btn" data-woman="1">Woman</button>
+      </div>
+      <div id="char-poses" role="group" aria-label="Pose">
+        <button type="button" class="rail-btn" data-pose="0">Stand</button>
+        <button type="button" class="rail-btn" data-pose="1">Walk</button>
+        <button type="button" class="rail-btn" data-pose="2">Dance</button>
+        <button type="button" class="rail-btn" data-pose="3">Hands up</button>
+        <button type="button" class="rail-btn" data-pose="4">Box</button>
+      </div>
       <div id="char-panel">
         <div class="modal-head">
           <h2 id="char-title">Gira la moda</h2>
@@ -1371,6 +1399,7 @@
         <p id="char-note" role="status"></p>
         <div id="char-foot" class="char-row">
           <button type="button" class="rail-btn" id="char-random">Surprise</button>
+          <button type="button" class="rail-btn" id="char-undo" disabled>Undo</button>
           <button type="button" class="rail-btn" id="char-default">Default</button>
           <button type="button" class="rail-btn" id="char-export">Export</button>
           <button type="button" class="rail-btn" id="char-import">Import</button>
@@ -2752,6 +2781,10 @@
           Module._wasm_char_open(1);
           charBefore = Module._wasm_char_edited() ? charRecord() : null;
           charYaw = 0;
+          charPast = [];
+          charLast = '';
+          charBack = false;
+          charPose(0);
           charBox.classList.remove('is-hidden');
           stage.classList.add('is-char');
           charSay(usingTouch ? 'Drag the picture to turn around.' : 'Drag to turn. Arrow keys pick and spin the wheels.');
@@ -2794,9 +2827,46 @@
         next.addEventListener('click', function () { step(1); });
         return { row: row, prev: prev, next: next };
       }
-      function charChanged() { charShow.forEach(function (f) { f(); }); }
+      // Undo: the whole character before each change. A slider or a colour picker being dragged counts as one change.
+      let charPast = [], charLast = '', charLocks = 0, charBack = false;
+      const LOCKS = ['head', 'top', 'bottom', 'shoes', 'person'];
+      function charMark(what) {
+        if (what && what === charLast) return;
+        charLast = what || '';
+        charPast.push(Module._wasm_char_edited() ? charFields().map(function (f, i) { return Module._wasm_char_get(i); }) : null);
+        if (charPast.length > 60) charPast.shift();
+      }
+      function charUndo() {
+        if (!charPast.length) return;
+        window.clearTimeout(charSpin);
+        const was = charPast.pop();
+        charLast = '';
+        Module._wasm_char_default();
+        if (was) was.forEach(function (v, i) { Module._wasm_char_set(i, v); });
+        charRewind();
+      }
+      function charRewind() {  // turns the wheels to what the character has on
+        Module._wasm_char_wheel(0, 0);
+        charChanged();
+      }
+      function charLook(back) {  // shows the back while something there is being changed, and the front again after it
+        if (back === charBack) return;
+        charBack = back;
+        charYaw = back ? 2.7 : 0;
+        charView();
+      }
+      function charChanged() {
+        const w = Module._wasm_char_get(0), n = document.getElementById('char-undo');
+        document.querySelectorAll('#char-who button').forEach(function (b) { b.setAttribute('aria-pressed', Number(b.dataset.woman) === w ? 'true' : 'false'); });
+        n.disabled = !charPast.length;
+        charShow.forEach(function (f) { f(); });
+      }
       function charSet(i, v) {
+        const f = charFields()[i];
+        if (Module._wasm_char_get(i) !== v) charMark(f.kind === SLIDER || f.kind === COLOUR ? f.key : '');
+        charLook(f.key === 'bag' ? v !== 0 : f.key === 'bagColour' || f.key === 'print');
         Module._wasm_char_set(i, v);
+        if (f.kind !== SLIDER && f.kind !== COLOUR) Module._wasm_char_show(3);
         charChanged();
       }
       function charControl(f, i) {
@@ -2850,6 +2920,15 @@
         s.row.append(name, s.prev, v, s.next);
         return s.row;
       }
+      function charLock(k) {
+        const b = charEl('button', 'rail-btn char-lock');
+        b.setAttribute('aria-label', 'Keep the ' + LOCKS[k] + ' when spinning');
+        b.title = 'Keep this when spinning';
+        const show = function () { const on = charLocks >> k & 1; b.textContent = on ? '\u{1F512}' : '\u{1F513}'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+        b.addEventListener('click', function () { charLocks ^= 1 << k; show(); });
+        show();
+        return b;
+      }
       function charDraw() {
         charShow = [];
         charTabs.textContent = '';
@@ -2870,6 +2949,16 @@
           spin.style.borderColor = 'var(--accent)';
           spin.addEventListener('click', charSpinAll);
           charBody.append(spin);
+          const o = charStepper('Outfit', function (d) {
+            charMark('');
+            charLook(false);
+            Module._wasm_char_outfit(d);
+            Module._wasm_char_show(2);
+            charChanged();
+          }), who = charEl('div', 'char-value');
+          charShow.push(function () { who.textContent = 'Whole outfit'; who.append(charEl('small', '', engineText(Module._wasm_char_outfit(0)))); });
+          o.row.append(o.prev, who, o.next);
+          charBody.append(o.row);
           charInfo.wheels.forEach(function (n, w) {
             const s = charStepper(n, function (d) { charTurn(w, d); }), v = charEl('button', 'char-value');
             s.row.classList.add('char-wheel');
@@ -2881,14 +2970,23 @@
               v.textContent = t[0];
               v.append(charEl('small', '', t[1] || 'your own mix'));
             });
-            s.row.append(s.prev, v, s.next);
+            s.row.append(s.prev, v, s.next, charLock(w));
             charBody.append(s.row);
           });
           charBody.append(charEl('p', 'tool-group-title', charInfo.wheels[charWheel]));
         }
         charFields().forEach(function (f, i) {
-          if (f.tab === charTab && (charTab !== 0 || f.strip === charWheel + 1)) charBody.append(charControl(f, i));
+          if (f.key === 'body' || f.tab !== charTab || (charTab === 0 && f.strip !== charWheel + 1)) return;  // the body: the switch above the picture
+          const row = charControl(f, i);
+          if (f.need !== undefined) charShow.push(function () { row.classList.toggle('is-idle', !(f.mask >> Module._wasm_char_get(f.need) & 1)); });
+          charBody.append(row);
         });
+        if (charTab === 1) {
+          const row = charEl('div', 'char-row');
+          row.append(charEl('span', 'char-name', 'Keep body and face when spinning'), charLock(4));
+          charBody.append(row);
+        }
+        charLook(false);
         charChanged();
         charView();
       }
@@ -2899,24 +2997,31 @@
         charBody.scrollTop = top;
       }
       function charTurn(w, d) {
+        charMark('');
+        charLook(false);
         Module._wasm_char_wheel(w, d);
+        Module._wasm_char_show(1);
         if (charWheel !== w) charPick(w);
         else charChanged();
       }
       function charSpinAll() {  // the wheels run together and stop one after the other
         window.clearTimeout(charSpin);
         const n = charInfo.wheels.length, calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        for (let w = 0; w < n; w++) Module._wasm_char_wheel(w, 1 + Math.floor(Math.random() * 200));
+        const free = function (w) { return !(charLocks >> w & 1); };
+        charMark('');
+        charLook(false);
+        for (let w = 0; w < n; w++) if (free(w)) Module._wasm_char_wheel(w, 1 + Math.floor(Math.random() * 200));
         let k = calm ? 99 : 0;
         (function tick() {
           let on = false;
           for (let w = 0; w < n; w++)
-            if (k < 6 + w * 4) {
+            if (free(w) && k < 6 + w * 4) {
               Module._wasm_char_wheel(w, 1);
               on = true;
             }
           charChanged();
           k++;
+          Module._wasm_char_show(on ? 3 : 2);
           if (on) charSpin = window.setTimeout(tick, 45 + k * 5);
         })();
       }
@@ -2960,6 +3065,7 @@
           const got = charParse(text);
           if (got.error) { charSay(got.error, true); return; }
           window.clearTimeout(charSpin);
+          charMark('');
           charWear(got.values);
           Module._wasm_char_open(0);  // turns the wheels to what was read
           Module._wasm_char_open(1);
@@ -2982,15 +3088,35 @@
       });
       document.getElementById('char-random').addEventListener('click', function () {
         window.clearTimeout(charSpin);
-        Module._wasm_char_random();
+        charMark('');
+        charLook(false);
+        Module._wasm_char_random(charLocks);
+        Module._wasm_char_show(2);
         charChanged();
       });
       document.getElementById('char-default').addEventListener('click', function () {
         window.clearTimeout(charSpin);
+        charMark('');
         Module._wasm_char_default();
         charChanged();
-        charSay('The default hero.');
+        charSay('The default hero. Undo brings yours back.');
       });
+      document.getElementById('char-undo').addEventListener('click', charUndo);
+      document.querySelectorAll('#char-who button').forEach(function (b) {
+        b.addEventListener('click', function () {
+          if (Number(b.dataset.woman) === Module._wasm_char_get(0)) return;
+          charMark('');
+          charLook(false);
+          Module._wasm_char_gender(Number(b.dataset.woman));
+          Module._wasm_char_show(2);
+          charChanged();
+        });
+      });
+      function charPose(k) {
+        Module._wasm_char_pose(k);
+        document.querySelectorAll('#char-poses button').forEach(function (b) { b.setAttribute('aria-pressed', Number(b.dataset.pose) === k ? 'true' : 'false'); });
+      }
+      document.querySelectorAll('#char-poses button').forEach(function (b) { b.addEventListener('click', function () { charPose(Number(b.dataset.pose)); }); });
       document.getElementById('char-done').addEventListener('click', function () { setCharOpen(false, true); });
       document.getElementById('char-cancel').addEventListener('click', function () { setCharOpen(false, false); });
       document.getElementById('btn-char').addEventListener('click', function (ev) { unfocus(ev); initAudio(); setCharOpen(true); });

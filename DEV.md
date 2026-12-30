@@ -141,6 +141,15 @@ brings back the default hero.
 - **Wheels** ("gira la moda"): head, top, bottom and shoes. The strips are cut from the generators
   that dress the street (`citizenLook`, `roleLook`, `castLook` ...), so new NPC clothes turn up by
   themselves. Never copy clothes or option lists into the page.
+- **Man | Woman** above the picture (`CharEditor::gender`): hair and beard change along and come back
+  when it is switched back. Surprise keeps the chosen one.
+- **Whole outfit** (`outfit`): the clothes, hat, shoes and bag of one model per name in `model`, on the
+  player's own body, face and hair. New roles and story characters join by themselves.
+- **Locks** (page, `charLocks`): bits 0-3 the wheels, 4 body and face; Spin and Surprise leave them alone.
+- **Undo** (page, `charMark` before every change): 60 steps; dragging one slider or colour is one step.
+- **Poses** (`stand`): the game's own walk, dance and fight clips. The figure twirls when clothes change and
+  turns its back while the bag or the print is being changed (`charLook`).
+- **Idle controls** are hidden: `CHAR_NEED` says which option of which field a control needs.
 - **Nobody edited** (`gHeroOwnOn` false): `skaterLook()` returns exactly the hero it always did.
 - **Careers**: the default hero changes clothes as before. An edited character chooses under
   "On a job, wear": *Work clothes* (the career's outfit on his own body, face and hair; no hat) or
@@ -171,7 +180,7 @@ version.
 (on foot, two wheels, car, and as taxi driver and courier); a few edited characters in the same
 places; reload; export, Default, import; a broken file (must say so and change nothing); a phone
 width. From the console: `Module._wasm_char_set(field, value)`, `_wasm_char_wheel(strip, steps)`,
-`_wasm_char_random()`, `_wasm_char_default()`.
+`_wasm_char_random(locks)`, `_wasm_char_outfit(1)`, `_wasm_char_gender(1)`, `_wasm_char_pose(0..4)`, `_wasm_char_default()`.
 
 ### 1.3 Live map
 
@@ -385,7 +394,7 @@ coffeeshops, hotels and attractions per strip; expansion into West.
   window and arched passage, seen from (-972, 1349). Debug report and photo attached. Medium. Recommend: yes, a second pass on the front.
 - #14 "Madame Tussauds": the Peek & Cloppenburg building on the Dam (hipped roof, round window, Madame Tussauds letters), seen from
   (-528, -34). Debug report and photo attached. Medium. Recommend: yes, it completes the Dam next to the palace and the Bijenkorf.
-- #15 "Marnix Bowl": the concrete skate park by the Marnixstraat (bowl, quarter pipe, ledges, graffiti), at (-1367, -955). Debug report
+- #15 "Marnix Bowl" (**approved by the user on 2026-12-30, to start once the character editor is approved**): the concrete skate park by the Marnixstraat (bowl, quarter pipe, ledges, graffiti), at (-1367, -955). Debug report
   and photo attached. Medium to large: the bowl must be rideable. Recommend: yes, it suits the skateboard; after the three above.
 
 **Open bugs / issues:**

@@ -32694,10 +32694,6 @@ static const Mesh &hatMesh(int type, int q) {
             return vec3{p.x + out, .052f + d - .030f * s * s * (.35f + v) - .012f * v * v, p.z * (1 + .04f * v)};
           },
           [=](float, float, vec3) { return slot(C_HAT2, d < 0 ? .55f : 1); });
-    if (q) {  // the badge on the front panel: the cap's own colour unless the wearer has an emblem
-      b.st = S(slot(C_TRIM));
-      b.ball({.112f, .092f, 0}, {.006f, .014f, .020f}, 8, 6);
-    }
   }
   if (type == 3) {
     static const Row r[] = {{.028f, .056f, 1, C_HAT, .80f},     {.030f, .058f, 1, C_HAT, .95f}, {.046f, .034f, 1, C_HAT, .92f},
@@ -33596,6 +33592,13 @@ static void drawPerson(MB &m, const Skel &s, const Look &L, int lod) {       // 
     stamp(m, hatMesh(2, Q), X * frame({-1, 0, 0}, {0, 1, 0}, {0, 0, -1}, {.004f, .008f, 0}), pal);
   else if (L.hatT)
     stamp(m, hatMesh(L.hatT, Q), X, pal);
+  if (Q && L.hatT == 2 && L.wear & WR_POLITIE) {  // the emblem on a policeman's cap; anybody else's cap is plain
+    const mat4 was = m.X;
+    m.X = X;
+    m.st = pal[C_TRIM];
+    m.ball({.112f, .092f, 0}, {.006f, .014f, .020f}, 8, 6);
+    m.X = was;
+  }
   if (Q) {
     m.X = X;
     if (L.glasses) {
@@ -81918,7 +81921,8 @@ EMSCRIPTEN_KEEPALIVE void wasm_char_open(int on) {
   if (!gHeroOwnOn) charEd.rec = charOf(charDefault());
   charEd.find();
   charEd.open = on != 0;
-  charEd.yaw = charEd.close = charEd.zoom = 0;
+  charEd.yaw = charEd.turnAt = charEd.close = charEd.zoom = 0;
+  charEd.pose = 0, charEd.twirl = -1;
   WasmApp::clearAllInput();
   R.envBakeValid = false;
 }
@@ -81939,8 +81943,16 @@ EMSCRIPTEN_KEEPALIVE const char *wasm_char_wheel(int s, int by) {  // turns whee
   if (by) charEd.turn(s + 1, by);
   return charEd.label(s + 1);
 }
-EMSCRIPTEN_KEEPALIVE void wasm_char_random() {
-  if (charEd.open) charEd.person();
+EMSCRIPTEN_KEEPALIVE void wasm_char_random(int keep) {  // keep: bits 0..3 the wheels that are locked, 4 the person
+  if (charEd.open) charEd.person(keep);
+}
+EMSCRIPTEN_KEEPALIVE const char *wasm_char_outfit(int by) { return charEd.open ? charEd.outfit(by) : ""; }  // a whole set of clothes; whose it is
+EMSCRIPTEN_KEEPALIVE void wasm_char_gender(int woman) {
+  if (charEd.open) charEd.gender(woman != 0);
+}
+EMSCRIPTEN_KEEPALIVE void wasm_char_pose(int k) { charEd.pose = std::max(0, std::min(4, k)); }  // CharEditor::stand
+EMSCRIPTEN_KEEPALIVE void wasm_char_show(int kind) {  // 1 a twirl to show the new clothes, 2 with a cheer, 3 only a click
+  if (charEd.open) charEd.flourish(kind);
 }
 // yaw: the turntable. cx, cy, room: middle and height of the part of the picture the panel leaves free, as shares. close: 1 for the face.
 EMSCRIPTEN_KEEPALIVE void wasm_char_view(float yaw, float cx, float cy, float room, int close) {

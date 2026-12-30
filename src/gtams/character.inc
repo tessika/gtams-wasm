@@ -17,7 +17,7 @@ enum CharField {
   CF_BOTTOM, CF_BOTTOMC, CF_FIT,
   CF_SHOE, CF_SHOEC, CF_SOLEC,
   CF_BAG, CF_BAGC,
-  CF_SCARF, CF_TIE, CF_CAMERA, CF_POUCH, CF_BELT, CF_VEST, CF_APRON, CF_BADGE, CF_PATCH, CF_BRASS,
+  CF_SCARF, CF_TIE, CF_CAMERA, CF_POUCH, CF_BELT, CF_VEST, CF_APRON, CF_BADGE, CF_PATCH, CF_BRASS, CF_POLITIE,
   CF_WORK,
   CF_N
 };
@@ -69,13 +69,20 @@ static const CharRow CHAR_FIELD[CF_N] = {
     {"badge", "Badge", 3, CK_SWITCH, 0, 1, CS_TOP, ""},
     {"patch", "Shoulder patches", 3, CK_SWITCH, 0, 1, CS_TOP, ""},
     {"brass", "Brass buttons", 3, CK_SWITCH, 0, 1, CS_TOP, ""},
+    {"politie", "Police stripes", 3, CK_SWITCH, 0, 1, CS_TOP, ""},
     {"work", "On a job, wear", 3, CK_CHOICE, 0, 1, CS_NONE, "Work clothes|Own clothes"},
 };
+// A control that does nothing with these clothes is not shown: it needs field f at one of the options in mask.
+struct CharNeed {
+  int of, f, mask;
+};
+static const CharNeed CHAR_NEED[] = {{CF_HATC, CF_HAT, ~1}, {CF_CAPBACK, CF_HAT, 1 << 2}, {CF_BAGC, CF_BAG, ~1}, {CF_SLEEVES, CF_TOP, 1 << 0},
+                                     {CF_OPEN, CF_TOP, 1 << 2 | 1 << 3 | 1 << 5 | 1 << 6}, {CF_PRINT, CF_BAG, 1 << 0 | 1 << 2}, {CF_FIT, CF_BOTTOM, 1 << 0 | 1 << 1}};
 struct CharRec {
   int v[CF_N];
 };
 static const int CHAR_BAG[] = {0, 1, 4, 5};  // Look::bag of each option; what is carried in a hand is in the way of handlebars and weapons
-static const int CHAR_WEAR[] = {WR_SCARF, WR_TIE, WR_CAMERA, WR_POUCH, WR_BELT, WR_VEST, WR_APRON, WR_BADGE, WR_PATCH, WR_BRASS};  // from CF_SCARF on
+static const int CHAR_WEAR[] = {WR_SCARF, WR_TIE, WR_CAMERA, WR_POUCH, WR_BELT, WR_VEST, WR_APRON, WR_BADGE, WR_PATCH, WR_BRASS, WR_POLITIE};  // from CF_SCARF on
 
 static int charClamp(int f, double v) {
   const CharRow &r = CHAR_FIELD[f];
@@ -116,7 +123,7 @@ static CharRec charOf(const Look &l) {
   for (int i = 0; i < 4; i++)
     if (CHAR_BAG[i] == l.bag) v[CF_BAG] = i;
   v[CF_BAGC] = c(l.bagC);
-  for (int i = 0; i < 10; i++) v[CF_SCARF + i] = (l.wear & CHAR_WEAR[i]) != 0;
+  for (int i = 0; i < 11; i++) v[CF_SCARF + i] = (l.wear & CHAR_WEAR[i]) != 0;
   for (int i = 0; i < CF_N; i++) v[i] = charClamp(i, v[i]);
   return r;
 }
@@ -155,7 +162,7 @@ static Look charLook(const CharRec &r) {
   l.sole = rgb(v[CF_SOLEC]);
   l.bag = CHAR_BAG[v[CF_BAG]];
   l.bagC = rgb(v[CF_BAGC]);
-  for (int i = 0; i < 10; i++)
+  for (int i = 0; i < 11; i++)
     if (v[CF_SCARF + i]) l.wear |= CHAR_WEAR[i];
   return l;
 }
@@ -181,7 +188,9 @@ struct CharEditor {
   std::vector<int> strip[CS_N];   // the models with something of their own there
   int at[CS_N] = {};              // which one each wheel shows
   Rng r{1};
-  float yaw = 0, cx = .5f, cy = .5f, room = .9f, close = 0, zoom = 0, t = 0;  // the turntable, and the free part of the picture
+  int out_ = 0, pose = 0;         // which outfit is on; how the character stands
+  int man[3] = {0, 0, -1}, woman[3] = {0, 0, -1};  // hair, beard and hat of either, for turning back
+  float yaw = 0, turnAt = 0, twirl = -1, glad = 0, phase = 0, cx = .5f, cy = .5f, room = .9f, close = 0, zoom = 0, t = 0;  // the turntable, and the free part of the picture
   std::string out;
 
   void init() {
@@ -245,12 +254,54 @@ struct CharEditor {
       if (CHAR_FIELD[i].strip == s) rec.v[i] = m.v[i];
     wear();
   }
-  void person() {  // somebody else altogether, dressed by the wheels
-    CharRec p = charOf(citizenLook(r));
-    p.v[CF_FACE] = r.i(CHAR_FIELD[CF_FACE].hi + 1);
-    for (int i = 0; i < CF_N; i++)
-      if (CHAR_FIELD[i].strip == CS_NONE && i != CF_WORK) rec.v[i] = p.v[i];
-    for (int s = CS_HEAD; s < CS_N; s++) turn(s, r.i((int)strip[s].size()));
+  // A whole outfit from the street or the story: clothes, hat, shoes and bag on the player's own body.
+  const char *outfit(int by) {
+    std::vector<int> all;
+    for (int i = 0; i < (int)model.size(); i++) {
+      bool seen = !strcmp(model[i].who, "In the street");
+      for (int k : all) seen |= !strcmp(model[k].who, model[i].who);
+      if (!seen) all.push_back(i);
+    }
+    const int n = (int)all.size();
+    const Model &m = model[all[out_ = ((out_ + by) % n + n) % n]];
+    if (by) {
+      for (int i = 0; i < CF_N; i++)
+        if (CHAR_FIELD[i].strip != CS_NONE || i == CF_BAG || i == CF_BAGC) rec.v[i] = m.r.v[i];
+      find();
+      wear();
+    }
+    bool on = true;
+    for (int s = CS_HEAD; s < CS_N; s++) on &= same(m.r, rec, s);
+    return on ? m.who : "Your own mix";
+  }
+  void gender(bool f) {  // hair and beard change with it, and come back when it is changed back
+    int *v = rec.v, *from = v[CF_BODY] ? woman : man, *to = f ? woman : man;
+    if ((v[CF_BODY] != 0) == f) return;
+    from[0] = v[CF_HAIR], from[1] = v[CF_BEARD], from[2] = 1;
+    if (to[2] < 0) {
+      static const int W_[] = {4, 1, 5, 9};
+      to[0] = f ? W_[r.i(4)] : 0, to[1] = f ? 0 : r.i(4);
+    }
+    v[CF_BODY] = f, v[CF_HAIR] = to[0], v[CF_BEARD] = to[1];
+    wear();
+  }
+  void flourish(int kind) {
+    if (kind < 3 && twirl < 0) twirl = 0;
+    if (kind == 2) glad = 1.6f;
+    if (kind == 2) snd.play(SX_STAR, .5f);
+    else snd.play(SX_TAPE, .22f, 0, kind == 3 ? 1.5f : 1.1f);
+  }
+  void person(int keep) {  // somebody else altogether, dressed by the wheels, but for what is locked
+    if (!(keep & 16)) {
+      CharRec p = charOf(citizenLook(r));
+      for (int k = 0; k < 60 && p.v[CF_BODY] != rec.v[CF_BODY]; k++) p = charOf(citizenLook(r));  // the switch above the picture stays where it is
+      p.v[CF_FACE] = r.i(CHAR_FIELD[CF_FACE].hi + 1);
+      for (int i = 0; i < CF_N; i++)
+        if (CHAR_FIELD[i].strip == CS_NONE && i != CF_WORK) rec.v[i] = p.v[i];
+      wear();
+    }
+    for (int s = CS_HEAD; s < CS_N; s++)
+      if (!(keep >> (s - 1) & 1)) turn(s, r.i((int)strip[s].size()));
   }
   const char *label(int s) {
     static const int F[CS_N] = {0, CF_HAT, CF_TOP, CF_BOTTOM, CF_SHOE};
@@ -274,6 +325,8 @@ struct CharEditor {
     for (int f = 0; f < CF_N; f++) {
       const CharRow &c = CHAR_FIELD[f];
       out += std::string(f ? "," : "") + "{\"key\":" + esc(c.key) + ",\"label\":" + esc(c.label) + ",\"options\":" + esc(c.opt);
+      for (const CharNeed &q : CHAR_NEED)
+        if (q.of == f) out += fmt(",\"need\":%d,\"mask\":%d", q.f, q.mask);
       out += fmt(",\"tab\":%d,\"kind\":%d,\"lo\":%d,\"hi\":%d,\"strip\":%d,\"def\":%d,\"colours\":[", c.tab, c.kind, c.lo, c.hi, c.strip, def.v[f]);
       if (c.kind == CK_COLOUR) {
         std::vector<int> col;
@@ -294,11 +347,31 @@ struct CharEditor {
     return out.c_str();
   }
 
+  // How the character stands: 0 at ease, 1 walking on the spot, 2 dancing, 3 hands up, 4 shadow boxing.
+  Skel stand(vec3 p, float a, const Look &l, float dt) {
+    const float was = gTime;
+    gTime = t;  // the world's clock stands still behind the editor
+    phase += dt * 1.35f * 4.75f;
+    glad = std::max(0.f, glad - dt);
+    Skel k;
+    if (pose == 1) k = walkSkel(p, a, phase, 1.35f, 0, 0, false, l, 0);
+    else if (pose == 2 || glad > 0) k = walkSkel(p, a + (pose == 2 ? .35f * sinf(t * 2.1f) : 0), 0, 0, 0, pose == 2 ? 1.f : sat(glad * 2), false, l, 0);
+    else if (pose == 3) k = clipSkel(p, a, CL_HANDSUP, .5f + .5f * sinf(t * .9f), l);
+    else if (pose == 4) {
+      static const Clip *c[] = {&CL_JAB, &CL_CROSS, &CL_HOOK, &CL_KICK};
+      const float q = t / .75f;
+      k = clipSkel(p, a, *c[(int)q & 3], (q - floorf(q)) * .75f, l, 1);
+    } else k = sized(solveBody(moveBody(p, a, Move(), l, t)), p, l.scale);
+    gTime = was;
+    return k;
+  }
   // The turntable: a round stand over the roofs of the Nieuwmarkt in the light of the late afternoon.
   // Nothing of the game moves meanwhile; the hour and the weather are only borrowed.
   void frame(float dt, GLuint fb, int pw, int ph, float scale) {
     t += dt;
     zoom += (close - zoom) * (1 - expf(-dt * 7));
+    turnAt += (yaw - turnAt) * (1 - expf(-dt * 12));
+    if (twirl >= 0 && (twirl += dt / .55f) >= 1) twirl = -1;
     const float hour = gEnv.hour, rain = gEnv.rain, wet = gEnv.wet, fog = gEnv.fog;
     gEnv.hour = 17.4f;
     gEnv.rain = gEnv.wet = gEnv.fog = 0;
@@ -324,7 +397,7 @@ struct CharEditor {
     b.st = S(0x3a3742, M_PLAIN, .7f);
     b.cyl(p, p + vec3{0, .002f, 0}, .64f, .64f, 48);
     const Look l = gHeroOwnOn ? gHeroOwn : charDefault();
-    drawPerson(b, sized(solveBody(moveBody(p, FACE + yaw, Move(), l, t)), p, l.scale), l, 0);
+    drawPerson(b, stand(p, FACE + turnAt + (twirl >= 0 ? TAU * smooth(0, 1, twirl) : 0), l, dt), l, 0);
     R.dyn.upload(m, true);
     R.render(v, p + vec3{0, .8f, 0}, fb, pw, ph);
     gEnv.hour = hour;
