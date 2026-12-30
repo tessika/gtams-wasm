@@ -101,10 +101,10 @@ def hook(u):
     if not os.path.exists(os.path.join(ROOT, f"src/gtams/{l}_data.inc")): die(f"run python3 tools/bake_gtams_{l}.py first")
     q, g = rd("src/gtams/query.inc"), rd("src/gtams.cpp")
     if f'{{"{u}",' in q: print("already hooked"); return
-    rows = re.findall(r'\{"(C\d\d)", (\d+),', q)
+    rows = re.findall(r'^    \{"([A-Z]+\d*)", (\d+),', q, re.M)
     slot = max(int(n) for _, n in rows) + 1
     if slot > 63: die("the box index is full (64 slots): tell the maintainer")
-    last = rows[-1][0]
+    end, last = rows[-1][0], [n for n, _ in rows if re.fullmatch(r"C\d\d", n)][-1]  # the last row, and the last strip (HAND has no kit of its own)
 
     def after(txt, pat, new, what, count=1):
         ms = list(re.finditer(pat, txt, re.M))
@@ -112,7 +112,7 @@ def hook(u):
         for m in reversed(ms): txt = txt[:m.end()] + new(m) + txt[m.end():]
         return txt
     br = f"{u}_BRIDGES, {u}_BRIDGES_N"
-    q = after(q, rf'^    \{{"{last}", [^\n]*\n', lambda m: f'    {{"{u}", {slot}, {u}_MASSES, {u}_MASSES_N, {u}_WAYS, {u}_WAYS_N, {br}, {u}_WATERS, {u}_WATERS_N, true, 24.f, 1 << 30}},\n', "registry row")
+    q = after(q, rf'^    \{{"{end}", [^\n]*\n', lambda m: f'    {{"{u}", {slot}, {u}_MASSES, {u}_MASSES_N, {u}_WAYS, {u}_WAYS_N, {br}, {u}_WATERS, {u}_WATERS_N, true, 24.f, 1 << 30}},\n', "registry row")
     g = after(g, rf'^#include "gtams/{last.lower()}_data\.inc"[^\n]*\n', lambda m: f'#include "gtams/{l}_data.inc"\n', "data include")
     g = after(g, rf'^#include "gtams/{last.lower()}_kit\.inc"[^\n]*\n', lambda m: f'#include "gtams/{l}_kit.inc"\n', "kit include")
     g = after(g, rf"^( +)k\.gtams{last}Near\(t\.x0, t\.x1, t\.z0, t\.z1\);\n", lambda m: f"{m.group(1)}k.gtams{u}Near(t.x0, t.x1, t.z0, t.z1);\n", "near passes", 2)

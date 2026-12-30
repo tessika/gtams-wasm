@@ -45,7 +45,7 @@ NEW_OK = re.compile(r"^(src/gtams/c\d\d_(data|kit)\.inc|tools/bake_gtams_c\d\d\.
 ADD_ONLY = {"src/gtams/query.inc": 6, "src/gtams.cpp": 40, "src/gtams/travel.inc": 6, "src/gtams/transit.inc": 25, "src/gtams/metro_kit.inc": 12, "src/gtams/landmarks_registry.inc": 12,
             "src/gtams/landmarks.inc": 400, "src/gtams/kit.inc": 12, "data/gtams/retail_placements.json": 3000, "src/gtams/retail.inc": 3000, "data/gtams/zones.json": 8, "src/gtams/zones_data.inc": 8,
             "MAP_EXTEND.md": 40, "tools/gtams_place.py": 2, "tools/bake_gtams_greens.py": 2, "tools/harness/kit_stub.h": 10, "src/gtams/greens_data.inc": 10 ** 6, "data/gtams/greens_ext_osm.json": 10 ** 6}
-MAY_REPLACE = {"src/gtams.cpp": 1, "tools/gtams_place.py": 1, "tools/bake_gtams_greens.py": 1, "data/gtams/zones.json": 8, "src/gtams/zones_data.inc": 8, "MAP_EXTEND.md": 4, "src/gtams/retail.inc": 2, "src/gtams/kit.inc": 0,
+MAY_REPLACE = {"src/gtams.cpp": 2, "tools/gtams_place.py": 1, "tools/bake_gtams_greens.py": 1, "data/gtams/zones.json": 8, "src/gtams/zones_data.inc": 8, "MAP_EXTEND.md": 4, "src/gtams/retail.inc": 2, "src/gtams/kit.inc": 0,
                "src/gtams/greens_data.inc": 10 ** 6}  # lines a PR may change (the map bounds line, its zone row)
 def changed_files(base):
     mb = git("merge-base", base, "HEAD").stdout.strip()

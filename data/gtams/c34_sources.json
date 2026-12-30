@@ -1,0 +1,1072 @@
+{
+  "unit": "C-34",
+  "part": 8,
+  "origin": {
+    "lat": 52.37273788629033,
+    "lon": 4.900350012096773,
+    "note": "De Waag OSM centroid, unchanged"
+  },
+  "osm_bbox_swne": [
+    52.37952,
+    4.85388,
+    52.38465,
+    4.86695
+  ],
+  "strip": {
+    "x0": -3120.0,
+    "x1": -2320.0,
+    "z0": -1280.0,
+    "z1": -800.0
+  },
+  "seams": {
+    "west": "x = 60 (C-03 east edge; C-03 owns x <= 60)",
+    "south": "z = -340 (base north edge; base owns z >= -340)",
+    "north": "z = -800 (live MAP_Z0)",
+    "east": "x = 320 (live MAP_X1)"
+  },
+  "frontage_rule": {
+    "frontage_m": 16.0,
+    "skipped_interior": 79
+  },
+  "seam_continuation_way_ids": [
+    7378319,
+    7378727,
+    7378733,
+    7378758,
+    25029548,
+    38282943,
+    118454833,
+    118454838,
+    122399722,
+    122399726,
+    236600750,
+    492997562,
+    565525421,
+    813957559
+  ],
+  "osm_way_ids": {
+    "streets_emitted": [
+      7378098,
+      7378102,
+      7378245,
+      7378265,
+      7378319,
+      7378712,
+      7378727,
+      7378733,
+      7378747,
+      7378749,
+      7378750,
+      7378758,
+      7378814,
+      7378818,
+      7378820,
+      7378829,
+      7378830,
+      7378835,
+      7378837,
+      7378845,
+      7378851,
+      7378855,
+      7378874,
+      7378876,
+      7378877,
+      7378881,
+      7378886,
+      7378896,
+      7378899,
+      7378900,
+      25029548,
+      25029552,
+      38282943,
+      46431764,
+      113155484,
+      113157858,
+      113157863,
+      113157865,
+      113942126,
+      118013531,
+      118454833,
+      118454838,
+      122398532,
+      122398533,
+      122398538,
+      122398540,
+      122398544,
+      122399722,
+      122399724,
+      122399726,
+      122399728,
+      122399729,
+      122399734,
+      171830610,
+      191464075,
+      227915214,
+      227915217,
+      236600750,
+      303016471,
+      305253768,
+      305253769,
+      305253770,
+      305253771,
+      305253772,
+      305253773,
+      305253774,
+      305253775,
+      305253776,
+      305253777,
+      305253778,
+      305253779,
+      328143922,
+      375488645,
+      380247803,
+      387403780,
+      387403781,
+      440072134,
+      440072141,
+      441588533,
+      492997562,
+      531747593,
+      533957304,
+      533957309,
+      559026767,
+      565525421,
+      625298430,
+      625298435,
+      625298437,
+      625298438,
+      625298439,
+      626220645,
+      626220646,
+      626220647,
+      626220648,
+      626220654,
+      730284673,
+      813957558,
+      813957559,
+      856512455,
+      893713636,
+      961388896,
+      1268214928,
+      1323442302,
+      1323442316,
+      1333703958,
+      1410073847,
+      1410073848,
+      1410073854,
+      1410074710,
+      1546682577
+    ],
+    "bridges_emitted": [],
+    "waters_emitted": [
+      661313816
+    ],
+    "masses_emitted": [
+      276233945,
+      276233951,
+      276233970,
+      276234083,
+      276234092,
+      276234096,
+      276234116,
+      276234119,
+      276234253,
+      276234263,
+      276234379,
+      276234415,
+      276234510,
+      276234558,
+      276234565,
+      276234759,
+      276234765,
+      276234777,
+      276234780,
+      276234804,
+      276234859,
+      276234942,
+      276235030,
+      276235192,
+      276235414,
+      276235436,
+      276235472,
+      276235492,
+      276235606,
+      276235612,
+      276235613,
+      276235629,
+      276235649,
+      276235679,
+      276235698,
+      276235699,
+      276235702,
+      276235707,
+      276235708,
+      276235712,
+      276235713,
+      276235715,
+      276235717,
+      276235738,
+      276235744,
+      276235745,
+      276235767,
+      276235940,
+      276236001,
+      276236006,
+      276236007,
+      276236010,
+      276236022,
+      276236025,
+      276236029,
+      276236068,
+      276236084,
+      276236183,
+      276236186,
+      276252219,
+      276252375,
+      276252636,
+      276252642,
+      276252720,
+      276252757,
+      276252936,
+      276252980,
+      276253030,
+      276253109,
+      276253399,
+      276253508,
+      276262758,
+      276262759,
+      276262778,
+      276262781,
+      276262783,
+      276262787,
+      276262789,
+      276262792,
+      276262793,
+      276262800,
+      276262802,
+      276262808,
+      276262810,
+      276262813,
+      276262817,
+      276262818,
+      276262819,
+      276262821,
+      276262823,
+      276262825,
+      276262827,
+      276262833,
+      276262834,
+      276262837,
+      276262854,
+      276262875,
+      276262880,
+      276262888,
+      276262897,
+      276262902,
+      276262918,
+      276262941,
+      276262949,
+      276262959,
+      276262964,
+      276262995,
+      276263009,
+      276263014,
+      276263098,
+      276263102,
+      276263111,
+      276263134,
+      276263176,
+      276263179,
+      276263187,
+      276263201,
+      276263208,
+      276263218,
+      276263224,
+      276263249,
+      276263255,
+      276263271,
+      276263305,
+      276263310,
+      276263316,
+      276263323,
+      276263360,
+      276263367,
+      276263372,
+      276263378,
+      276263384,
+      276263399,
+      276263405,
+      276263414,
+      276263418,
+      276263429,
+      276263440,
+      276263445,
+      276263447,
+      276263451,
+      276263453,
+      276263455,
+      276263475,
+      276263496,
+      276263498,
+      276263503,
+      276263510,
+      276263513,
+      276263518,
+      276263520,
+      276263523,
+      276263528,
+      276263534,
+      276263545,
+      276263547,
+      276263551,
+      276263564,
+      276263575,
+      276263578,
+      276263594,
+      276263611,
+      276263612,
+      276263614,
+      276263615,
+      276263621,
+      276263624,
+      276263652,
+      276263660,
+      276263663,
+      276263676,
+      276263693,
+      276263695,
+      276263705,
+      276263711,
+      276263716,
+      276263734,
+      276263740,
+      276263743,
+      276263748,
+      276263767,
+      276263770,
+      276263772,
+      276263777,
+      276263779,
+      276263780,
+      276263786,
+      276263795,
+      276263807,
+      276263809,
+      276263811,
+      276263815,
+      276263821,
+      276263824,
+      276263850,
+      276263863,
+      276263872,
+      276263884,
+      276263886,
+      276263890,
+      276263908,
+      276263912,
+      276263914,
+      276263933,
+      276263957,
+      276263962,
+      276263975,
+      276263976,
+      276263982,
+      276263983,
+      276263985,
+      276263992,
+      276263996,
+      276264004,
+      276264008,
+      276264010,
+      276264012,
+      276264016,
+      276264017,
+      276264019,
+      276264020,
+      276264027,
+      276264037,
+      276264042,
+      276264046,
+      276264050,
+      276264053,
+      276264064,
+      276264070,
+      276264071,
+      276264075,
+      276264092,
+      276264108,
+      276264110,
+      276264119,
+      276264122,
+      276264124,
+      276264130,
+      276264139,
+      276264162,
+      276264166,
+      276264169,
+      276264170,
+      276264184,
+      276264189,
+      276264193,
+      276264199,
+      276264203,
+      276264206,
+      276264210,
+      276264211,
+      276264219,
+      276264235,
+      276264243,
+      276264249,
+      276264254,
+      276264257,
+      276264259,
+      276264261,
+      276264265,
+      276264271,
+      276264282,
+      276264302,
+      276264304,
+      276264306,
+      276264309,
+      276264311,
+      276264323,
+      276264326,
+      276264327,
+      276264328,
+      276264332,
+      276264346,
+      276264353,
+      276264356,
+      276264363,
+      276264371,
+      276264383,
+      276264389,
+      276264404,
+      276264408,
+      276264409,
+      276264410,
+      276264412,
+      276264415,
+      276264419,
+      276264426,
+      276264429,
+      276264434,
+      276264435,
+      276264451,
+      276264460,
+      276264461,
+      276264469,
+      276264471,
+      276264474,
+      276264479,
+      276264498,
+      276264499,
+      276264507,
+      276264511,
+      276264512,
+      276272653,
+      276272656,
+      276272663,
+      276272664,
+      276272672,
+      276272675,
+      276272685,
+      276272703,
+      276272711,
+      276272729,
+      276272736,
+      276272737,
+      276272741,
+      276272742,
+      276272745,
+      276272746,
+      276272747,
+      276272797,
+      276272813,
+      276272815,
+      276272828,
+      276272883,
+      276273008,
+      276273036,
+      276273063,
+      276273073,
+      276273143,
+      276273148,
+      276273232,
+      276273245,
+      276273257,
+      276273330,
+      276273355,
+      276273387,
+      276273442,
+      276273443,
+      276273454,
+      276273471,
+      276273483,
+      276273488,
+      276273520,
+      276273566,
+      276273567,
+      276273573,
+      276273576,
+      276273583,
+      276273585,
+      276273588,
+      276273593,
+      276273595,
+      276273598,
+      276273600,
+      276273601,
+      276273603,
+      276273608,
+      276273622,
+      276273644,
+      276273671,
+      276273683,
+      394471793,
+      394471795,
+      394471799,
+      896639486,
+      1083861117
+    ]
+  },
+  "skipped": [
+    {
+      "reason": "street-prior",
+      "id": 7378532,
+      "name": "Van Hogendorpstraat"
+    },
+    {
+      "reason": "street-strip",
+      "id": 7378812,
+      "name": "Solebaystraat"
+    },
+    {
+      "reason": "street-strip",
+      "id": 7378847,
+      "name": "Gibraltarstraat"
+    },
+    {
+      "reason": "street-strip",
+      "id": 7378852,
+      "name": "Solebaystraat"
+    },
+    {
+      "reason": "street-strip",
+      "id": 191464071,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 191464078,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 533210468,
+      "name": "Solebaystraat"
+    },
+    {
+      "reason": "street-strip",
+      "id": 730284674,
+      "name": "Bos en Lommerweg"
+    },
+    {
+      "reason": "street-strip",
+      "id": 730284676,
+      "name": "Admiraal De Ruijterweg"
+    },
+    {
+      "reason": "street-strip",
+      "id": 730284677,
+      "name": "Admiraal De Ruijterweg"
+    },
+    {
+      "reason": "building-prior",
+      "id": 57867539,
+      "name": "Podium Moza\u00efek"
+    },
+    {
+      "reason": "building-interior",
+      "id": 276234171,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276234298,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276234301,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276234552,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276234578,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276234669,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276234676,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276234706,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276234732,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276235024,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276235505,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276236153,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276236154,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276236162,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 276252402,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276252476,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276253096,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 276253394,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276262786,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276262796,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276262952,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263022,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 276263072,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263313,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263319,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263366,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263432,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263484,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263485,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263489,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263531,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263553,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263592,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263606,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263630,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263650,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263659,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263689,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263701,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263708,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 276263737,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263746,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263789,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 276263827,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263831,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263837,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263840,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 276263864,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263866,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263873,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263903,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263927,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263943,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263949,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263960,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276263974,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 276264032,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264049,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264054,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264086,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264095,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264127,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264144,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264145,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264150,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264153,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264178,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264192,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 276264248,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264260,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264449,
+      "name": "Wijkcentrale Amsterdam-Sloterdijk"
+    },
+    {
+      "reason": "building-interior",
+      "id": 276264470,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 276264500,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 276272823,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 276272853,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276272905,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276272976,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276273010,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276273311,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276273350,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 276273379,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276273381,
+      "name": "Koelhuis"
+    },
+    {
+      "reason": "building-interior",
+      "id": 276273395,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276273429,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 276273614,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 394471794,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 394471796,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 394471797,
+      "name": ""
+    },
+    {
+      "reason": "building-kind",
+      "id": 626220636,
+      "name": "roof"
+    },
+    {
+      "reason": "building-kind",
+      "id": 977821075,
+      "name": "roof"
+    },
+    {
+      "reason": "building-interior",
+      "id": 1313787987,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 1381187977,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 1454148467,
+      "name": ""
+    }
+  ],
+  "clearance_m": {},
+  "corridor_guard": {
+    "module": "tools/gtams_corridor.py",
+    "clearance_m": 0.75,
+    "drop_fraction": 0.55,
+    "min_area": 12.0
+  },
+  "notes": [
+    "East band: the hole between C-03 (west), the base (south) and the live north/east bounds, inside the live map bounds.",
+    "Frontage rule (user 2026-12-29): only street-fronting buildings are baked; block-interior footprints (courtyards, gardens, yards) are skipped so the map stays light. Count logged under frontage_rule.skipped_interior.",
+    "Ways already emitted by base/c01..c06 are not restacked, except seam continuations: a prior way crossing into this strip is re-emitted clipped to this strip only, meeting the prior half exactly at the seam.",
+    "Prins Hendrikkade keeps the distributor profile so both seam halves at x = 60 carry the same ribbon class.",
+    "Indoor, covered, tunnel and elevated ways stay out of the street graph (sealed-route defect).",
+    "Masses use the corridor guard: footprints are clipped away from public way corridors and dropped when mostly corridor.",
+    "Swallow guard: no street centreline may sit inside a mass.",
+    "Visual references: real Oosterdok geography \u2014 Prins Hendrikkade east of Centraal, Geldersekaade canal blocks, steeg network between blocks (OSM ways listed above)."
+  ]
+}

@@ -5173,6 +5173,8 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c26_data.inc"
 #include "gtams/c27_data.inc"
 #include "gtams/c35_data.inc"
+#include "gtams/c34_data.inc"
+#include "gtams/c36_data.inc"
 #include "gtams/hand_data.inc"
 #include "gtams/greens_data.inc"
 #include "gtams/metro_data.inc"
@@ -31128,6 +31130,8 @@ struct Kit {
 #include "gtams/c26_kit.inc"
 #include "gtams/c27_kit.inc"
 #include "gtams/c35_kit.inc"
+#include "gtams/c34_kit.inc"
+#include "gtams/c36_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31549,6 +31553,8 @@ struct World {
           k.gtamsC26Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC27Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC35Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC34Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC36Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
           ts[18] = emscripten_get_now();
           gAudit.msBase += ts[1] - ts[0];
@@ -31620,6 +31626,8 @@ struct World {
         k.gtamsC26Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC27Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC35Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC34Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC36Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
@@ -31706,6 +31714,8 @@ struct World {
         k.gtamsC26Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC27Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC35Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC34Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC36Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
