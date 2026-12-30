@@ -77,7 +77,7 @@ def start(u, box, area, here=False):
     lat = lambda z: LAT0 - z / MLAT
     lon = lambda x: LON0 + x / MLON
     one(r'"""Bake GTAMS work unit.*?"""', f'"""Bake GTAMS work unit {u[0]}-{u[1:]}: {area}.\n\nx [{x0:.0f}, {x1:.0f}] z [{z0:.0f}, {z1:.0f}], seams with {", ".join(seams)}. Written by tools/new_strip.py from {t}.\nOutput: src/gtams/{u.lower()}_data.inc, data/gtams/{u.lower()}_sources.json\n"""')
-    one(r"PRIOR_SOURCES = \[.*?\n\]", 'PRIOR_SOURCES = [p for p in sorted(__import__("glob").glob(os.path.join(ROOT, "data", "gtams", "c*_sources.json")))\n                 if os.path.basename(p) != "%s_sources.json"]' % u.lower())
+    one(r"PRIOR_SOURCES = \[(?:p for [^\n]*\n[^\n]*_sources\.json\"\]|.*?\n\])", 'PRIOR_SOURCES = [p for p in sorted(__import__("glob").glob(os.path.join(ROOT, "data", "gtams", "c*_sources.json")))\n                 if os.path.basename(p) != "%s_sources.json"]' % u.lower())
     one(r"\nSTRIP = \([^\n]*\)", f"\nSTRIP = ({x0}, {x1}, {z0}, {z1})")
     one(r"\nOSM_BBOX = \([^\n]*", f"\nOSM_BBOX = ({lat(z1 + 45):.5f}, {lon(x0 - 45):.5f}, {lat(z0 - 45):.5f}, {lon(x1 + 45):.5f})  # strip + 45 m")
     if "owns_mass(cx" not in s: one(r"        touches_map = [^\n]*\n        if not \([^\n]*\):", "        if not owns_mass(cx, cz, xs, zs, STRIP, EDGE_ALLOW):  # gtams_waters.py: seams from every built strip")
