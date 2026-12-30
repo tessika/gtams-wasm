@@ -80661,7 +80661,16 @@ static void tickFrame() {
   lastT = nowMs;
 
   if (!snd.settled()) snd.pumpPrep(4.0);
-  W.farBackground(farCursor, 3.0);  // the far city beyond the start ring, nearest first
+  {
+    // The far city beyond the start ring, nearest first. One far tile is ~20 ms, so it waits
+    // while frames run late (a near tile was just built, a busy street) and goes at least every
+    // fourth frame so the far city still fills in.
+    static int farWait = 0;
+    if (dt < .022f || ++farWait >= 4) {
+      farWait = 0;
+      W.farBackground(farCursor, 3.0);
+    }
+  }
 
   if (front.quit) {
     saves.put(false);
