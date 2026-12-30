@@ -12,8 +12,8 @@ int main() {
   Kit k;
   gtamsBuildIndex();
   k.gtamsRetailFronts(MAP_X0, MAP_X1, MAP_Z0, MAP_Z1);
-  static int gDrawn[512];
-  static float gAt[512][2], gW[512], gN[512][2];
+  static int gDrawn[GTAMS_RETAIL_N + 1];
+  static float gAt[GTAMS_RETAIL_N + 1][2], gW[GTAMS_RETAIL_N + 1], gN[GTAMS_RETAIL_N + 1][2];
   for (auto &f : gFronts) {
     vec3 c = f.o + f.r * (f.w * .5f);  // board centre
     gDrawn[f.seed - 9100]++; gAt[f.seed - 9100][0] = c.x; gAt[f.seed - 9100][1] = c.z; gW[f.seed - 9100] = f.w; gN[f.seed - 9100][0] = f.n.x; gN[f.seed - 9100][1] = f.n.z;

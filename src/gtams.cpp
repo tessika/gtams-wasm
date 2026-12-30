@@ -5132,6 +5132,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/street_data.inc"
 #include "gtams/shops.inc"
 #include "gtams/retail.inc"
+#include "gtams/boards_data.inc"
 #include "gtams/a02_data.inc"
 #include "gtams/a03_data.inc"
 #include "gtams/dam_data.inc"  // C-07a: the Dam Square ring, hand-authored because GTAMS_SQUARE is Nieuwmarkt
@@ -11944,6 +11945,8 @@ struct Kit {
   };  // look: 0 framed board, 1 raised letters on dark, 2 split colour, 3 stripes, 4 roundel, 5 plain with a rule
   // Index where the generic trade boards end and the appended GTAMS coffeeshop boards begin. -1 until fascias() first runs.
   static inline int gtamsFasciaBase = -1;
+  // First of the trade boards (GTAMS_TRADE_AT counts from here); the named boards of boards_data.inc stand before them.
+  static inline int gtamsFasciaTrade = -1;
   // Index where the appended hotel boards begin; past this the fronts are hotels, never coffee shops.
   static inline int gtamsFasciaHotel = -1;
   static inline int gtamsFasciaStation = -1;  // the name over the entrance of Centraal
@@ -12089,6 +12092,8 @@ struct Kit {
     static std::once_flag coffeeFlag;
     std::call_once(coffeeFlag, [&] {
       static std::vector<std::string> keep;  // the sign names outlive the fascias() vector
+      gtamsFasciaTrade = (int)f.size() + GTAMS_BOARDS_NAMED;
+      for (const Fascia &b : std::initializer_list<Fascia>{GTAMS_BOARDS}) f.push_back(b);
       gtamsFasciaBase = (int)f.size();
       gtamsCoffeeOf.assign(GTAMS_SHOPS_N, -1);
       for (int i = 0; i < GTAMS_SHOPS_N; i++) {
@@ -40142,12 +40147,12 @@ struct Dash {
 static Dash gDash;
 // Defined down by the wasm exports; the map's "go to pin" shortcut uses it too.
 extern "C" void fastTravelTo(vec3 p, float yaw, const char *name);
+void mapTravelTo(vec2 at);  // the big map: hold the mouse (or a finger) on a place
 // ---- motorcycles and the BMX: shape, moving parts and drawing ----------------
 // A bike is drawn as a handful of rigid parts. BikeRig works out where each one is from the snapshot alone; the rider's hands and feet use the same numbers.
 
 enum BikePart {
   BP_BODY,
-void mapTravelTo(vec2 at);  // the big map: hold the mouse (or a finger) on a place
   BP_BARS,
   BP_LEGS,
   BP_ARM,
@@ -78248,17 +78253,17 @@ struct Chart {
       grabLook = look;
     }
     if (!press) drag = false;
-    if (drag) {
-      if (len(cur - grabAt) > 5) moved = true;
-      if (moved) look = grabLook - (cur - grabAt) * (1 / mag);
-    }
-    const GtamsExtent &ext = gtamsZonesExtent();
     holdT = press && drag && !moved && canGo ? holdT + dt : 0;
     if (holdT >= HOLD) {  // held on one spot: go there
       holdT = 0;
       goAt = view().back(cur);
       return 3;
     }
+    if (drag) {
+      if (len(cur - grabAt) > 5) moved = true;
+      if (moved) look = grabLook - (cur - grabAt) * (1 / mag);
+    }
+    const GtamsExtent &ext = gtamsZonesExtent();
     float hx = ink.W * .5f / mag, hz = ink.H * .5f / mag, x0 = ext.x0 - 130, x1 = ext.x1 + 130, z0 = ext.z0 - 30, z1 = ext.z1 + 30;
     look.x = x1 - x0 < 2 * hx ? (x0 + x1) * .5f : clampf(look.x, x0 + hx, x1 - hx);
     look.y = z1 - z0 < 2 * hz ? (z0 + z1) * .5f : clampf(look.y, z0 + hz, z1 - hz);
@@ -78498,11 +78503,6 @@ struct Chart {
       for (float q : {x, x + L}) ink.line({q, y}, {q, y + 6}, 2.2f, Ink::C(Ink::PAPER));
       ink.text(FN_DIN, 15, x + L * .5f, y - 6, Ink::C(Ink::PAPER), fmt("%.0f FT", m / .3048f), 0);
     }
-    if (flashT < 1.5f) {
-      float q = sat(flashT * 9) * sat((1.5f - flashT) * 4);
-      ink.text(FN_STEN, 30, W_ * .5f, H - 92, Ink::C(flash == "PIN SET" ? 0xff8cc2 : Ink::PAPER, q), flash, 0, [] {
-        Ink::Fx f;
-        f.ol = 2.5f;
     if (holdT > .5f) {  // the hold filling up round the pointer
       const float q = sat((holdT - .5f) * 5);
       ink.ring(cur.x, cur.y, 26, 6, Ink::C(Ink::NIGHT, .7f * q));
@@ -78511,6 +78511,11 @@ struct Chart {
       f.ol = 2;
       ink.text(FN_STEN, 20, cur.x, cur.y - 44, Ink::C(Ink::PAPER, q), "HOLD TO TRAVEL HERE", 0, f);
     }
+    if (flashT < 1.5f) {
+      float q = sat(flashT * 9) * sat((1.5f - flashT) * 4);
+      ink.text(FN_STEN, 30, W_ * .5f, H - 92, Ink::C(flash == "PIN SET" ? 0xff8cc2 : Ink::PAPER, q), flash, 0, [] {
+        Ink::Fx f;
+        f.ol = 2.5f;
         f.drop = 2;
         return f;
       }());
@@ -79426,18 +79431,18 @@ struct Front {
         chart.cur = {ink.W * .5f, ink.H * .5f};
       }
       vec2 m{(float)(in.down[K_RIGHT] - in.down[K_LEFT]), (float)(in.down[K_DOWN] - in.down[K_UP])};
-      int s = chart.steer(dt, m, (float)(in.down[K_ACT] - in.down[K_Q]), wh, mouse, mv, press, ck, in.hit[K_OK] || in.hit[K_OLLIE]);
-      if (s) snd.play(SX_CLICK, .5f, 0, s == 1 ? 1.2f : .8f);
-      return NOTHING;
-    }
-    if (page == HOME) {
       chart.canGo = !title && !hero.dead && !hero.busted;
-      auto it = items();
+      int s = chart.steer(dt, m, (float)(in.down[K_ACT] - in.down[K_Q]), wh, mouse, mv, press, ck, in.hit[K_OK] || in.hit[K_OLLIE]);
       if (s == 3) {
         press = click = false;
         mapTravelTo(chart.goAt);
         return RESUME;
       }
+      if (s) snd.play(SX_CLICK, .5f, 0, s == 1 ? 1.2f : .8f);
+      return NOTHING;
+    }
+    if (page == HOME) {
+      auto it = items();
       int n = (int)it.size();
       if (dy) {
         sel = (sel + dy + n) % n;
@@ -81310,11 +81315,6 @@ void fastTravelTo(vec3 p, float yaw, const char *name) {
   snd.play(SX_TAPE, .65f, 0, 1.25f);
   gSand.announce(name, "FAST TRAVEL COMPLETE", 0xfbb51c, 2.2f);
 }
-// The TOOLS menu's fast travel list: names for its buttons, and the trip itself.
-EMSCRIPTEN_KEEPALIVE const char *wasm_travel_name(int i) { return i >= 0 && i < GTAMS_TRAVEL_N ? GTAMS_TRAVEL[i].name : ""; }
-EMSCRIPTEN_KEEPALIVE void wasm_teleport(int spot) {
-  if (!WasmApp::ready || !gToolsOpen || game.mode != Game::PLAY || spot < 0 || spot >= GTAMS_TRAVEL_N) return;
-  gToolsOpen = false;
 // Travel from the big map: the nearest street to the spot, inside the built city. A press on the fog, on open water or
 // outside the edge first walks back in to where there is a city.
 extern "C++" void mapTravelTo(vec2 at) {
@@ -81332,6 +81332,11 @@ extern "C++" void mapTravelTo(vec2 at) {
 #endif
   fastTravelTo({at.x, 0, at.y}, hero.yaw, "MAP");
 }
+// The TOOLS menu's fast travel list: names for its buttons, and the trip itself.
+EMSCRIPTEN_KEEPALIVE const char *wasm_travel_name(int i) { return i >= 0 && i < GTAMS_TRAVEL_N ? GTAMS_TRAVEL[i].name : ""; }
+EMSCRIPTEN_KEEPALIVE void wasm_teleport(int spot) {
+  if (!WasmApp::ready || !gToolsOpen || game.mode != Game::PLAY || spot < 0 || spot >= GTAMS_TRAVEL_N) return;
+  gToolsOpen = false;
   gTravelArmed = true;
   const GtamsTravel &d = GTAMS_TRAVEL[spot];
   fastTravelTo({d.x, 0, d.z}, d.yaw, d.name);

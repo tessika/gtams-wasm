@@ -22,7 +22,9 @@ for f in sorted(glob.glob(os.path.join(ROOT, "src/gtams/*data.inc"))):
         rings[m.group(1)] = [(float(a), float(b)) for a, b in re.findall(r"\{(-?[\d.]+)f?,\s*(-?[\d.]+)f?\}", m.group(2))]
 seen = set()
 for f in glob.glob(os.path.join(ROOT, "data/gtams/*_osm.json")):
-    d = json.load(open(f)); N = {e["id"]: (e["lon"], e["lat"]) for e in d["elements"] if e["type"] == "node"}
+    d = json.load(open(f))
+    if not isinstance(d, dict): continue  # retail_osm.json is a plain list of businesses
+    N = {e["id"]: (e["lon"], e["lat"]) for e in d["elements"] if e["type"] == "node"}
     for e in d["elements"]:
         if e["type"] != "way" or "waterway" not in e.get("tags", {}) or e["id"] in seen: continue
         g = [(p["lon"], p["lat"]) for p in e.get("geometry") or [] if p] or [N[n] for n in e.get("nodes", []) if n in N]

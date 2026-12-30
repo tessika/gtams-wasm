@@ -19,6 +19,7 @@ struct Kit {
   static constexpr int GTAMS_INN0 = 6;
   static inline int gtamsFasciaHotel = 100;
   int gtamsFasciaBase = -1;
+  static inline int gtamsFasciaTrade = -1;  // trade boards are drawing only
   std::vector<vec2> gtamsShopMids;  // filled by gtamsShops (house_fronts.inc reads it)
   static const std::vector<Fa> &fascias() { static std::vector<Fa> f(40, Fa{""}); return f; }
   static int gtamsRetailFascia(const char *b) {
@@ -38,7 +39,7 @@ struct Kit {
   }
   // the board's centre, 2 m toward the street, must be open ground
   bool in(float w) const { vec3 c = o + r * (w * .5f) + n * 2.f; bool b = gtamsInsideMass(c.x, c.z); if (b) fprintf(stderr, "inward front at (%.1f,%.1f) street-side (%.1f,%.1f)\n", o.x, o.z, c.x, c.z); return b; }
-  void shopLite(MB &, int, float w, float, int, unsigned, int seed) { bool b = in(w); gInward += b; gFronts.push_back({seed >= 9100 && seed < 9612 ? 'R' : 'S', seed, o, r, n, w, b, mir}); }
+  void shopLite(MB &, int, float w, float, int, unsigned, int seed) { bool b = in(w); gInward += b; gFronts.push_back({seed >= 9100 && seed < 9100 + GTAMS_RETAIL_N ? 'R' : 'S', seed, o, r, n, w, b, mir}); }
   void hotelDoor(MB &, float, float w, const Lot &l, int) { bool b = in(w); gInward += b; gFronts.push_back({'H', l.seed, o, r, n, w, b, mir}); }
 #include "shops.inc"
 #include "retail_fronts.inc"

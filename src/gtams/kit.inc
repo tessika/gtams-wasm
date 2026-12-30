@@ -704,7 +704,7 @@
     for (int i = 0; i < GTAMS_RETAIL_N; i++) {
       const GtamsRetail &s = GTAMS_RETAIL[i];
       if (s.status != 0) continue;
-      if (gtamsRetailFascia(s.brand) < 0) continue;
+      if (gtamsRetailBoard(i) < 0) continue;
       float dx = s.x - x, dz = s.z - z;
       if (dx * dx + dz * dz < 16.f) return true;  // within 4 m of a branded front's anchor
     }
@@ -783,6 +783,7 @@
       gtamsShopMids.push_back(mid);
       placed++;
     };
+      if (const int tb = gtamsTradeBoard(mid, b.seed + e); tb >= 0) fascia = tb;
     // Budget per tile: the dense corridor fills every viable front, a normal tile keeps its ten.
     const int cap = gtamsCorridorDense((x0 + x1) * .5f, (z0 + z1) * .5f) ? 48 : 10;
     // One pass per area, in registry order; each area's own cap and street reach (GTAMS_UNITS).
@@ -804,6 +805,31 @@
         if (!strcmp(f[i].name, want)) return i;
       return -1;
     };
+  // The board of retail row i. Looked up by name once: with hundreds of rows and boards the string search was the
+  // most expensive thing in a tile build.
+  static int gtamsRetailBoard(int i) {
+    static const std::vector<int> v = [] {
+      std::vector<int> o(GTAMS_RETAIL_N);
+      for (int k = 0; k < GTAMS_RETAIL_N; k++) o[k] = gtamsRetailFascia(GTAMS_RETAIL[k].brand);
+      return o;
+    }();
+    return v[i];
+  }
+  // The board of an anonymous front: the trade of the real business nearest to the wall (OpenStreetMap, 45 m), one of
+  // that trade's boards. Around the Nieuwmarkt, and where nothing is known, the first generic boards as before.
+  static int gtamsTradeBoard(vec2 at, int seed) {
+    if (gtamsFasciaTrade < 0 || (at.x > -130 && at.x < 110 && at.y > -110 && at.y < 150)) return -1;
+    const GtamsTrade *a = GTAMS_TRADES, *z = a + GTAMS_TRADES_N, *hit = nullptr;
+    float best = 45.f * 45.f;
+    for (const GtamsTrade *q = std::lower_bound(a, z, at.x - 45.f, [](const GtamsTrade &t, float x) { return t.x < x; }); q < z && q->x < at.x + 45.f; q++) {
+      const float d = (q->x - at.x) * (q->x - at.x) + (q->z - at.y) * (q->z - at.y);
+      if (d < best) best = d, hit = q;
+    }
+    if (!hit) return -1;
+    const int n = GTAMS_TRADE_AT[hit->g + 1] - GTAMS_TRADE_AT[hit->g];
+    const unsigned h = (unsigned)(hit->x * 73856093) ^ (unsigned)(hit->z * 19349663) ^ (unsigned)(seed * 83492791);
+    return gtamsFasciaTrade + GTAMS_TRADE_AT[hit->g] + (int)((h >> 7) % (unsigned)n);
+  }
     int hit = named(brand);
     if (hit >= 0) return hit;
     if (!strcmp(brand, "AH to go")) return named("Albert Heijn");
@@ -902,7 +928,7 @@
       std::vector<GtamsHotelWall> out;
       for (int i = 0; i < GTAMS_RETAIL_N; i++) {
         const GtamsRetail &s = GTAMS_RETAIL[i];
-        if (s.status != 0 || !gtamsIsHotelFascia(gtamsRetailFascia(s.brand))) continue;
+        if (s.status != 0 || !gtamsIsHotelFascia(gtamsRetailBoard(i))) continue;
         const GtamsMass *m = nullptr;
         vec2 hit{}, inward{};
         float span = 0;
@@ -944,7 +970,7 @@
         const GtamsRetail &s = GTAMS_RETAIL[i];
         if (s.status != 0) continue;
         if (s.x < MAP_X0 + 4 || s.x > MAP_X1 - 4 || s.z < MAP_Z0 + 4 || s.z > MAP_Z1 - 4) continue;
-        const int fascia = gtamsRetailFascia(s.brand);
+        const int fascia = gtamsRetailBoard(i);
         if (fascia < 0) continue;
         const GtamsMass *mass = nullptr;
         vec2 hit{}, inward{};
@@ -1003,6 +1029,8 @@
           sl.inward = inward;
           sl.w = W;
           sl.h = mass->h;
+          const vec2 street = hit + r * best + n * 2.f;
+          if (gtamsInsideMass(street.x, street.y)) continue;  // the neighbour's wall is right in front of it
           sl.o = hit + r * (best - W * .5f);
           placed = true;
         }
@@ -1024,7 +1052,7 @@
   static bool gtamsBrandSpanHits(vec2 o, vec2 r, vec2 inward, float w) {
     const vec2 c = o + r * (w * .5f);
     for (auto &q : gtamsBrandLayout()) {
-      if (!q.ok || dot(q.inward, inward) < .9f) continue;
+      if (!q.ok || fabsf(q.o.x - c.x) > 24.f || fabsf(q.o.y - c.y) > 24.f || dot(q.inward, inward) < .9f) continue;
       const vec2 qc = q.o + q.r * (q.w * .5f);
       if (fabsf(dot(c - qc, inward)) > .5f) continue;
       if (fabsf(dot(c - qc, q.r)) < (w + q.w) * .5f + GTAMS_BOARD_GAP) return true;
@@ -1042,14 +1070,14 @@
           gRetailTally[0]++;
           continue;
         }
-        if (gtamsRetailFascia(s.brand) < 0) {
+        if (gtamsRetailBoard(i) < 0) {
           gRetailTally[1]++;
           continue;
         }
         gRetailTally[5]++;
       }
       if (s.x < x0 - 12 || s.x >= x1 + 12 || s.z < z0 - 12 || s.z >= z1 + 12) continue;
-      int fascia = gtamsRetailFascia(s.brand);
+      int fascia = gtamsRetailBoard(i);
       if (fascia < 0) continue;
       const GtamsBrandSlot &sl = layout[i];
       if (!sl.ok) {

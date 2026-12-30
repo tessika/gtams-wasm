@@ -36,8 +36,8 @@ int main(int argc, char **argv) {
   fclose(f);
   Kit k;
   k.gtamsRetailFronts(MAP_X0, MAP_X1, MAP_Z0, MAP_Z1);
-  static int gDrawn[512];
-  static float gHit[512][2];
+  static int gDrawn[GTAMS_RETAIL_N + 1];
+  static float gHit[GTAMS_RETAIL_N + 1][2];
   for (auto &f : gFronts) { gDrawn[f.seed - 9100]++; gHit[f.seed - 9100][0] = f.o.x; gHit[f.seed - 9100][1] = f.o.z; }
   for (int i = 0; i < GTAMS_RETAIL_N; i++)
     printf("%d|%s|%.1f|%.1f|%d|%.2f|%.2f\n", i, GTAMS_RETAIL[i].brand, GTAMS_RETAIL[i].x, GTAMS_RETAIL[i].z, gDrawn[i], gHit[i][0], gHit[i][1]);
