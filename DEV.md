@@ -240,6 +240,15 @@ undeveloped areas are hidden like undiscovered GTA map areas.
 7. Smaller: station shops (C06 not scanned for branded fronts); `gtams_place.py` doesn't parse
    C06/C10; C10 bridge candidates to review; coffeeshops' own look (dark tinted windows).
 
+**Roadmap notes (user, 2026-12-30):**
+- **More bikers**, everywhere: it's Amsterdam. Centraal, Damrak and the Dam always busy with
+  people and tourists, with more city assets dressing those areas.
+- **More hotels** across the city at the real locations of the major hotels in each area we build,
+  and backfill the built areas that have none (hotels are buildings: `gtamsHotelOwnsWall`,
+  `hotelDoor`, the `inns()` table).
+- **Royal Palace:** remove the extra dark shape on the roof; the rear and sides need work so the
+  building sits right in its surroundings (nothing fancy).
+
 **Character editor (user, 2026-12-30, not urgent):** players ask for one. Start small but design
 it to extend: the player's `Look` (skin, hair, top/pants/shoes and their colours, hat, bag,
 glasses, beard) is already the whole description, and `skaterLook()` + `gHeroOutfit` show where a
