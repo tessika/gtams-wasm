@@ -19,6 +19,7 @@ struct Kit {
   static constexpr int GTAMS_INN0 = 6;
   static inline int gtamsFasciaHotel = 100;
   int gtamsFasciaBase = -1;
+  std::vector<vec2> gtamsShopMids;  // filled by gtamsShops (house_fronts.inc reads it)
   static const std::vector<Fa> &fascias() { static std::vector<Fa> f(40, Fa{""}); return f; }
   static int gtamsRetailFascia(const char *b) {
     static const char *H[] = {"HOTEL VICTORIA", "BARBIZON PALACE", "ART'OTEL", "HOTEL THE EXCHANGE"};

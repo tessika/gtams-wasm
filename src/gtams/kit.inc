@@ -602,6 +602,7 @@
     // a shop name belongs to one accurate address only.
     if (gtamsFasciaBase >= 0) fasN = gtamsFasciaBase;
     int placed = 0;
+    gtamsShopMids.clear();  // the walls that get a front here; the house fronts pass leaves them alone
     // OSM splits a block into several masses that can SHARE a wall segment. Without this check
     // each mass drops its own storefront on the shared wall and the two fascias z-fight into a
     // flickering double sign. Function-local and loop-order fixed: deterministic and thread-safe.
@@ -640,6 +641,7 @@
         // A branded board already covers this stretch: it IS the front here. Count it like a placed
         // front (slot and tile budget) so refusing the overlap changes nothing else in the tile.
         taken.push_back({key.x, key.y});
+        gtamsShopMids.push_back(mid);
         placed++;
         return;
       }
@@ -653,6 +655,7 @@
       if (cf >= 0) fascia = cf;
       shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
       taken.push_back({key.x, key.y});
+      gtamsShopMids.push_back(mid);
       placed++;
     };
     // Budget per tile: the dense corridor fills every viable front, a normal tile keeps its ten.
@@ -1285,6 +1288,7 @@
     if (gtamsHitsTile(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N, x0, x1, z0, z1)) gtamsWaterPoly(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N);
     gtamsShops(x0, x1, z0, z1);
     gtamsRetailFronts(x0, x1, z0, z1);
+    gtamsHouseFronts(x0, x1, z0, z1, true);  // the canal-house fronts (house_fronts.inc)
     gtamsStreetLife(x0, x1, z0, z1);
     gtamsStreetDress(x0, x1, z0, z1, true);
     gtamsBikeRacks(x0, x1, z0, z1);
@@ -1303,6 +1307,7 @@
     if (gtamsHitsTile(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N, x0, x1, z0, z1)) gtamsWaterPoly(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N);
     gtamsShops(x0, x1, z0, z1);
     gtamsRetailFronts(x0, x1, z0, z1);
+    gtamsHouseFronts(x0, x1, z0, z1, false);  // the canal-house fronts (house_fronts.inc)
     gtamsStreetDress(x0, x1, z0, z1, false);
     if (gtamsOwnerTile(x0, x1, z0, z1)) gtamsWaag(false);
     farView = false;
