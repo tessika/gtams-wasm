@@ -251,7 +251,8 @@ undeveloped areas are hidden like undiscovered GTA map areas.
    comes from the OSM drawing order, so traffic routes are mostly impossible and vehicles face the
    wrong way on one-ways (roadblocks). The GPS no longer uses it (`nav.inc`); traffic still does.
    Fix: split at crossings/T-junctions like `nav.inc`, real `oneway` tags from the bakers.
-2. Street and bike-path ribbons interrupted where they overlap; walkers in the red bike lane;
+2. Street and bike-path ribbons interrupted where they overlap; walkers in the red bike lane
+   (LOW PRIORITY by the user, 2026-12-30: "I like the madness a little");
    small vehicles stuck behind a collision (need local avoidance, bikes first).
 3. 16 street-over-water holes left in the Nieuwmarkt base data (e.g. Sint Antoniesluis) and one
    C04 footway: `tools/harness/holes.cpp`. Base needs the user's OK.
