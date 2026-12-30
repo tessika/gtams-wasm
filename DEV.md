@@ -240,6 +240,12 @@ undeveloped areas are hidden like undiscovered GTA map areas.
 7. Smaller: station shops (C06 not scanned for branded fronts); `gtams_place.py` doesn't parse
    C06/C10; C10 bridge candidates to review; coffeeshops' own look (dark tinted windows).
 
+**Character editor (user, 2026-12-30, not urgent):** players ask for one. Start small but design
+it to extend: the player's `Look` (skin, hair, top/pants/shoes and their colours, hat, bag,
+glasses, beard) is already the whole description, and `skaterLook()` + `gHeroOutfit` show where a
+saved player look slots in (careers then dress on top of it). Reuse the NPC wardrobe pieces
+(`roleLook`, `citizenLook`); a menu page with option rows and a live preview; saved with the game.
+
 **Open features, in order:** future-map zoning + map fog; Bloemenmarkt stalls; C-13 (Waterlooplein,
 x[-320,320] z[360,720]); place the facade library by district (`ASSETS.md` §10, user approval in
 the showcase first); C-14 review and C-15+ briefs; more bikes and tourist life; Street View style
