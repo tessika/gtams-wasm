@@ -34778,6 +34778,8 @@ enum VehPart {
   VP_LAMP_R,
   VP_N
 };                                            // *_FL: front, left (-z)
+static int gDevBails = 0;  // dev checks only: player bails off a two-wheeler, and why
+static const char *gDevBailWhy = "";
 enum VehMode { VM_PARKED, VM_RAIL, VM_SIM };  // asleep at the kerb; placed by the traffic system along a lane; full physics
 enum VehLight { VL_HEAD = 1, VL_BRAKE = 2, VL_LEFT = 4, VL_RIGHT = 8, VL_REVERSE = 16, VL_SIREN = 32, VL_HORN = 64, VL_FIRE = 128, VL_TAXI = 256 };
 struct VehCtl {
@@ -38712,6 +38714,7 @@ struct Garage {
     carArt.init();
   }
   int spawn(int kind, vec3 p, float yaw, VehMode m = VM_PARKED, vec3 col = {-1, 0, 0}) {  // returns the index, or -1 when the pool is full
+    if (kind < 0 || kind >= VK_N) return -1;  // a bad kind reads a garbage spec (a kind -1 "bike" went NaN on mounting: "Over the bars!")
     for (int i = 0; i < VEH_MAX; i++)
       if (!v[i].on) {
         Vehicle n;
@@ -50472,7 +50475,7 @@ struct BikeSim {  // one tick of one bike
   void thrown(float mag, const char *why, vec3 kick, vec3 spin) {
     if (c.driver >= 0) {
       gEvents.push(EV_BAIL, c.p + vec3{0, .8f, 0}, mag, c.id, c.driver);
-      if (me) bikeBail(why);
+      if (me) bikeBail(why), gDevBails++, gDevBailWhy = why;
       if (dot(b.fling, b.fling) == 0) b.fling = c.v;
     }
     c.driver = DR_NONE;
@@ -51909,7 +51912,9 @@ struct BikeSim {  // one tick of one bike
     }
     dress();
     water();
-    if (!(fabsf(c.p.x) < 1e5f && fabsf(c.p.y) < 1e5f && fabsf(c.p.z) < 1e5f && fabsf(c.q.w) <= 1.01f && fabsf(b.s) < 1e4f)) {
+    if (!(fabsf(c.p.x) < 1e5f && fabsf(c.p.y) < 1e5f && fabsf(c.p.z) < 1e5f && fabsf(c.q.w) <= 1.01f && fabsf(b.s) < 1e4f && std::isfinite(b.th) &&
+          std::isfinite(b.thV) && std::isfinite(b.ln) && std::isfinite(b.lnV) && std::isfinite(b.yaw) && std::isfinite(b.yawV) && std::isfinite(b.vl) &&
+          std::isfinite(b.vy))) {  // a NaN in the pitch or lean reads as "Over the bars!" on the next tick
       const vec3 at = b.lastP;
       b = Bike();
       b.gen = c.gen;
@@ -68987,6 +68992,7 @@ inline void Traffic::parked(vec3 c) {
   o.clear();
   for (int i : near_) {
     Spot &k = spot[i];
+    if (k.kind < 0) continue;  // dropped for good (a pole or wall in it): kind -1 must never reach VEH[] or cars.spawn
     if (k.car >= 0) {
       Vehicle &v = cars.v[k.car];
       if (!v.on || v.gen != PARKED + i) {
@@ -80834,6 +80840,34 @@ EMSCRIPTEN_KEEPALIVE void wasm_teleport(int spot) {
 }
 // Dev probe only, never bound to a key: warp to arbitrary map coordinates so the
 // fill passes (greens, seam blocks) can be judged block by block from the browser console.
+// Dev only: parked two-wheelers whose footprint has water or a ground drop within 2.5 m
+// (x, z, yaw, index per bike); the bail counter and its last reason.
+EMSCRIPTEN_KEEPALIVE int wasm_dev_wetbikes(float *out, int max) {  // max < 0: every parked two-wheeler, wet or not
+  int n = 0;
+  const bool all = max < 0;
+  if (all) max = -max;
+  for (int i = 0; i < VEH_MAX && n < max; i++) {
+    const Vehicle &c = cars.v[i];
+    if (!c.on || VEH[c.kind].cls == VC_CAR || c.driver >= 0) continue;
+    const vec3 f = norm(flat(c.fwd())), sd{-f.z, 0, f.x};
+    bool wet = false;
+    for (float u : {-2.5f, 0.f, 2.5f})
+      for (float v : {-2.5f, 0.f, 2.5f}) {
+        const vec3 q = c.p + f * u + sd * v;
+        wet |= gtamsInWater(q.x, q.z) || W.ground(q.x, q.z, c.p.y + 1).y < c.p.y - .5f;
+      }
+    if (!wet && !all) continue;
+    out[n * 4] = c.p.x, out[n * 4 + 1] = c.p.z, out[n * 4 + 2] = c.yaw(), out[n * 4 + 3] = (float)i;
+    n++;
+  }
+  return n;
+}
+EMSCRIPTEN_KEEPALIVE int wasm_dev_bails() { return gDevBails; }
+EMSCRIPTEN_KEEPALIVE void wasm_dev_hero_at(float x, float z) {  // dev only: step the walker to a spot, no street snap
+  if (hero.mode != PM_FOOT) return;
+  hero.p = {x, W.ground(x, z, hero.p.y + 2).y, z};
+}
+EMSCRIPTEN_KEEPALIVE const char *wasm_dev_bail_why() { return gDevBailWhy; }
 EMSCRIPTEN_KEEPALIVE void wasm_dev_tp(float x, float z, float yaw) {
   if (!WasmApp::ready) return;
   // Unattended checks: a warp means "put me in the street now", so if the title is still
