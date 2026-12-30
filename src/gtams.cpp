@@ -7734,15 +7734,22 @@ struct Kit {
     paintWindows(A);
     tBoard = A.add(800, 210, [](Paint &p) {
       p.all(0xf5b81c);
+#if GTAMS
+      // RaVIOLLie: hand-lettered in pink-red along the deck, the O a smiley (user's board, 2026-12-30)
+      const unsigned ink_ = 0xe0304e;
+      p.text("RaVI", F_MARK, 150, 215, 108, ink_, 330);
+      const float cx = 440, cy = 108, r = 58;
+      p.ring(ink_, cx, cy, r, 13);
+      p.disc(ink_, cx - 20, cy + 16, 9);  // eyes (the atlas paints with y up)
+      p.disc(ink_, cx + 20, cy + 16, 9);
+      for (int i = 0; i < 8; i++) {  // the smile, under them
+        const float a0 = PI + .5f + i * .27f, a1 = a0 + .27f;
+        p.line(ink_, cx + cosf(a0) * 32, cy + sinf(a0) * 32, cx + cosf(a1) * 32, cy + sinf(a1) * 32, 10);
+      }
+      p.text("LLie", F_MARK, 150, 650, 108, ink_, 300);
+#else
       for (int i = 0; i < 16; i++) p.fill(i % 2 ? 0x111114 : 0xf5b81c, i * 50.f, 0, 50, 26);
       for (int i = 0; i < 16; i++) p.fill(i % 2 ? 0xf5b81c : 0x111114, i * 50.f, 184, 50, 26);
-#if GTAMS
-      for (int k = 0; k < 3; k++) {
-        float cx = 250.f + k * 150.f, cy = 105.f, s = 46.f;
-        p.line(0xc4161c, cx - s, cy - s, cx + s, cy + s, 16);
-        p.line(0xc4161c, cx - s, cy + s, cx + s, cy - s, 16);
-      }
-#else
       p.text("NYC", F_IMPACT, 190, 400, 105, 0xd8301f, 420, 0, 0xfff4e0, 18);
       p.disc(0x111114, 110, 105, 50);
       p.disc(0xfff4e0, 110, 105, 34);
