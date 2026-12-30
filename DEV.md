@@ -230,8 +230,9 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
   pass must test the tile first and must not scan `GTAMS_UNITS` per point.
 - **What people say** is `src/gtams/voices.inc` (about 85% English, ASCII only).
 - **Every release** clears `tmp/screenshots/` and scratch files in `tmp/`; open reports stay in
-  `tmp/reports/`. GitHub issues are checked about every 20 minutes, fixed, and closed with the build id and
-  an invitation to reopen with a new `*` report.
+  `tmp/reports/`. GitHub issues are **never worked on without the user's approval**: they are
+  triaged into the proposal list in 1.7; an approved one is closed after its fix ships, with the build id
+  and an invitation to reopen with a new `*` report.
 - **Intro frame profile** (`tools/shots/prof.mjs`): headless Chrome lets the intro panorama play
   for `--secs` (30) and prints frame stats (mean, p50/p95/p99, frames over 20/33 ms, spike times);
   without `--notrace` it also saves a Chrome trace and a CPU profile in `--out`. For WASM names,
@@ -324,6 +325,11 @@ player, never two buses within 22 m at spawn); the UNEMPLOYED career (a `GTAMS_C
 **Roadmap (user):** real metro stations in every new strip (`tools/bake_gtams_metro.py`), later a metro ride
 between stops; boats on the larger canals and near Centraal; Museumplein set pieces ("I amsterdam");
 coffeeshops, hotels and attractions per strip; expansion into West.
+
+**Proposed from GitHub (awaiting approval)** (triage only: nobody starts one before the user approves it by number):
+- #9 "apple store" (roccosavant-ship-it, 2026-12-30): model the Apple Store building at the Leidseplein (Hirsch building). Feature, with a
+  reference photo and a debug report of the spot. Medium. Recommended: a real landmark on a square already built, and the brand is
+  one of the known ones that find no wall there.
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at

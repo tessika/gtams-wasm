@@ -10,7 +10,7 @@ exactly this, nothing else:
 > workspace. Finish by opening ONE pull request. Never merge it.
 
 `new_strip.py` fills everything below the marker into the strip's own brief. One builder, one strip, one
-workspace, one PR. The PR is judged by `.github/workflows/map-checks.yml`, then by a person.
+workspace, one PR. (Pull requests are for outside builders. The maintainers push to `main` directly.) The PR is judged by `.github/workflows/map-checks.yml`, then by a person.
 
 <!-- TEMPLATE -->
 # C-{NN}: {AREA}
@@ -90,7 +90,7 @@ Do not model landmarks. Name the ones worth modelling in the PR, with a photo li
 
 ### 6. The full check
 ```sh
-python3 tools/check_map_pr.py && tools/harness/run.sh   # run.sh needs macOS, about 4 minutes; elsewhere the PR runs it
+python3 tools/check_map_pr.py && tools/harness/run.sh   # about 4 minutes; needs clang on a Mac or em++ and node elsewhere
 em++ -std=c++17 -fsyntax-only -Wno-deprecated-declarations src/gtams.cpp
 ```
 Good: `0 failures`; `must-draw missing: 0; overlapping boards: 0; mirrored frames: 0; facing into a building: 0`; `routes ... failed 0`;
