@@ -39,7 +39,7 @@ LIVE = os.path.join(ROOT, "data", "gtams", "live_map_osm.json")
 # The map grew past the original greens extract (C-11..C-31): a second extract for the whole live
 # map, merged by OSM id after the first, so greens already baked keep their exact geometry.
 GREENS_EXT = os.path.join(ROOT, "data", "gtams", "greens_ext_osm.json")
-GREENS_EXT_BBOX = (52.35762, 4.87628, 52.38013, 4.90501)  # south, west, north, east (live map + 20 m)
+GREENS_EXT_BBOX = (52.35762, 4.86395, 52.38013, 4.90501)  # south, west, north, east (live map + 20 m)
 
 
 def fetch_ext():
@@ -80,7 +80,12 @@ LON0 = 4.900350012096773
 MLAT = 111132.92 - 559.82 * math.cos(2 * math.radians(LAT0))
 MLON = 111412.84 * math.cos(math.radians(LAT0)) - 93.5 * math.cos(3 * math.radians(LAT0))
 
-MAP_X0, MAP_X1, MAP_Z0, MAP_Z1 = -1640.0, 320.0, -800.0, 1680.0  # the live map (src/gtams.cpp MAP_*)
+MAP_X0, MAP_X1, MAP_Z0, MAP_Z1 = -2440.0, 320.0, -800.0, 1680.0  # the live map (src/gtams.cpp MAP_*)
+OLD_MAP_X0 = -1640.0  # the map's west edge before C-33; greens east of it are kept as they were
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gtams_waters import built_strips as _built
+BUILT = _built((-2440.0, -1640.0, 1200.0, 1680.0))
 
 
 def xz(lat, lon):
@@ -165,6 +170,11 @@ def main():
         # middle far outside and its east end inside; tiles draw only what lies in them
         if bb[2] < MAP_X0 or bb[0] > MAP_X1 or bb[3] < MAP_Z0 or bb[1] > MAP_Z1:
             skipped.append((e["id"], "outside", name))
+            return
+        # Wholly west of the old map edge (x < -1640) the map grows strip by strip: a green there is kept
+        # only where it reaches a built strip, so no lawn lies out on empty land ahead of its streets.
+        if bb[2] < OLD_MAP_X0 and not any(bb[2] >= st[0] and bb[0] <= st[1] and bb[3] >= st[2] and bb[1] <= st[3] for st in BUILT):
+            skipped.append((e["id"], "unbuilt", name))
             return
         # A green fully inside a baked building footprint is a courtyard the
         # mass already covers; leave it out. Overlapping (partly outside) stays.

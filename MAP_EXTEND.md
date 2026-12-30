@@ -159,10 +159,17 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 13 | C-30 | [-1320, -760] × [720, 1200] | Leidsestraat, Leidseplein, Leidsegracht, Max Euweplein |
 | 14 | C-15 | [-1040, -880] × [180, 720] | Herengracht/Keizersgracht south, Nine Streets, Koningsplein |
 | 15 | C-31 | [-1640, -760] × [1200, 1680] | Rijksmuseum, Museumplein north, Vondelpark gate |
+| 16 | C-13 | [-320, 320] × [360, 720] | Rembrandtplein north, Amstel west bank, Munt east |
+| 17 | C-32 | [-760, 320] × [720, 1200] | Rembrandtplein, Reguliersgracht, the Amstel, Magere Brug |
+| 18 | C-33 | [-2440, -1640] × [1200, 1680] | Vondelpark (pond, paths, playgrounds), Overtoom, Vondelstraat, Helmersstraten |
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-32+. The next free slot is 16; the box index holds 32.
-Live bounds (2026-12-30): `MAP_X0 = -1640, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 1680`.
+south-west series continues at C-34+. The next free slot is 19; the box index holds 32.
+Live bounds (2026-12-30): `MAP_X0 = -2440, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 1680` (C-33 moved the
+west edge from -1640). West of x = -1640 only C-33's strip is built so far: the greens baker keeps a
+green wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on
+empty land, and the map fog covers the unbuilt cells. The next strips fill that column northward
+(West, `tmp/agent-prompt-west-sloterdijk.md`).
 
 ### 3.1 The future map: zones and who builds what (2026-12-30)
 

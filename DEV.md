@@ -265,6 +265,14 @@ Museumplein included). Map bounds now x[-1640,320] z[-800,1680]. Open: 8 new dea
 the Max Euweplein brands (Hard Rock, Holland Casino, Wagamama, Apple) find no wall, C-30/C-31
 each have one way centre sample inside a mass, and the C-31 car streets are partly an island.
 
+**C-33 Vondelpark (2026-12-30):** x[-2440,-1640] z[1200,1680], slot 18: the park with its pond,
+path network and playgrounds, the Overtoom, Vondelstraat, the Helmersstraten. Map west edge now
+-2440; west of -1640 only C-33 is built (greens there are kept only where they reach a built
+strip; the map fog covers the rest). Big parks are dressed per tile (trees, benches, bins,
+kiosks) and busy by day. Gates: nav routes failed 0 (foot 8027/8401, car 2721/3674), retail
+must-draw missing 0, Nieuwmarkt diff exit 0, dead ends 55 (+2). Next: West, northward along the
+new column (`tmp/agent-prompt-west-sloterdijk.md`).
+
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
    crossings/T-junctions, dead-end one-way stubs two-way; the car network remains 44 pieces
