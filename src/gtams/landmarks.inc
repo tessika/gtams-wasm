@@ -429,6 +429,66 @@ void lmShed(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fin
   if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, spring + rise);
 }
 
+// ---- a Gothic church (Nieuwe Kerk): brick with stone dressings, buttresses between tall pointed
+// windows, a steep slate roof and a slender turret on the ridge (the real one never got its tower) ----
+void lmChurch(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
+  const GtamsLmBox o = gtamsLmBoxOf(b);
+  const float H = 17.f, D = std::min(o.hv * .85f, 14.f), HT = H + D * 1.15f;  // a steep roof, nearly to a ridge
+  const unsigned brick = 0x8f5038, stone = 0xcfc1a0, slate = 0x454a52;
+  GtamsFacadeStyle st;
+  st.wallMat = M_BRICK;
+  st.wall = brick;
+  st.stone = stone;
+  st.frame = 0x3a3a3c;
+  st.smallPanes = true;
+  lmBays(b, 5.2f, x0, x1, z0, z1, [&](MB &m, float xa, float xb, float L, vec2 nrm, int k, int nb) {
+    const float w = xb - xa, cx = (xa + xb) * .5f;
+    m.st = S(brick, M_BRICK, .9f, 0, .2f);
+    m.quad({xa, 0, 0}, {xb, 0, 0}, {xb, H, 0}, {xa, H, 0});
+    m.st = S(stone, M_STONE, .85f, 0, .3f);
+    m.bbox({xa, 0, 0}, {xb, .9f, .2f}, 1 | 2 | 16 | 4);  // plinth
+    if (w > 3.f) {
+      // a tall lancet window: glass, a pointed head, a stone frame
+      const float ww = std::min(2.4f, w * .45f), y0 = 3.f, y1 = 12.5f;
+      m.st = S(0xffffff, M_WINDOW, .1f);
+      gfRect(m, cx - ww * .5f, y0, cx + ww * .5f, y1, .02f);
+      gfTri(m, {cx - ww * .5f, y1}, {cx + ww * .5f, y1}, {cx, y1 + ww * .9f}, .02f);
+      if (fine) {
+        m.st = S(stone, M_STONE, .85f);
+        gfRect(m, cx - .05f, y0, cx + .05f, y1, .04f);  // mullion
+        for (float y = y0 + 2.4f; y < y1; y += 2.4f) gfRect(m, cx - ww * .5f, y, cx + ww * .5f, y + .08f, .04f);
+      }
+    }
+    // a stepped buttress at the bay's left edge
+    if (fine || (k & 1)) {
+      m.st = S(brick, M_BRICK, .9f, 0, .2f);
+      m.bbox({xa - .45f, 0, 0}, {xa + .45f, H - 3.f, 1.1f}, 16);
+      m.st = S(stone, M_STONE, .85f);
+      m.bbox({xa - .5f, H - 3.f, 0}, {xa + .5f, H - 2.6f, 1.2f}, 16);
+    }
+    m.st = S(stone, M_STONE, .85f);
+    m.bbox({xa, H - .5f, 0}, {xb, H, .3f}, 1 | 2 | 16);  // eaves band
+    m.st = S(slate, M_ROOF, .6f, 0, .25f);
+    if (L > 8) lmSkirt(m, xa, xb, H, HT, D);
+  });
+  {
+    MB m = mb();
+    m.st = S(slate, M_ROOF, .6f);
+    lmFootCap(m, b, H, x0, x1, z0, z1);
+    lmBoxCap(m, o, D, D, HT, x0, x1, z0, z1);
+  }
+  if (lmIn(o.c, x0, x1, z0, z1)) {  // the ridge turret
+    MB m = mb();
+    const vec3 c{o.c.x, HT, o.c.y};
+    m.st = S(0x2f5a4a, M_ROOF, .5f, 0, .3f);  // green copper
+    m.cyl(c, c + vec3{0, 4.f, 0}, 1.3f, 1.2f, 8, true);
+    m.cyl(c + vec3{0, 4.f, 0}, c + vec3{0, 11.f, 0}, 1.3f, .05f, 8, false);
+    m.st = S(0xd6a93c, M_METAL, .3f, 0, .9f);
+    m.cyl(c + vec3{0, 11.f, 0}, c + vec3{0, 12.5f, 0}, .06f, .03f, 6, false);
+  }
+  if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, H);
+}
+
 // Draws the landmark mass b claims (only from its drawing copy).
 void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
   bool drawer = false;
@@ -441,5 +501,6 @@ void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, b
     case LM_CENTRAAL: lmCentraal(b, x0, x1, z0, z1, fine); break;
     case LM_SHED: lmShed(b, x0, x1, z0, z1, fine); break;
     case LM_RETIRED: break;
+    case LM_CHURCH: lmChurch(b, x0, x1, z0, z1, fine); break;
   }
 }

@@ -2,7 +2,7 @@
 // Global scope, after query.inc: the shop passes and the harness ask gtamsLandmarkOf too.
 #include <unordered_map>
 
-enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED };  // retired: a superseded mass, drawn by nothing
+enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH };  // retired: a superseded mass, drawn by nothing
 struct GtamsLandmark {
   const char *name;
   const char *unit;  // the unit whose mass it claims (GTAMS_UNITS tag), nullptr: any
@@ -13,6 +13,7 @@ struct GtamsLandmark {
 static const GtamsLandmark *gtamsLandmarks(int &n) {
   static const GtamsLandmark L[] = {
       {"Paleis op de Dam", "C11", -612.f, -40.f, 3000.f, LM_PALACE},
+      {"Nieuwe Kerk", "C11", -586.f, -126.f, 2500.f, LM_CHURCH},
       {"Amsterdam Centraal", "C06", 0.f, -630.f, 15000.f, LM_CENTRAAL},
       {"Centraal train shed", "C06", 61.f, -738.f, 15000.f, LM_SHED},
       // C-03 baked the station and its sheds as one 40 m stone monolith; C-06 re-baked them as the
