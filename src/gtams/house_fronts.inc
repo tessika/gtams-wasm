@@ -1,7 +1,8 @@
 // ---- House fronts on the centre's walls (user-approved 2026-12-30) ----
 // Dresses the street- and canal-facing walls of the centre's masses with the facade library
 // (facades.inc, ASSETS.md §10): a row of canal houses per wall, the style picked by district.
-// Leaves alone: walls with a shopfront, a branded front, a coffeeshop or a hotel; landmarks; the
+// Walls with a shopfront, branded front or coffeeshop get the houses with a plain ground floor
+// behind the shop. Leaves alone: hotels; landmarks; the
 // Nieuwmarkt base unit (the reference area, by agreement) and the station unit; tall institutional
 // blocks and sheds. The mass's own window overlay stays behind the fronts (they stand 0.06 m out).
 // Drawn by the tile that owns the mass, like its shopfronts; near and far versions.
@@ -39,17 +40,20 @@ void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
         const vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
         if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;  // a party wall, or straight onto water
         if (gtamsStreetDist(out.x, out.y) > 16.f) continue;                        // a back yard, not a street
+        if (gtamsHotelOwnsWall(b, mid, inward)) continue;  // a hotel is its own building
+        // A wall with a shopfront keeps it: the houses above, with a plain (shop-ready) ground
+        // floor behind the shop joinery (ASSETS.md 10.2, GGR_PLAIN).
         bool shop = false;
         for (const vec2 &q : gtamsShopMids) shop |= len(q - mid) < 3.5f;
-        if (shop || gtamsRetailOwnsWall(mid.x, mid.y) || gtamsHotelOwnsWall(b, mid, inward)) continue;
         const vec2 r = gtamsFrontRight(inward);
-        if (gtamsBrandSpanHits(mid - r * (w * .5f), r, inward, w)) continue;
+        shop = shop || gtamsRetailOwnsWall(mid.x, mid.y) || gtamsBrandSpanHits(mid - r * (w * .5f), r, inward, w);
         GtamsFacadePlot pl[24];
         const int n = gtamsFacadePlots(a, c, inward, b.seed * 31u + (unsigned)e, pl, 24);
         const int district = gtamsHouseDistrict(out);
         for (int k = 0; k < n && houses < cap; k++, houses++) {
           MB m = gtamsFacadeFrame(pl[k]);
-          const GtamsFacadeStyle st = gtamsCanalStyle(pl[k].seed, district);
+          GtamsFacadeStyle st = gtamsCanalStyle(pl[k].seed, district);
+          if (shop) st.ground = GGR_PLAIN;
           gtamsCanalHouse(m, pl[k].w, b.h, st, pl[k].seed, fine);
         }
       }
