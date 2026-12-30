@@ -301,6 +301,11 @@ always check new vehicles with `--game`. Redo it starting from a COPY of the com
 scaled to the Rocks-e size, test with a spawned one in view, and check `wheels[]`, `gHull` and the
 far/mid LODs for the new kind before adding the details.
 
+**Boats (user, 2026-12-30, next after the Vondelpark):** a few boats on the larger canals and in
+front of Centraal for colour and action: canal tour boats (long, low, glass roof), small
+open sloepen, a houseboat or two moored at quays, a water taxi. Then the city expands back up
+into West to fill the map (`tmp/agent-prompt-west-sloterdijk.md`).
+
 **Player screenshots (user, 2026-12-30, later):** the dev shot path (`wasm_dev_shot`,
 `wasm_dev_cam`, the capture in `tools/shots/shot.mjs`) could become an in-game photo mode: hide
 the HUD, free camera, save a PNG from the canvas.
