@@ -5001,6 +5001,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c15_data.inc"  // C-15 Herengracht / Keizersgracht south, the Nine Streets
 #include "gtams/c31_data.inc"  // C-31 Rijksmuseum / Museumplein north / Vondelpark gate
 #include "gtams/c13_data.inc"  // C-13 Waterlooplein / Stopera / Amstel north
+#include "gtams/c32_data.inc"  // C-32 Rembrandtplein / Reguliersgracht / Amstel / Magere Brug
 #include "gtams/greens_data.inc"
 #include "gtams/metro_data.inc"
 #include "gtams/street_data.inc"
@@ -6961,7 +6962,7 @@ static int gRetailTally[6];
 struct TileAudit {
   double builds = 0, gtamsBuilds = 0;
   double msAssemble = 0, msCook = 0;
-  double msBase = 0, msC01 = 0, msC02 = 0, msC03 = 0, msC05 = 0, msC06 = 0, msC04 = 0, msC08 = 0, msC09 = 0, msC10 = 0, msC11 = 0, msC12 = 0, msC30 = 0, msC15 = 0, msC31 = 0, msC13 = 0;
+  double msBase = 0, msC01 = 0, msC02 = 0, msC03 = 0, msC05 = 0, msC06 = 0, msC04 = 0, msC08 = 0, msC09 = 0, msC10 = 0, msC11 = 0, msC12 = 0, msC30 = 0, msC15 = 0, msC31 = 0, msC13 = 0, msC32 = 0;
   long verts = 0, glassVerts = 0, solids = 0, props = 0, lights = 0;
   double worstMs = 0;
   int worstKind = -1;
@@ -6979,11 +6980,11 @@ static void auditPublish() {
   char buf[640];
   snprintf(buf, sizeof buf,
            "{\"builds\":%.0f,\"gtamsTiles\":%.0f,\"msAssemble\":%.1f,\"msCook\":%.1f,"
-           "\"kitMsPerGtamsTile\":{\"base\":%.1f,\"c01\":%.1f,\"c02\":%.1f,\"c03\":%.1f,\"c05\":%.1f,\"c06\":%.1f,\"c04\":%.1f,\"c08\":%.1f,\"c09\":%.1f,\"c10\":%.1f,\"c11\":%.1f,\"c12\":%.1f,\"c30\":%.1f,\"c15\":%.1f,\"c31\":%.1f,\"c13\":%.1f},"
+           "\"kitMsPerGtamsTile\":{\"base\":%.1f,\"c01\":%.1f,\"c02\":%.1f,\"c03\":%.1f,\"c05\":%.1f,\"c06\":%.1f,\"c04\":%.1f,\"c08\":%.1f,\"c09\":%.1f,\"c10\":%.1f,\"c11\":%.1f,\"c12\":%.1f,\"c30\":%.1f,\"c15\":%.1f,\"c31\":%.1f,\"c13\":%.1f,\"c32\":%.1f},"
            "\"avgVerts\":%.0f,\"avgGlass\":%.0f,\"avgSolids\":%.0f,\"avgProps\":%.0f,\"avgLights\":%.1f,"
            "\"worstMs\":%.1f,\"worstKind\":%d}",
            gAudit.builds, gAudit.gtamsBuilds, gAudit.msAssemble / gAudit.builds, gAudit.msCook / gAudit.builds,
-           gAudit.msBase / gt, gAudit.msC01 / gt, gAudit.msC02 / gt, gAudit.msC03 / gt, gAudit.msC05 / gt, gAudit.msC06 / gt, gAudit.msC04 / gt, gAudit.msC08 / gt, gAudit.msC09 / gt, gAudit.msC10 / gt, gAudit.msC11 / gt, gAudit.msC12 / gt, gAudit.msC30 / gt, gAudit.msC15 / gt, gAudit.msC31 / gt, gAudit.msC13 / gt,
+           gAudit.msBase / gt, gAudit.msC01 / gt, gAudit.msC02 / gt, gAudit.msC03 / gt, gAudit.msC05 / gt, gAudit.msC06 / gt, gAudit.msC04 / gt, gAudit.msC08 / gt, gAudit.msC09 / gt, gAudit.msC10 / gt, gAudit.msC11 / gt, gAudit.msC12 / gt, gAudit.msC30 / gt, gAudit.msC15 / gt, gAudit.msC31 / gt, gAudit.msC13 / gt, gAudit.msC32 / gt,
            (double)gAudit.verts / gAudit.builds, (double)gAudit.glassVerts / gAudit.builds,
            (double)gAudit.solids / gAudit.builds, (double)gAudit.props / gAudit.builds,
            (double)gAudit.lights / gAudit.builds, gAudit.worstMs, gAudit.worstKind);
@@ -30859,6 +30860,7 @@ struct Kit {
 #include "gtams/c15_kit.inc"
 #include "gtams/c31_kit.inc"
 #include "gtams/c13_kit.inc"
+#include "gtams/c32_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31226,7 +31228,7 @@ struct World {
         {
           // Per-kit-pass timing: the Amsterdam passes each rescan the baked tables, so the
           // audit needs to know which pass actually costs the milliseconds in a tile build.
-          double ts[17];
+          double ts[18];
           ts[0] = emscripten_get_now();
           k.gtamsNear(t.x0, t.x1, t.z0, t.z1);
           ts[1] = emscripten_get_now();
@@ -31260,6 +31262,8 @@ struct World {
           ts[15] = emscripten_get_now();
           k.gtamsC13Near(t.x0, t.x1, t.z0, t.z1);
           ts[16] = emscripten_get_now();
+          k.gtamsC32Near(t.x0, t.x1, t.z0, t.z1);
+          ts[17] = emscripten_get_now();
           gAudit.msBase += ts[1] - ts[0];
           gAudit.msC01 += ts[2] - ts[1];
           gAudit.msC02 += ts[3] - ts[2];
@@ -31276,6 +31280,7 @@ struct World {
           gAudit.msC15 += ts[14] - ts[13];
           gAudit.msC31 += ts[15] - ts[14];
           gAudit.msC13 += ts[16] - ts[15];
+          gAudit.msC32 += ts[17] - ts[16];
           // G-01 greens: flat caps and rim props, drawn after the street passes so the
           // turf sits on top of the ground plane. No timing slot: it is a fraction of a ms.
           k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
@@ -31307,6 +31312,7 @@ struct World {
         k.gtamsC15Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC31Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC13Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC32Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
@@ -31371,6 +31377,7 @@ struct World {
         k.gtamsC15Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC31Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC13Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC32Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, false);
