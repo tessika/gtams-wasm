@@ -34420,6 +34420,7 @@ enum VehKind {
   VK_TRUCK,
   VK_BUS,
   VK_ITTIFAQ,
+  VK_ROCKS,  // the Opel Rocks-e microcar (GTAMS), between the cars and the two-wheelers
   VK_SPORTBIKE,
   VK_CHOPPER,
   VK_SCOOTER,
@@ -34560,6 +34561,8 @@ static const VehSpec VEH[VK_N] = {
      {.06f, .60f, -.37f},
      {.22f, 0, -1.52f},
      24000},
+    {"Rocks-e",        VC_CAR, {1.205f, .66f, .695f}, .86f, .27f, .16f, .80f, -.80f, .60f, 471, 6, 12.5f, .95f, .85f, .66f, .45f, 1, 2, {.0f, .60f, -.30f},
+     {.10f, 0, -1.15f}, 7900},  // Opel Rocks-e: the Amsterdam microcar, 45 km/h, allowed in bike lanes
     {"Shuriken 900R",  VC_MOTO, {1.02f, .46f, .33f}, .62f, .31f, .16f, .70f, -.72f, 0, 285, 98, 78, 1.18f, 1.15f, .55f, .55f, 0, 2, {-.12f, .82f, 0},
      {-.1f, 0, -.75f}, 11000},
     {"Night Shift",   VC_MOTO, {1.22f, .50f, .42f}, .62f, .33f, .17f, .95f, -.72f, 0, 390, 62, 54, 1.02f, .90f, .50f, .48f, 0, 2, {-.30f, .70f, 0},
@@ -34631,7 +34634,7 @@ static vec3 latticeAt(const VehSpec &s, const vec3 *d, vec3 p) {  // displacemen
 // use this, so a bent axle looks and steers alike.
 static const float SUSP_REST = .42f;
 static float suspTravel(int kind) {
-  static const float t[VK_N] = {.25f, .23f, .20f, .13f, .20f, .29f, .27f, .20f, .27f, .29f, .30f, .18f, .13f, .13f, .11f, .06f};
+  static const float t[VK_N] = {.25f, .23f, .20f, .13f, .20f, .29f, .27f, .20f, .27f, .29f, .30f, .18f, .12f, .13f, .13f, .11f, .06f};
   return t[kind];
 }
 static vec3 wheelHub(int kind, int w, float susp, const vec3 *d) {
@@ -36154,6 +36157,33 @@ struct CarBuild {
         d.bowR = .11f;
         d.edge = .052f;
         break;
+      case VK_ROCKS:  // Opel Rocks-e microcar: a tall, short, rounded box, near-vertical ends, a steep windscreen
+        d.plan = {{1.205f, 0},   {1.20f, .30f},  {1.17f, .52f},   {1.10f, .64f},   {.95f, .69f}, {.4f, .695f},
+                  {-.4f, .695f}, {-.95f, .69f}, {-1.10f, .64f}, {-1.17f, .52f}, {-1.20f, .30f}, {-1.205f, 0}};
+        d.sh = {{-1.205f, .95f}, {-.6f, .96f}, {0, .96f}, {.6f, .95f}, {1.0f, .92f}, {1.205f, .85f}};
+        d.ctr = {{-1.205f, 1.0f}, {-1.10f, 1.45f}, {-.95f, 1.52f}, {.55f, 1.50f}, {.98f, .93f}, {1.205f, .86f}};
+        d.side = {{.14f, .10f}, {.20f, .06f}, {.30f, .022f}, {.45f, .003f}, {.56f, 0}, {.70f, .008f}, {.82f, .022f}, {.95f, .045f}};
+        d.nose = {{.14f, .13f}, {.22f, .035f}, {.32f, 0}, {.44f, .004f}, {.52f, .03f}, {.56f, .05f}, {.62f, .065f}, {.72f, .10f}};
+        d.tail = {{.16f, .11f}, {.26f, .025f}, {.38f, 0}, {.52f, .008f}, {.57f, .04f}, {.7f, .048f}, {.93f, .075f}};
+        d.over = {{-1.3f, .016f}, {.70f, .014f}, {.80f, .050f}};
+        d.overR = .016f;
+        d.y0 = .20f;
+        d.yb = .27f;
+        d.yF = .50f;
+        d.yR = .52f;
+        d.A[0] = {.95f, .93f};
+        d.A[1] = {.75f, 1.25f};
+        d.A[2] = {.55f, 1.48f};
+        d.C[0] = {-1.12f, .96f};
+        d.C[1] = {-1.10f, 1.25f};
+        d.C[2] = {-1.02f, 1.47f};
+        d.roofUp = .02f;
+        d.crown = .03f;
+        d.roofW = .62f;
+        d.bowF = .10f;
+        d.bowR = .08f;
+        d.bowT = .03f;
+        break;
       case VK_COMPACT:  // three-door hatchback
         d.plan = {{1.95f, 0},   {1.935f, .25f},  {1.87f, .50f},   {1.73f, .675f}, {1.48f, .775f},  {1.1f, .818f}, {.3f, .838f},
                   {-.7f, .84f}, {-1.25f, .828f}, {-1.62f, .775f}, {-1.83f, .66f}, {-1.925f, .42f}, {-1.95f, 0}};
@@ -36918,6 +36948,12 @@ struct CarBuild {
       MB q(&o.part[VP_TRUNK]);
       flag(q, on(sh.L - .30f, .955f, .006f), .24f, .040f, CarSigns::badge[8]);
     }
+  }
+  void rocks() {  // the microcar: two seats and a wheel in a bare shell (lamps and trim to come)
+    hasLid[1] = false;
+    seatF = S(0x2a2c30, M_CLOTH, .85f);
+    inner = S(0x4a4e54, M_CLOTH, .9f);
+    setHelm(.44f, .30f);
   }
   void compact() {
     const CarDef &c = sh.d;
@@ -38046,6 +38082,9 @@ struct CarBuild {
       case VK_COMPACT:
         compact();
         break;
+      case VK_ROCKS:
+        rocks();
+        break;
       case VK_SPORT:
         sport();
         break;
@@ -38640,6 +38679,10 @@ struct Garage {
 #endif
     }
     if (kind == VK_POLICE || kind == VK_BUS) return rgb(0xeef0f2);
+    if (kind == VK_ROCKS) {  // matt greys and black, now and then the lime trim colour
+      static const unsigned rc[] = {0x9aa0a6, 0x7c8288, 0x2c2e31, 0xb8bcc0, 0x6e7a5a};
+      return rgb(rc[r.i(5)]);
+    }
     if (kind == VK_LIMO) return rgb(0x0c0d10);
     if (kind == VK_BMX) {
 #if GTAMS
@@ -44007,7 +44050,7 @@ static const MotorSpec MOTOR[VK_N] = {
      .02f,  3000,
      .022f, 13.7f,
      .006f, 2.4f,
-     .92f},  // Ittifaq: a V6 that sings above four thousand
+     .92f}, {4, {0, .25f, .5f, .75f}, 0, .15f, 820, 6400, 5.2f, .50f, 230, 1100, 900, 2700, 176, .7f, 380, .50f, .05f, 2600, .014f, 11.3f, .008f, 1.5f, .92f},  // Ittifaq: a V6 that sings above four thousand
     {4,   {0, .25f, .5f, .75f}, 0, .17f, 1250, 11500, 3.1f, .60f, 420, 3400, 1500, 7800, 250, .4f, 640, 1.0f, .03f, 3600, .030f, 7.9f, .010f, 2.8f,
      .92f},  // sport bike
     {2,  {0, .4375f}, 0,   .20f, 820,  5600, 8.8f,  .66f,  240,   1250, 900,  3100,
@@ -44105,7 +44148,7 @@ struct HornSpec {
 static const HornSpec HORN[VK_N] = {{{404, 511, 0, 0}, 2300, 90, .9f},       {{349, 440, 0, 0}, 2100, 90, .85f},  {{494, 0, 0, 0}, 2600, 110, .7f},
                                     {{440, 554, 659, 0}, 2600, 110, .85f},   {{311, 392, 0, 0}, 2300, 90, 1},     {{330, 415, 0, 0}, 2000, 90, .95f},
                                     {{294, 370, 440, 0}, 1900, 60, .9f},     {{392, 494, 0, 0}, 2400, 100, .95f}, {{370, 466, 0, 0}, 2000, 90, .85f},
-                                    {{147, 185, 220, 294}, 1500, 16, 1.25f}, {{233, 294, 0, 0}, 1500, 30, 1.1f},  {{415, 523, 0, 0}, 2400, 100, .8f},
+                                    {{147, 185, 220, 294}, 1500, 16, 1.25f}, {{233, 294, 0, 0}, 1500, 30, 1.1f},  {{415, 523, 0, 0}, 2400, 100, .8f}, {{494, 0, 0, 0}, 2600, 110, .7f},
                                     {{523, 0, 0, 0}, 3000, 130, .6f},
                                     {{415, 0, 0, 0}, 2200, 100, .8f},        {{622, 0, 0, 0}, 3400, 140, .5f},    {{2480, 0, 0, 0}, 9000, 400, 0}};
 
@@ -48280,7 +48323,7 @@ struct Ears {
           static const int8_t TASTE[VK_N][3] = {{ST_CANDELA, ST_CHATTER, ST_CRATE},  {ST_CHATTER, ST_BLUE, ST_MIRROR},    {ST_MIRROR, ST_GUTTER, ST_CANDELA},
                                                 {ST_MIRROR, ST_CRATE, ST_MIRROR},    {ST_GUTTER, ST_CRATE, ST_GUTTER},    {ST_CRATE, ST_CANDELA, ST_CHATTER},
                                                 {ST_BLUE, ST_MIRROR, ST_BLUE},       {ST_CHATTER, ST_BLUE, ST_CRATE},     {ST_CANDELA, ST_GUTTER, ST_CHATTER},
-                                                {ST_CHATTER, ST_CANDELA, ST_GUTTER}, {ST_BLUE, ST_CHATTER, ST_CANDELA},   {ST_CRATE, ST_MIRROR, ST_CRATE},
+                                                {ST_CHATTER, ST_CANDELA, ST_GUTTER}, {ST_BLUE, ST_CHATTER, ST_CANDELA},   {ST_CRATE, ST_MIRROR, ST_CRATE}, {ST_MIRROR, ST_GUTTER, ST_CANDELA},
                                                 {ST_MIRROR, ST_GUTTER, ST_CRATE},
                                                 {ST_GUTTER, ST_GUTTER, ST_BLUE},     {ST_CANDELA, ST_MIRROR, ST_CANDELA}, {}};
           dialGen[in] = c.gen;
@@ -48339,7 +48382,7 @@ static const Feel FEEL[VK_SPORTBIKE] = {{1.02f, 1.06f, .95f, 1.0f, 1.00f, .96f, 
                                         {1.05f, 1.00f, .80f, 1.15f, 1.20f, 1.35f, 4, 6200, 1},    {.98f, 1.08f, 1.0f, .85f, .85f, .93f, 5, 5400, 1},
                                         {.96f, 1.08f, .95f, .75f, .70f, .93f, 5, 5600, 1},        {1.05f, 1.07f, .70f, 1.2f, 1.10f, 1.02f, 5, 6000, 1},
                                         {.97f, 1.10f, 1.0f, .85f, .75f, .93f, 5, 4800, 1.3f},     {.95f, 1.12f, .95f, .7f, .50f, .92f, 5, 3400, 1.7f},
-                                        {.95f, 1.14f, .95f, .62f, .40f, .92f, 5, 2700, 2.0f},     {1.06f, 1.04f, .62f, 1.35f, 1.25f, 1.12f, 5, 6900, 1.12f}};
+                                        {.95f, 1.14f, .95f, .62f, .40f, .92f, 5, 2700, 2.0f},     {1.06f, 1.04f, .62f, 1.35f, 1.25f, 1.12f, 5, 6900, 1.12f}, {1.04f, 1.08f, .85f, 1.25f, 1.05f, .95f, 5, 6400, 1.15f}};
 
 // What a kind of vehicle is like from outside: where its skin is, how far each node may move and what it takes to bend it.
 struct Hull {
@@ -48359,7 +48402,7 @@ struct Hull {
                                       {.98f, 1, 1, 1, 1, .82f, .54f},
                                       {1, 1, 1, 1, 1, .84f, .78f},
                                       {1, 1, 1, 1, 1, 1, .98f},
-                                      {.68f, .76f, .98f, 1, .80f, .66f, .54f},
+                                      {.68f, .76f, .98f, 1, .80f, .66f, .54f}, {.80f, .98f, 1, 1, .84f, .62f, .52f},
                                       {.8f, .9f, .75f, .8f, .9f, 1, .8f},
                                       {.6f, .7f, .6f, .7f, .8f, 1, .8f},
                                       {.7f, .9f, .8f, .6f, .8f, 1, .8f},
@@ -67394,7 +67437,7 @@ struct Moments {
   static std::string money(long v) { return std::string(GTAMS_CUR) + commas(v); }
   static std::string a_(int kind) {
     static const char *n[VK_N] = {"A CAB", "A SEDAN", "A COMPACT", "A SPORTS CAR", "A MUSCLE CAR", "AN SUV",    "A LIMO",   "A POLICE CAR",
-                                  "A VAN", "A TRUCK", "A BUS",     "AN ITTIFAQ", "A MOTORCYCLE", "A CHOPPER",    "A SCOOTER", "A BICYCLE"};
+                                  "A VAN", "A TRUCK", "A BUS",     "AN ITTIFAQ", "A ROCKS-E", "A MOTORCYCLE", "A CHOPPER",    "A SCOOTER", "A BICYCLE"};
     return n[kind];
   }
   void close() {
@@ -68346,11 +68389,11 @@ inline int Traffic::kindFor(int id) {
   const int ds = districtAt(l.p[l.p.size() / 2] + vec3{0, 5, 0});
   const float h = gEnv.hour;
   const bool night = h > 22 || h < 5.5f, work = h > 7 && h < 18, fast = l.spd > 16;
-  //                          cab  sedan comp sport musc suv  limo police van truck bus sbike chop scoot bmx
-  static const float city[] = {45, 17, 5, .7f, 1.8f, 7, 1.6f, 1.7f, 6.5f, 3.4f, 0, 0, 1.4f, 1.0f, 1.4f, 2.6f},
-                     hell[] = {33, 22, 9, .5f, 4, 9, .8f, 1.7f, 9, 5, 0, 0, 1.4f, 2.0f, 1.0f, 1.6f},
-                     nj[] = {3, 36, 17, 1.2f, 6, 18, .8f, 1.6f, 9, 6, 0, 0, 1.4f, 2.2f, .6f, 0};
-  static const float riyadh_[] = {5, 30, 9, 3.2f, 5, 24, 1.6f, 1.6f, 5, 2, 0, 22, 1.2f, .5f, 1.0f, 0};
+  //                          cab  sedan comp sport musc suv  limo police van truck bus ittf rocks sbike chop scoot bmx
+  static const float city[] = {45, 17, 5, .7f, 1.8f, 7, 1.6f, 1.7f, 6.5f, 3.4f, 0, 0, 0, 1.4f, 1.0f, 1.4f, 2.6f},
+                     hell[] = {33, 22, 9, .5f, 4, 9, .8f, 1.7f, 9, 5, 0, 0, 0, 1.4f, 2.0f, 1.0f, 1.6f},
+                     nj[] = {3, 36, 17, 1.2f, 6, 18, .8f, 1.6f, 9, 6, 0, 0, 0, 1.4f, 2.2f, .6f, 0};
+  static const float riyadh_[] = {5, 30, 9, 3.2f, 5, 24, 1.6f, 1.6f, 5, 2, 0, 22, 0, 1.2f, .5f, 1.0f, 0};
   const float *t = ds == DS_TAHLIA || ds == DS_CAUSEWAY ? riyadh_ : q.kind == RK_JERSEY ? nj : ds == DS_HELLS || ds == DS_PIERS || ds == DS_BRIDGE || ds == DS_TURTLE ? hell : city;
   float w[VK_N], sum = 0;
   for (int k = 0; k < VK_N; k++) w[k] = t[k];
@@ -68383,6 +68426,7 @@ inline int Traffic::kindFor(int id) {
   w[VK_LIMO] = 0;
   w[VK_MUSCLE] *= .15f;
   w[VK_BUS] = 0;  // buses run their lines (transit.inc), not with random traffic
+  w[VK_ROCKS] = night ? 1.f : 3.f;  // the Rocks-e microcar, all over the centre
 #endif
   for (float x : w) sum += x;
   float f = r.f() * sum;
@@ -68963,7 +69007,7 @@ inline void Traffic::parked(vec3 c) {
 // ---- how they drive ----------------------------------------------------------
 // think() looks at the road ahead and asks for an acceleration, move() carries it out, ponder() takes the slower decisions: lanes, stops, horns.
 
-static const float HANDS[VK_N] = {1, 1, 1.12f, 1, 1, 1, .8f, 1, .95f, .82f, .72f, 1.05f, 1.25f, 1.15f, 1.15f, 1.15f};  // how briskly each kind takes a bend
+static const float HANDS[VK_N] = {1, 1, 1.12f, 1, 1, 1, .8f, 1, .95f, .82f, .72f, 1.05f, 1.3f, 1.25f, 1.15f, 1.15f, 1.15f};  // how briskly each kind takes a bend
 
 inline int Traffic::pick(const Agent &a, int id) {  // the way across the next junction
   const auto &nx = gMap.lane[id].next;
@@ -69580,7 +69624,7 @@ inline void Traffic::blow(Agent &a, float loud) {
   a.honk = r.r(.35f, .75f);
   if (clock_ < gTime - .001f || (gTime - hornAt < .16f && gTime >= hornAt)) return;
   hornAt = gTime;
-  static const float P[VK_N] = {1, .94f, 1.22f, 1.05f, .86f, .9f, .92f, 1, .97f, .72f, .66f, 1.05f, 1.3f, 1.05f, 1.55f, 1};
+  static const float P[VK_N] = {1, .94f, 1.22f, 1.05f, .86f, .9f, .92f, 1, .97f, .72f, .66f, 1.05f, 1.25f, 1.3f, 1.05f, 1.55f, 1};
   noiseAt(a.kind == VK_BMX ? SX_BELL : SX_HORN, a.p + vec3{0, 1, 0}, loud, P[a.kind] * lerp(.96f, 1.04f, (a.gen & 31) / 31.f));
   if (a.kind != VK_BMX) gEvents.push(EV_HORN, a.p, 1, a.car, a.drv);
 }
@@ -78035,6 +78079,11 @@ struct SaveData {
     if (kinds < 16) {  // written before the Ittifaq came between the bus and the two-wheelers
       for (auto &q : rides) q.first += q.first >= VK_ITTIFAQ;
       list = (list & ((1ull << VK_ITTIFAQ) - 1)) | (list >> VK_ITTIFAQ << (VK_ITTIFAQ + 1));
+      kinds = 16;
+    }
+    if (kinds < 17) {  // written before the Rocks-e came after the Ittifaq
+      for (auto &q : rides) q.first += q.first >= VK_ROCKS;
+      list = (list & ((1ull << VK_ROCKS) - 1)) | (list >> VK_ROCKS << (VK_ROCKS + 1));
       kinds = VK_N;
     }
     guns |= 1;
