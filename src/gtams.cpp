@@ -4797,6 +4797,9 @@ struct Paint {  // thin drawing helper around a CGContext, y up, pixels
   }
 };
 
+#if GTAMS
+#include "gtams/belgique_art.inc"  // the painted wall in the Gravenstraat
+#endif
 struct Atlas {  // pages of a texture array. A UV's page is the whole part of its u, so any mesh can use any page
   static const int N = 2048;
   static constexpr size_t BYTES = (size_t)N * N * 4;
@@ -7407,7 +7410,7 @@ struct Kit {
     return t.back().y;
   }
 
-  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tGhost[3], tBoard, tXxx,
+  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tBelgSign, tGhost[3], tBoard, tXxx,
       tHot, tWork, tMenu, tCabDoor, tPoliceDoor, tVan, tTruck, tBlade[8], tPole[2], tBanner, tBanner2, tDock, tSteel, tFlag, tDJ, tShuttle, tChalk[2], tCrown,
       tFresh, tMeter, tCD, tHydro;
 #if GTAMS
@@ -7707,6 +7710,10 @@ struct Kit {
 #endif
       weather(p, 79, 34, 8, .04f);
     });
+#if GTAMS
+    tBelgArt = A.add(1400, 760, belgiqueWallArt);  // Café Belgique (belgique_art.inc)
+    tBelgSign = A.add(300, 200, belgiqueSign);
+#endif
     tGate = A.add(256, 256, [](Paint &p) {
       CGContextScaleCTM(p.g, .5f, .5f);
       p.w = p.h = 512;
@@ -13773,6 +13780,9 @@ struct Kit {
   // ---- ground floor modules, each x0..x0+w wide and G high ----
   void shopLite(MB &m, float x0, float w, float G, int k, unsigned trim, int seed) {
     const Fascia &s = fascias()[k];
+#if GTAMS
+    if (!strcmp(s.name, "Cafe Belgique")) return gtamsBelgiqueFront(m, x0, w);  // its own front (belgique.inc)
+#endif
     Rng r(seed);
     const float gt = 2.85f, sg = 3.0f, sh = .84f, st = sg + sh + .06f;
     static const char *kinds = "dprbygsvefchxojlntqm";
@@ -31116,6 +31126,7 @@ struct Kit {
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
 #include "gtams/a03_kit.inc"
+#include "gtams/belgique.inc"  // Café Belgique: its front and the painted wall
 #include "gtams/dam_kit.inc"  // C-07a: Dam Square plaza life — rim furniture, terraces, flower stands
 #endif
   void waterFar() {
@@ -31565,6 +31576,7 @@ struct World {
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsBelgiqueWall(t.x0, t.x1, t.z0, t.z1);
           k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, true);  // dev only, no-op unless switched on
         }
 #else
@@ -31611,6 +31623,7 @@ struct World {
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsBelgiqueWall(t.x0, t.x1, t.z0, t.z1);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, true);
 #endif
         break;
@@ -32332,7 +32345,8 @@ enum Wear {
   WR_BRASS = 128,
   WR_POUCH = 256,
   WR_PATCH = 512,
-  WR_TIE = 1024
+  WR_TIE = 1024,
+  WR_POLITIE = 2048  // the Dutch police shirt: yellow bands round chest and sleeves, gold shoulder slides, the emblem on the cap
 };  // Look::wear, extras worn on top: duty belt with holster, badge, reflective vest, apron, camera round the neck, scarf, short trousers, two rows of brass
     // buttons, waist pouch, shoulder patches, collar and tie
 
@@ -32650,6 +32664,10 @@ static const Mesh &hatMesh(int type, int q) {
             return vec3{p.x + out, .052f + d - .030f * s * s * (.35f + v) - .012f * v * v, p.z * (1 + .04f * v)};
           },
           [=](float, float, vec3) { return slot(C_HAT2, d < 0 ? .55f : 1); });
+    if (q) {  // the badge on the front panel: the cap's own colour unless the wearer has an emblem
+      b.st = S(slot(C_TRIM));
+      b.ball({.112f, .092f, 0}, {.006f, .014f, .020f}, 8, 6);
+    }
   }
   if (type == 3) {
     static const Row r[] = {{.028f, .056f, 1, C_HAT, .80f},     {.030f, .058f, 1, C_HAT, .95f}, {.046f, .034f, 1, C_HAT, .92f},
@@ -33539,7 +33557,7 @@ static void drawPerson(MB &m, const Skel &s, const Look &L, int lod) {       // 
   pal[C_HAIR] = S(L.hair, M_CLOTH, .8f);
   pal[C_HAT] = S(L.hat, M_CLOTH, .92f);
   pal[C_HAT2] = L.hatT == 6 ? S({.022f, .022f, .026f}, M_PLAIN, .28f) : S(L.hat * (L.hatT == 4 ? .4f : .75f), M_CLOTH, .9f);
-  pal[C_TRIM] = L.hatT == 6 ? S(0xc9a24a, M_METAL, .3f, 0, .9f) : S(L.hat, M_CLOTH, .9f);
+  pal[C_TRIM] = L.hatT == 6 ? S(0xc9a24a, M_METAL, .3f, 0, .9f) : L.wear & WR_POLITIE ? S(0xe8d02a, M_CLOTH, .6f) : S(L.hat, M_CLOTH, .9f);
   if (L.hatT == 7) pal[C_HAT] = S(L.hat, M_PLAIN, .35f);
   pal[C_TIP] = S(lerp(L.hair, vec3{.88f, .74f, .42f}, .75f), M_CLOTH, .8f);
   stamp(m, headMesh(Q, L.fem), X, pal);
@@ -33645,6 +33663,36 @@ static void drawPerson(MB &m, const Skel &s, const Look &L, int lod) {       // 
         m.ball({.003f, .004f, 0}, {.005f, .018f, .014f}, 7, 5);
         m.X = mat4();
       }
+    if (w & WR_POLITIE) {
+      const vec3 yel{.80f, .95f, .02f};
+      band(.200f, .275f, lo * 1.05f, ex + .009f, yel);
+      band(.296f, .316f, lo * 1.05f, ex + .009f, yel);
+      for (int q = 0; q < 2; q++) {
+        const vec3 a = j[q ? J_SHR : J_SHL] - nu * .020f, b = j[q ? J_ELR : J_ELL], d = norm(b - a), o = norm(projPlane(sr, d)), e = cross(d, o);
+        for (int k = 0; k < 2; k++) {
+          const float t0 = k ? .30f : .42f, t1 = k ? .36f : .60f, r = (k ? .072f : .077f) * am + .004f;  // over the shirt's sleeve
+          Sec c[] = {{lerp(a, b, t0), o * (r - .004f), e * (r - .004f), 1, 1, yel * .8f}, {lerp(a, b, t0 + .01f), o * r, e * r, 1, 1, yel},
+                     {lerp(a, b, t1 - .01f), o * (r - .002f), e * (r - .002f), 1, 1, yel}, {lerp(a, b, t1), o * (r - .006f), e * (r - .006f), 1, 1, yel * .8f}};
+          sk.tube(c, 4, Q ? 11 : 7, 0, 0);
+        }
+        if (Q) {  // the shoulder slide with its gold bars
+          m.X = frame(sf, nu, sr, j[q ? J_SHR : J_SHL] + nu * (.040f * bk) - sr * (q ? .035f : -.035f));
+          m.st = S(0x101114, M_CLOTH, .85f);
+          m.roundBox({0, 0, 0}, {.024f, .005f, .048f}, .004f);
+          m.st = S(0xd8b23a, M_CLOTH, .6f);
+          for (int k = 0; k < 3; k++) m.box({0, .006f, (q ? 1.f : -1.f) * (.036f - .014f * k)}, {.022f, .002f, .0035f});
+          m.X = mat4();
+        }
+      }
+      if (Q) {  // the printed line POLITIE on the left breast
+        m.st = S(0xe8ece8, M_CLOTH, .8f);
+        for (int k = 0; k < 7; k++) {
+          m.X = frame(sf, nu, sr, on(-.030f - .0115f * k, .352f, 1.02f) + sf * .006f);
+          m.box({0, 0, 0}, {.0015f, .0065f, .0038f});
+        }
+        m.X = mat4();
+      }
+    }
     if ((w & WR_TIE) && Q) {
       vec3 a = on(0, .455f, 1.0f) + sf * .006f, e = on(0, .385f, 1.0f) + sf * .012f, b = on(0, .28f, 1.0f) + sf * .012f, c = on(0, .08f, 1.0f) + sf * .016f,
            d = on(0, .185f, 1.0f) + sf * .016f;
@@ -34191,7 +34239,21 @@ static Skel walkSkel(vec3 p, float yaw, float phase, float speed, float react, f
 // Wardrobe: a character type first, then colours and extras that suit it.
 enum Role { RL_ANY, RL_COP, RL_WORKER, RL_TOURIST, RL_COOK, RL_NURSE, RL_DOORMAN, RL_COURIER, RL_CLERK, RL_N };
 static Look citizenLook(Rng &r);
-// Someone dressed for a job. Police wear a uniform of our own: dark blue, peaked cap, brass shield, blue and gold shoulder patch.
+// The Dutch police: a black shirt with yellow bands, black trousers and boots, a black baseball cap.
+static void politieLook(Look &l) {
+  l.topT = 0;
+  l.longS = true;
+  l.top = l.top2 = rgb(0x15161b);
+  l.pants = rgb(0x14161c);
+  l.shoeT = 2;
+  l.shoe = rgb(0x111114);
+  l.hatT = 2;
+  l.hat = rgb(0x14161c);
+  l.wear = WR_BELT | WR_PATCH | WR_POLITIE;
+  l.bag = 0;
+  l.phones = l.open = l.stripes = l.capBack = l.skirt = false;
+}
+// Someone dressed for a job.
 static Look roleLook(int role, Rng &r) {
   Look l = citizenLook(r);
   auto pk = [&](std::initializer_list<unsigned> c) { return rgb(c.begin()[r.i((int)c.size())]); };
@@ -34205,15 +34267,8 @@ static Look roleLook(int role, Rng &r) {
   const int hair = man ? (l.hairT == 6 ? 0 : l.hairT) : 9;
   switch (role) {
     case RL_COP:
-      l.topT = 2;
-      l.top = rgb(0x18213a);
-      l.pants = rgb(0x141a2c);
+      politieLook(l);
       l.baggy = 1.14f;
-      l.shoeT = 1;
-      l.shoe = rgb(0x111114);
-      l.hatT = 6;
-      l.hat = rgb(0x18213a);
-      l.wear = WR_BELT | WR_BADGE | WR_PATCH;
       l.beard = l.beard == 2 ? 0 : l.beard;
       l.hairT = hair;
       l.glasses = r.chance(.25f);
@@ -34600,8 +34655,8 @@ static Look skaterLook() {
   l.sole = rgb(0xcfcabd);
   l.trim = rgb(0xc9c4b6);
   l.hair = rgb(0x2c1c12);
-  l.hat = rgb(0xb02a1c);
-  l.hatT = 1;
+  l.hat = rgb(0xf26a10);  // an orange baseball cap
+  l.hatT = 2;
   l.topT = 0;
   l.baggy = 1.55f;
   l.beard = 3;
@@ -39066,18 +39121,8 @@ struct CarArt {
       l.fem = false;
       l.topT = 0;
       l.longS = true;
-#if GTAMS
-      // Dutch Politie uniform: police-blue jacket, darker trousers, peaked service cap.
-      l.top = l.top2 = rgb(0x12306e);
-      l.pants = rgb(0x101828);
-      l.hatT = 6;
-      l.hat = rgb(0x12306e);
-#else
-      l.top = l.top2 = rgb(0x16203a);
-      l.pants = rgb(0x12182c);
-      l.hatT = 2;
-      l.hat = rgb(0x10182e);
-#endif
+      politieLook(l);
+      l.wear &= ~WR_BELT;
       l.phones = l.open = l.stripes = l.capBack = false;
       l.hairT = 0;
       l.baggy = 1.1f;
@@ -52774,26 +52819,7 @@ static Look driverLook(const VehS &o) {
   Rng r((int)(o.gen * 7919u % 1000003u));
   Look l = randomLook(r);
   if (o.driver == DR_COP) {
-#if GTAMS
-    // Dutch Politie: police-blue jacket, peaked service cap.
-    l.topT = 2;
-    l.top = rgb(0x12306e);
-    l.top2 = rgb(0x1a3f8f);
-    l.pants = rgb(0x101828);
-    l.shoeT = 2;
-    l.shoe = rgb(0x141416);
-    l.hatT = 6;
-    l.hat = rgb(0x12306e);
-#else
-    l.topT = 2;
-    l.top = rgb(0x16203a);
-    l.top2 = rgb(0x24365c);
-    l.pants = rgb(0x141a2c);
-    l.shoeT = 2;
-    l.shoe = rgb(0x141416);
-    l.hatT = 2;
-    l.hat = rgb(0x121a30);
-#endif
+    politieLook(l);
     l.bag = 0;
   }
   if (l.topT == 3 && VEH[o.kind].cls != VC_CAR) l.topT = 2;

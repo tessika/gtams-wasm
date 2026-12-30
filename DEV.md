@@ -858,6 +858,12 @@ where it was: its only free qualifying wall is on the wrong (odd) side of Damstr
   `Kit::signalHeads` looks for Manhattan corners. Plan: group OSM `highway=traffic_signals` nodes (24 m), keep groups of four
   or more, gate only the lanes that enter the group, one axis and one offset per group, live lamps on the Dutch pole.
 
+### 7.2f Café Belgique, police uniform (2026-12-30)
+- `belgique.inc`: the café's own front (`shopLite` hands the "Cafe Belgique" board to it) and the painted wall beside it; the art is
+  painted by `belgique_art.inc` into the sign atlas (our own pieces in the spirit of the real wall).
+- `politieLook()` is the one police outfit (on foot, driving, seated): black shirt with yellow bands (`WR_POLITIE`), black baseball cap.
+  The default roadie wears an orange baseball cap.
+
 ### 7.2e Hirsch building / Apple Store (2026-12-30, issue #9)
 `lmHirsch` (landmarks.inc) draws the sandstone block at Leidseplein 25 on its baked footprint. The Apple Store has the corner
 entrance and every arched window within 32 m of the corner; each is a real room (tables, light lines, picture wall) behind the

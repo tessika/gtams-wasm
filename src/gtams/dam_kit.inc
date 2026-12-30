@@ -411,8 +411,8 @@ void gtamsBeurspleinLife(float x0, float x1, float z0, float z1, bool fine) {
   }
 }
 // ---- Gravenstraat: street art around Café Belgique ----
-// The steeg behind the Nieuwe Kerk is plastered with stickers, tags and paste-ups, with a big
-// painted piece across from the café (street-level photos). Reuses the NYC atlas art: tTags,
+// The steeg behind the Nieuwe Kerk is plastered with stickers, tags and paste-ups, the big
+// painted wall is belgique.inc (street-level photos). Reuses the NYC atlas art: tTags,
 // tPosters (sticker / paste-up clusters at hand height) and tGraf (one crew piece). Walls are
 // the ones that line Gravenstraat (C05_WAYS[3]) within this window; branded boards are skipped.
 void gtamsGravenstraatArt(float x0, float x1, float z0, float z1) {
@@ -427,7 +427,6 @@ void gtamsGravenstraatArt(float x0, float x1, float z0, float z1) {
     }
     return best;
   };
-  bool mural = false;
   for (const GtamsUnit &u : GTAMS_UNITS) {
     if (!u.fronts) continue;
     for (int i = 0; i < u.massN; i++) {
@@ -445,22 +444,16 @@ void gtamsGravenstraatArt(float x0, float x1, float z0, float z1) {
         if (gtamsInsideMass(kerb.x, kerb.y)) continue;
         vec2 r = gtamsFrontRight(inward), o = mid - r * (w * .5f);
         if (gtamsBrandSpanHits(o, r, inward, w)) continue;  // a branded board owns this wall
+        if (len(mid - vec2{-488.05f, -172.37f}) < .5f) continue;  // the painted wall beside the café (belgique.inc)
         MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
         Rng rng(b.seed * 31 + e * 7 + 5);
-        // One crew piece on the first long wall across the street from the café (north side).
-        if (!mural && w >= 5.f && mid.y < -171.f) {
-          float mw = fminf(w - .4f, 4.6f), mh = mw * 520.f / 1700.f;
-          decal(m, {(w - mw) * .5f, .55f, .035f}, {mw, 0, 0}, {0, mh, 0}, tGraf);
-          mural = true;
-          continue;
-        }
         // Sticker and paste-up clusters, a few per metre of wall, at hand height.
         const int n = std::min(14, (int)(w * 1.6f));
         for (int k = 0; k < n; k++) {
           float sw = rng.r(.16f, .42f), sh = sw * rng.r(.9f, 1.4f);
           float x = rng.r(.15f, fmaxf(.2f, w - sw - .15f)), y = rng.r(.7f, 2.4f);
           vec4 uv = rng.chance(.5f) ? tTags[rng.i(8)] : tPosters[rng.i(12)];
-          decal(m, {x, y, .03f + k * .0015f}, {sw, 0, 0}, {0, sh, 0}, uv);
+          decal(m, {x, y, .15f + k * .0015f}, {sw, 0, 0}, {0, sh, 0}, uv);
         }
       }
     }
