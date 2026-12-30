@@ -6195,7 +6195,7 @@ static RoadMap gMap;
 struct CarSigns {
   static const int PLATES = 20;  // the last four are Saudi
   inline static vec4 plate[PLATES], cabDoor, cabRoof[2], cabMedal, cabAd[3], copDoor, copRear, copRoof, copWord, truck[4], truckRear, van[4], busAd[4], busDest[3],
-      busNum, dials, radio, crack, shard, badge[9];
+      busNum, dials, radio, crack, shard, badge[9], gvbBand, gvbLogo;
   // The Politie stripe field (copDoor under GTAMS), in car metres: x from FLANK_XR (rear) to FLANK_XF (nose),
   // w round the skin from FLANK_W0 up over the shoulder to FLANK_W1. The first band's rear edge meets the
   // front door's rear shut line at the sill; bands lean forward by FLANK_LEAN metres per metre of height.
@@ -6619,7 +6619,7 @@ struct CarSigns {
     busDest[0] = A.add(520, 74, [&](Paint &p) {
       p.all(0x080808);
 #if GTAMS
-      p.text("14  CENTRAAL - FIJNHALS", F_VCR, 34, 260, 37, 0xffa81c, 500);
+      p.text("16  CENTRAAL - MUNTPLEIN", F_VCR, 34, 260, 37, 0xffa81c, 500);  // the test route (gtamsBusLine)
 #else
       p.text("M42  CROSSTOWN - PIERS", F_VCR, 34, 260, 37, 0xffa81c, 500);
 #endif
@@ -6640,6 +6640,16 @@ struct CarSigns {
       p.text("M104  BROADWAY - 41 ST", F_VCR, 34, 260, 37, 0xffa81c, 500);
 #endif
     });
+#if GTAMS
+    // GVB livery: the blue skirt along the bottom and the logo (two arrows and GVB) on the flank.
+    gvbBand = A.add(512, 32, [&](Paint &p) { p.all(0x1d55a6); });
+    gvbLogo = A.add(420, 120, [&](Paint &p) {
+      p.all(0xeef0f2);
+      p.poly(0x1d55a6, {{30, 38}, {120, 38}, {120, 20}, {160, 50}, {120, 80}, {120, 62}, {30, 62}});      // arrow right
+      p.poly(0x1d55a6, {{160, 72}, {70, 72}, {70, 54}, {30, 84}, {70, 114}, {70, 96}, {160, 96}});        // arrow left, below
+      p.text("GVB", F_HELV, 84, 290, 66, 0x1d55a6, 240);
+    });
+#endif
     busNum = A.add(330, 74, [&](Paint &p) {
 #if GTAMS
       p.text("GVB", F_HELV, 36, 165, 50, 0x14357a, 320);
@@ -37959,8 +37969,17 @@ struct CarBuild {
           }
       }  // same grid as the panel under it, so that both bend alike
     if (kind == VK_BUS) {
+#if GTAMS
+      // GVB: white body, blue skirt the whole length, the logo front and back on each flank.
+      for (int q_ : {1, -1}) {
+        decal(d, sh.uOf(0), .30f, 11.2f, .46f, CarSigns::gvbBand, q_, 0, {1, 1, 1}, .007f, 16);
+        decal(d, sh.uOf(2.6f), .80f, 1.5f, .43f, CarSigns::gvbLogo, q_, 0, {1, 1, 1}, .008f, 6);
+        decal(d, sh.uOf(-2.9f), .80f, 1.5f, .43f, CarSigns::gvbLogo, q_, 0, {1, 1, 1}, .008f, 6);
+      }
+#else
       decal(d, sh.uOf(-.35f), .82f, 2.9f, .60f, CarSigns::busAd[i], -1, 0, {1, 1, 1}, .008f, 8);
       decal(d, sh.uOf(2.08f), .82f, 2.6f, .56f, CarSigns::busAd[(i + 1) % 4], 1, 0, {1, 1, 1}, .008f, 8);
+#endif
       for (int q_ : {1, -1}) decal(d, sh.uOf(-4.35f), 1.06f, .95f, .20f, CarSigns::busNum, q_, 0, {1, 1, 1}, .008f);
     }
     if (kind == VK_CAB && i < 3) {
@@ -74051,6 +74070,7 @@ void Missions::side(float dt) {
 #if GTAMS
 #include "gtams/story.inc"
 #include "gtams/careers.inc"  // the career registry and the shared job loop
+#include "gtams/transit.inc"  // GVB bus lines (test line 16: Centraal - Muntplein)
 #endif
 // Nothing is running: people who have work stand about, phones ring, and whatever he sits in may be worth a living.
 void Missions::offers(float dt) {
@@ -74200,6 +74220,7 @@ void Missions::step(float dt) {
     gHeroOutfit = o;
     player.look = skaterLook();
   }
+  gtamsBusLines(dt);  // public transport (transit.inc)
   careerEvents();  // rep: get-aways, crashes with a fare aboard, being lifted with the load
   // The active career's job loop runs outside the scripted jobs (the roadie career waits for
   // the ROADIE RUN tutorial, done bit 0; the others are open from the start).
