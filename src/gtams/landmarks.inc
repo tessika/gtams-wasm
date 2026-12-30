@@ -489,6 +489,82 @@ void lmChurch(const GtamsMass &b, float x0, float x1, float z0, float z1, bool f
   if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, H);
 }
 
+// ---- a brick-and-sandstone civic block (Stadsschouwburg, American Hotel) ----
+// Bays of tall windows between sandstone bands, a cornice and a slate roof. `face` is the point
+// the main front looks at: walls turned towards it get a ground-floor arcade of big arches
+// (the Stadsschouwburg's loggia onto Leidseplein). `turret`: a domed corner tower on the corner
+// nearest `face` (the American Hotel's Art Nouveau corner).
+void lmCivic(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine, unsigned brick, unsigned stone, float H, vec2 face,
+             bool arcade, bool turret) {
+  const GtamsLmBox o = gtamsLmBoxOf(b);
+  const float HT = H + 5.f, D = 6.f;
+  const unsigned slate = 0x40454d;
+  GtamsFacadeStyle st;
+  st.wallMat = M_BRICK;
+  st.wall = brick;
+  st.stone = stone;
+  st.frame = 0xe9e2d0;
+  st.smallPanes = false;
+  lmBays(b, 4.f, x0, x1, z0, z1, [&](MB &m, float xa, float xb, float L, vec2 nrm, int k, int nb) {
+    const float w = xb - xa, cx = (xa + xb) * .5f;
+    vec2 mid{0, 0};  // the bay's world middle, from the frame
+    {
+      const vec3 q = xform(m.X, {cx, 0, 0});
+      mid = {q.x, q.z};
+    }
+    const bool front = arcade && L > 10 && dot(nrm, norm(face - mid)) > .6f;
+    m.st = S(brick, M_BRICK, .9f, 0, .2f);
+    m.quad({xa, 0, 0}, {xb, 0, 0}, {xb, H, 0}, {xa, H, 0});
+    m.st = S(stone, M_STONE, .85f, 0, .3f);
+    m.bbox({xa, 0, 0}, {xb, 1.f, .16f}, 1 | 2 | 16 | 4);
+    if (w > 2.6f) {
+      if (front) {  // the arcade: a deep dark arch through the ground floor
+        const float aw = std::min(1.5f, w * .38f), ay = 4.6f;
+        m.st = S(0x16130f, M_PLAIN, .9f);
+        gfRect(m, cx - aw, 0, cx + aw, ay, .02f);
+        vec2 fan[9];
+        for (int i = 0; i <= 8; i++) fan[i] = {cx + cosf(PI * i / 8) * aw, ay + sinf(PI * i / 8) * aw};
+        for (int i = 0; i < 8; i++) gfTri(m, {cx, ay}, fan[i], fan[i + 1], .02f);
+        m.st = S(stone, M_STONE, .85f);
+        for (int i = 0; i < 8; i++) gfBand(m, fan[i], fan[i + 1], .35f, {cx, ay}, 0, .08f);
+      } else
+        gfWindow(m, cx - .8f, 1.6f, 1.6f, 2.6f, st, fine, k, b.seed + 3);
+      for (float y = 7.2f; y + 2.6f < H - 1.2f; y += 4.2f) gfWindow(m, cx - .75f, y, 1.5f, 2.8f, st, fine, k, b.seed + (unsigned)y);
+    }
+    m.st = S(stone, M_STONE, .85f, 0, .3f);
+    for (float y = 6.2f; y < H - 1.f; y += 4.2f) m.bbox({xa, y, 0}, {xb, y + .35f, .12f}, 1 | 2 | 16);
+    gfCornice(m, xa, xb, H, .7f, st, fine, fine);
+    m.st = S(slate, M_ROOF, .6f, 0, .25f);
+    if (L > 8) lmSkirt(m, xa, xb, H, HT, D);
+  });
+  {
+    MB m = mb();
+    m.st = S(slate, M_ROOF, .6f);
+    lmFootCap(m, b, H, x0, x1, z0, z1);
+    lmBoxCap(m, o, D, D, HT, x0, x1, z0, z1);
+  }
+  if (turret) {  // the corner of the footprint nearest `face`, a round tower with a dome
+    vec2 cc = b.p[0];
+    for (int k = 1; k < b.n; k++)
+      if (len(b.p[k] - face) < len(cc - face)) cc = b.p[k];
+    const vec2 in = norm(o.c - cc) * 3.2f, c2 = cc + in;
+    if (lmIn(c2, x0, x1, z0, z1)) {
+      MB m = mb();
+      const vec3 c{c2.x, 0, c2.y};
+      m.st = S(brick, M_BRICK, .9f, 0, .2f);
+      m.cyl(c, c + vec3{0, H + 3.f, 0}, 3.4f, 3.4f, 16, false);
+      m.st = S(stone, M_STONE, .85f);
+      for (float y : {6.2f, 10.4f, H})
+        m.cyl(c + vec3{0, y, 0}, c + vec3{0, y + .4f, 0}, 3.55f, 3.55f, 16, true);
+      m.st = S(0x3f6b5a, M_ROOF, .45f, 0, .3f);  // green copper
+      m.ball(c + vec3{0, H + 3.f, 0}, {3.5f, 4.2f, 3.5f}, 12, 6);
+      m.st = S(0xd6a93c, M_METAL, .3f, 0, .9f);
+      m.cyl(c + vec3{0, H + 7.f, 0}, c + vec3{0, H + 9.f, 0}, .08f, .04f, 6, false);
+    }
+  }
+  if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, H);
+}
+
 // Draws the landmark mass b claims (only from its drawing copy).
 void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
   bool drawer = false;
@@ -502,5 +578,7 @@ void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, b
     case LM_SHED: lmShed(b, x0, x1, z0, z1, fine); break;
     case LM_RETIRED: break;
     case LM_CHURCH: lmChurch(b, x0, x1, z0, z1, fine); break;
+    case LM_THEATRE: lmCivic(b, x0, x1, z0, z1, fine, 0x8e3f2e, 0xdcc9a3, 19.f, {-1215.f, 975.f}, true, false); break;  // Leidseplein's middle
+    case LM_AMERICAN: lmCivic(b, x0, x1, z0, z1, fine, 0x9a5a3a, 0xd8c4a0, 21.f, {-1240.f, 975.f}, false, true); break;
   }
 }
