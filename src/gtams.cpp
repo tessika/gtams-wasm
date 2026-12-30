@@ -5099,9 +5099,9 @@ static const int AV_N = 14, ST_LO = 33, ST_HI = 60;  // avenues 12..1 (index 0..
 static const float AV_P = 176, ST_P = 76, AV_X0 = -440, CURB = .14f, WALK_AV = 5, WALK_ST = 5.5f;
 static const float WATER_Y = -2.2f, SHORE_W = -478, SHORE_E = 1908, NJ_SHORE = -1270, NJ_TOP = -1375, NJ_Y = 40, NJ_LOW = 2, RIVERBED = -9;
 #if GTAMS
-static const float MAP_X0 = -2440, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680;  // Nieuwmarkt ring, north to Centraal, south-west through the canal ring to Leidseplein (C-30)
+static const float MAP_X0 = -3120, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680;  // Nieuwmarkt ring, north to Centraal, south-west through the canal ring to Leidseplein (C-30)
 #else
-static const float MAP_X0 = -2440, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680;  // the player is turned back here
+static const float MAP_X0 = -3120, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680;  // the player is turned back here
 #endif
 // Al-Tahlia / Riyadh Saudi Drift District east of the East River, linked by 34th St & 59th St causeways.
 static const float TAHLIA_X0 = 2260, TAHLIA_X1 = 3340, TAHLIA_Z0 = -990, TAHLIA_Z1 = 1070;
@@ -5172,6 +5172,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c25_data.inc"
 #include "gtams/c26_data.inc"
 #include "gtams/c27_data.inc"
+#include "gtams/c35_data.inc"
 #include "gtams/hand_data.inc"
 #include "gtams/greens_data.inc"
 #include "gtams/metro_data.inc"
@@ -31126,6 +31127,7 @@ struct Kit {
 #include "gtams/c25_kit.inc"
 #include "gtams/c26_kit.inc"
 #include "gtams/c27_kit.inc"
+#include "gtams/c35_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31546,6 +31548,7 @@ struct World {
           k.gtamsC25Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC26Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC27Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC35Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
           ts[18] = emscripten_get_now();
           gAudit.msBase += ts[1] - ts[0];
@@ -31616,6 +31619,7 @@ struct World {
         k.gtamsC25Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC26Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC27Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC35Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
@@ -31701,6 +31705,7 @@ struct World {
         k.gtamsC25Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC26Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC27Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC35Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);

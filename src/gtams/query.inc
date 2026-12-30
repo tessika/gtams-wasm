@@ -91,6 +91,7 @@ static const GtamsUnit GTAMS_UNITS[] = {
     {"C25", 30, C25_MASSES, C25_MASSES_N, C25_WAYS, C25_WAYS_N, C25_BRIDGES, C25_BRIDGES_N, C25_WATERS, C25_WATERS_N, true, 24.f, 1 << 30},
     {"C26", 31, C26_MASSES, C26_MASSES_N, C26_WAYS, C26_WAYS_N, C26_BRIDGES, C26_BRIDGES_N, C26_WATERS, C26_WATERS_N, true, 24.f, 1 << 30},
     {"C27", 32, C27_MASSES, C27_MASSES_N, C27_WAYS, C27_WAYS_N, C27_BRIDGES, C27_BRIDGES_N, C27_WATERS, C27_WATERS_N, true, 24.f, 1 << 30},
+    {"C35", 33, C35_MASSES, C35_MASSES_N, C35_WAYS, C35_WAYS_N, C35_BRIDGES, C35_BRIDGES_N, C35_WATERS, C35_WATERS_N, true, 24.f, 1 << 30},
     {"HAND", 33, HAND_MASSES, HAND_MASSES_N, nullptr, 0, nullptr, 0, nullptr, 0, true, 24.f, 1 << 30},  // placed by hand (hand_data.inc)
 };
 static const int GTAMS_UNIT_N = (int)(sizeof GTAMS_UNITS / sizeof GTAMS_UNITS[0]);
