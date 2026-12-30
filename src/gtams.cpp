@@ -77149,11 +77149,52 @@ struct Chart {
       vec2 a = norm(q[i] - q[(i + N - 1) % N]), b = norm(q[(i + 1) % N] - q[i]), k = norm(vec2{a.y + b.y, -a.x - b.x} * s);
       u[i] = k * (1 / std::max(.4f, dot(k, vec2{b.y, -b.x} * s)));
     }
+    // The inside by ear clipping: a fan from the middle only fills a convex ring, and a canal or a
+    // block is not convex, so the fan painted water over the quays beside it (the player's arrow
+    // stood on blue at the Raamgracht). Clipped ears keep strictly to the ring.
+    {
+      std::vector<int> idx(N);
+      for (size_t i = 0; i < N; i++) idx[i] = (int)i;
+      auto cr = [](vec2 a, vec2 b, vec2 c2) { return (b.x - a.x) * (c2.y - a.y) - (b.y - a.y) * (c2.x - a.x); };
+      size_t guard = 0;
+      while (idx.size() > 3 && guard++ < N * N) {
+        bool cut = false;
+        const size_t M = idx.size();
+        for (size_t k = 0; k < M; k++) {
+          const int i0 = idx[(k + M - 1) % M], i1 = idx[k], i2 = idx[(k + 1) % M];
+          const vec2 A = q[i0], B = q[i1], Cc = q[i2];
+          if (cr(A, B, Cc) * s <= 1e-6f) continue;  // a reflex corner is no ear
+          bool inside = false;
+          for (size_t t = 0; t < M && !inside; t++) {
+            const int j = idx[t];
+            if (j == i0 || j == i1 || j == i2) continue;
+            const vec2 P = q[j];
+            inside = cr(A, B, P) * s >= 0 && cr(B, Cc, P) * s >= 0 && cr(Cc, A, P) * s >= 0;
+          }
+          if (inside) continue;
+          put(A, u[i0], 0, 0, 0, c);
+          put(B, u[i1], 0, 0, 0, c);
+          put(Cc, u[i2], 0, 0, 0, c);
+          idx.erase(idx.begin() + k);
+          cut = true;
+          break;
+        }
+        if (!cut) break;  // a self-touching ring: leave the rest to the fan below
+      }
+      if (idx.size() == 3) {
+        put(q[idx[0]], u[idx[0]], 0, 0, 0, c);
+        put(q[idx[1]], u[idx[1]], 0, 0, 0, c);
+        put(q[idx[2]], u[idx[2]], 0, 0, 0, c);
+      } else if (idx.size() > 3)
+        for (size_t k = 1; k + 1 < idx.size(); k++) {
+          put(q[idx[0]], u[idx[0]], 0, 0, 0, c);
+          put(q[idx[k]], u[idx[k]], 0, 0, 0, c);
+          put(q[idx[k + 1]], u[idx[k + 1]], 0, 0, 0, c);
+        }
+    }
+    (void)m;
     for (size_t i = 0; i < N; i++) {
       size_t j = (i + 1) % N;
-      put(m, {0, 0}, 0, 0, 0, c);
-      put(q[i], u[i], 0, 0, 0, c);
-      put(q[j], u[j], 0, 0, 0, c);
       for (int k : {0, 1, 2, 0, 2, 3}) {
         bool a = k == 0 || k == 3;
         put(q[a ? i : j], u[a ? i : j], 0, 0, k > 1 ? 1.f : 0.f, c);
@@ -77711,7 +77752,7 @@ struct Chart {
     const float t = (float)clock;
     float sp = len(flat(s.vel));
     bool ride = s.mode == PM_CAR || s.mode == PM_BIKE;
-    zoom = damp(zoom, ride ? 135 + 4.2f * sp : s.mode == PM_BOARD ? 105 + 3 * sp : 90 + 3 * sp, 1.6f, dt);
+    zoom = damp(zoom, ride ? 135 + 4.2f * sp : s.mode == PM_BOARD ? 70 + 3 * sp : 60 + 3 * sp, 1.6f, dt);  // on foot a quay reads: ~.75 m a pixel
     lead = damp(lead, ride ? .34f : .12f, 2, dt);
     vec3 f = v.at - v.eye;
     float yaw = atan2f(f.z, f.x);
@@ -77775,7 +77816,7 @@ struct Chart {
     Ink::Fx fx;
     fx.ol = 1.8f;
     fx.drop = 1.2f;
-    ink.icon(IC_ARROW, me.x, me.y, 17, Ink::C(0xffffff), fx, s.heading + e.a + PI / 2);
+    ink.icon(IC_ARROW, me.x, me.y, 14, Ink::C(0xffffff), fx, s.heading + e.a + PI / 2);
   }
 
   // ---- the big map ----
