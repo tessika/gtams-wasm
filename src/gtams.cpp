@@ -31633,25 +31633,54 @@ struct World {
     listTiles();
     workers = 1;
   }
-  bool initFarBatch(int &cursor, int count) {
-    if (gLite > 1) return true;  // see scenery()
-    const int n = (int)tile.size(), end = std::min(n, cursor + count);
-    // A time budget, not a tile count: Amsterdam far tiles carry shopfronts and dressed quays, so
-    // a fixed count of them froze the loader for half a second per batch. Bake until the budget is
-    // spent; at least one tile always goes, so progress never stalls.
+  // Far meshes, nearest the start first. The loader waits only for the ring around the spawn
+  // (farBootN tiles within 600 m); the rest bake after the game is up, a few ms a frame
+  // (farBackground). Waiting for the whole map made loading grow with the city: 3000 tiles of
+  // far baking was over a minute (2026-12-30).
+  std::vector<int> farOrder;
+  int farBootN = 0;
+  void farSort() {
+    if (!farOrder.empty() || tile.empty()) return;
+#if GTAMS
+    const vec2 at{GTAMS_SPAWN.x, GTAMS_SPAWN.z};
+#else
+    const vec2 at{0, 0};
+#endif
+    farOrder.resize(tile.size());
+    for (size_t i = 0; i < tile.size(); i++) farOrder[i] = (int)i;
+    auto d = [&](int i) { return len(vec2{(tile[i]->x0 + tile[i]->x1) * .5f, (tile[i]->z0 + tile[i]->z1) * .5f} - at); };
+    std::sort(farOrder.begin(), farOrder.end(), [&](int a, int b) { return d(a) < d(b); });
+    farBootN = 0;
+    while (farBootN < (int)farOrder.size() && d(farOrder[farBootN]) < 600.f) farBootN++;
+  }
+  bool farBake(int &cursor, double budgetMs) {  // true when every tile has its far mesh
+    farSort();
+    const int n = (int)farOrder.size();
     const double t0 = emscripten_get_now();
-    for (int i = cursor; i < end; i++) {
-      Kit k;
-      buildFar(*tile[i], k);
-      Cooked c = cook(k.mesh, 128);
-      if (!c.i.empty()) tile[i]->far.commit(c);
-      if (i > cursor && emscripten_get_now() - t0 > 8.0) {
-        cursor = i + 1;  // tile i is done; resume after it
-        return false;
+    for (int k = cursor; k < n; k++) {
+      Tile &t = *tile[farOrder[k]];
+      Kit kit;
+      buildFar(t, kit);
+      Cooked c = cook(kit.mesh, 128);
+      if (!c.i.empty()) t.far.commit(c);
+      if (emscripten_get_now() - t0 > budgetMs) {
+        cursor = k + 1;  // at least one tile always goes, so progress never stalls
+        return cursor >= n;
       }
     }
-    cursor = end;
-    return cursor >= n;
+    cursor = n;
+    return true;
+  }
+  bool initFarBatch(int &cursor, int count) {
+    if (gLite > 1) return true;  // see scenery()
+    (void)count;
+    farSort();
+    farBake(cursor, 8.0);
+    return cursor >= farBootN;  // the start is ready; farBackground finishes the rest in play
+  }
+  void farBackground(int &cursor, double budgetMs) {
+    if (gLite > 1 || farOrder.empty() || cursor >= (int)farOrder.size()) return;
+    farBake(cursor, budgetMs);
   }
 #endif
   void init(const std::function<void(float)> &show) {  // show: told now and then how far it has come
@@ -80531,7 +80560,7 @@ static void bootStep() {
       break;
     case 5: {
       bool done = W.initFarBatch(farCursor, 40);
-      float frac = W.tile.empty() ? 1.f : (float)farCursor / (float)W.tile.size();
+      float frac = W.farBootN <= 0 ? 1.f : std::min(1.f, (float)farCursor / (float)W.farBootN);
       js_on_load_progress(0.60f + 0.18f * frac, "POURING ASPHALT");
       if (done) bootStage = 6;
       break;
@@ -80599,6 +80628,7 @@ static void tickFrame() {
   lastT = nowMs;
 
   if (!snd.settled()) snd.pumpPrep(4.0);
+  W.farBackground(farCursor, 3.0);  // the far city beyond the start ring, nearest first
 
   if (front.quit) {
     saves.put(false);
