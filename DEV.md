@@ -326,8 +326,10 @@ player, never two buses within 22 m at spawn); the UNEMPLOYED career (a `GTAMS_C
 between stops; boats on the larger canals and near Centraal; Museumplein set pieces ("I amsterdam");
 coffeeshops, hotels and attractions per strip; expansion into West.
 
-**Proposed from GitHub (awaiting approval):** none open. (Triage only: nobody starts one before the user
-approves it by number.)
+**Proposed from GitHub (awaiting approval)** (triage only: nobody starts one before the user approves it by number):
+- #9 "apple store" (roccosavant-ship-it, 2026-12-30): model the Apple Store building at the Leidseplein (Hirsch building). Feature, with a
+  reference photo and a debug report of the spot. Medium. Recommended: a real landmark on a square already built, and the brand is
+  one of the known ones that find no wall there.
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
