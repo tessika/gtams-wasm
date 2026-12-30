@@ -2381,6 +2381,19 @@ struct InstV {
   float tint[4];
   float def, pad[3];
 };  // one instance as the vertex shader reads it
+// Shared GPU buffers for the far looks of the tiles. Each of the ~2500 far tiles with buffers of its own meant as many
+// binds and draw calls a frame from the edge of the city; tiles on one page are drawn together (Renderer::play).
+// Space is handed out once and never returned: only meshes that stay for the whole game live here.
+struct GpuMesh;
+struct FarPage {
+  static constexpr GLsizeiptr VB = 24 << 20, IB = 12 << 20;
+  GLuint vao = 0, vb = 0, ib = 0;
+  GLsizeiptr v = 0, i = 0;
+  static FarPage *room(GLsizeiptr vn, GLsizeiptr in);  // nullptr: too big for a page
+  // Puts a block of tiles on a page: all their walls, then all their ground and so on, so that a block in full view is
+  // one stretch of the index buffer (one draw call) a family and level of detail.
+  static void put(std::vector<std::pair<GpuMesh *, Cooked>> &q, size_t a, size_t b);
+};
 struct GpuMesh {
   GLuint vao = 0, vb = 0, ib = 0;
   mutable GLuint vaoI = 0;
@@ -2431,7 +2444,7 @@ struct GpuMesh {
       glDeleteBuffers(1, &vb);
       glDeleteBuffers(1, &ib);
     }
-    vao = vaoI = vb = ib = 0;
+    vao = vaoI = vb = ib = 0;  // on a page only vao is set, and the page keeps it
     n = 0;
     ch.clear();
     wall.clear();
@@ -2455,6 +2468,77 @@ struct GpuMesh {
       }
   }
 };
+
+FarPage *FarPage::room(GLsizeiptr vn, GLsizeiptr in) {
+  static std::vector<std::unique_ptr<FarPage>> page;
+  if (vn > VB || in > IB) return nullptr;
+  if (page.empty() || page.back()->v + vn > VB || page.back()->i + in > IB) {
+    GpuMesh m;
+    glGenBuffers(1, &m.vb);
+    glGenBuffers(1, &m.ib);
+    m.layout(m.vao);
+    glBufferData(GL_ARRAY_BUFFER, VB, nullptr, GL_STATIC_DRAW);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, IB, nullptr, GL_STATIC_DRAW);
+    page.emplace_back(new FarPage);
+    page.back()->vao = m.vao;
+    page.back()->vb = m.vb;
+    page.back()->ib = m.ib;
+  }
+  return page.back().get();
+}
+void FarPage::put(std::vector<std::pair<GpuMesh *, Cooked>> &q, size_t a, size_t b) {
+  if (a >= b) return;
+  GLsizeiptr vn = 0, in = 0;
+  for (size_t k = a; k < b; k++) vn += q[k].second.v.size() * sizeof(GVtx), in += q[k].second.i.size() * 4;
+  FarPage *g = room(vn, in);
+  if (!g) {
+    if (b - a == 1) return q[a].first->commit(q[a].second);
+    put(q, a, (a + b) / 2);
+    return put(q, (a + b) / 2, b);
+  }
+  std::vector<GVtx> v;
+  std::vector<uint32_t> ix, base;
+  v.reserve(vn / sizeof(GVtx));
+  ix.reserve(in / 4);
+  const uint32_t v0 = (uint32_t)(g->v / sizeof(GVtx)), i0 = (uint32_t)(g->i / 4);
+  for (size_t k = a; k < b; k++) {
+    GpuMesh &m = *q[k].first;
+    const Cooked &c = q[k].second;
+    base.push_back(v0 + (uint32_t)v.size());
+    v.insert(v.end(), c.v.begin(), c.v.end());
+    m.vao = g->vao;
+    m.ch = c.ch;
+    m.wall = c.wall;
+    m.c = (c.lo + c.hi) * .5f;
+    m.h = (c.hi - c.lo) * .5f;
+    m.n = 0;
+    for (auto &x : c.ch) m.n += (GLsizei)x.n[0];
+  }
+  for (int f = 0; f < FM_N; f++)
+    for (int l = 0; l < LODS; l++)
+      for (size_t k = a; k < b; k++) {
+        const Cooked &c = q[k].second;
+        for (size_t j = 0; j < c.ch.size(); j++) {
+          const Chunk &o = c.ch[j];
+          Chunk &t = q[k].first->ch[j];
+          if (o.fam != f || !o.n[l]) continue;
+          int same = 0;
+          while (same < l && !(o.first[same] == o.first[l] && o.n[same] == o.n[l])) same++;
+          if (same < l) {  // two levels that share their triangles go on sharing them
+            t.first[l] = t.first[same];
+            continue;
+          }
+          t.first[l] = i0 + (uint32_t)ix.size();
+          for (uint32_t e = 0; e < o.n[l]; e++) ix.push_back(c.i[o.first[l] + e] + base[k - a]);
+        }
+      }
+  glBindVertexArray(g->vao);
+  glBindBuffer(GL_ARRAY_BUFFER, g->vb);
+  glBufferSubData(GL_ARRAY_BUFFER, g->v, vn, v.data());
+  glBufferSubData(GL_ELEMENT_ARRAY_BUFFER, g->i, ix.size() * 4, ix.data());
+  g->v += vn;
+  g->i += ix.size() * 4;
+}
 
 struct Target {
   GLuint fb = 0, tex = 0, depth = 0;
@@ -3823,6 +3907,16 @@ struct Renderer {
           r.push_back({m->vao, at, n});
       }
     }
+    for (auto &r : runs) {  // pages together, and neighbours on a page as one
+      std::sort(r.begin(), r.end(), [](const Run &a, const Run &b) { return a.vao != b.vao ? a.vao < b.vao : a.first < b.first; });
+      size_t k = 0;
+      for (size_t i = 1; i < r.size(); i++)
+        if (r[i].vao == r[k].vao && r[i].first == r[k].first + r[k].n)
+          r[k].n += r[i].n;
+        else
+          r[++k] = r[i];
+      if (!r.empty()) r.resize(k + 1);
+    }
   }
   static int level(float size) {
     int l = 0;
@@ -3844,11 +3938,25 @@ struct Renderer {
     glVertexAttrib1f(9, 0);
   }  // identity placement for meshes that are not instances
   void play(int f) const {
-    GLuint v = 0;
     still();
-    for (auto &r : runs[f]) {
-      if (r.vao != v) glBindVertexArray(v = r.vao);
-      glDrawElements(GL_TRIANGLES, (GLsizei)r.n, GL_UNSIGNED_INT, (void *)(size_t)(r.first * 4));
+    static std::vector<GLsizei> cnt;
+    static std::vector<const void *> off;
+    const auto &q = runs[f];
+    for (size_t i = 0, e; i < q.size(); i = e) {
+      glBindVertexArray(q[i].vao);
+      cnt.clear();
+      off.clear();
+      for (e = i; e < q.size() && q[e].vao == q[i].vao; e++) {
+        cnt.push_back((GLsizei)q[e].n);
+        off.push_back((const void *)(size_t)(q[e].first * 4));
+      }
+#ifdef __EMSCRIPTEN__
+      if (gWasmMultiDraw && cnt.size() > 1) {
+        glMultiDrawElementsWEBGL(GL_TRIANGLES, cnt.data(), GL_UNSIGNED_INT, off.data(), (GLsizei)cnt.size());
+        continue;
+      }
+#endif
+      for (size_t k = 0; k < cnt.size(); k++) glDrawElements(GL_TRIANGLES, cnt[k], GL_UNSIGNED_INT, off[k]);
     }
   }
   struct Batch {
@@ -31757,11 +31865,32 @@ struct World {
 #endif
     farOrder.resize(tile.size());
     for (size_t i = 0; i < tile.size(); i++) farOrder[i] = (int)i;
-    auto d = [&](int i) { return len(vec2{(tile[i]->x0 + tile[i]->x1) * .5f, (tile[i]->z0 + tile[i]->z1) * .5f} - at); };
-    std::sort(farOrder.begin(), farOrder.end(), [&](int a, int b) { return d(a) < d(b); });
+    // Block by block (320 m), the nearest block first; inside a block along a Z-shaped curve, so that tiles that are
+    // seen together lie together in the GPU buffer (FarPage::put).
+    struct K {
+      float d;
+      int bx, bz, z, i;
+    };
+    std::vector<K> key(tile.size());
+    for (size_t i = 0; i < tile.size(); i++) {
+      const vec2 c{(tile[i]->x0 + tile[i]->x1) * .5f, (tile[i]->z0 + tile[i]->z1) * .5f};
+      const int bx = (int)floorf(c.x / 320), bz = (int)floorf(c.y / 320), x = (int)((c.x - bx * 320) / 40), z = (int)((c.y - bz * 320) / 40);
+      int m = 0;
+      for (int b = 0; b < 3; b++) m |= (x >> b & 1) << (2 * b) | (z >> b & 1) << (2 * b + 1);
+      const vec2 g{std::max({bx * 320.f - at.x, 0.f, at.x - (bx + 1) * 320.f}), std::max({bz * 320.f - at.y, 0.f, at.y - (bz + 1) * 320.f})};
+      key[i] = {len(g), bx, bz, m, (int)i};
+    }
+    std::sort(key.begin(), key.end(), [](const K &a, const K &b) { return std::tie(a.d, a.bx, a.bz, a.z, a.i) < std::tie(b.d, b.bx, b.bz, b.z, b.i); });
     farBootN = 0;
-    while (farBootN < (int)farOrder.size() && d(farOrder[farBootN]) < 600.f) farBootN++;
+    farEnd.assign(key.size(), 0);
+    for (size_t k = 0; k < key.size(); k++) {
+      farOrder[k] = key[k].i;
+      if (key[k].d < 440.f) farBootN = (int)k + 1;
+      farEnd[k] = k + 1 == key.size() || key[k + 1].bx != key[k].bx || key[k + 1].bz != key[k].bz;
+    }
   }
+  std::vector<char> farEnd;                           // the last tile of a block
+  std::vector<std::pair<GpuMesh *, Cooked>> farBlock;  // baked, waiting for the rest of the block
   bool farBake(int &cursor, double budgetMs) {  // true when every tile has its far mesh
     farSort();
     const int n = (int)farOrder.size();
@@ -31771,7 +31900,11 @@ struct World {
       Kit kit;
       buildFar(t, kit);
       Cooked c = cook(kit.mesh, 128);
-      if (!c.i.empty()) t.far.commit(c);
+      if (!c.i.empty()) farBlock.push_back({&t.far, std::move(c)});
+      if (farEnd[k]) {
+        FarPage::put(farBlock, 0, farBlock.size());
+        farBlock.clear();
+      }
       if (emscripten_get_now() - t0 > budgetMs) {
         cursor = k + 1;  // at least one tile always goes, so progress never stalls
         return cursor >= n;
@@ -78558,6 +78691,12 @@ struct SaveIn {
 
 struct Saves {
   static const int VERSION = 1;
+  // seconds between two saves of just the place and the time; in the browser it is a short text in localStorage
+#ifdef __EMSCRIPTEN__
+  static constexpr float EVERY = 10;
+#else
+  static constexpr float EVERY = 60;
+#endif
   bool off = true, on = false, ours = false, lost = false, told = false, loud = false;
   std::string dir, last, lastIdle;
   SaveData held;
@@ -78626,12 +78765,6 @@ struct Saves {
       const ssize_t k = ::write(f, s.data() + n, s.size() - n);
       if (k > 0)
         n += (size_t)k;
-  // seconds between two saves of just the place and the time; in the browser it is a short text in localStorage
-#ifdef __EMSCRIPTEN__
-  static constexpr float EVERY = 10;
-#else
-  static constexpr float EVERY = 60;
-#endif
       else if (k == 0 || errno != EINTR)
         break;
     }
@@ -78698,6 +78831,9 @@ struct Saves {
   void start(bool o) {
     on = true;
     ours = o;
+#ifdef __EMSCRIPTEN__
+    js_save_claim();
+#endif
     seen = marks();
     hour = -1;
     due = -1;
@@ -78766,9 +78902,6 @@ struct Saves {
     if (pen.joinable()) pen.join();
     if (result.exchange(0) == 2) last.clear();
     SaveData d = held;
-#ifdef __EMSCRIPTEN__
-    js_save_claim();
-#endif
     if (on && (ours || take().secs > 60)) d = take();
     keep(d);
     const std::string s = text(d);
@@ -81727,6 +81860,7 @@ int main() {
   emscripten_webgl_make_context_current(WasmApp::glCtx);
   gWasmFloatRT = emscripten_webgl_enable_extension(WasmApp::glCtx, "EXT_color_buffer_float") != 0;
   gWasmHalfFloatRT = emscripten_webgl_enable_extension(WasmApp::glCtx, "EXT_color_buffer_half_float") != 0;
+  gWasmMultiDraw = emscripten_webgl_enable_extension(WasmApp::glCtx, "WEBGL_multi_draw") != 0;
   gWasmAniso = emscripten_webgl_enable_extension(WasmApp::glCtx, "EXT_texture_filter_anisotropic") != 0;
   if (gWasmAniso) glGetFloatv(GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT, &gWasmMaxAniso);
   emscripten_webgl_enable_extension(WasmApp::glCtx, "OES_texture_float_linear");

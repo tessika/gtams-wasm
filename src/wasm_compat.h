@@ -5,6 +5,7 @@
 #include <GLES2/gl2ext.h>
 #include <emscripten.h>
 #include <emscripten/html5.h>
+#include <webgl/webgl1_ext.h>
 
 #include <cmath>
 #include <cstdint>
@@ -25,6 +26,7 @@
 static bool gWasmFloatRT = false;
 static bool gWasmHalfFloatRT = false;
 static bool gWasmAniso = false;
+static bool gWasmMultiDraw = false;
 static float gWasmMaxAniso = 1.f;
 static bool gWasmTouchUi = false;
 static int gLite = 0;  // 1 on phones and tablets, whose browsers close a page that asks for much memory; 2 once that has happened
@@ -517,6 +519,11 @@ static inline void CGContextSetTextPosition(CGContextRef g, double x, double y) 
 }
 
 // LocalStorage save bridge
+// Several tabs of the game share one save. The tab that was played last owns it: an old tab that is closed or put
+// away later must not write its older place over the newer one.
+EM_JS(void, js_save_claim, (), {
+  try { localStorage.setItem('gtams_save_owner', Module.gtamsTab = Module.gtamsTab || Date.now() + '-' + Math.random()); } catch (e) {}
+});
 EM_JS(void, js_save_write, (const char *txt), {
   try {
     var owner = localStorage.getItem('gtams_save_owner');
@@ -526,11 +533,6 @@ EM_JS(void, js_save_write, (const char *txt), {
     }
     localStorage.setItem('gridlock02_save_v1', UTF8ToString(txt));
   } catch (e) {}
-// Several tabs of the game share one save. The tab that was played last owns it: an old tab that is closed or put
-// away later must not write its older place over the newer one.
-EM_JS(void, js_save_claim, (), {
-  try { localStorage.setItem('gtams_save_owner', Module.gtamsTab = Module.gtamsTab || Date.now() + '-' + Math.random()); } catch (e) {}
-});
 });
 EM_JS(char *, js_save_read, (), {
   try {
