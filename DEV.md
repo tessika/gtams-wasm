@@ -191,6 +191,13 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
   commit (`Rebuilt WASM bundle: <what>`) and gives the user a test checkpoint with `tp(x, z, yaw)`
   lines (console helper in `MAP_EXTEND.md` §12). The user tests every major change in the browser
   before the next one.
+- **Two-wheeler mount check** (`tools/shots/bikes_mount.js`, run through the shot tool's `--eval`; an async
+  eval's return value is printed): at 10 canal/street spots it steps the walker next to up to 5 parked
+  two-wheelers each (`wasm_dev_wetbikes(buf, -64)` lists all, a positive max only those with water or a
+  ground drop within 2.5 m), mounts, rides 1.5 s and reports every bail (`wasm_dev_bails/_bail_why`).
+  Must print no `bailMount=1`. `node tools/shots/shot.mjs tmp/screenshots/bk -250,350,0 --game --width 200
+  --timeout 580 --eval "$(cat tools/shots/bikes_mount.js)"`. (2026-12-30: kind -1 "bikes" parked in
+  dropped kerb spots threw every rider "Over the bars!" at quays and walls.)
 - **Scenery screenshots** (`tools/shots/shot.mjs`, `--help` for all options): one headless Chrome
   (Metal GPU, fresh profile) keeps the game booted in the background; each call warps, builds the
   tiles in range and saves 640x360 PNGs of the scenery only (no HUD, hero, people or traffic):

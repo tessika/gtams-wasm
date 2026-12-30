@@ -190,7 +190,7 @@ async function shoot(c, s, out, views) {
       await c.frames(150);  // older builds: the streamer adds ~4.5 ms of tiles per frame
     }
     if (opt.eval) {  // after each view has settled; `view` is its index (0, 1, ...)
-      await c.ev(`((view) => { ${opt.eval}; })(${n}); 1`);
+      const er = await c.ev(`(async (view) => { ${opt.eval}; })(${n})`); if (er !== undefined && er !== null) console.log(er);
       await c.frames(6);
     }
     // The session renders at its --size; the capture is downscaled by the compositor (no extra tools).
