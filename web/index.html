@@ -1808,6 +1808,51 @@
         }, 65);
       }
 
+      // ---- Debug dump: the * key, anywhere in the game ----
+      // Downloads gtams-debug-<build>-<time>.json: the player's exact position, heading and mode,
+      // the camera, hour and weather, every vehicle within 25 m (kind, pose, lock, room to get on,
+      // corners in a wall) and a small JPEG of the frame. Game state only, nothing personal, so it
+      // can go straight into a GitHub issue. The dev side replays it with Module._wasm_dev_place.
+      function debugDump() {
+        if (!Module._wasm_debug_dump) return;
+        const u8 = new Uint8Array(Module.HEAPF32.buffer);
+        let p = Module._wasm_debug_dump(), txt = '';
+        while (u8[p]) txt += String.fromCharCode(u8[p++]);
+        let rep;
+        try { rep = JSON.parse(txt); } catch (e) { rep = { kind: 'gtams-debug', raw: txt }; }
+        rep.build = runningBuild || (window.__gtamsBuild || '');
+        rep.when = new Date().toISOString();
+        rep.view = { w: canvas.width, h: canvas.height };
+        let saved = false;
+        const save = () => {
+          if (saved) return;
+          saved = true;
+          const blob = new Blob([JSON.stringify(rep, null, 1)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'gtams-debug-' + (rep.build || 'dev') + '-' + rep.when.replace(/[:.]/g, '-') + '.json';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+          console.log('[gtams] debug dump saved', a.download, rep.hero);
+          window.__gtamsLastDump = rep;
+        };
+        // The frame is read right after the engine draws it (the GL buffer is not kept): the engine
+        // calls Module.__gtamsCapture from inside its frame once wasm_debug_shot asks for it.
+        Module.__gtamsCapture = function () {
+          Module.__gtamsCapture = null;
+          try {
+            const c = document.createElement('canvas');
+            c.width = 360;
+            c.height = Math.max(1, Math.round(360 * canvas.height / Math.max(1, canvas.width)));
+            c.getContext('2d').drawImage(canvas, 0, 0, c.width, c.height);
+            rep.screenshot = c.toDataURL('image/jpeg', 0.7);
+          } catch (e) {}
+          save();
+        };
+        if (Module._wasm_debug_shot) Module._wasm_debug_shot();
+        setTimeout(save, 600);  // paused or hidden: no frame comes, save without the picture
+      }
       function setKey(key, down, source) {
         if (!engineReady || !Module._wasm_key) return;
         Module._wasm_key(key, down ? 1 : 0, source || 0);
@@ -2365,6 +2410,11 @@
           return;
         }
         if (!engineReady) return;
+        if (ev.key === '*') {  // hidden: download a debug report of where the player is (see debugDump)
+          ev.preventDefault();
+          if (!ev.repeat) debugDump();
+          return;
+        }
         const k = CODE_MAP[ev.code];
         if (k === undefined) return;
         if (ev.metaKey) return;

@@ -191,6 +191,18 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
   commit (`Rebuilt WASM bundle: <what>`) and gives the user a test checkpoint with `tp(x, z, yaw)`
   lines (console helper in `MAP_EXTEND.md` §12). The user tests every major change in the browser
   before the next one.
+- **Debug dump** (players and devs): press `*` anywhere in the game and the page downloads
+  `gtams-debug-<build>-<time>.json`. It holds:
+  - the player's exact position, heading, mode and street, and what the ground is there (water,
+    bridge, inside a building, park, carriageway, bike path);
+  - the camera, hour and weather;
+  - the get-on state (nearest vehicle, mount stage, bails and the last bail reason);
+  - every vehicle within 25 m: kind, pose, mode, driver, lock, room on each side, corners in a wall,
+    and the bike pitch state;
+  - a 360 px JPEG of the frame.
+  It is game state only, with nothing personal, so it can go straight into a GitHub issue. Replay
+  one headless with `tools/shots/dump_place.sh <dump.json> [--eval "..."]`: `wasm_dev_place`
+  puts the walker exactly there (no street snap) at that hour, and the shot uses the dump's camera.
 - **Intro frame profile** (`tools/shots/prof.mjs`): headless Chrome lets the intro panorama play
   for `--secs` (30) and prints frame stats (mean, p50/p95/p99, frames over 20/33 ms, spike times);
   without `--notrace` it also saves a Chrome trace and a CPU profile in `--out`. For WASM names,

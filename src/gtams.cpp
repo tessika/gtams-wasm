@@ -2494,6 +2494,8 @@ struct View {
 static bool gDevShot = false;   // draw scenery only: no HUD, hero, people, police, riders or traffic
 static bool gDevCamOn = false;  // a fixed camera (gDevCam eye, at, fov) instead of the game's
 static View gDevCam;
+static View gDumpView;
+static bool gDumpShot = false;  // set by wasm_debug_shot: grab the next frame for the dump  // the last frame's camera, for the debug dump (* key)
 struct Puddle {
   float x, z, r, sq;
 };
@@ -80348,6 +80350,7 @@ struct Game {
   void frame(float dt, GLuint fb, int pw, int ph, float scale) {
     dt = std::min(dt, .05f);
     View v = advance(dt);
+    gDumpView = v;  // the debug dump reports the camera
     if (gDevCamOn) {
       v.eye = gDevCam.eye;
       v.at = gDevCam.at;
@@ -80388,6 +80391,12 @@ struct Game {
     R.dyn.upload(m, true);
     fx.emitQuads(v);
     R.render(v, gDevCamOn ? v.at : s.pos + vec3{0, .8f, 0}, fb, pw, ph);
+#ifdef __EMSCRIPTEN__
+    if (gDumpShot) {  // the debug dump (* key) reads this frame while the GL buffer still holds it
+      gDumpShot = false;
+      EM_ASM({ if (Module.__gtamsCapture) Module.__gtamsCapture(); });
+    }
+#endif
     if (!gDevShot) front.paint(mode == PLAY, mode == REPLAY, s, v, dt, fb, pw, ph);
   }
 };
@@ -80882,6 +80891,82 @@ EMSCRIPTEN_KEEPALIVE int wasm_dev_wetbikes(float *out, int max) {  // max < 0: e
   return n;
 }
 EMSCRIPTEN_KEEPALIVE int wasm_dev_bails() { return gDevBails; }
+// ---- Debug dump (the * key, web/index.html): one JSON report of where the player is and what is
+// around him, for bug reports and for reproducing them exactly (wasm_dev_place). Game state only:
+// no names, no save contents beyond what is on screen, nothing personal.
+EMSCRIPTEN_KEEPALIVE const char *wasm_debug_dump() {
+  static std::string o;
+  o.clear();
+  char b[512];
+  auto add = [&](const char *f, auto... v) {
+    snprintf(b, sizeof b, f, v...);
+    o += b;
+  };
+  auto mark = [](float x, float z) {  // what the ground there is, by the map's own queries
+    std::string m;
+    if (gtamsInWater(x, z)) m += "water ";
+    if (gtamsOnBridge(x, z)) m += "bridge ";
+    if (gtamsInsideMass(x, z)) m += "inside-building ";
+    if (gtamsInPark(x, z)) m += "park ";
+    if (gtamsInCarriage(x, z)) m += "carriageway ";
+    if (Kit::gtamsOnCycle(x, z)) m += "bike-path ";
+    if (!m.empty()) m.pop_back();
+    return m;
+  };
+  const vec3 p = hero.p;
+  const Ground gr = W.ground(p.x, p.z, p.y + 1);
+  add("{\n  \"kind\": \"gtams-debug\", \"version\": 1,\n");
+  add("  \"hero\": {\"x\": %.3f, \"y\": %.3f, \"z\": %.3f, \"yaw\": %.4f, \"mode\": %d, \"vx\": %.2f, \"vy\": %.2f, \"vz\": %.2f, \"groundY\": %.3f,\n", p.x, p.y, p.z,
+      hero.yaw, (int)hero.mode, hero.v.x, hero.v.y, hero.v.z, gr.y);
+  add("           \"street\": \"%s\", \"ground\": \"%s\", \"veh\": %d},\n", gtamsStreetName(p.x, p.z), mark(p.x, p.z).c_str(), hero.veh);
+  add("  \"camera\": {\"ex\": %.2f, \"ey\": %.2f, \"ez\": %.2f, \"tx\": %.2f, \"ty\": %.2f, \"tz\": %.2f},\n", gDumpView.eye.x, gDumpView.eye.y, gDumpView.eye.z,
+      gDumpView.at.x, gDumpView.at.y, gDumpView.at.z);
+  add("  \"world\": {\"hour\": %.2f, \"rain\": %.2f, \"cloud\": %.2f, \"wind\": %.1f, \"mapX0\": %.0f, \"mapX1\": %.0f, \"mapZ0\": %.0f, \"mapZ1\": %.0f},\n", gEnv.hour,
+      gEnv.rain, gEnv.cloud, gEnv.wind, MAP_X0, MAP_X1, MAP_Z0, MAP_Z1);
+  add("  \"player\": {\"nearVeh\": %d, \"enterStage\": %d, \"target\": %d, \"bails\": %d, \"lastBail\": \"%s\"},\n", player.nearVeh, (int)player.stage,
+      player.target, gDevBails, gDevBailWhy);
+  add("  \"vehicles\": [");
+  bool first = true;
+  for (int i = 0; i < VEH_MAX; i++) {
+    const Vehicle &c = cars.v[i];
+    if (!c.on || len(flat(c.p - p)) > 25) continue;
+    const vec3 h = c.s().half;
+    int in = 0;
+    for (float u : {-1.f, -.5f, .5f, 1.f})
+      for (float v : {-1.f, 1.f}) {
+        const vec3 q = c.at({u * h.x, 0, v * h.z});
+        in += gtamsInsideMass(q.x, q.z);
+      }
+    const float hs = player.homeSide(c);
+    const bool two = VEH[c.kind].cls != VC_CAR;
+    add("%s\n    {\"id\": %d, \"kind\": %d, \"name\": \"%s\", \"x\": %.3f, \"y\": %.3f, \"z\": %.3f, \"yaw\": %.4f, \"upY\": %.3f, \"mode\": %d, \"driver\": %d,", first ? "" : ",", i,
+        c.kind, VEH[c.kind].name, c.p.x, c.p.y, c.p.z, c.yaw(), c.up().y, (int)c.mode, c.driver);
+    add(" \"speed\": %.2f, \"locked\": %d, \"wrecked\": %d, \"health\": %.2f, \"cornersInWall\": %d, \"roomHome\": %d, \"roomOther\": %d, \"ground\": \"%s\"", len(c.v), c.locked ? 1 : 0,
+        c.wrecked ? 1 : 0, c.health, in, Player::roomAt(player.doorSpot(c, hs), i) ? 1 : 0, Player::roomAt(player.doorSpot(c, -hs), i) ? 1 : 0, mark(c.p.x, c.p.z).c_str());
+    if (two && gBikes[i].gen == c.gen)
+      add(", \"bike\": {\"mode\": %d, \"th\": %.3f, \"thV\": %.3f, \"ln\": %.3f}", gBikes[i].mode, gBikes[i].th, gBikes[i].thV, gBikes[i].ln);
+    add("}");
+    first = false;
+  }
+  add("\n  ]\n}\n");
+  return o.c_str();
+}
+EMSCRIPTEN_KEEPALIVE void wasm_debug_shot() { gDumpShot = true; }
+// Dev only: put the walker exactly where a dump says (no street snap) at that hour and heading.
+EMSCRIPTEN_KEEPALIVE void wasm_dev_place(float x, float y, float z, float yaw, float hour) {
+  if (!WasmApp::ready) return;
+  if (game.mode == Game::TITLE) {
+    front.leave();
+    game.acc = DT;
+    game.mode = Game::PLAY;
+  }
+  W.stream({x, y, z}, {0, 0, 0}, true, 55.f);
+  if (hero.mode == PM_FOOT) {
+    hero.p = {x, y, z};
+    hero.yaw = yaw;
+  }
+  if (hour >= 0) gEnv.hour = hour;
+}
 // Dev only: kerb spots holding kind k (k < 0: any two-wheeler): x, z, yaw, car index (-1 empty) each.
 EMSCRIPTEN_KEEPALIVE int wasm_dev_spots(int k, float *out, int max) {
   int n = 0;
