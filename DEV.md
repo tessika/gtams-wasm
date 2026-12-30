@@ -860,6 +860,13 @@ where it was: its only free qualifying wall is on the wrong (odd) side of Damstr
   `Kit::signalHeads` looks for Manhattan corners. Plan: group OSM `highway=traffic_signals` nodes (24 m), keep groups of four
   or more, gate only the lanes that enter the group, one axis and one offset per group, live lamps on the Dutch pole.
 
+### 7.2c Buildings split by a passage can lose a half (2026-12-30)
+
+`apply_building_passages()` cuts a building along the public route under it, and each half is then kept or refused by its own
+centre. When the owning strip refuses a half as outside, the other strips skip the id as built and an empty plot stays. That
+was the gap at Primark, Damrak 77: fixed with `SPLIT_OURS` in `bake_gtams_c01.py`. A quick scan listed more candidates, not
+checked yet: OSM 267123392 (-513,755), 94517266 De Hallen (-2192,630), 266597686 (-1027,-1250), 268459271 (-726,1315).
+
 ### 7.3 Mirrored storefronts (2026-12-29)
 
 **Symptom.** After the box-index fix, many newly visible shopfronts read backwards

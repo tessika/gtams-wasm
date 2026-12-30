@@ -48,6 +48,8 @@ DECK = 0.42
 # OSM ids recorded for this part.
 DAM_SQUARE_WAY = 94756489
 BEURSPLEIN_SQUARE_WAY = 10503781
+SPLIT_OURS = {266639557}  # Primark, Damrak 77, over the Beurspassage
+HEIGHTS = {266639557: 27.0}  # 3DBAG's 38.9 m is the top of the roof plant; the front lines up with its 24 to 26 m neighbours
 SKIP_SQUARES = {DAM_SQUARE_WAY, BEURSPLEIN_SQUARE_WAY}
 
 # Published doorvaarthoogte, metres above canal water. Width from the same records.
@@ -417,7 +419,8 @@ def main() -> None:
                 continue
             cx, cz = centroid(pts)
             # Only masses the Nieuwmarkt bake skipped: centroid west of the live west edge.
-            if not (STRIP[0] <= cx < OLD_WEST_EDGE and STRIP[2] <= cz <= STRIP[3]):
+            # A building split by a passage stays whole here when one of its pieces is ours: the other strips skip its id.
+            if el["id"] not in SPLIT_OURS and not (STRIP[0] <= cx < OLD_WEST_EDGE and STRIP[2] <= cz <= STRIP[3]):
                 continue
             if covers_square(pts, squares):
                 skipped.append(("building-square", el["id"], tags.get("name") or ""))
@@ -434,7 +437,7 @@ def main() -> None:
                     "id": el["id"],
                     "pts": pts,
                     "tris": tris,
-                    "h": height_of(tags),
+                    "h": HEIGHTS.get(el["id"]) or height_of(tags),
                     "cx": cx,
                     "cz": cz,
                     "seed": el["id"] % 97,
