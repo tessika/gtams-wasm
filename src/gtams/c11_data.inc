@@ -1089,54 +1089,48 @@ static const vec2 C11_WAY_145[] = {
 static const int C11_WAY_145_N = 2;
 
 static const vec2 C11_WAY_146[] = {
-    {-656.095f, 14.831f},
-    {-656.326f, 6.575f},
-    {-656.483f, 0.210f},
-    {-657.246f, -21.789f}
+    {-880.000f, -708.916f},
+    {-828.164f, -800.000f}
 };
-static const int C11_WAY_146_N = 4;
+static const int C11_WAY_146_N = 2;
 
 static const vec2 C11_WAY_147[] = {
-    {-656.095f, 14.831f},
-    {-656.326f, 6.575f},
-    {-656.483f, 0.210f},
-    {-657.246f, -21.789f}
+    {-880.000f, -708.916f},
+    {-828.164f, -800.000f}
 };
-static const int C11_WAY_147_N = 4;
+static const int C11_WAY_147_N = 2;
 
 static const vec2 C11_WAY_148[] = {
+    {-880.000f, -708.916f},
+    {-828.164f, -800.000f}
+};
+static const int C11_WAY_148_N = 2;
+
+static const vec2 C11_WAY_149[] = {
     {-656.095f, 14.831f},
     {-656.326f, 6.575f},
     {-656.483f, 0.210f},
     {-657.246f, -21.789f}
 };
-static const int C11_WAY_148_N = 4;
-
-static const vec2 C11_WAY_149[] = {
-    {-738.258f, 51.508f},
-    {-717.308f, 40.748f},
-    {-677.432f, 20.139f},
-    {-669.368f, 17.446f},
-    {-663.791f, 16.345f},
-    {-662.694f, 16.133f},
-    {-661.318f, 15.855f},
-    {-656.095f, 14.831f}
-};
-static const int C11_WAY_149_N = 8;
+static const int C11_WAY_149_N = 4;
 
 static const vec2 C11_WAY_150[] = {
-    {-738.258f, 51.508f},
-    {-717.308f, 40.748f},
-    {-677.432f, 20.139f},
-    {-669.368f, 17.446f},
-    {-663.791f, 16.345f},
-    {-662.694f, 16.133f},
-    {-661.318f, 15.855f},
-    {-656.095f, 14.831f}
+    {-656.095f, 14.831f},
+    {-656.326f, 6.575f},
+    {-656.483f, 0.210f},
+    {-657.246f, -21.789f}
 };
-static const int C11_WAY_150_N = 8;
+static const int C11_WAY_150_N = 4;
 
 static const vec2 C11_WAY_151[] = {
+    {-656.095f, 14.831f},
+    {-656.326f, 6.575f},
+    {-656.483f, 0.210f},
+    {-657.246f, -21.789f}
+};
+static const int C11_WAY_151_N = 4;
+
+static const vec2 C11_WAY_152[] = {
     {-738.258f, 51.508f},
     {-717.308f, 40.748f},
     {-677.432f, 20.139f},
@@ -1146,107 +1140,101 @@ static const vec2 C11_WAY_151[] = {
     {-661.318f, 15.855f},
     {-656.095f, 14.831f}
 };
-static const int C11_WAY_151_N = 8;
+static const int C11_WAY_152_N = 8;
 
-static const vec2 C11_WAY_152[] = {
+static const vec2 C11_WAY_153[] = {
+    {-738.258f, 51.508f},
+    {-717.308f, 40.748f},
+    {-677.432f, 20.139f},
+    {-669.368f, 17.446f},
+    {-663.791f, 16.345f},
+    {-662.694f, 16.133f},
+    {-661.318f, 15.855f},
+    {-656.095f, 14.831f}
+};
+static const int C11_WAY_153_N = 8;
+
+static const vec2 C11_WAY_154[] = {
+    {-738.258f, 51.508f},
+    {-717.308f, 40.748f},
+    {-677.432f, 20.139f},
+    {-669.368f, 17.446f},
+    {-663.791f, 16.345f},
+    {-662.694f, 16.133f},
+    {-661.318f, 15.855f},
+    {-656.095f, 14.831f}
+};
+static const int C11_WAY_154_N = 8;
+
+static const vec2 C11_WAY_155[] = {
     {-743.522f, 98.021f},
     {-736.167f, 96.853f},
     {-679.155f, 68.455f},
     {-667.625f, 63.993f}
 };
-static const int C11_WAY_152_N = 4;
-
-static const vec2 C11_WAY_153[] = {
-    {-650.318f, 180.000f},
-    {-647.602f, 170.417f},
-    {-647.118f, 157.987f},
-    {-647.935f, 150.855f},
-    {-648.480f, 146.047f},
-    {-650.523f, 137.646f},
-    {-652.376f, 106.823f},
-    {-652.962f, 89.431f},
-    {-653.799f, 66.753f},
-    {-655.155f, 34.227f}
-};
-static const int C11_WAY_153_N = 10;
-
-static const vec2 C11_WAY_154[] = {
-    {-650.318f, 180.000f},
-    {-647.602f, 170.417f},
-    {-647.118f, 157.987f},
-    {-647.935f, 150.855f},
-    {-648.480f, 146.047f},
-    {-650.523f, 137.646f},
-    {-652.376f, 106.823f},
-    {-652.962f, 89.431f},
-    {-653.799f, 66.753f},
-    {-655.155f, 34.227f}
-};
-static const int C11_WAY_154_N = 10;
-
-static const vec2 C11_WAY_155[] = {
-    {-650.318f, 180.000f},
-    {-647.602f, 170.417f},
-    {-647.118f, 157.987f},
-    {-647.935f, 150.855f},
-    {-648.480f, 146.047f},
-    {-650.523f, 137.646f},
-    {-652.376f, 106.823f},
-    {-652.962f, 89.431f},
-    {-653.799f, 66.753f},
-    {-655.155f, 34.227f}
-};
-static const int C11_WAY_155_N = 10;
+static const int C11_WAY_155_N = 4;
 
 static const vec2 C11_WAY_156[] = {
-    {-786.477f, 61.456f},
-    {-798.212f, 61.311f}
+    {-650.318f, 180.000f},
+    {-647.602f, 170.417f},
+    {-647.118f, 157.987f},
+    {-647.935f, 150.855f},
+    {-648.480f, 146.047f},
+    {-650.523f, 137.646f},
+    {-652.376f, 106.823f},
+    {-652.962f, 89.431f},
+    {-653.799f, 66.753f},
+    {-655.155f, 34.227f}
 };
-static const int C11_WAY_156_N = 2;
+static const int C11_WAY_156_N = 10;
 
 static const vec2 C11_WAY_157[] = {
-    {-786.477f, 61.456f},
-    {-798.212f, 61.311f}
+    {-650.318f, 180.000f},
+    {-647.602f, 170.417f},
+    {-647.118f, 157.987f},
+    {-647.935f, 150.855f},
+    {-648.480f, 146.047f},
+    {-650.523f, 137.646f},
+    {-652.376f, 106.823f},
+    {-652.962f, 89.431f},
+    {-653.799f, 66.753f},
+    {-655.155f, 34.227f}
 };
-static const int C11_WAY_157_N = 2;
+static const int C11_WAY_157_N = 10;
 
 static const vec2 C11_WAY_158[] = {
+    {-650.318f, 180.000f},
+    {-647.602f, 170.417f},
+    {-647.118f, 157.987f},
+    {-647.935f, 150.855f},
+    {-648.480f, 146.047f},
+    {-650.523f, 137.646f},
+    {-652.376f, 106.823f},
+    {-652.962f, 89.431f},
+    {-653.799f, 66.753f},
+    {-655.155f, 34.227f}
+};
+static const int C11_WAY_158_N = 10;
+
+static const vec2 C11_WAY_159[] = {
     {-786.477f, 61.456f},
     {-798.212f, 61.311f}
 };
-static const int C11_WAY_158_N = 2;
-
-static const vec2 C11_WAY_159[] = {
-    {-560.000f, -349.616f},
-    {-571.023f, -335.686f},
-    {-592.735f, -308.446f},
-    {-613.923f, -281.840f},
-    {-634.212f, -254.455f},
-    {-649.577f, -234.548f},
-    {-662.442f, -216.343f},
-    {-673.857f, -200.420f},
-    {-677.664f, -194.945f},
-    {-681.764f, -188.725f},
-    {-685.646f, -182.048f}
-};
-static const int C11_WAY_159_N = 11;
+static const int C11_WAY_159_N = 2;
 
 static const vec2 C11_WAY_160[] = {
-    {-560.000f, -349.616f},
-    {-571.023f, -335.686f},
-    {-592.735f, -308.446f},
-    {-613.923f, -281.840f},
-    {-634.212f, -254.455f},
-    {-649.577f, -234.548f},
-    {-662.442f, -216.343f},
-    {-673.857f, -200.420f},
-    {-677.664f, -194.945f},
-    {-681.764f, -188.725f},
-    {-685.646f, -182.048f}
+    {-786.477f, 61.456f},
+    {-798.212f, 61.311f}
 };
-static const int C11_WAY_160_N = 11;
+static const int C11_WAY_160_N = 2;
 
 static const vec2 C11_WAY_161[] = {
+    {-786.477f, 61.456f},
+    {-798.212f, 61.311f}
+};
+static const int C11_WAY_161_N = 2;
+
+static const vec2 C11_WAY_162[] = {
     {-560.000f, -349.616f},
     {-571.023f, -335.686f},
     {-592.735f, -308.446f},
@@ -1259,9 +1247,39 @@ static const vec2 C11_WAY_161[] = {
     {-681.764f, -188.725f},
     {-685.646f, -182.048f}
 };
-static const int C11_WAY_161_N = 11;
+static const int C11_WAY_162_N = 11;
 
-static const vec2 C11_WAY_162[] = {
+static const vec2 C11_WAY_163[] = {
+    {-560.000f, -349.616f},
+    {-571.023f, -335.686f},
+    {-592.735f, -308.446f},
+    {-613.923f, -281.840f},
+    {-634.212f, -254.455f},
+    {-649.577f, -234.548f},
+    {-662.442f, -216.343f},
+    {-673.857f, -200.420f},
+    {-677.664f, -194.945f},
+    {-681.764f, -188.725f},
+    {-685.646f, -182.048f}
+};
+static const int C11_WAY_163_N = 11;
+
+static const vec2 C11_WAY_164[] = {
+    {-560.000f, -349.616f},
+    {-571.023f, -335.686f},
+    {-592.735f, -308.446f},
+    {-613.923f, -281.840f},
+    {-634.212f, -254.455f},
+    {-649.577f, -234.548f},
+    {-662.442f, -216.343f},
+    {-673.857f, -200.420f},
+    {-677.664f, -194.945f},
+    {-681.764f, -188.725f},
+    {-685.646f, -182.048f}
+};
+static const int C11_WAY_164_N = 11;
+
+static const vec2 C11_WAY_165[] = {
     {-560.000f, -93.261f},
     {-565.997f, -94.897f},
     {-573.380f, -96.377f},
@@ -1273,461 +1291,461 @@ static const vec2 C11_WAY_162[] = {
     {-637.270f, -97.256f},
     {-641.356f, -97.701f}
 };
-static const int C11_WAY_162_N = 10;
+static const int C11_WAY_165_N = 10;
 
-static const vec2 C11_WAY_163[] = {
+static const vec2 C11_WAY_166[] = {
     {-560.000f, 1.586f},
     {-560.780f, 1.612f},
     {-566.998f, 1.879f}
 };
-static const int C11_WAY_163_N = 3;
-
-static const vec2 C11_WAY_164[] = {
-    {-798.212f, 61.311f},
-    {-819.229f, 60.599f}
-};
-static const int C11_WAY_164_N = 2;
-
-static const vec2 C11_WAY_165[] = {
-    {-798.212f, 61.311f},
-    {-819.229f, 60.599f}
-};
-static const int C11_WAY_165_N = 2;
-
-static const vec2 C11_WAY_166[] = {
-    {-798.212f, 61.311f},
-    {-819.229f, 60.599f}
-};
-static const int C11_WAY_166_N = 2;
+static const int C11_WAY_166_N = 3;
 
 static const vec2 C11_WAY_167[] = {
-    {-819.229f, 60.599f},
-    {-828.723f, 60.054f}
+    {-798.212f, 61.311f},
+    {-819.229f, 60.599f}
 };
 static const int C11_WAY_167_N = 2;
 
 static const vec2 C11_WAY_168[] = {
-    {-819.229f, 60.599f},
-    {-828.723f, 60.054f}
+    {-798.212f, 61.311f},
+    {-819.229f, 60.599f}
 };
 static const int C11_WAY_168_N = 2;
 
 static const vec2 C11_WAY_169[] = {
-    {-819.229f, 60.599f},
-    {-828.723f, 60.054f}
+    {-798.212f, 61.311f},
+    {-819.229f, 60.599f}
 };
 static const int C11_WAY_169_N = 2;
 
 static const vec2 C11_WAY_170[] = {
-    {-835.813f, -524.320f},
-    {-859.970f, -537.673f}
+    {-819.229f, 60.599f},
+    {-828.723f, 60.054f}
 };
 static const int C11_WAY_170_N = 2;
 
 static const vec2 C11_WAY_171[] = {
-    {-835.813f, -524.320f},
-    {-859.970f, -537.673f}
+    {-819.229f, 60.599f},
+    {-828.723f, 60.054f}
 };
 static const int C11_WAY_171_N = 2;
 
 static const vec2 C11_WAY_172[] = {
-    {-835.813f, -524.320f},
-    {-859.970f, -537.673f}
+    {-819.229f, 60.599f},
+    {-828.723f, 60.054f}
 };
 static const int C11_WAY_172_N = 2;
 
 static const vec2 C11_WAY_173[] = {
-    {-859.970f, -537.673f},
-    {-864.847f, -540.377f}
+    {-835.813f, -524.320f},
+    {-859.970f, -537.673f}
 };
 static const int C11_WAY_173_N = 2;
 
 static const vec2 C11_WAY_174[] = {
-    {-859.970f, -537.673f},
-    {-864.847f, -540.377f}
+    {-835.813f, -524.320f},
+    {-859.970f, -537.673f}
 };
 static const int C11_WAY_174_N = 2;
 
 static const vec2 C11_WAY_175[] = {
-    {-859.970f, -537.673f},
-    {-864.847f, -540.377f}
+    {-835.813f, -524.320f},
+    {-859.970f, -537.673f}
 };
 static const int C11_WAY_175_N = 2;
 
 static const vec2 C11_WAY_176[] = {
-    {-728.069f, -767.802f},
-    {-707.951f, -755.094f}
+    {-859.970f, -537.673f},
+    {-864.847f, -540.377f}
 };
 static const int C11_WAY_176_N = 2;
 
 static const vec2 C11_WAY_177[] = {
-    {-728.069f, -767.802f},
-    {-707.951f, -755.094f}
+    {-859.970f, -537.673f},
+    {-864.847f, -540.377f}
 };
 static const int C11_WAY_177_N = 2;
 
 static const vec2 C11_WAY_178[] = {
-    {-728.069f, -767.802f},
-    {-707.951f, -755.094f}
+    {-859.970f, -537.673f},
+    {-864.847f, -540.377f}
 };
 static const int C11_WAY_178_N = 2;
 
 static const vec2 C11_WAY_179[] = {
-    {-707.951f, -755.094f},
-    {-700.922f, -750.243f}
+    {-728.069f, -767.802f},
+    {-707.951f, -755.094f}
 };
 static const int C11_WAY_179_N = 2;
 
 static const vec2 C11_WAY_180[] = {
-    {-707.951f, -755.094f},
-    {-700.922f, -750.243f}
+    {-728.069f, -767.802f},
+    {-707.951f, -755.094f}
 };
 static const int C11_WAY_180_N = 2;
 
 static const vec2 C11_WAY_181[] = {
-    {-707.951f, -755.094f},
-    {-700.922f, -750.243f}
+    {-728.069f, -767.802f},
+    {-707.951f, -755.094f}
 };
 static const int C11_WAY_181_N = 2;
 
 static const vec2 C11_WAY_182[] = {
-    {-695.903f, -759.434f},
-    {-687.927f, -774.378f}
+    {-707.951f, -755.094f},
+    {-700.922f, -750.243f}
 };
 static const int C11_WAY_182_N = 2;
 
 static const vec2 C11_WAY_183[] = {
-    {-695.903f, -759.434f},
-    {-687.927f, -774.378f}
+    {-707.951f, -755.094f},
+    {-700.922f, -750.243f}
 };
 static const int C11_WAY_183_N = 2;
 
 static const vec2 C11_WAY_184[] = {
-    {-695.903f, -759.434f},
-    {-687.927f, -774.378f}
+    {-707.951f, -755.094f},
+    {-700.922f, -750.243f}
 };
 static const int C11_WAY_184_N = 2;
 
 static const vec2 C11_WAY_185[] = {
-    {-687.927f, -774.378f},
-    {-684.113f, -781.578f}
+    {-695.903f, -759.434f},
+    {-687.927f, -774.378f}
 };
 static const int C11_WAY_185_N = 2;
 
 static const vec2 C11_WAY_186[] = {
-    {-687.927f, -774.378f},
-    {-684.113f, -781.578f}
+    {-695.903f, -759.434f},
+    {-687.927f, -774.378f}
 };
 static const int C11_WAY_186_N = 2;
 
 static const vec2 C11_WAY_187[] = {
-    {-687.927f, -774.378f},
-    {-684.113f, -781.578f}
+    {-695.903f, -759.434f},
+    {-687.927f, -774.378f}
 };
 static const int C11_WAY_187_N = 2;
 
 static const vec2 C11_WAY_188[] = {
-    {-591.973f, -716.359f},
-    {-591.441f, -717.750f},
-    {-584.767f, -735.053f}
+    {-687.927f, -774.378f},
+    {-684.113f, -781.578f}
 };
-static const int C11_WAY_188_N = 3;
+static const int C11_WAY_188_N = 2;
 
 static const vec2 C11_WAY_189[] = {
-    {-591.973f, -716.359f},
-    {-591.441f, -717.750f},
-    {-584.767f, -735.053f}
+    {-687.927f, -774.378f},
+    {-684.113f, -781.578f}
 };
-static const int C11_WAY_189_N = 3;
+static const int C11_WAY_189_N = 2;
 
 static const vec2 C11_WAY_190[] = {
+    {-687.927f, -774.378f},
+    {-684.113f, -781.578f}
+};
+static const int C11_WAY_190_N = 2;
+
+static const vec2 C11_WAY_191[] = {
     {-591.973f, -716.359f},
     {-591.441f, -717.750f},
     {-584.767f, -735.053f}
 };
-static const int C11_WAY_190_N = 3;
-
-static const vec2 C11_WAY_191[] = {
-    {-584.767f, -735.053f},
-    {-583.943f, -744.579f}
-};
-static const int C11_WAY_191_N = 2;
+static const int C11_WAY_191_N = 3;
 
 static const vec2 C11_WAY_192[] = {
-    {-584.767f, -735.053f},
-    {-583.943f, -744.579f}
+    {-591.973f, -716.359f},
+    {-591.441f, -717.750f},
+    {-584.767f, -735.053f}
 };
-static const int C11_WAY_192_N = 2;
+static const int C11_WAY_192_N = 3;
 
 static const vec2 C11_WAY_193[] = {
-    {-584.767f, -735.053f},
-    {-583.943f, -744.579f}
+    {-591.973f, -716.359f},
+    {-591.441f, -717.750f},
+    {-584.767f, -735.053f}
 };
-static const int C11_WAY_193_N = 2;
+static const int C11_WAY_193_N = 3;
 
 static const vec2 C11_WAY_194[] = {
-    {-560.000f, -476.680f},
-    {-572.365f, -482.392f}
+    {-584.767f, -735.053f},
+    {-583.943f, -744.579f}
 };
 static const int C11_WAY_194_N = 2;
 
 static const vec2 C11_WAY_195[] = {
-    {-560.000f, -476.680f},
-    {-572.365f, -482.392f}
+    {-584.767f, -735.053f},
+    {-583.943f, -744.579f}
 };
 static const int C11_WAY_195_N = 2;
 
 static const vec2 C11_WAY_196[] = {
-    {-560.000f, -476.680f},
-    {-572.365f, -482.392f}
+    {-584.767f, -735.053f},
+    {-583.943f, -744.579f}
 };
 static const int C11_WAY_196_N = 2;
 
 static const vec2 C11_WAY_197[] = {
-    {-572.365f, -482.392f},
-    {-581.396f, -486.164f}
+    {-560.000f, -476.680f},
+    {-572.365f, -482.392f}
 };
 static const int C11_WAY_197_N = 2;
 
 static const vec2 C11_WAY_198[] = {
-    {-572.365f, -482.392f},
-    {-581.396f, -486.164f}
+    {-560.000f, -476.680f},
+    {-572.365f, -482.392f}
 };
 static const int C11_WAY_198_N = 2;
 
 static const vec2 C11_WAY_199[] = {
-    {-572.365f, -482.392f},
-    {-581.396f, -486.164f}
+    {-560.000f, -476.680f},
+    {-572.365f, -482.392f}
 };
 static const int C11_WAY_199_N = 2;
 
 static const vec2 C11_WAY_200[] = {
-    {-609.285f, -389.154f},
-    {-631.249f, -397.244f}
+    {-572.365f, -482.392f},
+    {-581.396f, -486.164f}
 };
 static const int C11_WAY_200_N = 2;
 
 static const vec2 C11_WAY_201[] = {
-    {-609.285f, -389.154f},
-    {-631.249f, -397.244f}
+    {-572.365f, -482.392f},
+    {-581.396f, -486.164f}
 };
 static const int C11_WAY_201_N = 2;
 
 static const vec2 C11_WAY_202[] = {
-    {-609.285f, -389.154f},
-    {-631.249f, -397.244f}
+    {-572.365f, -482.392f},
+    {-581.396f, -486.164f}
 };
 static const int C11_WAY_202_N = 2;
 
 static const vec2 C11_WAY_203[] = {
-    {-631.249f, -397.244f},
-    {-637.502f, -402.729f}
+    {-609.285f, -389.154f},
+    {-631.249f, -397.244f}
 };
 static const int C11_WAY_203_N = 2;
 
 static const vec2 C11_WAY_204[] = {
-    {-631.249f, -397.244f},
-    {-637.502f, -402.729f}
+    {-609.285f, -389.154f},
+    {-631.249f, -397.244f}
 };
 static const int C11_WAY_204_N = 2;
 
 static const vec2 C11_WAY_205[] = {
-    {-631.249f, -397.244f},
-    {-637.502f, -402.729f}
+    {-609.285f, -389.154f},
+    {-631.249f, -397.244f}
 };
 static const int C11_WAY_205_N = 2;
 
 static const vec2 C11_WAY_206[] = {
-    {-629.663f, -414.714f},
-    {-634.675f, -407.025f}
+    {-631.249f, -397.244f},
+    {-637.502f, -402.729f}
 };
 static const int C11_WAY_206_N = 2;
 
 static const vec2 C11_WAY_207[] = {
-    {-629.663f, -414.714f},
-    {-634.675f, -407.025f}
+    {-631.249f, -397.244f},
+    {-637.502f, -402.729f}
 };
 static const int C11_WAY_207_N = 2;
 
 static const vec2 C11_WAY_208[] = {
-    {-629.663f, -414.714f},
-    {-634.675f, -407.025f}
+    {-631.249f, -397.244f},
+    {-637.502f, -402.729f}
 };
 static const int C11_WAY_208_N = 2;
 
 static const vec2 C11_WAY_209[] = {
-    {-627.252f, -418.030f},
-    {-629.663f, -414.714f}
+    {-629.663f, -414.714f},
+    {-634.675f, -407.025f}
 };
 static const int C11_WAY_209_N = 2;
 
 static const vec2 C11_WAY_210[] = {
-    {-627.252f, -418.030f},
-    {-629.663f, -414.714f}
+    {-629.663f, -414.714f},
+    {-634.675f, -407.025f}
 };
 static const int C11_WAY_210_N = 2;
 
 static const vec2 C11_WAY_211[] = {
-    {-627.252f, -418.030f},
-    {-629.663f, -414.714f}
+    {-629.663f, -414.714f},
+    {-634.675f, -407.025f}
 };
 static const int C11_WAY_211_N = 2;
 
 static const vec2 C11_WAY_212[] = {
-    {-699.819f, -450.010f},
-    {-698.409f, -452.581f},
-    {-695.051f, -458.701f}
+    {-627.252f, -418.030f},
+    {-629.663f, -414.714f}
 };
-static const int C11_WAY_212_N = 3;
+static const int C11_WAY_212_N = 2;
 
 static const vec2 C11_WAY_213[] = {
-    {-699.819f, -450.010f},
-    {-698.409f, -452.581f},
-    {-695.051f, -458.701f}
+    {-627.252f, -418.030f},
+    {-629.663f, -414.714f}
 };
-static const int C11_WAY_213_N = 3;
+static const int C11_WAY_213_N = 2;
 
 static const vec2 C11_WAY_214[] = {
+    {-627.252f, -418.030f},
+    {-629.663f, -414.714f}
+};
+static const int C11_WAY_214_N = 2;
+
+static const vec2 C11_WAY_215[] = {
     {-699.819f, -450.010f},
     {-698.409f, -452.581f},
     {-695.051f, -458.701f}
 };
-static const int C11_WAY_214_N = 3;
-
-static const vec2 C11_WAY_215[] = {
-    {-695.051f, -458.701f},
-    {-693.628f, -461.216f}
-};
-static const int C11_WAY_215_N = 2;
+static const int C11_WAY_215_N = 3;
 
 static const vec2 C11_WAY_216[] = {
-    {-695.051f, -458.701f},
-    {-693.628f, -461.216f}
+    {-699.819f, -450.010f},
+    {-698.409f, -452.581f},
+    {-695.051f, -458.701f}
 };
-static const int C11_WAY_216_N = 2;
+static const int C11_WAY_216_N = 3;
 
 static const vec2 C11_WAY_217[] = {
-    {-695.051f, -458.701f},
-    {-693.628f, -461.216f}
+    {-699.819f, -450.010f},
+    {-698.409f, -452.581f},
+    {-695.051f, -458.701f}
 };
-static const int C11_WAY_217_N = 2;
+static const int C11_WAY_217_N = 3;
 
 static const vec2 C11_WAY_218[] = {
-    {-707.378f, -450.088f},
-    {-725.944f, -461.294f}
+    {-695.051f, -458.701f},
+    {-693.628f, -461.216f}
 };
 static const int C11_WAY_218_N = 2;
 
 static const vec2 C11_WAY_219[] = {
-    {-707.378f, -450.088f},
-    {-725.944f, -461.294f}
+    {-695.051f, -458.701f},
+    {-693.628f, -461.216f}
 };
 static const int C11_WAY_219_N = 2;
 
 static const vec2 C11_WAY_220[] = {
-    {-707.378f, -450.088f},
-    {-725.944f, -461.294f}
+    {-695.051f, -458.701f},
+    {-693.628f, -461.216f}
 };
 static const int C11_WAY_220_N = 2;
 
 static const vec2 C11_WAY_221[] = {
-    {-725.944f, -461.294f},
-    {-731.856f, -464.843f}
+    {-707.378f, -450.088f},
+    {-725.944f, -461.294f}
 };
 static const int C11_WAY_221_N = 2;
 
 static const vec2 C11_WAY_222[] = {
-    {-725.944f, -461.294f},
-    {-731.856f, -464.843f}
+    {-707.378f, -450.088f},
+    {-725.944f, -461.294f}
 };
 static const int C11_WAY_222_N = 2;
 
 static const vec2 C11_WAY_223[] = {
-    {-725.944f, -461.294f},
-    {-731.856f, -464.843f}
+    {-707.378f, -450.088f},
+    {-725.944f, -461.294f}
 };
 static const int C11_WAY_223_N = 2;
 
 static const vec2 C11_WAY_224[] = {
-    {-866.399f, -224.255f},
-    {-860.052f, -235.827f}
+    {-725.944f, -461.294f},
+    {-731.856f, -464.843f}
 };
 static const int C11_WAY_224_N = 2;
 
 static const vec2 C11_WAY_225[] = {
-    {-866.399f, -224.255f},
-    {-860.052f, -235.827f}
+    {-725.944f, -461.294f},
+    {-731.856f, -464.843f}
 };
 static const int C11_WAY_225_N = 2;
 
 static const vec2 C11_WAY_226[] = {
-    {-866.399f, -224.255f},
-    {-860.052f, -235.827f}
+    {-725.944f, -461.294f},
+    {-731.856f, -464.843f}
 };
 static const int C11_WAY_226_N = 2;
 
 static const vec2 C11_WAY_227[] = {
-    {-860.052f, -235.827f},
-    {-857.798f, -240.334f}
+    {-866.399f, -224.255f},
+    {-860.052f, -235.827f}
 };
 static const int C11_WAY_227_N = 2;
 
 static const vec2 C11_WAY_228[] = {
-    {-860.052f, -235.827f},
-    {-857.798f, -240.334f}
+    {-866.399f, -224.255f},
+    {-860.052f, -235.827f}
 };
 static const int C11_WAY_228_N = 2;
 
 static const vec2 C11_WAY_229[] = {
-    {-860.052f, -235.827f},
-    {-857.798f, -240.334f}
+    {-866.399f, -224.255f},
+    {-860.052f, -235.827f}
 };
 static const int C11_WAY_229_N = 2;
 
 static const vec2 C11_WAY_230[] = {
-    {-594.608f, -190.984f},
-    {-592.027f, -189.737f}
+    {-860.052f, -235.827f},
+    {-857.798f, -240.334f}
 };
 static const int C11_WAY_230_N = 2;
 
 static const vec2 C11_WAY_231[] = {
-    {-763.620f, -203.268f},
-    {-769.689f, -204.392f}
+    {-860.052f, -235.827f},
+    {-857.798f, -240.334f}
 };
 static const int C11_WAY_231_N = 2;
 
 static const vec2 C11_WAY_232[] = {
-    {-763.620f, -203.268f},
-    {-769.689f, -204.392f}
+    {-860.052f, -235.827f},
+    {-857.798f, -240.334f}
 };
 static const int C11_WAY_232_N = 2;
 
 static const vec2 C11_WAY_233[] = {
-    {-763.620f, -203.268f},
-    {-769.689f, -204.392f}
+    {-594.608f, -190.984f},
+    {-592.027f, -189.737f}
 };
 static const int C11_WAY_233_N = 2;
 
 static const vec2 C11_WAY_234[] = {
-    {-560.000f, 102.123f},
-    {-567.761f, 102.194f}
+    {-763.620f, -203.268f},
+    {-769.689f, -204.392f}
 };
 static const int C11_WAY_234_N = 2;
 
 static const vec2 C11_WAY_235[] = {
-    {-560.000f, 143.336f},
-    {-569.709f, 142.576f}
+    {-763.620f, -203.268f},
+    {-769.689f, -204.392f}
 };
 static const int C11_WAY_235_N = 2;
 
 static const vec2 C11_WAY_236[] = {
+    {-763.620f, -203.268f},
+    {-769.689f, -204.392f}
+};
+static const int C11_WAY_236_N = 2;
+
+static const vec2 C11_WAY_237[] = {
+    {-560.000f, 102.123f},
+    {-567.761f, 102.194f}
+};
+static const int C11_WAY_237_N = 2;
+
+static const vec2 C11_WAY_238[] = {
+    {-560.000f, 143.336f},
+    {-569.709f, 142.576f}
+};
+static const int C11_WAY_238_N = 2;
+
+static const vec2 C11_WAY_239[] = {
     {-567.236f, 64.138f},
     {-563.068f, 64.394f},
     {-560.000f, 64.406f}
 };
-static const int C11_WAY_236_N = 3;
+static const int C11_WAY_239_N = 3;
 
-static const vec2 C11_WAY_237[] = {
+static const vec2 C11_WAY_240[] = {
     {-639.252f, -123.517f},
     {-637.154f, -130.750f},
     {-636.173f, -133.565f},
@@ -1749,18 +1767,18 @@ static const vec2 C11_WAY_237[] = {
     {-560.433f, -263.235f},
     {-560.000f, -264.147f}
 };
-static const int C11_WAY_237_N = 20;
+static const int C11_WAY_240_N = 20;
 
-static const vec2 C11_WAY_238[] = {
+static const vec2 C11_WAY_241[] = {
     {-738.517f, -43.399f},
     {-735.506f, -35.432f},
     {-745.354f, 53.455f},
     {-753.793f, 129.401f},
     {-761.787f, 180.000f}
 };
-static const int C11_WAY_238_N = 5;
+static const int C11_WAY_241_N = 5;
 
-static const vec2 C11_WAY_239[] = {
+static const vec2 C11_WAY_242[] = {
     {-560.000f, -357.016f},
     {-641.452f, -255.023f},
     {-676.560f, -207.263f},
@@ -1769,166 +1787,140 @@ static const vec2 C11_WAY_239[] = {
     {-695.385f, -173.725f},
     {-729.765f, -64.530f}
 };
-static const int C11_WAY_239_N = 7;
+static const int C11_WAY_242_N = 7;
 
-static const vec2 C11_WAY_240[] = {
+static const vec2 C11_WAY_243[] = {
     {-586.102f, -3.451f},
     {-582.329f, -4.030f},
     {-567.148f, -7.012f},
     {-560.000f, -8.067f}
 };
-static const int C11_WAY_240_N = 4;
-
-static const vec2 C11_WAY_241[] = {
-    {-771.834f, -63.239f},
-    {-792.620f, -64.719f}
-};
-static const int C11_WAY_241_N = 2;
-
-static const vec2 C11_WAY_242[] = {
-    {-771.834f, -63.239f},
-    {-792.620f, -64.719f}
-};
-static const int C11_WAY_242_N = 2;
-
-static const vec2 C11_WAY_243[] = {
-    {-771.834f, -63.239f},
-    {-792.620f, -64.719f}
-};
-static const int C11_WAY_243_N = 2;
+static const int C11_WAY_243_N = 4;
 
 static const vec2 C11_WAY_244[] = {
-    {-774.054f, -51.355f},
-    {-772.774f, -51.210f},
-    {-763.035f, -50.554f}
+    {-771.834f, -63.239f},
+    {-792.620f, -64.719f}
 };
-static const int C11_WAY_244_N = 3;
+static const int C11_WAY_244_N = 2;
 
 static const vec2 C11_WAY_245[] = {
-    {-774.054f, -51.355f},
-    {-772.774f, -51.210f},
-    {-763.035f, -50.554f}
+    {-771.834f, -63.239f},
+    {-792.620f, -64.719f}
 };
-static const int C11_WAY_245_N = 3;
+static const int C11_WAY_245_N = 2;
 
 static const vec2 C11_WAY_246[] = {
+    {-771.834f, -63.239f},
+    {-792.620f, -64.719f}
+};
+static const int C11_WAY_246_N = 2;
+
+static const vec2 C11_WAY_247[] = {
     {-774.054f, -51.355f},
     {-772.774f, -51.210f},
     {-763.035f, -50.554f}
 };
-static const int C11_WAY_246_N = 3;
-
-static const vec2 C11_WAY_247[] = {
-    {-794.513f, -53.124f},
-    {-774.054f, -51.355f}
-};
-static const int C11_WAY_247_N = 2;
+static const int C11_WAY_247_N = 3;
 
 static const vec2 C11_WAY_248[] = {
-    {-794.513f, -53.124f},
-    {-774.054f, -51.355f}
+    {-774.054f, -51.355f},
+    {-772.774f, -51.210f},
+    {-763.035f, -50.554f}
 };
-static const int C11_WAY_248_N = 2;
+static const int C11_WAY_248_N = 3;
 
 static const vec2 C11_WAY_249[] = {
-    {-794.513f, -53.124f},
-    {-774.054f, -51.355f}
+    {-774.054f, -51.355f},
+    {-772.774f, -51.210f},
+    {-763.035f, -50.554f}
 };
-static const int C11_WAY_249_N = 2;
+static const int C11_WAY_249_N = 3;
 
 static const vec2 C11_WAY_250[] = {
-    {-880.000f, -70.054f},
-    {-878.550f, -70.784f}
+    {-794.513f, -53.124f},
+    {-774.054f, -51.355f}
 };
 static const int C11_WAY_250_N = 2;
 
 static const vec2 C11_WAY_251[] = {
-    {-880.000f, -70.054f},
-    {-878.550f, -70.784f}
+    {-794.513f, -53.124f},
+    {-774.054f, -51.355f}
 };
 static const int C11_WAY_251_N = 2;
 
 static const vec2 C11_WAY_252[] = {
-    {-880.000f, -70.054f},
-    {-878.550f, -70.784f}
+    {-794.513f, -53.124f},
+    {-774.054f, -51.355f}
 };
 static const int C11_WAY_252_N = 2;
 
 static const vec2 C11_WAY_253[] = {
-    {-857.335f, -139.107f},
-    {-872.727f, -141.633f}
+    {-880.000f, -70.054f},
+    {-878.550f, -70.784f}
 };
 static const int C11_WAY_253_N = 2;
 
 static const vec2 C11_WAY_254[] = {
-    {-857.335f, -139.107f},
-    {-872.727f, -141.633f}
+    {-880.000f, -70.054f},
+    {-878.550f, -70.784f}
 };
 static const int C11_WAY_254_N = 2;
 
 static const vec2 C11_WAY_255[] = {
-    {-857.335f, -139.107f},
-    {-872.727f, -141.633f}
+    {-880.000f, -70.054f},
+    {-878.550f, -70.784f}
 };
 static const int C11_WAY_255_N = 2;
 
 static const vec2 C11_WAY_256[] = {
-    {-871.776f, -800.000f},
-    {-880.000f, -785.492f}
+    {-857.335f, -139.107f},
+    {-872.727f, -141.633f}
 };
 static const int C11_WAY_256_N = 2;
 
 static const vec2 C11_WAY_257[] = {
-    {-871.776f, -800.000f},
-    {-880.000f, -785.492f}
+    {-857.335f, -139.107f},
+    {-872.727f, -141.633f}
 };
 static const int C11_WAY_257_N = 2;
 
 static const vec2 C11_WAY_258[] = {
-    {-871.776f, -800.000f},
-    {-880.000f, -785.492f}
+    {-857.335f, -139.107f},
+    {-872.727f, -141.633f}
 };
 static const int C11_WAY_258_N = 2;
 
 static const vec2 C11_WAY_259[] = {
-    {-613.147f, 93.659f},
-    {-652.376f, 106.823f}
+    {-871.776f, -800.000f},
+    {-880.000f, -785.492f}
 };
 static const int C11_WAY_259_N = 2;
 
 static const vec2 C11_WAY_260[] = {
-    {-880.000f, 137.909f},
-    {-837.945f, 142.598f}
+    {-871.776f, -800.000f},
+    {-880.000f, -785.492f}
 };
 static const int C11_WAY_260_N = 2;
 
 static const vec2 C11_WAY_261[] = {
-    {-758.955f, -66.967f},
-    {-754.896f, -83.759f},
-    {-740.887f, -141.711f},
-    {-730.208f, -181.592f},
-    {-727.238f, -195.368f},
-    {-724.950f, -200.130f},
-    {-720.210f, -207.230f},
-    {-678.651f, -268.164f},
-    {-601.072f, -386.606f}
+    {-871.776f, -800.000f},
+    {-880.000f, -785.492f}
 };
-static const int C11_WAY_261_N = 9;
+static const int C11_WAY_261_N = 2;
 
 static const vec2 C11_WAY_262[] = {
-    {-758.955f, -66.967f},
-    {-754.896f, -83.759f},
-    {-740.887f, -141.711f},
-    {-730.208f, -181.592f},
-    {-727.238f, -195.368f},
-    {-724.950f, -200.130f},
-    {-720.210f, -207.230f},
-    {-678.651f, -268.164f},
-    {-601.072f, -386.606f}
+    {-613.147f, 93.659f},
+    {-652.376f, 106.823f}
 };
-static const int C11_WAY_262_N = 9;
+static const int C11_WAY_262_N = 2;
 
 static const vec2 C11_WAY_263[] = {
+    {-880.000f, 137.909f},
+    {-837.945f, 142.598f}
+};
+static const int C11_WAY_263_N = 2;
+
+static const vec2 C11_WAY_264[] = {
     {-758.955f, -66.967f},
     {-754.896f, -83.759f},
     {-740.887f, -141.711f},
@@ -1939,125 +1931,131 @@ static const vec2 C11_WAY_263[] = {
     {-678.651f, -268.164f},
     {-601.072f, -386.606f}
 };
-static const int C11_WAY_263_N = 9;
-
-static const vec2 C11_WAY_264[] = {
-    {-763.035f, -50.554f},
-    {-740.253f, -48.796f}
-};
-static const int C11_WAY_264_N = 2;
+static const int C11_WAY_264_N = 9;
 
 static const vec2 C11_WAY_265[] = {
-    {-763.035f, -50.554f},
-    {-740.253f, -48.796f}
+    {-758.955f, -66.967f},
+    {-754.896f, -83.759f},
+    {-740.887f, -141.711f},
+    {-730.208f, -181.592f},
+    {-727.238f, -195.368f},
+    {-724.950f, -200.130f},
+    {-720.210f, -207.230f},
+    {-678.651f, -268.164f},
+    {-601.072f, -386.606f}
 };
-static const int C11_WAY_265_N = 2;
+static const int C11_WAY_265_N = 9;
 
 static const vec2 C11_WAY_266[] = {
-    {-763.035f, -50.554f},
-    {-740.253f, -48.796f}
+    {-758.955f, -66.967f},
+    {-754.896f, -83.759f},
+    {-740.887f, -141.711f},
+    {-730.208f, -181.592f},
+    {-727.238f, -195.368f},
+    {-724.950f, -200.130f},
+    {-720.210f, -207.230f},
+    {-678.651f, -268.164f},
+    {-601.072f, -386.606f}
 };
-static const int C11_WAY_266_N = 2;
+static const int C11_WAY_266_N = 9;
 
 static const vec2 C11_WAY_267[] = {
     {-763.035f, -50.554f},
-    {-761.966f, -54.771f},
-    {-761.598f, -56.240f},
-    {-761.230f, -57.709f},
-    {-760.113f, -62.293f},
-    {-758.955f, -66.967f}
+    {-740.253f, -48.796f}
 };
-static const int C11_WAY_267_N = 6;
+static const int C11_WAY_267_N = 2;
 
 static const vec2 C11_WAY_268[] = {
     {-763.035f, -50.554f},
-    {-761.966f, -54.771f},
-    {-761.598f, -56.240f},
-    {-761.230f, -57.709f},
-    {-760.113f, -62.293f},
-    {-758.955f, -66.967f}
+    {-740.253f, -48.796f}
 };
-static const int C11_WAY_268_N = 6;
+static const int C11_WAY_268_N = 2;
 
 static const vec2 C11_WAY_269[] = {
+    {-763.035f, -50.554f},
+    {-740.253f, -48.796f}
+};
+static const int C11_WAY_269_N = 2;
+
+static const vec2 C11_WAY_270[] = {
     {-763.035f, -50.554f},
     {-761.966f, -54.771f},
     {-761.598f, -56.240f},
     {-761.230f, -57.709f},
     {-760.113f, -62.293f},
     {-758.955f, -66.967f}
-};
-static const int C11_WAY_269_N = 6;
-
-static const vec2 C11_WAY_270[] = {
-    {-878.550f, -70.784f},
-    {-878.468f, -72.408f},
-    {-877.875f, -83.024f},
-    {-876.581f, -99.638f},
-    {-873.639f, -137.349f},
-    {-872.727f, -141.633f}
 };
 static const int C11_WAY_270_N = 6;
 
 static const vec2 C11_WAY_271[] = {
-    {-878.550f, -70.784f},
-    {-878.468f, -72.408f},
-    {-877.875f, -83.024f},
-    {-876.581f, -99.638f},
-    {-873.639f, -137.349f},
-    {-872.727f, -141.633f}
+    {-763.035f, -50.554f},
+    {-761.966f, -54.771f},
+    {-761.598f, -56.240f},
+    {-761.230f, -57.709f},
+    {-760.113f, -62.293f},
+    {-758.955f, -66.967f}
 };
 static const int C11_WAY_271_N = 6;
 
 static const vec2 C11_WAY_272[] = {
-    {-878.550f, -70.784f},
-    {-878.468f, -72.408f},
-    {-877.875f, -83.024f},
-    {-876.581f, -99.638f},
-    {-873.639f, -137.349f},
-    {-872.727f, -141.633f}
+    {-763.035f, -50.554f},
+    {-761.966f, -54.771f},
+    {-761.598f, -56.240f},
+    {-761.230f, -57.709f},
+    {-760.113f, -62.293f},
+    {-758.955f, -66.967f}
 };
 static const int C11_WAY_272_N = 6;
 
 static const vec2 C11_WAY_273[] = {
     {-878.550f, -70.784f},
-    {-880.000f, -72.311f}
+    {-878.468f, -72.408f},
+    {-877.875f, -83.024f},
+    {-876.581f, -99.638f},
+    {-873.639f, -137.349f},
+    {-872.727f, -141.633f}
 };
-static const int C11_WAY_273_N = 2;
+static const int C11_WAY_273_N = 6;
 
 static const vec2 C11_WAY_274[] = {
     {-878.550f, -70.784f},
-    {-880.000f, -72.311f}
+    {-878.468f, -72.408f},
+    {-877.875f, -83.024f},
+    {-876.581f, -99.638f},
+    {-873.639f, -137.349f},
+    {-872.727f, -141.633f}
 };
-static const int C11_WAY_274_N = 2;
+static const int C11_WAY_274_N = 6;
 
 static const vec2 C11_WAY_275[] = {
     {-878.550f, -70.784f},
-    {-880.000f, -72.311f}
+    {-878.468f, -72.408f},
+    {-877.875f, -83.024f},
+    {-876.581f, -99.638f},
+    {-873.639f, -137.349f},
+    {-872.727f, -141.633f}
 };
-static const int C11_WAY_275_N = 2;
+static const int C11_WAY_275_N = 6;
 
 static const vec2 C11_WAY_276[] = {
     {-878.550f, -70.784f},
-    {-867.809f, -69.104f},
-    {-864.036f, -68.525f},
-    {-817.349f, -61.147f},
-    {-814.380f, -60.647f},
-    {-804.661f, -59.578f}
+    {-880.000f, -72.311f}
 };
-static const int C11_WAY_276_N = 6;
+static const int C11_WAY_276_N = 2;
 
 static const vec2 C11_WAY_277[] = {
     {-878.550f, -70.784f},
-    {-867.809f, -69.104f},
-    {-864.036f, -68.525f},
-    {-817.349f, -61.147f},
-    {-814.380f, -60.647f},
-    {-804.661f, -59.578f}
+    {-880.000f, -72.311f}
 };
-static const int C11_WAY_277_N = 6;
+static const int C11_WAY_277_N = 2;
 
 static const vec2 C11_WAY_278[] = {
+    {-878.550f, -70.784f},
+    {-880.000f, -72.311f}
+};
+static const int C11_WAY_278_N = 2;
+
+static const vec2 C11_WAY_279[] = {
     {-878.550f, -70.784f},
     {-867.809f, -69.104f},
     {-864.036f, -68.525f},
@@ -2065,23 +2063,43 @@ static const vec2 C11_WAY_278[] = {
     {-814.380f, -60.647f},
     {-804.661f, -59.578f}
 };
-static const int C11_WAY_278_N = 6;
+static const int C11_WAY_279_N = 6;
 
-static const vec2 C11_WAY_279[] = {
+static const vec2 C11_WAY_280[] = {
+    {-878.550f, -70.784f},
+    {-867.809f, -69.104f},
+    {-864.036f, -68.525f},
+    {-817.349f, -61.147f},
+    {-814.380f, -60.647f},
+    {-804.661f, -59.578f}
+};
+static const int C11_WAY_280_N = 6;
+
+static const vec2 C11_WAY_281[] = {
+    {-878.550f, -70.784f},
+    {-867.809f, -69.104f},
+    {-864.036f, -68.525f},
+    {-817.349f, -61.147f},
+    {-814.380f, -60.647f},
+    {-804.661f, -59.578f}
+};
+static const int C11_WAY_281_N = 6;
+
+static const vec2 C11_WAY_282[] = {
     {-650.476f, 18.782f},
     {-616.484f, 8.700f},
     {-606.724f, 7.042f},
     {-566.903f, 5.840f}
 };
-static const int C11_WAY_279_N = 4;
+static const int C11_WAY_282_N = 4;
 
-static const vec2 C11_WAY_280[] = {
+static const vec2 C11_WAY_283[] = {
     {-566.903f, 5.840f},
     {-560.000f, 6.019f}
 };
-static const int C11_WAY_280_N = 2;
+static const int C11_WAY_283_N = 2;
 
-static const vec2 C11_WAY_281[] = {
+static const vec2 C11_WAY_284[] = {
     {-641.356f, -97.701f},
     {-643.440f, -98.247f},
     {-644.523f, -98.525f},
@@ -2091,30 +2109,30 @@ static const vec2 C11_WAY_281[] = {
     {-658.151f, -102.052f},
     {-663.668f, -103.443f}
 };
-static const int C11_WAY_281_N = 8;
-
-static const vec2 C11_WAY_282[] = {
-    {-729.547f, -35.276f},
-    {-736.814f, 36.697f},
-    {-738.258f, 51.508f}
-};
-static const int C11_WAY_282_N = 3;
-
-static const vec2 C11_WAY_283[] = {
-    {-729.547f, -35.276f},
-    {-736.814f, 36.697f},
-    {-738.258f, 51.508f}
-};
-static const int C11_WAY_283_N = 3;
-
-static const vec2 C11_WAY_284[] = {
-    {-729.547f, -35.276f},
-    {-736.814f, 36.697f},
-    {-738.258f, 51.508f}
-};
-static const int C11_WAY_284_N = 3;
+static const int C11_WAY_284_N = 8;
 
 static const vec2 C11_WAY_285[] = {
+    {-729.547f, -35.276f},
+    {-736.814f, 36.697f},
+    {-738.258f, 51.508f}
+};
+static const int C11_WAY_285_N = 3;
+
+static const vec2 C11_WAY_286[] = {
+    {-729.547f, -35.276f},
+    {-736.814f, 36.697f},
+    {-738.258f, 51.508f}
+};
+static const int C11_WAY_286_N = 3;
+
+static const vec2 C11_WAY_287[] = {
+    {-729.547f, -35.276f},
+    {-736.814f, 36.697f},
+    {-738.258f, 51.508f}
+};
+static const int C11_WAY_287_N = 3;
+
+static const vec2 C11_WAY_288[] = {
     {-651.531f, -2.783f},
     {-652.655f, -29.156f},
     {-652.900f, -34.664f},
@@ -2124,25 +2142,25 @@ static const vec2 C11_WAY_285[] = {
     {-642.718f, -92.605f},
     {-641.356f, -97.701f}
 };
-static const int C11_WAY_285_N = 8;
+static const int C11_WAY_288_N = 8;
 
-static const vec2 C11_WAY_286[] = {
+static const vec2 C11_WAY_289[] = {
     {-683.534f, -35.821f},
     {-680.497f, -30.446f},
     {-678.154f, 4.872f},
     {-679.605f, 14.219f}
 };
-static const int C11_WAY_286_N = 4;
+static const int C11_WAY_289_N = 4;
 
-static const vec2 C11_WAY_287[] = {
+static const vec2 C11_WAY_290[] = {
     {-679.605f, 14.219f},
     {-683.017f, 15.877f},
     {-726.469f, 37.810f},
     {-736.814f, 36.697f}
 };
-static const int C11_WAY_287_N = 4;
+static const int C11_WAY_290_N = 4;
 
-static const vec2 C11_WAY_288[] = {
+static const vec2 C11_WAY_291[] = {
     {-650.476f, 18.782f},
     {-650.735f, 13.218f},
     {-650.946f, 9.201f},
@@ -2150,16 +2168,16 @@ static const vec2 C11_WAY_288[] = {
     {-651.245f, 2.858f},
     {-651.531f, -2.783f}
 };
-static const int C11_WAY_288_N = 6;
+static const int C11_WAY_291_N = 6;
 
-static const vec2 C11_WAY_289[] = {
+static const vec2 C11_WAY_292[] = {
     {-679.605f, 14.219f},
     {-677.432f, 20.139f},
     {-674.579f, 26.382f}
 };
-static const int C11_WAY_289_N = 3;
+static const int C11_WAY_292_N = 3;
 
-static const vec2 C11_WAY_290[] = {
+static const vec2 C11_WAY_293[] = {
     {-715.524f, -62.683f},
     {-716.355f, -58.399f},
     {-717.492f, -52.557f},
@@ -2168,24 +2186,24 @@ static const vec2 C11_WAY_290[] = {
     {-719.038f, -44.623f},
     {-719.638f, -41.541f}
 };
-static const int C11_WAY_290_N = 7;
+static const int C11_WAY_293_N = 7;
 
-static const vec2 C11_WAY_291[] = {
+static const vec2 C11_WAY_294[] = {
     {-716.375f, -41.307f},
     {-719.638f, -41.541f},
     {-728.376f, -42.464f},
     {-733.211f, -43.043f},
     {-738.517f, -43.399f}
 };
-static const int C11_WAY_291_N = 5;
+static const int C11_WAY_294_N = 5;
 
-static const vec2 C11_WAY_292[] = {
+static const vec2 C11_WAY_295[] = {
     {-771.010f, -67.434f},
     {-792.164f, -69.137f}
 };
-static const int C11_WAY_292_N = 2;
+static const int C11_WAY_295_N = 2;
 
-static const vec2 C11_WAY_293[] = {
+static const vec2 C11_WAY_296[] = {
     {-792.164f, -69.137f},
     {-803.476f, -70.172f},
     {-807.447f, -70.294f},
@@ -2195,62 +2213,62 @@ static const vec2 C11_WAY_293[] = {
     {-877.875f, -83.024f},
     {-880.000f, -83.370f}
 };
-static const int C11_WAY_293_N = 8;
-
-static const vec2 C11_WAY_294[] = {
-    {-727.769f, -199.374f},
-    {-763.620f, -203.268f}
-};
-static const int C11_WAY_294_N = 2;
-
-static const vec2 C11_WAY_295[] = {
-    {-727.769f, -199.374f},
-    {-763.620f, -203.268f}
-};
-static const int C11_WAY_295_N = 2;
-
-static const vec2 C11_WAY_296[] = {
-    {-727.769f, -199.374f},
-    {-763.620f, -203.268f}
-};
-static const int C11_WAY_296_N = 2;
+static const int C11_WAY_296_N = 8;
 
 static const vec2 C11_WAY_297[] = {
-    {-857.798f, -240.334f},
-    {-862.749f, -241.057f},
-    {-880.000f, -250.829f}
+    {-727.769f, -199.374f},
+    {-763.620f, -203.268f}
 };
-static const int C11_WAY_297_N = 3;
+static const int C11_WAY_297_N = 2;
 
 static const vec2 C11_WAY_298[] = {
-    {-857.798f, -240.334f},
-    {-862.749f, -241.057f},
-    {-880.000f, -250.829f}
+    {-727.769f, -199.374f},
+    {-763.620f, -203.268f}
 };
-static const int C11_WAY_298_N = 3;
+static const int C11_WAY_298_N = 2;
 
 static const vec2 C11_WAY_299[] = {
+    {-727.769f, -199.374f},
+    {-763.620f, -203.268f}
+};
+static const int C11_WAY_299_N = 2;
+
+static const vec2 C11_WAY_300[] = {
     {-857.798f, -240.334f},
     {-862.749f, -241.057f},
     {-880.000f, -250.829f}
-};
-static const int C11_WAY_299_N = 3;
-
-static const vec2 C11_WAY_300[] = {
-    {-592.027f, -189.737f},
-    {-567.536f, -196.102f},
-    {-560.000f, -197.326f}
 };
 static const int C11_WAY_300_N = 3;
 
 static const vec2 C11_WAY_301[] = {
-    {-599.410f, -234.815f},
-    {-603.619f, -237.074f},
-    {-634.212f, -254.455f}
+    {-857.798f, -240.334f},
+    {-862.749f, -241.057f},
+    {-880.000f, -250.829f}
 };
 static const int C11_WAY_301_N = 3;
 
 static const vec2 C11_WAY_302[] = {
+    {-857.798f, -240.334f},
+    {-862.749f, -241.057f},
+    {-880.000f, -250.829f}
+};
+static const int C11_WAY_302_N = 3;
+
+static const vec2 C11_WAY_303[] = {
+    {-592.027f, -189.737f},
+    {-567.536f, -196.102f},
+    {-560.000f, -197.326f}
+};
+static const int C11_WAY_303_N = 3;
+
+static const vec2 C11_WAY_304[] = {
+    {-599.410f, -234.815f},
+    {-603.619f, -237.074f},
+    {-634.212f, -254.455f}
+};
+static const int C11_WAY_304_N = 3;
+
+static const vec2 C11_WAY_305[] = {
     {-676.152f, -58.154f},
     {-676.846f, -56.819f},
     {-677.459f, -55.439f},
@@ -2271,136 +2289,116 @@ static const vec2 C11_WAY_302[] = {
     {-678.338f, -37.724f},
     {-677.861f, -36.288f}
 };
-static const int C11_WAY_302_N = 19;
+static const int C11_WAY_305_N = 19;
 
-static const vec2 C11_WAY_303[] = {
+static const vec2 C11_WAY_306[] = {
     {-685.646f, -182.048f},
     {-647.179f, -158.703f},
     {-644.680f, -157.501f},
     {-641.309f, -155.587f}
 };
-static const int C11_WAY_303_N = 4;
-
-static const vec2 C11_WAY_304[] = {
-    {-657.593f, -49.074f},
-    {-658.001f, -50.365f},
-    {-658.519f, -51.600f},
-    {-659.139f, -52.802f},
-    {-659.854f, -53.937f},
-    {-660.658f, -55.016f},
-    {-661.346f, -55.806f},
-    {-661.557f, -56.018f},
-    {-662.531f, -56.952f},
-    {-663.103f, -57.431f},
-    {-663.688f, -57.876f},
-    {-664.301f, -58.299f},
-    {-665.405f, -58.955f},
-    {-665.888f, -59.200f},
-    {-666.556f, -59.534f},
-    {-667.754f, -60.012f},
-    {-668.980f, -60.391f},
-    {-670.233f, -60.680f},
-    {-671.507f, -60.869f},
-    {-672.787f, -60.947f}
-};
-static const int C11_WAY_304_N = 20;
-
-static const vec2 C11_WAY_305[] = {
-    {-657.593f, -49.074f},
-    {-658.001f, -50.365f},
-    {-658.519f, -51.600f},
-    {-659.139f, -52.802f},
-    {-659.854f, -53.937f},
-    {-660.658f, -55.016f},
-    {-661.346f, -55.806f},
-    {-661.557f, -56.018f},
-    {-662.531f, -56.952f},
-    {-663.103f, -57.431f},
-    {-663.688f, -57.876f},
-    {-664.301f, -58.299f},
-    {-665.405f, -58.955f},
-    {-665.888f, -59.200f},
-    {-666.556f, -59.534f},
-    {-667.754f, -60.012f},
-    {-668.980f, -60.391f},
-    {-670.233f, -60.680f},
-    {-671.507f, -60.869f},
-    {-672.787f, -60.947f}
-};
-static const int C11_WAY_305_N = 20;
-
-static const vec2 C11_WAY_306[] = {
-    {-657.593f, -49.074f},
-    {-658.001f, -50.365f},
-    {-658.519f, -51.600f},
-    {-659.139f, -52.802f},
-    {-659.854f, -53.937f},
-    {-660.658f, -55.016f},
-    {-661.346f, -55.806f},
-    {-661.557f, -56.018f},
-    {-662.531f, -56.952f},
-    {-663.103f, -57.431f},
-    {-663.688f, -57.876f},
-    {-664.301f, -58.299f},
-    {-665.405f, -58.955f},
-    {-665.888f, -59.200f},
-    {-666.556f, -59.534f},
-    {-667.754f, -60.012f},
-    {-668.980f, -60.391f},
-    {-670.233f, -60.680f},
-    {-671.507f, -60.869f},
-    {-672.787f, -60.947f}
-};
-static const int C11_WAY_306_N = 20;
+static const int C11_WAY_306_N = 4;
 
 static const vec2 C11_WAY_307[] = {
-    {-880.000f, -50.713f},
-    {-879.578f, -55.406f},
-    {-879.415f, -57.965f},
-    {-878.652f, -69.604f},
-    {-878.550f, -70.784f}
+    {-657.593f, -49.074f},
+    {-658.001f, -50.365f},
+    {-658.519f, -51.600f},
+    {-659.139f, -52.802f},
+    {-659.854f, -53.937f},
+    {-660.658f, -55.016f},
+    {-661.346f, -55.806f},
+    {-661.557f, -56.018f},
+    {-662.531f, -56.952f},
+    {-663.103f, -57.431f},
+    {-663.688f, -57.876f},
+    {-664.301f, -58.299f},
+    {-665.405f, -58.955f},
+    {-665.888f, -59.200f},
+    {-666.556f, -59.534f},
+    {-667.754f, -60.012f},
+    {-668.980f, -60.391f},
+    {-670.233f, -60.680f},
+    {-671.507f, -60.869f},
+    {-672.787f, -60.947f}
 };
-static const int C11_WAY_307_N = 5;
+static const int C11_WAY_307_N = 20;
 
 static const vec2 C11_WAY_308[] = {
-    {-880.000f, -50.713f},
-    {-879.578f, -55.406f},
-    {-879.415f, -57.965f},
-    {-878.652f, -69.604f},
-    {-878.550f, -70.784f}
+    {-657.593f, -49.074f},
+    {-658.001f, -50.365f},
+    {-658.519f, -51.600f},
+    {-659.139f, -52.802f},
+    {-659.854f, -53.937f},
+    {-660.658f, -55.016f},
+    {-661.346f, -55.806f},
+    {-661.557f, -56.018f},
+    {-662.531f, -56.952f},
+    {-663.103f, -57.431f},
+    {-663.688f, -57.876f},
+    {-664.301f, -58.299f},
+    {-665.405f, -58.955f},
+    {-665.888f, -59.200f},
+    {-666.556f, -59.534f},
+    {-667.754f, -60.012f},
+    {-668.980f, -60.391f},
+    {-670.233f, -60.680f},
+    {-671.507f, -60.869f},
+    {-672.787f, -60.947f}
 };
-static const int C11_WAY_308_N = 5;
+static const int C11_WAY_308_N = 20;
 
 static const vec2 C11_WAY_309[] = {
+    {-657.593f, -49.074f},
+    {-658.001f, -50.365f},
+    {-658.519f, -51.600f},
+    {-659.139f, -52.802f},
+    {-659.854f, -53.937f},
+    {-660.658f, -55.016f},
+    {-661.346f, -55.806f},
+    {-661.557f, -56.018f},
+    {-662.531f, -56.952f},
+    {-663.103f, -57.431f},
+    {-663.688f, -57.876f},
+    {-664.301f, -58.299f},
+    {-665.405f, -58.955f},
+    {-665.888f, -59.200f},
+    {-666.556f, -59.534f},
+    {-667.754f, -60.012f},
+    {-668.980f, -60.391f},
+    {-670.233f, -60.680f},
+    {-671.507f, -60.869f},
+    {-672.787f, -60.947f}
+};
+static const int C11_WAY_309_N = 20;
+
+static const vec2 C11_WAY_310[] = {
     {-880.000f, -50.713f},
     {-879.578f, -55.406f},
     {-879.415f, -57.965f},
     {-878.652f, -69.604f},
     {-878.550f, -70.784f}
 };
-static const int C11_WAY_309_N = 5;
-
-static const vec2 C11_WAY_310[] = {
-    {-738.258f, 51.508f},
-    {-741.350f, 78.848f},
-    {-743.522f, 98.021f},
-    {-748.099f, 131.326f},
-    {-753.159f, 170.406f},
-    {-754.466f, 180.000f}
-};
-static const int C11_WAY_310_N = 6;
+static const int C11_WAY_310_N = 5;
 
 static const vec2 C11_WAY_311[] = {
-    {-738.258f, 51.508f},
-    {-741.350f, 78.848f},
-    {-743.522f, 98.021f},
-    {-748.099f, 131.326f},
-    {-753.159f, 170.406f},
-    {-754.466f, 180.000f}
+    {-880.000f, -50.713f},
+    {-879.578f, -55.406f},
+    {-879.415f, -57.965f},
+    {-878.652f, -69.604f},
+    {-878.550f, -70.784f}
 };
-static const int C11_WAY_311_N = 6;
+static const int C11_WAY_311_N = 5;
 
 static const vec2 C11_WAY_312[] = {
+    {-880.000f, -50.713f},
+    {-879.578f, -55.406f},
+    {-879.415f, -57.965f},
+    {-878.652f, -69.604f},
+    {-878.550f, -70.784f}
+};
+static const int C11_WAY_312_N = 5;
+
+static const vec2 C11_WAY_313[] = {
     {-738.258f, 51.508f},
     {-741.350f, 78.848f},
     {-743.522f, 98.021f},
@@ -2408,9 +2406,29 @@ static const vec2 C11_WAY_312[] = {
     {-753.159f, 170.406f},
     {-754.466f, 180.000f}
 };
-static const int C11_WAY_312_N = 6;
+static const int C11_WAY_313_N = 6;
 
-static const vec2 C11_WAY_313[] = {
+static const vec2 C11_WAY_314[] = {
+    {-738.258f, 51.508f},
+    {-741.350f, 78.848f},
+    {-743.522f, 98.021f},
+    {-748.099f, 131.326f},
+    {-753.159f, 170.406f},
+    {-754.466f, 180.000f}
+};
+static const int C11_WAY_314_N = 6;
+
+static const vec2 C11_WAY_315[] = {
+    {-738.258f, 51.508f},
+    {-741.350f, 78.848f},
+    {-743.522f, 98.021f},
+    {-748.099f, 131.326f},
+    {-753.159f, 170.406f},
+    {-754.466f, 180.000f}
+};
+static const int C11_WAY_315_N = 6;
+
+static const vec2 C11_WAY_316[] = {
     {-560.000f, -299.649f},
     {-574.040f, -283.832f},
     {-584.842f, -269.755f},
@@ -2421,9 +2439,9 @@ static const vec2 C11_WAY_313[] = {
     {-644.680f, -157.501f},
     {-656.455f, -128.458f}
 };
-static const int C11_WAY_313_N = 9;
+static const int C11_WAY_316_N = 9;
 
-static const vec2 C11_WAY_314[] = {
+static const vec2 C11_WAY_317[] = {
     {-635.778f, -122.727f},
     {-634.484f, -128.458f},
     {-632.932f, -133.087f},
@@ -2437,9 +2455,9 @@ static const vec2 C11_WAY_314[] = {
     {-565.493f, -244.485f},
     {-560.000f, -252.457f}
 };
-static const int C11_WAY_314_N = 12;
+static const int C11_WAY_317_N = 12;
 
-static const vec2 C11_WAY_315[] = {
+static const vec2 C11_WAY_318[] = {
     {-674.579f, 26.382f},
     {-669.096f, 26.148f},
     {-665.711f, 25.992f},
@@ -2452,189 +2470,139 @@ static const vec2 C11_WAY_315[] = {
     {-650.653f, 25.325f},
     {-650.476f, 18.782f}
 };
-static const int C11_WAY_315_N = 11;
+static const int C11_WAY_318_N = 11;
 
-static const vec2 C11_WAY_316[] = {
+static const vec2 C11_WAY_319[] = {
     {-730.208f, -181.592f},
     {-734.022f, -183.038f}
 };
-static const int C11_WAY_316_N = 2;
+static const int C11_WAY_319_N = 2;
 
-static const vec2 C11_WAY_317[] = {
+static const vec2 C11_WAY_320[] = {
     {-734.022f, -183.038f},
     {-734.730f, -183.728f},
     {-738.265f, -186.477f}
 };
-static const int C11_WAY_317_N = 3;
-
-static const vec2 C11_WAY_318[] = {
-    {-769.689f, -204.392f},
-    {-772.971f, -193.543f},
-    {-784.652f, -154.919f},
-    {-790.522f, -126.855f}
-};
-static const int C11_WAY_318_N = 4;
-
-static const vec2 C11_WAY_319[] = {
-    {-769.689f, -204.392f},
-    {-772.971f, -193.543f},
-    {-784.652f, -154.919f},
-    {-790.522f, -126.855f}
-};
-static const int C11_WAY_319_N = 4;
-
-static const vec2 C11_WAY_320[] = {
-    {-769.689f, -204.392f},
-    {-772.971f, -193.543f},
-    {-784.652f, -154.919f},
-    {-790.522f, -126.855f}
-};
-static const int C11_WAY_320_N = 4;
+static const int C11_WAY_320_N = 3;
 
 static const vec2 C11_WAY_321[] = {
-    {-724.221f, -59.500f},
-    {-730.855f, -60.402f},
-    {-749.931f, -61.704f},
-    {-760.113f, -62.293f},
-    {-771.834f, -63.239f}
+    {-769.689f, -204.392f},
+    {-772.971f, -193.543f},
+    {-784.652f, -154.919f},
+    {-790.522f, -126.855f}
 };
-static const int C11_WAY_321_N = 5;
+static const int C11_WAY_321_N = 4;
 
 static const vec2 C11_WAY_322[] = {
-    {-724.221f, -59.500f},
-    {-730.855f, -60.402f},
-    {-749.931f, -61.704f},
-    {-760.113f, -62.293f},
-    {-771.834f, -63.239f}
+    {-769.689f, -204.392f},
+    {-772.971f, -193.543f},
+    {-784.652f, -154.919f},
+    {-790.522f, -126.855f}
 };
-static const int C11_WAY_322_N = 5;
+static const int C11_WAY_322_N = 4;
 
 static const vec2 C11_WAY_323[] = {
+    {-769.689f, -204.392f},
+    {-772.971f, -193.543f},
+    {-784.652f, -154.919f},
+    {-790.522f, -126.855f}
+};
+static const int C11_WAY_323_N = 4;
+
+static const vec2 C11_WAY_324[] = {
     {-724.221f, -59.500f},
     {-730.855f, -60.402f},
     {-749.931f, -61.704f},
     {-760.113f, -62.293f},
     {-771.834f, -63.239f}
 };
-static const int C11_WAY_323_N = 5;
-
-static const vec2 C11_WAY_324[] = {
-    {-786.477f, 61.456f},
-    {-765.344f, -41.251f},
-    {-764.697f, -43.877f},
-    {-763.035f, -50.554f}
-};
-static const int C11_WAY_324_N = 4;
+static const int C11_WAY_324_N = 5;
 
 static const vec2 C11_WAY_325[] = {
-    {-786.477f, 61.456f},
-    {-765.344f, -41.251f},
-    {-764.697f, -43.877f},
-    {-763.035f, -50.554f}
+    {-724.221f, -59.500f},
+    {-730.855f, -60.402f},
+    {-749.931f, -61.704f},
+    {-760.113f, -62.293f},
+    {-771.834f, -63.239f}
 };
-static const int C11_WAY_325_N = 4;
+static const int C11_WAY_325_N = 5;
 
 static const vec2 C11_WAY_326[] = {
+    {-724.221f, -59.500f},
+    {-730.855f, -60.402f},
+    {-749.931f, -61.704f},
+    {-760.113f, -62.293f},
+    {-771.834f, -63.239f}
+};
+static const int C11_WAY_326_N = 5;
+
+static const vec2 C11_WAY_327[] = {
     {-786.477f, 61.456f},
     {-765.344f, -41.251f},
     {-764.697f, -43.877f},
     {-763.035f, -50.554f}
 };
-static const int C11_WAY_326_N = 4;
-
-static const vec2 C11_WAY_327[] = {
-    {-745.354f, 53.455f},
-    {-786.477f, 61.456f}
-};
-static const int C11_WAY_327_N = 2;
+static const int C11_WAY_327_N = 4;
 
 static const vec2 C11_WAY_328[] = {
-    {-745.354f, 53.455f},
-    {-786.477f, 61.456f}
+    {-786.477f, 61.456f},
+    {-765.344f, -41.251f},
+    {-764.697f, -43.877f},
+    {-763.035f, -50.554f}
 };
-static const int C11_WAY_328_N = 2;
+static const int C11_WAY_328_N = 4;
 
 static const vec2 C11_WAY_329[] = {
-    {-745.354f, 53.455f},
-    {-786.477f, 61.456f}
+    {-786.477f, 61.456f},
+    {-765.344f, -41.251f},
+    {-764.697f, -43.877f},
+    {-763.035f, -50.554f}
 };
-static const int C11_WAY_329_N = 2;
+static const int C11_WAY_329_N = 4;
 
 static const vec2 C11_WAY_330[] = {
-    {-829.983f, -521.049f},
-    {-700.922f, -750.243f}
+    {-745.354f, 53.455f},
+    {-786.477f, 61.456f}
 };
 static const int C11_WAY_330_N = 2;
 
 static const vec2 C11_WAY_331[] = {
-    {-829.983f, -521.049f},
-    {-700.922f, -750.243f}
+    {-745.354f, 53.455f},
+    {-786.477f, 61.456f}
 };
 static const int C11_WAY_331_N = 2;
 
 static const vec2 C11_WAY_332[] = {
-    {-829.983f, -521.049f},
-    {-700.922f, -750.243f}
+    {-745.354f, 53.455f},
+    {-786.477f, 61.456f}
 };
 static const int C11_WAY_332_N = 2;
 
 static const vec2 C11_WAY_333[] = {
-    {-620.060f, -512.202f},
-    {-653.711f, -535.270f}
+    {-829.983f, -521.049f},
+    {-700.922f, -750.243f}
 };
 static const int C11_WAY_333_N = 2;
 
 static const vec2 C11_WAY_334[] = {
-    {-651.205f, -126.855f},
-    {-658.151f, -102.052f},
-    {-667.352f, -70.895f},
-    {-667.720f, -69.504f},
-    {-668.183f, -68.147f},
-    {-668.742f, -66.822f},
-    {-669.382f, -65.543f},
-    {-670.118f, -64.308f},
-    {-670.928f, -63.128f},
-    {-671.820f, -62.004f},
-    {-672.787f, -60.947f},
-    {-673.414f, -60.335f},
-    {-674.061f, -59.745f},
-    {-674.735f, -59.189f},
-    {-675.437f, -58.655f},
-    {-676.152f, -58.154f},
-    {-677.480f, -57.331f},
-    {-678.869f, -56.618f},
-    {-680.306f, -56.006f},
-    {-681.791f, -55.506f},
-    {-683.330f, -55.116f}
+    {-829.983f, -521.049f},
+    {-700.922f, -750.243f}
 };
-static const int C11_WAY_334_N = 21;
+static const int C11_WAY_334_N = 2;
 
 static const vec2 C11_WAY_335[] = {
-    {-651.205f, -126.855f},
-    {-658.151f, -102.052f},
-    {-667.352f, -70.895f},
-    {-667.720f, -69.504f},
-    {-668.183f, -68.147f},
-    {-668.742f, -66.822f},
-    {-669.382f, -65.543f},
-    {-670.118f, -64.308f},
-    {-670.928f, -63.128f},
-    {-671.820f, -62.004f},
-    {-672.787f, -60.947f},
-    {-673.414f, -60.335f},
-    {-674.061f, -59.745f},
-    {-674.735f, -59.189f},
-    {-675.437f, -58.655f},
-    {-676.152f, -58.154f},
-    {-677.480f, -57.331f},
-    {-678.869f, -56.618f},
-    {-680.306f, -56.006f},
-    {-681.791f, -55.506f},
-    {-683.330f, -55.116f}
+    {-829.983f, -521.049f},
+    {-700.922f, -750.243f}
 };
-static const int C11_WAY_335_N = 21;
+static const int C11_WAY_335_N = 2;
 
 static const vec2 C11_WAY_336[] = {
+    {-620.060f, -512.202f},
+    {-653.711f, -535.270f}
+};
+static const int C11_WAY_336_N = 2;
+
+static const vec2 C11_WAY_337[] = {
     {-651.205f, -126.855f},
     {-658.151f, -102.052f},
     {-667.352f, -70.895f},
@@ -2657,120 +2625,170 @@ static const vec2 C11_WAY_336[] = {
     {-681.791f, -55.506f},
     {-683.330f, -55.116f}
 };
-static const int C11_WAY_336_N = 21;
-
-static const vec2 C11_WAY_337[] = {
-    {-804.661f, -59.578f},
-    {-803.034f, -58.321f},
-    {-799.124f, -55.294f},
-    {-794.513f, -53.124f}
-};
-static const int C11_WAY_337_N = 4;
+static const int C11_WAY_337_N = 21;
 
 static const vec2 C11_WAY_338[] = {
-    {-804.661f, -59.578f},
-    {-803.034f, -58.321f},
-    {-799.124f, -55.294f},
-    {-794.513f, -53.124f}
+    {-651.205f, -126.855f},
+    {-658.151f, -102.052f},
+    {-667.352f, -70.895f},
+    {-667.720f, -69.504f},
+    {-668.183f, -68.147f},
+    {-668.742f, -66.822f},
+    {-669.382f, -65.543f},
+    {-670.118f, -64.308f},
+    {-670.928f, -63.128f},
+    {-671.820f, -62.004f},
+    {-672.787f, -60.947f},
+    {-673.414f, -60.335f},
+    {-674.061f, -59.745f},
+    {-674.735f, -59.189f},
+    {-675.437f, -58.655f},
+    {-676.152f, -58.154f},
+    {-677.480f, -57.331f},
+    {-678.869f, -56.618f},
+    {-680.306f, -56.006f},
+    {-681.791f, -55.506f},
+    {-683.330f, -55.116f}
 };
-static const int C11_WAY_338_N = 4;
+static const int C11_WAY_338_N = 21;
 
 static const vec2 C11_WAY_339[] = {
+    {-651.205f, -126.855f},
+    {-658.151f, -102.052f},
+    {-667.352f, -70.895f},
+    {-667.720f, -69.504f},
+    {-668.183f, -68.147f},
+    {-668.742f, -66.822f},
+    {-669.382f, -65.543f},
+    {-670.118f, -64.308f},
+    {-670.928f, -63.128f},
+    {-671.820f, -62.004f},
+    {-672.787f, -60.947f},
+    {-673.414f, -60.335f},
+    {-674.061f, -59.745f},
+    {-674.735f, -59.189f},
+    {-675.437f, -58.655f},
+    {-676.152f, -58.154f},
+    {-677.480f, -57.331f},
+    {-678.869f, -56.618f},
+    {-680.306f, -56.006f},
+    {-681.791f, -55.506f},
+    {-683.330f, -55.116f}
+};
+static const int C11_WAY_339_N = 21;
+
+static const vec2 C11_WAY_340[] = {
     {-804.661f, -59.578f},
     {-803.034f, -58.321f},
     {-799.124f, -55.294f},
     {-794.513f, -53.124f}
-};
-static const int C11_WAY_339_N = 4;
-
-static const vec2 C11_WAY_340[] = {
-    {-792.620f, -64.719f},
-    {-796.380f, -63.673f},
-    {-801.883f, -60.947f},
-    {-804.661f, -59.578f}
 };
 static const int C11_WAY_340_N = 4;
 
 static const vec2 C11_WAY_341[] = {
-    {-792.620f, -64.719f},
-    {-796.380f, -63.673f},
-    {-801.883f, -60.947f},
-    {-804.661f, -59.578f}
+    {-804.661f, -59.578f},
+    {-803.034f, -58.321f},
+    {-799.124f, -55.294f},
+    {-794.513f, -53.124f}
 };
 static const int C11_WAY_341_N = 4;
 
 static const vec2 C11_WAY_342[] = {
+    {-804.661f, -59.578f},
+    {-803.034f, -58.321f},
+    {-799.124f, -55.294f},
+    {-794.513f, -53.124f}
+};
+static const int C11_WAY_342_N = 4;
+
+static const vec2 C11_WAY_343[] = {
     {-792.620f, -64.719f},
     {-796.380f, -63.673f},
     {-801.883f, -60.947f},
     {-804.661f, -59.578f}
 };
-static const int C11_WAY_342_N = 4;
-
-static const vec2 C11_WAY_343[] = {
-    {-637.502f, -402.729f},
-    {-703.333f, -303.516f},
-    {-714.986f, -285.957f}
-};
-static const int C11_WAY_343_N = 3;
+static const int C11_WAY_343_N = 4;
 
 static const vec2 C11_WAY_344[] = {
-    {-637.502f, -402.729f},
-    {-703.333f, -303.516f},
-    {-714.986f, -285.957f}
+    {-792.620f, -64.719f},
+    {-796.380f, -63.673f},
+    {-801.883f, -60.947f},
+    {-804.661f, -59.578f}
 };
-static const int C11_WAY_344_N = 3;
+static const int C11_WAY_344_N = 4;
 
 static const vec2 C11_WAY_345[] = {
+    {-792.620f, -64.719f},
+    {-796.380f, -63.673f},
+    {-801.883f, -60.947f},
+    {-804.661f, -59.578f}
+};
+static const int C11_WAY_345_N = 4;
+
+static const vec2 C11_WAY_346[] = {
     {-637.502f, -402.729f},
     {-703.333f, -303.516f},
     {-714.986f, -285.957f}
-};
-static const int C11_WAY_345_N = 3;
-
-static const vec2 C11_WAY_346[] = {
-    {-601.072f, -386.606f},
-    {-599.001f, -389.688f},
-    {-560.000f, -448.142f}
 };
 static const int C11_WAY_346_N = 3;
 
 static const vec2 C11_WAY_347[] = {
-    {-601.072f, -386.606f},
-    {-599.001f, -389.688f},
-    {-560.000f, -448.142f}
+    {-637.502f, -402.729f},
+    {-703.333f, -303.516f},
+    {-714.986f, -285.957f}
 };
 static const int C11_WAY_347_N = 3;
 
 static const vec2 C11_WAY_348[] = {
-    {-601.072f, -386.606f},
-    {-599.001f, -389.688f},
-    {-560.000f, -448.142f}
+    {-637.502f, -402.729f},
+    {-703.333f, -303.516f},
+    {-714.986f, -285.957f}
 };
 static const int C11_WAY_348_N = 3;
 
 static const vec2 C11_WAY_349[] = {
-    {-581.396f, -486.164f},
-    {-608.441f, -447.117f},
-    {-627.252f, -418.030f}
+    {-601.072f, -386.606f},
+    {-599.001f, -389.688f},
+    {-560.000f, -448.142f}
 };
 static const int C11_WAY_349_N = 3;
 
 static const vec2 C11_WAY_350[] = {
-    {-581.396f, -486.164f},
-    {-608.441f, -447.117f},
-    {-627.252f, -418.030f}
+    {-601.072f, -386.606f},
+    {-599.001f, -389.688f},
+    {-560.000f, -448.142f}
 };
 static const int C11_WAY_350_N = 3;
 
 static const vec2 C11_WAY_351[] = {
-    {-581.396f, -486.164f},
-    {-608.441f, -447.117f},
-    {-627.252f, -418.030f}
+    {-601.072f, -386.606f},
+    {-599.001f, -389.688f},
+    {-560.000f, -448.142f}
 };
 static const int C11_WAY_351_N = 3;
 
 static const vec2 C11_WAY_352[] = {
+    {-581.396f, -486.164f},
+    {-608.441f, -447.117f},
+    {-627.252f, -418.030f}
+};
+static const int C11_WAY_352_N = 3;
+
+static const vec2 C11_WAY_353[] = {
+    {-581.396f, -486.164f},
+    {-608.441f, -447.117f},
+    {-627.252f, -418.030f}
+};
+static const int C11_WAY_353_N = 3;
+
+static const vec2 C11_WAY_354[] = {
+    {-581.396f, -486.164f},
+    {-608.441f, -447.117f},
+    {-627.252f, -418.030f}
+};
+static const int C11_WAY_354_N = 3;
+
+static const vec2 C11_WAY_355[] = {
     {-686.102f, 153.380f},
     {-684.542f, 153.325f},
     {-662.285f, 152.590f},
@@ -2779,68 +2797,42 @@ static const vec2 C11_WAY_352[] = {
     {-649.536f, 151.155f},
     {-647.935f, 150.855f}
 };
-static const int C11_WAY_352_N = 7;
-
-static const vec2 C11_WAY_353[] = {
-    {-680.694f, 128.277f},
-    {-682.690f, 131.826f},
-    {-683.957f, 136.044f},
-    {-686.102f, 153.380f},
-    {-686.899f, 159.200f},
-    {-688.826f, 173.188f},
-    {-690.146f, 180.000f}
-};
-static const int C11_WAY_353_N = 7;
-
-static const vec2 C11_WAY_354[] = {
-    {-680.694f, 128.277f},
-    {-682.690f, 131.826f},
-    {-683.957f, 136.044f},
-    {-686.102f, 153.380f},
-    {-686.899f, 159.200f},
-    {-688.826f, 173.188f},
-    {-690.146f, 180.000f}
-};
-static const int C11_WAY_354_N = 7;
-
-static const vec2 C11_WAY_355[] = {
-    {-680.694f, 128.277f},
-    {-682.690f, 131.826f},
-    {-683.957f, 136.044f},
-    {-686.102f, 153.380f},
-    {-686.899f, 159.200f},
-    {-688.826f, 173.188f},
-    {-690.146f, 180.000f}
-};
 static const int C11_WAY_355_N = 7;
 
 static const vec2 C11_WAY_356[] = {
-    {-748.099f, 131.326f},
-    {-743.359f, 132.016f},
-    {-738.796f, 132.194f},
-    {-734.873f, 131.493f},
-    {-690.039f, 122.702f},
-    {-687.403f, 122.880f},
-    {-685.135f, 123.815f},
-    {-683.228f, 125.172f},
-    {-680.694f, 128.277f}
+    {-680.694f, 128.277f},
+    {-682.690f, 131.826f},
+    {-683.957f, 136.044f},
+    {-686.102f, 153.380f},
+    {-686.899f, 159.200f},
+    {-688.826f, 173.188f},
+    {-690.146f, 180.000f}
 };
-static const int C11_WAY_356_N = 9;
+static const int C11_WAY_356_N = 7;
 
 static const vec2 C11_WAY_357[] = {
-    {-748.099f, 131.326f},
-    {-743.359f, 132.016f},
-    {-738.796f, 132.194f},
-    {-734.873f, 131.493f},
-    {-690.039f, 122.702f},
-    {-687.403f, 122.880f},
-    {-685.135f, 123.815f},
-    {-683.228f, 125.172f},
-    {-680.694f, 128.277f}
+    {-680.694f, 128.277f},
+    {-682.690f, 131.826f},
+    {-683.957f, 136.044f},
+    {-686.102f, 153.380f},
+    {-686.899f, 159.200f},
+    {-688.826f, 173.188f},
+    {-690.146f, 180.000f}
 };
-static const int C11_WAY_357_N = 9;
+static const int C11_WAY_357_N = 7;
 
 static const vec2 C11_WAY_358[] = {
+    {-680.694f, 128.277f},
+    {-682.690f, 131.826f},
+    {-683.957f, 136.044f},
+    {-686.102f, 153.380f},
+    {-686.899f, 159.200f},
+    {-688.826f, 173.188f},
+    {-690.146f, 180.000f}
+};
+static const int C11_WAY_358_N = 7;
+
+static const vec2 C11_WAY_359[] = {
     {-748.099f, 131.326f},
     {-743.359f, 132.016f},
     {-738.796f, 132.194f},
@@ -2851,9 +2843,35 @@ static const vec2 C11_WAY_358[] = {
     {-683.228f, 125.172f},
     {-680.694f, 128.277f}
 };
-static const int C11_WAY_358_N = 9;
+static const int C11_WAY_359_N = 9;
 
-static const vec2 C11_WAY_359[] = {
+static const vec2 C11_WAY_360[] = {
+    {-748.099f, 131.326f},
+    {-743.359f, 132.016f},
+    {-738.796f, 132.194f},
+    {-734.873f, 131.493f},
+    {-690.039f, 122.702f},
+    {-687.403f, 122.880f},
+    {-685.135f, 123.815f},
+    {-683.228f, 125.172f},
+    {-680.694f, 128.277f}
+};
+static const int C11_WAY_360_N = 9;
+
+static const vec2 C11_WAY_361[] = {
+    {-748.099f, 131.326f},
+    {-743.359f, 132.016f},
+    {-738.796f, 132.194f},
+    {-734.873f, 131.493f},
+    {-690.039f, 122.702f},
+    {-687.403f, 122.880f},
+    {-685.135f, 123.815f},
+    {-683.228f, 125.172f},
+    {-680.694f, 128.277f}
+};
+static const int C11_WAY_361_N = 9;
+
+static const vec2 C11_WAY_362[] = {
     {-646.359f, 180.000f},
     {-647.602f, 170.417f},
     {-649.652f, 170.172f},
@@ -2863,45 +2881,45 @@ static const vec2 C11_WAY_359[] = {
     {-685.421f, 159.745f},
     {-686.899f, 159.200f}
 };
-static const int C11_WAY_359_N = 8;
-
-static const vec2 C11_WAY_360[] = {
-    {-880.000f, -99.934f},
-    {-876.581f, -99.638f}
-};
-static const int C11_WAY_360_N = 2;
-
-static const vec2 C11_WAY_361[] = {
-    {-792.423f, -91.025f},
-    {-761.530f, -85.450f}
-};
-static const int C11_WAY_361_N = 2;
-
-static const vec2 C11_WAY_362[] = {
-    {-798.791f, -92.271f},
-    {-792.423f, -91.025f}
-};
-static const int C11_WAY_362_N = 2;
+static const int C11_WAY_362_N = 8;
 
 static const vec2 C11_WAY_363[] = {
-    {-761.530f, -85.450f},
-    {-754.896f, -83.759f}
+    {-880.000f, -99.934f},
+    {-876.581f, -99.638f}
 };
 static const int C11_WAY_363_N = 2;
 
 static const vec2 C11_WAY_364[] = {
-    {-877.930f, 170.105f},
-    {-878.379f, 173.532f}
+    {-792.423f, -91.025f},
+    {-761.530f, -85.450f}
 };
 static const int C11_WAY_364_N = 2;
 
 static const vec2 C11_WAY_365[] = {
-    {-877.474f, 166.845f},
-    {-877.930f, 170.105f}
+    {-798.791f, -92.271f},
+    {-792.423f, -91.025f}
 };
 static const int C11_WAY_365_N = 2;
 
 static const vec2 C11_WAY_366[] = {
+    {-761.530f, -85.450f},
+    {-754.896f, -83.759f}
+};
+static const int C11_WAY_366_N = 2;
+
+static const vec2 C11_WAY_367[] = {
+    {-877.930f, 170.105f},
+    {-878.379f, 173.532f}
+};
+static const int C11_WAY_367_N = 2;
+
+static const vec2 C11_WAY_368[] = {
+    {-877.474f, 166.845f},
+    {-877.930f, 170.105f}
+};
+static const int C11_WAY_368_N = 2;
+
+static const vec2 C11_WAY_369[] = {
     {-675.552f, -34.018f},
     {-674.252f, -33.762f},
     {-672.930f, -33.629f},
@@ -2922,15 +2940,15 @@ static const vec2 C11_WAY_366[] = {
     {-658.574f, -41.029f},
     {-657.940f, -42.153f}
 };
-static const int C11_WAY_366_N = 19;
+static const int C11_WAY_369_N = 19;
 
-static const vec2 C11_WAY_367[] = {
+static const vec2 C11_WAY_370[] = {
     {-651.531f, -2.783f},
     {-586.102f, -3.451f}
 };
-static const int C11_WAY_367_N = 2;
+static const int C11_WAY_370_N = 2;
 
-static const vec2 C11_WAY_368[] = {
+static const vec2 C11_WAY_371[] = {
     {-606.323f, -168.083f},
     {-609.735f, -169.808f},
     {-612.343f, -171.132f},
@@ -2943,9 +2961,9 @@ static const vec2 C11_WAY_368[] = {
     {-628.913f, -179.522f},
     {-632.114f, -181.136f}
 };
-static const int C11_WAY_368_N = 11;
+static const int C11_WAY_371_N = 11;
 
-static const vec2 C11_WAY_369[] = {
+static const vec2 C11_WAY_372[] = {
     {-597.680f, -248.068f},
     {-593.559f, -245.920f},
     {-589.943f, -244.028f},
@@ -2958,87 +2976,51 @@ static const vec2 C11_WAY_369[] = {
     {-574.980f, -236.206f},
     {-571.200f, -234.236f}
 };
-static const int C11_WAY_369_N = 11;
-
-static const vec2 C11_WAY_370[] = {
-    {-740.253f, -48.796f},
-    {-738.312f, -47.705f},
-    {-736.494f, -46.414f},
-    {-734.839f, -44.912f},
-    {-733.361f, -43.254f},
-    {-733.211f, -43.043f},
-    {-732.074f, -41.429f},
-    {-731.004f, -39.471f},
-    {-730.160f, -37.412f},
-    {-729.547f, -35.276f}
-};
-static const int C11_WAY_370_N = 10;
-
-static const vec2 C11_WAY_371[] = {
-    {-740.253f, -48.796f},
-    {-738.312f, -47.705f},
-    {-736.494f, -46.414f},
-    {-734.839f, -44.912f},
-    {-733.361f, -43.254f},
-    {-733.211f, -43.043f},
-    {-732.074f, -41.429f},
-    {-731.004f, -39.471f},
-    {-730.160f, -37.412f},
-    {-729.547f, -35.276f}
-};
-static const int C11_WAY_371_N = 10;
-
-static const vec2 C11_WAY_372[] = {
-    {-740.253f, -48.796f},
-    {-738.312f, -47.705f},
-    {-736.494f, -46.414f},
-    {-734.839f, -44.912f},
-    {-733.361f, -43.254f},
-    {-733.211f, -43.043f},
-    {-732.074f, -41.429f},
-    {-731.004f, -39.471f},
-    {-730.160f, -37.412f},
-    {-729.547f, -35.276f}
-};
-static const int C11_WAY_372_N = 10;
+static const int C11_WAY_372_N = 11;
 
 static const vec2 C11_WAY_373[] = {
-    {-683.330f, -55.116f},
-    {-684.120f, -54.949f},
-    {-685.530f, -54.749f},
-    {-686.953f, -54.638f},
-    {-688.384f, -54.604f},
-    {-689.807f, -54.682f},
-    {-692.763f, -54.838f},
-    {-695.719f, -55.072f},
-    {-698.668f, -55.372f},
-    {-701.603f, -55.728f},
-    {-704.538f, -56.162f},
-    {-707.460f, -56.652f},
-    {-710.368f, -57.208f},
-    {-713.263f, -57.820f}
+    {-740.253f, -48.796f},
+    {-738.312f, -47.705f},
+    {-736.494f, -46.414f},
+    {-734.839f, -44.912f},
+    {-733.361f, -43.254f},
+    {-733.211f, -43.043f},
+    {-732.074f, -41.429f},
+    {-731.004f, -39.471f},
+    {-730.160f, -37.412f},
+    {-729.547f, -35.276f}
 };
-static const int C11_WAY_373_N = 14;
+static const int C11_WAY_373_N = 10;
 
 static const vec2 C11_WAY_374[] = {
-    {-683.330f, -55.116f},
-    {-684.120f, -54.949f},
-    {-685.530f, -54.749f},
-    {-686.953f, -54.638f},
-    {-688.384f, -54.604f},
-    {-689.807f, -54.682f},
-    {-692.763f, -54.838f},
-    {-695.719f, -55.072f},
-    {-698.668f, -55.372f},
-    {-701.603f, -55.728f},
-    {-704.538f, -56.162f},
-    {-707.460f, -56.652f},
-    {-710.368f, -57.208f},
-    {-713.263f, -57.820f}
+    {-740.253f, -48.796f},
+    {-738.312f, -47.705f},
+    {-736.494f, -46.414f},
+    {-734.839f, -44.912f},
+    {-733.361f, -43.254f},
+    {-733.211f, -43.043f},
+    {-732.074f, -41.429f},
+    {-731.004f, -39.471f},
+    {-730.160f, -37.412f},
+    {-729.547f, -35.276f}
 };
-static const int C11_WAY_374_N = 14;
+static const int C11_WAY_374_N = 10;
 
 static const vec2 C11_WAY_375[] = {
+    {-740.253f, -48.796f},
+    {-738.312f, -47.705f},
+    {-736.494f, -46.414f},
+    {-734.839f, -44.912f},
+    {-733.361f, -43.254f},
+    {-733.211f, -43.043f},
+    {-732.074f, -41.429f},
+    {-731.004f, -39.471f},
+    {-730.160f, -37.412f},
+    {-729.547f, -35.276f}
+};
+static const int C11_WAY_375_N = 10;
+
+static const vec2 C11_WAY_376[] = {
     {-683.330f, -55.116f},
     {-684.120f, -54.949f},
     {-685.530f, -54.749f},
@@ -3054,57 +3036,93 @@ static const vec2 C11_WAY_375[] = {
     {-710.368f, -57.208f},
     {-713.263f, -57.820f}
 };
-static const int C11_WAY_375_N = 14;
-
-static const vec2 C11_WAY_376[] = {
-    {-713.263f, -57.820f},
-    {-716.355f, -58.399f},
-    {-724.221f, -59.500f}
-};
-static const int C11_WAY_376_N = 3;
+static const int C11_WAY_376_N = 14;
 
 static const vec2 C11_WAY_377[] = {
-    {-713.263f, -57.820f},
-    {-716.355f, -58.399f},
-    {-724.221f, -59.500f}
+    {-683.330f, -55.116f},
+    {-684.120f, -54.949f},
+    {-685.530f, -54.749f},
+    {-686.953f, -54.638f},
+    {-688.384f, -54.604f},
+    {-689.807f, -54.682f},
+    {-692.763f, -54.838f},
+    {-695.719f, -55.072f},
+    {-698.668f, -55.372f},
+    {-701.603f, -55.728f},
+    {-704.538f, -56.162f},
+    {-707.460f, -56.652f},
+    {-710.368f, -57.208f},
+    {-713.263f, -57.820f}
 };
-static const int C11_WAY_377_N = 3;
+static const int C11_WAY_377_N = 14;
 
 static const vec2 C11_WAY_378[] = {
+    {-683.330f, -55.116f},
+    {-684.120f, -54.949f},
+    {-685.530f, -54.749f},
+    {-686.953f, -54.638f},
+    {-688.384f, -54.604f},
+    {-689.807f, -54.682f},
+    {-692.763f, -54.838f},
+    {-695.719f, -55.072f},
+    {-698.668f, -55.372f},
+    {-701.603f, -55.728f},
+    {-704.538f, -56.162f},
+    {-707.460f, -56.652f},
+    {-710.368f, -57.208f},
+    {-713.263f, -57.820f}
+};
+static const int C11_WAY_378_N = 14;
+
+static const vec2 C11_WAY_379[] = {
     {-713.263f, -57.820f},
     {-716.355f, -58.399f},
     {-724.221f, -59.500f}
 };
-static const int C11_WAY_378_N = 3;
-
-static const vec2 C11_WAY_379[] = {
-    {-640.328f, -157.868f},
-    {-641.309f, -155.587f},
-    {-645.858f, -144.270f},
-    {-649.148f, -133.777f},
-    {-651.205f, -126.855f}
-};
-static const int C11_WAY_379_N = 5;
+static const int C11_WAY_379_N = 3;
 
 static const vec2 C11_WAY_380[] = {
-    {-640.328f, -157.868f},
-    {-641.309f, -155.587f},
-    {-645.858f, -144.270f},
-    {-649.148f, -133.777f},
-    {-651.205f, -126.855f}
+    {-713.263f, -57.820f},
+    {-716.355f, -58.399f},
+    {-724.221f, -59.500f}
 };
-static const int C11_WAY_380_N = 5;
+static const int C11_WAY_380_N = 3;
 
 static const vec2 C11_WAY_381[] = {
+    {-713.263f, -57.820f},
+    {-716.355f, -58.399f},
+    {-724.221f, -59.500f}
+};
+static const int C11_WAY_381_N = 3;
+
+static const vec2 C11_WAY_382[] = {
     {-640.328f, -157.868f},
     {-641.309f, -155.587f},
     {-645.858f, -144.270f},
     {-649.148f, -133.777f},
     {-651.205f, -126.855f}
 };
-static const int C11_WAY_381_N = 5;
+static const int C11_WAY_382_N = 5;
 
-static const vec2 C11_WAY_382[] = {
+static const vec2 C11_WAY_383[] = {
+    {-640.328f, -157.868f},
+    {-641.309f, -155.587f},
+    {-645.858f, -144.270f},
+    {-649.148f, -133.777f},
+    {-651.205f, -126.855f}
+};
+static const int C11_WAY_383_N = 5;
+
+static const vec2 C11_WAY_384[] = {
+    {-640.328f, -157.868f},
+    {-641.309f, -155.587f},
+    {-645.858f, -144.270f},
+    {-649.148f, -133.777f},
+    {-651.205f, -126.855f}
+};
+static const int C11_WAY_384_N = 5;
+
+static const vec2 C11_WAY_385[] = {
     {-625.944f, -178.009f},
     {-624.425f, -181.069f},
     {-624.064f, -180.891f},
@@ -3116,9 +3134,9 @@ static const vec2 C11_WAY_382[] = {
     {-590.801f, -242.415f},
     {-589.943f, -244.028f}
 };
-static const int C11_WAY_382_N = 10;
+static const int C11_WAY_385_N = 10;
 
-static const vec2 C11_WAY_383[] = {
+static const vec2 C11_WAY_386[] = {
     {-620.850f, -175.438f},
     {-618.990f, -178.932f},
     {-618.493f, -179.867f},
@@ -3126,9 +3144,9 @@ static const vec2 C11_WAY_383[] = {
     {-586.293f, -240.034f},
     {-585.428f, -241.669f}
 };
-static const int C11_WAY_383_N = 6;
+static const int C11_WAY_386_N = 6;
 
-static const vec2 C11_WAY_384[] = {
+static const vec2 C11_WAY_387[] = {
     {-612.343f, -171.132f},
     {-610.879f, -173.858f},
     {-611.090f, -173.969f},
@@ -3140,30 +3158,30 @@ static const vec2 C11_WAY_384[] = {
     {-578.787f, -236.061f},
     {-577.895f, -237.730f}
 };
-static const int C11_WAY_384_N = 10;
-
-static const vec2 C11_WAY_385[] = {
-    {-655.155f, 34.227f},
-    {-655.638f, 25.547f},
-    {-656.095f, 14.831f}
-};
-static const int C11_WAY_385_N = 3;
-
-static const vec2 C11_WAY_386[] = {
-    {-655.155f, 34.227f},
-    {-655.638f, 25.547f},
-    {-656.095f, 14.831f}
-};
-static const int C11_WAY_386_N = 3;
-
-static const vec2 C11_WAY_387[] = {
-    {-655.155f, 34.227f},
-    {-655.638f, 25.547f},
-    {-656.095f, 14.831f}
-};
-static const int C11_WAY_387_N = 3;
+static const int C11_WAY_387_N = 10;
 
 static const vec2 C11_WAY_388[] = {
+    {-655.155f, 34.227f},
+    {-655.638f, 25.547f},
+    {-656.095f, 14.831f}
+};
+static const int C11_WAY_388_N = 3;
+
+static const vec2 C11_WAY_389[] = {
+    {-655.155f, 34.227f},
+    {-655.638f, 25.547f},
+    {-656.095f, 14.831f}
+};
+static const int C11_WAY_389_N = 3;
+
+static const vec2 C11_WAY_390[] = {
+    {-655.155f, 34.227f},
+    {-655.638f, 25.547f},
+    {-656.095f, 14.831f}
+};
+static const int C11_WAY_390_N = 3;
+
+static const vec2 C11_WAY_391[] = {
     {-683.487f, -39.938f},
     {-682.138f, -39.315f},
     {-681.015f, -38.647f},
@@ -3204,17 +3222,17 @@ static const vec2 C11_WAY_388[] = {
     {-677.146f, 125.317f},
     {-680.694f, 128.277f}
 };
-static const int C11_WAY_388_N = 39;
+static const int C11_WAY_391_N = 39;
 
-static const vec2 C11_WAY_389[] = {
+static const vec2 C11_WAY_392[] = {
     {-641.356f, -97.701f},
     {-640.430f, -100.962f},
     {-639.913f, -102.775f},
     {-635.778f, -122.727f}
 };
-static const int C11_WAY_389_N = 4;
+static const int C11_WAY_392_N = 4;
 
-static const vec2 C11_WAY_390[] = {
+static const vec2 C11_WAY_393[] = {
     {-657.593f, -49.074f},
     {-655.127f, -58.321f},
     {-654.549f, -61.871f},
@@ -3227,9 +3245,9 @@ static const vec2 C11_WAY_390[] = {
     {-639.524f, -122.171f},
     {-639.252f, -123.517f}
 };
-static const int C11_WAY_390_N = 11;
+static const int C11_WAY_393_N = 11;
 
-static const vec2 C11_WAY_391[] = {
+static const vec2 C11_WAY_394[] = {
     {-656.455f, -128.458f},
     {-663.668f, -103.443f},
     {-673.605f, -69.193f},
@@ -3246,9 +3264,9 @@ static const vec2 C11_WAY_391[] = {
     {-681.995f, -59.812f},
     {-683.282f, -59.367f}
 };
-static const int C11_WAY_391_N = 15;
+static const int C11_WAY_394_N = 15;
 
-static const vec2 C11_WAY_392[] = {
+static const vec2 C11_WAY_395[] = {
     {-683.282f, -59.367f},
     {-684.263f, -59.133f},
     {-685.428f, -58.922f},
@@ -3258,9 +3276,9 @@ static const vec2 C11_WAY_392[] = {
     {-690.148f, -59.044f},
     {-712.650f, -62.271f}
 };
-static const int C11_WAY_392_N = 8;
+static const int C11_WAY_395_N = 8;
 
-static const vec2 C11_WAY_393[] = {
+static const vec2 C11_WAY_396[] = {
     {-683.282f, -59.367f},
     {-683.330f, -55.116f},
     {-683.405f, -47.616f},
@@ -3268,37 +3286,37 @@ static const vec2 C11_WAY_393[] = {
     {-683.487f, -39.938f},
     {-683.534f, -35.821f}
 };
-static const int C11_WAY_393_N = 6;
-
-static const vec2 C11_WAY_394[] = {
-    {-657.246f, -21.789f},
-    {-657.940f, -42.153f},
-    {-657.593f, -49.074f}
-};
-static const int C11_WAY_394_N = 3;
-
-static const vec2 C11_WAY_395[] = {
-    {-657.246f, -21.789f},
-    {-657.940f, -42.153f},
-    {-657.593f, -49.074f}
-};
-static const int C11_WAY_395_N = 3;
-
-static const vec2 C11_WAY_396[] = {
-    {-657.246f, -21.789f},
-    {-657.940f, -42.153f},
-    {-657.593f, -49.074f}
-};
-static const int C11_WAY_396_N = 3;
+static const int C11_WAY_396_N = 6;
 
 static const vec2 C11_WAY_397[] = {
-    {-683.534f, -35.821f},
-    {-688.438f, -39.337f},
-    {-716.375f, -41.307f}
+    {-657.246f, -21.789f},
+    {-657.940f, -42.153f},
+    {-657.593f, -49.074f}
 };
 static const int C11_WAY_397_N = 3;
 
 static const vec2 C11_WAY_398[] = {
+    {-657.246f, -21.789f},
+    {-657.940f, -42.153f},
+    {-657.593f, -49.074f}
+};
+static const int C11_WAY_398_N = 3;
+
+static const vec2 C11_WAY_399[] = {
+    {-657.246f, -21.789f},
+    {-657.940f, -42.153f},
+    {-657.593f, -49.074f}
+};
+static const int C11_WAY_399_N = 3;
+
+static const vec2 C11_WAY_400[] = {
+    {-683.534f, -35.821f},
+    {-688.438f, -39.337f},
+    {-716.375f, -41.307f}
+};
+static const int C11_WAY_400_N = 3;
+
+static const vec2 C11_WAY_401[] = {
     {-740.253f, -48.796f},
     {-727.851f, -45.424f},
     {-719.038f, -44.623f},
@@ -3312,9 +3330,9 @@ static const vec2 C11_WAY_398[] = {
     {-684.488f, -40.495f},
     {-683.487f, -39.938f}
 };
-static const int C11_WAY_398_N = 12;
+static const int C11_WAY_401_N = 12;
 
-static const vec2 C11_WAY_399[] = {
+static const vec2 C11_WAY_402[] = {
     {-712.650f, -62.271f},
     {-715.524f, -62.683f},
     {-723.193f, -63.807f},
@@ -3322,104 +3340,104 @@ static const vec2 C11_WAY_399[] = {
     {-758.955f, -66.967f},
     {-771.010f, -67.434f}
 };
-static const int C11_WAY_399_N = 6;
+static const int C11_WAY_402_N = 6;
 
-static const vec2 C11_WAY_400[] = {
+static const vec2 C11_WAY_403[] = {
     {-643.863f, -89.055f},
     {-581.941f, -86.841f},
     {-573.747f, -86.318f},
     {-560.242f, -83.681f}
 };
-static const int C11_WAY_400_N = 4;
-
-static const vec2 C11_WAY_401[] = {
-    {-583.943f, -744.579f},
-    {-608.121f, -753.203f},
-    {-620.162f, -758.466f},
-    {-684.113f, -781.578f},
-    {-690.767f, -782.857f},
-    {-704.055f, -790.001f},
-    {-714.448f, -799.393f},
-    {-715.114f, -800.000f}
-};
-static const int C11_WAY_401_N = 8;
-
-static const vec2 C11_WAY_402[] = {
-    {-583.943f, -744.579f},
-    {-608.121f, -753.203f},
-    {-620.162f, -758.466f},
-    {-684.113f, -781.578f},
-    {-690.767f, -782.857f},
-    {-704.055f, -790.001f},
-    {-714.448f, -799.393f},
-    {-715.114f, -800.000f}
-};
-static const int C11_WAY_402_N = 8;
-
-static const vec2 C11_WAY_403[] = {
-    {-583.943f, -744.579f},
-    {-608.121f, -753.203f},
-    {-620.162f, -758.466f},
-    {-684.113f, -781.578f},
-    {-690.767f, -782.857f},
-    {-704.055f, -790.001f},
-    {-714.448f, -799.393f},
-    {-715.114f, -800.000f}
-};
-static const int C11_WAY_403_N = 8;
+static const int C11_WAY_403_N = 4;
 
 static const vec2 C11_WAY_404[] = {
-    {-560.000f, -735.866f},
-    {-579.523f, -740.706f},
-    {-583.943f, -744.579f}
+    {-583.943f, -744.579f},
+    {-608.121f, -753.203f},
+    {-620.162f, -758.466f},
+    {-684.113f, -781.578f},
+    {-690.767f, -782.857f},
+    {-704.055f, -790.001f},
+    {-714.448f, -799.393f},
+    {-715.114f, -800.000f}
 };
-static const int C11_WAY_404_N = 3;
+static const int C11_WAY_404_N = 8;
 
 static const vec2 C11_WAY_405[] = {
-    {-560.000f, -735.866f},
-    {-579.523f, -740.706f},
-    {-583.943f, -744.579f}
+    {-583.943f, -744.579f},
+    {-608.121f, -753.203f},
+    {-620.162f, -758.466f},
+    {-684.113f, -781.578f},
+    {-690.767f, -782.857f},
+    {-704.055f, -790.001f},
+    {-714.448f, -799.393f},
+    {-715.114f, -800.000f}
 };
-static const int C11_WAY_405_N = 3;
+static const int C11_WAY_405_N = 8;
 
 static const vec2 C11_WAY_406[] = {
+    {-583.943f, -744.579f},
+    {-608.121f, -753.203f},
+    {-620.162f, -758.466f},
+    {-684.113f, -781.578f},
+    {-690.767f, -782.857f},
+    {-704.055f, -790.001f},
+    {-714.448f, -799.393f},
+    {-715.114f, -800.000f}
+};
+static const int C11_WAY_406_N = 8;
+
+static const vec2 C11_WAY_407[] = {
     {-560.000f, -735.866f},
     {-579.523f, -740.706f},
     {-583.943f, -744.579f}
 };
-static const int C11_WAY_406_N = 3;
+static const int C11_WAY_407_N = 3;
 
-static const vec2 C11_WAY_407[] = {
+static const vec2 C11_WAY_408[] = {
+    {-560.000f, -735.866f},
+    {-579.523f, -740.706f},
+    {-583.943f, -744.579f}
+};
+static const int C11_WAY_408_N = 3;
+
+static const vec2 C11_WAY_409[] = {
+    {-560.000f, -735.866f},
+    {-579.523f, -740.706f},
+    {-583.943f, -744.579f}
+};
+static const int C11_WAY_409_N = 3;
+
+static const vec2 C11_WAY_410[] = {
     {-667.625f, 63.993f},
     {-666.249f, 63.559f},
     {-664.615f, 63.425f},
     {-663.647f, 63.348f}
 };
-static const int C11_WAY_407_N = 4;
+static const int C11_WAY_410_N = 4;
 
-static const vec2 C11_WAY_408[] = {
+static const vec2 C11_WAY_411[] = {
     {-658.158f, 67.086f},
     {-657.511f, 67.031f},
     {-655.665f, 66.897f},
     {-653.799f, 66.753f}
 };
-static const int C11_WAY_408_N = 4;
+static const int C11_WAY_411_N = 4;
 
-static const vec2 C11_WAY_409[] = {
+static const vec2 C11_WAY_412[] = {
     {-665.711f, 25.992f},
     {-665.486f, 34.483f},
     {-664.615f, 63.425f}
 };
-static const int C11_WAY_409_N = 3;
+static const int C11_WAY_412_N = 3;
 
-static const vec2 C11_WAY_410[] = {
+static const vec2 C11_WAY_413[] = {
     {-659.282f, 25.714f},
     {-658.894f, 34.249f},
     {-657.511f, 67.031f}
 };
-static const int C11_WAY_410_N = 3;
+static const int C11_WAY_413_N = 3;
 
-static const vec2 C11_WAY_411[] = {
+static const vec2 C11_WAY_414[] = {
     {-566.944f, 4.628f},
     {-566.998f, 1.879f},
     {-567.012f, -0.480f},
@@ -3429,16 +3447,16 @@ static const vec2 C11_WAY_411[] = {
     {-567.087f, -5.832f},
     {-567.148f, -7.012f}
 };
-static const int C11_WAY_411_N = 8;
+static const int C11_WAY_414_N = 8;
 
-static const vec2 C11_WAY_412[] = {
+static const vec2 C11_WAY_415[] = {
     {-567.148f, -7.012f},
     {-566.875f, -15.602f},
     {-565.936f, -20.432f},
     {-563.620f, -25.450f},
     {-560.000f, -32.388f}
 };
-static const int C11_WAY_412_N = 5;
+static const int C11_WAY_415_N = 5;
 
 static const GtamsWay C11_WAYS[] = {
     {C11_WAY_0, C11_WAY_0_N, 5.20f, 0.00f, 0, "Herengracht"},
@@ -3587,104 +3605,104 @@ static const GtamsWay C11_WAYS[] = {
     {C11_WAY_143, C11_WAY_143_N, 5.20f, 0.00f, 0, "Brouwersgracht"},
     {C11_WAY_144, C11_WAY_144_N, 2.00f, -3.74f, 2, "Brouwersgracht"},
     {C11_WAY_145, C11_WAY_145_N, 2.00f, 3.74f, 2, "Brouwersgracht"},
-    {C11_WAY_146, C11_WAY_146_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_147, C11_WAY_147_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_148, C11_WAY_148_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_149, C11_WAY_149_N, 5.20f, 0.00f, 0, "Paleisstraat"},
-    {C11_WAY_150, C11_WAY_150_N, 2.00f, -3.74f, 2, "Paleisstraat"},
-    {C11_WAY_151, C11_WAY_151_N, 2.00f, 3.74f, 2, "Paleisstraat"},
-    {C11_WAY_152, C11_WAY_152_N, 2.30f, 0.00f, 2, "Keizerrijk"},
-    {C11_WAY_153, C11_WAY_153_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_154, C11_WAY_154_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_155, C11_WAY_155_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_156, C11_WAY_156_N, 5.20f, 0.00f, 0, ""},
-    {C11_WAY_157, C11_WAY_157_N, 2.00f, -3.74f, 2, ""},
-    {C11_WAY_158, C11_WAY_158_N, 2.00f, 3.74f, 2, ""},
-    {C11_WAY_159, C11_WAY_159_N, 5.20f, 0.00f, 0, "Spuistraat"},
-    {C11_WAY_160, C11_WAY_160_N, 2.00f, -3.74f, 2, "Spuistraat"},
-    {C11_WAY_161, C11_WAY_161_N, 2.00f, 3.74f, 2, "Spuistraat"},
-    {C11_WAY_162, C11_WAY_162_N, 3.40f, 0.00f, 2, "Mozes en Aäronstraat"},
-    {C11_WAY_163, C11_WAY_163_N, 2.60f, 0.00f, 1, "Dam"},
-    {C11_WAY_164, C11_WAY_164_N, 5.20f, 0.00f, 0, ""},
-    {C11_WAY_165, C11_WAY_165_N, 2.00f, -3.74f, 2, ""},
-    {C11_WAY_166, C11_WAY_166_N, 2.00f, 3.74f, 2, ""},
+    {C11_WAY_146, C11_WAY_146_N, 5.20f, 0.00f, 0, "Prinsengracht"},
+    {C11_WAY_147, C11_WAY_147_N, 2.00f, -3.74f, 2, "Prinsengracht"},
+    {C11_WAY_148, C11_WAY_148_N, 2.00f, 3.74f, 2, "Prinsengracht"},
+    {C11_WAY_149, C11_WAY_149_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_150, C11_WAY_150_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_151, C11_WAY_151_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_152, C11_WAY_152_N, 5.20f, 0.00f, 0, "Paleisstraat"},
+    {C11_WAY_153, C11_WAY_153_N, 2.00f, -3.74f, 2, "Paleisstraat"},
+    {C11_WAY_154, C11_WAY_154_N, 2.00f, 3.74f, 2, "Paleisstraat"},
+    {C11_WAY_155, C11_WAY_155_N, 2.30f, 0.00f, 2, "Keizerrijk"},
+    {C11_WAY_156, C11_WAY_156_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_157, C11_WAY_157_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_158, C11_WAY_158_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_159, C11_WAY_159_N, 5.20f, 0.00f, 0, ""},
+    {C11_WAY_160, C11_WAY_160_N, 2.00f, -3.74f, 2, ""},
+    {C11_WAY_161, C11_WAY_161_N, 2.00f, 3.74f, 2, ""},
+    {C11_WAY_162, C11_WAY_162_N, 5.20f, 0.00f, 0, "Spuistraat"},
+    {C11_WAY_163, C11_WAY_163_N, 2.00f, -3.74f, 2, "Spuistraat"},
+    {C11_WAY_164, C11_WAY_164_N, 2.00f, 3.74f, 2, "Spuistraat"},
+    {C11_WAY_165, C11_WAY_165_N, 3.40f, 0.00f, 2, "Mozes en Aäronstraat"},
+    {C11_WAY_166, C11_WAY_166_N, 2.60f, 0.00f, 1, "Dam"},
     {C11_WAY_167, C11_WAY_167_N, 5.20f, 0.00f, 0, ""},
     {C11_WAY_168, C11_WAY_168_N, 2.00f, -3.74f, 2, ""},
     {C11_WAY_169, C11_WAY_169_N, 2.00f, 3.74f, 2, ""},
-    {C11_WAY_170, C11_WAY_170_N, 5.20f, 0.00f, 0, "Noordsche Compagniebrug"},
-    {C11_WAY_171, C11_WAY_171_N, 2.00f, -3.74f, 2, "Noordsche Compagniebrug"},
-    {C11_WAY_172, C11_WAY_172_N, 2.00f, 3.74f, 2, "Noordsche Compagniebrug"},
+    {C11_WAY_170, C11_WAY_170_N, 5.20f, 0.00f, 0, ""},
+    {C11_WAY_171, C11_WAY_171_N, 2.00f, -3.74f, 2, ""},
+    {C11_WAY_172, C11_WAY_172_N, 2.00f, 3.74f, 2, ""},
     {C11_WAY_173, C11_WAY_173_N, 5.20f, 0.00f, 0, "Noordsche Compagniebrug"},
     {C11_WAY_174, C11_WAY_174_N, 2.00f, -3.74f, 2, "Noordsche Compagniebrug"},
     {C11_WAY_175, C11_WAY_175_N, 2.00f, 3.74f, 2, "Noordsche Compagniebrug"},
-    {C11_WAY_176, C11_WAY_176_N, 5.20f, 0.00f, 0, "Brouwersgracht"},
-    {C11_WAY_177, C11_WAY_177_N, 2.00f, -3.74f, 2, "Brouwersgracht"},
-    {C11_WAY_178, C11_WAY_178_N, 2.00f, 3.74f, 2, "Brouwersgracht"},
+    {C11_WAY_176, C11_WAY_176_N, 5.20f, 0.00f, 0, "Noordsche Compagniebrug"},
+    {C11_WAY_177, C11_WAY_177_N, 2.00f, -3.74f, 2, "Noordsche Compagniebrug"},
+    {C11_WAY_178, C11_WAY_178_N, 2.00f, 3.74f, 2, "Noordsche Compagniebrug"},
     {C11_WAY_179, C11_WAY_179_N, 5.20f, 0.00f, 0, "Brouwersgracht"},
     {C11_WAY_180, C11_WAY_180_N, 2.00f, -3.74f, 2, "Brouwersgracht"},
     {C11_WAY_181, C11_WAY_181_N, 2.00f, 3.74f, 2, "Brouwersgracht"},
-    {C11_WAY_182, C11_WAY_182_N, 5.20f, 0.00f, 0, ""},
-    {C11_WAY_183, C11_WAY_183_N, 2.00f, -3.74f, 2, ""},
-    {C11_WAY_184, C11_WAY_184_N, 2.00f, 3.74f, 2, ""},
-    {C11_WAY_185, C11_WAY_185_N, 5.20f, 0.00f, 0, "Brouwersgracht"},
-    {C11_WAY_186, C11_WAY_186_N, 2.00f, -3.74f, 2, "Brouwersgracht"},
-    {C11_WAY_187, C11_WAY_187_N, 2.00f, 3.74f, 2, "Brouwersgracht"},
-    {C11_WAY_188, C11_WAY_188_N, 5.20f, 0.00f, 0, "Herengracht"},
-    {C11_WAY_189, C11_WAY_189_N, 2.00f, -3.74f, 2, "Herengracht"},
-    {C11_WAY_190, C11_WAY_190_N, 2.00f, 3.74f, 2, "Herengracht"},
+    {C11_WAY_182, C11_WAY_182_N, 5.20f, 0.00f, 0, "Brouwersgracht"},
+    {C11_WAY_183, C11_WAY_183_N, 2.00f, -3.74f, 2, "Brouwersgracht"},
+    {C11_WAY_184, C11_WAY_184_N, 2.00f, 3.74f, 2, "Brouwersgracht"},
+    {C11_WAY_185, C11_WAY_185_N, 5.20f, 0.00f, 0, ""},
+    {C11_WAY_186, C11_WAY_186_N, 2.00f, -3.74f, 2, ""},
+    {C11_WAY_187, C11_WAY_187_N, 2.00f, 3.74f, 2, ""},
+    {C11_WAY_188, C11_WAY_188_N, 5.20f, 0.00f, 0, "Brouwersgracht"},
+    {C11_WAY_189, C11_WAY_189_N, 2.00f, -3.74f, 2, "Brouwersgracht"},
+    {C11_WAY_190, C11_WAY_190_N, 2.00f, 3.74f, 2, "Brouwersgracht"},
     {C11_WAY_191, C11_WAY_191_N, 5.20f, 0.00f, 0, "Herengracht"},
     {C11_WAY_192, C11_WAY_192_N, 2.00f, -3.74f, 2, "Herengracht"},
     {C11_WAY_193, C11_WAY_193_N, 2.00f, 3.74f, 2, "Herengracht"},
-    {C11_WAY_194, C11_WAY_194_N, 5.20f, 0.00f, 0, "Corsgenbrug"},
-    {C11_WAY_195, C11_WAY_195_N, 2.00f, -3.74f, 2, "Corsgenbrug"},
-    {C11_WAY_196, C11_WAY_196_N, 2.00f, 3.74f, 2, "Corsgenbrug"},
-    {C11_WAY_197, C11_WAY_197_N, 5.20f, 0.00f, 0, "Korsjespoortsteeg"},
-    {C11_WAY_198, C11_WAY_198_N, 2.00f, -3.74f, 2, "Korsjespoortsteeg"},
-    {C11_WAY_199, C11_WAY_199_N, 2.00f, 3.74f, 2, "Korsjespoortsteeg"},
-    {C11_WAY_200, C11_WAY_200_N, 5.20f, 0.00f, 0, "Lijnbaansbrug"},
-    {C11_WAY_201, C11_WAY_201_N, 2.00f, -3.74f, 2, "Lijnbaansbrug"},
-    {C11_WAY_202, C11_WAY_202_N, 2.00f, 3.74f, 2, "Lijnbaansbrug"},
+    {C11_WAY_194, C11_WAY_194_N, 5.20f, 0.00f, 0, "Herengracht"},
+    {C11_WAY_195, C11_WAY_195_N, 2.00f, -3.74f, 2, "Herengracht"},
+    {C11_WAY_196, C11_WAY_196_N, 2.00f, 3.74f, 2, "Herengracht"},
+    {C11_WAY_197, C11_WAY_197_N, 5.20f, 0.00f, 0, "Corsgenbrug"},
+    {C11_WAY_198, C11_WAY_198_N, 2.00f, -3.74f, 2, "Corsgenbrug"},
+    {C11_WAY_199, C11_WAY_199_N, 2.00f, 3.74f, 2, "Corsgenbrug"},
+    {C11_WAY_200, C11_WAY_200_N, 5.20f, 0.00f, 0, "Korsjespoortsteeg"},
+    {C11_WAY_201, C11_WAY_201_N, 2.00f, -3.74f, 2, "Korsjespoortsteeg"},
+    {C11_WAY_202, C11_WAY_202_N, 2.00f, 3.74f, 2, "Korsjespoortsteeg"},
     {C11_WAY_203, C11_WAY_203_N, 5.20f, 0.00f, 0, "Lijnbaansbrug"},
     {C11_WAY_204, C11_WAY_204_N, 2.00f, -3.74f, 2, "Lijnbaansbrug"},
     {C11_WAY_205, C11_WAY_205_N, 2.00f, 3.74f, 2, "Lijnbaansbrug"},
-    {C11_WAY_206, C11_WAY_206_N, 5.20f, 0.00f, 0, "Singel"},
-    {C11_WAY_207, C11_WAY_207_N, 2.00f, -3.74f, 2, "Singel"},
-    {C11_WAY_208, C11_WAY_208_N, 2.00f, 3.74f, 2, "Singel"},
+    {C11_WAY_206, C11_WAY_206_N, 5.20f, 0.00f, 0, "Lijnbaansbrug"},
+    {C11_WAY_207, C11_WAY_207_N, 2.00f, -3.74f, 2, "Lijnbaansbrug"},
+    {C11_WAY_208, C11_WAY_208_N, 2.00f, 3.74f, 2, "Lijnbaansbrug"},
     {C11_WAY_209, C11_WAY_209_N, 5.20f, 0.00f, 0, "Singel"},
     {C11_WAY_210, C11_WAY_210_N, 2.00f, -3.74f, 2, "Singel"},
     {C11_WAY_211, C11_WAY_211_N, 2.00f, 3.74f, 2, "Singel"},
-    {C11_WAY_212, C11_WAY_212_N, 5.20f, 0.00f, 0, "Herengracht"},
-    {C11_WAY_213, C11_WAY_213_N, 2.00f, -3.74f, 2, "Herengracht"},
-    {C11_WAY_214, C11_WAY_214_N, 2.00f, 3.74f, 2, "Herengracht"},
+    {C11_WAY_212, C11_WAY_212_N, 5.20f, 0.00f, 0, "Singel"},
+    {C11_WAY_213, C11_WAY_213_N, 2.00f, -3.74f, 2, "Singel"},
+    {C11_WAY_214, C11_WAY_214_N, 2.00f, 3.74f, 2, "Singel"},
     {C11_WAY_215, C11_WAY_215_N, 5.20f, 0.00f, 0, "Herengracht"},
     {C11_WAY_216, C11_WAY_216_N, 2.00f, -3.74f, 2, "Herengracht"},
     {C11_WAY_217, C11_WAY_217_N, 2.00f, 3.74f, 2, "Herengracht"},
-    {C11_WAY_218, C11_WAY_218_N, 5.20f, 0.00f, 0, "Van Mierlobrug"},
-    {C11_WAY_219, C11_WAY_219_N, 2.00f, -3.74f, 2, "Van Mierlobrug"},
-    {C11_WAY_220, C11_WAY_220_N, 2.00f, 3.74f, 2, "Van Mierlobrug"},
-    {C11_WAY_221, C11_WAY_221_N, 5.20f, 0.00f, 0, "Herenstraat"},
-    {C11_WAY_222, C11_WAY_222_N, 2.00f, -3.74f, 2, "Herenstraat"},
-    {C11_WAY_223, C11_WAY_223_N, 2.00f, 3.74f, 2, "Herenstraat"},
-    {C11_WAY_224, C11_WAY_224_N, 5.20f, 0.00f, 0, "Herengracht"},
-    {C11_WAY_225, C11_WAY_225_N, 2.00f, -3.74f, 2, "Herengracht"},
-    {C11_WAY_226, C11_WAY_226_N, 2.00f, 3.74f, 2, "Herengracht"},
+    {C11_WAY_218, C11_WAY_218_N, 5.20f, 0.00f, 0, "Herengracht"},
+    {C11_WAY_219, C11_WAY_219_N, 2.00f, -3.74f, 2, "Herengracht"},
+    {C11_WAY_220, C11_WAY_220_N, 2.00f, 3.74f, 2, "Herengracht"},
+    {C11_WAY_221, C11_WAY_221_N, 5.20f, 0.00f, 0, "Van Mierlobrug"},
+    {C11_WAY_222, C11_WAY_222_N, 2.00f, -3.74f, 2, "Van Mierlobrug"},
+    {C11_WAY_223, C11_WAY_223_N, 2.00f, 3.74f, 2, "Van Mierlobrug"},
+    {C11_WAY_224, C11_WAY_224_N, 5.20f, 0.00f, 0, "Herenstraat"},
+    {C11_WAY_225, C11_WAY_225_N, 2.00f, -3.74f, 2, "Herenstraat"},
+    {C11_WAY_226, C11_WAY_226_N, 2.00f, 3.74f, 2, "Herenstraat"},
     {C11_WAY_227, C11_WAY_227_N, 5.20f, 0.00f, 0, "Herengracht"},
     {C11_WAY_228, C11_WAY_228_N, 2.00f, -3.74f, 2, "Herengracht"},
     {C11_WAY_229, C11_WAY_229_N, 2.00f, 3.74f, 2, "Herengracht"},
-    {C11_WAY_230, C11_WAY_230_N, 2.30f, 0.00f, 2, "Zwartehandsteeg"},
-    {C11_WAY_231, C11_WAY_231_N, 5.20f, 0.00f, 0, "Torensluis"},
-    {C11_WAY_232, C11_WAY_232_N, 2.00f, -3.74f, 2, "Torensluis"},
-    {C11_WAY_233, C11_WAY_233_N, 2.00f, 3.74f, 2, "Torensluis"},
-    {C11_WAY_234, C11_WAY_234_N, 2.30f, 0.00f, 2, "Spaarpotsteeg"},
-    {C11_WAY_235, C11_WAY_235_N, 2.30f, 0.00f, 2, "Gapersteeg"},
-    {C11_WAY_236, C11_WAY_236_N, 2.30f, 0.00f, 2, "Papenbroekssteeg"},
-    {C11_WAY_237, C11_WAY_237_N, 2.60f, 0.00f, 1, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_238, C11_WAY_238_N, 2.30f, 0.00f, 2, "Spuistraat"},
-    {C11_WAY_239, C11_WAY_239_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_240, C11_WAY_240_N, 2.30f, 0.00f, 2, "Dam"},
-    {C11_WAY_241, C11_WAY_241_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
-    {C11_WAY_242, C11_WAY_242_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
-    {C11_WAY_243, C11_WAY_243_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_230, C11_WAY_230_N, 5.20f, 0.00f, 0, "Herengracht"},
+    {C11_WAY_231, C11_WAY_231_N, 2.00f, -3.74f, 2, "Herengracht"},
+    {C11_WAY_232, C11_WAY_232_N, 2.00f, 3.74f, 2, "Herengracht"},
+    {C11_WAY_233, C11_WAY_233_N, 2.30f, 0.00f, 2, "Zwartehandsteeg"},
+    {C11_WAY_234, C11_WAY_234_N, 5.20f, 0.00f, 0, "Torensluis"},
+    {C11_WAY_235, C11_WAY_235_N, 2.00f, -3.74f, 2, "Torensluis"},
+    {C11_WAY_236, C11_WAY_236_N, 2.00f, 3.74f, 2, "Torensluis"},
+    {C11_WAY_237, C11_WAY_237_N, 2.30f, 0.00f, 2, "Spaarpotsteeg"},
+    {C11_WAY_238, C11_WAY_238_N, 2.30f, 0.00f, 2, "Gapersteeg"},
+    {C11_WAY_239, C11_WAY_239_N, 2.30f, 0.00f, 2, "Papenbroekssteeg"},
+    {C11_WAY_240, C11_WAY_240_N, 2.60f, 0.00f, 1, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_241, C11_WAY_241_N, 2.30f, 0.00f, 2, "Spuistraat"},
+    {C11_WAY_242, C11_WAY_242_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_243, C11_WAY_243_N, 2.30f, 0.00f, 2, "Dam"},
     {C11_WAY_244, C11_WAY_244_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
     {C11_WAY_245, C11_WAY_245_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
     {C11_WAY_246, C11_WAY_246_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
@@ -3694,168 +3712,171 @@ static const GtamsWay C11_WAYS[] = {
     {C11_WAY_250, C11_WAY_250_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
     {C11_WAY_251, C11_WAY_251_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
     {C11_WAY_252, C11_WAY_252_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
-    {C11_WAY_253, C11_WAY_253_N, 5.20f, 0.00f, 0, "Driekoningenstraat"},
-    {C11_WAY_254, C11_WAY_254_N, 2.00f, -3.74f, 2, "Driekoningenstraat"},
-    {C11_WAY_255, C11_WAY_255_N, 2.00f, 3.74f, 2, "Driekoningenstraat"},
-    {C11_WAY_256, C11_WAY_256_N, 5.20f, 0.00f, 0, "Prinsengracht"},
-    {C11_WAY_257, C11_WAY_257_N, 2.00f, -3.74f, 2, "Prinsengracht"},
-    {C11_WAY_258, C11_WAY_258_N, 2.00f, 3.74f, 2, "Prinsengracht"},
-    {C11_WAY_259, C11_WAY_259_N, 2.30f, 0.00f, 2, "Spijkerboorsteeg"},
-    {C11_WAY_260, C11_WAY_260_N, 2.30f, 0.00f, 2, "Treeftsteeg"},
-    {C11_WAY_261, C11_WAY_261_N, 5.20f, 0.00f, 0, "Singel"},
-    {C11_WAY_262, C11_WAY_262_N, 2.00f, -3.74f, 2, "Singel"},
-    {C11_WAY_263, C11_WAY_263_N, 2.00f, 3.74f, 2, "Singel"},
-    {C11_WAY_264, C11_WAY_264_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
-    {C11_WAY_265, C11_WAY_265_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
-    {C11_WAY_266, C11_WAY_266_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
-    {C11_WAY_267, C11_WAY_267_N, 5.20f, 0.00f, 0, "Singel"},
-    {C11_WAY_268, C11_WAY_268_N, 2.00f, -3.74f, 2, "Singel"},
-    {C11_WAY_269, C11_WAY_269_N, 2.00f, 3.74f, 2, "Singel"},
-    {C11_WAY_270, C11_WAY_270_N, 5.20f, 0.00f, 0, "Herengracht"},
-    {C11_WAY_271, C11_WAY_271_N, 2.00f, -3.74f, 2, "Herengracht"},
-    {C11_WAY_272, C11_WAY_272_N, 2.00f, 3.74f, 2, "Herengracht"},
-    {C11_WAY_273, C11_WAY_273_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
-    {C11_WAY_274, C11_WAY_274_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
-    {C11_WAY_275, C11_WAY_275_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_253, C11_WAY_253_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
+    {C11_WAY_254, C11_WAY_254_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_255, C11_WAY_255_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_256, C11_WAY_256_N, 5.20f, 0.00f, 0, "Driekoningenstraat"},
+    {C11_WAY_257, C11_WAY_257_N, 2.00f, -3.74f, 2, "Driekoningenstraat"},
+    {C11_WAY_258, C11_WAY_258_N, 2.00f, 3.74f, 2, "Driekoningenstraat"},
+    {C11_WAY_259, C11_WAY_259_N, 5.20f, 0.00f, 0, "Prinsengracht"},
+    {C11_WAY_260, C11_WAY_260_N, 2.00f, -3.74f, 2, "Prinsengracht"},
+    {C11_WAY_261, C11_WAY_261_N, 2.00f, 3.74f, 2, "Prinsengracht"},
+    {C11_WAY_262, C11_WAY_262_N, 2.30f, 0.00f, 2, "Spijkerboorsteeg"},
+    {C11_WAY_263, C11_WAY_263_N, 2.30f, 0.00f, 2, "Treeftsteeg"},
+    {C11_WAY_264, C11_WAY_264_N, 5.20f, 0.00f, 0, "Singel"},
+    {C11_WAY_265, C11_WAY_265_N, 2.00f, -3.74f, 2, "Singel"},
+    {C11_WAY_266, C11_WAY_266_N, 2.00f, 3.74f, 2, "Singel"},
+    {C11_WAY_267, C11_WAY_267_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
+    {C11_WAY_268, C11_WAY_268_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_269, C11_WAY_269_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_270, C11_WAY_270_N, 5.20f, 0.00f, 0, "Singel"},
+    {C11_WAY_271, C11_WAY_271_N, 2.00f, -3.74f, 2, "Singel"},
+    {C11_WAY_272, C11_WAY_272_N, 2.00f, 3.74f, 2, "Singel"},
+    {C11_WAY_273, C11_WAY_273_N, 5.20f, 0.00f, 0, "Herengracht"},
+    {C11_WAY_274, C11_WAY_274_N, 2.00f, -3.74f, 2, "Herengracht"},
+    {C11_WAY_275, C11_WAY_275_N, 2.00f, 3.74f, 2, "Herengracht"},
     {C11_WAY_276, C11_WAY_276_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
     {C11_WAY_277, C11_WAY_277_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
     {C11_WAY_278, C11_WAY_278_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
-    {C11_WAY_279, C11_WAY_279_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_280, C11_WAY_280_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_281, C11_WAY_281_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_282, C11_WAY_282_N, 5.20f, 0.00f, 0, "Spuistraat"},
-    {C11_WAY_283, C11_WAY_283_N, 2.00f, -3.74f, 2, "Spuistraat"},
-    {C11_WAY_284, C11_WAY_284_N, 2.00f, 3.74f, 2, "Spuistraat"},
-    {C11_WAY_285, C11_WAY_285_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_286, C11_WAY_286_N, 2.30f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_287, C11_WAY_287_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_279, C11_WAY_279_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
+    {C11_WAY_280, C11_WAY_280_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_281, C11_WAY_281_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_282, C11_WAY_282_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_283, C11_WAY_283_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_284, C11_WAY_284_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_285, C11_WAY_285_N, 5.20f, 0.00f, 0, "Spuistraat"},
+    {C11_WAY_286, C11_WAY_286_N, 2.00f, -3.74f, 2, "Spuistraat"},
+    {C11_WAY_287, C11_WAY_287_N, 2.00f, 3.74f, 2, "Spuistraat"},
     {C11_WAY_288, C11_WAY_288_N, 2.30f, 0.00f, 2, ""},
     {C11_WAY_289, C11_WAY_289_N, 2.30f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_290, C11_WAY_290_N, 2.30f, 0.00f, 2, "Spuistraat"},
-    {C11_WAY_291, C11_WAY_291_N, 2.30f, 0.00f, 2, "Raadhuisstraat"},
-    {C11_WAY_292, C11_WAY_292_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_293, C11_WAY_293_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_294, C11_WAY_294_N, 5.20f, 0.00f, 0, "Torensluis"},
-    {C11_WAY_295, C11_WAY_295_N, 2.00f, -3.74f, 2, "Torensluis"},
-    {C11_WAY_296, C11_WAY_296_N, 2.00f, 3.74f, 2, "Torensluis"},
-    {C11_WAY_297, C11_WAY_297_N, 5.20f, 0.00f, 0, "Leliegracht"},
-    {C11_WAY_298, C11_WAY_298_N, 2.00f, -3.74f, 2, "Leliegracht"},
-    {C11_WAY_299, C11_WAY_299_N, 2.00f, 3.74f, 2, "Leliegracht"},
-    {C11_WAY_300, C11_WAY_300_N, 2.30f, 0.00f, 2, "Zwartehandsteeg"},
-    {C11_WAY_301, C11_WAY_301_N, 2.30f, 0.00f, 2, "Mosterdpotsteeg"},
-    {C11_WAY_302, C11_WAY_302_N, 2.60f, 0.00f, 1, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_303, C11_WAY_303_N, 2.60f, 0.00f, 1, "Molsteeg"},
-    {C11_WAY_304, C11_WAY_304_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_305, C11_WAY_305_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_306, C11_WAY_306_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_307, C11_WAY_307_N, 5.20f, 0.00f, 0, "Herengracht"},
-    {C11_WAY_308, C11_WAY_308_N, 2.00f, -3.74f, 2, "Herengracht"},
-    {C11_WAY_309, C11_WAY_309_N, 2.00f, 3.74f, 2, "Herengracht"},
-    {C11_WAY_310, C11_WAY_310_N, 5.20f, 0.00f, 0, "Spuistraat"},
-    {C11_WAY_311, C11_WAY_311_N, 2.00f, -3.74f, 2, "Spuistraat"},
-    {C11_WAY_312, C11_WAY_312_N, 2.00f, 3.74f, 2, "Spuistraat"},
-    {C11_WAY_313, C11_WAY_313_N, 2.30f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_314, C11_WAY_314_N, 2.30f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_315, C11_WAY_315_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_316, C11_WAY_316_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_317, C11_WAY_317_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_318, C11_WAY_318_N, 5.20f, 0.00f, 0, "Singel"},
-    {C11_WAY_319, C11_WAY_319_N, 2.00f, -3.74f, 2, "Singel"},
-    {C11_WAY_320, C11_WAY_320_N, 2.00f, 3.74f, 2, "Singel"},
-    {C11_WAY_321, C11_WAY_321_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
-    {C11_WAY_322, C11_WAY_322_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
-    {C11_WAY_323, C11_WAY_323_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
-    {C11_WAY_324, C11_WAY_324_N, 5.20f, 0.00f, 0, "Singel"},
-    {C11_WAY_325, C11_WAY_325_N, 2.00f, -3.74f, 2, "Singel"},
-    {C11_WAY_326, C11_WAY_326_N, 2.00f, 3.74f, 2, "Singel"},
-    {C11_WAY_327, C11_WAY_327_N, 5.20f, 0.00f, 0, "Paleisstraat"},
-    {C11_WAY_328, C11_WAY_328_N, 2.00f, -3.74f, 2, "Paleisstraat"},
-    {C11_WAY_329, C11_WAY_329_N, 2.00f, 3.74f, 2, "Paleisstraat"},
-    {C11_WAY_330, C11_WAY_330_N, 5.20f, 0.00f, 0, "Keizersgracht"},
-    {C11_WAY_331, C11_WAY_331_N, 2.00f, -3.74f, 2, "Keizersgracht"},
-    {C11_WAY_332, C11_WAY_332_N, 2.00f, 3.74f, 2, "Keizersgracht"},
-    {C11_WAY_333, C11_WAY_333_N, 3.40f, 0.00f, 2, "Korsjespoortsteeg"},
-    {C11_WAY_334, C11_WAY_334_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_335, C11_WAY_335_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_336, C11_WAY_336_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_337, C11_WAY_337_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
-    {C11_WAY_338, C11_WAY_338_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
-    {C11_WAY_339, C11_WAY_339_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_290, C11_WAY_290_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_291, C11_WAY_291_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_292, C11_WAY_292_N, 2.30f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_293, C11_WAY_293_N, 2.30f, 0.00f, 2, "Spuistraat"},
+    {C11_WAY_294, C11_WAY_294_N, 2.30f, 0.00f, 2, "Raadhuisstraat"},
+    {C11_WAY_295, C11_WAY_295_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_296, C11_WAY_296_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_297, C11_WAY_297_N, 5.20f, 0.00f, 0, "Torensluis"},
+    {C11_WAY_298, C11_WAY_298_N, 2.00f, -3.74f, 2, "Torensluis"},
+    {C11_WAY_299, C11_WAY_299_N, 2.00f, 3.74f, 2, "Torensluis"},
+    {C11_WAY_300, C11_WAY_300_N, 5.20f, 0.00f, 0, "Leliegracht"},
+    {C11_WAY_301, C11_WAY_301_N, 2.00f, -3.74f, 2, "Leliegracht"},
+    {C11_WAY_302, C11_WAY_302_N, 2.00f, 3.74f, 2, "Leliegracht"},
+    {C11_WAY_303, C11_WAY_303_N, 2.30f, 0.00f, 2, "Zwartehandsteeg"},
+    {C11_WAY_304, C11_WAY_304_N, 2.30f, 0.00f, 2, "Mosterdpotsteeg"},
+    {C11_WAY_305, C11_WAY_305_N, 2.60f, 0.00f, 1, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_306, C11_WAY_306_N, 2.60f, 0.00f, 1, "Molsteeg"},
+    {C11_WAY_307, C11_WAY_307_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_308, C11_WAY_308_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_309, C11_WAY_309_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_310, C11_WAY_310_N, 5.20f, 0.00f, 0, "Herengracht"},
+    {C11_WAY_311, C11_WAY_311_N, 2.00f, -3.74f, 2, "Herengracht"},
+    {C11_WAY_312, C11_WAY_312_N, 2.00f, 3.74f, 2, "Herengracht"},
+    {C11_WAY_313, C11_WAY_313_N, 5.20f, 0.00f, 0, "Spuistraat"},
+    {C11_WAY_314, C11_WAY_314_N, 2.00f, -3.74f, 2, "Spuistraat"},
+    {C11_WAY_315, C11_WAY_315_N, 2.00f, 3.74f, 2, "Spuistraat"},
+    {C11_WAY_316, C11_WAY_316_N, 2.30f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_317, C11_WAY_317_N, 2.30f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_318, C11_WAY_318_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_319, C11_WAY_319_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_320, C11_WAY_320_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_321, C11_WAY_321_N, 5.20f, 0.00f, 0, "Singel"},
+    {C11_WAY_322, C11_WAY_322_N, 2.00f, -3.74f, 2, "Singel"},
+    {C11_WAY_323, C11_WAY_323_N, 2.00f, 3.74f, 2, "Singel"},
+    {C11_WAY_324, C11_WAY_324_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
+    {C11_WAY_325, C11_WAY_325_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_326, C11_WAY_326_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_327, C11_WAY_327_N, 5.20f, 0.00f, 0, "Singel"},
+    {C11_WAY_328, C11_WAY_328_N, 2.00f, -3.74f, 2, "Singel"},
+    {C11_WAY_329, C11_WAY_329_N, 2.00f, 3.74f, 2, "Singel"},
+    {C11_WAY_330, C11_WAY_330_N, 5.20f, 0.00f, 0, "Paleisstraat"},
+    {C11_WAY_331, C11_WAY_331_N, 2.00f, -3.74f, 2, "Paleisstraat"},
+    {C11_WAY_332, C11_WAY_332_N, 2.00f, 3.74f, 2, "Paleisstraat"},
+    {C11_WAY_333, C11_WAY_333_N, 5.20f, 0.00f, 0, "Keizersgracht"},
+    {C11_WAY_334, C11_WAY_334_N, 2.00f, -3.74f, 2, "Keizersgracht"},
+    {C11_WAY_335, C11_WAY_335_N, 2.00f, 3.74f, 2, "Keizersgracht"},
+    {C11_WAY_336, C11_WAY_336_N, 3.40f, 0.00f, 2, "Korsjespoortsteeg"},
+    {C11_WAY_337, C11_WAY_337_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_338, C11_WAY_338_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_339, C11_WAY_339_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
     {C11_WAY_340, C11_WAY_340_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
     {C11_WAY_341, C11_WAY_341_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
     {C11_WAY_342, C11_WAY_342_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
-    {C11_WAY_343, C11_WAY_343_N, 5.20f, 0.00f, 0, "Singel"},
-    {C11_WAY_344, C11_WAY_344_N, 2.00f, -3.74f, 2, "Singel"},
-    {C11_WAY_345, C11_WAY_345_N, 2.00f, 3.74f, 2, "Singel"},
+    {C11_WAY_343, C11_WAY_343_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
+    {C11_WAY_344, C11_WAY_344_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_345, C11_WAY_345_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
     {C11_WAY_346, C11_WAY_346_N, 5.20f, 0.00f, 0, "Singel"},
     {C11_WAY_347, C11_WAY_347_N, 2.00f, -3.74f, 2, "Singel"},
     {C11_WAY_348, C11_WAY_348_N, 2.00f, 3.74f, 2, "Singel"},
     {C11_WAY_349, C11_WAY_349_N, 5.20f, 0.00f, 0, "Singel"},
     {C11_WAY_350, C11_WAY_350_N, 2.00f, -3.74f, 2, "Singel"},
     {C11_WAY_351, C11_WAY_351_N, 2.00f, 3.74f, 2, "Singel"},
-    {C11_WAY_352, C11_WAY_352_N, 3.40f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_353, C11_WAY_353_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_354, C11_WAY_354_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_355, C11_WAY_355_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_356, C11_WAY_356_N, 5.20f, 0.00f, 0, "Wijdesteeg"},
-    {C11_WAY_357, C11_WAY_357_N, 2.00f, -3.74f, 2, "Wijdesteeg"},
-    {C11_WAY_358, C11_WAY_358_N, 2.00f, 3.74f, 2, "Wijdesteeg"},
-    {C11_WAY_359, C11_WAY_359_N, 3.40f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_360, C11_WAY_360_N, 3.40f, 0.00f, 2, "De Oase"},
-    {C11_WAY_361, C11_WAY_361_N, 3.40f, 0.00f, 2, "De Octopus"},
-    {C11_WAY_362, C11_WAY_362_N, 3.40f, 0.00f, 2, "De Octopus"},
-    {C11_WAY_363, C11_WAY_363_N, 3.40f, 0.00f, 2, "De Octopus"},
-    {C11_WAY_364, C11_WAY_364_N, 2.30f, 0.00f, 2, "Jan Met De Hakengang"},
-    {C11_WAY_365, C11_WAY_365_N, 2.30f, 0.00f, 2, "Jan Met De Hakengang"},
-    {C11_WAY_366, C11_WAY_366_N, 2.60f, 0.00f, 1, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_367, C11_WAY_367_N, 2.30f, 0.00f, 2, "Paleisstraat"},
-    {C11_WAY_368, C11_WAY_368_N, 2.30f, 0.00f, 2, "Gravenstraat"},
-    {C11_WAY_369, C11_WAY_369_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_370, C11_WAY_370_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
-    {C11_WAY_371, C11_WAY_371_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
-    {C11_WAY_372, C11_WAY_372_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_352, C11_WAY_352_N, 5.20f, 0.00f, 0, "Singel"},
+    {C11_WAY_353, C11_WAY_353_N, 2.00f, -3.74f, 2, "Singel"},
+    {C11_WAY_354, C11_WAY_354_N, 2.00f, 3.74f, 2, "Singel"},
+    {C11_WAY_355, C11_WAY_355_N, 3.40f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_356, C11_WAY_356_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_357, C11_WAY_357_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_358, C11_WAY_358_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_359, C11_WAY_359_N, 5.20f, 0.00f, 0, "Wijdesteeg"},
+    {C11_WAY_360, C11_WAY_360_N, 2.00f, -3.74f, 2, "Wijdesteeg"},
+    {C11_WAY_361, C11_WAY_361_N, 2.00f, 3.74f, 2, "Wijdesteeg"},
+    {C11_WAY_362, C11_WAY_362_N, 3.40f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_363, C11_WAY_363_N, 3.40f, 0.00f, 2, "De Oase"},
+    {C11_WAY_364, C11_WAY_364_N, 3.40f, 0.00f, 2, "De Octopus"},
+    {C11_WAY_365, C11_WAY_365_N, 3.40f, 0.00f, 2, "De Octopus"},
+    {C11_WAY_366, C11_WAY_366_N, 3.40f, 0.00f, 2, "De Octopus"},
+    {C11_WAY_367, C11_WAY_367_N, 2.30f, 0.00f, 2, "Jan Met De Hakengang"},
+    {C11_WAY_368, C11_WAY_368_N, 2.30f, 0.00f, 2, "Jan Met De Hakengang"},
+    {C11_WAY_369, C11_WAY_369_N, 2.60f, 0.00f, 1, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_370, C11_WAY_370_N, 2.30f, 0.00f, 2, "Paleisstraat"},
+    {C11_WAY_371, C11_WAY_371_N, 2.30f, 0.00f, 2, "Gravenstraat"},
+    {C11_WAY_372, C11_WAY_372_N, 2.30f, 0.00f, 2, ""},
     {C11_WAY_373, C11_WAY_373_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
     {C11_WAY_374, C11_WAY_374_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
     {C11_WAY_375, C11_WAY_375_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
     {C11_WAY_376, C11_WAY_376_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
     {C11_WAY_377, C11_WAY_377_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
     {C11_WAY_378, C11_WAY_378_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
-    {C11_WAY_379, C11_WAY_379_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_380, C11_WAY_380_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_381, C11_WAY_381_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_382, C11_WAY_382_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_383, C11_WAY_383_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_384, C11_WAY_384_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_385, C11_WAY_385_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_386, C11_WAY_386_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_387, C11_WAY_387_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_388, C11_WAY_388_N, 2.60f, 0.00f, 1, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_389, C11_WAY_389_N, 2.30f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_390, C11_WAY_390_N, 2.60f, 0.00f, 1, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_391, C11_WAY_391_N, 2.30f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_392, C11_WAY_392_N, 2.30f, 0.00f, 2, "Raadhuisstraat"},
-    {C11_WAY_393, C11_WAY_393_N, 2.30f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_394, C11_WAY_394_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_395, C11_WAY_395_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_396, C11_WAY_396_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
-    {C11_WAY_397, C11_WAY_397_N, 2.30f, 0.00f, 2, "Raadhuisstraat"},
-    {C11_WAY_398, C11_WAY_398_N, 2.60f, 0.00f, 1, "Raadhuisstraat"},
-    {C11_WAY_399, C11_WAY_399_N, 2.30f, 0.00f, 2, "Raadhuisstraat"},
-    {C11_WAY_400, C11_WAY_400_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_401, C11_WAY_401_N, 5.20f, 0.00f, 0, "Brouwersgracht"},
-    {C11_WAY_402, C11_WAY_402_N, 2.00f, -3.74f, 2, "Brouwersgracht"},
-    {C11_WAY_403, C11_WAY_403_N, 2.00f, 3.74f, 2, "Brouwersgracht"},
+    {C11_WAY_379, C11_WAY_379_N, 5.20f, 0.00f, 0, "Raadhuisstraat"},
+    {C11_WAY_380, C11_WAY_380_N, 2.00f, -3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_381, C11_WAY_381_N, 2.00f, 3.74f, 2, "Raadhuisstraat"},
+    {C11_WAY_382, C11_WAY_382_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_383, C11_WAY_383_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_384, C11_WAY_384_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_385, C11_WAY_385_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_386, C11_WAY_386_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_387, C11_WAY_387_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_388, C11_WAY_388_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_389, C11_WAY_389_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_390, C11_WAY_390_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_391, C11_WAY_391_N, 2.60f, 0.00f, 1, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_392, C11_WAY_392_N, 2.30f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_393, C11_WAY_393_N, 2.60f, 0.00f, 1, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_394, C11_WAY_394_N, 2.30f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_395, C11_WAY_395_N, 2.30f, 0.00f, 2, "Raadhuisstraat"},
+    {C11_WAY_396, C11_WAY_396_N, 2.30f, 0.00f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_397, C11_WAY_397_N, 5.20f, 0.00f, 0, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_398, C11_WAY_398_N, 2.00f, -3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_399, C11_WAY_399_N, 2.00f, 3.74f, 2, "Nieuwezijds Voorburgwal"},
+    {C11_WAY_400, C11_WAY_400_N, 2.30f, 0.00f, 2, "Raadhuisstraat"},
+    {C11_WAY_401, C11_WAY_401_N, 2.60f, 0.00f, 1, "Raadhuisstraat"},
+    {C11_WAY_402, C11_WAY_402_N, 2.30f, 0.00f, 2, "Raadhuisstraat"},
+    {C11_WAY_403, C11_WAY_403_N, 2.30f, 0.00f, 2, ""},
     {C11_WAY_404, C11_WAY_404_N, 5.20f, 0.00f, 0, "Brouwersgracht"},
     {C11_WAY_405, C11_WAY_405_N, 2.00f, -3.74f, 2, "Brouwersgracht"},
     {C11_WAY_406, C11_WAY_406_N, 2.00f, 3.74f, 2, "Brouwersgracht"},
-    {C11_WAY_407, C11_WAY_407_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_408, C11_WAY_408_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_409, C11_WAY_409_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_407, C11_WAY_407_N, 5.20f, 0.00f, 0, "Brouwersgracht"},
+    {C11_WAY_408, C11_WAY_408_N, 2.00f, -3.74f, 2, "Brouwersgracht"},
+    {C11_WAY_409, C11_WAY_409_N, 2.00f, 3.74f, 2, "Brouwersgracht"},
     {C11_WAY_410, C11_WAY_410_N, 2.30f, 0.00f, 2, ""},
     {C11_WAY_411, C11_WAY_411_N, 2.30f, 0.00f, 2, ""},
-    {C11_WAY_412, C11_WAY_412_N, 2.30f, 0.00f, 2, "Dam"},
+    {C11_WAY_412, C11_WAY_412_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_413, C11_WAY_413_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_414, C11_WAY_414_N, 2.30f, 0.00f, 2, ""},
+    {C11_WAY_415, C11_WAY_415_N, 2.30f, 0.00f, 2, "Dam"},
 };
-static const int C11_WAYS_N = 413;
+static const int C11_WAYS_N = 416;
 
 static const vec2 C11_BRIDGE_0[] = {
     {-831.018f, -230.097f},
@@ -4376,8 +4397,6 @@ static const int C11_WATER_12_TRI[][3] = {
     {3, 0, 1}
 };
 static const int C11_WATER_12_TRI_N = 4;
-
-
 
 static const GtamsWater C11_WATERS[] = {
     {C11_WATER_0, C11_WATER_0_N, C11_WATER_0_TRI, C11_WATER_0_TRI_N},
@@ -7544,9 +7563,8 @@ static const vec2 C11_MASS_84[] = {
     {-792.981f, -772.809f},
     {-808.264f, -781.478f},
     {-808.189f, -781.611f},
-    {-827.150f, -792.093f},
-    {-830.841f, -785.517f},
-    {-833.164f, -781.177f},
+    {-826.539f, -791.756f},
+    {-832.705f, -780.921f},
     {-809.926f, -768.202f},
     {-779.830f, -751.389f},
     {-772.018f, -747.071f},
@@ -7554,10 +7572,9 @@ static const vec2 C11_MASS_84[] = {
     {-758.992f, -745.593f},
     {-755.883f, -751.285f}
 };
-static const int C11_MASS_84_N = 16;
+static const int C11_MASS_84_N = 15;
 
 static const int C11_MASS_84_TRI[][3] = {
-    {0, 14, 15},
     {0, 13, 14},
     {0, 12, 13},
     {0, 11, 12},
@@ -7572,7 +7589,7 @@ static const int C11_MASS_84_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C11_MASS_84_TRI_N = 14;
+static const int C11_MASS_84_TRI_N = 13;
 
 static const vec2 C11_MASS_85[] = {
     {-625.746f, -696.619f},

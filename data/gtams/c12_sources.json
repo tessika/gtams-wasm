@@ -375,17 +375,12 @@
       1584013645
     ],
     "waters_emitted": [
-      25429202,
-      29403640,
-      32050030,
       74041869,
       74041896,
       74041978,
       74042073,
       74082520,
       74084074,
-      92323947,
-      92323954,
       563919504
     ],
     "masses_emitted": [
@@ -1132,11 +1127,6 @@
     },
     {
       "reason": "street-indoor",
-      "id": 38316253,
-      "name": "Aluminiumbrug"
-    },
-    {
-      "reason": "street-indoor",
       "id": 157909443,
       "name": "Vendelstraat"
     },
@@ -1244,11 +1234,6 @@
       "reason": "bridge-prior",
       "id": 88542934,
       "name": "Lommertbrug"
-    },
-    {
-      "reason": "water-prior",
-      "id": 28345098,
-      "name": "Oudezijds Achterburgwal"
     },
     {
       "reason": "water-prior",

@@ -526,8 +526,8 @@ static const vec2 C15_WAY_81[] = {
 static const int C15_WAY_81_N = 2;
 
 static const vec2 C15_WAY_82[] = {
-    {-908.189f, 441.473f},
-    {-901.358f, 275.717f}
+    {-880.000f, 702.018f},
+    {-903.310f, 720.000f}
 };
 static const int C15_WAY_82_N = 2;
 
@@ -544,13 +544,19 @@ static const vec2 C15_WAY_84[] = {
 static const int C15_WAY_84_N = 2;
 
 static const vec2 C15_WAY_85[] = {
+    {-908.189f, 441.473f},
+    {-901.358f, 275.717f}
+};
+static const int C15_WAY_85_N = 2;
+
+static const vec2 C15_WAY_86[] = {
     {-880.000f, 633.745f},
     {-885.340f, 628.794f},
     {-901.971f, 613.204f},
     {-924.119f, 592.217f},
     {-928.914f, 590.648f}
 };
-static const int C15_WAY_85_N = 5;
+static const int C15_WAY_86_N = 5;
 
 static const GtamsWay C15_WAYS[] = {
     {C15_WAY_0, C15_WAY_0_N, 5.20f, 0.00f, 0, "Keizersgracht"},
@@ -635,12 +641,13 @@ static const GtamsWay C15_WAYS[] = {
     {C15_WAY_79, C15_WAY_79_N, 5.20f, 0.00f, 0, "Keizersgracht"},
     {C15_WAY_80, C15_WAY_80_N, 2.00f, -3.74f, 2, "Keizersgracht"},
     {C15_WAY_81, C15_WAY_81_N, 2.00f, 3.74f, 2, "Keizersgracht"},
-    {C15_WAY_82, C15_WAY_82_N, 5.20f, 0.00f, 0, "Herengracht"},
-    {C15_WAY_83, C15_WAY_83_N, 2.00f, -3.74f, 2, "Herengracht"},
-    {C15_WAY_84, C15_WAY_84_N, 2.00f, 3.74f, 2, "Herengracht"},
-    {C15_WAY_85, C15_WAY_85_N, 2.60f, 0.00f, 1, "Herengracht"},
+    {C15_WAY_82, C15_WAY_82_N, 3.40f, 0.00f, 2, "Leidsestraat"},
+    {C15_WAY_83, C15_WAY_83_N, 5.20f, 0.00f, 0, "Herengracht"},
+    {C15_WAY_84, C15_WAY_84_N, 2.00f, -3.74f, 2, "Herengracht"},
+    {C15_WAY_85, C15_WAY_85_N, 2.00f, 3.74f, 2, "Herengracht"},
+    {C15_WAY_86, C15_WAY_86_N, 2.60f, 0.00f, 1, "Herengracht"},
 };
-static const int C15_WAYS_N = 86;
+static const int C15_WAYS_N = 87;
 
 static const vec2 C15_BRIDGE_0[] = {
     {-907.284f, 275.260f},
@@ -1060,8 +1067,6 @@ static const int C15_WATER_4_TRI[][3] = {
     {10, 11, 12}
 };
 static const int C15_WATER_4_TRI_N = 11;
-
-
 
 static const GtamsWater C15_WATERS[] = {
     {C15_WATER_0, C15_WATER_0_N, C15_WATER_0_TRI, C15_WATER_0_TRI_N},

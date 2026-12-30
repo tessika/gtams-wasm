@@ -33,7 +33,6 @@
     26312036,
     35318133,
     311971359,
-    312008625,
     610234801
   ],
   "osm_way_ids": {
@@ -735,7 +734,7 @@
       "name": "Pentagon"
     },
     {
-      "reason": "street-strip",
+      "reason": "street-prior",
       "id": 312008625,
       "name": "Reguliersbreestraat"
     },

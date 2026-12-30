@@ -507,7 +507,7 @@ def main() -> None:
             skipped.append(("street-skip", el["id"], name))
             continue
         pts = line(el)
-        if len(pts) < 2 or not overlaps_box(pts, STRIP, 4.0):
+        if len(pts) < 2 or not (overlaps_box(pts, STRIP, 4.0) or clip_line(pts, STRIP)):  # a long straight street has no mapped point near a strip it crosses
             continue
         cx, cz = centroid(pts)
         if el["id"] in base_emitted:
@@ -521,7 +521,7 @@ def main() -> None:
             # Seam continuation: a prior unit emitted this way but it crosses into this
             # strip. Emit the clipped half; the prior half meets it at the seam edge.
             inner = (STRIP[0] + 0.5, STRIP[1] - 0.5, STRIP[2] + 0.5, STRIP[3] - 0.5)
-            if not any(in_box(x, z, inner) for x, z in pts):
+            if not any(line_len(q) > 1.5 for q in clip_line(pts, inner)):  # by length inside, not by mapped points: a street cutting a corner has none there
                 skipped.append(("street-prior", el["id"], name))
                 continue
             seam_continuations.append(el["id"])
@@ -554,7 +554,7 @@ def main() -> None:
             skipped.append(("bridge-layer", el["id"], tags.get("name") or ""))
             continue
         pts = line(el)
-        if len(pts) < 2 or not overlaps_box(pts, STRIP, 8.0):
+        if len(pts) < 2 or not (overlaps_box(pts, STRIP, 8.0) or clip_line(pts, STRIP)):
             continue
         if el["id"] in base_emitted or el["id"] in prior_ids:
             skipped.append(("bridge-prior", el["id"], tags.get("name") or ""))
