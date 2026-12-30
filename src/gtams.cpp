@@ -7833,6 +7833,13 @@ struct Kit {
                            {"BREAK BATTLE", "2 V 2  CASH PRIZE", "ST. ANN'S GYM"},
                            {"MIXTAPE 6", "DOG DAYS", "OUT NOW"},
                            {"PSYCHIC", "$5 SPECIAL", "WALK IN"}};
+#if GTAMS
+    const char *nl[][3] = {{"KAT KWIJT", "luistert naar 'Mokum'", "020-5550142"}, {"DRUM & BASS", "VRIJDAG IN DE KELDER", "5 EURO"}, {"GITAARLES", "OOK BEGINNERS", "020-5550117"},
+                           {"VERHUIZEN?", "MAN MET BAKFIETS", "020-5550199"}, {"OPEN PODIUM", "DINSDAG 21.00", "GRATIS"}, {"VRIJMARKT", "ZONDAG 10 UUR", "OP HET PLEIN"},
+                           {"KAMER TE HUUR", "3 HOOG ACHTER", "GEEN BAD"}, {"PUNK MATINEE", "4 BANDS", "ZONDAG 15.00"}, {"FIETS GEZOCHT", "WAS ZWART", "MET SLOT"},
+                           {"QUIZAVOND", "TEAMS VAN 4", "WOENSDAG"}, {"GRACHTENLOOP", "10 KM", "DOE MEE"}, {"WAARZEGGER", "5 EURO", "LOOP BINNEN"}};
+    memcpy(po, nl, sizeof po);
+#endif
     unsigned pc[] = {0xf4f0e2, 0x20d08a, 0xf0e060, 0xf08a5a, 0x9ac0f0, 0xf05a78, 0xe8e0d0, 0xf0f0f0, 0xf7b32b, 0x7ee0d0, 0xd8301f, 0xc8a0f0};
     for (int i = 0; i < 12; i++)
       tPosters[i] = A.add(180, 250, [&](Paint &p) {
@@ -13869,6 +13876,21 @@ struct Kit {
       float q = dx > c ? a + .3f : b - 1.6f;
       decal(m, {q, 2.1f, .19f}, {1.2f, 0, 0}, {0, .46f, 0}, tCoffeeNeon, .34f);
     } else
+#endif
+#if GTAMS
+    if (s.trade == 'v' && k >= 16) {  // a club, theatre or arcade: neon round the board and the door, bulbs under the canopy
+      static const unsigned neonC[] = {0xff2a6a, 0x3ad0ff, 0xffb020, 0xc040ff, 0xff3030};
+      const unsigned n0 = neonC[(k * 7 + seed) % 5], n1 = neonC[(k * 3 + seed + 2) % 5];
+      m.st = S(rgb(n0) * .55f, M_GLOW, .4f, .1f);
+      for (float y : {sg - .02f, st - .02f}) m.bbox({x0 + .06f, y, .22f}, {x0 + w - .06f, y + .05f, .29f}, 16);
+      m.st = S(rgb(n1) * .55f, M_GLOW, .4f, .1f);
+      for (float q : {x0 + .04f, x0 + w - .1f}) m.bbox({q, .3f, .28f}, {q + .06f, sg - .06f, .35f}, 16);
+      for (float q : {dx - .06f, dx + dw}) m.bbox({q, .1f, .16f}, {q + .05f, 2.5f, .21f}, 16);
+      m.st = S(rgb(0xffe0a0) * .6f, M_GLOW, .4f, .2f);
+      const int nb = (int)(w / .38f);
+      for (int i = 0; i < nb; i++) m.bbox({x0 + (i + .5f) * w / nb - .035f, sg - .12f, .30f}, {x0 + (i + .5f) * w / nb + .035f, sg - .05f, .37f}, 16);
+      if (lights.size() < 48) lights.push_back({xform(m.X, {c, 2.6f, 1.4f}), rgb(n0) * 1.4f, 8.f});
+    }
 #endif
     if (r.chance(.45f)) {
       float q = dx > c ? a + .3f : b - 1.6f;
@@ -31052,6 +31074,8 @@ struct Kit {
 #include "gtams/facades_showcase.inc"  // dev-only preview of it, off by default (wasm_dev_facade_showcase)
 #include "gtams/landmarks.inc"         // Royal Palace, Centraal and its sheds: claimed masses with their own models
 #include "gtams/house_fronts.inc"      // the facade library on the centre's street and canal walls
+#include "gtams/red.inc"               // De Wallen: the red windows
+#include "gtams/street_extras.inc"     // terraces, waste containers, bags and flags in the larger streets
 #include "gtams/c01_kit.inc"
 #include "gtams/c02_kit.inc"
 #include "gtams/c03_kit.inc"
@@ -34307,6 +34331,49 @@ static Look randomLook(Rng &r) {
   for (vec3 *c : {&l.top, &l.top2, &l.pants, &l.hat, &l.bagC}) *c = worn(*c);
   return l;
 }
+#if GTAMS
+// Who is about where people go out: in De Wallen, and after dark on the Leidseplein and the Rembrandtplein, many are
+// dressed for the evening: short dresses and heels, open shirts, suits.
+static Look nightLook(Rng &r, vec3 p) {
+  Look l = randomLook(r);
+  const bool dark = gEnv.hour > 18.5f || gEnv.hour < 5.5f, red = gtamsRedLight(p.x, p.z),
+             party = red || (p.x > -1330 && p.x < -1100 && p.z > 860 && p.z < 1180) || (p.x > -330 && p.x < -150 && p.z > 700 && p.z < 840);
+  if (!party || !r.chance(red ? (dark ? .72f : .35f) : dark ? .5f : 0.f)) return l;
+  auto pk = [&](std::initializer_list<unsigned> c) { return rgb(c.begin()[r.i((int)c.size())]); };
+  l.phones = l.stripes = l.capBack = l.glasses = false;
+  l.wear = 0;
+  l.hatT = 0;
+  l.bag = 0;
+  if (l.fem || r.chance(red ? .45f : .2f)) {
+    l.fem = l.skirt = true;
+    l.beard = 0;
+    l.topT = 0;
+    l.longS = r.chance(.25f);
+    l.top = l.pants = pk({0xc01830, 0x17171c, 0xd83a86, 0xc09a3a, 0x3a2a7a, 0x1a7a72, 0xb8b4bc});
+    l.top2 = l.top;
+    l.trim = r.chance(.7f) ? l.skin : pk({0x1c1a1e, 0x2a1a24});
+    l.baggy = 1.f;
+    l.bulk = std::min(l.bulk, 1.f);
+    l.belly = 0;
+    l.hairT = (int[]){1, 1, 4, 5, 9}[r.i(5)];
+    l.shoeT = r.chance(.4f) ? 2 : 1;
+    l.shoe = pk({0x17171a, 0xa01828, 0xb89a50});
+    if (r.chance(.4f)) l.bag = 4, l.bagC = pk({0x17171a, 0x8a1a2a, 0xb89a50});
+  } else {
+    l.topT = r.chance(.45f) ? 4 : 2;
+    l.open = true;
+    l.top = pk({0x1a1a20, 0x26304a, 0x4a1a28, 0x2e2e34});
+    l.top2 = pk({0xe4e0d8, 0x17171c, 0x8a1a2a, 0x2a4a7a});
+    l.pants = pk({0x1a1a20, 0x26282e, 0x2a3650});
+    l.baggy = 1.05f;
+    l.shoeT = 1;
+    l.shoe = rgb(0x17171a);
+  }
+  return l;
+}
+#else
+static Look nightLook(Rng &r, vec3) { return randomLook(r); }
+#endif
 // How Riyadh dresses: white thobes with a headcloth, abayas in black and in colour, and everybody else in what they like.
 static Look riyadhLook(Rng &r) {
   Look l = citizenLook(r);
@@ -55302,6 +55369,7 @@ struct Life {
       const bool heart = station || leidseplein || rembrandtplein || gtamsOnDam(p.x, p.z) || Kit::gtamsCorridorDense(p.x, p.z);
       // The big parks fill up by day (joggers, strollers, picnics) and empty after dark.
       const bool park = !heart && gtamsInPark(p.x, p.z);
+      if (gtamsRedLight(p.x, p.z)) return hourly(h, .66f, 1.f, .82f) * (1 - .28f * gEnv.rain);  // De Wallen is full from dusk until the small hours
       a = heart  ? hourly(h, .80f, .90f, .34f)
           : park ? hourly(h, .82f, .52f, .03f)
           : gtamsOnSquare(p.x, p.z) ? hourly(h, .62f, .70f, .22f)
@@ -55560,7 +55628,7 @@ struct Life {
     const bool light = h > 6.2f && h < 20, times = ds == DS_THEATER && p.x > 200;
     n.want = r.r(1.05f, 1.62f);
     n.lat = clampf(n.lat, at(n.link).lo, at(n.link).hi);
-    n.look = ds == DS_TAHLIA ? riyadhLook(r) : randomLook(r);
+    n.look = ds == DS_TAHLIA ? riyadhLook(r) : nightLook(r, p);
     const bool green = kind == WalkNet::PATH || kind == WalkNet::DRIVE || kind == WalkNet::PIER,
                home = kind == WalkNet::TOWN || ds == DS_HELLS || ds == DS_TURTLE || ds == DS_UPPER;
     if ((times || ds == DS_BRIDGE) && u < .34f) {

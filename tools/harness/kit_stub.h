@@ -19,7 +19,8 @@ struct Kit {
   static constexpr int GTAMS_INN0 = 6;
   static inline int gtamsFasciaHotel = 100;
   int gtamsFasciaBase = -1;
-  static inline int gtamsFasciaTrade = -1;  // trade boards are drawing only
+  static unsigned gfHash(unsigned a, unsigned b) { unsigned h = a * 0x9E3779B1u ^ (b + 0x7F4A7C15u + (a << 6) + (a >> 2)); h ^= h >> 15; h *= 0x2C1B3C6Du; h ^= h >> 12; return h; }  // facades.inc
+  static inline int gtamsFasciaTrade = 200;  // trade boards are drawing only
   std::vector<vec2> gtamsShopMids;  // filled by gtamsShops (house_fronts.inc reads it)
   static const std::vector<Fa> &fascias() { static std::vector<Fa> f(40, Fa{""}); return f; }
   static int gtamsRetailFascia(const char *b) {

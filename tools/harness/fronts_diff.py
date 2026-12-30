@@ -43,7 +43,24 @@ _coll = open(os.path.join(ref, "frames.txt")).read() if os.path.exists(os.path.j
 COLLIDING = {(k, int(n)) for a, b, c, d in _re.findall(r"collision (\w)(\d+) / (\w)(\d+)", _coll) for k, n in ((a, b), (c, d))}
 fixed = [k for k in lost + gain if pure(k[2], k[3]) and (k[0], k[1]) in COLLIDING]
 if fixed: print(f"collision fixes in the pure-Nieuwmarkt zone (allowed): {len(fixed)}")
-bad = sum(pure(k[2], k[3]) and (k[0], k[1]) not in ALLOW and (k[0], k[1]) not in COLLIDING for k in lost + gain)
+# User-requested (2026-12-30): the Red Light District (red windows instead of generic shops; the shape of
+# gtamsRedLight in query.inc) and shops along the pedestrian shopping streets. The square itself, 110 m
+# round (0, 20), stays strict.
+def _seg(x, z, a, b):
+    dx, dz = b[0] - a[0], b[1] - a[1]
+    t = min(1, max(0, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz)))
+    return ((x - a[0] - dx * t) ** 2 + (z - a[1] - dz * t) ** 2) ** .5
+_RL = [(-12, -176), (-46, -122), (-84, -74), (-118, -30), (-152, 24), (-196, 62)]
+def wallen(x, z, g=14):
+    return (min(_seg(x, z, _RL[i], _RL[i + 1]) for i in range(5)) < 34 + g or _seg(x, z, (-146, -185), (-219, -133)) < 42 + g
+            or _seg(x, z, (-146, -185), (-84, -74)) < 26 + g)
+def asked(k):
+    return k[0] == "S" and (wallen(k[2], k[3]) and k[2] ** 2 + (k[3] - 20) ** 2 > 70 ** 2 or k[2] ** 2 + (k[3] - 20) ** 2 > 110 ** 2)
+req = [k for k in lost + gain if pure(k[2], k[3]) and asked(k)]
+if req: print(f"requested changes in the zone (De Wallen, pedestrian shopping streets): {len(req)}")
+left = [k for k in lost + gain if pure(k[2], k[3]) and not asked(k) and (k[0], k[1]) not in ALLOW and (k[0], k[1]) not in COLLIDING]
+for k in left: print("  strict zone:", k, "removed" if k in lost else "added")
+bad = sum(not asked(k) and pure(k[2], k[3]) and (k[0], k[1]) not in ALLOW and (k[0], k[1]) not in COLLIDING for k in lost + gain)
 if bad: print(f"FAIL: {bad} storefronts changed inside the pure-Nieuwmarkt zone")
 _cf = os.path.join(cur, "frames.txt")
 _m = _re.search(r"board collisions (\d+)", open(_cf).read()) if os.path.exists(_cf) else None

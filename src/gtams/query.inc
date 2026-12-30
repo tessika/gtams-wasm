@@ -322,6 +322,17 @@ static bool gtamsOnSquare(float x, float z) {
 }
 // C-07a: the Dam Square ring lives in dam_data.inc, hand-authored because GTAMS_SQUARE is the
 // Nieuwmarkt. Thirteen corners, so no box-index entry; bustle asks per walk link, not per frame.
+// The Red Light District: within `w` metres of the Oudezijds Achterburgwal from its head down to the Damstraat, of the
+// Oude Kerk, or of the lanes between them. The Nieuwmarkt square and its own streets stay out of it.
+static const vec2 GTAMS_REDLIGHT[] = {{-12, -176}, {-46, -122}, {-84, -74}, {-118, -30}, {-152, 24}, {-196, 62}};
+static const int GTAMS_REDLIGHT_N = 6;
+static bool gtamsRedLight(float x, float z, float grow = 0) {
+  if (x * x + (z - 20) * (z - 20) < 80.f * 80.f) return false;
+  float t = 0;
+  for (int i = 0; i + 1 < GTAMS_REDLIGHT_N; i++)
+    if (gtamsSegDist(x, z, GTAMS_REDLIGHT[i], GTAMS_REDLIGHT[i + 1], t) < 34.f + grow) return true;
+  return gtamsSegDist(x, z, {-146, -185}, {-219, -133}, t) < 42.f + grow || gtamsSegDist(x, z, {-146, -185}, {-84, -74}, t) < 26.f + grow;
+}
 static bool gtamsOnDam(float x, float z) {
   return x > -556.f && x < -398.9f && z > -112.f && z < 37.5f && gtamsPointIn(x, z, DAM_SQUARE, DAM_SQUARE_N);
 }

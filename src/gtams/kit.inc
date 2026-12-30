@@ -728,7 +728,14 @@
   // fascias() starts with this many generic Dutch trade boards (BRUIN CAFE .. PROEFLOKAAL); every
   // board after them is a named brand, a coffeeshop or a hotel and is only drawn at its address.
   static constexpr int GTAMS_GENERIC_FASCIA = 16;
+  struct GtamsShopAt {
+    vec2 mid, inward;
+    float w;
+    int fascia;
+  };
+  std::vector<GtamsShopAt> gtamsShopsAt;  // every front this tile drew, for the terraces and A-boards (street_extras.inc)
   void gtamsShops(float x0, float x1, float z0, float z1) {
+    gtamsShopsAt.clear();
     int fasN = (int)fascias().size();
     // Named coffeeshop boards live past gtamsFasciaBase; random block fronts must never pick one,
     // a shop name belongs to one accurate address only.
@@ -758,8 +765,11 @@
       if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) return;
       // Wide streets set their buildings back from the ribbon (Damrak's walls sit ~20 m out);
       // the gate reaches that far so a wall facing a real street still wears a storefront.
-      if (gtamsStreetDist(out.x, out.y) > streetReach) return;
-      if (gtamsStreetCorridor(out.x, out.y) < shopCorridorMin) return;
+      // A pedestrian shopping street (Kalverstraat, Nieuwendijk, the Negen Straatjes' ends) has no carriageway: there a
+      // wall counts when a real business stands at it.
+      const bool walkStreet = gtamsWayWidthAt(out.x, out.y, 2) >= 3.2f && gtamsTradeBoard(mid, 0) >= 0;
+      if (gtamsStreetDist(out.x, out.y) > streetReach && !walkStreet) return;
+      if (gtamsStreetCorridor(out.x, out.y) < (walkStreet ? 4.6f : shopCorridorMin)) return;
       float shopW = std::min(w - .3f, 7.2f);
       // The joinery is built facing local +z, so the facade normal must point at the street and the
       // frame must stay right-handed (r x up = n) or the lettering mirrors. The right vector comes
@@ -784,9 +794,11 @@
       // McDonald's or a Gucci on any wall.
       int fascia = (b.seed + e) % std::min(fasN, GTAMS_GENERIC_FASCIA);
       if (const int tb = gtamsTradeBoard(mid, b.seed + e); tb >= 0) fascia = tb;
-      int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
+      const int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
+      if (cf < 0 && gtamsRedLight(mid.x, mid.y) && gfHash(b.seed, e + 31u) % 100 < 72) return;  // De Wallen: red windows instead (red.inc)
       if (cf >= 0) fascia = cf;
       shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
+      gtamsShopsAt.push_back({mid, inward, shopW, fascia});
       taken.push_back({key.x, key.y});
       gtamsShopMids.push_back(mid);
       placed++;
@@ -1116,6 +1128,7 @@
         hotelDoor(mesh, 0, sl.w, l, GTAMS_INN0 + (fascia - gtamsFasciaHotel));
       } else {
         shopLite(mesh, 0, sl.w, 12.f, fascia, 0xc8b8a0, 9100 + i);
+        gtamsShopsAt.push_back({o + r * (sl.w * .5f), sl.inward, sl.w, fascia});
       }
     }
   }
@@ -1453,9 +1466,11 @@
     if (gtamsHitsTile(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N, x0, x1, z0, z1)) gtamsWaterPoly(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N);
     gtamsShops(x0, x1, z0, z1);
     gtamsRetailFronts(x0, x1, z0, z1);
+    gtamsRedWindows(x0, x1, z0, z1, true);  // De Wallen (red.inc): before the houses, which then keep a plain ground floor there
     gtamsHouseFronts(x0, x1, z0, z1, true);  // the canal-house fronts (house_fronts.inc)
     gtamsStreetLife(x0, x1, z0, z1);
     gtamsStreetDress(x0, x1, z0, z1, true);
+    gtamsStreetExtras(x0, x1, z0, z1);  // terraces, containers, bags, flags (street_extras.inc)
     gtamsBikeRacks(x0, x1, z0, z1);
     gtamsCanalExits(x0, x1, z0, z1);
     if (!gtamsOwnerTile(x0, x1, z0, z1)) return;
@@ -1472,6 +1487,7 @@
     if (gtamsHitsTile(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N, x0, x1, z0, z1)) gtamsWaterPoly(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N);
     gtamsShops(x0, x1, z0, z1);
     gtamsRetailFronts(x0, x1, z0, z1);
+    gtamsRedWindows(x0, x1, z0, z1, false);  // De Wallen (red.inc): before the houses, which then keep a plain ground floor there
     gtamsHouseFronts(x0, x1, z0, z1, false);  // the canal-house fronts (house_fronts.inc)
     gtamsStreetDress(x0, x1, z0, z1, false);
     if (gtamsOwnerTile(x0, x1, z0, z1)) gtamsWaag(false);

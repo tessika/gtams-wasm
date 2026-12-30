@@ -1,0 +1,163 @@
+// ---- What stands and hangs in the larger streets ----
+// Cafe terraces in front of the bars, cafes and restaurants, A-boards beside shops, the city's underground waste
+// containers with a pile of bags somebody left next to them, and Amsterdam flags on cables across the shopping
+// streets. Near tiles only. Everything stands on pavement or a square, clear of road, bike lane, water and of the line
+// people walk (gtamsWalkClear). The Nieuwmarkt square keeps its own furniture. Included in Kit after red.inc.
+
+// Farther than d from every walking line (the middle of each footway, where the crowd goes).
+static bool gtamsWalkClear(float x, float z, float dist) {
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.wayN; i++) {
+      const GtamsWay &w = u.ways[i];
+      if (w.kind != 2 || !gtamsBoxHit(gi.way[gi.wOff[u.slot] + i], x, z)) continue;
+      for (int k = 0; k + 1 < w.n; k++) {
+        const vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
+        const float L = len(d);
+        float t = 0;
+        if (L < 1e-3f) continue;
+        const vec2 n{-d.y / L, d.x / L};
+        if (gtamsSegDist(x, z, a + n * w.offset, b + n * w.offset, t) < dist) return false;
+      }
+    }
+  return true;
+}
+// An underground container's street part: a steel column with a hatch, the lid's colour says what goes in.
+void gtamsWasteColumn(vec2 p, float yaw, int kind) {
+  static const unsigned lid[] = {0x3a3e42, 0x1f5fae, 0xe07a1c, 0x2f7a3a};  // rest, paper, plastic, glass
+  static const Finish steel = S(0x6a7074, M_METAL, .5f, 0, .5f);
+  MB m = mb();
+  m.X = mAt({p.x, .04f, p.y}, yaw);
+  m.st = S(0x8c9092, M_METAL, .6f, 0, .4f);
+  m.bbox({-.85f, 0, -.85f}, {.85f, .02f, .85f}, 4);  // the platform that lifts out with it
+  m.st = steel;
+  m.bbox({-.34f, .02f, -.32f}, {.34f, 1.18f, .32f}, 4);
+  m.st = S(lid[kind & 3], M_PAINT, .45f);
+  m.bbox({-.36f, 1.18f, -.34f}, {.36f, 1.34f, .34f});
+  m.bbox({-.26f, .78f, .32f}, {.26f, 1.1f, .37f}, 16);
+  m.st = S(0x16181a, M_PLAIN, .6f);
+  m.bbox({-.2f, .98f, .37f}, {.2f, 1.02f, .41f}, 16);
+  m.st = S(0xe8e6e0, M_PLAIN, .6f);
+  m.bbox({-.13f, .42f, .32f}, {.13f, .62f, .326f}, 16);
+  solid(SOL_BOX, {p.x, 0, p.y}, {.36f, 0, .36f}, yaw, 0, 1.38f, 1.38f, SF_METAL, true);
+}
+// A vertical city flag hanging from (x, y): red, a black pale with three white crosses, red. r: along its width.
+void gtamsCityFlag(MB &m, vec3 top, vec3 r, float w, float h) {
+  const vec3 n = norm(cross(r, vec3{0, 1, 0}));
+  for (float s : {1.f, -1.f}) {
+    auto strip = [&](float a, float b, float y0, float y1, float off, unsigned c) {
+      const vec3 o = top + n * (s * off), p = r * (s > 0 ? a : b), q = r * (s > 0 ? b : a);
+      m.st = S(c, M_CLOTH, .85f);
+      m.quad(o + p + vec3{0, y0, 0}, o + q + vec3{0, y0, 0}, o + q + vec3{0, y1, 0}, o + p + vec3{0, y1, 0});
+    };
+    strip(-w * .5f, -w * .17f, -h, 0, .01f, 0xc8202a);
+    strip(-w * .17f, w * .17f, -h, 0, .01f, 0x161618);
+    strip(w * .17f, w * .5f, -h, 0, .01f, 0xc8202a);
+    m.st = S(0xf0eee8, M_CLOTH, .85f);
+    for (int k = 0; k < 3; k++) {  // the crosses of Saint Andrew
+      const vec3 c = top + n * (s * .02f) + vec3{0, -h * (.22f + .28f * k), 0};
+      const float g = w * .13f, t = w * .035f;
+      for (float d : {1.f, -1.f}) {
+        const vec3 u = norm(r * d + vec3{0, 1, 0}) * g, v = cross(n * s, norm(u)) * t;
+        m.quad(c - u - v, c + u - v, c + u + v, c - u + v);
+      }
+    }
+  }
+}
+void gtamsStreetExtras(float x0, float x1, float z0, float z1) {
+  auto owned = [&](vec2 p) { return p.x >= x0 && p.x < x1 && p.y >= z0 && p.y < z1; };
+  const vec2 mid{(x0 + x1) * .5f, (z0 + z1) * .5f};
+  if (mid.x > -130 && mid.x < 110 && mid.y > -110 && mid.y < 150 && !gtamsRedLight(mid.x, mid.y)) return;
+  auto open = [&](vec2 p, float walk) { return gtamsDressOpen(p.x, p.y) && !gtamsInCarriage(p.x, p.y, -.7f) && gtamsWalkClear(p.x, p.y, walk); };
+  // terraces and A-boards, front by front
+  int tables = 0, boards = 0;
+  for (const GtamsShopAt &s : gtamsShopsAt) {
+    if (s.fascia < 0 || s.fascia >= (int)fascias().size()) continue;
+    const char tr = fascias()[s.fascia].trade;
+    const vec2 r = gtamsFrontRight(s.inward), n = s.inward * -1.f;
+    const unsigned h = gfHash((unsigned)(int)(s.mid.x * 8), (unsigned)(int)(s.mid.y * 8));
+    if (strchr("brcp", tr) && tables < 8 && gtamsStreetCorridor(s.mid.x + n.x * 2, s.mid.y + n.y * 2) >= 8.5f) {
+      const int rows = gtamsStreetCorridor(s.mid.x + n.x * 2, s.mid.y + n.y * 2) >= 16.f ? 2 : 1;
+      for (int row = 0; row < rows; row++)
+        for (float u : {-2.4f, 0.f, 2.4f}) {
+          if (tables >= 8 || (row == 0 && fabsf(u) < 1 && rows == 1 && s.w < 5)) continue;
+          if (row == 0 && fabsf(u) < 1) continue;  // the way in stays open
+          const vec2 p = s.mid + n * (1.75f + row * 2.5f) + r * u;
+          if (!open(p, 1.5f) || !open(p + n * .9f, 1.f)) continue;
+          wTable(p.x, p.y, .04f, (int)(h + row * 7 + (int)(u * 3)) & 0xffff, (h >> 3) & 1 || row);
+          tables++;
+        }
+    } else if (h % 100 < 34 && boards < 4) {
+      const vec2 p = s.mid + n * 1.35f + r * (s.w * .5f - .5f);
+      if (!open(p, .85f)) continue;
+      aFrame(p.x, p.y, atan2f(n.x, n.y) + ((h >> 8) & 1 ? .25f : -.2f), tPosters[(h >> 4) % 12]);
+      boards++;
+    }
+  }
+  // containers, bags and flags along the streets
+  int waste = 0, flags = 0, bags = 0;
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.wayN; i++) {
+      const GtamsWay &w = u.ways[i];
+      if (fabsf(w.offset) > .01f || !(gtamsCarriage(w.kind) || (w.kind == 2 && w.width >= 4.f)) || !gtamsHitsTile(w.p, w.n, x0 - 6, x1 + 6, z0 - 6, z1 + 6)) continue;
+      float walked = (float)(i % 7) * 7.f;
+      for (int k = 0; k + 1 < w.n; k++) {
+        const vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
+        const float L = len(d);
+        if (L < .5f) continue;
+        const vec2 t = d * (1.f / L), n{-t.y, t.x};
+        for (float s = 24.f - fmodf(walked, 24.f); s < L; s += 24.f) {
+          const vec2 c = a + t * s;
+          if (!lmIn(c, x0 - 12, x1 + 12, z0 - 12, z1 + 12)) continue;
+          const unsigned h = gfHash((unsigned)(int)(c.x * 4), (unsigned)(int)(c.y * 4));
+          const float cor = gtamsStreetCorridor(c.x, c.y);
+          if (h % 5 == 0 && flags < 2 && owned(c) && cor >= 6.5f && (gtamsCorridorDense(c.x, c.y) || w.kind != 0)) {
+            // flags on a cable from front to front
+            float hit[2] = {0, 0};
+            for (int q = 0; q < 2; q++)
+              for (float g = 2; g < 13; g += .25f)
+                if (gtamsInsideMass(c.x + n.x * (q ? -g : g), c.y + n.y * (q ? -g : g))) {
+                  hit[q] = g;
+                  break;
+                }
+            if (hit[0] > 0 && hit[1] > 0) {
+              const vec2 A = c + n * hit[0], B = c - n * hit[1];
+              const float y = 6.6f, W = len(A - B);
+              MB m = mb();
+              m.st = S(0x2a2c2e, M_METAL, .5f, 0, .5f);
+              m.cyl({A.x, y, A.y}, {B.x, y, B.y}, .018f, .018f, 4, false);
+              const int cn = std::max(1, (int)(W / 3.4f));
+              for (int q = 0; q < cn; q++) {
+                const vec2 p = A + (B - A) * ((q + .5f) / cn);
+                gtamsCityFlag(m, {p.x, y, p.y}, {n.x, 0, n.y}, .95f, 1.7f);
+              }
+              flags++;
+              continue;
+            }
+          }
+          if (cor < 9.f) continue;
+          for (float side : {(h & 64) ? 1.f : -1.f, (h & 64) ? -1.f : 1.f}) {
+            bool done = false;
+            for (float g = .9f; g < 4.6f && !done; g += .6f) {
+              const vec2 p = c + n * (side * (w.width * .5f + g)), p2 = p + t * 1.75f, p3 = p + t * 3.3f;
+              const float yaw = atan2f(-n.x * side, -n.y * side);
+              if (!owned(p)) continue;
+              if (h % 5 < 3 && waste < 2) {
+                if (!open(p, .95f) || !open(p2, .95f)) continue;
+                gtamsWasteColumn(p, yaw, (h >> 9) & 1 ? 0 : 3);
+                gtamsWasteColumn(p2, yaw, 1 + ((h >> 10) & 1));
+                if ((h >> 11) % 3 && open(p3, .8f)) garbage(p3.x, p3.y, 4 + (h >> 13) % 4, (int)(h & 0xffff), .5f);
+                waste++;
+                done = true;
+              } else if (h % 5 == 3 && bags < 2 && open(p, .8f)) {
+                garbage(p.x, p.y, 3 + (h >> 13) % 5, (int)(h & 0xffff), .5f);
+                bags++;
+                done = true;
+              }
+            }
+            if (done) break;
+          }
+        }
+        walked += L;
+      }
+    }
+}

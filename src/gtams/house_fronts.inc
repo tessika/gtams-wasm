@@ -3,7 +3,7 @@
 // (facades.inc, ASSETS.md §10): a row of canal houses per wall, the style picked by district.
 // Walls with a shopfront, branded front or coffeeshop get the houses with a plain ground floor
 // behind the shop; a hotel gets one style along its whole front. Leaves alone: landmarks; the
-// Nieuwmarkt base unit (the reference area, by agreement) and the station unit; tall institutional
+// Nieuwmarkt base unit outside De Wallen (the reference area, by agreement) and the station unit; tall institutional
 // blocks and sheds. The mass's own window overlay stays behind the fronts (they stand 0.06 m out).
 // Drawn by the tile that owns the mass, like its shopfronts; near and far versions.
 
@@ -25,7 +25,7 @@ int gtamsHouseDistrict(vec2 out) const {
 // streets, squares) within 20 m with no building between. The Damrak and the Dam are far wider than 16 m.
 static bool gtamsFacesStreet(vec2 mid, vec2 inward) {
   const vec2 o = mid - inward * 2.2f;
-  if (gtamsStreetDist(o.x, o.y) <= 16.f) return true;
+  if (gtamsStreetDist(o.x, o.y) <= 16.f || gtamsWayWidthAt(o.x, o.y, 2) >= 3.2f) return true;
   for (float r = 2.2f; r <= 20.f; r += 3.f) {
     const vec2 p = mid - inward * r;
     if (gtamsInsideMass(p.x, p.y)) return false;
@@ -37,11 +37,12 @@ void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
   int houses = 0;
   const int cap = fine ? 60 : 160;  // ~400 triangles a house near: keep a dense tile within budget
   for (const GtamsUnit &u : GTAMS_UNITS) {
-    if (!strcmp(u.tag, "GTAMS") || !strcmp(u.tag, "C06")) continue;
+    if (!strcmp(u.tag, "C06")) continue;
+    const bool base = !strcmp(u.tag, "GTAMS");  // the Nieuwmarkt unit: only its part of De Wallen
     for (int i = 0; i < u.massN && houses < cap; i++) {
       const GtamsMass &b = u.masses[i];
       if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;  // the owner tile dresses it
-      if (b.h < 7.f || b.h > 34.f || gtamsLandmarkOf(b) >= 0) continue;
+      if (b.h < 7.f || b.h > 34.f || gtamsLandmarkOf(b) >= 0 || (base && !gtamsRedLight(b.cx, b.cz))) continue;
       const bool ccw = gtamsArea(b.p, b.n) >= 0;
       for (int e = 0; e < b.n && houses < cap; e++) {
         vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
@@ -66,7 +67,7 @@ void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
           MB m = gtamsFacadeFrame(pl[k]);
           GtamsFacadeStyle st = gtamsCanalStyle(hotel ? b.seed * 7u : pl[k].seed, district);
           if (hotel && st.kind == GFK_CANAL) st.gable = GG_CORNICE;
-          if (shop || hotel) st.ground = GGR_PLAIN;
+          if (shop || (hotel && st.ground == GGR_WAREHOUSE)) st.ground = GGR_PLAIN;
           gtamsCanalHouse(m, pl[k].w, b.h, st, pl[k].seed, fine);
         }
       }

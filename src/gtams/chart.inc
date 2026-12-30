@@ -174,6 +174,7 @@ static void gtamsChartBuild(Chart &c) {
     };
     for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN);
   }
+  c.band(std::vector<vec2>(GTAMS_REDLIGHT, GTAMS_REDLIGHT + GTAMS_REDLIGHT_N), 40, 0, Ink::C(0xd01830, .30f));  // the Red Light District, tinted
   gtamsChartFog(c);  // the undiscovered future districts, over everything
 }
 
@@ -236,7 +237,7 @@ static void gtamsChartFog(Chart &c) {
   }
 }
 static void gtamsChartMarks(Chart &c) {
-  c.marks = {{"DE WAAG", {0, 0}, 0}, {"NIEUWMARKT", {0, 18}, 0}, {"LASTAGE", {170, 20}, 1}, {"DE WALLEN", {-90, -140}, 1}, {"DAMSTRAAT", {-360, 68}, 1}, {"BEURSPLEIN", {-370, -150}, 1}};
+  c.marks = {{"DE WAAG", {0, 0}, 0}, {"NIEUWMARKT", {0, 18}, 0}, {"LASTAGE", {170, 20}, 1}, {"RED LIGHT DISTRICT", {-110, -110}, 0}, {"DAMSTRAAT", {-360, 68}, 1}, {"BEURSPLEIN", {-370, -150}, 1}};
 #if defined(GTAMS_SHOPS_N)
   for (int i = 0; i < GTAMS_SHOPS_N; i++) {
     const GtamsShop &s = GTAMS_SHOPS[i];
