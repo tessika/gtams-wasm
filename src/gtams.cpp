@@ -2605,7 +2605,9 @@ struct Env {
     // Rain eases towards the front's target instead of snapping to it: a shower does not begin on
     // the frame the cloud decides to, and it does not stop the instant the front is gone.
     rain = damp(rain, wxTarget, wxTarget > rain ? .3f : .1f, dt);
-    if (rain < .004f) rain = 0;
+    // Snap the last drizzle to nothing only while it is drying out. Snapping regardless reset the
+    // first 120 Hz step of every shower (~.001) to zero, so rain could never start at all.
+    if (wxTarget <= 0 && rain < .004f) rain = 0;
     // Gusts: the steady wind plus spikes that come and go. Storm gusts are far stronger.
     float gk = storm() ? 1.f : .35f;
     gust = std::max(0.f, gust + (wxR.chance(.02f) ? wxR.r(1.f, 4.5f) * gk : -dt * 1.6f));
