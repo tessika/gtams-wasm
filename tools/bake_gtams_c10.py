@@ -589,7 +589,7 @@ def main() -> None:
         pts = ring(el)
         if len(pts) < 3:
             continue
-        if abs(A01.area(pts)) < 8 or not overlaps_box(pts, STRIP, 8.0):
+        if abs(A01.area(pts)) < 8 or not (overlaps_box(pts, STRIP, 8.0) or clip_line(pts, STRIP)):  # a long straight canal has no corner point in the strip
             continue
         cx, cz = centroid(pts)
         # Half-open seams: C-03 owns x <= 60 and the base owns z >= -340 inclusively,
