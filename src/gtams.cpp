@@ -79910,10 +79910,10 @@ struct Front {
     if (title) {
       float z = std::min(162.f, W_ * .125f);  // a touch bigger now that the subtitle below it is gone
       if (page == HOME) {
-        logo(66, 152, z, t * .8f);
+        logo(66, 122, z, t * .8f);
       } else
         logo(66, 104, z * .72f, 9);
-      column(74, page == HOME ? 300 : 300, 1);
+      column(74, 260, 1);
     } else {
       header(page == HOME ? "PAUSED" : page == KEYS ? "CONTROLS" : page == STATS ? "STATS" : "OPTIONS", 66, 88);
       column(74, 200, 1);
