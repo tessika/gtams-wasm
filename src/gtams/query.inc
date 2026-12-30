@@ -32,7 +32,7 @@ struct GtamsBBox {
 };
 struct GtamsBoxIndex {
   std::vector<GtamsBBox> mass, massIn, way, water, bridge;
-  int mOff[32] {}, wOff[32] {}, brOff[32] {}, waOff[32] {};  // one per GTAMS_UNITS slot (room to grow)
+  int mOff[64] {}, wOff[64] {}, brOff[64] {}, waOff[64] {};  // one per GTAMS_UNITS slot (room to grow)
   GtamsBBox gel {}, klv {}, square {}, waag {};
 };
 static GtamsBoxIndex gi;

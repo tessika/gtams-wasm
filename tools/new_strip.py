@@ -101,7 +101,7 @@ def hook(u):
     if f'{{"{u}",' in q: print("already hooked"); return
     rows = re.findall(r'\{"(C\d\d)", (\d+),', q)
     slot = max(int(n) for _, n in rows) + 1
-    if slot > 31: die("the box index is full (32 slots): tell the maintainer")
+    if slot > 63: die("the box index is full (64 slots): tell the maintainer")
     last = rows[-1][0]
 
     def after(txt, pat, new, what, count=1):

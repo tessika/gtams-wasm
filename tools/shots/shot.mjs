@@ -168,6 +168,9 @@ function parseViews(list) {
   });
 }
 async function shoot(c, s, out, views) {
+  // The size override dies with the connection that set it: without this the page shrinks to Chrome's own window (a black band below).
+  await c.send('Emulation.setDeviceMetricsOverride', { width: s.W, height: s.H, deviceScaleFactor: 1, mobile: false });
+  await c.frames(6);
   if (s.dev) await c.ev(`Module._wasm_dev_shot(${opt.game ? 0 : 1}); 1`);
   if (opt.showcase !== null && opt.showcase !== s.showcase) {
     await c.ev(`Module._wasm_dev_facade_showcase && Module._wasm_dev_facade_showcase(${opt.showcase ? 1 : 0}); 1`);
