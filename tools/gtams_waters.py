@@ -57,6 +57,21 @@ def built_strips(strip):
     return out
 
 
+def emitted_elsewhere(strip):
+    """Water ids that other strips list as baked (whole, or only their slice)."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out = set()
+    for f in glob.glob(os.path.join(root, "data", "gtams", "*_sources.json")):
+        try:
+            d = json.load(open(f))
+        except Exception:
+            continue
+        st = d.get("strip")
+        if st and tuple(map(float, (st["x0"], st["x1"], st["z0"], st["z1"]))) != tuple(map(float, strip)):
+            out |= set((d.get("osm_way_ids") or {}).get("waters_emitted") or [])
+    return out
+
+
 def owns_mass(cx, cz, xs, zs, strip, allow):
     """Does a strip bake this building? Yes when its centre is in the strip (half-open edges); never when
     the centre is in another built strip; and on an open side of the city (no strip there yet) also when
@@ -77,6 +92,9 @@ def strip_waters(osm, strip, owned_ids, xz, earclip, centroid, log=print):
     clipbox = box(x0, z0, x1, z1)
     owners = built_strips(strip)
     rings = []  # (id, pts)
+    whole = []  # (id, polygon) not clipped to this strip
+    others = [b for b in owners if b != tuple(map(float, strip)) and b != tuple(strip)]
+    sliced = emitted_elsewhere(strip) & set(owned_ids)
     for e in osm.get("elements", []):
         t = e.get("tags") or {}
         if not _is_water(t):
@@ -101,6 +119,15 @@ def strip_waters(osm, strip, owned_ids, xz, earclip, centroid, log=print):
             polys = [area] if area.geom_type == "Polygon" else [g for g in getattr(area, "geoms", []) if g.geom_type == "Polygon"]
             for k, g in enumerate(polys):
                 rings.append((-int(e["id"]) * 100 - k, g))
+        elif e.get("type") == "way" and e.get("geometry") and is_area(e) and e["id"] in sliced:
+            # Its centre is here, but a strip built earlier baked its own slice and listed the id:
+            # this strip, the owner, bakes all the rest.
+            pts = [xz(p["lat"], p["lon"]) for p in e["geometry"]]
+            cx, cz = centroid(pts) if len(pts) >= 3 else (1e9, 1e9)
+            if x0 <= cx < x1 and z0 <= cz < z1:
+                g = Polygon(pts).buffer(0).difference(unary_union([box(a0, b0, a1, b1) for a0, a1, b0, b1 in others]))
+                for part in [g] if g.geom_type == "Polygon" else [q for q in getattr(g, "geoms", []) if q.geom_type == "Polygon"]:
+                    whole.append((e["id"], part))
         elif e.get("type") == "way" and e.get("geometry") and is_area(e) and e["id"] not in owned_ids:
             pts = [xz(p["lat"], p["lon"]) for p in e["geometry"]]
             if len(pts) >= 3:
@@ -110,16 +137,16 @@ def strip_waters(osm, strip, owned_ids, xz, earclip, centroid, log=print):
                 if not any(a0 <= cx < a1 and b0 <= cz < b1 for a0, a1, b0, b1 in owners):
                     rings.append((e["id"], pts))
     out = []
-    for rid, pts in rings:
+    for rid, pts, clip in [(i, p, True) for i, p in rings] + [(i, p, False) for i, p in whole]:
         # a relation (negative pseudo id) is clipped by every strip it crosses: an earlier strip
         # recording its own slice must not hide the rest of the river (the Amstel past C-13)
-        if (rid > 0 and rid in owned_ids) or (not hasattr(pts, 'geom_type') and len(pts) < 3):
+        if (clip and rid > 0 and rid in owned_ids) or (not hasattr(pts, 'geom_type') and len(pts) < 3):
             continue
         try:
             poly = pts if hasattr(pts, "geom_type") else Polygon(pts).buffer(0)
         except Exception:
             continue
-        piece = poly.intersection(clipbox)
+        piece = poly.intersection(clipbox) if clip else poly
         if piece.is_empty or piece.area < 8:
             continue
         geoms = [piece] if piece.geom_type == "Polygon" else [g for g in getattr(piece, "geoms", []) if g.geom_type == "Polygon"]
