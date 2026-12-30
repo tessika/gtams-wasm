@@ -92,7 +92,7 @@ static bool gtamsIsFoodBrand(const char *b) {
     if (!strcmp(b, f)) return true;
   return false;
 }
-static bool gtamsIsHotelBrand(const char *b) { return !strncmp(b, "HOTEL", 5) || !strcmp(b, "BARBIZON PALACE") || !strcmp(b, "ART'OTEL"); }
+static bool gtamsIsHotelBrand(const char *b) { return Kit::gtamsIsHotelFascia(Kit::gtamsRetailFascia(b)); }  // any hotel board
 static std::vector<const GtamsRetail *> gtamsRetailWhere(bool (*keep)(const char *)) {
   std::vector<const GtamsRetail *> v;
   for (int i = 0; i < GTAMS_RETAIL_N; i++) {

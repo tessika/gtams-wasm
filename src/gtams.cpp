@@ -11923,9 +11923,12 @@ struct Kit {
       // Central hotels on their real addresses, appended last: named boards only, never dealt
       // to a random wall. Navy with gold letters, the classic Amsterdam hotel entrance sign.
       gtamsFasciaHotel = (int)f.size();
-      static const char *HOTEL_NAMES[] = {"HOTEL VICTORIA", "BARBIZON PALACE", "ART'OTEL", "HOTEL THE EXCHANGE"};
-      static const char *HOTEL_SUBS[] = {"DAMRAK 1-5", "PRINS HENDRIKKADE 59-72", "PRINS HENDRIKKADE 33", "DAMRAK 50"};
-      for (int i = 0; i < 4; i++) f.push_back({'b', HOTEL_NAMES[i], HOTEL_SUBS[i], 0x14305c, 0xe8c870, 0xc8a050, 2, 1});
+      // The station-front four, then the city's major hotels at their real addresses (2026-12-30,
+      // OSM tourism=hotel). Same order as the Amsterdam rows of inns() (GTAMS_INN0 + i).
+      static const char *HOTEL_NAMES[] = {"HOTEL VICTORIA", "BARBIZON PALACE", "ART'OTEL", "HOTEL THE EXCHANGE", "KRASNAPOLSKY", "HOTEL TWENTY SEVEN", "HOTEL DE L'EUROPE", "THE GRAND", "AMRATH HOTEL", "DE ROODE LEEUW", "SWISSOTEL", "INK HOTEL", "RADISSON BLU", "W AMSTERDAM", "RENAISSANCE", "KIMPTON DE WITT", "IBIS STYLES", "INNTEL HOTELS", "TIVOLI DOELEN", "HOTEL DES ARTS", "MAX BROWN HOTEL", "IBIS"};
+      static const char *HOTEL_SUBS[] = {"DAMRAK 1-5", "PRINS HENDRIKKADE 59-72", "PRINS HENDRIKKADE 33", "DAMRAK 50", "DAM 9", "DAM 27", "NIEUWE DOELENSTRAAT 2-14", "OUDEZIJDS VOORBURGWAL 197", "PRINS HENDRIKKADE 108", "DAMRAK 93", "DAMRAK 96", "NIEUWEZIJDS VOORBURGWAL 67", "RUSLAND 17", "SPUISTRAAT 175", "HEKELVELD 17", "NIEUWEZIJDS VOORBURGWAL 5", "MARTELAARSGRACHT 10", "NIEUWEZIJDS KOLK 19", "NIEUWE DOELENSTRAAT 24", "ROKIN 156", "HERENGRACHT 13-19", "STATIONSPLEIN 49"};
+      static_assert(sizeof HOTEL_NAMES == sizeof HOTEL_SUBS, "one address per hotel");
+      for (size_t i = 0; i < sizeof HOTEL_NAMES / sizeof HOTEL_NAMES[0]; i++) f.push_back({'b', HOTEL_NAMES[i], HOTEL_SUBS[i], 0x14305c, 0xe8c870, 0xc8a050, 2, 1});
     });
 #endif
     return f;
@@ -12052,7 +12055,25 @@ struct Kit {
                                        // dealt with a fixed % 6, so appending never re-deals them). Same order
                                        // as HOTEL_NAMES in fascias(): index = GTAMS_INN0 + (fascia - gtamsFasciaHotel).
                                        {"HOTEL VICTORIA", 0x14305c, 0xe8c870, 5},   {"BARBIZON PALACE", 0x1c2a22, 0xe8c870, 5},
-                                       {"ART'OTEL", 0x141414, 0xf2f2f2, 1},        {"HOTEL THE EXCHANGE", 0x2a2630, 0xf0e0c0, 5}
+                                       {"ART'OTEL", 0x141414, 0xf2f2f2, 1},        {"HOTEL THE EXCHANGE", 0x2a2630, 0xf0e0c0, 5},
+                                       {"KRASNAPOLSKY", 0x1a1a1a, 0xd8b870, 5},
+                                       {"HOTEL TWENTY SEVEN", 0x2a2a2a, 0xe8d8b0, 5},
+                                       {"HOTEL DE L'EUROPE", 0x0e2a24, 0xe8c870, 5},
+                                       {"THE GRAND", 0x2a1a14, 0xe8d0a0, 5},
+                                       {"AMRATH HOTEL", 0x1a2a3a, 0xe8c870, 5},
+                                       {"DE ROODE LEEUW", 0x6a1414, 0xf0e0c0, 5},
+                                       {"SWISSOTEL", 0xb3141b, 0xffffff, 1},
+                                       {"INK HOTEL", 0x111111, 0xffffff, 1},
+                                       {"RADISSON BLU", 0x1d3f8a, 0xffffff, 1},
+                                       {"W AMSTERDAM", 0x141414, 0xffffff, 2},
+                                       {"RENAISSANCE", 0x2a2030, 0xe8d0f0, 1},
+                                       {"KIMPTON DE WITT", 0x1a2a24, 0xd8c8a0, 5},
+                                       {"IBIS STYLES", 0x2a6a3a, 0xffffff, 1},
+                                       {"INNTEL HOTELS", 0x1a3a6a, 0xffffff, 1},
+                                       {"TIVOLI DOELEN", 0x2a2620, 0xe8d8b0, 5},
+                                       {"HOTEL DES ARTS", 0x3a1a2a, 0xf0d0d8, 3},
+                                       {"MAX BROWN HOTEL", 0xc8a040, 0x1a1a1a, 2},
+                                       {"IBIS", 0xb3141b, 0xffffff, 1}
 #endif
     };
     return s;

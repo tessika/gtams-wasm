@@ -477,10 +477,17 @@ tinted windows (target look; not built yet), never dealt at random.
 
 Hotels are buildings, not boards. A hotel anchor uses `Kit::hotelDoor` (canopy, name, flagpoles,
 carpet, HOTEL blade sign) and owns its frontage (`gtamsHotelOwnsWall`: no generic fronts on its
-mass or the continuing facade within `GTAMS_HOTEL_FRONTAGE = 30` m). To add one: append its name
-and address line to `HOTEL_NAMES` / `HOTEL_SUBS` in `fascias()` (and the loop count), append an
+mass or the continuing facade within `GTAMS_HOTEL_FRONTAGE = 30` m).
+
+**Every area you build gets its real major hotels** (user rule, 2026-12-30): query OSM for
+`tourism=hotel` in your strip (§5.1), take every 4- and 5-star and the well-known names, and add
+them. 22 hotels are in as of 2026-12-30 (the station-front four plus Krasnapolsky, de l'Europe,
+The Grand, W, Swissotel, ...). To add one: append its name
+and address line to `HOTEL_NAMES` / `HOTEL_SUBS` in `fascias()`, append an
 `inns()` entry **in the same order** after the existing ones (`GTAMS_INN0 = 6`: NYC deals the
-first six with `% 6`), add the retail row with `brand` = the board name (e.g. `"HOTEL VICTORIA"`),
+first six with `% 6`), add the retail row to `data/gtams/retail_placements.json` with `brand` = the board name (e.g.
+`"HOTEL VICTORIA"`), `"keep": true` and the OSM position, rebake with `python3 tools/gtams_place.py`
+(diff `retail.inc`: only your rows may change),
 and check `retail_audit`'s `hotel entrances` count. Consider adding it to `MUST` in
 `tools/harness/retail_audit.cpp`.
 
