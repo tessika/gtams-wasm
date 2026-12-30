@@ -61948,24 +61948,6 @@ struct Player {
       }
     } else if (stage == S_IN) {
       const float D = sitD;
-#if GTAMS
-      // A two-wheeler parked at a quay edge with a wheel over the canal would tip in the moment
-      // physics woke it ("Over the bars!", bike gone): move it onto the nearest dry pavement first.
-      if (stT <= dt * 1.5f && c.mode == VM_PARKED && two) {
-        const vec3 f = norm(flat(c.fwd())), sd{-f.z, 0, f.x};
-        bool wet = false;
-        for (float u : {-1.f, 0.f, 1.f})
-          for (float v : {-1.f, 1.f}) {
-            const vec3 q = c.p + f * (u * (c.s().half.x + .5f)) + sd * (v * .9f);
-            wet |= gtamsInWater(q.x, q.z);
-          }
-        vec3 dry;
-        if (wet && gtamsNavStop(GTAMS_NAV_FOOT, c.p.x, c.p.z, 12, dry)) {
-          c.p = {dry.x, W.ground(dry.x, dry.z, 2.f).y, dry.z};
-          c.v = c.w = {0, 0, 0};
-        }
-      }
-#endif
       if (stT <= dt * 1.5f && c.mode == VM_PARKED) c.mode = VM_SIM;
       if (two && c.up().y < .9f) {
         vec3 f = norm(flat(c.fwd()));
@@ -80900,6 +80882,29 @@ EMSCRIPTEN_KEEPALIVE int wasm_dev_wetbikes(float *out, int max) {  // max < 0: e
   return n;
 }
 EMSCRIPTEN_KEEPALIVE int wasm_dev_bails() { return gDevBails; }
+// Dev only: kerb spots holding kind k (k < 0: any two-wheeler): x, z, yaw, car index (-1 empty) each.
+EMSCRIPTEN_KEEPALIVE int wasm_dev_spots(int k, float *out, int max) {
+  int n = 0;
+  for (const auto &s : traffic.spot) {
+    if (n >= max) break;
+    const bool two = s.kind >= 0 && s.kind < VK_N && VEH[s.kind].cls != VC_CAR;
+    if (k >= 0 ? s.kind != k : !two) continue;
+    out[n * 4] = s.p.x, out[n * 4 + 1] = s.p.z, out[n * 4 + 2] = s.yaw, out[n * 4 + 3] = (float)s.car;
+    n++;
+  }
+  return n;
+}
+// Dev only: why F would or would not take vehicle i from where the walker stands. out: [0] the id
+// canEnter picks, [1] carNear, [2] up.y, [3] wrecked, [4] speed, [5] box distance, [6] driver,
+// [7] mode, [8] dy hero-vehicle, [9] hero mode, [10] player.nearVeh, [11] player.stage
+EMSCRIPTEN_KEEPALIVE void wasm_dev_enter_why(int i, float *out) {
+  const Vehicle &c = cars.v[i];
+  vec3 l = c.local(hero.p + vec3{0, .5f, 0}), h = c.s().half;
+  float d = len(vec3{std::max(0.f, fabsf(l.x) - h.x), std::max(0.f, fabsf(l.y - c.s().cy) - h.y), std::max(0.f, fabsf(l.z) - h.z)});
+  const float o[12] = {(float)player.canEnter(), carNear(c, hero.p, 4) ? 1.f : 0.f, c.up().y, c.wrecked ? 1.f : 0.f, len(c.v), d, (float)c.driver, (float)c.mode,
+                       hero.p.y - c.p.y, (float)hero.mode, (float)player.nearVeh, (float)player.stage};
+  memcpy(out, o, sizeof o);
+}
 // Dev only: vehicle i -> out[0] kind, [1] footprint corners inside a building (of 8: ends and
 // sides at full and half length), [2] room at its home-side door spot, [3] room at the other.
 EMSCRIPTEN_KEEPALIVE void wasm_dev_veh_info(int i, float *out) {
