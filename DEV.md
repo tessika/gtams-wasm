@@ -278,6 +278,15 @@ undeveloped areas are hidden like undiscovered GTA map areas.
 - **Royal Palace:** remove the extra dark shape on the roof; the rear and sides need work so the
   building sits right in its surroundings (nothing fancy).
 
+**NYC naming in the engine (user, 2026-12-30, later):** internal lists and enums still carry the
+Gridlock names (district ids like `DS_HELLS`, `DS_JERSEY`, `DS_THEATER`; the traffic mixes `city`,
+`hell`, `nj`; comments about Broadway, the Hudson). Rename or generalise them for Amsterdam
+(e.g. districts as data per zone) so they stop confusing development; keep the NYC build working
+behind `#if !GTAMS` or drop it.
+
+**Rocks-e (2026-12-30):** first version in (`VK_ROCKS`): body shape and spec only; lamps, the
+black lower body, the lime trim, Opel-style wheels and its bike-lane driving are to come.
+
 **Player screenshots (user, 2026-12-30, later):** the dev shot path (`wasm_dev_shot`,
 `wasm_dev_cam`, the capture in `tools/shots/shot.mjs`) could become an in-game photo mode: hide
 the HUD, free camera, save a PNG from the canvas.
