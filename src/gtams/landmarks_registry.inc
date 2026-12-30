@@ -62,26 +62,34 @@ struct GtamsLmBox {
   float hu, hv;
 };
 static GtamsLmBox gtamsLmBoxOf(const GtamsMass &b) {
-  vec2 m{0, 0};
-  for (int k = 0; k < b.n; k++) m = m + b.p[k];
-  m = m * (1.f / b.n);
-  float xx = 0, zz = 0, xz = 0;
-  for (int k = 0; k < b.n; k++) {
-    vec2 d = b.p[k] - m;
-    xx += d.x * d.x, zz += d.y * d.y, xz += d.x * d.y;
+  // The smallest rectangle around the footprint whose sides follow one of its own edges. (A
+  // principal-axis fit drifted on near-square footprints with jogs: the palace roof and pediments
+  // came out rotated against the walls.) u is the long side.
+  GtamsLmBox best{};
+  float bestA = 1e30f;
+  for (int e = 0; e < b.n; e++) {
+    vec2 d = b.p[(e + 1) % b.n] - b.p[e];
+    const float L = len(d);
+    if (L < 2.f) continue;
+    const vec2 u = d * (1.f / L), v{-u.y, u.x};
+    float u0 = 1e9f, u1 = -1e9f, v0 = 1e9f, v1 = -1e9f;
+    for (int k = 0; k < b.n; k++) {
+      u0 = std::min(u0, dot(b.p[k], u)), u1 = std::max(u1, dot(b.p[k], u));
+      v0 = std::min(v0, dot(b.p[k], v)), v1 = std::max(v1, dot(b.p[k], v));
+    }
+    const float A = (u1 - u0) * (v1 - v0);
+    if (A < bestA - 1e-3f) {
+      bestA = A;
+      best.c = u * ((u0 + u1) * .5f) + v * ((v0 + v1) * .5f);
+      best.u = u, best.v = v, best.hu = (u1 - u0) * .5f, best.hv = (v1 - v0) * .5f;
+    }
   }
-  const float th = .5f * atan2f(2 * xz, xx - zz);
-  GtamsLmBox o;
-  o.u = {cosf(th), sinf(th)};
-  o.v = {-o.u.y, o.u.x};
-  float u0 = 1e9f, u1 = -1e9f, v0 = 1e9f, v1 = -1e9f;
-  for (int k = 0; k < b.n; k++) {
-    vec2 d = b.p[k] - m;
-    u0 = std::min(u0, dot(d, o.u)), u1 = std::max(u1, dot(d, o.u));
-    v0 = std::min(v0, dot(d, o.v)), v1 = std::max(v1, dot(d, o.v));
+  if (best.hu < best.hv) {  // u along the long side
+    std::swap(best.hu, best.hv);
+    const vec2 t = best.u;
+    best.u = best.v;
+    best.v = t * -1.f;
   }
-  o.c = m + o.u * ((u0 + u1) * .5f) + o.v * ((v0 + v1) * .5f);
-  o.hu = (u1 - u0) * .5f, o.hv = (v1 - v0) * .5f;
-  return o;
+  return best;
 }
 
