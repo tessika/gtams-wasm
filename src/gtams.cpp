@@ -31286,6 +31286,7 @@ struct World {
           k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
           k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, true);  // dev only, no-op unless switched on
         }
@@ -31305,12 +31306,14 @@ struct World {
         k.gtamsC30Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC15Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC31Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC13Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, true);
 #endif
@@ -31367,12 +31370,14 @@ struct World {
         k.gtamsC30Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC15Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC31Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC13Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, false);
         break;
       case TK_WATER:

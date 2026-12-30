@@ -93,6 +93,23 @@ void gtamsLeidsepleinLife(float x0, float x1, float z0, float z1, bool fine) {
       n++;
     }
 }
+// The Waterlooplein market (C-13): rows of canopied stalls on the square west of the Stopera,
+// every 3.2 m along a row and 6 m between rows, only on open plaza paving (off roads and the
+// tram), within 38 m of the market's middle; at most 40.
+void gtamsWaterloopleinMarket(float x0, float x1, float z0, float z1, bool fine) {
+  const vec2 mid{112.f, 528.f};
+  const float R = 38.f;
+  if (x1 < mid.x - R || x0 > mid.x + R || z1 < mid.y - R || z0 > mid.y + R) return;
+  int n = 0, canopy = 3;
+  for (float z = mid.y - R; z < mid.y + R && n < 40; z += 6.f)
+    for (float x = mid.x - R; x < mid.x + R && n < 40; x += 3.2f) {
+      if (x < x0 || x >= x1 || z < z0 || z >= z1 || len(vec2{x, z} - mid) > R) continue;
+      if (gtamsInsideMass(x, z) || gtamsInWater(x, z) || gtamsOnBridge(x, z) || gtamsOnTravel(x, z, 1.6f) || gtamsInCarriage(x, z, -1.5f)) continue;
+      if (gtamsStreetCorridor(x, z) < 14.f) continue;
+      gtamsFlowerStall({x, z}, 0, canopy++, fine);
+      n++;
+    }
+}
 // One flag pole: tapered metal pole, finial, tricolour hanging down the top, as at the palace.
 void gtamsFlagPole(vec2 c, int variant, bool solidOn) {
   static const unsigned band[3][3] = {{0xae1c28, 0xf4f4f0, 0x21468b}, {0x21468b, 0xf4f4f0, 0xae1c28}, {0xf4f4f0, 0xae1c28, 0x21468b}};
