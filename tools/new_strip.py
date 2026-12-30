@@ -36,6 +36,11 @@ def bounds():
     return [float(v) for v in m.groups()]
 
 
+def off_grid(box, built):
+    xs, zs = {v for b in built.values() for v in b[:2]}, {v for b in built.values() for v in b[2:]}
+    return any(v % 40 and v not in xs for v in box[:2]) or any(v % 40 and v not in zs for v in box[2:])
+
+
 def shared(a, b):
     """Metres of side two strips share (0: they do not touch)."""
     h = min(a[3], b[3]) - max(a[2], b[2]) if a[0] == b[1] or a[1] == b[0] else 0
@@ -49,7 +54,7 @@ def start(u, box, area):
     if not re.fullmatch(r"C\d\d", u): die("unit names look like C16")
     if u in built or os.path.exists(os.path.join(ROOT, f"src/gtams/{u.lower()}_data.inc")): die(f"{u} is already built: never rebuild or change an existing strip")
     if not (x0 < x1 and z0 < z1): die("give X0 < X1 and Z0 < Z1")
-    if any(v % 40 for v in box): die("every edge must be a multiple of 40 (the tile grid)")
+    if off_grid(box, built): die("every edge must be a multiple of 40, or line up with the edge of a built strip")
     if (x1 - x0) * (z1 - z0) > 800 * 480: die("too big for one PR: at most 800 x 480 m")
     for n, b in built.items():
         if min(x1, b[1]) - max(x0, b[0]) > 0 and min(z1, b[3]) - max(z0, b[2]) > 0: die(f"overlaps {n} {b}: existing zones are never overwritten")
