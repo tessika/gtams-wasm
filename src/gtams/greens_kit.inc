@@ -25,7 +25,17 @@ void gtamsGreens(float x0, float x1, float z0, float z1, bool fine) {
     // flicker. A deterministic hair's lift per tile (same for every green in that tile, max 3 mm,
     // invisible at this scale) keeps the two copies cleanly stacked instead of fighting.
     const float lift = fmodf((x0 + 600.f) * .137f + (z0 + 900.f) * .311f, 1.f) * .003f;
-    gtamsCap(g.p, g.tri, g.tn, .035f + lift, top);
+    if (std::fabs(gtamsArea(g.p, g.n)) > 20000.f) {
+      // A big park (the Vondelpark, the Museumplein) is clipped to this tile, not drawn whole by
+      // every tile it touches: most of the Vondelpark lies beyond the map's west edge.
+      MB m = mb();
+      m.st = top;
+      for (int t = 0; t < g.tn; t++) {
+        const vec2 tri[3] = {g.p[g.tri[t][0]], g.p[g.tri[t][1]], g.p[g.tri[t][2]]};
+        lmCap(m, tri, 3, .035f, x0, x1, z0, z1);
+      }
+    } else
+      gtamsCap(g.p, g.tri, g.tn, .035f + lift, top);
     if (!fine) continue;
 
     // Court markings: painted pairs around the asphalt basketball court.

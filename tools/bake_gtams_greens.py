@@ -36,6 +36,43 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "src", "gtams", "greens_data.inc")
 GREENS = os.path.join(ROOT, "data", "gtams", "greens_osm.json")
 LIVE = os.path.join(ROOT, "data", "gtams", "live_map_osm.json")
+# The map grew past the original greens extract (C-11..C-31): a second extract for the whole live
+# map, merged by OSM id after the first, so greens already baked keep their exact geometry.
+GREENS_EXT = os.path.join(ROOT, "data", "gtams", "greens_ext_osm.json")
+GREENS_EXT_BBOX = (52.35762, 4.87628, 52.38013, 4.90501)  # south, west, north, east (live map + 20 m)
+
+
+def fetch_ext():
+    if os.path.exists(GREENS_EXT):
+        return json.load(open(GREENS_EXT))
+    s_, w_, n_, e_ = GREENS_EXT_BBOX
+    q = f"""[out:json][timeout:120];
+(
+  way["leisure"~"^(park|garden|playground|pitch|recreation_ground)$"]({s_},{w_},{n_},{e_});
+  way["landuse"~"^(grass|recreation_ground)$"]({s_},{w_},{n_},{e_});
+  way["natural"="grass"]({s_},{w_},{n_},{e_});
+  relation["leisure"~"^(park|garden|recreation_ground)$"]({s_},{w_},{n_},{e_});
+);
+out geom;
+"""
+    A01.fetch("https://overpass-api.de/api/interpreter", GREENS_EXT, q.encode())
+    return json.load(open(GREENS_EXT))
+
+
+def relations_as_ways(osm):
+    """Park multipolygons (the Vondelpark) as one way-like ring per outer ring."""
+    import sys as _s
+    _s.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from gtams_relations import _join
+    out = []
+    for e in osm.get("elements", []):
+        if e.get("type") != "relation":
+            continue
+        t = e.get("tags") or {}
+        outers = [m.get("geometry") or [] for m in e.get("members", []) if m.get("type") == "way" and m.get("role", "outer") in ("outer", "")]
+        for k, ring_ in enumerate(_join(outers)):
+            out.append({"type": "way", "id": -int(e["id"]) * 10 - k, "tags": {kk: v for kk, v in t.items() if kk != "type"}, "geometry": ring_})
+    return out
 A01 = SourceFileLoader("bake_gtams_a01", os.path.join(ROOT, "tools", "bake_gtams_a01.py")).load_module()
 
 LAT0 = 52.37273788629033
@@ -43,7 +80,7 @@ LON0 = 4.900350012096773
 MLAT = 111132.92 - 559.82 * math.cos(2 * math.radians(LAT0))
 MLON = 111412.84 * math.cos(math.radians(LAT0)) - 93.5 * math.cos(3 * math.radians(LAT0))
 
-MAP_X0, MAP_X1, MAP_Z0, MAP_Z1 = -560.0, 320.0, -800.0, 360.0
+MAP_X0, MAP_X1, MAP_Z0, MAP_Z1 = -1640.0, 320.0, -800.0, 1680.0  # the live map (src/gtams.cpp MAP_*)
 
 
 def xz(lat, lon):
@@ -90,6 +127,19 @@ def load_mass_rings():
 
 def main():
     greens = json.load(open(GREENS))
+    known = {e["id"] for e in greens["elements"]}
+    OLD = (-560.0, 320.0, -800.0, 360.0)  # the original extract's bounds: what lies there stays as baked
+
+    def beyond_old(e):
+        pts = ring(e)
+        if len(pts) < 3:
+            return False
+        cx, cz = centroid(pts)
+        return not (OLD[0] <= cx <= OLD[1] and OLD[2] <= cz <= OLD[3])
+
+    ext = fetch_ext()
+    ext_ways = [e for e in ext["elements"] if e.get("type") == "way"] + relations_as_ways(ext)
+    greens["elements"] += [e for e in ext_ways if e["id"] not in known and beyond_old(e)]
     live = json.load(open(LIVE))
     mass_rings = load_mass_rings()
 
@@ -110,10 +160,12 @@ def main():
             skipped.append((e["id"], "tiny", f"{name} {area:.1f}m2"))
             return
         cx, cz = centroid(pts)
-        if not (MAP_X0 <= cx <= MAP_X1 and MAP_Z0 <= cz <= MAP_Z1):
+        bb = bbox(pts)
+        # kept when it reaches into the live map at all: a big park (the Vondelpark) has its
+        # middle far outside and its east end inside; tiles draw only what lies in them
+        if bb[2] < MAP_X0 or bb[0] > MAP_X1 or bb[3] < MAP_Z0 or bb[1] > MAP_Z1:
             skipped.append((e["id"], "outside", name))
             return
-        bb = bbox(pts)
         # A green fully inside a baked building footprint is a courtyard the
         # mass already covers; leave it out. Overlapping (partly outside) stays.
         under = any(
