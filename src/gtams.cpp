@@ -32102,8 +32102,8 @@ struct Look {
   vec3 top2{.80f, .78f, .72f}, sole{.86f, .84f, .78f}, trim{.8f, .8f, .8f};
   float belly = 0;
   int shoeT = 0, beard = 0, hold = 0;
-  int wear = 0;
-  bool longS = false, fem = false, skirt = false, stripes = false, open = false, glasses = false, phones = false, capBack = false, hero = false;
+  int wear = 0, face = 0;  // face: 0 as modelled, then round, long, slim, square (drawPerson)
+  bool longS = false, fem = false, skirt = false, stripes = false, open = false, glasses = false, phones = false, capBack = false, hero = false, plain = false;  // plain: the hero's shirt without its print
 };  // topT 0 tee 1 hoodie 2 jacket 3 long coat 4 suit 5 puffer 6 track top   hatT 1 beanie 2 cap 3 bucket 4 fedora 5 hood up 6 peaked service cap 7 hard hat 8
     // cook's hat   bag 1 backpack 2 shopping 3 briefcase 4 shoulder bag hairT 0 short 1 long 2 afro 3 shaved 4 ponytail 5 bob 6 spiky 7 cornrows 8 receding 9
     // bun   shoeT 0 skate shoe 1 leather 2 boot   beard 1 goatee 2 full 3 stubble   hold 1 phone 2 coffee
@@ -33066,7 +33066,7 @@ static void drawPerson(MB &m, const Skel &s, const Look &L, int lod) {       // 
     pal[C_WHITE] = S(0xeee9dc, M_CLOTH, .9f);
     stamp(m, shoeMesh(L.shoeT, Q), frame(f, uf, sd, an, L.fem ? .90f : 1), pal);
   }
-  if (L.skirt) {
+  if (L.skirt && tt != 3) {  // a long coat covers it
     n = 0;
     g[n++] = ring(.10f, 1.03f, .008f, T * .8f);
     g[n++] = ring(.02f, 1.0f, .004f, L.pants);
@@ -33136,7 +33136,7 @@ static void drawPerson(MB &m, const Skel &s, const Look &L, int lod) {       // 
   }
   int jt = n - 1, bot = tt == 3 ? 2 : 0;
 #if GTAMS
-  if (tt == 0 && L.hero) sk.print(4, 9, .75f - .07f, .75f + .07f, Kit::tXxx);
+  if (tt == 0 && L.hero && !L.plain) sk.print(4, 9, .75f - .07f, .75f + .07f, Kit::tXxx);
 #else
   if (tt == 0 && L.hero) sk.print(6, 8, .75f - .115f, .75f + .115f, Kit::tBoard);
 #endif
@@ -33311,6 +33311,11 @@ static void drawPerson(MB &m, const Skel &s, const Look &L, int lod) {       // 
     sk.tube(c, 5, Q ? 14 : 7, 0, 0);
   }
   mat4 X = frame(fw, hu, rt, hd, L.fem ? .95f : 1);
+  if (L.face) {  // the same head, hair and hat pulled into another shape: depth, height, width
+    static const float F[5][3] = {{1, 1, 1}, {1.02f, .95f, 1.09f}, {.99f, 1.08f, .96f}, {.97f, 1.01f, .90f}, {1.03f, 1, 1.07f}};
+    for (int c = 0; c < 3; c++)
+      for (int i = 0; i < 3; i++) X.m[c * 4 + i] *= F[L.face][c];
+  }
   vec3 stub = lerp(L.skin, L.hair, .30f);
   pal[C_LIP] = S(lerp(L.skin * .88f, L.fem ? vec3{.62f, .18f, .18f} : vec3{.55f, .28f, .24f}, L.fem ? .42f : .20f), M_SKIN, .5f);
   pal[C_GOAT] = L.beard == 1 || L.beard == 2 ? S(L.hair, M_CLOTH, .9f) : S(L.beard == 3 ? stub : L.skin, M_SKIN, .55f);
@@ -34319,7 +34324,14 @@ static Look citizenLook(Rng &r) {
 // by skaterLook, which every drawing of the player goes through (on foot, riding, seated).
 // 0 own clothes, 1 dark driver's suit (taxi), 2 hi-vis courier jacket with the thermal cube bag.
 static int gHeroOutfit = 0;
+static bool gHeroOwnOn = false, gHeroOwnAtWork = false;  // a character from the editor (character.inc) instead of the default
+static Look gHeroOwn;
 static Look skaterLook() {
+  if (gHeroOwnOn && (!gHeroOutfit || gHeroOwnAtWork)) {
+    Look l = gHeroOwn;
+    if (gHeroOutfit == 2) l.bag = 5, l.bagC = rgb(0xff7a3a);  // the food travels in its cube either way
+    return l;
+  }
   Look l;
   l.hero = true;
   l.skin = rgb(0xb67f5a);
@@ -34360,6 +34372,31 @@ static Look skaterLook() {
     l.bag = 5;
     l.bagC = rgb(0xff7a3a);  // FietsFood orange, like the scooter
     l.baggy = 1.2f;
+  }
+  if (gHeroOwnOn) {  // work clothes on the edited character: his own body and head
+    const Look &o = gHeroOwn;
+    l.skin = o.skin;
+    l.hair = o.hair;
+    l.hairT = o.hairT;
+    l.beard = o.beard;
+    l.face = o.face;
+    l.glasses = o.glasses;
+    l.fem = o.fem;
+    l.scale = o.scale;
+    l.bulk = o.bulk;
+    l.belly = o.belly;
+  }
+  return l;
+}
+// On a vehicle an edited character dresses like everybody else there: no skirt or long coat in the way of the legs, and in a
+// car no tall hat and nothing on the back (driverLook, crewLook). The default hero wears nothing of the kind.
+static Look heroRiding(Look l, bool car) {
+  if (!gHeroOwnOn) return l;
+  l.skirt = false;
+  if (l.topT == 3) l.topT = 2;
+  if (car) {
+    l.bag = 0;
+    if (l.hatT > 2 && l.hatT != 5) l.hatT = 0;
   }
   return l;
 }
@@ -38767,7 +38804,7 @@ struct CarArt {
     l.skirt = false;
     if (l.topT == 3) l.topT = 2;
     if (l.hatT > 2) l.hatT = 0;
-    if (driver == DR_PLAYER) return skaterLook();
+    if (driver == DR_PLAYER) return heroRiding(skaterLook(), true);
     if (driver == DR_COP) {
       l.fem = false;
       l.topT = 0;
@@ -62819,7 +62856,7 @@ struct Player {
   mutable bool put = false;  // the board is with the car or strapped to the bike, and stays there when he is thrown off
   bool carried(vec3 &p, quat &q) const {
     // On two wheels the board rides on his back; only a car swallows it.
-    const bool twoW = hero.mode == PM_BIKE && gHeroOutfit != 2;  // the courier's back carries the cube bag
+    const bool twoW = hero.mode == PM_BIKE && look.bag != 5 && look.bag != 1;  // not where the cube bag or a backpack sits
     if (hero.riding() && !twoW)
       put = true;
     else if (hero.mode != PM_RAGDOLL)
@@ -62970,12 +63007,12 @@ struct Player {
     bool hide = false;
     if (gInside && s.mode == PM_CAR && len(v.eye - s.sk.j[J_HEAD]) < .8f) {
       gHeadless = true;
-      drawPerson(b, s.sk, look, 0);
+      drawPerson(b, s.sk, heroRiding(look, true), 0);
       gHeadless = false;
       return;
     }
     if (hide || len(v.eye - s.sk.j[J_HEAD]) < .42f) return;
-    drawPerson(b, s.sk, look, 0);
+    drawPerson(b, s.sk, s.mode == PM_CAR || s.mode == PM_BIKE ? heroRiding(look, s.mode == PM_CAR) : look, 0);
     drawItem(s.sk, s.item, s.aim);
 #if GTAMS
     if (smoking && s.mode == PM_FOOT) {  // the cigarette: white stick, lit ember, held in the RIGHT fist
@@ -74459,6 +74496,9 @@ void Missions::side(float dt) {
 #include "gtams/story.inc"
 #include "gtams/careers.inc"  // the career registry and the shared job loop
 #include "gtams/transit.inc"  // GVB bus lines (test line 16: Centraal - Muntplein)
+#ifdef __EMSCRIPTEN__
+#include "gtams/character.inc"  // the character editor (its controls: web/index.html)
+#endif
 #endif
 // Nothing is running: people who have work stand about, phones ring, and whatever he sits in may be worth a living.
 void Missions::offers(float dt) {
@@ -79127,6 +79167,17 @@ struct Front {
   };
   std::vector<Spot> spots;  // spots: what the mouse can hit, as drawn last
   std::vector<std::pair<const char *, int>> items() const {
+    auto l = items_();
+#if GTAMS && defined(__EMSCRIPTEN__)
+    for (size_t i = 0; i < l.size(); i++)  // the character editor, below the career
+      if (l[i].second == 8) {
+        l.insert(l.begin() + i + 1, {"CHARACTER", 9});
+        break;
+      }
+#endif
+    return l;
+  }
+  std::vector<std::pair<const char *, int>> items_() const {
 #if GTAMS
     // CAREER cycles through the career registry (careers.inc); its pitch is the small print.
     static std::string careerLabel;
@@ -79266,6 +79317,11 @@ struct Front {
           case 8:  // next career in the registry; the live job (if any) ends without penalty
             missions.careerPick(missions.career + 1);
             break;
+#ifdef __EMSCRIPTEN__
+          case 9:  // the page opens the editor, with its controls (web/index.html)
+            EM_ASM({ if (Module.gtamsOpenCharacter) Module.gtamsOpenCharacter(); });
+            break;
+#endif
 #endif
           case 7:
             if (asked) {
@@ -80415,13 +80471,18 @@ struct Game {
   // Hands the audio thread everything that can be heard from the camera at this moment (45h_ears).
   void mix() {
     const bool rp = mode == REPLAY && replay.on, brd = shown.mode == PM_BOARD;
+#if GTAMS && defined(__EMSCRIPTEN__)
+    const bool edit = charEd.open;
+#else
+    const bool edit = false;
+#endif
     const vec3 eye = rp ? replay.eye : brd ? cam.eye : mcam.oldEye;
     ears.title = mode == TITLE;
     ears.hear(shown, eye,
               rp    ? replay.at - eye
               : brd ? yawDir(cam.yaw)
                     : mcam.oldAt - eye,
-              rp, mode == PAUSE, rp && replay.cur < replay.shots.size() ? replay.shots[replay.cur].speed : 1, [](int i) { return life.npc[i].look.fem; });
+              rp, mode == PAUSE || edit, rp && replay.cur < replay.shots.size() ? replay.shots[replay.cur].speed : 1, [](int i) { return life.npc[i].look.fem; });
   }
   float wantRep = 0;
   void startReplay() {
@@ -80598,6 +80659,13 @@ struct Game {
   }
   void frame(float dt, GLuint fb, int pw, int ph, float scale) {
     dt = std::min(dt, .05f);
+#if GTAMS && defined(__EMSCRIPTEN__)
+    if (charEd.open) {  // the whole game stands still behind the character editor
+      mix();
+      charEd.frame(dt, fb, pw, ph, scale);
+      return;
+    }
+#endif
     View v = advance(dt);
     gDumpView = v;  // the debug dump reports the camera
     if (gDevCamOn) {
@@ -81442,6 +81510,47 @@ EMSCRIPTEN_KEEPALIVE void wasm_set_vibe(int v) {
   }
   R.envBakeValid = false;
 }
+#if GTAMS
+// The character editor (src/gtams/character.inc) for its controls on the page. Every value is clamped to its field's range.
+EMSCRIPTEN_KEEPALIVE void wasm_char_open(int on) {
+  if (!WasmApp::ready || charEd.open == (on != 0)) return;
+  charEd.init();
+  if (!gHeroOwnOn) charEd.rec = charOf(charDefault());
+  charEd.find();
+  charEd.open = on != 0;
+  charEd.yaw = charEd.close = charEd.zoom = 0;
+  WasmApp::clearAllInput();
+  R.envBakeValid = false;
+}
+EMSCRIPTEN_KEEPALIVE const char *wasm_char_schema() { return WasmApp::ready ? charEd.schema() : ""; }
+EMSCRIPTEN_KEEPALIVE int wasm_char_get(int f) { return f >= 0 && f < CF_N ? charEd.rec.v[f] : 0; }
+EMSCRIPTEN_KEEPALIVE void wasm_char_set(int f, double v) {
+  if (!WasmApp::ready || f < 0 || f >= CF_N) return;
+  if (!gHeroOwnOn) charEd.rec = charOf(charDefault());  // the first change starts from the default hero
+  charEd.rec.v[f] = charClamp(f, v);
+  charEd.wear();
+}
+EMSCRIPTEN_KEEPALIVE void wasm_char_default() {
+  if (WasmApp::ready) charEd.reset();
+}
+EMSCRIPTEN_KEEPALIVE int wasm_char_edited() { return gHeroOwnOn; }
+EMSCRIPTEN_KEEPALIVE const char *wasm_char_wheel(int s, int by) {  // turns wheel s (0 head .. 3 shoes) by so many places; what it shows then
+  if (!charEd.open || s < 0 || s >= CS_N - 1) return "";
+  if (by) charEd.turn(s + 1, by);
+  return charEd.label(s + 1);
+}
+EMSCRIPTEN_KEEPALIVE void wasm_char_random() {
+  if (charEd.open) charEd.person();
+}
+// yaw: the turntable. cx, cy, room: middle and height of the part of the picture the panel leaves free, as shares. close: 1 for the face.
+EMSCRIPTEN_KEEPALIVE void wasm_char_view(float yaw, float cx, float cy, float room, int close) {
+  charEd.yaw = yaw;
+  charEd.cx = clampf(cx, 0, 1);
+  charEd.cy = clampf(cy, 0, 1);
+  charEd.room = clampf(room, .2f, 1);
+  charEd.close = close != 0;
+}
+#endif
 // Developer only: how many branded fronts have been drawn and why the rest were skipped. The tally
 // fills as tiles stream in, so this reads what the map has actually put up. Not bound to a key.
 EMSCRIPTEN_KEEPALIVE int wasm_retail_counts() {

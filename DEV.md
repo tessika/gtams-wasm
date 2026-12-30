@@ -129,6 +129,50 @@ penalty).
 Next steps for the system: career-specific HUD props (a passenger in the cab, a delivery box on
 the bike), ratings, multi-stop jobs, and career unlocks.
 
+### 1.2c Character editor
+
+The player can dress and shape the hero: **CHARACTER** in the title and pause menus, the
+`Character` button in the tools drawer, or the link `index.html?character`. It is part of the same
+engine and bundle: `src/gtams/character.inc` holds the table, the wheels and the turntable,
+`web/index.html` draws the panel from that table (`wasm_char_schema`). The game does not advance
+while the editor is open. Esc or Done keeps the character, Cancel puts the old one back, Default
+brings back the default hero.
+
+- **Wheels** ("gira la moda"): head, top, bottom and shoes. The strips are cut from the generators
+  that dress the street (`citizenLook`, `roleLook`, `castLook` ...), so new NPC clothes turn up by
+  themselves. Never copy clothes or option lists into the page.
+- **Nobody edited** (`gHeroOwnOn` false): `skaterLook()` returns exactly the hero it always did.
+- **Careers**: the default hero changes clothes as before. An edited character chooses under
+  "On a job, wear": *Work clothes* (the career's outfit on his own body, face and hair; no hat) or
+  *Own clothes* (the courier still carries the food cube).
+- **Vehicles** (`heroRiding`): edited characters follow the NPC rule: no skirt, a long coat becomes
+  a jacket, and in a car no tall hat and no bag. A backpack or the cube takes the place of the
+  skateboard on his back when he rides a two-wheeler.
+
+**Record.** One whole number per row of `CHAR_FIELD`. The same text goes to the `.json` file and to
+localStorage (`gtams_character_v1`, apart from the saved game; absent for the default hero):
+
+```json
+{"format": "gtams-character", "version": 1, "character": {"body": 1, "weight": 104, "hat": 4, "hatColour": "#3a2c24"}}
+```
+
+Colours are `"#rrggbb"`, everything else is a number. The page refuses files over 16 KB and any other
+format or version. Unknown fields are ignored; missing ones and values of the wrong type take the
+default. The engine clamps every number again (`charClamp`), whoever calls it. File text never
+becomes HTML.
+
+**Adding an option.** To an existing choice: draw it in `drawPerson`, append its name to the **end**
+of the row's option string and raise `hi`. A new control: add a field to `CharField` and a row to
+`CHAR_FIELD` at the same place in both, and handle it in `charOf` (Look to record) and `charLook` (record to Look). Never
+rename a key or reorder options: files keep the key and the index. A changed meaning needs a new
+version.
+
+**Checking it.** Build, open `?character` and look at: the untouched hero beside the previous build
+(on foot, two wheels, car, and as taxi driver and courier); a few edited characters in the same
+places; reload; export, Default, import; a broken file (must say so and change nothing); a phone
+width. From the console: `Module._wasm_char_set(field, value)`, `_wasm_char_wheel(strip, steps)`,
+`_wasm_char_random()`, `_wasm_char_default()`.
+
 ### 1.3 Live map
 
 ```
