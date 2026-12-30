@@ -62655,7 +62655,9 @@ struct Player {
   // Where the carried skateboard is: under the arm, or across the back when both hands are busy.
   mutable bool put = false;  // the board is with the car or strapped to the bike, and stays there when he is thrown off
   bool carried(vec3 &p, quat &q) const {
-    if (hero.riding())
+    // On two wheels the board rides on his back; only a car swallows it.
+    const bool twoW = hero.mode == PM_BIKE && gHeroOutfit != 2;  // the courier's back carries the cube bag
+    if (hero.riding() && !twoW)
       put = true;
     else if (hero.mode != PM_RAGDOLL)
       put = false;
@@ -62673,7 +62675,7 @@ struct Player {
     // top of the board faces his back, and hold it clear of the spine so it never sinks into the body.
     quat qb = qmul(qbasis(a, n), qaxis({1, 0, 0}, PI));
     p1 -= f * .16f;
-    float w = smooth(0, 1, stow);
+    float w = twoW ? 1.f : smooth(0, 1, stow);
     p = lerp(p0, p1, w) - (rt + f * .5f) * (.20f * sinf(PI * w));
     q = qlerp(q0, qb, w);
     return true;
