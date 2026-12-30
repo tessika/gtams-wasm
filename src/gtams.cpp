@@ -57947,7 +57947,7 @@ struct Traffic {
                                                             // right of the lane's middle, latT: where it should be
     float pace = 1, head = 1.2f, s0 = 2, A = 2, off = 1,
           rude = 0;  // share of the speed limit, headway, standing gap, acceleration, distance kept from the stop line, 0 polite .. 1 cab driver on a bad day
-    float wait = 0, slow = 0, clear = 0, give = 0, honk = 0, panic = 0, way = 0, haltT = 0, haltS = 0, haltLat = 0, mindT = 0, sigT = 0, dive = 0, diveV = 0,
+    float squeeze = 0, wait = 0, slow = 0, clear = 0, give = 0, honk = 0, panic = 0, way = 0, haltT = 0, haltS = 0, haltLat = 0, mindT = 0, sigT = 0, dive = 0, diveV = 0,
           roll = 0, tm = 0, age = 0, quiet = 0, back_ = 0, lastBack = 0, push = 0, asked = 0;
     int askLane = -1, haltLane = -1, sig = 0,
         foe = -1;  // wait: seconds held up by something other than a light; slow: seconds in this queue, red lights included; clear: a siren is behind him and
@@ -69323,6 +69323,18 @@ inline void Traffic::think(int i) {
   const bool queue = foe >= 0 && foe < 1000 && gap < 12 && ag[foe].quiet > 0;
   a.quiet = light || queue ? .6f : a.halt != H_NONE && a.haltLane == a.plan[0] && a.haltS - a.s < 1 ? .6f : a.quiet;
   a.foe = gap < 14 ? foe : -1;
+#if GTAMS
+  // Two wheels get out of a jam: a bike, scooter or moped stuck for a couple of seconds (one rider
+  // the wrong way is enough to lock a narrow street) squeezes past for a few seconds: it edges to
+  // its side of the lane and rolls on through whoever is in the way, the way riders really do.
+  if (two && a.halt == H_NONE) {
+    if (a.squeeze <= 0 && a.wait > 2.2f) a.squeeze = 3.5f;
+    if (a.squeeze > 0) {
+      want = std::max(want, a.A * .6f);
+      if (a.v < 3.f) a.latT = (a.gen & 1 ? 1.f : -1.f) * 1.15f;
+    }
+  }
+#endif
   a.want = want;
 }
 
@@ -69339,6 +69351,7 @@ inline void Traffic::move(int i, float dt) {
   a.honk -= dt;
   a.sigT = std::max(0.f, a.sigT - dt);
   a.mindT -= dt;
+  a.squeeze = std::max(0.f, a.squeeze - dt);
   if (a.v < .4f && a.quiet <= 0)
     a.wait += dt;
   else if (a.v > 1.5f)
