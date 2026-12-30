@@ -50488,6 +50488,7 @@ struct BikeSim {  // one tick of one bike
       if (dot(b.fling, b.fling) == 0) b.fling = c.v;
     }
     c.driver = DR_NONE;
+    c.engine = false;  // it stalls with nobody on it (issue #8: engines ran on after a fall)
     c.in = VehCtl();
     b.mode = BM_TUMBLE;
     b.sleep = 0;
