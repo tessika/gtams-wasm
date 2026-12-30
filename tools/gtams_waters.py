@@ -1,0 +1,87 @@
+"""Water the centroid rule misses (shared by the bakers).
+
+A strip bakes a water way when its centroid lies in the strip. Two kinds of water slip through:
+  - water mapped as a multipolygon RELATION (the Amstel, the IJ, big basins): never a way;
+  - a big water WAY whose centroid lies outside every strip (a river reach longer than a strip).
+Both are clipped to the strip box and returned as extra water pieces. The caller records the ids
+it emitted in its sources file (`waters_emitted`), so a later strip skips what is already baked:
+the next strip clips its own part of a relation (relations are not recorded as owned whole).
+
+Usage (after the strip's own water loop):
+    extra = strip_waters(osm, STRIP, owned_ids, log=print)
+    for w in extra: waters.append(w); source_waters.append(w["id"])
+"""
+from __future__ import annotations
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shapely.geometry import LineString, Polygon, box
+from shapely.ops import polygonize, unary_union
+
+
+def _is_water(t):
+    return t.get("natural") == "water" or bool(t.get("water")) or t.get("waterway") in ("canal", "riverbank", "river")
+
+
+def strip_waters(osm, strip, owned_ids, xz, earclip, centroid, log=print):
+    """strip: (x0, x1, z0, z1). owned_ids: ids already emitted by this or earlier units.
+    xz(lat, lon) -> (x, z); earclip(pts) -> tris; centroid(pts) -> (cx, cz)."""
+    x0, x1, z0, z1 = strip
+    clipbox = box(x0, z0, x1, z1)
+    rings = []  # (id, pts)
+    for e in osm.get("elements", []):
+        t = e.get("tags") or {}
+        if not _is_water(t):
+            continue
+        if e.get("type") == "relation":
+            # Faces of the members' noded linework (shapely polygonize), outers minus inners:
+            # robust where members branch or a loose end hangs (a plain end-to-end join of the
+            # Keizersgracht relation found no ring at all).
+            def lines(role_ok):
+                out_ = []
+                for m in e.get("members", []):
+                    g = m.get("geometry") or []
+                    if m.get("type") == "way" and len(g) >= 2 and role_ok(m.get("role", "outer")):
+                        out_.append(LineString([xz(p["lat"], p["lon"]) for p in g]))
+                return out_
+            outer_l, inner_l = lines(lambda r: r in ("outer", "")), lines(lambda r: r == "inner")
+            if not outer_l:
+                continue
+            area = unary_union(list(polygonize(unary_union(outer_l))))
+            if inner_l:
+                area = area.difference(unary_union(list(polygonize(unary_union(inner_l)))))
+            polys = [area] if area.geom_type == "Polygon" else [g for g in getattr(area, "geoms", []) if g.geom_type == "Polygon"]
+            for k, g in enumerate(polys):
+                rings.append((-int(e["id"]) * 100 - k, g))
+        elif e.get("type") == "way" and e.get("geometry") and e["id"] not in owned_ids:
+            pts = [xz(p["lat"], p["lon"]) for p in e["geometry"]]
+            if len(pts) >= 3:
+                cx, cz = centroid(pts)
+                if not (x0 <= cx < x1 and z0 <= cz < z1):  # a way centred here is the strip's own loop
+                    rings.append((e["id"], pts))
+    out = []
+    for rid, pts in rings:
+        # a relation (negative pseudo id) is clipped by every strip it crosses: an earlier strip
+        # recording its own slice must not hide the rest of the river (the Amstel past C-13)
+        if (rid > 0 and rid in owned_ids) or (not hasattr(pts, 'geom_type') and len(pts) < 3):
+            continue
+        try:
+            poly = pts if hasattr(pts, "geom_type") else Polygon(pts).buffer(0)
+        except Exception:
+            continue
+        piece = poly.intersection(clipbox)
+        if piece.is_empty or piece.area < 8:
+            continue
+        geoms = [piece] if piece.geom_type == "Polygon" else [g for g in getattr(piece, "geoms", []) if g.geom_type == "Polygon"]
+        for g in geoms:
+            ring = [(float(x), float(z)) for x, z in list(g.exterior.coords)[:-1]]
+            if len(ring) < 3 or g.area < 8:
+                continue
+            tris = earclip(ring)
+            if tris:
+                out.append({"id": rid, "pts": ring, "tris": tris})
+    if out:
+        log(f"  strip waters: {len(out)} clipped pieces of relations / big waters ({sum(1 for _ in out)} rings)")
+    return out
