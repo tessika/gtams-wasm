@@ -71689,6 +71689,7 @@ struct Missions {
   Slot car[12];
 #if GTAMS
   Slot careerRide;      // the vehicle the active career provided (careers.inc)
+  static constexpr int CAREER_ACT = 7;  // act[] slot the careers use for their passenger (scripted jobs use the low slots)
   bool rideDue = true;  // provide it as soon as the player is in play
   bool careerRideOk() const;
   void careerProvide();

@@ -36,6 +36,7 @@ struct GtamsCareer {
   unsigned rideCol;           // its paint
   float rideTough;            // its damage divisor (Vehicle::tough): 1 stock
   bool carryKeeps;            // the load never walks off: past the clock it still rides along, the pay runs out instead
+  bool passenger;             // a person is the load: they wait at the kerb, get in, and walk to the door at the drop
   int outfit;                 // what the player wears on the job (gHeroOutfit: 0 own clothes, 1 driver's suit, 2 courier hi-vis + cube bag)
 };
 
@@ -151,7 +152,7 @@ static bool gtamsTaxiPlan(GtamsCareerState &S, GtamsCareerJob &q) {
   const GtamsRetail *s = nullptr;
   for (int tries = 0; tries < 16 && !pool.empty() && !s; tries++) {
     const int k = S.r.i((int)pool.size());
-    if (gtamsNavStop(GTAMS_NAV_CAR, pool[k]->x, pool[k]->z, 45, q.drop)) s = pool[k];
+    if (gtamsNavStop(GTAMS_NAV_CAR, pool[k]->x, pool[k]->z, 45, q.drop)) s = pool[k], q.door = gtamsCareerDoor(s->x, s->z);
     else pool.erase(pool.begin() + k);
   }
   if (!s) return false;
@@ -208,15 +209,15 @@ static const GtamsCareer GTAMS_CAREERS[] = {
      nullptr, "COLLECT", "GOODS", "Packs in the bag. Move.", "DELIVERED",
      {"Smooth. The shop sends its thanks — and the next one is already ringing.", "Good run. Keep it up and the good drops stay yours."},
      "The shop bought elsewhere. Try not to make a habit of it.", "Word is you got away. The shops notice.", 25, 8,
-     "The packs went with you. The shops remember.", 0, 0x7af08a, -1, 0, 1.f, false, 0},
+     "The packs went with you. The shops remember.", 0, 0x7af08a, -1, 0, 1.f, false, false, 0},
     {"taxi", "TAXI DRIVER", "Dot's dispatch: pick up fares across the centre, drive them where they ask. Smooth rides tip.", C_DOT, C_FARE, false,
      gtamsTaxiPlan, gtamsTaxiNeeds, "PICKUP", "FARE", "Evening. And easy on the corners, please.", "FARE PAID",
      {"Good ride. Dispatch has another one coming.", "Fare's happy. Stay on the line."}, "The fare took a tram. Faster next time.", nullptr, 15, 8,
-     "Your fare ran off.", .12f, 0xf5c518, VK_CAB, 0xeee8da, 4.f, true, 1},
+     "Your fare ran off.", .12f, 0xf5c518, VK_CAB, 0xeee8da, 4.f, true, true, 1},
     {"courier", "FIETSFOOD COURIER", "Bea's FietsFood: collect orders at the food counters, get them to the door while they are hot.", C_BEA,
      C_BEA, false, gtamsCourierPlan, gtamsCourierNeeds, "COLLECT", "ORDER", "Bag's closed. Go go go.", "DELIVERED",
      {"Five stars. Next order's in.", "Customer says thanks. Keep pedalling."}, "Order went cold. They cancelled.", nullptr, 10, 6,
-     "The order is lost.", .08f, 0xff7a3a, VK_SCOOTER, 0xff7a3a, 2.5f, false, 2},
+     "The order is lost.", .08f, 0xff7a3a, VK_SCOOTER, 0xff7a3a, 2.5f, false, false, 2},
 };
 static const int GTAMS_CAREER_N = (int)(sizeof GTAMS_CAREERS / sizeof GTAMS_CAREERS[0]);
 static_assert(GTAMS_CAREER_N <= Missions::CAREER_SLOTS, "grow Missions::CAREER_SLOTS");
@@ -267,6 +268,7 @@ void Missions::careerLose(const char *title, const std::string &line, float cool
   GtamsCareerState &S = cs[career];
   S.job.on = S.job.carry = false;
   gDash.clearJob();  // the goal, its GPS line and the clock chip go with the job
+  act[CAREER_ACT].on = false;  // the waiting passenger leaves too
   S.cool = cool;
   S.rep = std::max(0.f, S.rep - rep);
   if (title) {
@@ -279,6 +281,7 @@ void Missions::careerPick(int i) {
   GtamsCareerJob &q = cs[career].job;
   q.on = q.carry = false;
   gDash.clearJob();
+  act[CAREER_ACT].on = false;
   careerDropRide();
   rideDue = true;
   career = (i % GTAMS_CAREER_N + GTAMS_CAREER_N) % GTAMS_CAREER_N;
@@ -326,8 +329,20 @@ void Missions::careerStep(float dt) {
   if (q.on) {
     // A wreck ends the job: the vehicle he is in, or the career's own ride while he is not
     // driving something else. A fresh ride is put in front of him (careerLose).
+    // A burnt-out wreck is removed after a while: a ride that is no longer there counts as wrecked.
     const bool inWreck = hero.veh >= 0 && cars.v[hero.veh].on && cars.v[hero.veh].wrecked;
-    const bool rideGone = C.ride >= 0 && careerRideOk() && cars.v[careerRide.i].wrecked && !(hero.riding() && hero.veh >= 0 && hero.veh != careerRide.i);
+    const bool rideDead = careerRide.i >= 0 && (!careerRideOk() || cars.v[careerRide.i].wrecked);
+    const bool rideGone = C.ride >= 0 && rideDead && !(hero.riding() && hero.veh >= 0 && hero.veh != careerRide.i && !cars.v[hero.veh].wrecked);
+    const bool fareCarGone = q.carry && q.fareVeh >= 0 &&
+                             (!cars.v[q.fareVeh].on || cars.v[q.fareVeh].gen != q.fareGen || cars.v[q.fareVeh].wrecked);
+    if (q.carry && q.fareVeh >= 0 && !fareCarGone && len(flat(cars.v[q.fareVeh].p - hero.p)) > 300) {
+      careerLose("FARE LOST", "You left your fare sitting in the cab. They called another one.", 12, C.repBustCarrying);
+      return;
+    }
+    if (fareCarGone) {
+      careerLose("FARE LOST", "Your fare climbed out of the wreck and limped off. No pay.", 12, C.repBustCarrying);
+      return;
+    }
     if (inWreck || rideGone) {
       const char *what = inWreck ? cars.v[hero.veh].s().name : VEH[C.ride].name;
       careerLose("JOB LOST", fmt("The %s is wrecked. Dispatch pulled the job.", what), 12, 6);
@@ -356,6 +371,36 @@ void Missions::careerStep(float dt) {
       goal(p, q.collectGoal, 2.6f);
       const char *need = C.needs ? C.needs() : nullptr;
       if (need && len2(flat(p - hero.p)) < 40 * 40) gDash.hint(need, .2f);
+      if (C.passenger) {
+        // The fare stands at the kerb while he is near; stop beside them and they walk over and get in.
+        CastMember &a = act[CAREER_ACT];
+        const float d = len(flat(p - hero.p));
+        if (!a.on && d < 150 && Driver::loaded(p)) {
+          vec3 kerb = p;
+          gtamsAside(&kerb.x, &kerb.z, .35f);  // the stop is on the carriageway: the fare waits on the pavement beside it
+          a.put(C_FARE, kerb + vec3{0, .5f, 0}, 0, S.r.next());
+          a.face = atan2f(hero.p.z - a.p.z, hero.p.x - a.p.x);
+        } else if (a.on && d > 220)
+          a.on = false;
+        if (a.on && !need && hero.veh >= 0) {
+          const Vehicle &c = cars.v[hero.veh];
+          const float dc = len(flat(a.p - c.p));
+          if (dc < 10 && fabsf(c.speed()) < 1.5f) {
+            a.walk(c.at({-.4f, 0, c.local(a.p).z > 0 ? 1.5f : -1.5f}), 2.4f);
+            if (dc < 3.f) {
+              a.on = false;
+              snd.play(SX_DOOR);
+              q.carry = true;
+              q.fareVeh = hero.veh;
+              q.fareGen = c.gen;
+              say(C.sayer, C.collectSay);
+            }
+          } else if (dc < 30 && fmodf(gTime, 2.f) < dt)
+            a.face = atan2f(c.p.z - a.p.z, c.p.x - a.p.x);  // they watch the cab come
+          if (dc < 14 && fabsf(c.speed()) >= 1.5f) gDash.hint("Stop next to the fare", .2f);
+        }
+        return;
+      }
       const float reach = hero.riding() ? 5.5f : 3.2f;  // a car's centre stops a little further from the kerb
       if (!need && at(p, reach)) {
         q.carry = true;
@@ -369,7 +414,24 @@ void Missions::careerStep(float dt) {
     goal(d, q.deliverGoal, 5.f);
     beacons.add(d, 5.f, C.color);
     gDash.blip(d, C.color, BI_GOAL, true, q.dropName.c_str());
-    if (at(d, hero.riding() ? 6.f : 4.2f)) {
+    bool arrived = at(d, hero.riding() ? 6.f : 4.2f);
+    if (C.passenger && arrived) {
+      // The fare rides in their cab: arriving in another car, or on foot, does not count.
+      if (hero.veh != q.fareVeh) {
+        gDash.hint("Your fare is still in the other car.", .3f);
+        arrived = false;
+      } else if (fabsf(cars.v[hero.veh].speed()) > 1.5f) {
+        gDash.hint("Stop to let the fare out", .3f);
+        arrived = false;
+      } else {
+        const Vehicle &c = cars.v[hero.veh];
+        CastMember &a = act[CAREER_ACT];
+        a.put(C_FARE, c.at({-.4f, 0, 1.6f}), c.yaw(), S.r.next());
+        a.walk(q.door, 1.6f, true);  // out of the cab and off to the door, then gone
+        snd.play(SX_DOOR);
+      }
+    }
+    if (arrived) {
       q.on = q.carry = false;
       gDash.clearJob();
       S.runs++;
