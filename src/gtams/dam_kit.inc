@@ -71,6 +71,28 @@ void gtamsBloemenmarkt(float x0, float x1, float z0, float z1, bool fine) {
       }
     }
 }
+// Leidseplein (C-30): the café terraces along the fronts round the square. Tables stand on open
+// paving (off every carriageway, bike lane and tram track) within ~6 m of a building wall, where
+// the cafés put them, on a 3.5 m grid over the square; at most 18.
+void gtamsLeidsepleinLife(float x0, float x1, float z0, float z1, bool fine) {
+  const float X0 = -1320, X1 = -1153, Z0 = 899, Z1 = 1058;
+  if (x1 < X0 || x0 > X1 || z1 < Z0 || z0 > Z1) return;
+  int n = 0, seed = 77;
+  for (float x = X0 + 2; x < X1 && n < 18; x += 3.5f)
+    for (float z = Z0 + 2; z < Z1 && n < 18; z += 3.5f) {
+      if (x < x0 || x >= x1 || z < z0 || z >= z1) continue;
+      if (gtamsInsideMass(x, z) || gtamsInWater(x, z) || gtamsOnBridge(x, z) || gtamsOnTravel(x, z, 1.4f) || gtamsInCarriage(x, z, -1.5f)) continue;
+      if (gtamsStreetCorridor(x, z) < 12.f) continue;  // a street, not the square
+      bool wall = false;
+      for (int d = 0; d < 8 && !wall; d++) {
+        const float a = d * TAU / 8;
+        wall = gtamsInsideMass(x + cosf(a) * 6.f, z + sinf(a) * 6.f);
+      }
+      if (!wall) continue;
+      wTable(x, z, .03f, seed++, fine);
+      n++;
+    }
+}
 // One flag pole: tapered metal pole, finial, tricolour hanging down the top, as at the palace.
 void gtamsFlagPole(vec2 c, int variant, bool solidOn) {
   static const unsigned band[3][3] = {{0xae1c28, 0xf4f4f0, 0x21468b}, {0x21468b, 0xf4f4f0, 0xae1c28}, {0xf4f4f0, 0xae1c28, 0x21468b}};

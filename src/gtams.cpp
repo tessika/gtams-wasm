@@ -31275,6 +31275,7 @@ struct World {
           k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
           k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, true);  // dev only, no-op unless switched on
         }
@@ -31298,6 +31299,7 @@ struct World {
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, true);
 #endif
@@ -31358,6 +31360,7 @@ struct World {
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, false);
         break;
       case TK_WATER:
@@ -54965,7 +54968,8 @@ struct Life {
       // The tourist heart is always busy: Centraal and Stationsplein, Damrak to the Dam and Rokin,
       // Kalverstraat (user: always busy, lively with tourists). The Nieuwmarkt square keeps its own.
       const bool station = p.x > -330 && p.x < 120 && p.z > -780 && p.z < -560;
-      const bool heart = station || gtamsOnDam(p.x, p.z) || Kit::gtamsCorridorDense(p.x, p.z);
+      const bool leidseplein = p.x > -1330 && p.x < -1100 && p.z > 860 && p.z < 1180;  // with the Leidsestraat's end and the Max Euweplein
+      const bool heart = station || leidseplein || gtamsOnDam(p.x, p.z) || Kit::gtamsCorridorDense(p.x, p.z);
       a = heart ? hourly(h, .80f, .90f, .34f) : gtamsOnSquare(p.x, p.z) ? hourly(h, .62f, .70f, .22f) : hourly(h, .40f, .44f, .14f);
     }
     return a * (1 - .28f * gEnv.rain);
