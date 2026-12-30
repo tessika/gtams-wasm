@@ -167,7 +167,7 @@ def merge_parallel_decks(bridges: list[dict], log=print) -> list[dict]:
             "clear": FLAT_CLEAR,
             "merged": len(members),
         }
-        log(f"  bridge merge: {len(members)} parallel decks {sorted(set(merged['ids']))} -> one flat deck "
+        log(f"  bridge merge: {len(members)} parallel decks {sorted(set(merged['ids']), key=str)} -> one flat deck "
             f"'{merged['name']}' {t1 - t0:.1f} m x {s1 - s0:.1f} m at ({(a[0] + b[0]) / 2:.1f},{(a[1] + b[1]) / 2:.1f})")
         out.append(merged)
     # Overlapping crossings: two merged decks that share > OVERLAP_MERGED of the smaller one's area

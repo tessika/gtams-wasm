@@ -1,0 +1,652 @@
+{
+  "unit": "C-17",
+  "part": 8,
+  "origin": {
+    "lat": 52.37273788629033,
+    "lon": 4.900350012096773,
+    "note": "De Waag OSM centroid, unchanged"
+  },
+  "osm_bbox_swne": [
+    52.37072,
+    4.88207,
+    52.37674,
+    4.88574
+  ],
+  "strip": {
+    "x0": -1200.0,
+    "x1": -1040.0,
+    "z0": -400.0,
+    "z1": 180.0
+  },
+  "seams": {
+    "west": "x = 60 (C-03 east edge; C-03 owns x <= 60)",
+    "south": "z = -340 (base north edge; base owns z >= -340)",
+    "north": "z = -800 (live MAP_Z0)",
+    "east": "x = 320 (live MAP_X1)"
+  },
+  "frontage_rule": {
+    "frontage_m": 16.0,
+    "skipped_interior": 32
+  },
+  "seam_continuation_way_ids": [
+    7372561,
+    7372638,
+    7372658,
+    7372679,
+    7372690,
+    7372695,
+    7372855,
+    7372950,
+    7372988,
+    7373005,
+    7373027,
+    65421585,
+    191481543,
+    191481550,
+    311909147,
+    312654484,
+    312865516,
+    610234807,
+    1154239474
+  ],
+  "osm_way_ids": {
+    "streets_emitted": [
+      7372561,
+      7372636,
+      7372638,
+      7372641,
+      7372658,
+      7372679,
+      7372687,
+      7372690,
+      7372695,
+      7372703,
+      7372855,
+      7372879,
+      7372945,
+      7372950,
+      7372951,
+      7372959,
+      7372960,
+      7372962,
+      7372988,
+      7372993,
+      7373005,
+      7373015,
+      7373027,
+      32749237,
+      32749257,
+      38297127,
+      38297129,
+      38297130,
+      38300096,
+      38300097,
+      38300098,
+      38300099,
+      65421585,
+      191481512,
+      191481534,
+      191481543,
+      191481550,
+      191481551,
+      191481565,
+      191481576,
+      191481600,
+      191481602,
+      211683851,
+      213176863,
+      311909147,
+      312654484,
+      312654485,
+      312654486,
+      312654487,
+      312865494,
+      312865495,
+      312865496,
+      312865497,
+      312865498,
+      312865499,
+      312865500,
+      312865501,
+      312865503,
+      312865516,
+      389373615,
+      444339827,
+      452483487,
+      562247545,
+      580936067,
+      580936070,
+      610234807,
+      610234809,
+      730331428,
+      1154239471,
+      1154239472,
+      1154239473,
+      1154239474,
+      1154239475,
+      1565287797,
+      1565287798,
+      1565287800,
+      1565287801
+    ],
+    "bridges_emitted": [
+      32749237,
+      38297127,
+      38297129,
+      38300096,
+      38300098,
+      191481534,
+      191481551,
+      312865500,
+      444339827,
+      730330383,
+      1154239471
+    ],
+    "waters_emitted": [
+      73998660,
+      73999672,
+      74079226,
+      74079907,
+      74080476,
+      74083723,
+      74084064,
+      74084276
+    ],
+    "masses_emitted": [
+      -3581111,
+      -3580483,
+      -3580429,
+      31858826,
+      99203577,
+      99205257,
+      266561179,
+      266561180,
+      266561181,
+      266561183,
+      266561184,
+      266561186,
+      266561187,
+      266561194,
+      266561206,
+      266561208,
+      266561210,
+      266561213,
+      266561218,
+      266561240,
+      266561256,
+      266561273,
+      266561274,
+      266561301,
+      266561320,
+      266561331,
+      266561346,
+      266561350,
+      266561363,
+      266561375,
+      266561380,
+      266561391,
+      266561394,
+      266561395,
+      266561396,
+      266561412,
+      266561420,
+      266561428,
+      266561446,
+      266561478,
+      266561504,
+      266561550,
+      266561553,
+      266561554,
+      266561556,
+      266561563,
+      266561567,
+      266561576,
+      266561594,
+      266561596,
+      266561612,
+      266561613,
+      266561614,
+      266561655,
+      266561663,
+      266561678,
+      266561690,
+      266561694,
+      266561700,
+      266561702,
+      266561703,
+      266561708,
+      266561713,
+      266561725,
+      266561728,
+      266561745,
+      266561758,
+      266561790,
+      266561795,
+      266561805,
+      266561809,
+      266561810,
+      266561849,
+      266561857,
+      266561859,
+      266561868,
+      266561872,
+      266561885,
+      266561888,
+      266561896,
+      266561901,
+      266561923,
+      266561925,
+      266561927,
+      266604415,
+      266604745,
+      266604888,
+      266616296,
+      266616298,
+      266616300,
+      266616322,
+      266616334,
+      266616337,
+      266616341,
+      266616346,
+      266616352,
+      266616354,
+      266616369,
+      266616380,
+      266616389,
+      266616392,
+      266616401,
+      266616410,
+      266616414,
+      266616420,
+      266616430,
+      266616433,
+      266616437,
+      266616438,
+      266616440,
+      266616442,
+      266616445,
+      266616449,
+      266616451,
+      266616460,
+      266616462,
+      266616466,
+      266616469,
+      266659806,
+      266670079,
+      266670086,
+      266670089,
+      266670092,
+      266670095,
+      266670102,
+      266670109,
+      266670112,
+      266670120,
+      266670121,
+      266670127,
+      266670132,
+      266670133,
+      266670136,
+      266670147,
+      266670151,
+      266670157,
+      266670162,
+      266670196,
+      266670198,
+      266670201,
+      266670203,
+      266670212,
+      266670213,
+      266670231,
+      266670243,
+      266670247,
+      266670258,
+      266670260,
+      266670267,
+      266670277,
+      266670281,
+      266670285,
+      266670290,
+      266670291,
+      266670308,
+      266670312,
+      266670316,
+      266670318,
+      266670322,
+      266670329,
+      266670336,
+      266670342,
+      266670344,
+      266670358,
+      266670375,
+      266670386,
+      266670388,
+      266670399,
+      266670402,
+      266670406,
+      266670408,
+      266670411,
+      266670416,
+      266670419,
+      266670431,
+      266670432,
+      266670433,
+      266670434,
+      266670435,
+      266670438,
+      266670440,
+      266670447,
+      266670448,
+      266670453,
+      266670460,
+      266670475,
+      266670480,
+      266670504,
+      266670508,
+      266670516,
+      266670519,
+      266670521,
+      266670526,
+      266670534,
+      266670538,
+      266670547,
+      266670555,
+      266670564,
+      266670569,
+      266670573,
+      266670574,
+      266670584,
+      266670589,
+      266670596,
+      266670600,
+      266670601,
+      266670604,
+      266670605,
+      266670608,
+      266670617,
+      266670630,
+      266670632,
+      266670647,
+      266670649,
+      266670659,
+      266670662,
+      266670663,
+      266670668,
+      266670670,
+      1233868392
+    ]
+  },
+  "skipped": [
+    {
+      "reason": "street-prior",
+      "id": 7372572,
+      "name": "Rozenstraat"
+    },
+    {
+      "reason": "street-prior",
+      "id": 7372699,
+      "name": "Laurierstraat"
+    },
+    {
+      "reason": "street-prior",
+      "id": 7372747,
+      "name": "Hartenstraat"
+    },
+    {
+      "reason": "street-prior",
+      "id": 7372947,
+      "name": "Eerste Leliedwarsstraat"
+    },
+    {
+      "reason": "street-prior",
+      "id": 38297128,
+      "name": "Reestraat"
+    },
+    {
+      "reason": "street-prior",
+      "id": 312865504,
+      "name": ""
+    },
+    {
+      "reason": "bridge-prior",
+      "id": 38297125,
+      "name": "Prinsengracht"
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 38300085,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 38300088,
+      "name": ""
+    },
+    {
+      "reason": "bridge-prior",
+      "id": 191481543,
+      "name": "Niek Engelschmanbrug"
+    },
+    {
+      "reason": "bridge-prior",
+      "id": 191481550,
+      "name": "Niek Engelschmanbrug"
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 312654488,
+      "name": ""
+    },
+    {
+      "reason": "bridge-prior",
+      "id": 312865516,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 323879267,
+      "name": ""
+    },
+    {
+      "reason": "bridge-prior",
+      "id": 730330384,
+      "name": "Niek Engelschmanbrug"
+    },
+    {
+      "reason": "bridge-prior",
+      "id": 1154239474,
+      "name": "Liefdesverklaring"
+    },
+    {
+      "reason": "building-interior",
+      "id": 266561202,
+      "name": ""
+    },
+    {
+      "reason": "building-corridor-dropped",
+      "id": 266561216,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266604876,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266616379,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266616394,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266616416,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266616444,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266616468,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670131,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670284,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670374,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670382,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670391,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670398,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670410,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670414,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670427,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670443,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670446,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670450,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670458,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670465,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670468,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670473,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670474,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670527,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670528,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670566,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670582,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670586,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670598,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670623,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670655,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266670657,
+      "name": ""
+    },
+    {
+      "reason": "building-corridor-thin",
+      "id": 777535518,
+      "name": ""
+    }
+  ],
+  "clearance_m": {},
+  "corridor_guard": {
+    "module": "tools/gtams_corridor.py",
+    "clearance_m": 0.75,
+    "drop_fraction": 0.55,
+    "min_area": 12.0
+  },
+  "notes": [
+    "East band: the hole between C-03 (west), the base (south) and the live north/east bounds, inside the live map bounds.",
+    "Frontage rule (user 2026-12-29): only street-fronting buildings are baked; block-interior footprints (courtyards, gardens, yards) are skipped so the map stays light. Count logged under frontage_rule.skipped_interior.",
+    "Ways already emitted by base/c01..c06 are not restacked, except seam continuations: a prior way crossing into this strip is re-emitted clipped to this strip only, meeting the prior half exactly at the seam.",
+    "Prins Hendrikkade keeps the distributor profile so both seam halves at x = 60 carry the same ribbon class.",
+    "Indoor, covered, tunnel and elevated ways stay out of the street graph (sealed-route defect).",
+    "Masses use the corridor guard: footprints are clipped away from public way corridors and dropped when mostly corridor.",
+    "Swallow guard: no street centreline may sit inside a mass.",
+    "Visual references: real Oosterdok geography \u2014 Prins Hendrikkade east of Centraal, Geldersekaade canal blocks, steeg network between blocks (OSM ways listed above)."
+  ]
+}

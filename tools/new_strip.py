@@ -11,7 +11,7 @@
 """
 import argparse, glob, json, math, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEMPLATE = "c33"  # the newest strip: the baker and kit are copied from it
+TEMPLATE = "c28"  # the newest strip: the baker and kit are copied from it
 BASE = (-320.0, 320.0, -340.0, 360.0)
 LAT0, LON0 = 52.37273788629033, 4.900350012096773
 MLAT = 111132.92 - 559.82 * math.cos(2 * math.radians(LAT0))
@@ -48,7 +48,7 @@ def shared(a, b):
     return max(0.0, h, w)
 
 
-def start(u, box, area):
+def start(u, box, area, here=False):
     x0, x1, z0, z1 = box
     built = strips()
     if not re.fullmatch(r"C\d\d", u): die("unit names look like C16")
@@ -60,11 +60,12 @@ def start(u, box, area):
         if min(x1, b[1]) - max(x0, b[0]) > 0 and min(z1, b[3]) - max(z0, b[2]) > 0: die(f"overlaps {n} {b}: existing zones are never overwritten")
     seams = {n: shared(box, b) for n, b in built.items() if shared(box, b) > 0}
     if not seams: die("touches no built strip: a strip grows from the city, sharing a side with it")
-    ws = os.path.join(os.path.dirname(ROOT), "gtams-builders", u.lower())
-    if os.path.exists(ws): die(f"workspace {ws} exists: work there, or ask the maintainer to remove it")
+    ws = ROOT if here else os.path.join(os.path.dirname(ROOT), "gtams-builders", u.lower())  # --here: the maintainer, straight on main
+    if not here and os.path.exists(ws): die(f"workspace {ws} exists: work there, or ask the maintainer to remove it")
     br = "city/" + u.lower()
-    sh("git", "fetch", "-q", "origin", "main")
-    sh("git", "worktree", "add", "-q", "-b", br, ws, "origin/main")
+    if not here:
+        sh("git", "fetch", "-q", "origin", "main")
+        sh("git", "worktree", "add", "-q", "-b", br, ws, "origin/main")
     # the baker, from the newest strip's
     T, t = TEMPLATE.upper(), TEMPLATE
     s = open(os.path.join(ws, f"tools/bake_gtams_{t}.py"), encoding="utf-8").read()
@@ -79,13 +80,14 @@ def start(u, box, area):
     one(r"PRIOR_SOURCES = \[.*?\n\]", 'PRIOR_SOURCES = [p for p in sorted(__import__("glob").glob(os.path.join(ROOT, "data", "gtams", "c*_sources.json")))\n                 if os.path.basename(p) != "%s_sources.json"]' % u.lower())
     one(r"\nSTRIP = \([^\n]*\)", f"\nSTRIP = ({x0}, {x1}, {z0}, {z1})")
     one(r"\nOSM_BBOX = \([^\n]*", f"\nOSM_BBOX = ({lat(z1 + 45):.5f}, {lon(x0 - 45):.5f}, {lat(z0 - 45):.5f}, {lon(x1 + 45):.5f})  # strip + 45 m")
-    one(r"        touches_map = [^\n]*\n        if not \([^\n]*\):", "        if not owns_mass(cx, cz, xs, zs, STRIP, EDGE_ALLOW):  # gtams_waters.py: seams from every built strip")
-    s = s.replace("from gtams_waters import is_area", "from gtams_waters import is_area, owns_mass", 1)
+    if "owns_mass(cx" not in s: one(r"        touches_map = [^\n]*\n        if not \([^\n]*\):", "        if not owns_mass(cx, cz, xs, zs, STRIP, EDGE_ALLOW):  # gtams_waters.py: seams from every built strip")
+    if "import is_area, owns_mass" not in s: s = s.replace("from gtams_waters import is_area", "from gtams_waters import is_area, owns_mass", 1)
     s = s.replace(T, u).replace(t, u.lower()).replace(f"C-{T[1:]}", f"C-{u[1:]}")
     open(os.path.join(ws, f"tools/bake_gtams_{u.lower()}.py"), "w", encoding="utf-8").write(s)
     k = open(os.path.join(ws, f"src/gtams/{t}_kit.inc"), encoding="utf-8").read().replace(T, u).replace(t, u.lower()).replace(f"C-{T[1:]}", f"C-{u[1:]}")
     k = re.sub(r"^// ---- [^\n]*", f"// ---- GTAMS C-{u[1:]}: {area} ----", k, count=1)
     open(os.path.join(ws, f"src/gtams/{u.lower()}_kit.inc"), "w", encoding="utf-8").write(k)
+    if here: print(f"files written for {u}; seams {seams}"); return
     b = open(os.path.join(ws, "docs/briefs/BUILDER_PROMPT.md"), encoding="utf-8").read().split("<!-- TEMPLATE -->", 1)[-1].strip()
     for a, v in {"{UNIT}": u, "{unit}": u.lower(), "{NN}": u[1:], "{AREA}": area, "{X0}": f"{x0:.0f}", "{X1}": f"{x1:.0f}", "{Z0}": f"{z0:.0f}", "{Z1}": f"{z1:.0f}",
                  "{WORKSPACE}": ws, "{SEAMS}": ", ".join(f"{n} ({m:.0f} m)" for n, m in seams.items()), "{PORT}": str(8800 + int(u[1:]))}.items():
@@ -132,11 +134,11 @@ def hook(u):
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = a.add_subparsers(dest="cmd", required=True)
-    p = s.add_parser("start"); p.add_argument("unit"); p.add_argument("--strip", nargs=4, type=float, required=True, metavar=("X0", "X1", "Z0", "Z1")); p.add_argument("--area", required=True)
+    p = s.add_parser("start"); p.add_argument("unit"); p.add_argument("--strip", nargs=4, type=float, required=True, metavar=("X0", "X1", "Z0", "Z1")); p.add_argument("--area", required=True); p.add_argument("--here", action="store_true", help="maintainer only: no workspace, files go in this checkout")
     p = s.add_parser("hook"); p.add_argument("unit")
     s.add_parser("list")
     o = a.parse_args()
-    if o.cmd == "start": start(o.unit.upper().replace("-", ""), tuple(o.strip), o.area)
+    if o.cmd == "start": start(o.unit.upper().replace("-", ""), tuple(o.strip), o.area, o.here)
     elif o.cmd == "hook": hook(o.unit.upper().replace("-", ""))
     else:
         for n, b in strips().items(): print(f"{n:5} x [{b[0]:.0f}, {b[1]:.0f}]  z [{b[2]:.0f}, {b[3]:.0f}]")

@@ -175,6 +175,15 @@
     for (int i = 0; i < n; i++) {
       vec2 a = p[i], b = p[(i + 1) % n];
       if (offTile(std::min(a.x, b.x), std::max(a.x, b.x), std::min(a.y, b.y), std::max(a.y, b.y))) continue;
+      if (a.x == b.x || a.y == b.y) {  // where two map strips cut one canal: water goes on, no quay there
+        bool open = true;
+        for (float k : {.1f, .5f, .9f})
+          for (float o : {-.4f, .4f}) {
+            const vec2 q = a + (b - a) * k;
+            open = open && gtamsInWaterPoly(q.x + (a.x == b.x ? o : 0.f), q.y + (a.x == b.x ? 0.f : o));
+          }
+        if (open) continue;
+      }
       if (flip) std::swap(a, b);
       vec3 a0{a.x, GTAMS_CANAL_BED, a.y}, b0{b.x, GTAMS_CANAL_BED, b.y}, b1{b.x, .18f, b.y}, a1{a.x, .18f, a.y};
       wall.quad(a0, b0, b1, a1);

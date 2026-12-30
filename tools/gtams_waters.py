@@ -40,6 +40,7 @@ def _is_water(t):
 
 import glob
 import json
+import re
 
 
 def built_strips(strip):
@@ -70,6 +71,91 @@ def emitted_elsewhere(strip):
         if st and tuple(map(float, (st["x0"], st["x1"], st["z0"], st["z1"]))) != tuple(map(float, strip)):
             out |= set((d.get("osm_way_ids") or {}).get("waters_emitted") or [])
     return out
+
+
+def baked_waters(skip=()):
+    """The water already in the game, read from the generated files (skip: units about to be baked again)."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out = []
+    for f in sorted(glob.glob(os.path.join(root, "src", "gtams", "*_data.inc")) + [os.path.join(root, "src", "gtams", "data.inc")]):
+        if not os.path.exists(f) or os.path.basename(f)[:3] in skip:
+            continue
+        for m in re.finditer(r"static const vec2 \w*WATER_\w*?\[\] = \{(.*?)\};", open(f, encoding="utf-8").read(), re.S):
+            q = [(float(a), float(b)) for a, b in re.findall(r"\{\s*(-?[\d.]+)f?,\s*(-?[\d.]+)f?\s*\}", m.group(1))]
+            if len(q) >= 3:
+                out.append(Polygon(q).buffer(0))
+    return out
+
+
+def _simple(g):
+    """Polygons without holes: one with an island is cut through the island."""
+    if g.is_empty:
+        return []
+    if g.geom_type != "Polygon":
+        return [q for h in getattr(g, "geoms", []) for q in _simple(h)]
+    holes = [h for h in g.interiors if Polygon(h).area > 4]
+    if not holes:
+        return [Polygon(g.exterior)]
+    x = Polygon(holes[0]).centroid.x
+    x0, z0, x1, z1 = g.bounds
+    return _simple(g.intersection(box(x0 - 1, z0 - 1, x, z1 + 1))) + _simple(g.intersection(box(x, z0 - 1, x1 + 1, z1 + 1)))
+
+
+def box_waters(osm, strip, unit, xz, earclip, log=print):
+    """All the water of a strip: every OSM water area cut to the strip's box, minus what is already baked. No
+    hole and no double, in whatever order strips are baked. GTAMS_FRESH="c14 c17": units being baked again."""
+    x0, x1, z0, z1 = strip
+    me = box(x0, z0, x1, z1)
+    skip = {unit.lower(), *os.environ.get("GTAMS_FRESH", "").lower().split()}
+    done = unary_union([w for w in baked_waters(skip) if w.intersects(me)] or [Polygon()])
+    out = []
+    for e in osm.get("elements", []):
+        t = e.get("tags") or {}
+        if not _is_water(t) or t.get("tunnel"):
+            continue
+        if e.get("type") == "way" and is_area(e) and len(e.get("geometry") or []) >= 4:
+            g = Polygon([xz(p["lat"], p["lon"]) for p in e["geometry"]]).buffer(0)
+        elif e.get("type") == "relation" and t.get("type", "multipolygon") == "multipolygon":
+            ln = {True: [], False: []}
+            for m in e.get("members", []):
+                q = m.get("geometry") or []
+                if m.get("type") == "way" and len(q) >= 2:
+                    ln[m.get("role") == "inner"].append(LineString([xz(p["lat"], p["lon"]) for p in q]))
+            g, h = (unary_union(list(polygonize(unary_union(v)))) if v else Polygon() for v in (ln[False], ln[True]))
+            g = g.difference(h)
+        else:
+            continue
+        g = g.intersection(me).difference(done)
+        g = g.buffer(-.05, join_style=2).buffer(.05, join_style=2).intersection(me)  # no slivers along what is baked
+        done = done.union(g)
+        for q in _simple(g):
+            ring = [(float(a), float(b)) for a, b in list(q.exterior.coords)[:-1]]
+            if q.area >= 8 and len(ring) >= 3 and (tris := earclip(ring)):
+                out.append({"id": e["id"], "pts": ring, "tris": tris})
+    log(f"  water: {len(out)} pieces, {sum(Polygon(w['pts']).area for w in out):.0f} m2")
+    return out
+
+
+def dry_masses(masses, osm, xz):
+    """Drops the houseboats: OSM maps them as buildings, and the canal they float in is often a neighbour's."""
+    from shapely.geometry import Point
+    wet = [Polygon([xz(p["lat"], p["lon"]) for p in e["geometry"]]).buffer(0) for e in osm.get("elements", [])
+           if e.get("type") == "way" and _is_water(e.get("tags") or {}) and is_area(e) and len(e.get("geometry") or []) >= 4]
+    return [m for m in masses if not any(w.contains(Point(m["cx"], m["cz"])) for w in wet)]
+
+
+def flat_masses(masses):
+    """Drops a building drawn inside another at least as tall (a complex mapped as a whole and house by
+    house): it can only flicker in the other's walls. A taller part stays: that is a tower."""
+    from shapely.strtree import STRtree
+    P = [Polygon(m["pts"]).buffer(0) for m in masses]
+    T, gone = STRtree(P), set()
+    for i, p in enumerate(P):
+        for j in map(int, T.query(p)):
+            if i != j and j not in gone and masses[j]["h"] >= masses[i]["h"] - .01 and P[j].area >= p.area and p.area and p.intersection(P[j]).area > .85 * p.area:
+                gone.add(i)
+                break
+    return [m for i, m in enumerate(masses) if i not in gone]
 
 
 def owns_mass(cx, cz, xs, zs, strip, allow):

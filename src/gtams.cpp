@@ -4946,9 +4946,9 @@ static const int AV_N = 14, ST_LO = 33, ST_HI = 60;  // avenues 12..1 (index 0..
 static const float AV_P = 176, ST_P = 76, AV_X0 = -440, CURB = .14f, WALK_AV = 5, WALK_ST = 5.5f;
 static const float WATER_Y = -2.2f, SHORE_W = -478, SHORE_E = 1908, NJ_SHORE = -1270, NJ_TOP = -1375, NJ_Y = 40, NJ_LOW = 2, RIVERBED = -9;
 #if GTAMS
-static const float MAP_X0 = -2440, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 1680;  // Nieuwmarkt ring, north to Centraal, south-west through the canal ring to Leidseplein (C-30)
+static const float MAP_X0 = -2440, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680;  // Nieuwmarkt ring, north to Centraal, south-west through the canal ring to Leidseplein (C-30)
 #else
-static const float MAP_X0 = -1860, MAP_X1 = 3360, MAP_Z0 = -1410, MAP_Z1 = 1120;  // the player is turned back here
+static const float MAP_X0 = -2440, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680;  // the player is turned back here
 #endif
 // Al-Tahlia / Riyadh Saudi Drift District east of the East River, linked by 34th St & 59th St causeways.
 static const float TAHLIA_X0 = 2260, TAHLIA_X1 = 3340, TAHLIA_Z0 = -990, TAHLIA_Z1 = 1070;
@@ -5006,6 +5006,19 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c32_data.inc"  // C-32 Rembrandtplein / Reguliersgracht / Amstel / Magere Brug
 #include "gtams/c33_data.inc"  // C-33 Vondelpark / Vondelstraat
 #include "gtams/c16_data.inc"
+#include "gtams/c14_data.inc"
+#include "gtams/c17_data.inc"
+#include "gtams/c19_data.inc"
+#include "gtams/c18_data.inc"
+#include "gtams/c21_data.inc"
+#include "gtams/c20_data.inc"
+#include "gtams/c22_data.inc"
+#include "gtams/c28_data.inc"
+#include "gtams/c23_data.inc"
+#include "gtams/c24_data.inc"
+#include "gtams/c25_data.inc"
+#include "gtams/c26_data.inc"
+#include "gtams/c27_data.inc"
 #include "gtams/greens_data.inc"
 #include "gtams/metro_data.inc"
 #include "gtams/street_data.inc"
@@ -30902,6 +30915,19 @@ struct Kit {
 #include "gtams/c32_kit.inc"
 #include "gtams/c33_kit.inc"
 #include "gtams/c16_kit.inc"
+#include "gtams/c14_kit.inc"
+#include "gtams/c17_kit.inc"
+#include "gtams/c19_kit.inc"
+#include "gtams/c18_kit.inc"
+#include "gtams/c21_kit.inc"
+#include "gtams/c20_kit.inc"
+#include "gtams/c22_kit.inc"
+#include "gtams/c28_kit.inc"
+#include "gtams/c23_kit.inc"
+#include "gtams/c24_kit.inc"
+#include "gtams/c25_kit.inc"
+#include "gtams/c26_kit.inc"
+#include "gtams/c27_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31308,6 +31334,19 @@ struct World {
           ts[17] = emscripten_get_now();
           k.gtamsC33Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC16Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC14Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC17Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC19Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC18Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC21Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC20Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC22Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC28Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC23Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC24Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC25Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC26Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC27Near(t.x0, t.x1, t.z0, t.z1);
           ts[18] = emscripten_get_now();
           gAudit.msBase += ts[1] - ts[0];
           gAudit.msC01 += ts[2] - ts[1];
@@ -31363,6 +31402,19 @@ struct World {
         k.gtamsC32Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC33Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC16Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC14Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC17Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC19Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC18Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC21Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC20Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC22Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC28Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC23Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC24Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC25Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC26Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC27Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
@@ -31433,6 +31485,19 @@ struct World {
         k.gtamsC32Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC33Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC16Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC14Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC17Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC19Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC18Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC21Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC20Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC22Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC28Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC23Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC24Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC25Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC26Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC27Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, false);
