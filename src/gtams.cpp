@@ -31201,6 +31201,7 @@ struct World {
           // C-07a: Dam Square plaza life over the skeleton ring C-05 left open.
           k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
           k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, true);  // dev only, no-op unless switched on
         }
@@ -31221,6 +31222,7 @@ struct World {
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, true);
 #endif
@@ -31278,6 +31280,7 @@ struct World {
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, false);
         break;
       case TK_WATER:
