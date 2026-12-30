@@ -55042,7 +55042,12 @@ struct Life {
       const bool leidseplein = p.x > -1330 && p.x < -1100 && p.z > 860 && p.z < 1180;  // with the Leidsestraat's end and the Max Euweplein
       const bool rembrandtplein = p.x > -330 && p.x < -150 && p.z > 700 && p.z < 840;  // with the Thorbeckeplein
       const bool heart = station || leidseplein || rembrandtplein || gtamsOnDam(p.x, p.z) || Kit::gtamsCorridorDense(p.x, p.z);
-      a = heart ? hourly(h, .80f, .90f, .34f) : gtamsOnSquare(p.x, p.z) ? hourly(h, .62f, .70f, .22f) : hourly(h, .40f, .44f, .14f);
+      // The big parks fill up by day (joggers, strollers, picnics) and empty after dark.
+      const bool park = !heart && gtamsInPark(p.x, p.z);
+      a = heart  ? hourly(h, .80f, .90f, .34f)
+          : park ? hourly(h, .82f, .52f, .03f)
+          : gtamsOnSquare(p.x, p.z) ? hourly(h, .62f, .70f, .22f)
+                                    : hourly(h, .40f, .44f, .14f);
     }
     return a * (1 - .28f * gEnv.rain);
 #endif
@@ -80862,8 +80867,9 @@ EMSCRIPTEN_KEEPALIVE void wasm_teleport(int spot) {
 // (x, z, yaw, index per bike); the bail counter and its last reason.
 EMSCRIPTEN_KEEPALIVE int wasm_dev_wetbikes(float *out, int max) {  // max < 0: every parked two-wheeler, wet or not
   int n = 0;
-  const bool all = max < 0;
-  if (all) max = -max;
+  const bool edge = max <= -1000, all = max < 0 && !edge;
+  if (edge) max = -max - 1000;
+  else if (all) max = -max;
   for (int i = 0; i < VEH_MAX && n < max; i++) {
     const Vehicle &c = cars.v[i];
     if (!c.on || VEH[c.kind].cls == VC_CAR || c.driver >= 0) continue;
@@ -80874,6 +80880,12 @@ EMSCRIPTEN_KEEPALIVE int wasm_dev_wetbikes(float *out, int max) {  // max < 0: e
         const vec3 q = c.p + f * u + sd * v;
         wet |= gtamsInWater(q.x, q.z) || W.ground(q.x, q.z, c.p.y + 1).y < c.p.y - .5f;
       }
+    if (edge && !wet)  // max <= -1000: a wall within 1.5 m counts too
+      for (float u : {-1.5f, 0.f, 1.5f})
+        for (float v : {-1.5f, 0.f, 1.5f}) {
+          const vec3 q = c.p + f * u + sd * v;
+          wet |= gtamsInsideMass(q.x, q.z);
+        }
     if (!wet && !all) continue;
     out[n * 4] = c.p.x, out[n * 4 + 1] = c.p.z, out[n * 4 + 2] = c.yaw(), out[n * 4 + 3] = (float)i;
     n++;
@@ -80898,6 +80910,7 @@ EMSCRIPTEN_KEEPALIVE void wasm_dev_veh_info(int i, float *out) {
     }
   const float hs = player.homeSide(c);
   out[4] = c.locked ? 1.f : 0.f;
+  out[5] = (float)(c.gen >> 20), out[6] = (float)(c.mode), out[7] = c.yaw();
   out[0] = (float)c.kind, out[1] = (float)in, out[2] = Player::roomAt(player.doorSpot(c, hs), i), out[3] = Player::roomAt(player.doorSpot(c, -hs), i);
 }
 EMSCRIPTEN_KEEPALIVE void wasm_dev_hero_at(float x, float z) {  // dev only: step the walker to a spot, no street snap

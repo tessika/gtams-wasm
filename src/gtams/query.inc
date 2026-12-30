@@ -763,3 +763,35 @@ static const GtamsExtent &gtamsZonesExtent() {
   }();
   return e;
 }
+// ---- Big parks (the Vondelpark, the Westerpark, the Oosterpark...) ----
+// A grass green over 20 000 m2 counts as a park: it is dressed tile by tile with trees, benches
+// and kiosks (greens_kit.inc) and is busy with walkers and cyclists by day (bustle).
+static float gtamsRingArea(const vec2 *p, int n) {
+  float a = 0;
+  for (int i = 0; i < n; i++) a += p[i].x * p[(i + 1) % n].y - p[(i + 1) % n].x * p[i].y;
+  return fabsf(a) * .5f;
+}
+struct GtamsPark {
+  int i;
+  float x0, x1, z0, z1;
+};
+static const std::vector<GtamsPark> &gtamsBigParks() {
+  static std::vector<GtamsPark> v;
+  static bool built = false;
+  if (!built) {
+    built = true;
+    for (int i = 0; i < GREENS_N; i++) {
+      const GtamsMass &g = GREENS[i];
+      if (g.stage != 0 || gtamsRingArea(g.p, g.n) <= 20000.f) continue;
+      GtamsPark k{i, 1e9f, -1e9f, 1e9f, -1e9f};
+      for (int e = 0; e < g.n; e++) k.x0 = fminf(k.x0, g.p[e].x), k.x1 = fmaxf(k.x1, g.p[e].x), k.z0 = fminf(k.z0, g.p[e].y), k.z1 = fmaxf(k.z1, g.p[e].y);
+      v.push_back(k);
+    }
+  }
+  return v;
+}
+static bool gtamsInPark(float x, float z) {
+  for (const GtamsPark &k : gtamsBigParks())
+    if (x >= k.x0 && x <= k.x1 && z >= k.z0 && z <= k.z1 && gtamsPointIn(x, z, GREENS[k.i].p, GREENS[k.i].n)) return true;
+  return false;
+}

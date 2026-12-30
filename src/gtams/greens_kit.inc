@@ -4,6 +4,91 @@
 // collision is emitted only for the slide mound on the big playground, so the
 // lawns stay walkable and no route is ever blocked. Trees, benches and racks are
 // placed deterministically from the ring index, so rebuilds do not jitter.
+// A big park is dressed per tile, not along its rim only: trees over the lawns, benches facing
+// the paths and a kiosk now and then where paths meet. Every pick is keyed to its world cell, so
+// neighbouring tiles agree and rebuilds never jitter. Paths and ways stay clear.
+void gtamsParkScatter(const GtamsMass &g, float x0, float x1, float z0, float z1) {
+  struct Seg {
+    vec2 a, b;
+    float r;
+  };
+  std::vector<Seg> segs;  // every way reaching into this tile (park paths included)
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.wayN; i++) {
+      const GtamsWay &w = u.ways[i];
+      for (int k = 0; k + 1 < w.n; k++) {
+        const vec2 a = w.p[k], b = w.p[k + 1];
+        if (std::max(a.x, b.x) < x0 - 8 || std::min(a.x, b.x) > x1 + 8 || std::max(a.y, b.y) < z0 - 8 || std::min(a.y, b.y) > z1 + 8) continue;
+        const vec2 d = b - a;
+        const float L = len(d);
+        const vec2 nn = L > 1e-3f ? vec2{-d.y / L, d.x / L} : vec2{0, 0};
+        segs.push_back({a + nn * w.offset, b + nn * w.offset, w.width * .5f});
+      }
+    }
+  auto pathGap = [&](vec2 q, vec2 *dir) {  // distance past the nearest path's edge (negative: on it)
+    float best = 1e9f;
+    for (const Seg &sg : segs) {
+      float t = 0, d = gtamsSegDist(q.x, q.y, sg.a, sg.b, t) - sg.r;
+      if (d < best) {
+        best = d;
+        if (dir) *dir = sg.b - sg.a;
+      }
+    }
+    return best;
+  };
+  auto hash = [](int a, int b, int salt) {
+    uint32_t h = (uint32_t)a * 73856093u ^ (uint32_t)b * 19349663u ^ (uint32_t)salt * 83492791u;
+    h ^= h >> 13;
+    h *= 0x5bd1e995u;
+    return (h ^ (h >> 15)) & 0xffffu;
+  };
+  auto clear = [&](vec2 q) { return gtamsPointIn(q.x, q.y, g.p, g.n) && !gtamsInWater(q.x, q.y) && !gtamsOnBridge(q.x, q.y) && !gtamsInsideMass(q.x, q.y); };
+  // trees: one chance per 11 m cell, jittered inside it, kept 2.5 m off any path
+  const float C = 11.f;
+  for (int cj = (int)floorf(z0 / C); cj * C < z1; cj++)
+    for (int ci = (int)floorf(x0 / C); ci * C < x1; ci++) {
+      const uint32_t h = hash(ci, cj, 1);
+      if (h % 100 >= 62) continue;
+      const vec2 q{(ci + .15f + .7f * ((h >> 7) & 63) / 63.f) * C, (cj + .15f + .7f * ((h >> 1) & 63) / 63.f) * C};
+      if (q.x < x0 || q.x >= x1 || q.y < z0 || q.y >= z1 || !clear(q) || pathGap(q, nullptr) < 2.5f) continue;
+      prop(PR_TREE_A + (int)(h % 3), {q.x, .04f, q.y}, (float)(h % 6));
+    }
+  // benches and bins along the paths, one chance per 16 m cell, set 1 m off the path edge facing it
+  const float B = 16.f;
+  for (int cj = (int)floorf(z0 / B); cj * B < z1; cj++)
+    for (int ci = (int)floorf(x0 / B); ci * B < x1; ci++) {
+      const uint32_t h = hash(ci, cj, 2);
+      if (h % 100 >= 55) continue;
+      vec2 q{(ci + .5f) * B, (cj + .5f) * B}, dir{1, 0}, nb{0, 1};
+      // walk to the nearest path: the first path point within 9 m
+      float best = 1e9f;
+      vec2 at = q;
+      for (const Seg &sg : segs) {
+        float t = 0, d = gtamsSegDist(q.x, q.y, sg.a, sg.b, t);
+        if (d < best && d < 9.f && sg.r < 3.f) {  // park paths, not carriageways
+          best = d;
+          at = sg.a + (sg.b - sg.a) * t;
+          dir = sg.b - sg.a;
+          vec2 n{-dir.y, dir.x};
+          const float nl = len(n);
+          if (nl < 1e-3f) continue;
+          n = n * (1.f / nl);
+          if (dot(n, q - at) < 0) n = n * -1.f;
+          at = at + n * (sg.r + 1.0f);
+          nb = n;
+        }
+      }
+      if (best > 9.f || at.x < x0 || at.x >= x1 || at.y < z0 || at.y >= z1 || !clear(at) || pathGap(at, nullptr) < .6f) continue;
+      const float yaw = atan2f(dir.y, dir.x);
+      const bool kiosk = h % 100 < 3;  // now and then a coffee and ice-cream kiosk
+      if (kiosk) {
+        if (pathGap(at, nullptr) > 1.6f) prop((h >> 4) & 1 ? PR_NEWSSTAND : PR_HOTDOG, {at.x, .04f, at.y}, yaw);
+      } else if ((h >> 5) % 5 == 0)
+        prop(PR_TRASH, {at.x, .04f, at.y}, yaw);
+      else
+        prop(PR_BENCH, {at.x, .04f, at.y}, atan2f(-nb.x, nb.y));  // the rim benches' convention: it faces -nb, the path
+    }
+}
 void gtamsGreens(float x0, float x1, float z0, float z1, bool fine) {
   for (int i = 0; i < GREENS_N; i++) {
     const GtamsMass &g = GREENS[i];
@@ -50,6 +135,7 @@ void gtamsGreens(float x0, float x1, float z0, float z1, bool fine) {
 
     const float area = std::fabs(gtamsArea(g.p, g.n));
     if (area < 25.f) continue;  // tiny strips stay plain grass
+    if (area > 20000.f && kind == 0) gtamsParkScatter(g, x0, x1, z0, z1);
     vec2 cen{g.cx, g.cz};
     int trees = 0, seats = 0, pots = 0;
     const int treeWant = kind == 1 ? 4 : (int)std::min(8.f, area / 130.f);
