@@ -11898,6 +11898,12 @@ struct Kit {
                                           // House colours, plausible rather than exact. Still before the coffeeshop
                                           // and hotel blocks, so gtamsFasciaBase / gtamsFasciaHotel stay the boundaries.
                                           {'h', "SNIPES", "SNEAKERS * STREETWEAR", 0x111111, 0xffffff, 0xffffff, 2, 1},
+                                          // Leidseplein and the Max Euweplein (C-30, OSM 2026-12-30)
+                                          {'y', "Hard Rock Cafe", "AMSTERDAM", 0x141414, 0xf2c21a, 0xd0121a, 4, 1},
+                                          {'x', "Apple Store", "LEIDSEPLEIN", 0xf2f2f2, 0x1a1a1a, 0x9a9ea4, 1, 5},
+                                          {'x', "Holland Casino", "CASINO * SINDS 1976", 0x5a0c1c, 0xe8c870, 0xe8c870, 5, 1},
+                                          {'x', "Pathe", "CITY * BIOSCOOP", 0xf5c518, 0x111111, 0x111111, 2, 5},
+                                          {'y', "Wagamama", "NOODLE BAR", 0xd0121a, 0xffffff, 0x111111, 1, 1},
                                           {'d', "Jamin", "SNOEP * CHOCOLADE", 0xd6006e, 0xffffff, 0xffd200, 0, 0},
                                           {'c', "GUCCI", "FIRENZE 1921", 0x141414, 0xe8d7b0, 0xc8a050, 5, 5},
                                           {'c', "BOSS", "HUGO BOSS", 0x0c0c0c, 0xffffff, 0xffffff, 1, 1},
@@ -11958,8 +11964,8 @@ struct Kit {
       gtamsFasciaHotel = (int)f.size();
       // The station-front four, then the city's major hotels at their real addresses (2026-12-30,
       // OSM tourism=hotel). Same order as the Amsterdam rows of inns() (GTAMS_INN0 + i).
-      static const char *HOTEL_NAMES[] = {"HOTEL VICTORIA", "BARBIZON PALACE", "ART'OTEL", "HOTEL THE EXCHANGE", "KRASNAPOLSKY", "HOTEL TWENTY SEVEN", "HOTEL DE L'EUROPE", "THE GRAND", "AMRATH HOTEL", "DE ROODE LEEUW", "SWISSOTEL", "INK HOTEL", "RADISSON BLU", "W AMSTERDAM", "RENAISSANCE", "KIMPTON DE WITT", "IBIS STYLES", "INNTEL HOTELS", "TIVOLI DOELEN", "HOTEL DES ARTS", "MAX BROWN HOTEL", "IBIS"};
-      static const char *HOTEL_SUBS[] = {"DAMRAK 1-5", "PRINS HENDRIKKADE 59-72", "PRINS HENDRIKKADE 33", "DAMRAK 50", "DAM 9", "DAM 27", "NIEUWE DOELENSTRAAT 2-14", "OUDEZIJDS VOORBURGWAL 197", "PRINS HENDRIKKADE 108", "DAMRAK 93", "DAMRAK 96", "NIEUWEZIJDS VOORBURGWAL 67", "RUSLAND 17", "SPUISTRAAT 175", "HEKELVELD 17", "NIEUWEZIJDS VOORBURGWAL 5", "MARTELAARSGRACHT 10", "NIEUWEZIJDS KOLK 19", "NIEUWE DOELENSTRAAT 24", "ROKIN 156", "HERENGRACHT 13-19", "STATIONSPLEIN 49"};
+      static const char *HOTEL_NAMES[] = {"HOTEL VICTORIA", "BARBIZON PALACE", "ART'OTEL", "HOTEL THE EXCHANGE", "KRASNAPOLSKY", "HOTEL TWENTY SEVEN", "HOTEL DE L'EUROPE", "THE GRAND", "AMRATH HOTEL", "DE ROODE LEEUW", "SWISSOTEL", "INK HOTEL", "RADISSON BLU", "W AMSTERDAM", "RENAISSANCE", "KIMPTON DE WITT", "IBIS STYLES", "INNTEL HOTELS", "TIVOLI DOELEN", "HOTEL DES ARTS", "MAX BROWN HOTEL", "IBIS", "AMERICAN HOTEL", "ROSEWOOD", "HOTEL 717", "DIKKER & THIJS", "AMBASSADE HOTEL"};
+      static const char *HOTEL_SUBS[] = {"DAMRAK 1-5", "PRINS HENDRIKKADE 59-72", "PRINS HENDRIKKADE 33", "DAMRAK 50", "DAM 9", "DAM 27", "NIEUWE DOELENSTRAAT 2-14", "OUDEZIJDS VOORBURGWAL 197", "PRINS HENDRIKKADE 108", "DAMRAK 93", "DAMRAK 96", "NIEUWEZIJDS VOORBURGWAL 67", "RUSLAND 17", "SPUISTRAAT 175", "HEKELVELD 17", "NIEUWEZIJDS VOORBURGWAL 5", "MARTELAARSGRACHT 10", "NIEUWEZIJDS KOLK 19", "NIEUWE DOELENSTRAAT 24", "ROKIN 156", "HERENGRACHT 13-19", "STATIONSPLEIN 49", "LEIDSEKADE 97", "PRINSENGRACHT 436", "PRINSENGRACHT 717", "PRINSENGRACHT 444", "HERENGRACHT 341"};
       static_assert(sizeof HOTEL_NAMES == sizeof HOTEL_SUBS, "one address per hotel");
       for (size_t i = 0; i < sizeof HOTEL_NAMES / sizeof HOTEL_NAMES[0]; i++) f.push_back({'b', HOTEL_NAMES[i], HOTEL_SUBS[i], 0x14305c, 0xe8c870, 0xc8a050, 2, 1});
     });
@@ -12106,7 +12112,12 @@ struct Kit {
                                        {"TIVOLI DOELEN", 0x2a2620, 0xe8d8b0, 5},
                                        {"HOTEL DES ARTS", 0x3a1a2a, 0xf0d0d8, 3},
                                        {"MAX BROWN HOTEL", 0xc8a040, 0x1a1a1a, 2},
-                                       {"IBIS", 0xb3141b, 0xffffff, 1}
+                                       {"IBIS", 0xb3141b, 0xffffff, 1},
+                                       {"AMERICAN HOTEL", 0x3a1a12, 0xe8c870, 5},
+                                       {"ROSEWOOD", 0x1a2a24, 0xd8c8a0, 5},
+                                       {"HOTEL 717", 0x141414, 0xe8d8b0, 5},
+                                       {"DIKKER & THIJS", 0x2a1a14, 0xe8d0a0, 5},
+                                       {"AMBASSADE HOTEL", 0x1a2a3a, 0xe8c870, 5}
 #endif
     };
     return s;

@@ -22,7 +22,7 @@ struct Kit {
   std::vector<vec2> gtamsShopMids;  // filled by gtamsShops (house_fronts.inc reads it)
   static const std::vector<Fa> &fascias() { static std::vector<Fa> f(40, Fa{""}); return f; }
   static int gtamsRetailFascia(const char *b) {
-    static const char *H[] = {"HOTEL VICTORIA", "BARBIZON PALACE", "ART'OTEL", "HOTEL THE EXCHANGE", "KRASNAPOLSKY", "HOTEL TWENTY SEVEN", "HOTEL DE L'EUROPE", "THE GRAND", "AMRATH HOTEL", "DE ROODE LEEUW", "SWISSOTEL", "INK HOTEL", "RADISSON BLU", "W AMSTERDAM", "RENAISSANCE", "KIMPTON DE WITT", "IBIS STYLES", "INNTEL HOTELS", "TIVOLI DOELEN", "HOTEL DES ARTS", "MAX BROWN HOTEL", "IBIS"};  // keep in step with HOTEL_NAMES in fascias()
+    static const char *H[] = {"HOTEL VICTORIA", "BARBIZON PALACE", "ART'OTEL", "HOTEL THE EXCHANGE", "KRASNAPOLSKY", "HOTEL TWENTY SEVEN", "HOTEL DE L'EUROPE", "THE GRAND", "AMRATH HOTEL", "DE ROODE LEEUW", "SWISSOTEL", "INK HOTEL", "RADISSON BLU", "W AMSTERDAM", "RENAISSANCE", "KIMPTON DE WITT", "IBIS STYLES", "INNTEL HOTELS", "TIVOLI DOELEN", "HOTEL DES ARTS", "MAX BROWN HOTEL", "IBIS", "AMERICAN HOTEL", "ROSEWOOD", "HOTEL 717", "DIKKER & THIJS", "AMBASSADE HOTEL"};  // keep in step with HOTEL_NAMES in fascias()
     for (int i = 0; i < (int)(sizeof H / sizeof H[0]); i++) if (!strcmp(b, H[i])) return 100 + i;
     return 0;
   }

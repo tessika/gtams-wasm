@@ -720,6 +720,7 @@
     if (!strcmp(brand, "De Bijenkorf")) return named("de Bijenkorf");
     // Accented real names keep their spelling in the data, but draw with the ASCII board.
     if (!strcmp(brand, "Herm\u00e8s")) return named("Hermes");
+    if (!strcmp(brand, "Path\u00e9")) return named("Pathe");
     if (!strcmp(brand, "D\u00e9lifrance")) return named("Delifrance");
     if (!strcmp(brand, "Hunkem\u00f6ller")) return named("Hunkemoller");
     // Data keeps the trading name; the board shows the fascia lettering the shop really wears.
