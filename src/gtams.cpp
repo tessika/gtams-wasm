@@ -61931,6 +61931,24 @@ struct Player {
       }
     } else if (stage == S_IN) {
       const float D = sitD;
+#if GTAMS
+      // A two-wheeler parked at a quay edge with a wheel over the canal would tip in the moment
+      // physics woke it ("Over the bars!", bike gone): move it onto the nearest dry pavement first.
+      if (stT <= dt * 1.5f && c.mode == VM_PARKED && two) {
+        const vec3 f = norm(flat(c.fwd())), sd{-f.z, 0, f.x};
+        bool wet = false;
+        for (float u : {-1.f, 0.f, 1.f})
+          for (float v : {-1.f, 1.f}) {
+            const vec3 q = c.p + f * (u * (c.s().half.x + .5f)) + sd * (v * .9f);
+            wet |= gtamsInWater(q.x, q.z);
+          }
+        vec3 dry;
+        if (wet && gtamsNavStop(GTAMS_NAV_FOOT, c.p.x, c.p.z, 12, dry)) {
+          c.p = {dry.x, W.ground(dry.x, dry.z, 2.f).y, dry.z};
+          c.v = c.w = {0, 0, 0};
+        }
+      }
+#endif
       if (stT <= dt * 1.5f && c.mode == VM_PARKED) c.mode = VM_SIM;
       if (two && c.up().y < .9f) {
         vec3 f = norm(flat(c.fwd()));
@@ -68400,6 +68418,15 @@ inline void Traffic::init() {
               Kit::gtamsOnCycle(c.x, c.y))
             continue;
           if (gtamsStreetDist(c.x, c.y) > corW * .5f + .15f) continue;
+          if (kind == VK_SCOOTER) {  // a scooter at the canal kerb: wholly on land, a metre clear of the water
+            bool wet = false;
+            for (float u : {-1.f, 0.f, 1.f})
+              for (float v : {-1.f, 0.f, 1.f}) {
+                const vec2 qq = c + t * (u * 1.9f) + n * (v * 1.1f);
+                wet |= gtamsInWater(qq.x, qq.y);
+              }
+            if (wet) continue;
+          }
           Spot o;
           o.p = {c.x, 0, c.y};
           o.yaw = atan2f(t.y, t.x) + q.r(-.03f, .03f);
