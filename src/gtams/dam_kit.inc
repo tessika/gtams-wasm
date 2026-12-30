@@ -110,6 +110,44 @@ void gtamsWaterloopleinMarket(float x0, float x1, float z0, float z1, bool fine)
       n++;
     }
 }
+// The Magere Brug over the Amstel (C-32): the white timber double drawbridge. Its silhouette is two
+// portals either side of the lifting span with the long balance beams along both sides at their
+// tops, diagonal braces, a white railing, and the bulbs along the beams that light it at night.
+// Drawn on the deck from C32's bridge (Kerkstraat to Nieuwe Kerkstraat).
+void gtamsMagereBrug(float x0, float x1, float z0, float z1, bool fine) {
+  const vec2 A{97.9f, 1030.7f}, B{132.1f, 1020.4f}, mid = (A + B) * .5f;
+  if (!(mid.x >= x0 && mid.x < x1 && mid.y >= z0 && mid.y < z1)) return;  // one tile draws it
+  const vec2 t = norm(B - A), n{-t.y, t.x};
+  float dy = 1.2f;
+  gtamsOnBridge(mid.x, mid.y, &dy);  // the deck height at the middle
+  MB m = mb();
+  const unsigned white = 0xf2efe6;
+  auto P = [&](float along, float side, float y) { const vec2 q = mid + t * along + n * side; return vec3{q.x, dy + y, q.y}; };
+  m.st = S(white, M_PAINT, .55f);
+  const float hw = 2.4f, top = 6.8f;
+  for (float along : {-6.f, 6.f})
+    for (float side : {-hw, hw}) m.box(P(along, side, top * .5f), {.32f, top * .5f, .32f});  // the portal posts, square timber
+  for (float along : {-6.f, 6.f}) m.cyl(P(along, -hw - .3f, top - .4f), P(along, hw + .3f, top - .4f), .3f, .3f, 6, true);  // their cross beams
+  for (float side : {-hw, hw}) {
+    m.cyl(P(-11.f, side, top - 1.4f), P(11.f, side, top - 1.4f), .32f, .32f, 6, true);  // a balance beam along each side
+    for (float along : {-6.f, 6.f}) {
+      const float o = along > 0 ? 1.f : -1.f;
+      m.cyl(P(along, side, 1.f), P(along - o * 3.f, side, top - 1.4f), .16f, .16f, 5, false);  // braces
+      m.cyl(P(along + o * 4.5f, side, top - 1.4f), P(along + o * 4.5f, side, .5f), .03f, .03f, 4, false);  // the chains to the leaf
+    }
+    m.cyl(P(-16.f, side, 1.05f), P(16.f, side, 1.05f), .05f, .05f, 5, false);  // railing
+    if (fine)
+      for (float x = -16.f; x <= 16.f; x += 1.6f) m.cyl(P(x, side, 0), P(x, side, 1.05f), .03f, .03f, 4, false);
+  }
+  if (fine) {  // the bulbs that outline it after dark
+    m.st = S(0xffe8b0, M_GLOW, .3f, .9f);
+    for (float side : {-hw, hw})
+      for (float x = -11.f; x <= 11.f; x += 1.1f) m.box(P(x, side, top - 1.15f), {.06f, .06f, .06f});
+    for (float along : {-6.f, 6.f})
+      for (float y = .8f; y < top; y += 1.f)
+        for (float side : {-hw, hw}) m.box(P(along, side * 1.08f, y), {.05f, .05f, .05f});
+  }
+}
 // One flag pole: tapered metal pole, finial, tricolour hanging down the top, as at the palace.
 void gtamsFlagPole(vec2 c, int variant, bool solidOn) {
   static const unsigned band[3][3] = {{0xae1c28, 0xf4f4f0, 0x21468b}, {0x21468b, 0xf4f4f0, 0xae1c28}, {0xf4f4f0, 0xae1c28, 0x21468b}};
