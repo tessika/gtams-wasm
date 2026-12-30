@@ -77,9 +77,7 @@
     "bridges_emitted": [
       38300102
     ],
-    "waters_emitted": [
-      74079321
-    ],
+    "waters_emitted": [],
     "masses_emitted": [
       -3580430,
       -3580415,
@@ -310,6 +308,16 @@
     ]
   },
   "skipped": [
+    {
+      "reason": "water-prior",
+      "id": 74079321,
+      "name": ""
+    },
+    {
+      "reason": "water-prior",
+      "id": 74080772,
+      "name": ""
+    },
     {
       "reason": "building-prior",
       "id": 266555532,
