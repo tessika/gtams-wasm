@@ -11803,6 +11803,7 @@ struct Kit {
   static inline int gtamsFasciaBase = -1;
   // Index where the appended hotel boards begin; past this the fronts are hotels, never coffee shops.
   static inline int gtamsFasciaHotel = -1;
+  static inline int gtamsFasciaStation = -1;  // the name over the entrance of Centraal
   static inline std::vector<int> gtamsCoffeeOf;  // GTAMS_SHOPS index -> its fascia index, -1 when the shop is outside the built map
   static const std::vector<Fascia> &fascias() {
 #if GTAMS
@@ -11975,6 +11976,8 @@ struct Kit {
       static const char *HOTEL_SUBS[] = {"DAMRAK 1-5", "PRINS HENDRIKKADE 59-72", "PRINS HENDRIKKADE 33", "DAMRAK 50", "DAM 9", "DAM 27", "NIEUWE DOELENSTRAAT 2-14", "OUDEZIJDS VOORBURGWAL 197", "PRINS HENDRIKKADE 108", "DAMRAK 93", "DAMRAK 96", "NIEUWEZIJDS VOORBURGWAL 67", "RUSLAND 17", "SPUISTRAAT 175", "HEKELVELD 17", "NIEUWEZIJDS VOORBURGWAL 5", "MARTELAARSGRACHT 10", "NIEUWEZIJDS KOLK 19", "NIEUWE DOELENSTRAAT 24", "ROKIN 156", "HERENGRACHT 13-19", "STATIONSPLEIN 49", "LEIDSEKADE 97", "PRINSENGRACHT 436", "PRINSENGRACHT 717", "PRINSENGRACHT 444", "HERENGRACHT 341", "HERENGRACHT 548", "REMBRANDTPLEIN 26", "REMBRANDTPLEIN 19", "REMBRANDTPLEIN 8", "AMSTEL 144", "AMSTEL 104", "HERENGRACHT 519", "REGULIERSGRACHT 31", "NIEUWE KEIZERSGRACHT 16", "VIJZELSTRAAT 4"};
       static_assert(sizeof HOTEL_NAMES == sizeof HOTEL_SUBS, "one address per hotel");
       for (size_t i = 0; i < sizeof HOTEL_NAMES / sizeof HOTEL_NAMES[0]; i++) f.push_back({'b', HOTEL_NAMES[i], HOTEL_SUBS[i], 0x14305c, 0xe8c870, 0xc8a050, 2, 1});
+      gtamsFasciaStation = (int)f.size();  // after the hotels: never dealt to a shop or hotel
+      f.push_back({'b', "AMSTERDAM CENTRAAL", "STATION", 0x14305c, 0xffffff, 0xffc917, 2, 1});
     });
 #endif
     return f;
@@ -31309,6 +31312,7 @@ struct World {
           k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsStationLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
@@ -31339,6 +31343,7 @@ struct World {
           k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsStationLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
@@ -31406,6 +31411,7 @@ struct World {
         k.gtamsBeurspleinLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsStationLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, false);
@@ -55180,6 +55186,9 @@ struct Life {
                 : l.kind == WalkNet::PIER  ? .6f
                 : l.kind == WalkNet::TOWN  ? .7f
                                            : 1.f;
+#if GTAMS
+      if (gtamsStationMouth(c.x, c.z)) w *= 2.4f;  // the stream between Centraal and the Damrak
+#endif
       const int ds = districtAt(c + vec3{0, 5, 0});
       if (l.kind == WalkNet::SIDE && inPark(l.p.x, l.p.z)) w = .6f;
       if (ds == DS_THEATER && c.x > 264 && c.x < 616 && ave) w = c.z > -90 ? 3.2f : 2.2f;
@@ -68476,6 +68485,7 @@ inline float Traffic::density(int id) const {
   if (q.kind == RK_BROADWAY) k *= 1.05f;
   if (l.spd > 16) k = std::min(k, 3.4f);
 #if GTAMS
+  if (gtamsStationMouth(m.x, m.z)) k *= 1.9f;  // cyclists streaming over the station bridge
   k *= 1.5f;  // Amsterdam: two thirds of the mix are bikes (kindFor), so a busier street is mostly more cyclists
 #endif
   return k * day * .01f * geo[id].ease;
@@ -81148,7 +81158,14 @@ EMSCRIPTEN_KEEPALIVE const char *wasm_debug_dump() {
     add("%s\n    {\"kind\": %d, \"x\": %.2f, \"z\": %.2f, \"parkedSpot\": %d}", first ? "" : ",", (int)e.kind, e.p.x, e.p.z, e.gen >= Traffic::PARKED ? (int)(e.gen - Traffic::PARKED) : -1);
     first = false;
   }
-  add("\n  ]\n}\n");
+  int nw = 0, nb = 0;  // walkers and moving two-wheelers within 40 m: how busy it is here
+  for (auto &q : life.npc) nw += q.on && len(flat(q.p - p)) < 40;
+  for (auto &v : cars.v) nb += v.on && v.driver > 0 && VEH[v.kind].cls != VC_CAR && len(flat(v.p - p)) < 40;
+  add("\n  ],\n  \"busy\": {\"walkers\": %d, \"riders\": %d},\n  \"buses\": [", nw, nb);
+  first = true;
+  for (auto &v : cars.v)
+    if (v.on && v.kind == VK_BUS) add("%s{\"id\": %d, \"x\": %.0f, \"z\": %.0f, \"speed\": %.1f}", first ? "" : ", ", v.id, v.p.x, v.p.z, len(v.v)), first = false;
+  add("]\n}\n");
   return o.c_str();
 }
 EMSCRIPTEN_KEEPALIVE void wasm_debug_shot() { gDumpShot = true; }

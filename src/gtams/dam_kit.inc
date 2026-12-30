@@ -71,6 +71,18 @@ void gtamsBloemenmarkt(float x0, float x1, float z0, float z1, bool fine) {
       }
     }
 }
+// Hotdog stands on the way from Centraal to the Damrak: two on the station square, one by the bridge.
+void gtamsStationLife(float x0, float x1, float z0, float z1, bool fine) {
+  if (!fine) return;
+  static const float at[][3] = {{-20, -599, -.96f}, {-62, -600, 2.2f}, {-104, -520, .6f}};
+  for (auto &a : at) {
+    float x = a[0], z = a[1];
+    if (x < x0 || x >= x1 || z < z0 || z >= z1 || !gtamsAside(&x, &z, 1.3f)) continue;
+    prop(PR_HOTDOG, {x, .04f, z}, a[2]);
+    float bx = x + 2.4f, bz = z + 1.6f;
+    if (gtamsAside(&bx, &bz, .5f)) prop(PR_TRASH, {bx, .04f, bz}, 0);
+  }
+}
 // Leidseplein (C-30): the café terraces along the fronts round the square. Tables stand on open
 // paving (off every carriageway, bike lane and tram track) within ~6 m of a building wall, where
 // the cafés put them, on a 3.5 m grid over the square; at most 18.

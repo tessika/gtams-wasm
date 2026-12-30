@@ -66,6 +66,51 @@ void lmBoxCap(MB &m, const GtamsLmBox &o, float du, float dv, float y, float x0,
   vec2 r[4] = {o.c - o.u * a - o.v * c, o.c + o.u * a - o.v * c, o.c + o.u * a + o.v * c, o.c - o.u * a + o.v * c};
   lmCap(m, r, 4, y, x0, x1, z0, z1);
 }
+// The flat top of a sloped roof: the footprint itself set back D from every wall, in 1.5 m strips along
+// the long side. The box round the footprint is no roof: Centraal fills 63% of its box, and a box cap
+// hung far out over the square with its gables floating beside it.
+void lmInsetCap(MB &m, const GtamsMass &b, const GtamsLmBox &o, float D, float y, float x0, float x1, float z0, float z1) {
+  const float st = 1.5f;
+  const int nu = (int)ceilf(o.hu * 2 / st), nv = (int)ceilf(o.hv * 2 / st);
+  for (int j = 0; j < nv; j++) {
+    int run = -1;
+    for (int i = 0; i <= nu; i++) {
+      bool on = false;
+      if (i < nu) {
+        const vec2 q = o.c + o.u * (-o.hu + (i + .5f) * st) + o.v * (-o.hv + (j + .5f) * st);
+        if (q.x > x0 - st && q.x < x1 + st && q.y > z0 - st && q.y < z1 + st && gtamsPointIn(q.x, q.y, b.p, b.n)) {
+          on = true;
+          for (int e = 0; e < b.n && on; e++) {
+            float t = 0;
+            on = gtamsSegDist(q.x, q.y, b.p[e], b.p[(e + 1) % b.n], t) >= D - .4f;
+          }
+        }
+      }
+      if (on && run < 0) run = i;
+      if (on || run < 0) continue;
+      const float a0 = -o.hu + run * st, a1 = -o.hu + i * st, c0 = -o.hv + j * st;
+      const vec2 r[4] = {o.c + o.u * a0 + o.v * c0, o.c + o.u * a1 + o.v * c0, o.c + o.u * a1 + o.v * (c0 + st), o.c + o.u * a0 + o.v * (c0 + st)};
+      lmCap(m, r, 4, y, x0, x1, z0, z1);
+      run = -1;
+    }
+  }
+}
+// The box pulled in so that its front side stands on the real wall at `at` (looked for up to 22 m back),
+// for a gable or a tower that has to stand on the building. False where there is no wall behind it.
+bool lmOnWall(const GtamsMass &b, GtamsLmBox &o, int side, float at, float halfW) {
+  const vec2 n = o.v * (float)side;
+  for (float back = .5f; back < 22; back += .5f) {
+    bool in = true;
+    for (float w : {-halfW * .8f, 0.f, halfW * .8f}) {
+      const vec2 q = o.c + n * (o.hv - back) + o.u * (at + w);
+      in &= gtamsPointIn(q.x, q.y, b.p, b.n);
+    }
+    if (!in) continue;
+    o.c = o.c - n * (back * .5f), o.hv -= back * .5f;
+    return true;
+  }
+  return false;
+}
 // A frame on the box's side facing `side` (+1 / -1 along v), centred on it: x along the wall
 // (right-handed seen from outside), y up, z out. `at` slides it along u.
 MB lmSideFrame(const GtamsLmBox &o, int side, float at, float halfW, vec2 *centreOut = nullptr) {
@@ -184,7 +229,7 @@ void lmPalace(const GtamsMass &b, float x0, float x1, float z0, float z1, bool f
     MB m = mb();
     m.st = S(lead, M_ROOF, .6f);
     lmFootCap(m, b, H, x0, x1, z0, z1);
-    lmBoxCap(m, o, D, D, HT, x0, x1, z0, z1);
+    lmInsetCap(m, b, o, D, HT, x0, x1, z0, z1);
   }
   for (int side : {-1, 1}) {
     vec2 c;
@@ -295,12 +340,16 @@ void lmCentraal(const GtamsMass &b, float x0, float x1, float z0, float z1, bool
     MB m = mb();
     m.st = S(slate, M_ROOF, .6f);
     lmFootCap(m, b, H, x0, x1, z0, z1);
-    lmBoxCap(m, o, D, D, HT, x0, x1, z0, z1);
+    lmInsetCap(m, b, o, D, HT, x0, x1, z0, z1);
   }
   // A gable over the front: stepped, brick with stone copings, one big arched window in it.
   auto gable = [&](float at, float halfW, float rise, bool clock) {
     vec2 c;
-    MB m = lmSideFrame(o, front, at, halfW, &c);
+    GtamsLmBox w = o;
+    // toward the middle until there is a wall to stand on: the wings are shorter than the box
+    for (int tries = 0; !lmOnWall(b, w, front, at, halfW); at *= .95f)
+      if (++tries > 12) return;
+    MB m = lmSideFrame(w, front, at, halfW, &c);
     if (!lmIn(c, x0, x1, z0, z1)) return;
     const float W = halfW * 2, steps = 4;
     m.st = S(st.wall, M_BRICK, .9f, 0, .2f);
@@ -329,6 +378,39 @@ void lmCentraal(const GtamsMass &b, float x0, float x1, float z0, float z1, bool
   gable(0, 11.f, 12.f, true);
   gable(-o.hu + 16.f, 8.f, 8.f, false);
   gable(o.hu - 16.f, 8.f, 8.f, false);
+  // The main entrance under the central gable: a sandstone portal with three lit arched doors, a steel and
+  // glass canopy and the station's name. It cannot be entered; it says "station" from across the square.
+  {
+    vec2 c;
+    const float hw = 10.5f, F = .7f;  // F: how far the portal stands out
+    MB m = lmSideFrame(o, front, 0, hw, &c);
+    if (lmIn(c, x0, x1, z0, z1)) {
+      m.st = S(st.stone, M_STONE, .8f, 0, .3f);
+      m.bbox({0, 0, -4.f}, {hw * 2, 6.6f, F}, 4);
+      m.bbox({-.3f, 6.6f, -4.f}, {hw * 2 + .3f, 7.f, F + .3f}, 4);
+      for (int i = -1; i <= 1; i++) {
+        const float cx = hw + i * 6.4f, aw = 2.3f, ay = 3.1f, z = F + .02f;
+        vec2 fan[13];
+        for (int k = 0; k <= 12; k++) fan[k] = {cx + cosf(PI * k / 12) * aw, ay + sinf(PI * k / 12) * aw};
+        m.st = S(0x8a3a2c, M_BRICK, .85f);  // brick reveal round the opening
+        for (int k = 0; k < 12; k++) gfBand(m, fan[k], fan[k + 1], .38f, {cx, ay}, F, F + .1f);
+        m.st = S(0xffe2a8, M_GLOW, .5f, 0, .34f);  // the lit hall behind the glass
+        m.quad({cx - aw, 0, z}, {cx + aw, 0, z}, {cx + aw, ay, z}, {cx - aw, ay, z});
+        for (int k = 0; k < 12; k++) gfTri(m, {cx, ay}, fan[k], fan[k + 1], z);
+        m.st = S(0x1f3a2e, M_PAINT, .4f);  // green door frames
+        for (float x : {-aw, -aw * .5f, 0.f, aw * .5f, aw}) m.bbox({cx + x - .07f, 0, F}, {cx + x + .07f, ay + (fabsf(x) < aw ? sqrtf(aw * aw - x * x) : 0.f), F + .1f}, 4);
+        for (float y : {.12f, 2.45f, ay}) m.bbox({cx - aw, y - .07f, F}, {cx + aw, y + .07f, F + .1f}, 4);
+      }
+      m.st = S(0x2a2f34, M_METAL, .35f, 0, .8f);  // the canopy
+      m.bbox({.6f, 5.55f, F}, {hw * 2 - .6f, 5.75f, F + 3.6f});
+      for (float x : {1.f, hw * 2 / 3, hw * 4 / 3, hw * 2 - 1.f}) m.cyl({x, 0, F + 3.3f}, {x, 5.55f, F + 3.3f}, .09f, .09f, 8);
+      m.st = S(0x14305c, M_PAINT, .4f);
+      m.bbox({hw - 6.2f, 7.2f, -.2f}, {hw + 6.2f, 8.9f, F + .1f});
+      if (gtamsFasciaStation >= 0 && gtamsFasciaStation < (int)tFascia.size()) {
+        decal(m, {hw - 6.f, 7.3f, F + .13f}, {12.f, 0, 0}, {0, 1.5f, 0}, tFascia[gtamsFasciaStation], .25f);
+      }
+    }
+  }
   // The two towers either side of the centre: the west one with the clock, the east one with the wind dial.
   for (int t = -1; t <= 1; t += 2) {
     const float hw = 5.f, at = t * 17.f;
@@ -475,7 +557,7 @@ void lmChurch(const GtamsMass &b, float x0, float x1, float z0, float z1, bool f
     MB m = mb();
     m.st = S(slate, M_ROOF, .6f);
     lmFootCap(m, b, H, x0, x1, z0, z1);
-    lmBoxCap(m, o, D, D, HT, x0, x1, z0, z1);
+    lmInsetCap(m, b, o, D, HT, x0, x1, z0, z1);
   }
   if (lmIn(o.c, x0, x1, z0, z1)) {  // the ridge turret
     MB m = mb();
@@ -541,7 +623,7 @@ void lmCivic(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fi
     MB m = mb();
     m.st = S(slate, M_ROOF, .6f);
     lmFootCap(m, b, H, x0, x1, z0, z1);
-    lmBoxCap(m, o, D, D, HT, x0, x1, z0, z1);
+    lmInsetCap(m, b, o, D, HT, x0, x1, z0, z1);
   }
   if (turret) {  // the corner of the footprint nearest `face`, a round tower with a dome
     vec2 cc = b.p[0];

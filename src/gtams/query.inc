@@ -823,3 +823,5 @@ static bool gtamsBridgeRail(const GtamsBridge &self, vec2 e, vec2 out) {
   }
   return false;
 }
+// The square and bridges between Centraal and the head of the Damrak: always a stream of people and bikes.
+static bool gtamsStationMouth(float x, float z) { return x > -230 && x < -20 && z > -605 && z < -425; }

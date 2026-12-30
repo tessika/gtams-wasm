@@ -7,7 +7,7 @@ struct GtamsTravel {
 };
 static const GtamsTravel GTAMS_TRAVEL[] = {
     {"NIEUWMARKT", 0, 28, -PI / 2},
-    {"CENTRAAL STATION", -20, -620, -PI / 2},
+    {"CENTRAAL STATION", -48, -588, -.96f},
     {"DAM SQUARE", -480, -40, PI},
     {"DE WALLEN", -168, -269, -PI / 2},
     {"JORDAAN", -850, -250, PI / 2},

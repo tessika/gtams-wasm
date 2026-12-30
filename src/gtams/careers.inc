@@ -218,6 +218,9 @@ static const GtamsCareer GTAMS_CAREERS[] = {
      C_BEA, false, gtamsCourierPlan, gtamsCourierNeeds, "COLLECT", "ORDER", "Bag's closed. Go go go.", "DELIVERED",
      {"Five stars. Next order's in.", "Customer says thanks. Keep pedalling."}, "Order went cold. They cancelled.", nullptr, 10, 6,
      "The order is lost.", .08f, 0xff7a3a, VK_SCOOTER, 0xff7a3a, 2.5f, false, false, 2},
+    // No plan(): no story, no calls, no jobs, until another career is picked.
+    {"unemployed", "UNEMPLOYED", "No story, no calls, no jobs. The city is yours until you pick a career.", C_MINA, C_MINA, false, nullptr, nullptr, "", "", "", "",
+     {"", ""}, "", nullptr, 0, 0, "", 0, 0x9ad0ff, -1, 0, 1.f, false, false, 0},
 };
 static const int GTAMS_CAREER_N = (int)(sizeof GTAMS_CAREERS / sizeof GTAMS_CAREERS[0]);
 static_assert(GTAMS_CAREER_N <= Missions::CAREER_SLOTS, "grow Missions::CAREER_SLOTS");
@@ -306,6 +309,7 @@ void Missions::careerPick(int i) {
   }
   cs[career].cool = 4;
   const GtamsCareer &C = GTAMS_CAREERS[career];
+  if (!C.plan) call.clear();  // nobody rings somebody without a job
   gDash.say("CAREER", C.title, C.color, 3);
 }
 void Missions::careerStart() {
@@ -328,6 +332,7 @@ void Missions::careerStep(float dt) {
   const GtamsCareer &C = GTAMS_CAREERS[career];
   GtamsCareerState &S = cs[career];
   GtamsCareerJob &q = S.job;
+  if (!C.plan) return;  // unemployed: free roaming
   if (C.afterTutorial && !(done & 1)) return;
   if (rideDue && inPlay && !hero.dead && !hero.busted) {
     careerProvide();
@@ -463,6 +468,10 @@ void Missions::careerStep(float dt) {
 }
 void Missions::careerEvents() {
   const GtamsCareer &C = GTAMS_CAREERS[career];
+  if (!C.plan) {
+    call.clear();
+    return;
+  }
   GtamsCareerState &S = cs[career];
   GtamsCareerJob &q = S.job;
   for (auto &e : gEvents.last) {
