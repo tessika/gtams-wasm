@@ -379,7 +379,14 @@ between stops; boats on the larger canals and near Centraal; Museumplein set pie
 coffeeshops, hotels and attractions per strip; expansion into West.
 
 **Proposed from GitHub (awaiting approval)** (triage only: nobody starts one before the user approves it by number):
-- (none; #9 "apple store" was approved and shipped on 2026-12-30)
+- #11 "multatuli statue": the bronze Multatuli bust on its red block on the Torensluis (-747, -201). Debug report and photo attached.
+  Small. Recommend: yes, first; a real landmark on a bridge people pass often.
+- #13 "rijksmuseum": the museum exists (`lmRijks`), but the request shows the street front with the two towers, banners, big
+  window and arched passage, seen from (-972, 1349). Debug report and photo attached. Medium. Recommend: yes, a second pass on the front.
+- #14 "Madame Tussauds": the Peek & Cloppenburg building on the Dam (hipped roof, round window, Madame Tussauds letters), seen from
+  (-528, -34). Debug report and photo attached. Medium. Recommend: yes, it completes the Dam next to the palace and the Bijenkorf.
+- #15 "Marnix Bowl": the concrete skate park by the Marnixstraat (bowl, quarter pipe, ledges, graffiti), at (-1367, -955). Debug report
+  and photo attached. Medium to large: the bowl must be rideable. Recommend: yes, it suits the skateboard; after the three above.
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
