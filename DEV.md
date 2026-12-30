@@ -404,6 +404,16 @@ coffeeshops, hotels and attractions per strip; expansion into West.
   counter and a line, open 9 to 20:30. One mesh for all copies. `gtamsStandList` (dam_kit.inc) is the table of stands for the whole
   city: Stubbe, Haringkar de Gigant, Frens, Haring & Zo and Jonk on their real spots, plus herring, hot dog and coffee stands on the
   squares; parks place theirs along the paths (`greens_kit.inc`). New tourist spots: add a row, no new meshes.
+- #18 "Jordaan Neighborhood": the narrow Jordaan streets round (-1275, -532) should feel like the photo: small shopfronts, striped awnings, benches
+  and flags at the door, brick paving, few cars. Debug report and photo attached. Medium. Recommend: yes, with awnings and fronts the game already has.
+- #19 "siberie coffeshop": Siberië, Brouwersgracht 11, white front with lights and a flag, seen from (-487, -689). It is in the shop table
+  (`shops.inc`, (-503, -687)), so check first why the player does not see it. Debug report and photo attached. Small. Recommend: yes, first of these.
+- #20 "herengracht": two parts, seen from (-592, -713). (a) Bug: buildings standing in the middle of the canal. (b) The real canal house row (Herengracht,
+  UNESCO area). Debug report and photo attached; (a) not reproduced yet. (a) small to medium, (b) medium. Recommend: (a) soon, (b) after it.
+- #21 "Magna Plaza": the former post office behind the palace, striped brick with corner towers, seen from (-669, -34). Debug report and photo
+  attached. Medium. Recommend: yes, together with #14 as they finish the surroundings of the Dam.
+- #22 "grafiiti tags": tags on alley walls, house doors and shutters, some stickers, mostly Red Light District, station area and outskirts; part of
+  the surface, not stuck on. Request, no debug report needed; photos attached. Medium (shared textures). Recommend: yes, with #15, which needs graffiti too.
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
