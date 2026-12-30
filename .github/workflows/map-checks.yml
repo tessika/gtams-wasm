@@ -1,0 +1,54 @@
+name: Map checks
+# Every PR is judged by the same checks the maintainer runs. FAIL blocks; the job summary shows the report.
+on:
+  pull_request:
+    paths: ["src/**", "tools/**", "data/**", "docs/briefs/**", "MAP_EXTEND.md", ".github/workflows/map-checks.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: map-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  map:
+    name: Map consistency
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install "shapely==2.*"
+      - name: Strip, seams, streets, bridges, buildings, untouched zones
+        env: { BASE_REF: "${{ github.base_ref || 'main' }}" }
+        run: |
+          set +e
+          python3 tools/check_map_pr.py --base "origin/$BASE_REF" | tee report.txt; rc=${PIPESTATUS[0]}
+          { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+      - name: No false canals
+        run: python3 tools/audit_fake_waters.py | tee fake.txt; test "$(grep -c ' way ' fake.txt)" -le 4
+  wasm:
+    name: Engine compiles for the web
+    runs-on: ubuntu-latest
+    container: emscripten/emsdk:4.0.10
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: em++ -std=c++17 -fsyntax-only -Wno-deprecated-declarations src/gtams.cpp
+  gates:
+    name: Native gates
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Queries, shops, GPS graph, dead ends, seals, paving, soft wall
+        env: { QA_STEP: "6" }
+        run: |
+          set -o pipefail
+          tools/harness/run.sh | tee gates.txt; rc=$?
+          { echo '```'; grep -v undrawn gates.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc

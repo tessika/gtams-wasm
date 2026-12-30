@@ -7,14 +7,15 @@
 // query_audit [i n]: only grid rows i, i+n, ... (run.sh shares the same grid out over n processes)
 int main(int argc, char **argv) {
   const int part = argc > 2 ? atoi(argv[1]) : 0, parts = argc > 2 ? atoi(argv[2]) : 1;
+  const float step = getenv("QA_STEP") ? (float)atof(getenv("QA_STEP")) : 1.5f;  // CI uses a coarser grid
   gtamsBuildIndex();
   std::map<std::string, long> bad, total;
   auto check = [&](const char *name, auto fn) {
     // fn() returns a comparable float; evaluate indexed then exact.
     int row = 0;
-    for (float z = MAP_Z0; z <= MAP_Z1; z += 1.5f) {
+    for (float z = MAP_Z0; z <= MAP_Z1; z += step) {
       if (row++ % parts != part) continue;
-      for (float x = MAP_X0; x <= MAP_X1; x += 1.5f) {
+      for (float x = MAP_X0; x <= MAP_X1; x += step) {
         giReady = true;
         float a = fn(x, z);
         giReady = false;

@@ -57,6 +57,19 @@ def built_strips(strip):
     return out
 
 
+def owns_mass(cx, cz, xs, zs, strip, allow):
+    """Does a strip bake this building? Yes when its centre is in the strip (half-open edges); never when
+    the centre is in another built strip; and on an open side of the city (no strip there yet) also when
+    it straddles the edge with its centre at most `allow` metres out, so the facade has no gap."""
+    inside = lambda b: b[0] <= cx < b[1] and b[2] <= cz < b[3]
+    if inside(strip):
+        return True
+    if any(inside(b) for b in built_strips(strip)):
+        return False
+    near = strip[0] - allow <= cx < strip[1] + allow and strip[2] - allow <= cz < strip[3] + allow
+    return near and max(xs) > strip[0] and min(xs) < strip[1] and max(zs) > strip[2] and min(zs) < strip[3]
+
+
 def strip_waters(osm, strip, owned_ids, xz, earclip, centroid, log=print):
     """strip: (x0, x1, z0, z1). owned_ids: ids already emitted by this or earlier units.
     xz(lat, lon) -> (x, z); earclip(pts) -> tris; centroid(pts) -> (cx, cz)."""

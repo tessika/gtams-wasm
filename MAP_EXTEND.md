@@ -10,6 +10,11 @@ Every path, function and command below was checked against the tree at commit `9
 
 ---
 
+> **Building a new strip?** Do not start here. `docs/briefs/BUILDER_PROMPT.md` is the prompt template, `docs/briefs/ROUTE.md` the next strips,
+> and `python3 tools/new_strip.py start ...` makes your workspace, your baker and your step-by-step brief. This file is the reference
+> behind it: open the section the brief names. PRs are judged by `.github/workflows/map-checks.yml` (`tools/check_map_pr.py`, the native
+> gates, a web compile). Found a new kind of mistake? Add a rule to `check_map_pr.py`.
+
 ## 0. Read this first: the non-negotiable rules
 
 1. **Nieuwmarkt is the reference area and is untouchable.** The user calls it perfect.
