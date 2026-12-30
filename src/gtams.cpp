@@ -61364,8 +61364,6 @@ struct Player {
       fx.burst({p.x + cosf(hero.yaw) * .6f, wy, p.z + sinf(hero.yaw) * .6f}, hv * .4f + vec3{0, .8f, 0}, 7, .9f, {.86f, .93f, 1}, .5f, .02f, Fx::DROP, 9.8f,
                .5f);
 #if GTAMS
-    canalPoison(dt);
-    if (hero.dead) return;
     const bool climbable = gtamsCanalClimbable(hero.p.x, hero.p.z);
     if (climbable && (in.hit[K_OLLIE] || (wl > .1f && fmodf(clock, .2f) < dt)) && climbOut(wl > .1f ? norm(w) : yawDir(hero.yaw))) {
       canalT = 0;
@@ -61431,6 +61429,80 @@ struct Player {
     canalDeath = false;
     snd.play(SX_PUSH, .35f, 0, .9f);
     return true;
+  }
+  // For now nobody has to climb out of a canal: whoever falls in, on foot, off a board or bike or inside a car, is
+  // thrown back onto the nearest pavement after a moment. (The canals are 1 m deep, less than swim0 waits for, so he
+  // used to stand on the bottom before a 3 m quay.) Returns true while it moves him.
+  float soakT = 0, lowT = 0, hopT = -1, hopD = 1;
+  vec3 hop0{}, hop1{}, hopP{};
+  bool waterBounce(const Input &in, float dt) {
+    if (hopT >= 0) {
+      if (hero.mode != PM_FOOT || len(hero.p - hopP) > 1) {  // hit, or taken elsewhere, on the way
+        hopT = -1;
+        return false;
+      }
+      hopT += dt;
+      const float u = std::min(1.f, hopT / hopD);
+      const vec3 was = hero.p;
+      hero.p = lerp(hop0, hop1, u);
+      hero.p.y += (2.2f + hopD) * 4 * u * (1 - u);
+      hopP = hero.p;
+      hero.v = (hero.p - was) / dt;
+      if (u < 1) return true;
+      hopT = -1;
+      toFoot(hop1, hero.yaw);
+      snd.play(SX_LAND, .4f);
+      return true;
+    }
+    const bool over = hero.p.y < -.8f && gtamsInWaterPoly(hero.p.x, hero.p.z);
+    bool in_ = over && (hero.mode == PM_SWIM || (hero.mode == PM_RAGDOLL && rag.upT < 0 ? hero.p.y < WATER_Y + .35f
+                                                                                            : W.ground(hero.p.x, hero.p.z, hero.p.y + .3f).y < WATER_Y - .3f));  // on the bottom, or on a sunken vehicle
+    if (hero.riding()) in_ = over && (cars.v[hero.veh].wetT > 1 || cars.v[hero.veh].s().cls != VC_CAR);
+    soakT = in_ ? soakT + dt : 0;
+    lowT = over ? lowT + dt : 0;
+    // On a moored boat he may stay; jumping there brings him up when no ledge is in reach.
+    const bool boat = lowT > 3 && hero.mode == PM_FOOT && act == A_MOVE && in.hit[K_OLLIE];
+    if (soakT < .7f && !boat) return false;
+    vec3 to;
+    if (!drySpot(to)) return false;
+    vec3 from = hero.p;
+    if (hero.veh >= 0) {
+      Vehicle &c = cars.v[hero.veh];
+      c.driver = DR_NONE;
+      c.in = VehCtl();
+      from.y = std::max(from.y, WATER_Y);
+    }
+    fx.splash({from.x, WATER_Y, from.z}, 2);
+    snd.play(SX_SPLASH, .7f);
+    const float D = len(flat(to - from));
+    toFoot(to, D > .1f ? atan2f(to.z - from.z, to.x - from.x) : hero.yaw);
+    canalT = soakT = lowT = 0;
+    canalDeath = false;
+    if (D > 30) return true;  // open water: straight to the quay
+    hop0 = from;
+    hop1 = hero.p;
+    hopD = .7f + D * .02f;
+    hopT = 0;
+    hero.p = hopP = from;
+    ground = false;
+    return true;
+  }
+  // The nearest pavement with room for a man.
+  bool drySpot(vec3 &out) {
+    vec3 c;
+    if (!gtamsNavStop(GTAMS_NAV_FOOT, hero.p.x, hero.p.z, 40, c) && !gtamsNavStop(GTAMS_NAV_FOOT, hero.p.x, hero.p.z, 600, c)) c = dryNear(hero.p);
+    W.stream(c, {0, 0, 0}, true, 30.f);
+    for (float R = 0; R < 9; R += .7f)
+      for (int k = 0; k < (R > 0 ? 12 : 1); k++) {
+        const float a = TAU * k / 12;
+        vec3 q = c + vec3{cosf(a) * R, 0, sinf(a) * R};
+        if (gtamsInWater(q.x, q.z) || gtamsInsideMass(q.x, q.z)) continue;
+        q.y = floorAt(q, 1.4f);
+        if (q.y < -.35f || !roomAt(q)) continue;
+        out = q;
+        return true;
+      }
+    return false;
   }
   void canalPoison(float dt) {
     if (gtamsCanalClimbable(hero.p.x, hero.p.z)) {
@@ -62947,6 +63019,12 @@ struct Player {
     if (over) {
       ending(dt);
     }
+#if GTAMS
+    if (!over && waterBounce(k, dt)) {
+      pose(dt);
+      return;
+    }
+#endif
     if (hero.mode == PM_BOARD) {
       nearVeh = -1;
       aboard(k);
@@ -81728,7 +81806,8 @@ EMSCRIPTEN_KEEPALIVE void wasm_dev_place(float x, float y, float z, float yaw, f
   if (hero.mode == PM_FOOT) {
     hero.p = {x, y, z};
     hero.yaw = yaw;
-  }
+  } else if (hero.riding())
+    cars.v[hero.veh].p = {x, y, z};
   if (hour >= 0) gEnv.hour = hour;
 }
 // Dev only: kerb spots holding kind k (k < 0: any two-wheeler): x, z, yaw, car index (-1 empty) each.
