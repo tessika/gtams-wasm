@@ -147,6 +147,9 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
   `4` fietsroute shared carriageway. `gtamsCarriage(kind)` is true for 0, 3, 4. A kind-2 way
   with `width >= 3.2` counts as a "shopping street" for storefronts and dev warps.
   Sidewalk and bike ribbons store the road centreline plus `offset`.
+- Ribbons (`gtamsRibbonSeg`, last argument = way kind): cycle paths lie on top (`GTAMS_CYCLE_Y`) and run on through crossings,
+  with round ends at every vertex; their white edge (kind -1) stops inside any other cycle path or road. New kits must pass `w.kind`.
+- A bridge with no water within 2.5 m of its deck is laid flat as street (`gtamsBridgeDry`). Bake its water and it arches again.
 - Waters, bridges: tables with `_N`. A unit with none emits an empty table with `N = 0`;
   queries must never dereference a null polygon.
 - Masses (`GtamsMass {p, n, tri, tn, height, cx, cz, seed}`): footprint ring + earclip

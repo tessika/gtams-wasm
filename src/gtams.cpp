@@ -74,6 +74,7 @@ static const char *GTAMS_CUR = "$";
 #error "This build targets macOS or Emscripten WebAssembly."
 #endif
 
+#include <set>
 #include <algorithm>
 #include <array>
 #include <atomic>

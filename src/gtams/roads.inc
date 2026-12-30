@@ -6,7 +6,7 @@ static void gtamsBuildRoads(RoadMap &m) {
   // OSM ways that meet share an endpoint. Snap those ends onto one junction so the original lane logic can turn.
   auto nodeAt = [&](vec3 p) {
     for (int i = 0; i < (int)m.node.size(); i++)
-      if (len(flat(m.node[i].p - p)) < 3.4f) return i;
+      if (len(flat(m.node[i].p - p)) < 4.05f) return i;  // a cut within 4 m of an end is not made below, so what meets there joins that end
     return m.addNode(p, 2.0f, 2.0f, false);
   };
   // Every area's carriageways, in registry order (GTAMS_UNITS).
@@ -15,7 +15,7 @@ static void gtamsBuildRoads(RoadMap &m) {
     std::vector<vec3> line;
     float lo[2], hi[2];  // box, padded
   };
-  std::vector<Carriage> ways;
+  std::vector<Carriage> ways, small;
   for (const GtamsUnit &u : GTAMS_UNITS)
     for (int i = 0; i < u.wayN; i++) {
       const GtamsWay &w = u.ways[i];
@@ -29,7 +29,46 @@ static void gtamsBuildRoads(RoadMap &m) {
         c.hi[0] = std::max(c.hi[0], w.p[k].x + 4), c.hi[1] = std::max(c.hi[1], w.p[k].y + 4);
       }
       if (span >= 8.f) ways.push_back(std::move(c));
+      else if (span > .1f) small.push_back(std::move(c));
     }
+  // Pieces too short to be a road of their own still join two others: OSM cuts a way at every change of tags. Each one is
+  // hung on the street whose end it touches. Dropping them left dead ends metres apart (issue 16: a crowd at the Odebrug).
+  auto lies = [&](vec3 p, const Carriage *not1, const Carriage *not2) {
+    for (const std::vector<Carriage> *v : {&ways, &small})
+      for (const Carriage &o : *v)
+        if (&o != not1 && &o != not2 && p.x > o.lo[0] && p.x < o.hi[0] && p.z > o.lo[1] && p.z < o.hi[1])
+          for (size_t k = 0; k + 1 < o.line.size(); k++) {
+            const vec3 d = o.line[k + 1] - o.line[k];
+            if (len(flat(o.line[k] + d * sat(dot(p - o.line[k], d) / std::max(dot(d, d), 1e-4f)) - p)) < .6f) return true;
+          }
+    return false;
+  };
+  for (bool more = true; more;) {
+    more = false;
+    for (size_t i = 0; i < small.size(); i++) {
+      Carriage &s = small[i];
+      for (Carriage &o : ways) {
+        const vec3 a = s.line.front(), b = s.line.back(), of = o.line.front(), ob = o.line.back();
+        const bool head = len(flat(a - of)) < .6f || len(flat(b - of)) < .6f, tail = len(flat(a - ob)) < .6f || len(flat(b - ob)) < .6f;
+        if (head == tail) continue;
+        const vec3 at = head ? of : ob;
+        const bool turn = len(flat(b - at)) < .6f;  // the piece is laid the other way round
+        if (!lies(turn ? a : b, &s, &o)) continue;  // it leads nowhere
+        std::vector<vec3> add = s.line;
+        if (turn) std::reverse(add.begin(), add.end());
+        if (head) {
+          std::reverse(add.begin(), add.end());
+          add.insert(add.end(), o.line.begin() + 1, o.line.end());
+          o.line = add;
+        } else
+          o.line.insert(o.line.end(), add.begin() + 1, add.end());
+        for (int k = 0; k < 2; k++) o.lo[k] = std::min(o.lo[k], s.lo[k]), o.hi[k] = std::max(o.hi[k], s.hi[k]);
+        small.erase(small.begin() + i--);
+        more = true;
+        break;
+      }
+    }
+  }
   // Streets meet in the middle of each other too: at a shared vertex, where they cross, and where
   // one ends against the side of another (a T). Joining only shared END points left most of the
   // graph in pieces, and traffic drove into dead ends it could not leave. Split every way at those

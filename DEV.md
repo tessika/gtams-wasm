@@ -396,17 +396,17 @@ coffeeshops, hotels and attractions per strip; expansion into West.
   (-528, -34). Debug report and photo attached. Medium. Recommend: yes, it completes the Dam next to the palace and the Bijenkorf.
 - #15 "Marnix Bowl" (**approved by the user on 2026-12-30, to start once the character editor is approved**): the concrete skate park by the Marnixstraat (bowl, quarter pipe, ledges, graffiti), at (-1367, -955). Debug report
   and photo attached. Medium to large: the bowl must be rideable. Recommend: yes, it suits the skateboard; after the three above.
-- #16 "spot issue street": broken road surface near (155, -398), east of Centraal: ragged pieces of cycle path and road over each other,
-  and about 15 cyclists and scooters jammed together in one spot, passing through each other. Debug report with picture attached
-  (build 0693cc8b3051), so reproducible. Medium. Recommend: yes; the surface looks like the overlapping cycle paths whose fix is on hold,
-  the jam needs its own look.
+- #16 "spot issue street" (approved and **fixed** 2026-12-30): humps over dry ground at (155, -398) and a crowd of traffic. Bridges with
+  no water under or beside them lie flat (`gtamsBridgeDry`, 48 decks, 23 of them in C-10 where the harbour water is still to come);
+  the traffic graph keeps ways shorter than 8 m when they join two streets (`roads.inc`: 113 pieces became 21, the largest 628 -> 2404
+  roads); cycle paths lie on top. Left: pavement pieces on the asphalt at some junctions.
 - #17 "Stubbe Haring": the herring stall on the Haarlemmersluis by the Singel (wooden stand, white roof with the name, blue awning, queue),
   at (-415, -704). Debug report and photo attached. Small. Recommend: yes; a real landmark stall, and the Paradiso queue can be reused.
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
-   crossings/T-junctions, dead-end one-way stubs two-way; the car network remains 44 pieces
-   because the car-free centre splits it). Remaining:  and one-way direction
+   crossings/T-junctions, dead-end one-way stubs two-way; short ways between two
+   streets kept; the car network is 21 pieces, the largest holds nearly all of it). Remaining:  and one-way direction
    comes from the OSM drawing order, so traffic routes are mostly impossible and vehicles face the
    wrong way on one-ways (roadblocks). The GPS no longer uses it (`nav.inc`); traffic still does.
    Fix: split at crossings/T-junctions like `nav.inc`, real `oneway` tags from the bakers.
@@ -434,6 +434,9 @@ coffeeshops, hotels and attractions per strip; expansion into West.
 - **More hotels** across the city at the real locations of the major hotels in each area we build,
   and backfill the built areas that have none (hotels are buildings: `gtamsHotelOwnsWall`,
   `hotelDoor`, the `inns()` table).
+- **Game controllers** (user, 2026-12-31; players ask for it): support any gamepad through the browser's Gamepad API beside the
+  keyboard, which stays the primary control. A standard layout by default, every action remappable in the settings and saved with
+  them, dead zones, prompts that follow the device last used.
 - **Royal Palace:** remove the extra dark shape on the roof; the rear and sides need work so the
   building sits right in its surroundings (nothing fancy).
 

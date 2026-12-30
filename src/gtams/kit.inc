@@ -397,13 +397,17 @@
           gtamsFlatQuad(m, q[0], q[k], q[k + 1], e, y, true);
         }
   }
-  void gtamsRibbonSeg(MB &m, vec2 a, vec2 b, float width, float offset, float y) {
+  // Cycle paths lie on top of roads and pavements and run on through the crossings. Their white edge (kind -1) stops
+  // where it would run over another cycle path or a road, so meeting paths read as one surface.
+  static constexpr float GTAMS_CYCLE_Y = .071f;
+  void gtamsRibbonSeg(MB &m, vec2 a, vec2 b, float width, float offset, float y, int kind = 0) {
     vec2 d = b - a;
     float L = len(d);
     if (L < .15f) return;
     vec2 t = d * (1.f / L), nrm{-t.y, t.x};
     const float hw = width * .5f;
-    const bool side = fabsf(offset) > .01f;
+    const bool side = fabsf(offset) > .01f && kind != 1;
+    if (kind == 1 && y != GTAMS_CYCLE_Y) y += .015f;  // on a bridge deck: above the road ribbon there
     // the joint with the previous piece, when this one continues it
     if (len(a - ribLastB) < .05f && fabsf(ribLastW - width) < .01f && fabsf(ribLastOff - offset) < .01f && fabsf(ribLastY - y) < .002f &&
         dot(ribLastN, nrm) < .9995f) {
@@ -421,17 +425,26 @@
         gtamsPave(m, c0 + nrm * hw, c1 + nrm * hw, c1 - nrm * hw, c0 - nrm * hw, y);
       }
     };
+    if (kind == 1)  // a round end at both vertices closes the gaps at bends and where one way continues in the next
+      for (vec2 v : {a, b}) {
+        const vec2 c = v + nrm * offset;
+        const float q = hw * .7071f;
+        gtamsPave(m, c - t * q + nrm * q, c + nrm * hw, c - nrm * hw, c - t * q - nrm * q, y);
+        gtamsPave(m, c + nrm * hw, c + t * q + nrm * q, c + t * q - nrm * q, c - nrm * hw, y);
+        gtamsPave(m, c - t * hw, c - t * q + nrm * q, c - t * q - nrm * q, c - t * hw, y);
+        gtamsPave(m, c + t * q + nrm * q, c + t * hw, c + t * hw, c + t * q - nrm * q, y);
+      }
     if (!side) {
       piece(0, L);
       return;
     }
     // pavement / bike ribbon: draw the runs that stay off other streets' carriageways
-    const int n = std::max(1, (int)ceilf(L / 1.f));
+    const int n = std::max(1, (int)ceilf(L / (kind < 0 ? .25f : 1.f)));
     float run0 = -1;
     for (int i = 0; i < n; i++) {
       const float s0 = L * i / n, s1 = L * (i + 1) / n;
       const vec2 c = a + t * ((s0 + s1) * .5f) + nrm * offset;
-      const bool keep = !gtamsInCarriage(c.x, c.y);
+      const bool keep = kind < 0 ? !gtamsInCarriage(c.x, c.y, 0) && !gtamsInCyclePath(c.x, c.y) : !gtamsInCarriage(c.x, c.y);
       if (keep && run0 < 0) run0 = s0;
       if (!keep && run0 >= 0) piece(run0, s0), run0 = -1;
     }
@@ -493,7 +506,7 @@
                    : w.kind == 2 ? S(0x8d5346, M_PAVER, .9f)
                    : w.kind == 3 ? S(0x2c2e32, M_ASPHALT, .86f)
                                  : S(0x8e4638, M_PAVER, .92f);
-      float y = w.kind == 1 ? .050f : w.kind == 2 ? .068f : w.kind == 3 ? .040f : .038f;
+      float y = w.kind == 1 ? GTAMS_CYCLE_Y : w.kind == 2 ? .068f : w.kind == 3 ? .040f : .038f;
       MB m = mb();
       m.st = fin;
       for (int k = 0; k + 1 < w.n; k++) {
@@ -503,12 +516,12 @@
         vec2 mid = (a + b) * .5f;
         if (gtamsOnBridge(mid.x, mid.y, &by)) ry = by + .02f;
         else if (gtamsInWaterPoly(mid.x, mid.y) || gtamsInWaterPoly(a.x, a.y) || gtamsInWaterPoly(b.x, b.y)) continue;
-        gtamsRibbonSeg(m, a, b, w.width, w.offset, ry);
+        gtamsRibbonSeg(m, a, b, w.width, w.offset, ry, w.kind);
         if (w.kind == 1) {
           float side = w.offset >= 0 ? 1.f : -1.f;
           if (fabsf(w.offset) < .01f) side = 1.f;
           m.st = S(0xcfc6b8, M_STONE, .7f);
-          gtamsRibbonSeg(m, a, b, .16f, w.offset + side * (w.width * .5f + .08f), .074f);
+          gtamsRibbonSeg(m, a, b, .16f, w.offset + side * (w.width * .5f + .08f), .074f, -1);
           m.st = fin;
         }
       }
