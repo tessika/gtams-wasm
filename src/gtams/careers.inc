@@ -250,6 +250,13 @@ void Missions::careerProvide() {
   for (const vec3 &o : tries) {
     vec3 p = hero.p + o;
     if (!gtamsAside(&p.x, &p.z, VEH[C.ride].half.x + .4f) || gtamsInWater(p.x, p.z) || gtamsInsideMass(p.x, p.z)) continue;
+    bool wet = false;  // the whole vehicle on land, clear of the quay edge
+    for (float u : {-1.f, 1.f})
+      for (float v : {-1.f, 1.f}) {
+        const vec3 q = p + f * (u * (VEH[C.ride].half.x + .8f)) + sd * (v * (VEH[C.ride].half.z + .8f));
+        wet |= gtamsInWater(q.x, q.z);
+      }
+    if (wet) continue;
     for (auto &c : cars.v)
       if (c.on && c.driver < 0 && c.id != hero.veh && !c.mission && len(c.p - p) < VEH[C.ride].half.x + c.s().half.x + .6f) cars.remove(c.id);
     const int i = cars.spawn(C.ride, onLand(p), hero.yaw, VM_PARKED, rgb(C.rideCol));

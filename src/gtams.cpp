@@ -68245,6 +68245,17 @@ inline void Traffic::init() {
     // a small alley or steeg where it would block the walk.
     auto parkBike = [&](vec2 c, float yaw) {
       if (!clearBike(c)) return;
+      // The whole bike stands on land, a metre clear of the canal: one tested at its middle only
+      // could hang a wheel over the quay edge, and on mounting it tipped into the water and threw
+      // the rider over the bars.
+      {
+        const vec2 f{cosf(yaw), sinf(yaw)}, sd{-f.y, f.x};
+        for (float u : {-1.f, 0.f, 1.f})
+          for (float v : {-1.f, 0.f, 1.f}) {
+            const vec2 q = c + f * (u * 1.9f) + sd * (v * 1.1f);
+            if (gtamsInWater(q.x, q.y)) return;
+          }
+      }
       for (auto &s : spot)
         if (s.kind == VK_BMX && len(vec2{s.p.x, s.p.z} - c) < .72f) return;
       Spot o;
