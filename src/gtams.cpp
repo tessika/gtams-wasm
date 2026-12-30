@@ -2490,6 +2490,10 @@ struct View {
   float low = 0;
   bool live = false;
 };  // live: the camera behind the player. What moves in between it and keep, or the point low metres below, is drawn thin
+// Dev only (tools/shots/shot.mjs): scenery screenshots. Both stay off unless wasm_dev_shot / wasm_dev_cam are called.
+static bool gDevShot = false;   // draw scenery only: no HUD, hero, people, police, riders or traffic
+static bool gDevCamOn = false;  // a fixed camera (gDevCam eye, at, fov) instead of the game's
+static View gDevCam;
 struct Puddle {
   float x, z, r, sq;
 };
@@ -80094,6 +80098,14 @@ struct Game {
   void frame(float dt, GLuint fb, int pw, int ph, float scale) {
     dt = std::min(dt, .05f);
     View v = advance(dt);
+    if (gDevCamOn) {
+      v.eye = gDevCam.eye;
+      v.at = gDevCam.at;
+      v.fov = gDevCam.fov;
+      v.roll = v.dof = 0;
+      v.up = {0, 1, 0};
+      v.live = false;
+    }
     mix();
     draw(v, dt, fb, pw, ph, scale);
   }
@@ -80108,21 +80120,25 @@ struct Game {
     MB b(&m);
     const Snap &s = shown;
     Kit::westLive(b, v.eye);
-    player.draw(b, s, v);
-    if ((s.flags & SNF_BOARD) && (s.mode == PM_BOARD || (len(s.boardP - v.eye) > .62f && len(v.eye - s.sk.j[J_HEAD]) > .42f)))
-      R.inst(&life.boardMesh, mTrans(s.boardP) * mQuat(s.boardQ));
-    life.draw(b, s, v);
-    police.draw(b, s, v);
-    drawRiders(b, s, v);
-    cars.draw(s, v);
+    if (!gDevShot) {
+      player.draw(b, s, v);
+      if ((s.flags & SNF_BOARD) && (s.mode == PM_BOARD || (len(s.boardP - v.eye) > .62f && len(v.eye - s.sk.j[J_HEAD]) > .42f)))
+        R.inst(&life.boardMesh, mTrans(s.boardP) * mQuat(s.boardQ));
+      life.draw(b, s, v);
+      police.draw(b, s, v);
+      drawRiders(b, s, v);
+      cars.draw(s, v);
+    }
     traffic.drawSignals(b, v.eye);
     harbor.draw(b, v);
-    missions.draw(b, s, v);
-    gSandbox.draw(b, v.eye);
+    if (!gDevShot) {
+      missions.draw(b, s, v);
+      gSandbox.draw(b, v.eye);
+    }
     R.dyn.upload(m, true);
     fx.emitQuads(v);
-    R.render(v, s.pos + vec3{0, .8f, 0}, fb, pw, ph);
-    front.paint(mode == PLAY, mode == REPLAY, s, v, dt, fb, pw, ph);
+    R.render(v, gDevCamOn ? v.at : s.pos + vec3{0, .8f, 0}, fb, pw, ph);
+    if (!gDevShot) front.paint(mode == PLAY, mode == REPLAY, s, v, dt, fb, pw, ph);
   }
 };
 static Game game;
@@ -80673,6 +80689,26 @@ EMSCRIPTEN_KEEPALIVE void wasm_dev_scene(float *out) {
   out[7] = boxD > 1e8f ? -1 : boxD;
   out[8] = giReady ? 1 : 0;
   out[9] = (float)gi.way.size();
+}
+// Dev only (tools/shots/shot.mjs), never bound to a key. wasm_dev_shot(1) draws scenery only (no HUD,
+// hero, people or traffic); wasm_dev_cam sets a fixed camera (fov <= 0 hands the camera back);
+// wasm_dev_settle builds every tile in near range of the camera in one blocking call and returns how
+// many are still missing (0 = ready to shoot).
+EMSCRIPTEN_KEEPALIVE void wasm_dev_shot(int on) { gDevShot = on != 0; }
+EMSCRIPTEN_KEEPALIVE void wasm_dev_cam(float ex, float ey, float ez, float tx, float ty, float tz, float fov) {
+  gDevCamOn = fov > 0;
+  gDevCam.eye = {ex, ey, ez};
+  gDevCam.at = {tx, ty, tz};
+  gDevCam.fov = fov;
+}
+EMSCRIPTEN_KEEPALIVE int wasm_dev_settle() {
+  if (!WasmApp::ready) return -1;
+  const vec3 p = gDevCamOn ? gDevCam.eye : hero.p;
+  W.stream(p, {0, 0, 0}, true, W.NEAR_R);
+  int left = 0;
+  for (auto &t : W.tile)
+    if (t->kind != TK_WATER && t->state != Tile::LIVE && t->dist(p) < W.NEAR_R) left++;
+  return left;
 }
 // Dev probe only: freeze the clock at a given hour (e.g. 13 = early afternoon) so
 // visual checks of new fills happen in daylight instead of whatever the sim rolled.
