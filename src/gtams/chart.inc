@@ -62,6 +62,7 @@ static float gtamsMapReach(const vec2 *p, int n, vec2 mid) {
   return r;
 }
 
+static void gtamsChartFog(Chart &c);
 static void gtamsChartBuild(Chart &c) {
   auto C = [](unsigned h, float a = 1) { return Ink::C(h, a); };
   const vec4 land = C(0x6a6258), mass = C(0x3a342e), plaza = C(0x8d8478), walk = C(0x8d5346);
@@ -70,8 +71,9 @@ static void gtamsChartBuild(Chart &c) {
 
   // Land under everything built; beyond it the plan is water, a margin filler so the edges of a
   // growing map read as the city on its water rather than an unbuilt grey border.
-  const GtamsExtent &ext = gtamsBuiltExtent();
-  c.rect(ext.x0 - 2000, ext.z0 - 2000, ext.x1 + 2000, ext.z1 + 2000, canal);
+  const GtamsExtent &ext = gtamsBuiltExtent(), &fut = gtamsZonesExtent();
+  c.rect(std::min(ext.x0 - 2000, fut.x0 - 1500), std::min(ext.z0 - 2000, fut.z0 - 1500), std::max(ext.x1 + 2000, fut.x1 + 1500),
+         std::max(ext.z1 + 2000, fut.z1 + 1500), canal);
   c.rect(ext.x0 - 20, ext.z0 - 20, ext.x1 + 20, ext.z1 + 20, land);
   c.cut({(ext.x0 + ext.x1) * .5f, (ext.z0 + ext.z1) * .5f}, 1e9f);  // the base water and land are always drawn
 
@@ -180,8 +182,34 @@ static void gtamsChartBuild(Chart &c) {
     };
     for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN);
   }
+  gtamsChartFog(c);  // the undiscovered future districts, over everything
 }
 
+// Undiscovered areas, as on a GTA map: every zone of the future map that is not live lies under a
+// fog of soft overlapping clouds, so the city ends in haze rather than at a hard edge. Called at the
+// end of gtamsChartBuild, so it lies over everything else.
+static void gtamsChartFog(Chart &c) {
+  Rng r(0xf06);
+  for (int i = 0; i < GTAMS_ZONES_N; i++) {
+    const GtamsZone &z = GTAMS_ZONES[i];
+    if (z.status >= 3) continue;
+    const vec2 lo{z.x0, z.z0}, hi{z.x1, z.z1}, mid = (lo + hi) * .5f;
+    // the zone itself: land, then the haze over it
+    c.rect(z.x0, z.z0, z.x1, z.z1, Ink::C(0x5c5650));
+    c.rect(z.x0, z.z0, z.x1, z.z1, Ink::C(0xb9bcc0, z.status == 2 ? .55f : .78f));
+    // clouds: discs of light haze scattered over it, so it reads blurred, not flat
+    const float area = (z.x1 - z.x0) * (z.z1 - z.z0);
+    const int n = std::min(60, 6 + (int)(area / 250000.f));
+    for (int k = 0; k < n; k++) {
+      const vec2 cc{r.r(z.x0, z.x1), r.r(z.z0, z.z1)};
+      const float rad = r.r(120.f, 420.f);
+      vec2 ring[14];
+      for (int q = 0; q < 14; q++) ring[q] = cc + vec2{cosf(q * TAU / 14), sinf(q * TAU / 14)} * rad;
+      gtamsMapFill(c, ring, 14, Ink::C(0xe4e6e8, r.r(.10f, .22f)));
+    }
+    c.cut(mid, len(hi - lo) * .5f + 450);
+  }
+}
 static void gtamsChartMarks(Chart &c) {
   c.marks = {{"DE WAAG", {0, 0}, 0}, {"NIEUWMARKT", {0, 18}, 0}, {"LASTAGE", {170, 20}, 1}, {"DE WALLEN", {-90, -140}, 1}, {"DAMSTRAAT", {-360, 68}, 1}, {"BEURSPLEIN", {-370, -150}, 1}};
 #if defined(GTAMS_SHOPS_N)
@@ -224,4 +252,12 @@ static void gtamsChartNames(Chart &c, float k) {
   };
   for (const GtamsUnit &u : GTAMS_UNITS)
     for (int i = 0; i < u.wayN; i++) nameWay(u.ways[i]);
+  // The future districts, named on their fog when the map is zoomed out to them.
+  if (k < .3f)
+    for (int i = 0; i < GTAMS_ZONES_N; i++) {
+      const GtamsZone &z = GTAMS_ZONES[i];
+      if (z.status >= 3) continue;
+      c.name(FN_DIN, clampf(13.f * sqrtf(k / .1f), 10.f, 16.f), {(z.x0 + z.x1) * .5f, (z.z0 + z.z1) * .5f}, Ink::C(0x3a3f46, .85f), z.name, 0, .04f, 1.6f,
+             false, 2);
+    }
 }

@@ -658,3 +658,16 @@ static const GtamsExtent &gtamsBuiltExtent() {
   }();
   return e;
 }
+// The whole future map (GTAMS_ZONES, zones_data.inc) around the built city: the big map can zoom
+// out to it, with the zones that are not built yet under fog.
+static const GtamsExtent &gtamsZonesExtent() {
+  static const GtamsExtent e = [] {
+    GtamsExtent r = gtamsBuiltExtent();
+    for (int i = 0; i < GTAMS_ZONES_N; i++) {
+      const GtamsZone &z = GTAMS_ZONES[i];
+      r.x0 = fminf(r.x0, z.x0), r.x1 = fmaxf(r.x1, z.x1), r.z0 = fminf(r.z0, z.z0), r.z1 = fmaxf(r.z1, z.z1);
+    }
+    return r;
+  }();
+  return e;
+}

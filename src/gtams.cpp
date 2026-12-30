@@ -4992,6 +4992,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/a03_data.inc"
 #include "gtams/dam_data.inc"  // C-07a: the Dam Square ring, hand-authored because GTAMS_SQUARE is Nieuwmarkt
 #include "gtams/beurs_data.inc"  // Beursplein outline and furniture, baked from OSM (tools/bake_gtams_beursplein.py)
+#include "gtams/zones_data.inc"  // future map zoning (data/gtams/zones.json, tools/bake_gtams_zones.py)
 #include "gtams/query.inc"
 #include "gtams/nav.inc"  // the GPS and career-stop graph: every street joined where it meets another
 #include "gtams/landmarks_registry.inc"  // which baked masses are landmarks (the models: landmarks.inc)
@@ -77524,7 +77525,11 @@ struct Chart {
   // water, which reach past the playable MAP_* bounds), so the map shows all of it and keeps doing
   // so as the city grows. It used to take the larger of the two ratios over MAP_* only, which
   // filled the screen and cropped the city around the original slice.
-  float least() const {
+  float least() const {  // zoomed all the way out: the whole future map (GTAMS_ZONES), fog and all
+    const GtamsExtent &e = gtamsZonesExtent();
+    return std::min(ink.H / (e.z1 - e.z0 + 60), ink.W / (e.x1 - e.x0 + 260));
+  }
+  float builtFit() const {  // what the map opens on: the built city
     const GtamsExtent &e = gtamsBuiltExtent();
     return std::min(ink.H / (e.z1 - e.z0 + 60), ink.W / (e.x1 - e.x0 + 260));
   }
@@ -77532,8 +77537,8 @@ struct Chart {
     openT = 0;
     look = {p.x, p.z};
 #if GTAMS
-    magTo = least();
-    mag = least();
+    magTo = builtFit();
+    mag = builtFit();
     look = {(gtamsBuiltExtent().x0 + gtamsBuiltExtent().x1) * .5f, (gtamsBuiltExtent().z0 + gtamsBuiltExtent().z1) * .5f};  // the whole city, centred
 #else
     magTo = .62f;
@@ -77568,7 +77573,7 @@ struct Chart {
       if (len(cur - grabAt) > 5) moved = true;
       if (moved) look = grabLook - (cur - grabAt) * (1 / mag);
     }
-    const GtamsExtent &ext = gtamsBuiltExtent();
+    const GtamsExtent &ext = gtamsZonesExtent();
     float hx = ink.W * .5f / mag, hz = ink.H * .5f / mag, x0 = ext.x0 - 130, x1 = ext.x1 + 130, z0 = ext.z0 - 30, z1 = ext.z1 + 30;
     look.x = x1 - x0 < 2 * hx ? (x0 + x1) * .5f : clampf(look.x, x0 + hx, x1 - hx);
     look.y = z1 - z0 < 2 * hz ? (z0 + z1) * .5f : clampf(look.y, z0 + hz, z1 - hz);

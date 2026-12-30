@@ -1,0 +1,233 @@
+{
+ "_doc": "Future map zoning (user, 2026-12-30). Rough lat/lon boxes per district, for assigning builders. status: 0 planned, 1 skeleton, 2 building, 3 live. Refine boxes into real outlines as areas are taken on. Bake: python3 tools/bake_gtams_zones.py",
+ "zones": [
+  {
+   "id": "Z-CENTRUM",
+   "name": "CENTRUM",
+   "status": 3,
+   "builder": "core team",
+   "local": [
+    -880,
+    -800,
+    320,
+    720
+   ]
+  },
+  {
+   "id": "Z-CW",
+   "name": "JORDAAN / GRACHTENGORDEL WEST",
+   "status": 2,
+   "builder": "C-14 (external)",
+   "local": [
+    -1931,
+    -1253,
+    -880,
+    1195
+   ]
+  },
+  {
+   "id": "Z-CE",
+   "name": "PLANTAGE / OOSTERDOK",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.358,
+    52.38,
+    4.905,
+    4.925
+   ]
+  },
+  {
+   "id": "Z-CS",
+   "name": "GRACHTENGORDEL ZUID",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.352,
+    52.366,
+    4.88,
+    4.905
+   ]
+  },
+  {
+   "id": "Z-WP",
+   "name": "WESTERPARK",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.378,
+    52.393,
+    4.855,
+    4.887
+   ]
+  },
+  {
+   "id": "Z-BL",
+   "name": "BOS EN LOMMER / BAARSJES",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.368,
+    52.385,
+    4.838,
+    4.872
+   ]
+  },
+  {
+   "id": "Z-OW",
+   "name": "OUD-WEST",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.352,
+    52.368,
+    4.855,
+    4.88
+   ]
+  },
+  {
+   "id": "Z-GV",
+   "name": "GEUZENVELD / SLOTERMEER",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.373,
+    52.393,
+    4.775,
+    4.838
+   ]
+  },
+  {
+   "id": "Z-SV",
+   "name": "SLOTERVAART / SLOTERPLAS",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.35,
+    52.373,
+    4.805,
+    4.855
+   ]
+  },
+  {
+   "id": "Z-OD",
+   "name": "OSDORP / DE AKER",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.345,
+    52.373,
+    4.76,
+    4.805
+   ]
+  },
+  {
+   "id": "Z-NS",
+   "name": "NIEUW SLOTEN",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.335,
+    52.35,
+    4.79,
+    4.835
+   ]
+  },
+  {
+   "id": "Z-ZU",
+   "name": "OUD-ZUID / DE PIJP",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.338,
+    52.352,
+    4.855,
+    4.915
+   ]
+  },
+  {
+   "id": "Z-ZA",
+   "name": "ZUIDAS / BUITENVELDERT",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.325,
+    52.338,
+    4.855,
+    4.9
+   ]
+  },
+  {
+   "id": "Z-OO",
+   "name": "OOST",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.345,
+    52.368,
+    4.915,
+    4.965
+   ]
+  },
+  {
+   "id": "Z-ZB",
+   "name": "ZEEBURG / OOSTELIJK HAVENGEBIED",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.368,
+    52.382,
+    4.925,
+    4.985
+   ]
+  },
+  {
+   "id": "Z-NM",
+   "name": "NIEUWE MEER",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.33,
+    52.345,
+    4.805,
+    4.855
+   ]
+  },
+  {
+   "id": "Z-BD",
+   "name": "BADHOEVEDORP",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.328,
+    52.345,
+    4.765,
+    4.8
+   ]
+  },
+  {
+   "id": "Z-SP",
+   "name": "SCHIPHOL",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.29,
+    52.328,
+    4.735,
+    4.8
+   ]
+  },
+  {
+   "id": "Z-OM",
+   "name": "SCHIPHOL-OOST / OUDE MEER",
+   "status": 0,
+   "builder": "",
+   "box": [
+    52.28,
+    52.3,
+    4.77,
+    4.81
+   ]
+  }
+ ]
+}
