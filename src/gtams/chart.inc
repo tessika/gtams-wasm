@@ -17,15 +17,7 @@ static void gtamsAuditBand(const vec2 *p, int n, float hw, float least, vec4 col
 
 static void gtamsMapFill(Chart &c, const vec2 *p, int n, vec4 col) {
   if (n < 3) return;
-  vec2 m{0, 0};
-  for (int i = 0; i < n; i++) m = m + p[i];
-  m = m * (1.f / (float)n);
-  for (int i = 0; i < n; i++) {
-    const vec2 &a = p[i], &b = p[(i + 1) % n];
-    c.put(m, {0, 0}, 0, 0, 0, col);
-    c.put(a, {0, 0}, 0, 0, 0, col);
-    c.put(b, {0, 0}, 0, 0, 0, col);
-  }
+  c.ears(p, n, col);
 }
 
 static void gtamsMapBand(Chart &c, const vec2 *p, int n, float hw, float least, vec4 col) {

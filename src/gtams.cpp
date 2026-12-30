@@ -77289,6 +77289,48 @@ struct Chart {
     V v{p.x, p.y, q.x, q.y, w, least, out, {Ink::b8(c.x), Ink::b8(c.y), Ink::b8(c.z), Ink::b8(c.w)}};
     vb.push_back(v);
   }
+  // The inside of a ring by ear clipping: a fan from the middle only fills a convex ring, and a canal
+  // or a block is not convex, so fans painted water over the quays (Raamgracht: the arrow stood on
+  // blue). u: a soft-edge normal per corner, or null.
+  void ears(const vec2 *q, int N, vec4 c, const vec2 *u = nullptr) {
+    std::vector<int> idx(N);
+    float area = 0;
+    for (int i = 0; i < N; i++) {
+      idx[i] = i;
+      const vec2 r = q[(i + 1) % N];
+      area += q[i].x * r.y - r.x * q[i].y;
+    }
+    const float s = area > 0 ? 1.f : -1.f;
+    auto cr = [](vec2 a, vec2 b, vec2 d) { return (b.x - a.x) * (d.y - a.y) - (b.y - a.y) * (d.x - a.x); };
+    auto tri = [&](int a, int b, int d) {
+      for (int k : {a, b, d}) put(q[k], u ? u[k] : vec2{0, 0}, 0, 0, 0, c);
+    };
+    while (idx.size() > 3) {
+      bool cut_ = false;
+      const size_t M = idx.size();
+      for (size_t k = 0; k < M && !cut_; k++) {
+        const int a = idx[(k + M - 1) % M], b = idx[k], d = idx[(k + 1) % M];
+        const float w = cr(q[a], q[b], q[d]) * s;
+        if (w < -1e-6f) continue;  // a reflex corner is no ear
+        bool in = false;
+        if (w > 1e-6f)
+          for (int j : idx) {
+            if (j == a || j == b || j == d) continue;
+            const vec2 P = q[j];
+            if (cr(q[a], q[b], P) * s > 1e-6f && cr(q[b], q[d], P) * s > 1e-6f && cr(q[d], q[a], P) * s > 1e-6f) {
+              in = true;
+              break;
+            }
+          }
+        if (in) continue;
+        if (w > 1e-6f) tri(a, b, d);
+        idx.erase(idx.begin() + k);
+        cut_ = true;
+      }
+      if (!cut_) break;  // a self-crossing ring: fan what is left
+    }
+    for (size_t k = 1; k + 1 < idx.size(); k++) tri(idx[0], idx[k], idx[k + 1]);
+  }
   void fill(const Poly &q, vec4 c) {
     const size_t N = q.size();
     if (N < 3) return;
@@ -77300,49 +77342,7 @@ struct Chart {
       vec2 a = norm(q[i] - q[(i + N - 1) % N]), b = norm(q[(i + 1) % N] - q[i]), k = norm(vec2{a.y + b.y, -a.x - b.x} * s);
       u[i] = k * (1 / std::max(.4f, dot(k, vec2{b.y, -b.x} * s)));
     }
-    // The inside by ear clipping: a fan from the middle only fills a convex ring, and a canal or a
-    // block is not convex, so the fan painted water over the quays beside it (the player's arrow
-    // stood on blue at the Raamgracht). Clipped ears keep strictly to the ring.
-    {
-      std::vector<int> idx(N);
-      for (size_t i = 0; i < N; i++) idx[i] = (int)i;
-      auto cr = [](vec2 a, vec2 b, vec2 c2) { return (b.x - a.x) * (c2.y - a.y) - (b.y - a.y) * (c2.x - a.x); };
-      size_t guard = 0;
-      while (idx.size() > 3 && guard++ < N * N) {
-        bool cut = false;
-        const size_t M = idx.size();
-        for (size_t k = 0; k < M; k++) {
-          const int i0 = idx[(k + M - 1) % M], i1 = idx[k], i2 = idx[(k + 1) % M];
-          const vec2 A = q[i0], B = q[i1], Cc = q[i2];
-          if (cr(A, B, Cc) * s <= 1e-6f) continue;  // a reflex corner is no ear
-          bool inside = false;
-          for (size_t t = 0; t < M && !inside; t++) {
-            const int j = idx[t];
-            if (j == i0 || j == i1 || j == i2) continue;
-            const vec2 P = q[j];
-            inside = cr(A, B, P) * s >= 0 && cr(B, Cc, P) * s >= 0 && cr(Cc, A, P) * s >= 0;
-          }
-          if (inside) continue;
-          put(A, u[i0], 0, 0, 0, c);
-          put(B, u[i1], 0, 0, 0, c);
-          put(Cc, u[i2], 0, 0, 0, c);
-          idx.erase(idx.begin() + k);
-          cut = true;
-          break;
-        }
-        if (!cut) break;  // a self-touching ring: leave the rest to the fan below
-      }
-      if (idx.size() == 3) {
-        put(q[idx[0]], u[idx[0]], 0, 0, 0, c);
-        put(q[idx[1]], u[idx[1]], 0, 0, 0, c);
-        put(q[idx[2]], u[idx[2]], 0, 0, 0, c);
-      } else if (idx.size() > 3)
-        for (size_t k = 1; k + 1 < idx.size(); k++) {
-          put(q[idx[0]], u[idx[0]], 0, 0, 0, c);
-          put(q[idx[k]], u[idx[k]], 0, 0, 0, c);
-          put(q[idx[k + 1]], u[idx[k + 1]], 0, 0, 0, c);
-        }
-    }
+    ears(q.data(), (int)N, c, u.data());
     (void)m;
     for (size_t i = 0; i < N; i++) {
       size_t j = (i + 1) % N;
