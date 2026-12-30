@@ -1142,13 +1142,8 @@
     <nav id="more-menu" class="is-hidden" aria-label="Tools, travel and rides">
       <div>
         <p class="tool-group-title">Fast Travel</p>
-        <div class="tool-row">
-          <button type="button" class="rail-btn" data-tp="0">Nieuwmarkt</button>
-          <button type="button" class="rail-btn" data-tp="1">De Waag</button>
-          <button type="button" class="rail-btn" data-tp="2">Geldersekade</button>
-          <button type="button" class="rail-btn" data-tp="3">Kloveniersburgwal</button>
-          <button type="button" class="rail-btn" data-tp="6">Damstraat</button>
-          <button type="button" class="rail-btn" data-tp="7">Beursplein</button>
+        <div class="tool-row" id="travel-row">
+          <!-- filled from the engine's table (src/gtams/travel.inc) when the menu opens -->
         </div>
       </div>
       <div>
@@ -1906,6 +1901,8 @@
       });
 
       function setMoreOpen(open) {
+        if (engineReady && Module._wasm_tools_menu) Module._wasm_tools_menu(open ? 1 : 0);
+        if (open) fillTravel();
         moreOpen = open;
         moreMenu.classList.toggle('is-hidden', !open);
         btnMore.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -1964,7 +1961,6 @@
         unfocus(ev);
         setDailyOpen(false);
         initAudio();
-        if (engineReady && Module._wasm_teleport) Module._wasm_teleport(0);
       });
 
       btnCam.addEventListener('click', function (ev) { unfocus(ev); setMoreOpen(false); initAudio(); pulseKey(K.CAM, 1); });
@@ -1982,15 +1978,32 @@
         if (engineReady && Module._wasm_refill_ammo) Module._wasm_refill_ammo();
       });
 
-      document.querySelectorAll('[data-tp]').forEach(function (btn) {
-        btn.addEventListener('click', function (ev) {
-          unfocus(ev);
-          setMoreOpen(false);
-          initAudio();
-          const spot = parseInt(btn.getAttribute('data-tp'), 10);
-          if (engineReady && Module._wasm_teleport) Module._wasm_teleport(spot);
-        });
-      });
+      // Fast travel: only a real click or tap on a destination while this menu is open. A click made by
+      // a key on a focused button (detail 0) or by script never travels, and the engine refuses
+      // unless the menu is open (wasm_tools_menu).
+      const travelRow = document.getElementById('travel-row');
+      function fillTravel() {
+        if (travelRow.childElementCount || !engineReady || !Module._wasm_travel_name) return;
+        for (let i = 0; ; i++) {
+          const u8 = new Uint8Array(Module.HEAPF32.buffer);
+          let p = Module._wasm_travel_name(i), t = '';
+          while (u8[p]) t += String.fromCharCode(u8[p++]);
+          if (!t) break;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rail-btn';
+          btn.tabIndex = -1;
+          btn.textContent = t.toLowerCase().replace(/(^|\s)\S/g, function (c) { return c.toUpperCase(); });
+          btn.addEventListener('click', function (ev) {
+            const real = ev.isTrusted && ev.detail > 0 && moreOpen;
+            unfocus(ev);
+            if (real && engineReady) Module._wasm_teleport(i);
+            setMoreOpen(false);
+            initAudio();
+          });
+          travelRow.appendChild(btn);
+        }
+      }
 
       document.querySelectorAll('[data-ride]').forEach(function (btn) {
         btn.addEventListener('click', function (ev) {
@@ -2480,7 +2493,21 @@
         releasePads();
         lookPointerId = null;
         mouseLook = false;
+        sleepGame(true);
       });
+      // Away from the game (another tab, another window): no simulation, no drawing and no sound until
+      // the player is back, then it goes on by itself where it was. Never while it is still loading.
+      let asleep = false;
+      function sleepGame(on) {
+        if (!engineReady || !Module._wasm_sleep || on === asleep) return;
+        asleep = on;
+        Module._wasm_sleep(on ? 1 : 0);
+        if (audioCtx) (on ? audioCtx.suspend() : audioCtx.resume()).catch(function () {});
+        window.__gtamsAsleep = on;
+      }
+      window.addEventListener('focus', function () { sleepGame(false); });
+      document.addEventListener('visibilitychange', function () { sleepGame(document.hidden); });
+      window.addEventListener('pointerdown', function () { sleepGame(false); }, true);  // some browsers skip the focus event
 
       // Context-aware touch HUD updater
       function showEl(el, visible) {

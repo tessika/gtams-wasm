@@ -25,7 +25,7 @@ shards() {
   rm -f "$OUT"/query_audit.[0-9]*; return $rc
 }
 job() { clang++ -std=c++17 -O2 -w -I"$ROOT/src" -I"$OUT" "$H/$1.cpp" -o "$OUT/$1" $FW || return 9; [ "$2" = build ] && return 0; [ "$1" = query_audit ] && { shards; return; }; "$OUT/$1" > "$OUT/$1.out" 2>&1; }
-ALL="query_audit retail_audit nav deadend seal ribbons paved_water anchor probe"; [ $# -gt 0 ] && ALL="$*"
+ALL="query_audit retail_audit nav deadend seal ribbons paved_water edge anchor probe"; [ $# -gt 0 ] && ALL="$*"
 for t in $ALL; do m=run; case $t in anchor|probe) m=build;; esac; ( job $t $m; echo $? > "$OUT/$t.rc" ) & done
 python3 "$ROOT/tools/audit_fake_waters.py" > "$OUT/fake.out" 2>&1 &
 wait
@@ -33,7 +33,7 @@ FAIL=0
 for t in $ALL; do
   rc=$(cat "$OUT/$t.rc"); [ "$rc" = 9 ] && { echo "$t: does not compile"; FAIL=1; continue; }
   case $t in
-    query_audit|retail_audit|nav) cat "$OUT/$t.out"; [ "$rc" = 0 ] || { echo "$t: FAILED ($rc)"; FAIL=1; };;
+    query_audit|retail_audit|nav|edge) cat "$OUT/$t.out"; [ "$rc" = 0 ] || { echo "$t: FAILED ($rc)"; FAIL=1; };;
     paved_water) cat "$OUT/$t.out";;
     anchor|probe) ;;
     *) tail -1 "$OUT/$t.out";;

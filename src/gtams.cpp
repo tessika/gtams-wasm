@@ -5017,6 +5017,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/zones_data.inc"  // future map zoning (data/gtams/zones.json, tools/bake_gtams_zones.py)
 #include "gtams/query.inc"
 #include "gtams/nav.inc"  // the GPS and career-stop graph: every street joined where it meets another
+#include "gtams/travel.inc"  // fast travel places, the soft wall round the built city
 #include "gtams/landmarks_registry.inc"  // which baked masses are landmarks (the models: landmarks.inc)
 static inline bool inRiver(float x, float z = 0) { return gtamsInWater(x, z); }
 #else
@@ -80332,6 +80333,23 @@ struct Game {
       else if (sk8.tow >= 0 && sk8.towT < 4)
         gDash.hint("[A] [D] Swing, [SPACE] jump, [E] let go", .25f);
     }
+#if GTAMS
+    if (mode == PLAY) {  // the edge of the built city: a soft stop and a word
+      static float said = -99;
+      bool held = false;
+      if (hero.riding() && hero.veh >= 0)
+        held = gtamsSoftWall(cars.v[hero.veh].p, cars.v[hero.veh].v, DT);
+      else if (hero.mode == PM_BOARD) {
+        held = gtamsSoftWall(sk8.pos, sk8.vel, DT);
+        hero.p = sk8.pos;
+        hero.v = sk8.vel;
+      } else
+        held = gtamsSoftWall(hero.p, player.hv, DT);
+      if (held && gTime - said > 4) gSand.announce("COMING SOON!", "THIS PART OF AMSTERDAM IS STILL BEING BUILT", 0xfbb51c, 1.4f);
+      if (held) said = gTime;
+      if (gTime < said) said = -99;
+    }
+#endif
     vec3 home = hero.p;
     if (mode == TITLE) hero.p = front.focus;  // on the title the city lives where the camera flies
     traffic.step(DT, hero.p);
@@ -80978,18 +80996,17 @@ EMSCRIPTEN_KEEPALIVE void wasm_select_weapon(int w) {
 }
 // Drops the player onto a spot, streams the world around it and announces the arrival.
 // wasm_teleport uses the fixed spots below; the map screen uses it for the pin ("go to pin", the secret T).
+static bool gTravelArmed = false, gToolsOpen = false;
+EMSCRIPTEN_KEEPALIVE void wasm_tools_menu(int open) { gToolsOpen = open != 0; }  // the page tells when the TOOLS menu opens and closes
 void fastTravelTo(vec3 p, float yaw, const char *name) {
   if (!WasmApp::ready) return;
 #if GTAMS
-  // SUSPENDED: players keep getting yanked across the map by a stray trigger ("FAST TRAVEL
-  // COMPLETE" back with no button press). The function is parked; every caller is logged to the
-  // console so the real trigger can be found before this is re-enabled. The dev warp below is
-  // deliberate, so wasm_dev_tp bypasses the suspension.
-  const bool devBypass = name && !strcmp(name, "DEV TP");
-  if (!devBypass) {
-    char msg[256];
-    snprintf(msg, sizeof(msg), "[fastTravel] SUSPENDED call from '%s' -> (%.1f, %.1f)\n", name ? name : "?", p.x, p.z);
-    emscripten_log(EM_LOG_CONSOLE, msg);
+  // Only the TOOLS menu may travel (wasm_teleport checks it is open and arms this), or the dev warp.
+  // Anything else is refused and logged: players used to be yanked across the map mid-play.
+  const bool ok = gTravelArmed || (name && !strcmp(name, "DEV TP"));
+  gTravelArmed = false;
+  if (!ok) {
+    emscripten_log(EM_LOG_CONSOLE, "[fastTravel] refused: not from the TOOLS menu");
     return;
   }
 #endif
@@ -81026,37 +81043,14 @@ void fastTravelTo(vec3 p, float yaw, const char *name) {
   snd.play(SX_TAPE, .65f, 0, 1.25f);
   gSand.announce(name, "FAST TRAVEL COMPLETE", 0xfbb51c, 2.2f);
 }
+// The TOOLS menu's fast travel list: names for its buttons, and the trip itself.
+EMSCRIPTEN_KEEPALIVE const char *wasm_travel_name(int i) { return i >= 0 && i < GTAMS_TRAVEL_N ? GTAMS_TRAVEL[i].name : ""; }
 EMSCRIPTEN_KEEPALIVE void wasm_teleport(int spot) {
-  if (!WasmApp::ready) return;
-  struct Dest {
-    vec3 p;
-    float yaw;
-    const char *name;
-  };
-  static const Dest D[] = {
-#if GTAMS
-      {GTAMS_SPAWN, GTAMS_SPAWN_YAW, "NIEUWMARKT"},
-      {{0, 0, 18}, -PI / 2, "DE WAAG"},
-      {{18, 0, -42}, -PI / 2, "GELDERSEKADE"},
-      {{-25, 0, 70}, PI, "KLOVENIERSBURGWAL"},
-      {{215, 0, -288}, PI, "PRINS HENDRIKKADE"},
-      {{-168, 0, -269}, -PI / 2, "WARMOESSTRAAT"},
-      {{-368, 0, 64}, PI, "DAMSTRAAT"},
-      {{-370, 0, -150}, -PI / 2, "BEURSPLEIN"},
-      {{-416.9f, 0, -643.5f}, 0, "STROMARKT"},
-      {{282, WATER_Y, -54}, 0, "WIDE WATER"},
-#else
-      {{2560, 0, 224}, -PI / 2, "AL-TAHLIA BLVD"},
-      {{2805, 0, -340}, 0, "HAJWALA DRIFT ARENA"},
-      {{2560, 0, 740}, -PI / 2, "AL-RIYADH DRIFTWAY"},
-      {{-33, 0, -1}, 0, "THE SKATE BLOCK"},
-      {{405, 0, 150}, PI / 2, "TIMES SQUARE"},
-      {{-880, 42.5f, BR_Z}, PI, "HUDSON BRIDGE"},
-#endif
-  };
-  const int n = (int)(sizeof(D) / sizeof(D[0]));
-  const Dest &d = D[std::max(0, std::min(n - 1, spot))];
-  fastTravelTo(d.p, d.yaw, d.name);
+  if (!WasmApp::ready || !gToolsOpen || game.mode != Game::PLAY || spot < 0 || spot >= GTAMS_TRAVEL_N) return;
+  gToolsOpen = false;
+  gTravelArmed = true;
+  const GtamsTravel &d = GTAMS_TRAVEL[spot];
+  fastTravelTo({d.x, 0, d.z}, d.yaw, d.name);
 }
 // Dev probe only, never bound to a key: warp to arbitrary map coordinates so the
 // fill passes (greens, seam blocks) can be judged block by block from the browser console.
@@ -81540,6 +81534,14 @@ EMSCRIPTEN_KEEPALIVE void wasm_set_touch_ui(int on) { gWasmTouchUi = on != 0; }
 EMSCRIPTEN_KEEPALIVE void wasm_set_cover(float top, float foot, float left, float right) {
   const float c[4] = {top, foot, left, right};
   for (int i = 0; i < 4; i++) gCover[i] = clampf(c[i], 0, .6f);
+}
+EMSCRIPTEN_KEEPALIVE void wasm_sleep(int on) {  // the page lost or regained focus: stop or restart the frame loop
+  if (on)
+    emscripten_pause_main_loop();
+  else {
+    WasmApp::lastT = emscripten_get_now();
+    emscripten_resume_main_loop();
+  }
 }
 EMSCRIPTEN_KEEPALIVE void wasm_release_all() { WasmApp::clearAllInput(); }
 }

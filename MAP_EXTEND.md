@@ -171,6 +171,13 @@ green wholly west of -1640 only where it reaches a built strip (`*_sources.json`
 empty land, and the map fog covers the unbuilt cells. The next strips fill that column northward
 (West, `tmp/agent-prompt-west-sloterdijk.md`).
 
+### 3.0c Fast travel and the soft wall (`src/gtams/travel.inc`)
+
+- Every new strip adds its main place to `GTAMS_TRAVEL` (one row). The TOOLS menu builds its list from it.
+- The soft wall ("COMING SOON!") round the built city needs nothing: it follows the streets, buildings and
+  canals in `GTAMS_UNITS`. Gate: `tools/harness/run.sh edge` (never passable, never throws a rider, every
+  destination well inside).
+
 ### 3.1 The future map: zones and who builds what (2026-12-30)
 
 The game will grow from the centrum to greater Amsterdam: Jordaan and the Grachtengordel, Westerpark,
