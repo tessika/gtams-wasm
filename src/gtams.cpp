@@ -78962,7 +78962,7 @@ struct Front {
     f.low = C(0xf08c12);
 #if GTAMS
     ink.text(FN_STEN, z, x, y, C(0xffd23e, smooth(.12f, .5f, in)), "GTA", -1, f);
-    ink.text(FN_MARK, z * .78f, x + ink.width(FN_STEN, z, "GTA") + z * .04f, y + z * .10f, C(0xffe7a0, smooth(.12f, .5f, in)), "msterdam", -1, f);
+    ink.text(FN_MARK, z * .78f, x + ink.width(FN_STEN, z, "GTA") + z * .04f, y - z * .056f, C(0xffe7a0, smooth(.12f, .5f, in)), "msterdam", -1, f);  // 20% of its height higher than before (user), in line with GTA
 #else
     ink.text(FN_STEN, z, x, y, C(0xffd23e, smooth(.12f, .5f, in)), "GRIDLOCK", -1, f);
 #endif
