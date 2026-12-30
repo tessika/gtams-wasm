@@ -244,6 +244,14 @@ Westerpark, Zuid, Oost, Zeeburg, and south-west through Badhoevedorp to Schiphol
 Build the skeleton and zoning now so areas can be assigned to builders later; on the in-game map,
 undeveloped areas are hidden like undiscovered GTA map areas.
 
+**City extension (2026-12-30, unattended run):** C-30 (Leidsestraat to Leidseplein, with the
+Stadsschouwburg and American Hotel landmarks, 20 brands and 5 hotels at real addresses, café
+terraces), C-15 (canal ring south, Nine Streets; joins C-12 to C-30), C-31 (Rijksmuseum,
+Museumplein north, the Vondelpark gate), greens for the whole map (341, Vondelpark and
+Museumplein included). Map bounds now x[-1640,320] z[-800,1680]. Open: 8 new dead ends (45),
+the Max Euweplein brands (Hard Rock, Holland Casino, Wagamama, Apple) find no wall, C-30/C-31
+each have one way centre sample inside a mass, and the C-31 car streets are partly an island.
+
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
    crossings/T-junctions, dead-end one-way stubs two-way; the car network remains 44 pieces

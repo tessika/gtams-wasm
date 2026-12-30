@@ -40,8 +40,8 @@
   {
    "id": "Z-CS",
    "name": "GRACHTENGORDEL ZUID",
-   "status": 0,
-   "builder": "",
+   "status": 2,
+   "builder": "core team (C-15, C-30, C-31)",
    "box": [
     52.352,
     52.366,
@@ -76,8 +76,8 @@
   {
    "id": "Z-OW",
    "name": "OUD-WEST",
-   "status": 0,
-   "builder": "",
+   "status": 2,
+   "builder": "core team (C-15, C-30, C-31)",
    "box": [
     52.352,
     52.368,

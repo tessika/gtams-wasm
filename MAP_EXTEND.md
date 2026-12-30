@@ -149,6 +149,21 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 - Bounds floats, snapped so each edge coincides with the neighbour's edge (seams are half-open:
   the existing neighbour owns its edge inclusively).
 
+### 3.0b Units built so far and their registry slots (keep in step)
+
+| Slot | Unit | Strip x × z | Area |
+| --- | --- | --- | --- |
+| 0 | GTAMS (base) | Nieuwmarkt | the reference area: never change without the user's OK |
+| 1–11 | C01–C12 | the centrum | see each `DEV-C<nn>.md` / baker docstring |
+| 12 | C-14 (reserved) | [-1040, -880] × [-400, 180] | external agent (`docs/briefs/C-14.md`) |
+| 13 | C-30 | [-1320, -760] × [720, 1200] | Leidsestraat, Leidseplein, Leidsegracht, Max Euweplein |
+| 14 | C-15 | [-1040, -880] × [180, 720] | Herengracht/Keizersgracht south, Nine Streets, Koningsplein |
+| 15 | C-31 | [-1640, -760] × [1200, 1680] | Rijksmuseum, Museumplein north, Vondelpark gate |
+
+C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
+south-west series continues at C-32+. The next free slot is 16; the box index holds 32.
+Live bounds (2026-12-30): `MAP_X0 = -1640, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 1680`.
+
 ### 3.1 The future map: zones and who builds what (2026-12-30)
 
 The game will grow from the centrum to greater Amsterdam: Jordaan and the Grachtengordel, Westerpark,
