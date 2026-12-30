@@ -870,7 +870,8 @@ where it was: its only free qualifying wall is on the wrong (odd) side of Damstr
 the show going: a doorman and a queue of 9 (5 on phones) along the rope left of the door; every 7 to 13 s the front one walks in and
 somebody new joins. They are normal street people (`Life::hire`), so a hit one leaves the queue and it closes up. The beat plays from the
 door within 70 m; everything is let go beyond 110 m. `gtamsClubFront` (landmarks_registry.inc) keeps containers off that pavement and
-moves parked cars outside the rope. The pulsing stage light is drawn beside the tile lights in gtams.cpp.
+moves parked cars outside the rope. The arched windows are dark glass by day and glow only at night (`M_GLOW` with param 1: any lamp or
+window may use it). The pulsing stage light is drawn beside the tile lights in gtams.cpp.
 
 ### 7.2e Hirsch building / Apple Store (2026-12-30, issue #9)
 `lmHirsch` (landmarks.inc) draws the sandstone block at Leidseplein 25 on its baked footprint. The Apple Store has the corner

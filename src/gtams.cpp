@@ -1328,7 +1328,7 @@ void main(){
     rough=clamp((id==8?.72:.50)+(mR-.5)*.16+.15*j,.35,.95); microAO*=mix(1.,.74,j)*mix(.90,1.,mA); if(hi) N=bump(N,gr*close-j,.0016);
     if(id==9){ float sc=smoothstep(.56,.72,texture(uNoise,uv*vec2(.12,1.9)).r); alb=mix(alb,alb*.58,sc*.5); alb*=1.-.35*smoothstep(.55,.8,ns(uv*.17+.2)); rough=mix(rough,.78,sc*.5); } }
   } else if(id==11){ float w=ns(uv*2.3),mR,mA; N=applyMicro(N,uv,5.0,.14,mR,mA); alb=desat(alb,.94)*(.88+.10*w+.08*ns(uv*7.1)); wrap=.30; rough=clamp(.84+.14*mR,.75,.98); spec=.03; sheen=.22; microAO*=mix(.90,1.,mA);           // cloth
-  } else if(id==16){ emi=alb*(em+1.9*uGain);             // neon, lamps
+  } else if(id==16){ emi=alb*(em+1.9*uGain); if(par>.95){ emi*=smoothstep(.15,.6,uNight); alb=vec3(.012,.014,.018); rough=.15; }             // neon, lamps; param 1: only after dark, dark glass by day
   } else if(id==17){                               // car paint under clear coat. Some colours carry flakes, all carry dust near the sills and streaks where the rain ran down
     if(dist<2.4&&dot(vN.xyz,V)<0.){ oC=out_(vec3(.012,.011,.010),1.); return; }   // the bare inside of a panel, seen past the lining from the driver's seat
     vec3 b=vB; float sat_=max(alb.r,max(alb.g,alb.b)),fl=(vId>>24&1)!=0?step(sat_,.62):0.; clear=1.; rough=max(rough,.36); alb=desat(alb,.94)*(.80+.08*ns(vP.xz*.5));
@@ -32209,12 +32209,12 @@ struct World {
       if (t->state != Tile::LIVE) continue;
 #if GTAMS
       if (t->x0 <= -1115.55f && t->x1 > -1115.55f && t->z0 <= 1161.2f && t->z1 > 1161.2f && t->kind == TK_BLOCK) {  // Paradiso: stage light through the door and the windows, on the beat
-        const float night = lerp(.35f, 1.f, gEnv.night()), ph = gTime * (124 / 60.f), kick = 1 - .75f * (ph - floorf(ph));
+        const float ph = gTime * (124 / 60.f), kick = 1 - .75f * (ph - floorf(ph));
         static const vec3 col[] = {{1.f, .10f, .45f}, {.15f, .30f, 1.f}, {1.f, .45f, .08f}, {.50f, .12f, 1.f}};
         const vec2 dir{-.791f, -.612f}, out{.612f, -.791f};
         for (int q = 0; q < 3; q++) {
           const vec2 p = vec2{-1115.55f, 1161.2f} + dir * ((q - 1) * 7.f) + out * 2.2f;
-          R.light({p.x, q == 1 ? 2.4f : 7.f, p.y}, col[((int)ph / 2 + q) & 3] * (60.f * night * kick), 15);
+          R.light({p.x, q == 1 ? 2.4f : 7.f, p.y}, col[((int)ph / 2 + q) & 3] * (60.f * kick * (q == 1 ? lerp(.3f, 1.f, gEnv.night()) : gEnv.night())), 15);
         }
       }
 #endif

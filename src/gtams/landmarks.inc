@@ -1042,7 +1042,7 @@ void lmHirsch(const GtamsMass &b, float x0, float x1, float z0, float z1, bool f
 // The meeting house of the Vrije Gemeente (G.B. Salm, 1880), a concert hall since 1968: dark brick, three storeys of round-arched
 // windows between stone bands, a frieze of little arches under a blue cornice, the clock in the gable over the stone portal.
 // Behind the front block lies the hall with its round end on the Singelgracht. There is always a show on: the windows burn in
-// stage colours (the pulsing lights, the beat and the queue are paradiso.inc).
+// stage colours after dark (the pulsing lights, the beat and the queue are paradiso.inc).
 void lmParadiso(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
   const unsigned brick = 0x6e463a, stone = 0xb7a88f, blue = 0x1f3a56;
   const float H = 17.6f, HALL = 11.4f, DEPTH = 8.0f;
@@ -1058,7 +1058,7 @@ void lmParadiso(const GtamsMass &b, float x0, float x1, float z0, float z1, bool
     m.st = redF;
     if (fine)
       for (int i = 0; i < N; i++) gfBand(m, {cx + cosf(PI * i / N) * (a + .22f), ay + sinf(PI * i / N) * (a + .22f)}, {cx + cosf(PI * (i + 1) / N) * (a + .22f), ay + sinf(PI * (i + 1) / N) * (a + .22f)}, .22f, {cx, ay}, 0, .1f);
-    m.st = lit >= 0 ? S(show[lit % 5], M_GLOW, .4f, .06f) : S(0x171b22, M_PLAIN, .2f);
+    m.st = lit >= 0 ? S(show[lit % 5], M_GLOW, .4f, .06f, 1.f) : S(0x171b22, M_PLAIN, .2f);
     gfRect(m, cx - a, y, cx + a, ay, .02f);
     for (int i = 0; i < N; i++) gfTri(m, {cx, ay}, {cx + cosf(PI * i / N) * a, ay + sinf(PI * i / N) * a}, {cx + cosf(PI * (i + 1) / N) * a, ay + sinf(PI * (i + 1) / N) * a}, .02f);
     m.st = S(0x14161a, M_METAL, .6f);
