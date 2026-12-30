@@ -2,7 +2,7 @@
 // Global scope, after query.inc: the shop passes and the harness ask gtamsLandmarkOf too.
 #include <unordered_map>
 
-enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN };  // retired: a superseded mass, drawn by nothing
+enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS };  // retired: a superseded mass, drawn by nothing
 struct GtamsLandmark {
   const char *name;
   const char *unit;  // the unit whose mass it claims (GTAMS_UNITS tag), nullptr: any
@@ -16,6 +16,8 @@ static const GtamsLandmark *gtamsLandmarks(int &n) {
       {"Nieuwe Kerk", "C11", -586.f, -126.f, 2500.f, LM_CHURCH},
       {"Stadsschouwburg", "C30", -1253.3f, 931.9f, 2500.f, LM_THEATRE},
       {"American Hotel", "C30", -1306.3f, 995.f, 1200.f, LM_AMERICAN},
+      {"Rijksmuseum west", "C31", -1043.f, 1415.f, 3000.f, LM_RIJKS},  // the building is two halves either side of its passage
+      {"Rijksmuseum east", "C31", -1000.f, 1415.f, 3000.f, LM_RIJKS},
       {"Amsterdam Centraal", "C06", 0.f, -630.f, 15000.f, LM_CENTRAAL},
       {"Centraal train shed", "C06", 61.f, -738.f, 15000.f, LM_SHED},
       // C-03 baked the station and its sheds as one 40 m stone monolith; C-06 re-baked them as the

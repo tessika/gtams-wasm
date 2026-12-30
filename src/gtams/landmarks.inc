@@ -580,5 +580,6 @@ void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, b
     case LM_CHURCH: lmChurch(b, x0, x1, z0, z1, fine); break;
     case LM_THEATRE: lmCivic(b, x0, x1, z0, z1, fine, 0x8e3f2e, 0xdcc9a3, 19.f, {-1215.f, 975.f}, true, false); break;  // Leidseplein's middle
     case LM_AMERICAN: lmCivic(b, x0, x1, z0, z1, fine, 0x9a5a3a, 0xd8c4a0, 21.f, {-1240.f, 975.f}, false, true); break;
+    case LM_RIJKS: lmCivic(b, x0, x1, z0, z1, fine, 0x8a3a2c, 0xd9cba8, 24.f, {-1043.f, 1300.f}, false, false); break;  // Cuypers' brick, sandstone bands
   }
 }
