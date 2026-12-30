@@ -839,6 +839,27 @@ where it was: its only free qualifying wall is on the wrong (odd) side of Damstr
 - 34 of 85 drawn anchors are emitted by two tiles (both pass the +-12 m window); identical geometry,
   pre-existing.
 
+### 7.2b Recent systems (2026-12-30)
+
+- **Phones (`gLite`).** `web/index.html` sets `window.gtamsLite`: 0 computer, 2 phone or tablet, 3 the same after a run the
+  browser cut short. From 2 up: LOW preset that no save or menu can raise, no motion blur, 1024 shadows, 768 px art pages,
+  a 960 px picture, near tiles to 85 m, far tiles only within 700 m, and `slim()` drops the finest levels of detail and
+  their vertices. The heap starts at 128 MB and grows; a computer takes 512 MB in `main()` before anything is loaded, as
+  before. Measured in emulation (heap + GL): 1670 MB before, 560 MB now, 465 MB at 3; computers unchanged. Everything for
+  phones must stay behind `gLite > 1`. `Module._wasm_dev_mem(0|1)` gives MB in use / the heap's top. Keep the total under
+  about 700 MB. Not measured on a real iPhone.
+- **Saves:** a reload for a new version goes on where the player was. **Map:** hold a place for five seconds to travel there
+  (`Chart::steer` -> `mapTravelTo`).
+- **Far tiles** share GPU buffers block by block (`FarPage`, `WEBGL_multi_draw`); phones do not use them.
+- **Red Light District:** `gtamsRedLight(x,z)` in `query.inc` is the area (80 m round the Waag stays out), `red.inc` the
+  doors and lit empty rooms with curtains, `nightLook()` the evening crowd in party clothes. Non-sexual by decision.
+- **Street extras:** `street_extras.inc`: terraces, A-boards, containers, bags, flags; near tiles only, not on the Nieuwmarkt.
+- **Shopping streets without cars** (Kalverstraat, Nieuwendijk) count as streets for shops and Dutch fronts when a real
+  business is near (`walkStreet` in `gtamsShops`, `gtamsFacesStreet`).
+- **Traffic lights (next):** the engine's junction signals work but no Amsterdam junction has `signal = true`, and
+  `Kit::signalHeads` looks for Manhattan corners. Plan: group OSM `highway=traffic_signals` nodes (24 m), keep groups of four
+  or more, gate only the lanes that enter the group, one axis and one offset per group, live lamps on the Dutch pole.
+
 ### 7.3 Mirrored storefronts (2026-12-29)
 
 **Symptom.** After the box-index fix, many newly visible shopfronts read backwards

@@ -210,6 +210,12 @@ empty land, and the map fog covers the unbuilt cells. The next strips fill that 
    `GTAMS_UNITS`: check them, do not place them by hand.
 5. `tools/harness/run.sh` passes, smoke passes, and a few small shots of the key places look like the photos.
 
+### 3.0e Street life that comes by itself
+
+Do not place these by hand: Dutch fronts on walls facing a street or a pedestrian way 3.2 m or wider, anonymous shops (their
+trade follows the nearest real business), terraces, containers, bags and flags. Real shops still need their retail row.
+Phones draw only the coarser levels of detail (`slim()`), so parts under 6 cm may merge there; check nothing depends on them.
+
 ### 3.1 The future map: zones and who builds what (2026-12-30)
 
 The game will grow from the centrum to greater Amsterdam: Jordaan and the Grachtengordel, Westerpark,
