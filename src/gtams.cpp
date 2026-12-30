@@ -31262,6 +31262,7 @@ struct World {
         k.tahliaNear(t.a, t.b);
         break;
       case TK_GTAMS:
+        k.tileX0 = t.x0, k.tileX1 = t.x1, k.tileZ0 = t.z0, k.tileZ1 = t.z1;
 #ifdef __EMSCRIPTEN__
         {
           // Per-kit-pass timing: the Amsterdam passes each rescan the baked tables, so the
@@ -31407,6 +31408,7 @@ struct World {
         k.tahliaFar(t.a, t.b);
         break;
       case TK_GTAMS:
+        k.tileX0 = t.x0, k.tileX1 = t.x1, k.tileZ0 = t.z0, k.tileZ1 = t.z1;
         k.gtamsFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC01Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC02Far(t.x0, t.x1, t.z0, t.z1);
@@ -53700,22 +53702,17 @@ struct Lines {
   static const char *const name##_v[] = {__VA_ARGS__}; \
   static const Lines name{name##_v, (int)(sizeof name##_v / sizeof *name##_v)};
 
+#if GTAMS
+#include "gtams/voices.inc"  // Amsterdammers and their tourists
+#else
 // the player on wheels
 SAY(L_NEAR, "Watch it!", "Yo!", "Hey, I'm walkin' here!", "Whoa!", "Slow down!", "Sidewalk's for walkin'!", "You crazy?!", "Easy, hotshot!",
     "Where's the fire, kid?", "My knees can't take this.", "You got brakes on that thing?", "Learn to steer!",
-#if GTAMS
-    "I almost dropped my stroopwafel!",
-#else
     "I almost dropped my knish!",
-#endif
     "Nice. Real nice.", "Your mother know you do this?")
 SAY(L_BUMP, "Ow! What the--", "Are you KIDDING me?", "My coffee!", "Unbelievable!", "I'm calling the cops!", "Every. Single. Day.", "That was my good hip!",
     "You're paying for this suit!", "I just had this cleaned!",
-#if GTAMS
-    "Only in Amsterdam.",
-#else
     "Only in New York.",
-#endif
     "I'll sue! My cousin's a lawyer!", "What am I, a speed bump?")
 SAY(L_GASP, "Ohhh!", "Ooh, that hurt.", "You good?", "He's okay!", "Oof!", "Walk it off!", "Shake it off, kid!", "I felt that from here.",
     "That's gonna leave a mark.", "Put some ice on it!", "Somebody get him a bagel.", "And THAT is why I take the bus.")
@@ -53729,26 +53726,14 @@ SAY(L_WATCH, "This kid's pretty good.", "I used to skate. Then I got knees.", "S
 // cars and crashes
 SAY(L_DODGE, "WHOA!", "Are you out of your MIND?!", "It's a SIDEWALK!", "Watch where you're goin'!", "Hey! HEY!", "You drive like my mother-in-law!",
     "The road's over THERE!", "Sweet mercy!", "Who taught you to drive?!", "I got a family!",
-#if GTAMS
-    "That's it, I'm moving to Haarlem!",
-#else
     "That's it, I'm movin' to Jersey!",
-#endif
     "You nearly took my hat off!")
 SAY(L_HORN, "Yeah, yeah, I hear ya!", "Honk at THIS!", "Lean on it, why don't ya!", "Hold your horses!", "I'm walkin' here!", "What, you got a baby in there?",
     "Go around!", "Relax, pal!")
 SAY(L_CRASH, "Ooh, that's gonna cost him.",
-#if GTAMS
-    "Somebody call 112!",
-#else
     "Somebody call 911!",
-#endif
     "Everybody okay?", "Did you see that?!",
-#if GTAMS
-    "And that's why I take the metro.",
-#else
     "And that's why I take the subway.",
-#endif
     "There goes his insurance.", "That'll buff right out.", "He came outta nowhere!", "I saw the whole thing!", "Is that a hubcap?",
     "Alternate side parking, huh?", "Wait'll the wife hears about this.", "That was a nice car, too.")
 SAY(L_LOOK, "What happened here?", "Give 'em some room, people!", "Anybody a doctor?", "I'm getting a picture of this.",
@@ -53763,21 +53748,13 @@ SAY(L_FIGHT, "Fight! Fight!", "Hey, break it up!", "Hit him with the left!", "Fu
     "Somebody do something! Not me.", "Ooooh, he felt that!", "Leave him alone!", "What is this, a hockey game?")
 SAY(L_ANGRY, "You wanna go? Let's GO!", "Big mistake, pal!", "Oh, now you done it!", "You picked the wrong guy!", "I boxed Golden Gloves, ya bum!",
     "C'mere! C'MERE!", "Nobody touches the hat!", "That all you got?!",
-#if GTAMS
-    "I grew up on the Zeedijk!",
-#else
     "I grew up on Flatbush Avenue!",
-#endif
     "Put 'em up!")
 SAY(L_HURT, "Ow! What's your problem?!", "Oh, COME on!", "Why?!", "What'd I ever do to you?", "Somebody help!", "Take the wallet! Take it!",
     "You're nuts! NUTS!", "Leave me alone!", "I have a dentist appointment!", "Not the face!")
 SAY(L_RISE, "Ooh, my back...", "Did anybody get the plate?", "I'm alright. I'm alright.", "What hit me?", "I'm gonna feel that tomorrow.", "Where's my shoe?",
     "I need to sit down.", "That's it. I'm movin' to Florida.",
-#if GTAMS
-    "Is this heaven? No... it's the Nieuwmarkt.",
-#else
     "Is this heaven? No... it's Midtown.",
-#endif
     "Ow. Ow. Ow. Ow.")
 SAY(L_JACKED, "HEY! THAT'S MY CAR!", "Get outta my car!", "Stop! THIEF!", "I still got payments on that!", "My sandwich is in there!",
     "You won't get far, it's outta gas!", "That's my BROTHER'S car!", "Bring that back! BRING IT BACK!", "I just had it washed!")
@@ -53791,20 +53768,12 @@ SAY(L_JACKCOP, "That's a POLICE car, genius!", "You are in SO much trouble!", "O
     "Bring back that car! My lunch is in it!", "Stop! That's city property!")
 SAY(L_YANK, "Outta the car! OUT!", "Gimme my car back!", "Got ya, ya punk!", "This is MY seat!")
 SAY(L_COPS,
-#if GTAMS
-    "Hello, 112? You're not gonna believe this.",
-#else
     "Hello, 911? You're not gonna believe this.",
-#endif
     "Yeah, police? Send everybody.", "Officer! OFFICER!", "Yes, I'll hold. I'll HOLD?!",
     "I need the cops, corner of right here!", "He's wearing... clothes. Regular clothes!", "Yes ma'am, I can describe him.",
     "They're putting me on hold again!")
 SAY(L_AIMED, "Okay! Okay! Easy!", "Take it, take whatever you want!",
-#if GTAMS
-    "I got forty euro and an OV-chipkaart!",
-#else
     "I got forty bucks and a MetroCard!",
-#endif
     "Don't shoot! I'm a baseball fan, I've suffered enough!", "Be cool, man. Be cool.", "Hands are up! See? Up!")
 SAY(L_FLEE, "AAAH!", "Help!", "Outta my way!", "Go, go, go!", "Taxi! TAXI!", "He's nuts!", "I'm too young! I'm fifty-three!", "Somebody stop him!", "Mommyyy!")
 // daily life
@@ -53814,38 +53783,18 @@ SAY(L_PHONE, "I'm on the corner. No, the OTHER corner.", "Can you hear me now? .
     "He sent it by fax. By FAX!", "No, you hang up.", "I paid three hundred for this phone.")
 SAY(L_CHAT, "So he says to me, he says...", "Get outta here!", "No! He did NOT.", "Two bedrooms, eighteen hundred. Can you believe it?",
     "I'm tellin' ya, best slice in the city.", "You gotta see this show.",
-#if GTAMS
-    "She moved to HAARLEM.",
-#else
     "She moved to HOBOKEN.",
-#endif
     "That's what I said!",
     "It's not the heat, it's the humidity.", "Next year's their year. I can feel it.", "Rent-controlled! Since 1974!",
     "And then the pigeon took the WHOLE sandwich.", "I don't cook. I have menus.",
-#if GTAMS
-    "The metro? Don't get me started.",
-#else
     "The seven train? Don't get me started.",
-#endif
     "You call that a bagel?",
     "He's an actor. So, a waiter.")
 SAY(L_TOURIST,
-#if GTAMS
-    "Excuse me, is this the Dam?", "Everything is so TALL!", "Honey, get the gables in!", "Which way is the Nieuwmarkt?",
-#else
     "Excuse me, is this the Empire State?", "Everything is so TALL!", "Honey, get the billboard in!", "Which way is Times Square?",
-#endif
-#if GTAMS
-    "Are we in De Pijp?",
-#else
     "Are we in Brooklyn?",
-#endif
     "Say cheese!", "It smells... historic.", "Is that a real cowboy?", "The guidebook said nothing about this.",
-#if GTAMS
-    "Eleven euro for a SANDWICH?",
-#else
     "Eleven dollars for a SANDWICH?",
-#endif
     "Do we tip him?", "I think that man is famous.", "Look! Steam! From the street!", "One more picture. Just one more.")
 SAY(L_BIZ, "Outta the way, I'm late.", "Move it, people!", "Sell. SELL!", "I need it yesterday.", "Lunch is for interns.", "Synergy. Remember that word.",
     "I bill by the minute, pal.", "The market's down again...")
@@ -53857,27 +53806,15 @@ SAY(L_VEND, "Hot dogs! Get 'em while they're hot!", "Mustard, onions, the works!
 SAY(L_BUY, "One with everything.", "Extra mustard, chief.", "That's a hot dog.", "Three dollars? It was one-fifty!", "Mmm. Worth it.",
     "Hold the onions, I got a date.", "Keep the change.")
 SAY(L_HAIL, "TAXI!", "Yo, taxi!", "Hey! Over here!", "He was empty! He was EMPTY!",
-#if GTAMS
-    "Centraal! I'm going to Centraal!",
-#else
     "Midtown! I'm going to Midtown!",
-#endif
     "Come on, light's on!",
     "Fifteen minutes. Fifteen!")
 SAY(L_PAPER,
-#if GTAMS
-    "Huh. The Telegraaf is all lies.",
-#else
     "Huh. Page Six is all lies.",
-#endif
     "They blew it in the ninth.", "Says here it might rain.", "Seven letters... 'nuisance'...", "Rents are up. Shocker.",
     "Horoscope says stay home.")
 SAY(L_PIC, "Say cheese!",
-#if GTAMS
-    "Smile! You're in Amsterdam!",
-#else
     "Smile! You're in New York!",
-#endif
     "A little to the left!", "This is going in the album.", "Did you blink? You blinked.",
     "Twenty-four exposures, make it count.")
 SAY(L_JOG, "On your left!", "Pace... is... good...", "Six more miles!", "Coming through!", "Why do I do this?")
@@ -53890,11 +53827,7 @@ SAY(L_NIGHT, "City that never sleeps. I'm tryin' to.", "You know a place that's 
 SAY(L_PARK, "You forget you're in the city.", "Smell that? Trees!", "Watch out for the horses.", "Leaves are turning.", "I'd live here if they let me.",
     "Did that squirrel just wink at me?")
 SAY(L_BRIDGE, "Don't look down.", "What a view, huh?", "Halfway! I think.",
-#if GTAMS
-    "You can see the IJ from here. Sorry.",
-#else
     "You can see Jersey from here. Sorry.",
-#endif
     "It's windy up here!",
     "Get the skyline behind us!")
 SAY(L_JERSEY, "We got parking here, y'know.", "That's the best view of the city. From HERE.", "City people...", "Right on red, buddy!",
@@ -53904,12 +53837,9 @@ SAY(L_STARE, "Can I help you?", "You want somethin'?", "Do I know you?", "What a
     "I don't have any change.")
 SAY(L_THANKS, "Thanks, bub.", "Watch your step.", "'Scuse me.", "Pardon.", "Comin' through.")
 SAY(L_SPLASH, "He went IN!",
-#if GTAMS
-    "In the canal?! Oh, buddy, no.",
-#else
     "In the HUDSON?! Oh, buddy, no.",
-#endif
     "Man overboard!", "You're gonna need shots for that.", "Hope he can swim!")
+#endif
 #undef SAY
 // ---- where people walk -------------------------------------------------------
 // Straight stretches of pavement, crosswalks, park paths, the bridge's walkways and the plaza, joined at nodes. Every link exists twice, once for each
