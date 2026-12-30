@@ -211,5 +211,15 @@ static const GtamsRetail GTAMS_RETAIL[] = {
   {"hotel-717-prinsengracht", "HOTEL 717", "Prinsengracht 717, Amsterdam", "Hotel 717", -1023.3f, 884.6f, 1, 0, 0},
   {"hotel-dikker-thijs-prinsengracht-444", "DIKKER & THIJS", "Prinsengracht 444, Amsterdam", "Dikker & Thijs Fenice Hotel", -1112.4f, 860.9f, 1, 0, 0},
   {"hotel-ambassade-herengracht-341", "AMBASSADE HOTEL", "Herengracht 341, Amsterdam", "Ambassade Hotel", -896.8f, 374.4f, 1, 0, 0},
+  {"hotel-waldorf-herengracht-548", "WALDORF ASTORIA", "Herengracht 548, Amsterdam", "Waldorf Astoria Amsterdam", -233.6f, 891.8f, 1, 0, 0},
+  {"hotel-nh-schiller-rembrandtplein-26", "HOTEL SCHILLER", "Rembrandtplein 26, Amsterdam", "NH Schiller", -248.0f, 785.0f, 1, 0, 0},
+  {"hotel-nh-caransa-rembrandtplein-19", "HOTEL CARANSA", "Rembrandtplein 19, Amsterdam", "NH Caransa", -225.5f, 699.8f, 1, 0, 0},
+  {"hotel-atlanta-rembrandtplein-8", "HOTEL ATLANTA", "Rembrandtplein 8-10, Amsterdam", "Atlanta", -330.9f, 754.8f, 1, 0, 0},
+  {"hotel-eden-amstel-144", "EDEN HOTEL", "Amstel 144, Amsterdam", "Eden Hotel Amsterdam", -118.2f, 654.1f, 1, 0, 0},
+  {"hotel-amstelzicht-amstel-104", "HOTEL AMSTELZICHT", "Amstel 104, Amsterdam", "Hotel Amstelzicht", -232.9f, 641.9f, 1, 0, 0},
+  {"hotel-banks-mansion-herengracht-519", "BANKS MANSION", "Herengracht 519-525, Amsterdam", "Hotel Banks Mansion", -487.3f, 813.6f, 1, 0, 0},
+  {"hotel-seven-bridges-reguliersgracht-31", "SEVEN BRIDGES", "Reguliersgracht 31, Amsterdam", "Seven Bridges", -281.6f, 991.2f, 1, 0, 0},
+  {"hotel-hermitage-nieuwe-keizersgracht-16", "HERMITAGE HOTEL", "Nieuwe Keizersgracht 16, Amsterdam", "Hermitage Hotel", 215.9f, 911.9f, 1, 0, 0},
+  {"hotel-nh-flower-market-vijzelstraat-4", "NH FLOWER MARKET", "Vijzelstraat 4, Amsterdam", "NH Collection Amsterdam Flower Market", -505.6f, 701.0f, 1, 0, 0},
 };
-static const int GTAMS_RETAIL_N = 195;
+static const int GTAMS_RETAIL_N = 205;
