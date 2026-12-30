@@ -32,7 +32,7 @@ struct GtamsBBox {
 };
 struct GtamsBoxIndex {
   std::vector<GtamsBBox> mass, massIn, way, water, bridge;
-  int mOff[16] {}, wOff[16] {}, brOff[16] {}, waOff[16] {};  // one per GTAMS_UNITS slot (room to grow)
+  int mOff[32] {}, wOff[32] {}, brOff[32] {}, waOff[32] {};  // one per GTAMS_UNITS slot (room to grow)
   GtamsBBox gel {}, klv {}, square {}, waag {};
 };
 static GtamsBoxIndex gi;
@@ -70,6 +70,9 @@ static const GtamsUnit GTAMS_UNITS[] = {
     {"C10", 9, C10_MASSES, C10_MASSES_N, C10_WAYS, C10_WAYS_N, C10_BRIDGES, C10_BRIDGES_N, C10_WATERS, C10_WATERS_N, true, 11.f, 10},  // C10 bakes its own fronts tighter: 10 per tile, kerb within 11 m
     {"C11", 10, C11_MASSES, C11_MASSES_N, C11_WAYS, C11_WAYS_N, C11_BRIDGES, C11_BRIDGES_N, C11_WATERS, C11_WATERS_N, true, 24.f, 1 << 30},
     {"C12", 11, C12_MASSES, C12_MASSES_N, C12_WAYS, C12_WAYS_N, C12_BRIDGES, C12_BRIDGES_N, C12_WATERS, C12_WATERS_N, true, 24.f, 1 << 30},
+    // slot 12 is C-14 (docs/briefs/C-14.md, external agent)
+    {"C30", 13, C30_MASSES, C30_MASSES_N, C30_WAYS, C30_WAYS_N, C30_BRIDGES, C30_BRIDGES_N, C30_WATERS, C30_WATERS_N, true, 24.f, 1 << 30},
+    {"C15", 14, C15_MASSES, C15_MASSES_N, C15_WAYS, C15_WAYS_N, C15_BRIDGES, C15_BRIDGES_N, C15_WATERS, C15_WATERS_N, true, 24.f, 1 << 30},
 };
 static const int GTAMS_UNIT_N = (int)(sizeof GTAMS_UNITS / sizeof GTAMS_UNITS[0]);
 static bool giReady = false;

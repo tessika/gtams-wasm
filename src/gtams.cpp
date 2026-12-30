@@ -4944,7 +4944,7 @@ static const int AV_N = 14, ST_LO = 33, ST_HI = 60;  // avenues 12..1 (index 0..
 static const float AV_P = 176, ST_P = 76, AV_X0 = -440, CURB = .14f, WALK_AV = 5, WALK_ST = 5.5f;
 static const float WATER_Y = -2.2f, SHORE_W = -478, SHORE_E = 1908, NJ_SHORE = -1270, NJ_TOP = -1375, NJ_Y = 40, NJ_LOW = 2, RIVERBED = -9;
 #if GTAMS
-static const float MAP_X0 = -880, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 720;  // Nieuwmarkt ring, west to the Singel (C-11), south to Muntplein (C-12), north to Centraal
+static const float MAP_X0 = -1280, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 1200;  // Nieuwmarkt ring, north to Centraal, south-west through the canal ring to Leidseplein (C-30)
 #else
 static const float MAP_X0 = -1860, MAP_X1 = 3360, MAP_Z0 = -1410, MAP_Z1 = 1120;  // the player is turned back here
 #endif
@@ -4997,6 +4997,8 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c10_data.inc"
 #include "gtams/c11_data.inc"  // C-11 Dam west / Nieuwezijds / Singel north (centrum extension)
 #include "gtams/c12_data.inc"  // C-12 Kalverstraat / Spui / Begijnhof / Muntplein / Bloemenmarkt
+#include "gtams/c30_data.inc"  // C-30 Leidsestraat / Leidseplein / Leidsegracht / Paradiso
+#include "gtams/c15_data.inc"  // C-15 Herengracht / Keizersgracht south, the Nine Streets
 #include "gtams/greens_data.inc"
 #include "gtams/metro_data.inc"
 #include "gtams/street_data.inc"
@@ -6957,7 +6959,7 @@ static int gRetailTally[6];
 struct TileAudit {
   double builds = 0, gtamsBuilds = 0;
   double msAssemble = 0, msCook = 0;
-  double msBase = 0, msC01 = 0, msC02 = 0, msC03 = 0, msC05 = 0, msC06 = 0, msC04 = 0, msC08 = 0, msC09 = 0, msC10 = 0, msC11 = 0, msC12 = 0;
+  double msBase = 0, msC01 = 0, msC02 = 0, msC03 = 0, msC05 = 0, msC06 = 0, msC04 = 0, msC08 = 0, msC09 = 0, msC10 = 0, msC11 = 0, msC12 = 0, msC30 = 0, msC15 = 0;
   long verts = 0, glassVerts = 0, solids = 0, props = 0, lights = 0;
   double worstMs = 0;
   int worstKind = -1;
@@ -6975,11 +6977,11 @@ static void auditPublish() {
   char buf[640];
   snprintf(buf, sizeof buf,
            "{\"builds\":%.0f,\"gtamsTiles\":%.0f,\"msAssemble\":%.1f,\"msCook\":%.1f,"
-           "\"kitMsPerGtamsTile\":{\"base\":%.1f,\"c01\":%.1f,\"c02\":%.1f,\"c03\":%.1f,\"c05\":%.1f,\"c06\":%.1f,\"c04\":%.1f,\"c08\":%.1f,\"c09\":%.1f,\"c10\":%.1f,\"c11\":%.1f,\"c12\":%.1f},"
+           "\"kitMsPerGtamsTile\":{\"base\":%.1f,\"c01\":%.1f,\"c02\":%.1f,\"c03\":%.1f,\"c05\":%.1f,\"c06\":%.1f,\"c04\":%.1f,\"c08\":%.1f,\"c09\":%.1f,\"c10\":%.1f,\"c11\":%.1f,\"c12\":%.1f,\"c30\":%.1f,\"c15\":%.1f},"
            "\"avgVerts\":%.0f,\"avgGlass\":%.0f,\"avgSolids\":%.0f,\"avgProps\":%.0f,\"avgLights\":%.1f,"
            "\"worstMs\":%.1f,\"worstKind\":%d}",
            gAudit.builds, gAudit.gtamsBuilds, gAudit.msAssemble / gAudit.builds, gAudit.msCook / gAudit.builds,
-           gAudit.msBase / gt, gAudit.msC01 / gt, gAudit.msC02 / gt, gAudit.msC03 / gt, gAudit.msC05 / gt, gAudit.msC06 / gt, gAudit.msC04 / gt, gAudit.msC08 / gt, gAudit.msC09 / gt, gAudit.msC10 / gt, gAudit.msC11 / gt, gAudit.msC12 / gt,
+           gAudit.msBase / gt, gAudit.msC01 / gt, gAudit.msC02 / gt, gAudit.msC03 / gt, gAudit.msC05 / gt, gAudit.msC06 / gt, gAudit.msC04 / gt, gAudit.msC08 / gt, gAudit.msC09 / gt, gAudit.msC10 / gt, gAudit.msC11 / gt, gAudit.msC12 / gt, gAudit.msC30 / gt, gAudit.msC15 / gt,
            (double)gAudit.verts / gAudit.builds, (double)gAudit.glassVerts / gAudit.builds,
            (double)gAudit.solids / gAudit.builds, (double)gAudit.props / gAudit.builds,
            (double)gAudit.lights / gAudit.builds, gAudit.worstMs, gAudit.worstKind);
@@ -30840,6 +30842,8 @@ struct Kit {
 #include "gtams/c10_kit.inc"
 #include "gtams/c11_kit.inc"
 #include "gtams/c12_kit.inc"
+#include "gtams/c30_kit.inc"
+#include "gtams/c15_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31207,7 +31211,7 @@ struct World {
         {
           // Per-kit-pass timing: the Amsterdam passes each rescan the baked tables, so the
           // audit needs to know which pass actually costs the milliseconds in a tile build.
-          double ts[13];
+          double ts[15];
           ts[0] = emscripten_get_now();
           k.gtamsNear(t.x0, t.x1, t.z0, t.z1);
           ts[1] = emscripten_get_now();
@@ -31233,6 +31237,10 @@ struct World {
           ts[11] = emscripten_get_now();
           k.gtamsC12Near(t.x0, t.x1, t.z0, t.z1);
           ts[12] = emscripten_get_now();
+          k.gtamsC30Near(t.x0, t.x1, t.z0, t.z1);
+          ts[13] = emscripten_get_now();
+          k.gtamsC15Near(t.x0, t.x1, t.z0, t.z1);
+          ts[14] = emscripten_get_now();
           gAudit.msBase += ts[1] - ts[0];
           gAudit.msC01 += ts[2] - ts[1];
           gAudit.msC02 += ts[3] - ts[2];
@@ -31245,6 +31253,8 @@ struct World {
           gAudit.msC10 += ts[10] - ts[9];
           gAudit.msC11 += ts[11] - ts[10];
           gAudit.msC12 += ts[12] - ts[11];
+          gAudit.msC30 += ts[13] - ts[12];
+          gAudit.msC15 += ts[14] - ts[13];
           // G-01 greens: flat caps and rim props, drawn after the street passes so the
           // turf sits on top of the ground plane. No timing slot: it is a fraction of a ms.
           k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
@@ -31270,6 +31280,8 @@ struct World {
         k.gtamsC10Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC11Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC12Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC30Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC15Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
@@ -31328,6 +31340,8 @@ struct World {
         k.gtamsC10Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC11Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC12Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC30Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC15Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, false);
