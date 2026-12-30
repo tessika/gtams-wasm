@@ -10,19 +10,76 @@ static void gtamsBuildRoads(RoadMap &m) {
     return m.addNode(p, 2.0f, 2.0f, false);
   };
   // Every area's carriageways, in registry order (GTAMS_UNITS).
-  for (const GtamsUnit &u : GTAMS_UNITS)
-  for (int i = 0; i < u.wayN; i++) {
-    const GtamsWay &w = u.ways[i];
-    if (!gtamsCarriage(w.kind) || w.n < 2) continue;
+  struct Carriage {
+    const GtamsWay *w;
     std::vector<vec3> line;
-    line.reserve(w.n);
-    for (int k = 0; k < w.n; k++) line.push_back({w.p[k].x, 0, w.p[k].y});
-    float span = 0;
-    for (int k = 0; k + 1 < w.n; k++) span += len(line[k + 1] - line[k]);
-    if (span < 8.f) continue;
-    const int a = nodeAt(line.front());
-    const int b = nodeAt(line.back());
-    if (a == b) continue;
+    float lo[2], hi[2];  // box, padded
+  };
+  std::vector<Carriage> ways;
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.wayN; i++) {
+      const GtamsWay &w = u.ways[i];
+      if (!gtamsCarriage(w.kind) || w.n < 2) continue;
+      Carriage c{&w, {}, {1e9f, 1e9f}, {-1e9f, -1e9f}};
+      float span = 0;
+      for (int k = 0; k < w.n; k++) {
+        c.line.push_back({w.p[k].x, 0, w.p[k].y});
+        if (k) span += len(c.line[k] - c.line[k - 1]);
+        c.lo[0] = std::min(c.lo[0], w.p[k].x - 4), c.lo[1] = std::min(c.lo[1], w.p[k].y - 4);
+        c.hi[0] = std::max(c.hi[0], w.p[k].x + 4), c.hi[1] = std::max(c.hi[1], w.p[k].y + 4);
+      }
+      if (span >= 8.f) ways.push_back(std::move(c));
+    }
+  // Streets meet in the middle of each other too: at a shared vertex, where they cross, and where
+  // one ends against the side of another (a T). Joining only shared END points left most of the
+  // graph in pieces, and traffic drove into dead ends it could not leave. Split every way at those
+  // points (the GPS graph in nav.inc does the same), so each meeting is a junction.
+  struct Cut {
+    int seg;
+    float t;
+  };
+  std::vector<std::vector<Cut>> cuts(ways.size());
+  auto overlap = [&](const Carriage &a, const Carriage &b) {
+    return a.lo[0] <= b.hi[0] && b.lo[0] <= a.hi[0] && a.lo[1] <= b.hi[1] && b.lo[1] <= a.hi[1];
+  };
+  for (size_t i = 0; i < ways.size(); i++)
+    for (size_t j = 0; j < ways.size(); j++) {
+      if (i == j || !overlap(ways[i], ways[j])) continue;
+      const auto &A = ways[i].line, &B = ways[j].line;
+      for (size_t s0 = 0; s0 + 1 < A.size(); s0++) {
+        const vec3 a0 = A[s0], a1 = A[s0 + 1], d = a1 - a0;
+        const float L2 = dot(d, d);
+        if (L2 < 1e-4f) continue;
+        // the other way's ends and corners touching this segment
+        for (size_t k = 0; k < B.size(); k++) {
+          const float t = sat(dot(B[k] - a0, d) / L2);
+          if (len(flat(a0 + d * t - B[k])) < (k == 0 || k + 1 == B.size() ? 3.4f : 1.2f)) cuts[i].push_back({(int)s0, t});
+        }
+        // proper crossings
+        if (i < j)
+          for (size_t q = 0; q + 1 < B.size(); q++) {
+            const vec3 r = a1 - a0, e = B[q + 1] - B[q], w = B[q] - a0;
+            const float den = r.x * e.z - r.z * e.x;
+            if (fabsf(den) < 1e-6f) continue;
+            const float t = (w.x * e.z - w.z * e.x) / den, u = (w.x * r.z - w.z * r.x) / den;
+            if (t <= .001f || t >= .999f || u <= .001f || u >= .999f) continue;
+            cuts[i].push_back({(int)s0, t});
+            cuts[j].push_back({(int)q, u});
+          }
+      }
+    }
+  // Each way becomes pieces between its cuts (none shorter than 4 m), each piece one road.
+  struct Piece {
+    const GtamsWay *w;
+    std::vector<vec3> line;
+    int a, b;
+    bool oneWay;
+    float open, lane;
+  };
+  std::vector<Piece> pieces;
+  for (size_t i = 0; i < ways.size(); i++) {
+    const GtamsWay &w = *ways[i].w;
+    const std::vector<vec3> &line = ways[i].line;
     // The corridor is measured along the whole way, not once at its midpoint: a quay can be wide at
     // the middle and pinched at either end, and a single sample there signed the whole street as
     // two-way and put two cars face to face in the pinch. The narrowest stretch decides.
@@ -51,9 +108,54 @@ static void gtamsBuildRoads(RoadMap &m) {
     // and it is what stops two vehicles facing each other with nowhere to pass.
     const float parked = gtamsParkableQuay(w) && gtamsKerbRowFits(corW, gtamsQuayCarHalf(w.width)) ? 2.2f : 0.f;
     const bool oneWay = corW - parked < 6.5f;
-    const std::vector<float> fwd = {oneWay ? 0.f : open};
-    const std::vector<float> back = oneWay ? std::vector<float>{} : std::vector<float>{gtamsNarrowQuay(w) ? -open : lane};
-    m.addRoad(w.name && w.name[0] ? w.name : "STREET", RK_STREET, line, w.width * .5f, fwd, back, w.kind == 3 ? 8.f : 6.f, a, b);
+    // Walk the way, cutting at every cut point (ordered along it).
+    auto &cu = cuts[i];
+    std::sort(cu.begin(), cu.end(), [](const Cut &x, const Cut &y) { return x.seg != y.seg ? x.seg < y.seg : x.t < y.t; });
+    std::vector<vec3> cur{line[0]};
+    float run = 0;
+    size_t c = 0;
+    auto emit = [&](bool last) {
+      if (cur.size() < 2 || (run < 4.f && !last)) return false;
+      if (run < 4.f && last && !pieces.empty() && pieces.back().w == &w) {  // a stub at the end joins the piece before it
+        Piece &pb = pieces.back();
+        for (size_t k = 1; k < cur.size(); k++) pb.line.push_back(cur[k]);
+        return true;
+      }
+      if (run >= 2.f) pieces.push_back({&w, cur, -1, -1, oneWay, open, lane});
+      return true;
+    };
+    for (size_t s0 = 0; s0 + 1 < line.size(); s0++) {
+      for (; c < cu.size() && cu[c].seg == (int)s0; c++) {
+        const vec3 p = line[s0] + (line[s0 + 1] - line[s0]) * cu[c].t;
+        if (len(flat(p - cur.back())) < .5f) continue;
+        run += len(flat(p - cur.back()));
+        cur.push_back(p);
+        if (len(flat(p - line.back())) < 4.f) continue;  // too close to the way's end to be worth a junction
+        if (emit(false)) {
+          cur = {p};
+          run = 0;
+        }
+      }
+      run += len(flat(line[s0 + 1] - cur.back()));
+      cur.push_back(line[s0 + 1]);
+    }
+    emit(true);
+  }
+  for (Piece &p : pieces) {
+    p.a = nodeAt(p.line.front());
+    p.b = nodeAt(p.line.back());
+  }
+  // A one-way stub that ends in nothing (a dead end) runs both ways, or traffic sent in is trapped.
+  std::vector<int> degree(m.node.size(), 0);
+  for (const Piece &p : pieces)
+    if (p.a != p.b) degree[p.a]++, degree[p.b]++;
+  for (const Piece &p : pieces) {
+    if (p.a == p.b) continue;
+    const GtamsWay &w = *p.w;
+    const bool oneWay = p.oneWay && degree[p.a] > 1 && degree[p.b] > 1;
+    const std::vector<float> fwd = {oneWay ? 0.f : p.open};
+    const std::vector<float> back = oneWay ? std::vector<float>{} : std::vector<float>{gtamsNarrowQuay(w) ? -p.open : p.lane};
+    m.addRoad(w.name && w.name[0] ? w.name : "STREET", RK_STREET, p.line, w.width * .5f, fwd, back, w.kind == 3 ? 8.f : 6.f, p.a, p.b);
   }
   // Leftover Manhattan lookups still index this table. Point every slot at a real node.
   const int nS = m.node.empty() ? m.addNode({0, 0, 28}, 2, 2, false) : 0;
