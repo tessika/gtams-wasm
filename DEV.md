@@ -191,6 +191,20 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
   commit (`Rebuilt WASM bundle: <what>`) and gives the user a test checkpoint with `tp(x, z, yaw)`
   lines (console helper in `MAP_EXTEND.md` §12). The user tests every major change in the browser
   before the next one.
+- **Scenery screenshots** (`tools/shots/shot.mjs`, `--help` for all options): one headless Chrome
+  (Metal GPU, fresh profile) keeps the game booted in the background; each call warps, builds the
+  tiles in range and saves 640x360 PNGs of the scenery only (no HUD, hero, people or traffic):
+  ```sh
+  node tools/shots/shot.mjs start                 # ~20 s boot, once (the first shot call also boots)
+  node tools/shots/shot.mjs /tmp/s -530,-40,3.1416 15,-545,-1.5708,10 -185,-430,0   # x,z,yaw[,hour]
+  node tools/shots/shot.mjs /tmp/c cam:-470,25,-40,-560,10,-40   # fixed camera: eye x,y,z -> target x,y,z
+  node tools/shots/shot.mjs stop                  # or let it stop itself after 30 min idle
+  ```
+  About 1 s a view (3 views in under 3 s) on the running session. It reloads by itself when
+  `version.json` changes. `--showcase` turns on the facade showcase, `--game` keeps the HUD and
+  people, `--once` runs a private Chrome and kills it afterwards. Dev exports behind it (off unless
+  called): `_wasm_dev_shot(on)`, `_wasm_dev_cam(ex,ey,ez,tx,ty,tz,fov)` (fov <= 0 hands the camera
+  back), `_wasm_dev_settle()` (builds the near ring now, returns the tiles still missing).
 - Never run `./build.sh macos` during development (native builds only for GitHub releases).
 - Harness baselines at `98eb29f`: `query_audit` 0 differ on all 15 queries; `retail: 110 of 146
   status-0 anchors drawn (4 hotel entrances); must-draw missing: 0; overlapping boards: 0;
