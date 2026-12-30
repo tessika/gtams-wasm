@@ -149,6 +149,27 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 - Bounds floats, snapped so each edge coincides with the neighbour's edge (seams are half-open:
   the existing neighbour owns its edge inclusively).
 
+### 3.1 The future map: zones and who builds what (2026-12-30)
+
+The game will grow from the centrum to greater Amsterdam: Jordaan and the Grachtengordel, Westerpark,
+Bos en Lommer, Oud-West, Geuzenveld/Slotermeer, Slotervaart/Sloterplas, Osdorp/De Aker, Nieuw
+Sloten, Oud-Zuid/De Pijp, Zuidas, Oost, Zeeburg, Nieuwe Meer, Badhoevedorp, Schiphol and Oude Meer.
+
+- **`data/gtams/zones.json` is the zoning plan** and the only place zones are defined: one entry
+  per district with `id`, `name`, a box (`"box": [lat_s, lat_n, lon_w, lon_e]` or
+  `"local": [x0, z0, x1, z1]` in metres), `status` and `builder`. Bake it with
+  `python3 tools/bake_gtams_zones.py` → `src/gtams/zones_data.inc` (generated; never hand-edit).
+- **Status:** `0` planned, `1` skeleton (streets and water only), `2` building, `3` live.
+  The big map draws every zone that is not live under fog (`gtamsChartFog`, `chart.inc`), with its
+  name on it; a live zone shows its streets and buildings.
+- **Claiming a zone:** before you start, set `builder` (your unit or agent name) and
+  `status: 2` in your branch, and cut your work into `C-nn` strips inside the zone (§3 table).
+  Strips are still 40 m-tile aligned and snapped to their neighbours' edges (§7). When a strip is
+  merged and plays well, the zone can move to `3`; until the whole zone is done it stays `2`.
+- **Zone boxes are rough** (district boxes, not outlines). Refine a zone's box into its real
+  outline when you take it on, and never let two zones you touch overlap after your change.
+- The map's playable bounds (`MAP_X0/X1/Z0/Z1`) grow with the built strips, not with the zones.
+
 ---
 
 ## 4. The pipeline at a glance
@@ -503,6 +524,25 @@ table + chairs), the shop joinery `shopLite` / `facade()`, and in `src/gtams/kit
 Find each with `grep -n "void <name>(" src/gtams.cpp src/gtams/*.inc`. Keep NYC originals
 intact behind `#if GTAMS`.
 
+**Canal-house fronts (approved 2026-12-30).** `src/gtams/facades.inc` (API: `ASSETS.md` §10) is
+the house-front library; `src/gtams/house_fronts.inc` puts it on every street- and canal-facing
+wall of every unit's masses automatically, styled by district (quay, Damrak/Rokin corridor, shop
+street, Jordaan, narrow streets). A new unit gets fronts for free once its registry row exists.
+It skips walls with a shopfront, branded front, coffeeshop or hotel, landmarks, masses under 7 m
+or over 26 m, the Nieuwmarkt base and C06. Don't draw your own house fronts on top.
+
+**Landmarks.** A building everyone knows gets its own model instead of the generic prism: add a
+row to `src/gtams/landmarks_registry.inc` (name, unit tag, a point inside the footprint, minimum
+area, style) and a builder in `src/gtams/landmarks.inc` (Royal Palace, Centraal and its sheds are
+the worked examples). The claimed mass keeps its collision; the generic walls, overlay, random
+shopfronts and house fronts skip it. Retire a superseded or duplicate mass with `LM_RETIRED`.
+
+**Streets must connect.** The GPS and the career stops use the navigation graph in
+`src/gtams/nav.inc`, built from every unit's way centrelines and split wherever ways cross or
+meet. Your carriageways must meet the neighbours' at the seams (shared end points or within
+5 m of their side), or your streets form an island the GPS cannot route into: check with
+`tools/harness/nav.cpp` (part of `run.sh`, below).
+
 ---
 
 ## 11. Verification (mandatory, exact commands)
@@ -516,14 +556,20 @@ Compiles the engine's own `query.inc` prelude and the storefront code extracted 
 
 - `retail_audit`: lists `undrawn` anchors and `MISSING` must-draw anchors (the four station-front
   hotels), `overlap` pairs and `INWARD` boards. Summary line, baseline at `98eb29f`:
-  `retail: 110 of 146 status-0 anchors drawn (4 hotel entrances); must-draw missing: 0; overlapping boards: 0; mirrored frames: 0; facing into a building: 0`.
+  `retail: 120 of 147 status-0 anchors drawn (4 hotel entrances); must-draw missing: 0; overlapping boards: 0; mirrored frames: 0; facing into a building: 0`
+  (baseline 2026-12-30), plus `boards past a building corner: 0` (must stay 0).
   **Exits 1** on a missing must-draw, a mirrored frame or a board facing into a building.
 - dead-end and seal scans (they print, they do **not** fail the script):
-  baseline `dead ends into a wall: 34`, `blocking (way, mass) pairs: 9, of which across units: 1`.
+  baseline `dead ends into a wall: 37`, `blocking (way, mass) pairs: 9, of which across units: 1`.
   **Your PR must not add any in its area**, and should remove the ones it touches.
 - `query_audit`: 15 queries × 454,338 grid samples, indexed vs exact. **Every line must read
   `0 differ`**, else exit 1.
 - builds `anchor`, `probe`, `deadend`, `seal` into `$TMPDIR/gtams_harness/`.
+- `nav`: the GPS / career-stop graph. Baseline `nav car: 1939 of 2259 nodes reachable; routes ok
+  237, failed 0`, `nav foot: 4217 of 4445 ...`; **routes failed must stay 0**, and a new unit
+  should raise the reachable counts (its streets join the network), not add an island.
+- `tools/harness/holes.cpp` (build like the others): street centrelines over water with no deck.
+  A new unit must add none.
 
 ### 11.2 `tools/harness/diff.sh main` — the regression gate
 
