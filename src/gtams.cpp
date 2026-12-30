@@ -78494,10 +78494,13 @@ struct Front {
       // shot. (Reseeding per shot with (unsigned)(ms * 1000) saturated to the same value in wasm, so
       // every new shot picked the same street.)
       static unsigned seed = (unsigned)fmod(emscripten_get_now() * 1000.0, 4294967296.0) ^ 0x9e3779b9u;
-      auto rnd = [&]() {
-        seed = seed * 1664525u + 1013904223u;
+      auto rnd = [&]() {  // xorshift: the LCG's low bits cycle in a few steps, and `% n` picks used them
+        seed ^= seed << 13;
+        seed ^= seed >> 17;
+        seed ^= seed << 5;
         return seed;
       };
+      if (!seed) seed = 0x9e3779b9u;
       auto open = [&](vec2 q) {
         return q.x > MAP_X0 + 60 && q.x < MAP_X1 - 60 && q.y > MAP_Z0 + 60 && q.y < MAP_Z1 - 60 && gtamsCamOpen(q.x, q.y);  // well away from the edges
       };
