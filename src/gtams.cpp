@@ -37979,9 +37979,10 @@ struct CarBuild {
 #if GTAMS
       // GVB: white body, blue skirt the whole length, the logo front and back on each flank.
       for (int q_ : {1, -1}) {
-        decal(d, sh.uOf(0), .30f, 11.2f, .46f, CarSigns::gvbBand, q_, 0, {1, 1, 1}, .007f, 16);
-        decal(d, sh.uOf(2.6f), .80f, 1.5f, .43f, CarSigns::gvbLogo, q_, 0, {1, 1, 1}, .008f, 6);
-        decal(d, sh.uOf(-2.9f), .80f, 1.5f, .43f, CarSigns::gvbLogo, q_, 0, {1, 1, 1}, .008f, 6);
+        // the band sits on the flank under the windows (lower, it wrapped round the body onto the wheels)
+        decal(d, sh.uOf(0), .56f, 11.2f, .22f, CarSigns::gvbBand, q_, 0, {1, 1, 1}, .007f, 16);
+        decal(d, sh.uOf(2.6f), .86f, 1.3f, .37f, CarSigns::gvbLogo, q_, 0, {1, 1, 1}, .008f, 6);
+        decal(d, sh.uOf(-2.9f), .86f, 1.3f, .37f, CarSigns::gvbLogo, q_, 0, {1, 1, 1}, .008f, 6);
       }
 #else
       decal(d, sh.uOf(-.35f), .82f, 2.9f, .60f, CarSigns::busAd[i], -1, 0, {1, 1, 1}, .008f, 8);
@@ -52673,6 +52674,14 @@ inline void Garage::draw(const Snap &s, const View &vw) {
       } else if (me || (Z < 13 && crews < 3)) {
         crews++;
         drawPerson(cm, driverSkel(o), CarArt::crewLook(o.gen, o.driver), me || Z < 7 ? 0 : 1);
+#if GTAMS
+        if (k == VK_BUS && !me) {  // a bus carries people: a few seated passengers, different on every bus
+          const int n = 3 + (int)(o.gen % 4);
+          for (int seat = 2; seat < 2 + n; seat++)
+            drawPerson(cm, passengerSkel(o, CarArt::crewLook(o.gen * 13 + seat * 7, DR_CIVIL), seat * 2 + (seat & 1)),
+                       CarArt::crewLook(o.gen * 13 + seat * 7, DR_CIVIL), 1);
+        }
+#endif
       } else
         R.inst(&A.sitter[0][o.driver == DR_COP ? CarArt::CREW - 1 : id % (CarArt::CREW - 1)], in({sp.seat.x, std::min(sp.seat.y, f.roofY - .71f), sp.seat.z}));
       if (k == VK_POLICE && id >> 5 & 1) R.inst(&A.sitter[1][CarArt::CREW - 1], in({sp.seat.x, sp.seat.y, -sp.seat.z}));
@@ -68371,6 +68380,7 @@ inline int Traffic::kindFor(int id) {
   w[VK_SCOOTER] = 6.f;
   w[VK_LIMO] = 0;
   w[VK_MUSCLE] *= .15f;
+  w[VK_BUS] = 0;  // buses run their lines (transit.inc), not with random traffic
 #endif
   for (float x : w) sum += x;
   float f = r.f() * sum;

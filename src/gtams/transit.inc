@@ -10,8 +10,8 @@ struct GtamsBusLine {
   std::vector<vec2> via;  // the stops and turning points, first and last are the end stops (local metres)
   std::vector<vec3> path;
   std::vector<float> at;  // distance along path at each point
-  int car = -1;
-  uint32_t gen = 0;
+  int car = -1, old = -1;  // the bus on the line; the one it let go (cleared before the next)
+  uint32_t gen = 0, oldGen = 0;
   float s = 0, dir = 1, wait = 0, respawn = 0;
   bool built = false;
 
@@ -46,16 +46,29 @@ struct GtamsBusLine {
     if (path.size() < 2) return;
     if (ours()) {
       Vehicle &c = cars.v[car];
-      // taken over (the player got in), knocked into physics or wrecked: the line lets it go
-      if (c.wrecked || c.mode != VM_PARKED || hero.veh == car) {
+      // The player took it, or it is wrecked: the line lets it go and runs a new one later. A bus
+      // merely bumped (physics woke it) is taken back and carries on: letting it go stranded one
+      // bus after another where it was knocked.
+      if (c.wrecked || hero.veh == car) {
         c.mission = false;
+        old = car, oldGen = gen;
         car = -1;
         respawn = 40;
         return;
       }
+      if (c.mode != VM_PARKED) {
+        c.mode = VM_PARKED;
+        c.w = {0, 0, 0};
+      }
     } else {
       car = -1;
       if ((respawn -= dt) > 0) return;
+      // one bus on the line, ever: the one it let go is cleared first (unless the player is in it)
+      if (old >= 0 && cars.v[old].on && cars.v[old].gen == oldGen) {
+        if (hero.veh == old || len(flat(cars.v[old].p - hero.p)) < 30) return;  // wait until he is out of it and away
+        cars.remove(old);
+      }
+      old = -1;
       vec3 p, f;
       pose(s, p, f);
       const int i = cars.spawn(VK_BUS, onLand(p + vec3{0, 1, 0}), atan2f(f.z * dir, f.x * dir), VM_PARKED);
@@ -64,6 +77,7 @@ struct GtamsBusLine {
       gen = cars.v[i].gen;
       cars.v[i].mission = true;  // the streamer keeps it
       cars.v[i].engine = true;
+      cars.v[i].driver = DR_CIVIL;  // somebody at the wheel (passengers are drawn with every bus)
     }
     Vehicle &c = cars.v[car];
     const float L = total(), top = 8.5f;
