@@ -182,11 +182,14 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 31 | C-26 | [-2160, -1520] × [160, 720] | Da Costabuurt, Kinkerstraat |
 | 32 | C-27 | [-2120, -1320] × [720, 1200] | Helmersbuurt, Overtoom |
 | 33 | HAND | single buildings | placed by hand in `hand_data.inc` (Dirk, Tweede Hugo de Grootstraat); see DEV.md §7.2d |
+| 34 | C-35 | [-3120, -2320] × [-800, -320] | Admiraal de Ruijterweg, Willem de Zwijgerlaan |
+| 35 | C-34 | [-3120, -2320] × [-1280, -800] | Bos en Lommerweg east, Westerpark west |
+| 36 | C-36 | [-3120, -2320] × [-320, 160] | Jan van Galenstraat, Geuzenbuurt, De Krommert |
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-34+. The next free slot is 34; the box index holds 64.
-Live bounds (2026-12-30): `MAP_X0 = -2440, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680` (C-33 moved the
-west edge from -1640). West of x = -1640 only C-33's strip is built so far: the greens baker keeps a
+south-west series continues at C-34+. The next free slot is 37; the box index holds 64.
+Live bounds (2026-12-30): `MAP_X0 = -3120, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680` (C-35 moved the
+west edge from -2440). West of x = -1640 only C-33's strip is built so far: the greens baker keeps a
 green wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on
 empty land, and the map fog covers the unbuilt cells. The next strips fill that column northward
 (West, `tmp/agent-prompt-west-sloterdijk.md`).
@@ -210,6 +213,13 @@ empty land, and the map fog covers the unbuilt cells. The next strips fill that 
 4. Parked cars and two-wheelers, the soft wall, the map fog and the GPS graph come by themselves from
    `GTAMS_UNITS`: check them, do not place them by hand.
 5. `tools/harness/run.sh` passes, smoke passes, and a few small shots of the key places look like the photos.
+
+6. **Neighbours first**: a strip can be cut off by a canal or a closed site although it touches the city (C-35 alone hung on one street
+   corner). `check_map_pr.py` prints how much of its roads hangs together with the city: below 60%, bake its neighbours with it.
+7. **House style follows the age of the quarter** (`gtamsHouseDistrict`): canal gables stop at the Kostverlorenvaart; west of x = -2325 the
+   1910-1940 belt (`GFD_BELT20`) has brick blocks, flat tops, one brick for some 90 m. The post-war garden city (Slotermeer) needs its own.
+8. Shops: `fetch_retail_osm.py "S,W,N,E"` adds a box (all of Nieuw-West up to 4.805 is in), set `X0..Z1` in `bake_gtams_boards.py`, run it and
+   `gtams_place.py`.
 
 ### 3.0e Street life that comes by itself
 

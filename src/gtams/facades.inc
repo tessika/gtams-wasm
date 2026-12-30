@@ -37,6 +37,7 @@ enum GtamsFacadeDistrict : uint8_t {
   GFD_NIEUWMARKT,  // Nieuwmarkt, Kloveniersburgwal, Geldersekade: warehouses (spout) among step/neck gables
   GFD_BEGIJNHOF,   // Begijnhof, Spui: light stucco and brick, bell/neck gables, doors not shops
   GFD_SHOPSTREET,  // Kalverstraat, Nieuwendijk, Leidsestraat, Damstraat: old gables over shopfronts, some 19th/20th
+  GFD_BELT20,      // west of the Kostverlorenvaart (De Baarsjes, Bos en Lommer): 1910-1940 brick blocks, flat tops, no gables
   GFD_N
 };
 struct GtamsFacadeStyle {
@@ -632,6 +633,7 @@ GtamsFacadeStyle gtamsCanalStyle(unsigned seed, int district) {
       {4, 3, 3, 3, 1, 2, 2},  // nieuwmarkt
       {0, 1, 3, 4, 0, 2, 1},  // begijnhof
       {1, 2, 3, 3, 2, 4, 2},  // shopping streets
+      {0, 0, 0, 0, 0, 1, 0},  // the 1910-1940 belt
   };
   int tot = 0;
   for (int i = 0; i < GG_N; i++) tot += W[d][i];
@@ -644,8 +646,8 @@ GtamsFacadeStyle gtamsCanalStyle(unsigned seed, int district) {
     pick -= W[d][i];
   }
   // generic variants: the Damrak and the shopping streets carry most 19th/20th-century fronts
-  const float pStucco = d == GFD_DAMRAK ? .45f : d == GFD_SHOPSTREET ? .2f : d == GFD_GRACHTEN ? .08f : .04f;
-  const float pB20 = d == GFD_DAMRAK ? .25f : d == GFD_SHOPSTREET ? .15f : d == GFD_JORDAAN ? .06f : .03f;
+  const float pStucco = d == GFD_BELT20 ? 0.f : d == GFD_DAMRAK ? .45f : d == GFD_SHOPSTREET ? .2f : d == GFD_GRACHTEN ? .08f : .04f;
+  const float pB20 = d == GFD_BELT20 ? 1.f : d == GFD_DAMRAK ? .25f : d == GFD_SHOPSTREET ? .15f : d == GFD_JORDAAN ? .06f : .03f;
   const float q = r.f();
   st.kind = q < pStucco ? GFK_STUCCO19 : q < pStucco + pB20 ? GFK_BRICK20 : GFK_CANAL;
   // wall colour families: red-brown brick, dark brown brick, near-black paint, grey-green paint, cream stucco
@@ -653,7 +655,7 @@ GtamsFacadeStyle gtamsCanalStyle(unsigned seed, int district) {
                         black[] = {0x26262a, 0x1f2224, 0x2e2a28}, greyGreen[] = {0x5d6a5c, 0x6b7565, 0x4f5c55},
                         cream[] = {0xe3dccb, 0xd8cdb5, 0xece6d8, 0xc9b48a};
   static const uint8_t CW[GFD_N][5] = {{5, 3, 2, 1, 1}, {4, 3, 3, 2, 2}, {5, 3, 1, 1, 1}, {3, 2, 1, 1, 3},
-                                       {5, 3, 1, 2, 1}, {5, 3, 2, 1, 1}, {3, 2, 1, 1, 4}, {4, 3, 2, 1, 2}};
+                                       {5, 3, 1, 2, 1}, {5, 3, 2, 1, 1}, {3, 2, 1, 1, 4}, {4, 3, 2, 1, 2}, {4, 3, 0, 0, 0}};
   int ct = 0;
   for (int i = 0; i < 5; i++) ct += CW[d][i];
   int cp = r.i(ct), fam = 0;
@@ -706,8 +708,8 @@ GtamsFacadeStyle gtamsCanalStyle(unsigned seed, int district) {
     st.shutter = 0;
     if (st.ground == GGR_WAREHOUSE) st.ground = GGR_PLAIN;
   } else if (st.kind == GFK_BRICK20) {
-    static const unsigned b[] = {0x6e3428, 0x5a2e24, 0x7a4030, 0x4e3a30};
-    st.wall = b[r.i(4)];
+    static const unsigned b[] = {0x6e3428, 0x5a2e24, 0x7a4030, 0x4e3a30, 0x9a5638, 0xa8744c, 0x86482f};  // the last three: the belt's lighter brick
+    st.wall = b[r.i(d == GFD_BELT20 ? 7 : 4)];
     st.wallMat = M_BRICK;
     st.stone = 0xcfc6b2;
     st.frame = r.chance(.5f) ? 0xf3f0e8 : 0x2d4436;

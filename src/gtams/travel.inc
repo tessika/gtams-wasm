@@ -19,6 +19,8 @@ static const GtamsTravel GTAMS_TRAVEL[] = {
     {"LEIDSEPLEIN", -1210, 1010, 0},
     {"RIJKSMUSEUM", -900, 1400, PI / 2},
     {"VONDELPARK", -1950, 1490, PI},
+    {"DE BAARSJES", -2820, -125, -PI / 2},
+    {"BOS EN LOMMERWEG", -3050, -1150, -PI / 2},
 };
 static const int GTAMS_TRAVEL_N = (int)(sizeof GTAMS_TRAVEL / sizeof GTAMS_TRAVEL[0]);
 

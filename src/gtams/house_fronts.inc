@@ -11,6 +11,7 @@ std::vector<vec2> gtamsShopMids;  // midpoints of the walls gtamsShops gave a fr
 
 // The district style for a wall facing the street point `out`.
 int gtamsHouseDistrict(vec2 out) const {
+  if (out.x < -2325.f && out.y < 1200.f) return GFD_BELT20;
   if (out.x < -700.f) return GFD_JORDAAN;
   for (float r : {6.f, 12.f, 18.f})
     for (int i = 0; i < 8; i++) {
@@ -66,6 +67,11 @@ void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
         for (int k = 0; k < n && houses < cap; k++, houses++) {
           MB m = gtamsFacadeFrame(pl[k]);
           GtamsFacadeStyle st = gtamsCanalStyle(hotel ? b.seed * 7u : pl[k].seed, district);
+          if (district == GFD_BELT20) {  // built a street at a time: one brick, one storey height for some 90 m, doors that differ
+            const unsigned door = st.door, ground = st.ground;
+            st = gtamsCanalStyle(gfHash((unsigned)(int)floorf(b.cx / 90), (unsigned)(int)floorf(b.cz / 90)), district);
+            st.door = door, st.ground = (uint8_t)ground;
+          }
           if (hotel && st.kind == GFK_CANAL) st.gable = GG_CORNICE;
           if (shop || (hotel && st.ground == GGR_WAREHOUSE)) st.ground = GGR_PLAIN;
           gtamsCanalHouse(m, pl[k].w, b.h, st, pl[k].seed, fine);

@@ -13,7 +13,7 @@ from collections import Counter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 D = lambda *p: os.path.join(ROOT, *p)
-X0, X1, Z0, Z1 = -2440, 320, -1280, 1680  # MAP_* in src/gtams.cpp
+X0, X1, Z0, Z1 = -3120, 320, -1280, 1680  # MAP_* in src/gtams.cpp
 OSM = [q for q in json.load(open(D("data/gtams/retail_osm.json"))) if X0 + 5 < q[6] < X1 - 5 and Z0 + 5 < q[7] < Z1 - 5]
 NIEUWMARKT = (-130, 110, -110, 150)  # the reference square: nothing changes there without the user's OK
 

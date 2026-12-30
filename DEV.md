@@ -873,6 +873,14 @@ door within 70 m; everything is let go beyond 110 m. `gtamsClubFront` (landmarks
 moves parked cars outside the rope. The arched windows are dark glass by day and glow only at night (`M_GLOW` with param 1: any lamp or
 window may use it). The pulsing stage light is drawn beside the tile lights in gtams.cpp.
 
+### 7.2h The way to Plein '40-'45 (user, 2026-12-30, going on)
+
+Goal: Bos en Lommerplein (-3830, -663), then Plein '40-'45 (-5597, -774) and the 1063 quarter, where the user gives further guidance.
+- Done: C-34, C-35 and C-36 (x -3120 to -2320, z -1280 to 160), with the 1910-1940 brick blocks, Risky Business and NCC Power Flower.
+- Next: x -3920 to -3120, z -800 to -320 (Bos en Lommerplein); the A10 at x about -4075; then two strips to Plein '40-'45.
+- Open: a ditch near (-2550, -1021) that OSM only has as a line (no water drawn); the Centrale Markt is a bare yard;
+  a post-war facade style for Slotermeer.
+
 ### 7.2e Hirsch building / Apple Store (2026-12-30, issue #9)
 `lmHirsch` (landmarks.inc) draws the sandstone block at Leidseplein 25 on its baked footprint. The Apple Store has the corner
 entrance and every arched window within 32 m of the corner; each is a real room (tables, light lines, picture wall) behind the

@@ -18,6 +18,9 @@ def load(d):
     return s
 a, b = load(ref), load(cur)
 lost = [k for k in a if k not in b]; gain = [k for k in b if k not in a]
+# a branded front is its row number in retail.inc, and rows move when places are added: the same spot is the same front
+_la, _gb = {k[2:] for k in lost if k[0] == "R"}, {k[2:] for k in gain if k[0] == "R"}
+lost = [k for k in lost if k[0] != "R" or k[2:] not in _gb]; gain = [k for k in gain if k[0] != "R" or k[2:] not in _la]
 for name, ks in (("removed", lost), ("added", gain)):
     pz = [k for k in ks if pure(k[2], k[3])]
     print(f"{name:8s} {len(ks):5d} fronts ({sum(k[0]=='S' for k in ks)} block, {sum(k[0]=='R' for k in ks)} branded); in pure-Nieuwmarkt zone: {len(pz)}")
