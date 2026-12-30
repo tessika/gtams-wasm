@@ -1047,6 +1047,98 @@
       white-space: nowrap;
     }
 
+    /* Character editor: a panel beside the turntable that the engine draws; on a narrow screen below it */
+    #char-editor {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      touch-action: none;
+      cursor: grab;
+    }
+    #stage.is-char #top-rail,
+    #stage.is-char #touch-layer,
+    #stage.is-char #context-bar {
+      display: none;
+    }
+    #char-panel {
+      position: absolute;
+      top: calc(10px + var(--safe-top));
+      right: calc(10px + var(--safe-right));
+      bottom: calc(10px + var(--safe-bottom));
+      width: min(390px, 48%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-scrim);
+      cursor: auto;
+    }
+    @media (max-width: 700px) and (orientation: portrait) {
+      #char-panel {
+        top: auto;
+        left: calc(6px + var(--safe-left));
+        right: calc(6px + var(--safe-right));
+        bottom: calc(6px + var(--safe-bottom));
+        width: auto;
+        height: 56%;
+        padding: 8px;
+        gap: 6px;
+      }
+    }
+    #char-panel .modal-head { margin: 0; }
+    #char-panel .modal-head h2 { font-size: 1.15rem; }
+    #char-tabs, .char-row { display: flex; gap: 6px; }
+    #char-tabs .rail-btn, #char-foot .rail-btn { flex: 1 1 0; min-width: 0; padding: 0 4px; font-size: 0.78rem; }
+    #char-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      touch-action: pan-y;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #char-body > * { flex-shrink: 0; }
+    .char-row { align-items: center; }
+    .char-row > label, .char-row > .char-name {
+      flex: 0 0 38%;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+    .char-row input[type="range"] { flex: 1; min-width: 0; min-height: 36px; accent-color: var(--accent); touch-action: pan-y; }
+    .char-row output { width: 3.2em; text-align: right; font-family: var(--font-mono); font-size: 0.8rem; }
+    .char-value {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      border: 2px solid var(--border-dim);
+      border-radius: 6px;
+      background: linear-gradient(#0b0a0e, var(--elev) 35%, var(--elev) 65%, #0b0a0e);
+      color: var(--ink);
+      font: 800 0.9rem/1.15 var(--font-display);
+    }
+    .char-value small { font: 400 0.7rem/1.2 var(--font-ui); color: var(--ink-muted); }
+    .char-wheel.is-on .char-value { border-color: var(--accent); }
+    .char-swatches { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+    .char-swatches button, .char-swatches input {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border: 2px solid var(--border-dim);
+      border-radius: 5px;
+      background: none;
+    }
+    .char-swatches [aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--accent); }
+    #char-note { min-height: 1.2em; margin: 0; font-size: 0.78rem; color: var(--ink-muted); }
+    #char-note.is-bad { color: var(--danger-text); }
+
     @media (prefers-reduced-motion: reduce) {
       .boot-art img { animation: none; }
       .progress-fill,
@@ -1187,6 +1279,7 @@
           <button type="button" class="rail-btn" id="btn-cam">Camera</button>
           <button type="button" class="rail-btn" id="btn-radio">Radio</button>
           <button type="button" class="rail-btn" id="btn-help">Controls</button>
+          <button type="button" class="rail-btn" id="btn-char">Character</button>
           <button type="button" class="rail-btn" id="btn-install">Install App</button>
           <button type="button" class="rail-btn" id="btn-full">Fullscreen</button>
         </div>
@@ -1262,6 +1355,29 @@
         </div>
       </div>
     </div>
+
+    <!-- Character editor: the controls are built from the engine's table (src/gtams/character.inc) -->
+    <section id="char-editor" class="is-hidden" role="dialog" aria-modal="true" aria-labelledby="char-title">
+      <div id="char-panel">
+        <div class="modal-head">
+          <h2 id="char-title">Gira la moda</h2>
+          <div class="char-row">
+            <button type="button" class="rail-btn" id="char-cancel">Cancel</button>
+            <button type="button" class="rail-btn is-ok" id="char-done" title="Keep this character (Esc)">Done</button>
+          </div>
+        </div>
+        <div id="char-tabs" role="group" aria-label="Parts of the character"></div>
+        <div id="char-body"></div>
+        <p id="char-note" role="status"></p>
+        <div id="char-foot" class="char-row">
+          <button type="button" class="rail-btn" id="char-random">Surprise</button>
+          <button type="button" class="rail-btn" id="char-default">Default</button>
+          <button type="button" class="rail-btn" id="char-export">Export</button>
+          <button type="button" class="rail-btn" id="char-import">Import</button>
+          <input type="file" id="char-file" class="is-hidden" accept=".json,application/json" aria-label="Character file">
+        </div>
+      </div>
+    </section>
 
     <!-- Controls Reference Modal -->
     <div id="help-backdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
@@ -1487,6 +1603,7 @@
 
       const coarseQuery = window.matchMedia('(pointer: coarse)');
       let engineReady = false;
+      const wantChar = new URLSearchParams(window.location.search).has('character');  // index.html?character opens the character editor
       const touchDevice = coarseQuery.matches || navigator.maxTouchPoints > 0;
       const UI_KEY = 'gtams_ui_v1';
       const IDLE_MS = 4000;
@@ -1776,7 +1893,7 @@
           quiet('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations().then(function (l) { return Promise.all(l.map(function (r) { return r.unregister(); })); })),
           quiet(window.caches && caches.keys().then(function (l) { return Promise.all(l.map(function (k) { return caches.delete(k); })); }))
         ]).then(function () { return quiet(fetch(clean, { cache: 'reload' })); });
-        Promise.race([work, new Promise(function (r) { setTimeout(r, 6000); })]).then(function () { window.location.replace(clean); });
+        Promise.race([work, new Promise(function (r) { setTimeout(r, 6000); })]).then(function () { window.location.replace(clean + (wantChar ? '?character' : '')); });
       }
 
       function startEngine() {
@@ -1845,6 +1962,8 @@
           syncTouchToggleUI();
           syncViewport();
           startStateLoop();
+          charLoad();
+          if (wantChar) setCharOpen(true);
         }
       };
 
@@ -2122,7 +2241,7 @@
       function updateIdle() {
         const held = stickPointer !== null || touchLayer.querySelector('.is-pressed') !== null;
         if (held) lastTouchAt = performance.now();
-        const idle = currentGameMode === 1 && !moreOpen && !helpOpen && !dailyOpen &&
+        const idle = currentGameMode === 1 && !charOpen && !moreOpen && !helpOpen && !dailyOpen &&
           performance.now() - lastTouchAt > IDLE_MS;
         stage.classList.toggle('is-idle', idle);
       }
@@ -2455,6 +2574,10 @@
 
       // Physical Keyboard
       window.addEventListener('keydown', function (ev) {
+        if (charOpen) {
+          charKey(ev);
+          return;
+        }
         if (dailyOpen) {
           if (ev.code === 'Escape') {
             ev.preventDefault();
@@ -2531,6 +2654,345 @@
       window.addEventListener('focus', function () { sleepGame(false); });
       document.addEventListener('visibilitychange', function () { sleepGame(document.hidden); });
       window.addEventListener('pointerdown', function () { sleepGame(false); }, true);  // some browsers skip the focus event
+
+      // ---- Character editor ----
+      // The engine holds the character, clamps every value and draws the turntable; this builds the controls from
+      // its table and keeps the record: in localStorage, and in the .json files that players pass around.
+      const CHAR_KEY = 'gtams_character_v1';
+      const CHAR_MAX = 16384;  // bytes; a real file is about 1 KB
+      const charBox = document.getElementById('char-editor');
+      const charPanel = document.getElementById('char-panel');
+      const charTabs = document.getElementById('char-tabs');
+      const charBody = document.getElementById('char-body');
+      const charNote = document.getElementById('char-note');
+      const charFile = document.getElementById('char-file');
+      const SWITCH = 1, SLIDER = 2, COLOUR = 3;  // CharKind in character.inc; 0 is a choice
+      let charOpen = false, charInfo = null, charTab = 0, charWheel = 1, charYaw = 0;
+      let charBefore = null;      // what Cancel goes back to; null for the default hero
+      let charShow = [];          // brings each control on show up to date
+      let charSpin = 0;           // the running spin, so that a second one or closing ends it
+
+      function engineText(p) {
+        const u8 = new Uint8Array(Module.HEAPF32.buffer);
+        let t = '';
+        while (u8[p]) t += String.fromCharCode(u8[p++]);
+        return t;
+      }
+      function charFields() {
+        if (!charInfo) charInfo = JSON.parse(engineText(Module._wasm_char_schema()));
+        return charInfo.fields;
+      }
+      const hexOf = function (n) { return '#' + (n + 0x1000000).toString(16).slice(1); };
+
+      function charRecord() {
+        const c = {};
+        charFields().forEach(function (f, i) {
+          const v = Module._wasm_char_get(i);
+          c[f.key] = f.kind === COLOUR ? hexOf(v) : v;
+        });
+        return { format: charInfo.format, version: charInfo.version, character: c };
+      }
+      // Reads a record from text that may hold anything. Returns { values } by field number, or { error }.
+      function charParse(text) {
+        if (typeof text !== 'string' || text.length > CHAR_MAX) return { error: 'That file is too big for a character.' };
+        const fields = charFields();
+        let d = null;
+        try { d = JSON.parse(text); } catch (_) {}
+        if (!d || typeof d !== 'object' || d.format !== charInfo.format) return { error: 'That is not a character file.' };
+        if (d.version !== charInfo.version) return { error: 'That file is from another version of the editor.' };
+        const c = d.character;
+        if (!c || typeof c !== 'object') return { error: 'There is no character in that file.' };
+        const values = new Map();
+        let bad = 0;
+        fields.forEach(function (f, i) {
+          if (!Object.prototype.hasOwnProperty.call(c, f.key)) return;
+          const v = c[f.key];
+          if (f.kind === COLOUR && typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) values.set(i, parseInt(v.slice(1), 16));
+          else if (f.kind !== COLOUR && typeof v === 'number' && isFinite(v)) values.set(i, v);  // the engine clamps it
+          else bad++;
+        });
+        if (!values.size) return { error: 'There is nothing usable in that file.' };
+        return { values: values, bad: bad };
+      }
+      function charWear(values) {  // what a file does not say stays as the default hero has it
+        Module._wasm_char_default();
+        values.forEach(function (v, i) { Module._wasm_char_set(i, v); });
+      }
+      function charLoad() {
+        let text = null;
+        try { text = localStorage.getItem(CHAR_KEY); } catch (_) {}
+        if (!text || !Module._wasm_char_set) return;
+        const got = charParse(text);
+        if (got.values) charWear(got.values);
+      }
+      function charSave() {
+        try {
+          if (Module._wasm_char_edited()) localStorage.setItem(CHAR_KEY, JSON.stringify(charRecord()));
+          else localStorage.removeItem(CHAR_KEY);
+          return true;
+        } catch (_) { return false; }
+      }
+      function charSay(text, bad) {
+        charNote.textContent = text;
+        charNote.classList.toggle('is-bad', !!bad);
+      }
+
+      function setCharOpen(open, keep) {
+        if (!engineReady || !Module._wasm_char_open || open === charOpen) return;
+        window.clearTimeout(charSpin);
+        if (open) {
+          setMoreOpen(false);
+          if (helpOpen) setHelpOpen(false);
+          if (dailyOpen) setDailyOpen(false);
+          if (document.pointerLockElement === canvas) document.exitPointerLock();
+          releasePads();
+          charFields();
+          charOpen = true;
+          Module._wasm_char_open(1);
+          charBefore = Module._wasm_char_edited() ? charRecord() : null;
+          charYaw = 0;
+          charBox.classList.remove('is-hidden');
+          stage.classList.add('is-char');
+          charSay(usingTouch ? 'Drag the picture to turn around.' : 'Drag to turn. Arrow keys pick and spin the wheels.');
+          charDraw();
+          document.getElementById('char-done').focus({ preventScroll: true });
+        } else {
+          if (!keep) {
+            if (charBefore) charWear(charParse(JSON.stringify(charBefore)).values);
+            else Module._wasm_char_default();
+          } else charSave();
+          charOpen = false;
+          Module._wasm_char_open(0);
+          charBox.classList.add('is-hidden');
+          stage.classList.remove('is-char');
+          if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        }
+      }
+
+      function charView() {  // tells the engine which part of the picture is free
+        if (!charOpen) return;
+        const s = stage.getBoundingClientRect(), p = charPanel.getBoundingClientRect();
+        const below = p.width > s.width * 0.8;
+        const w = below ? s.width : p.left - s.left, h = below ? p.top - s.top : s.height;
+        Module._wasm_char_view(charYaw, w / 2 / s.width, h / 2 / s.height, Math.min(0.94 * h, 1.7 * w) / s.height, charTab === 2 ? 1 : 0);
+      }
+      window.addEventListener('resize', function () { window.setTimeout(charView, 60); });
+
+      function charEl(tag, cls, text) {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text) e.textContent = text;
+        if (tag === 'button') e.type = 'button';
+        return e;
+      }
+      function charStepper(name, step) {  // [<] value [>]
+        const row = charEl('div', 'char-row'), prev = charEl('button', 'rail-btn', '\u2039'), next = charEl('button', 'rail-btn', '\u203a');
+        prev.setAttribute('aria-label', 'Previous ' + name.toLowerCase());
+        next.setAttribute('aria-label', 'Next ' + name.toLowerCase());
+        prev.addEventListener('click', function () { step(-1); });
+        next.addEventListener('click', function () { step(1); });
+        return { row: row, prev: prev, next: next };
+      }
+      function charChanged() { charShow.forEach(function (f) { f(); }); }
+      function charSet(i, v) {
+        Module._wasm_char_set(i, v);
+        charChanged();
+      }
+      function charControl(f, i) {
+        const get = function () { return Module._wasm_char_get(i); };
+        const name = charEl('span', 'char-name', f.label);
+        if (f.kind === SWITCH) {
+          const row = charEl('div', 'char-row'), b = charEl('button', 'rail-btn');
+          b.setAttribute('aria-label', f.label);
+          b.addEventListener('click', function () { charSet(i, get() ? 0 : 1); });
+          charShow.push(function () { b.textContent = get() ? 'On' : 'Off'; b.setAttribute('aria-pressed', get() ? 'true' : 'false'); });
+          row.append(name, b);
+          return row;
+        }
+        if (f.kind === SLIDER) {
+          const row = charEl('div', 'char-row'), r = charEl('input'), o = charEl('output'), l = charEl('label', '', f.label);
+          r.type = 'range';
+          r.min = f.lo;
+          r.max = f.hi;
+          r.id = 'char-f-' + i;
+          l.htmlFor = r.id;
+          r.addEventListener('input', function () { charSet(i, Number(r.value)); });
+          charShow.push(function () { r.value = get(); o.textContent = get() + '%'; });
+          row.append(l, r, o);
+          return row;
+        }
+        if (f.kind === COLOUR) {
+          const row = charEl('div', 'char-row'), box = charEl('div', 'char-swatches'), own = charEl('input');
+          const all = f.colours.map(function (c) {
+            const b = charEl('button');
+            b.style.background = hexOf(c);
+            b.setAttribute('aria-label', f.label + ' ' + hexOf(c));
+            b.addEventListener('click', function () { charSet(i, c); });
+            box.append(b);
+            return b;
+          });
+          own.type = 'color';
+          own.title = 'Any colour';
+          own.setAttribute('aria-label', f.label + ', any colour');
+          own.addEventListener('input', function () { charSet(i, parseInt(own.value.slice(1), 16)); });
+          box.append(own);
+          charShow.push(function () {
+            own.value = hexOf(get());
+            all.forEach(function (b, k) { b.setAttribute('aria-pressed', f.colours[k] === get() ? 'true' : 'false'); });
+          });
+          row.append(name, box);
+          return row;
+        }
+        const opt = f.options.split('|');
+        const s = charStepper(f.label, function (d) { charSet(i, (get() + d + opt.length) % opt.length); }), v = charEl('div', 'char-value');
+        charShow.push(function () { v.textContent = opt[get()]; });
+        s.row.append(name, s.prev, v, s.next);
+        return s.row;
+      }
+      function charDraw() {
+        charShow = [];
+        charTabs.textContent = '';
+        charBody.textContent = '';
+        charInfo.tabs.forEach(function (t, i) {
+          const b = charEl('button', 'rail-btn', t);
+          b.setAttribute('aria-pressed', i === charTab ? 'true' : 'false');
+          b.addEventListener('click', function () {
+            charTab = i;
+            charDraw();
+            charBody.scrollTop = 0;
+            charTabs.children[i].focus();
+          });
+          charTabs.append(b);
+        });
+        if (charTab === 0) {
+          const spin = charEl('button', 'rail-btn', 'Spin the wheels');
+          spin.style.borderColor = 'var(--accent)';
+          spin.addEventListener('click', charSpinAll);
+          charBody.append(spin);
+          charInfo.wheels.forEach(function (n, w) {
+            const s = charStepper(n, function (d) { charTurn(w, d); }), v = charEl('button', 'char-value');
+            s.row.classList.add('char-wheel');
+            s.row.classList.toggle('is-on', w === charWheel);
+            v.setAttribute('aria-label', n + ': details');
+            v.addEventListener('click', function () { charPick(w); });
+            charShow.push(function () {
+              const t = engineText(Module._wasm_char_wheel(w, 0)).split('\n');
+              v.textContent = t[0];
+              v.append(charEl('small', '', t[1] || 'your own mix'));
+            });
+            s.row.append(s.prev, v, s.next);
+            charBody.append(s.row);
+          });
+          charBody.append(charEl('p', 'tool-group-title', charInfo.wheels[charWheel]));
+        }
+        charFields().forEach(function (f, i) {
+          if (f.tab === charTab && (charTab !== 0 || f.strip === charWheel + 1)) charBody.append(charControl(f, i));
+        });
+        charChanged();
+        charView();
+      }
+      function charPick(w) {
+        charWheel = w;
+        const top = charBody.scrollTop;
+        charDraw();
+        charBody.scrollTop = top;
+      }
+      function charTurn(w, d) {
+        Module._wasm_char_wheel(w, d);
+        if (charWheel !== w) charPick(w);
+        else charChanged();
+      }
+      function charSpinAll() {  // the wheels run together and stop one after the other
+        window.clearTimeout(charSpin);
+        const n = charInfo.wheels.length, calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        for (let w = 0; w < n; w++) Module._wasm_char_wheel(w, 1 + Math.floor(Math.random() * 200));
+        let k = calm ? 99 : 0;
+        (function tick() {
+          let on = false;
+          for (let w = 0; w < n; w++)
+            if (k < 6 + w * 4) {
+              Module._wasm_char_wheel(w, 1);
+              on = true;
+            }
+          charChanged();
+          k++;
+          if (on) charSpin = window.setTimeout(tick, 45 + k * 5);
+        })();
+      }
+      function charKey(ev) {
+        if (ev.code === 'Escape') {
+          ev.preventDefault();
+          setCharOpen(false, true);
+          return;
+        }
+        if (ev.metaKey || ev.ctrlKey || ev.altKey || (ev.target && ev.target.tagName === 'INPUT')) return;
+        const n = charInfo.wheels.length;
+        if (ev.code === 'KeyQ' || ev.code === 'KeyE') {
+          charYaw += ev.code === 'KeyQ' ? -0.25 : 0.25;
+          charView();
+        } else if (charTab === 0 && (ev.code === 'ArrowUp' || ev.code === 'ArrowDown')) charPick((charWheel + (ev.code === 'ArrowUp' ? n - 1 : 1)) % n);
+        else if (charTab === 0 && (ev.code === 'ArrowLeft' || ev.code === 'ArrowRight')) charTurn(charWheel, ev.code === 'ArrowLeft' ? -1 : 1);
+        else return;
+        ev.preventDefault();
+      }
+      let charDrag = null;
+      charBox.addEventListener('pointerdown', function (ev) {
+        if (ev.target !== charBox || charDrag) return;
+        charDrag = { id: ev.pointerId, x: ev.clientX };
+        try { charBox.setPointerCapture(ev.pointerId); } catch (_) {}
+      });
+      charBox.addEventListener('pointermove', function (ev) {
+        if (!charDrag || ev.pointerId !== charDrag.id) return;
+        charYaw -= (ev.clientX - charDrag.x) * 0.011;
+        charDrag.x = ev.clientX;
+        charView();
+      });
+      ['pointerup', 'pointercancel'].forEach(function (n) {
+        charBox.addEventListener(n, function (ev) { if (charDrag && ev.pointerId === charDrag.id) charDrag = null; });
+      });
+
+      function charImport(file) {
+        if (!file) return;
+        if (file.size > CHAR_MAX) { charSay('That file is too big for a character.', true); return; }
+        file.text().then(function (text) {
+          if (!charOpen) return;
+          const got = charParse(text);
+          if (got.error) { charSay(got.error, true); return; }
+          window.clearTimeout(charSpin);
+          charWear(got.values);
+          Module._wasm_char_open(0);  // turns the wheels to what was read
+          Module._wasm_char_open(1);
+          charDraw();
+          charSay(got.bad ? 'Imported. ' + got.bad + ' values could not be read and stay as the default.' : 'Imported.');
+        }).catch(function () { charSay('That file could not be read.', true); });
+      }
+      charBox.addEventListener('dragover', function (ev) { ev.preventDefault(); });
+      charBox.addEventListener('drop', function (ev) { ev.preventDefault(); charImport(ev.dataTransfer && ev.dataTransfer.files[0]); });
+      charFile.addEventListener('change', function () { charImport(charFile.files[0]); charFile.value = ''; });
+      document.getElementById('char-import').addEventListener('click', function () { charFile.click(); });
+      document.getElementById('char-export').addEventListener('click', function () {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(charRecord(), null, 1)], { type: 'application/json' }));
+        a.download = 'gtams-character.json';
+        document.body.appendChild(a);
+        a.click();
+        window.setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        charSay('Saved as gtams-character.json.');
+      });
+      document.getElementById('char-random').addEventListener('click', function () {
+        window.clearTimeout(charSpin);
+        Module._wasm_char_random();
+        charChanged();
+      });
+      document.getElementById('char-default').addEventListener('click', function () {
+        window.clearTimeout(charSpin);
+        Module._wasm_char_default();
+        charChanged();
+        charSay('The default hero.');
+      });
+      document.getElementById('char-done').addEventListener('click', function () { setCharOpen(false, true); });
+      document.getElementById('char-cancel').addEventListener('click', function () { setCharOpen(false, false); });
+      document.getElementById('btn-char').addEventListener('click', function (ev) { unfocus(ev); initAudio(); setCharOpen(true); });
 
       // Context-aware touch HUD updater
       function showEl(el, visible) {
@@ -2682,6 +3144,7 @@
       // Emscripten Module configuration
       window.Module = {
         canvas: canvas,
+        gtamsOpenCharacter: function () { window.setTimeout(function () { setCharOpen(true); }, 0); },  // CHARACTER in the engine's menus
         locateFile: function (path) {
           // The wasm rides its own build-suffixed name from version.json, so a new bundle can never
           // be served from a stale cache slot.
