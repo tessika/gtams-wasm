@@ -229,7 +229,7 @@ def main() -> None:
         if el.get("type") != "way":
             continue
         tags = el.get("tags") or {}
-        if tags.get("bridge") == "yes":
+        if tags.get("bridge") in ("yes", "movable"):
             pts = line(el)
             if len(pts) < 2 or not overlaps_map(pts):
                 continue
@@ -248,7 +248,7 @@ def main() -> None:
             street_ids.append(el["id"])
             ways.extend(profile(pts, tags))
             continue
-        if tags.get("natural") == "water" or tags.get("water") or tags.get("waterway") == "canal":
+        if tags.get("natural") == "water" or tags.get("water"):  # never waterway=canal: that is a centre line (audit_fake_waters.py)
             if el["id"] in skip_water:
                 continue
             pts = ring(el)

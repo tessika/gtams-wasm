@@ -687,13 +687,19 @@ static const vec2 C13_WAY_78[] = {
 static const int C13_WAY_78_N = 4;
 
 static const vec2 C13_WAY_79[] = {
+    {291.010f, 697.528f},
+    {294.252f, 707.298f}
+};
+static const int C13_WAY_79_N = 2;
+
+static const vec2 C13_WAY_80[] = {
     {320.000f, 717.534f},
     {317.612f, 710.158f},
     {314.622f, 700.889f}
 };
-static const int C13_WAY_79_N = 3;
+static const int C13_WAY_80_N = 3;
 
-static const vec2 C13_WAY_80[] = {
+static const vec2 C13_WAY_81[] = {
     {-320.000f, 632.237f},
     {-317.757f, 632.288f},
     {-311.777f, 632.621f},
@@ -712,9 +718,9 @@ static const vec2 C13_WAY_80[] = {
     {0.115f, 708.444f},
     {6.776f, 715.978f}
 };
-static const int C13_WAY_80_N = 17;
+static const int C13_WAY_81_N = 17;
 
-static const vec2 C13_WAY_81[] = {
+static const vec2 C13_WAY_82[] = {
     {269.141f, 482.633f},
     {266.512f, 480.541f},
     {263.658f, 478.271f},
@@ -725,87 +731,126 @@ static const vec2 C13_WAY_81[] = {
     {239.563f, 462.314f},
     {237.301f, 462.058f}
 };
-static const int C13_WAY_81_N = 9;
-
-static const vec2 C13_WAY_82[] = {
-    {-274.012f, 487.429f},
-    {-269.592f, 489.911f},
-    {-261.447f, 491.858f}
-};
-static const int C13_WAY_82_N = 3;
+static const int C13_WAY_82_N = 9;
 
 static const vec2 C13_WAY_83[] = {
-    {-274.012f, 487.429f},
-    {-269.592f, 489.911f},
-    {-261.447f, 491.858f}
+    {-280.666f, 483.668f},
+    {-274.012f, 487.429f}
 };
-static const int C13_WAY_83_N = 3;
+static const int C13_WAY_83_N = 2;
 
 static const vec2 C13_WAY_84[] = {
-    {-274.012f, 487.429f},
-    {-269.592f, 489.911f},
-    {-261.447f, 491.858f}
+    {-280.666f, 483.668f},
+    {-274.012f, 487.429f}
 };
-static const int C13_WAY_84_N = 3;
+static const int C13_WAY_84_N = 2;
 
 static const vec2 C13_WAY_85[] = {
-    {-187.838f, 500.738f},
-    {-192.741f, 500.237f}
+    {-280.666f, 483.668f},
+    {-274.012f, 487.429f}
 };
 static const int C13_WAY_85_N = 2;
 
 static const vec2 C13_WAY_86[] = {
-    {-187.838f, 500.738f},
-    {-192.741f, 500.237f}
+    {-274.012f, 487.429f},
+    {-269.592f, 489.911f},
+    {-261.447f, 491.858f}
 };
-static const int C13_WAY_86_N = 2;
+static const int C13_WAY_86_N = 3;
 
 static const vec2 C13_WAY_87[] = {
-    {-187.838f, 500.738f},
-    {-192.741f, 500.237f}
+    {-274.012f, 487.429f},
+    {-269.592f, 489.911f},
+    {-261.447f, 491.858f}
 };
-static const int C13_WAY_87_N = 2;
+static const int C13_WAY_87_N = 3;
 
 static const vec2 C13_WAY_88[] = {
-    {23.762f, 720.000f},
-    {60.682f, 705.229f}
+    {-274.012f, 487.429f},
+    {-269.592f, 489.911f},
+    {-261.447f, 491.858f}
 };
-static const int C13_WAY_88_N = 2;
+static const int C13_WAY_88_N = 3;
 
 static const vec2 C13_WAY_89[] = {
-    {23.762f, 720.000f},
-    {60.682f, 705.229f}
+    {-176.512f, 502.084f},
+    {-182.164f, 501.394f},
+    {-187.838f, 500.738f}
 };
-static const int C13_WAY_89_N = 2;
+static const int C13_WAY_89_N = 3;
 
 static const vec2 C13_WAY_90[] = {
-    {23.762f, 720.000f},
-    {60.682f, 705.229f}
+    {-176.512f, 502.084f},
+    {-182.164f, 501.394f},
+    {-187.838f, 500.738f}
 };
-static const int C13_WAY_90_N = 2;
+static const int C13_WAY_90_N = 3;
 
 static const vec2 C13_WAY_91[] = {
-    {76.469f, 682.250f},
-    {71.947f, 687.369f},
-    {66.226f, 691.386f}
+    {-176.512f, 502.084f},
+    {-182.164f, 501.394f},
+    {-187.838f, 500.738f}
 };
 static const int C13_WAY_91_N = 3;
 
 static const vec2 C13_WAY_92[] = {
-    {76.469f, 682.250f},
-    {71.947f, 687.369f},
-    {66.226f, 691.386f}
+    {-187.838f, 500.738f},
+    {-192.741f, 500.237f}
 };
-static const int C13_WAY_92_N = 3;
+static const int C13_WAY_92_N = 2;
 
 static const vec2 C13_WAY_93[] = {
+    {-187.838f, 500.738f},
+    {-192.741f, 500.237f}
+};
+static const int C13_WAY_93_N = 2;
+
+static const vec2 C13_WAY_94[] = {
+    {-187.838f, 500.738f},
+    {-192.741f, 500.237f}
+};
+static const int C13_WAY_94_N = 2;
+
+static const vec2 C13_WAY_95[] = {
+    {23.762f, 720.000f},
+    {60.682f, 705.229f}
+};
+static const int C13_WAY_95_N = 2;
+
+static const vec2 C13_WAY_96[] = {
+    {23.762f, 720.000f},
+    {60.682f, 705.229f}
+};
+static const int C13_WAY_96_N = 2;
+
+static const vec2 C13_WAY_97[] = {
+    {23.762f, 720.000f},
+    {60.682f, 705.229f}
+};
+static const int C13_WAY_97_N = 2;
+
+static const vec2 C13_WAY_98[] = {
     {76.469f, 682.250f},
     {71.947f, 687.369f},
     {66.226f, 691.386f}
 };
-static const int C13_WAY_93_N = 3;
+static const int C13_WAY_98_N = 3;
 
-static const vec2 C13_WAY_94[] = {
+static const vec2 C13_WAY_99[] = {
+    {76.469f, 682.250f},
+    {71.947f, 687.369f},
+    {66.226f, 691.386f}
+};
+static const int C13_WAY_99_N = 3;
+
+static const vec2 C13_WAY_100[] = {
+    {76.469f, 682.250f},
+    {71.947f, 687.369f},
+    {66.226f, 691.386f}
+};
+static const int C13_WAY_100_N = 3;
+
+static const vec2 C13_WAY_101[] = {
     {245.835f, 584.562f},
     {250.044f, 594.654f},
     {256.609f, 612.503f},
@@ -816,9 +861,9 @@ static const vec2 C13_WAY_94[] = {
     {285.950f, 681.916f},
     {291.010f, 697.528f}
 };
-static const int C13_WAY_94_N = 9;
+static const int C13_WAY_101_N = 9;
 
-static const vec2 C13_WAY_95[] = {
+static const vec2 C13_WAY_102[] = {
     {311.680f, 691.008f},
     {311.326f, 689.383f},
     {311.476f, 687.981f},
@@ -832,49 +877,49 @@ static const vec2 C13_WAY_95[] = {
     {274.324f, 581.301f},
     {267.622f, 569.751f}
 };
-static const int C13_WAY_95_N = 12;
+static const int C13_WAY_102_N = 12;
 
-static const vec2 C13_WAY_96[] = {
+static const vec2 C13_WAY_103[] = {
     {237.301f, 462.058f},
     {234.877f, 460.768f},
     {232.500f, 459.533f}
 };
-static const int C13_WAY_96_N = 3;
+static const int C13_WAY_103_N = 3;
 
-static const vec2 C13_WAY_97[] = {
+static const vec2 C13_WAY_104[] = {
     {314.425f, 526.353f},
     {320.000f, 529.627f}
 };
-static const int C13_WAY_97_N = 2;
+static const int C13_WAY_104_N = 2;
 
-static const vec2 C13_WAY_98[] = {
+static const vec2 C13_WAY_105[] = {
     {-148.663f, 564.877f},
     {-196.746f, 557.822f},
     {-199.259f, 554.339f}
 };
-static const int C13_WAY_98_N = 3;
+static const int C13_WAY_105_N = 3;
 
-static const vec2 C13_WAY_99[] = {
+static const vec2 C13_WAY_106[] = {
     {-148.663f, 564.877f},
     {-196.746f, 557.822f},
     {-199.259f, 554.339f}
 };
-static const int C13_WAY_99_N = 3;
+static const int C13_WAY_106_N = 3;
 
-static const vec2 C13_WAY_100[] = {
+static const vec2 C13_WAY_107[] = {
     {-148.663f, 564.877f},
     {-196.746f, 557.822f},
     {-199.259f, 554.339f}
 };
-static const int C13_WAY_100_N = 3;
+static const int C13_WAY_107_N = 3;
 
-static const vec2 C13_WAY_101[] = {
+static const vec2 C13_WAY_108[] = {
     {-113.309f, 509.228f},
     {-110.387f, 510.063f}
 };
-static const int C13_WAY_101_N = 2;
+static const int C13_WAY_108_N = 2;
 
-static const vec2 C13_WAY_102[] = {
+static const vec2 C13_WAY_109[] = {
     {-16.980f, 463.182f},
     {-15.393f, 464.262f},
     {-14.882f, 464.618f},
@@ -887,33 +932,33 @@ static const vec2 C13_WAY_102[] = {
     {135.067f, 567.281f},
     {137.240f, 568.594f}
 };
-static const int C13_WAY_102_N = 11;
+static const int C13_WAY_109_N = 11;
 
-static const vec2 C13_WAY_103[] = {
+static const vec2 C13_WAY_110[] = {
     {-294.717f, 559.202f},
     {-292.496f, 549.020f},
     {-266.636f, 500.237f},
     {-261.447f, 491.858f}
 };
-static const int C13_WAY_103_N = 4;
+static const int C13_WAY_110_N = 4;
 
-static const vec2 C13_WAY_104[] = {
+static const vec2 C13_WAY_111[] = {
     {-294.717f, 559.202f},
     {-292.496f, 549.020f},
     {-266.636f, 500.237f},
     {-261.447f, 491.858f}
 };
-static const int C13_WAY_104_N = 4;
+static const int C13_WAY_111_N = 4;
 
-static const vec2 C13_WAY_105[] = {
+static const vec2 C13_WAY_112[] = {
     {-294.717f, 559.202f},
     {-292.496f, 549.020f},
     {-266.636f, 500.237f},
     {-261.447f, 491.858f}
 };
-static const int C13_WAY_105_N = 4;
+static const int C13_WAY_112_N = 4;
 
-static const vec2 C13_WAY_106[] = {
+static const vec2 C13_WAY_113[] = {
     {320.000f, 513.646f},
     {301.464f, 503.620f},
     {290.649f, 497.344f},
@@ -921,36 +966,36 @@ static const vec2 C13_WAY_106[] = {
     {270.592f, 483.735f},
     {269.141f, 482.633f}
 };
-static const int C13_WAY_106_N = 6;
+static const int C13_WAY_113_N = 6;
 
-static const vec2 C13_WAY_107[] = {
+static const vec2 C13_WAY_114[] = {
     {244.555f, 497.433f},
     {248.593f, 488.119f},
     {248.253f, 483.056f},
     {246.441f, 479.239f},
     {232.262f, 468.390f}
 };
-static const int C13_WAY_107_N = 5;
+static const int C13_WAY_114_N = 5;
 
-static const vec2 C13_WAY_108[] = {
+static const vec2 C13_WAY_115[] = {
     {244.555f, 497.433f},
     {248.593f, 488.119f},
     {248.253f, 483.056f},
     {246.441f, 479.239f},
     {232.262f, 468.390f}
 };
-static const int C13_WAY_108_N = 5;
+static const int C13_WAY_115_N = 5;
 
-static const vec2 C13_WAY_109[] = {
+static const vec2 C13_WAY_116[] = {
     {244.555f, 497.433f},
     {248.593f, 488.119f},
     {248.253f, 483.056f},
     {246.441f, 479.239f},
     {232.262f, 468.390f}
 };
-static const int C13_WAY_109_N = 5;
+static const int C13_WAY_116_N = 5;
 
-static const vec2 C13_WAY_110[] = {
+static const vec2 C13_WAY_117[] = {
     {245.835f, 584.562f},
     {248.593f, 583.026f},
     {252.469f, 580.355f},
@@ -958,9 +1003,9 @@ static const vec2 C13_WAY_110[] = {
     {266.103f, 570.686f},
     {267.622f, 569.751f}
 };
-static const int C13_WAY_110_N = 6;
+static const int C13_WAY_117_N = 6;
 
-static const vec2 C13_WAY_111[] = {
+static const vec2 C13_WAY_118[] = {
     {264.510f, 564.176f},
     {267.895f, 560.215f},
     {292.822f, 531.383f},
@@ -976,16 +1021,16 @@ static const vec2 C13_WAY_111[] = {
     {311.714f, 525.396f},
     {314.425f, 526.353f}
 };
-static const int C13_WAY_111_N = 14;
+static const int C13_WAY_118_N = 14;
 
-static const vec2 C13_WAY_112[] = {
+static const vec2 C13_WAY_119[] = {
     {267.622f, 569.751f},
     {278.349f, 576.628f},
     {320.000f, 598.481f}
 };
-static const int C13_WAY_112_N = 3;
+static const int C13_WAY_119_N = 3;
 
-static const vec2 C13_WAY_113[] = {
+static const vec2 C13_WAY_120[] = {
     {195.743f, 518.764f},
     {186.474f, 522.971f},
     {167.779f, 531.606f},
@@ -1000,17 +1045,17 @@ static const vec2 C13_WAY_113[] = {
     {100.095f, 618.712f},
     {91.963f, 630.274f}
 };
-static const int C13_WAY_113_N = 13;
+static const int C13_WAY_120_N = 13;
 
-static const vec2 C13_WAY_114[] = {
+static const vec2 C13_WAY_121[] = {
     {267.622f, 569.751f},
     {291.323f, 555.407f},
     {317.653f, 537.236f},
     {319.254f, 538.115f}
 };
-static const int C13_WAY_114_N = 4;
+static const int C13_WAY_121_N = 4;
 
-static const vec2 C13_WAY_115[] = {
+static const vec2 C13_WAY_122[] = {
     {186.869f, 526.031f},
     {169.093f, 534.376f},
     {162.991f, 537.359f},
@@ -1018,17 +1063,17 @@ static const vec2 C13_WAY_115[] = {
     {154.457f, 544.013f},
     {152.788f, 546.172f}
 };
-static const int C13_WAY_115_N = 6;
+static const int C13_WAY_122_N = 6;
 
-static const vec2 C13_WAY_116[] = {
+static const vec2 C13_WAY_123[] = {
     {138.343f, 413.465f},
     {145.631f, 418.539f},
     {222.039f, 469.736f},
     {223.884f, 471.383f}
 };
-static const int C13_WAY_116_N = 4;
+static const int C13_WAY_123_N = 4;
 
-static const vec2 C13_WAY_117[] = {
+static const vec2 C13_WAY_124[] = {
     {228.271f, 478.705f},
     {228.250f, 481.610f},
     {227.549f, 484.770f},
@@ -1037,9 +1082,9 @@ static const vec2 C13_WAY_117[] = {
     {204.352f, 518.720f},
     {202.417f, 520.166f}
 };
-static const int C13_WAY_117_N = 7;
+static const int C13_WAY_124_N = 7;
 
-static const vec2 C13_WAY_118[] = {
+static const vec2 C13_WAY_125[] = {
     {152.788f, 546.172f},
     {152.237f, 546.950f},
     {147.020f, 554.350f},
@@ -1052,9 +1097,9 @@ static const vec2 C13_WAY_118[] = {
     {103.432f, 617.410f},
     {101.763f, 619.847f}
 };
-static const int C13_WAY_118_N = 11;
+static const int C13_WAY_125_N = 11;
 
-static const vec2 C13_WAY_119[] = {
+static const vec2 C13_WAY_126[] = {
     {99.489f, 671.857f},
     {107.961f, 666.872f},
     {109.453f, 665.192f},
@@ -1066,33 +1111,33 @@ static const vec2 C13_WAY_119[] = {
     {153.817f, 599.795f},
     {164.258f, 586.164f}
 };
-static const int C13_WAY_119_N = 10;
+static const int C13_WAY_126_N = 10;
 
-static const vec2 C13_WAY_120[] = {
+static const vec2 C13_WAY_127[] = {
     {95.984f, 720.000f},
     {89.756f, 700.166f},
     {85.908f, 694.034f},
     {84.703f, 692.343f}
 };
-static const int C13_WAY_120_N = 4;
+static const int C13_WAY_127_N = 4;
 
-static const vec2 C13_WAY_121[] = {
+static const vec2 C13_WAY_128[] = {
     {95.984f, 720.000f},
     {89.756f, 700.166f},
     {85.908f, 694.034f},
     {84.703f, 692.343f}
 };
-static const int C13_WAY_121_N = 4;
+static const int C13_WAY_128_N = 4;
 
-static const vec2 C13_WAY_122[] = {
+static const vec2 C13_WAY_129[] = {
     {95.984f, 720.000f},
     {89.756f, 700.166f},
     {85.908f, 694.034f},
     {84.703f, 692.343f}
 };
-static const int C13_WAY_122_N = 4;
+static const int C13_WAY_129_N = 4;
 
-static const vec2 C13_WAY_123[] = {
+static const vec2 C13_WAY_130[] = {
     {159.701f, 582.848f},
     {177.014f, 558.623f},
     {180.923f, 552.726f},
@@ -1107,9 +1152,9 @@ static const vec2 C13_WAY_123[] = {
     {209.909f, 538.327f},
     {213.423f, 537.525f}
 };
-static const int C13_WAY_123_N = 13;
+static const int C13_WAY_130_N = 13;
 
-static const vec2 C13_WAY_124[] = {
+static const vec2 C13_WAY_131[] = {
     {159.701f, 582.848f},
     {177.014f, 558.623f},
     {180.923f, 552.726f},
@@ -1124,9 +1169,9 @@ static const vec2 C13_WAY_124[] = {
     {209.909f, 538.327f},
     {213.423f, 537.525f}
 };
-static const int C13_WAY_124_N = 13;
+static const int C13_WAY_131_N = 13;
 
-static const vec2 C13_WAY_125[] = {
+static const vec2 C13_WAY_132[] = {
     {159.701f, 582.848f},
     {177.014f, 558.623f},
     {180.923f, 552.726f},
@@ -1141,9 +1186,9 @@ static const vec2 C13_WAY_125[] = {
     {209.909f, 538.327f},
     {213.423f, 537.525f}
 };
-static const int C13_WAY_125_N = 13;
+static const int C13_WAY_132_N = 13;
 
-static const vec2 C13_WAY_126[] = {
+static const vec2 C13_WAY_133[] = {
     {274.569f, 477.281f},
     {272.008f, 475.768f},
     {268.685f, 473.798f},
@@ -1151,22 +1196,22 @@ static const vec2 C13_WAY_126[] = {
     {253.776f, 461.535f},
     {251.093f, 459.343f}
 };
-static const int C13_WAY_126_N = 6;
+static const int C13_WAY_133_N = 6;
 
-static const vec2 C13_WAY_127[] = {
+static const vec2 C13_WAY_134[] = {
     {-298.626f, 466.932f},
     {-296.753f, 468.001f},
     {-293.416f, 469.781f}
 };
-static const int C13_WAY_127_N = 3;
+static const int C13_WAY_134_N = 3;
 
-static const vec2 C13_WAY_128[] = {
+static const vec2 C13_WAY_135[] = {
     {-308.249f, 461.235f},
     {-298.626f, 466.932f}
 };
-static const int C13_WAY_128_N = 2;
+static const int C13_WAY_135_N = 2;
 
-static const vec2 C13_WAY_129[] = {
+static const vec2 C13_WAY_136[] = {
     {269.141f, 482.633f},
     {267.915f, 484.191f},
     {262.957f, 490.478f},
@@ -1178,9 +1223,9 @@ static const vec2 C13_WAY_129[] = {
     {263.032f, 561.839f},
     {264.510f, 564.176f}
 };
-static const int C13_WAY_129_N = 10;
+static const int C13_WAY_136_N = 10;
 
-static const vec2 C13_WAY_130[] = {
+static const vec2 C13_WAY_137[] = {
     {202.976f, 546.194f},
     {201.689f, 544.458f},
     {200.674f, 540.574f},
@@ -1191,134 +1236,134 @@ static const vec2 C13_WAY_130[] = {
     {197.092f, 524.740f},
     {196.479f, 522.080f}
 };
-static const int C13_WAY_130_N = 9;
+static const int C13_WAY_137_N = 9;
 
-static const vec2 C13_WAY_131[] = {
+static const vec2 C13_WAY_138[] = {
     {-318.962f, 718.682f},
     {-317.580f, 720.000f}
 };
-static const int C13_WAY_131_N = 2;
+static const int C13_WAY_138_N = 2;
 
-static const vec2 C13_WAY_132[] = {
+static const vec2 C13_WAY_139[] = {
     {-109.883f, 448.995f},
     {-100.464f, 455.460f},
     {-95.635f, 448.171f},
     {-93.844f, 445.623f},
     {-102.998f, 439.180f}
 };
-static const int C13_WAY_132_N = 5;
+static const int C13_WAY_139_N = 5;
 
-static const vec2 C13_WAY_133[] = {
+static const vec2 C13_WAY_140[] = {
     {-295.316f, 386.536f},
     {-294.315f, 381.974f}
 };
-static const int C13_WAY_133_N = 2;
-
-static const vec2 C13_WAY_134[] = {
-    {-69.040f, 389.585f},
-    {-68.291f, 388.461f}
-};
-static const int C13_WAY_134_N = 2;
-
-static const vec2 C13_WAY_135[] = {
-    {-69.040f, 389.585f},
-    {-68.291f, 388.461f}
-};
-static const int C13_WAY_135_N = 2;
-
-static const vec2 C13_WAY_136[] = {
-    {-95.635f, 448.171f},
-    {-79.494f, 459.277f}
-};
-static const int C13_WAY_136_N = 2;
-
-static const vec2 C13_WAY_137[] = {
-    {-293.416f, 469.781f},
-    {-295.956f, 475.189f}
-};
-static const int C13_WAY_137_N = 2;
-
-static const vec2 C13_WAY_138[] = {
-    {-293.416f, 469.781f},
-    {-295.956f, 475.189f}
-};
-static const int C13_WAY_138_N = 2;
-
-static const vec2 C13_WAY_139[] = {
-    {-293.416f, 469.781f},
-    {-295.956f, 475.189f}
-};
-static const int C13_WAY_139_N = 2;
-
-static const vec2 C13_WAY_140[] = {
-    {-295.956f, 475.189f},
-    {-300.172f, 484.180f},
-    {-303.557f, 486.840f},
-    {-320.000f, 496.953f}
-};
-static const int C13_WAY_140_N = 4;
+static const int C13_WAY_140_N = 2;
 
 static const vec2 C13_WAY_141[] = {
-    {-295.956f, 475.189f},
-    {-300.172f, 484.180f},
-    {-303.557f, 486.840f},
-    {-320.000f, 496.953f}
+    {-69.040f, 389.585f},
+    {-68.291f, 388.461f}
 };
-static const int C13_WAY_141_N = 4;
+static const int C13_WAY_141_N = 2;
 
 static const vec2 C13_WAY_142[] = {
-    {-295.956f, 475.189f},
-    {-300.172f, 484.180f},
-    {-303.557f, 486.840f},
-    {-320.000f, 496.953f}
+    {-69.040f, 389.585f},
+    {-68.291f, 388.461f}
 };
-static const int C13_WAY_142_N = 4;
+static const int C13_WAY_142_N = 2;
 
 static const vec2 C13_WAY_143[] = {
-    {-3.995f, 720.000f},
-    {-1.574f, 715.266f}
+    {-95.635f, 448.171f},
+    {-79.494f, 459.277f}
 };
 static const int C13_WAY_143_N = 2;
 
 static const vec2 C13_WAY_144[] = {
-    {-3.995f, 720.000f},
-    {-1.574f, 715.266f}
+    {-293.416f, 469.781f},
+    {-295.956f, 475.189f}
 };
 static const int C13_WAY_144_N = 2;
 
 static const vec2 C13_WAY_145[] = {
-    {-3.995f, 720.000f},
-    {-1.574f, 715.266f}
+    {-293.416f, 469.781f},
+    {-295.956f, 475.189f}
 };
 static const int C13_WAY_145_N = 2;
 
 static const vec2 C13_WAY_146[] = {
-    {57.385f, 696.772f},
-    {11.843f, 714.965f}
+    {-293.416f, 469.781f},
+    {-295.956f, 475.189f}
 };
 static const int C13_WAY_146_N = 2;
 
 static const vec2 C13_WAY_147[] = {
-    {57.385f, 696.772f},
-    {11.843f, 714.965f}
+    {-295.956f, 475.189f},
+    {-300.172f, 484.180f},
+    {-303.557f, 486.840f},
+    {-320.000f, 496.953f}
 };
-static const int C13_WAY_147_N = 2;
+static const int C13_WAY_147_N = 4;
 
 static const vec2 C13_WAY_148[] = {
+    {-295.956f, 475.189f},
+    {-300.172f, 484.180f},
+    {-303.557f, 486.840f},
+    {-320.000f, 496.953f}
+};
+static const int C13_WAY_148_N = 4;
+
+static const vec2 C13_WAY_149[] = {
+    {-295.956f, 475.189f},
+    {-300.172f, 484.180f},
+    {-303.557f, 486.840f},
+    {-320.000f, 496.953f}
+};
+static const int C13_WAY_149_N = 4;
+
+static const vec2 C13_WAY_150[] = {
+    {-3.995f, 720.000f},
+    {-1.574f, 715.266f}
+};
+static const int C13_WAY_150_N = 2;
+
+static const vec2 C13_WAY_151[] = {
+    {-3.995f, 720.000f},
+    {-1.574f, 715.266f}
+};
+static const int C13_WAY_151_N = 2;
+
+static const vec2 C13_WAY_152[] = {
+    {-3.995f, 720.000f},
+    {-1.574f, 715.266f}
+};
+static const int C13_WAY_152_N = 2;
+
+static const vec2 C13_WAY_153[] = {
     {57.385f, 696.772f},
     {11.843f, 714.965f}
 };
-static const int C13_WAY_148_N = 2;
+static const int C13_WAY_153_N = 2;
 
-static const vec2 C13_WAY_149[] = {
+static const vec2 C13_WAY_154[] = {
+    {57.385f, 696.772f},
+    {11.843f, 714.965f}
+};
+static const int C13_WAY_154_N = 2;
+
+static const vec2 C13_WAY_155[] = {
+    {57.385f, 696.772f},
+    {11.843f, 714.965f}
+};
+static const int C13_WAY_155_N = 2;
+
+static const vec2 C13_WAY_156[] = {
     {202.976f, 546.194f},
     {208.615f, 551.190f},
     {237.581f, 579.098f},
     {243.724f, 586.542f}
 };
-static const int C13_WAY_149_N = 4;
+static const int C13_WAY_156_N = 4;
 
-static const vec2 C13_WAY_150[] = {
+static const vec2 C13_WAY_157[] = {
     {202.417f, 520.166f},
     {203.207f, 523.827f},
     {203.793f, 526.231f},
@@ -1329,58 +1374,58 @@ static const vec2 C13_WAY_150[] = {
     {207.730f, 544.692f},
     {208.220f, 547.095f}
 };
-static const int C13_WAY_150_N = 9;
+static const int C13_WAY_157_N = 9;
 
-static const vec2 C13_WAY_151[] = {
+static const vec2 C13_WAY_158[] = {
     {320.000f, 416.705f},
     {300.674f, 428.565f},
     {251.093f, 459.343f}
 };
-static const int C13_WAY_151_N = 3;
+static const int C13_WAY_158_N = 3;
 
-static const vec2 C13_WAY_152[] = {
+static const vec2 C13_WAY_159[] = {
     {314.425f, 526.353f},
     {316.897f, 522.626f},
     {318.995f, 518.876f},
     {320.000f, 517.005f}
 };
-static const int C13_WAY_152_N = 4;
+static const int C13_WAY_159_N = 4;
 
-static const vec2 C13_WAY_153[] = {
+static const vec2 C13_WAY_160[] = {
     {291.323f, 555.407f},
     {289.437f, 552.837f},
     {290.370f, 548.364f}
 };
-static const int C13_WAY_153_N = 3;
+static const int C13_WAY_160_N = 3;
 
-static const vec2 C13_WAY_154[] = {
+static const vec2 C13_WAY_161[] = {
     {213.423f, 537.525f},
     {215.937f, 536.301f},
     {217.707f, 535.178f},
     {224.749f, 528.256f},
     {226.391f, 526.576f}
 };
-static const int C13_WAY_154_N = 5;
+static const int C13_WAY_161_N = 5;
 
-static const vec2 C13_WAY_155[] = {
+static const vec2 C13_WAY_162[] = {
     {213.423f, 537.525f},
     {215.937f, 536.301f},
     {217.707f, 535.178f},
     {224.749f, 528.256f},
     {226.391f, 526.576f}
 };
-static const int C13_WAY_155_N = 5;
+static const int C13_WAY_162_N = 5;
 
-static const vec2 C13_WAY_156[] = {
+static const vec2 C13_WAY_163[] = {
     {213.423f, 537.525f},
     {215.937f, 536.301f},
     {217.707f, 535.178f},
     {224.749f, 528.256f},
     {226.391f, 526.576f}
 };
-static const int C13_WAY_156_N = 5;
+static const int C13_WAY_163_N = 5;
 
-static const vec2 C13_WAY_157[] = {
+static const vec2 C13_WAY_164[] = {
     {-27.591f, 680.982f},
     {-61.814f, 661.776f},
     {-83.615f, 649.179f},
@@ -1392,9 +1437,9 @@ static const vec2 C13_WAY_157[] = {
     {-137.616f, 641.401f},
     {-203.318f, 634.368f}
 };
-static const int C13_WAY_157_N = 10;
+static const int C13_WAY_164_N = 10;
 
-static const vec2 C13_WAY_158[] = {
+static const vec2 C13_WAY_165[] = {
     {-27.591f, 680.982f},
     {-61.814f, 661.776f},
     {-83.615f, 649.179f},
@@ -1406,9 +1451,9 @@ static const vec2 C13_WAY_158[] = {
     {-137.616f, 641.401f},
     {-203.318f, 634.368f}
 };
-static const int C13_WAY_158_N = 10;
+static const int C13_WAY_165_N = 10;
 
-static const vec2 C13_WAY_159[] = {
+static const vec2 C13_WAY_166[] = {
     {-27.591f, 680.982f},
     {-61.814f, 661.776f},
     {-83.615f, 649.179f},
@@ -1420,16 +1465,16 @@ static const vec2 C13_WAY_159[] = {
     {-137.616f, 641.401f},
     {-203.318f, 634.368f}
 };
-static const int C13_WAY_159_N = 10;
+static const int C13_WAY_166_N = 10;
 
-static const vec2 C13_WAY_160[] = {
+static const vec2 C13_WAY_167[] = {
     {-311.852f, 458.709f},
     {-308.964f, 447.047f},
     {-295.316f, 386.536f}
 };
-static const int C13_WAY_160_N = 3;
+static const int C13_WAY_167_N = 3;
 
-static const vec2 C13_WAY_161[] = {
+static const vec2 C13_WAY_168[] = {
     {98.058f, 611.613f},
     {97.711f, 612.147f},
     {97.044f, 613.148f},
@@ -1437,9 +1482,9 @@ static const vec2 C13_WAY_161[] = {
     {100.095f, 618.712f},
     {101.763f, 619.847f}
 };
-static const int C13_WAY_161_N = 6;
+static const int C13_WAY_168_N = 6;
 
-static const vec2 C13_WAY_162[] = {
+static const vec2 C13_WAY_169[] = {
     {99.720f, 622.907f},
     {100.878f, 624.643f},
     {100.994f, 625.478f},
@@ -1449,16 +1494,16 @@ static const vec2 C13_WAY_162[] = {
     {99.114f, 630.084f},
     {85.779f, 649.936f}
 };
-static const int C13_WAY_162_N = 8;
+static const int C13_WAY_169_N = 8;
 
-static const vec2 C13_WAY_163[] = {
+static const vec2 C13_WAY_170[] = {
     {-208.147f, 715.088f},
     {-207.895f, 719.361f},
     {-207.859f, 720.000f}
 };
-static const int C13_WAY_163_N = 3;
+static const int C13_WAY_170_N = 3;
 
-static const vec2 C13_WAY_164[] = {
+static const vec2 C13_WAY_171[] = {
     {126.629f, 580.144f},
     {128.338f, 581.279f},
     {137.322f, 587.544f},
@@ -1471,70 +1516,70 @@ static const vec2 C13_WAY_164[] = {
     {150.480f, 597.325f},
     {153.817f, 599.795f}
 };
-static const int C13_WAY_164_N = 11;
+static const int C13_WAY_171_N = 11;
 
-static const vec2 C13_WAY_165[] = {
+static const vec2 C13_WAY_172[] = {
     {290.370f, 548.364f},
     {296.840f, 541.632f}
 };
-static const int C13_WAY_165_N = 2;
+static const int C13_WAY_172_N = 2;
 
-static const vec2 C13_WAY_166[] = {
+static const vec2 C13_WAY_173[] = {
     {-81.516f, 720.000f},
     {-61.814f, 661.776f}
 };
-static const int C13_WAY_166_N = 2;
+static const int C13_WAY_173_N = 2;
 
-static const vec2 C13_WAY_167[] = {
+static const vec2 C13_WAY_174[] = {
     {116.427f, 554.506f},
     {122.801f, 545.415f},
     {129.088f, 536.413f},
     {131.321f, 533.141f},
     {132.663f, 531.172f}
 };
-static const int C13_WAY_167_N = 5;
+static const int C13_WAY_174_N = 5;
 
-static const vec2 C13_WAY_168[] = {
+static const vec2 C13_WAY_175[] = {
     {-308.563f, 616.375f},
     {-297.638f, 569.751f}
 };
-static const int C13_WAY_168_N = 2;
+static const int C13_WAY_175_N = 2;
 
-static const vec2 C13_WAY_169[] = {
+static const vec2 C13_WAY_176[] = {
     {-308.563f, 616.375f},
     {-297.638f, 569.751f}
 };
-static const int C13_WAY_169_N = 2;
+static const int C13_WAY_176_N = 2;
 
-static const vec2 C13_WAY_170[] = {
+static const vec2 C13_WAY_177[] = {
     {-308.563f, 616.375f},
     {-297.638f, 569.751f}
 };
-static const int C13_WAY_170_N = 2;
+static const int C13_WAY_177_N = 2;
 
-static const vec2 C13_WAY_171[] = {
+static const vec2 C13_WAY_178[] = {
     {90.131f, 501.628f},
     {88.551f, 503.943f},
     {87.863f, 504.911f},
     {74.310f, 525.051f}
 };
-static const int C13_WAY_171_N = 4;
+static const int C13_WAY_178_N = 4;
 
-static const vec2 C13_WAY_172[] = {
+static const vec2 C13_WAY_179[] = {
     {42.000f, 468.312f},
     {39.691f, 471.739f},
     {39.378f, 472.162f},
     {25.845f, 492.214f}
 };
-static const int C13_WAY_172_N = 4;
+static const int C13_WAY_179_N = 4;
 
-static const vec2 C13_WAY_173[] = {
+static const vec2 C13_WAY_180[] = {
     {-101.779f, 512.811f},
     {-76.784f, 521.168f}
 };
-static const int C13_WAY_173_N = 2;
+static const int C13_WAY_180_N = 2;
 
-static const vec2 C13_WAY_174[] = {
+static const vec2 C13_WAY_181[] = {
     {65.912f, 672.469f},
     {67.377f, 676.008f},
     {68.003f, 677.933f},
@@ -1547,18 +1592,18 @@ static const vec2 C13_WAY_174[] = {
     {66.260f, 687.992f},
     {66.226f, 691.386f}
 };
-static const int C13_WAY_174_N = 11;
+static const int C13_WAY_181_N = 11;
 
-static const vec2 C13_WAY_175[] = {
+static const vec2 C13_WAY_182[] = {
     {-304.163f, 720.000f},
     {-304.142f, 719.561f},
     {-304.068f, 717.981f},
     {-304.006f, 716.534f},
     {-304.095f, 715.221f}
 };
-static const int C13_WAY_175_N = 5;
+static const int C13_WAY_182_N = 5;
 
-static const vec2 C13_WAY_176[] = {
+static const vec2 C13_WAY_183[] = {
     {241.694f, 578.642f},
     {244.970f, 576.984f},
     {248.089f, 574.892f},
@@ -1566,188 +1611,194 @@ static const vec2 C13_WAY_176[] = {
     {261.717f, 565.623f},
     {264.510f, 564.176f}
 };
-static const int C13_WAY_176_N = 6;
+static const int C13_WAY_183_N = 6;
 
-static const vec2 C13_WAY_177[] = {
+static const vec2 C13_WAY_184[] = {
     {-192.741f, 500.237f},
     {-217.702f, 549.521f},
     {-221.632f, 554.261f}
 };
-static const int C13_WAY_177_N = 3;
+static const int C13_WAY_184_N = 3;
 
-static const vec2 C13_WAY_178[] = {
+static const vec2 C13_WAY_185[] = {
     {-192.741f, 500.237f},
     {-217.702f, 549.521f},
     {-221.632f, 554.261f}
 };
-static const int C13_WAY_178_N = 3;
+static const int C13_WAY_185_N = 3;
 
-static const vec2 C13_WAY_179[] = {
+static const vec2 C13_WAY_186[] = {
     {-192.741f, 500.237f},
     {-217.702f, 549.521f},
     {-221.632f, 554.261f}
 };
-static const int C13_WAY_179_N = 3;
+static const int C13_WAY_186_N = 3;
 
-static const vec2 C13_WAY_180[] = {
+static const vec2 C13_WAY_187[] = {
     {-247.505f, 392.356f},
     {-289.411f, 461.880f},
     {-293.416f, 469.781f}
 };
-static const int C13_WAY_180_N = 3;
+static const int C13_WAY_187_N = 3;
 
-static const vec2 C13_WAY_181[] = {
+static const vec2 C13_WAY_188[] = {
     {-247.505f, 392.356f},
     {-289.411f, 461.880f},
     {-293.416f, 469.781f}
 };
-static const int C13_WAY_181_N = 3;
+static const int C13_WAY_188_N = 3;
 
-static const vec2 C13_WAY_182[] = {
+static const vec2 C13_WAY_189[] = {
     {-247.505f, 392.356f},
     {-289.411f, 461.880f},
     {-293.416f, 469.781f}
 };
-static const int C13_WAY_182_N = 3;
+static const int C13_WAY_189_N = 3;
 
-static const vec2 C13_WAY_183[] = {
+static const vec2 C13_WAY_190[] = {
     {-247.505f, 392.356f},
     {-252.252f, 389.852f},
     {-267.270f, 387.482f},
     {-294.315f, 381.974f}
 };
-static const int C13_WAY_183_N = 4;
-
-static const vec2 C13_WAY_184[] = {
-    {-308.249f, 461.235f},
-    {-311.852f, 458.709f}
-};
-static const int C13_WAY_184_N = 2;
-
-static const vec2 C13_WAY_185[] = {
-    {-203.318f, 634.368f},
-    {-224.751f, 632.488f},
-    {-229.505f, 632.299f},
-    {-239.033f, 632.966f},
-    {-242.956f, 633.278f},
-    {-251.864f, 634.012f},
-    {-290.106f, 637.440f},
-    {-312.172f, 637.729f}
-};
-static const int C13_WAY_185_N = 8;
-
-static const vec2 C13_WAY_186[] = {
-    {-203.318f, 634.368f},
-    {-224.751f, 632.488f},
-    {-229.505f, 632.299f},
-    {-239.033f, 632.966f},
-    {-242.956f, 633.278f},
-    {-251.864f, 634.012f},
-    {-290.106f, 637.440f},
-    {-312.172f, 637.729f}
-};
-static const int C13_WAY_186_N = 8;
-
-static const vec2 C13_WAY_187[] = {
-    {-203.318f, 634.368f},
-    {-224.751f, 632.488f},
-    {-229.505f, 632.299f},
-    {-239.033f, 632.966f},
-    {-242.956f, 633.278f},
-    {-251.864f, 634.012f},
-    {-290.106f, 637.440f},
-    {-312.172f, 637.729f}
-};
-static const int C13_WAY_187_N = 8;
-
-static const vec2 C13_WAY_188[] = {
-    {-312.172f, 637.729f},
-    {-320.000f, 637.782f}
-};
-static const int C13_WAY_188_N = 2;
-
-static const vec2 C13_WAY_189[] = {
-    {-312.172f, 637.729f},
-    {-320.000f, 637.782f}
-};
-static const int C13_WAY_189_N = 2;
-
-static const vec2 C13_WAY_190[] = {
-    {-312.172f, 637.729f},
-    {-320.000f, 637.782f}
-};
-static const int C13_WAY_190_N = 2;
+static const int C13_WAY_190_N = 4;
 
 static const vec2 C13_WAY_191[] = {
-    {251.093f, 459.343f},
-    {246.360f, 461.969f}
+    {-308.249f, 461.235f},
+    {-311.852f, 458.709f}
 };
 static const int C13_WAY_191_N = 2;
 
 static const vec2 C13_WAY_192[] = {
+    {-203.318f, 634.368f},
+    {-224.751f, 632.488f},
+    {-229.505f, 632.299f},
+    {-239.033f, 632.966f},
+    {-242.956f, 633.278f},
+    {-251.864f, 634.012f},
+    {-290.106f, 637.440f},
+    {-312.172f, 637.729f}
+};
+static const int C13_WAY_192_N = 8;
+
+static const vec2 C13_WAY_193[] = {
+    {-203.318f, 634.368f},
+    {-224.751f, 632.488f},
+    {-229.505f, 632.299f},
+    {-239.033f, 632.966f},
+    {-242.956f, 633.278f},
+    {-251.864f, 634.012f},
+    {-290.106f, 637.440f},
+    {-312.172f, 637.729f}
+};
+static const int C13_WAY_193_N = 8;
+
+static const vec2 C13_WAY_194[] = {
+    {-203.318f, 634.368f},
+    {-224.751f, 632.488f},
+    {-229.505f, 632.299f},
+    {-239.033f, 632.966f},
+    {-242.956f, 633.278f},
+    {-251.864f, 634.012f},
+    {-290.106f, 637.440f},
+    {-312.172f, 637.729f}
+};
+static const int C13_WAY_194_N = 8;
+
+static const vec2 C13_WAY_195[] = {
+    {-312.172f, 637.729f},
+    {-320.000f, 637.782f}
+};
+static const int C13_WAY_195_N = 2;
+
+static const vec2 C13_WAY_196[] = {
+    {-312.172f, 637.729f},
+    {-320.000f, 637.782f}
+};
+static const int C13_WAY_196_N = 2;
+
+static const vec2 C13_WAY_197[] = {
+    {-312.172f, 637.729f},
+    {-320.000f, 637.782f}
+};
+static const int C13_WAY_197_N = 2;
+
+static const vec2 C13_WAY_198[] = {
+    {314.622f, 700.889f},
+    {311.680f, 691.008f}
+};
+static const int C13_WAY_198_N = 2;
+
+static const vec2 C13_WAY_199[] = {
+    {251.093f, 459.343f},
+    {246.360f, 461.969f}
+};
+static const int C13_WAY_199_N = 2;
+
+static const vec2 C13_WAY_200[] = {
     {251.093f, 459.343f},
     {247.912f, 457.118f},
     {241.510f, 458.231f},
     {234.359f, 456.884f},
     {232.500f, 459.533f}
 };
-static const int C13_WAY_192_N = 5;
+static const int C13_WAY_200_N = 5;
 
-static const vec2 C13_WAY_193[] = {
+static const vec2 C13_WAY_201[] = {
     {223.884f, 471.383f},
     {222.107f, 477.125f},
     {222.413f, 482.288f},
     {196.976f, 516.839f},
     {195.743f, 518.764f}
 };
-static const int C13_WAY_193_N = 5;
+static const int C13_WAY_201_N = 5;
 
-static const vec2 C13_WAY_194[] = {
+static const vec2 C13_WAY_202[] = {
     {223.884f, 471.383f},
     {228.271f, 478.705f}
 };
-static const int C13_WAY_194_N = 2;
+static const int C13_WAY_202_N = 2;
 
-static const vec2 C13_WAY_195[] = {
+static const vec2 C13_WAY_203[] = {
     {-5.620f, 711.872f},
     {0.115f, 708.444f}
 };
-static const int C13_WAY_195_N = 2;
+static const int C13_WAY_203_N = 2;
 
-static const vec2 C13_WAY_196[] = {
+static const vec2 C13_WAY_204[] = {
     {-304.095f, 715.221f},
     {-208.147f, 715.088f},
     {-181.899f, 717.046f},
     {-177.874f, 717.380f},
     {-178.005f, 720.000f}
 };
-static const int C13_WAY_196_N = 5;
+static const int C13_WAY_204_N = 5;
 
-static const vec2 C13_WAY_197[] = {
+static const vec2 C13_WAY_205[] = {
     {99.489f, 671.857f},
     {115.105f, 649.469f},
     {150.480f, 597.325f},
     {159.701f, 582.848f}
 };
-static const int C13_WAY_197_N = 4;
+static const int C13_WAY_205_N = 4;
 
-static const vec2 C13_WAY_198[] = {
+static const vec2 C13_WAY_206[] = {
     {99.489f, 671.857f},
     {115.105f, 649.469f},
     {150.480f, 597.325f},
     {159.701f, 582.848f}
 };
-static const int C13_WAY_198_N = 4;
+static const int C13_WAY_206_N = 4;
 
-static const vec2 C13_WAY_199[] = {
+static const vec2 C13_WAY_207[] = {
     {99.489f, 671.857f},
     {115.105f, 649.469f},
     {150.480f, 597.325f},
     {159.701f, 582.848f}
 };
-static const int C13_WAY_199_N = 4;
+static const int C13_WAY_207_N = 4;
 
-static const vec2 C13_WAY_200[] = {
+static const vec2 C13_WAY_208[] = {
     {222.836f, 541.565f},
     {220.459f, 539.306f},
     {219.158f, 537.626f},
@@ -1755,9 +1806,9 @@ static const vec2 C13_WAY_200[] = {
     {215.038f, 530.337f},
     {214.350f, 529.191f}
 };
-static const int C13_WAY_200_N = 6;
+static const int C13_WAY_208_N = 6;
 
-static const vec2 C13_WAY_201[] = {
+static const vec2 C13_WAY_209[] = {
     {222.836f, 541.565f},
     {220.459f, 539.306f},
     {219.158f, 537.626f},
@@ -1765,9 +1816,9 @@ static const vec2 C13_WAY_201[] = {
     {215.038f, 530.337f},
     {214.350f, 529.191f}
 };
-static const int C13_WAY_201_N = 6;
+static const int C13_WAY_209_N = 6;
 
-static const vec2 C13_WAY_202[] = {
+static const vec2 C13_WAY_210[] = {
     {222.836f, 541.565f},
     {220.459f, 539.306f},
     {219.158f, 537.626f},
@@ -1775,42 +1826,42 @@ static const vec2 C13_WAY_202[] = {
     {215.038f, 530.337f},
     {214.350f, 529.191f}
 };
-static const int C13_WAY_202_N = 6;
+static const int C13_WAY_210_N = 6;
 
-static const vec2 C13_WAY_203[] = {
+static const vec2 C13_WAY_211[] = {
     {237.622f, 454.036f},
     {164.210f, 403.817f}
 };
-static const int C13_WAY_203_N = 2;
+static const int C13_WAY_211_N = 2;
 
-static const vec2 C13_WAY_204[] = {
+static const vec2 C13_WAY_212[] = {
     {241.510f, 458.231f},
     {237.622f, 454.036f}
 };
-static const int C13_WAY_204_N = 2;
+static const int C13_WAY_212_N = 2;
 
-static const vec2 C13_WAY_205[] = {
+static const vec2 C13_WAY_213[] = {
     {164.210f, 403.817f},
     {158.693f, 400.356f},
     {153.865f, 397.330f},
     {149.683f, 394.859f}
 };
-static const int C13_WAY_205_N = 4;
+static const int C13_WAY_213_N = 4;
 
-static const vec2 C13_WAY_206[] = {
+static const vec2 C13_WAY_214[] = {
     {156.276f, 403.861f},
     {158.693f, 400.356f}
 };
-static const int C13_WAY_206_N = 2;
+static const int C13_WAY_214_N = 2;
 
-static const vec2 C13_WAY_207[] = {
+static const vec2 C13_WAY_215[] = {
     {145.631f, 418.539f},
     {149.553f, 412.396f},
     {153.994f, 406.632f}
 };
-static const int C13_WAY_207_N = 3;
+static const int C13_WAY_215_N = 3;
 
-static const vec2 C13_WAY_208[] = {
+static const vec2 C13_WAY_216[] = {
     {164.258f, 586.164f},
     {183.382f, 559.469f},
     {188.149f, 553.683f},
@@ -1818,87 +1869,87 @@ static const vec2 C13_WAY_208[] = {
     {197.691f, 547.574f},
     {202.976f, 546.194f}
 };
-static const int C13_WAY_208_N = 6;
+static const int C13_WAY_216_N = 6;
 
-static const vec2 C13_WAY_209[] = {
+static const vec2 C13_WAY_217[] = {
     {202.417f, 520.166f},
     {196.479f, 522.080f},
     {186.869f, 526.031f}
 };
-static const int C13_WAY_209_N = 3;
+static const int C13_WAY_217_N = 3;
 
-static const vec2 C13_WAY_210[] = {
+static const vec2 C13_WAY_218[] = {
     {241.694f, 578.642f},
     {243.731f, 581.479f},
     {245.835f, 584.562f}
 };
-static const int C13_WAY_210_N = 3;
+static const int C13_WAY_218_N = 3;
 
-static const vec2 C13_WAY_211[] = {
+static const vec2 C13_WAY_219[] = {
     {202.976f, 546.194f},
     {205.005f, 546.617f},
     {208.220f, 547.095f}
 };
-static const int C13_WAY_211_N = 3;
+static const int C13_WAY_219_N = 3;
 
-static const vec2 C13_WAY_212[] = {
+static const vec2 C13_WAY_220[] = {
     {320.000f, 505.120f},
     {277.852f, 479.184f},
     {274.569f, 477.281f}
 };
-static const int C13_WAY_212_N = 3;
+static const int C13_WAY_220_N = 3;
 
-static const vec2 C13_WAY_213[] = {
+static const vec2 C13_WAY_221[] = {
     {153.994f, 406.632f},
     {156.276f, 403.861f}
 };
-static const int C13_WAY_213_N = 2;
+static const int C13_WAY_221_N = 2;
 
-static const vec2 C13_WAY_214[] = {
+static const vec2 C13_WAY_222[] = {
     {123.646f, 403.561f},
     {127.147f, 397.396f},
     {131.015f, 391.120f}
 };
-static const int C13_WAY_214_N = 3;
+static const int C13_WAY_222_N = 3;
 
-static const vec2 C13_WAY_215[] = {
+static const vec2 C13_WAY_223[] = {
     {232.500f, 459.533f},
     {153.994f, 406.632f},
     {145.760f, 401.080f}
 };
-static const int C13_WAY_215_N = 3;
+static const int C13_WAY_223_N = 3;
 
-static const vec2 C13_WAY_216[] = {
+static const vec2 C13_WAY_224[] = {
     {232.500f, 459.533f},
     {231.778f, 461.257f},
     {228.659f, 465.842f},
     {225.669f, 469.169f},
     {223.884f, 471.383f}
 };
-static const int C13_WAY_216_N = 5;
+static const int C13_WAY_224_N = 5;
 
-static const vec2 C13_WAY_217[] = {
+static const vec2 C13_WAY_225[] = {
     {66.226f, 691.386f},
     {61.853f, 694.424f},
     {57.385f, 696.772f}
 };
-static const int C13_WAY_217_N = 3;
+static const int C13_WAY_225_N = 3;
 
-static const vec2 C13_WAY_218[] = {
+static const vec2 C13_WAY_226[] = {
     {66.226f, 691.386f},
     {61.853f, 694.424f},
     {57.385f, 696.772f}
 };
-static const int C13_WAY_218_N = 3;
+static const int C13_WAY_226_N = 3;
 
-static const vec2 C13_WAY_219[] = {
+static const vec2 C13_WAY_227[] = {
     {66.226f, 691.386f},
     {61.853f, 694.424f},
     {57.385f, 696.772f}
 };
-static const int C13_WAY_219_N = 3;
+static const int C13_WAY_227_N = 3;
 
-static const vec2 C13_WAY_220[] = {
+static const vec2 C13_WAY_228[] = {
     {101.763f, 619.847f},
     {99.720f, 622.907f},
     {97.445f, 626.001f},
@@ -1907,77 +1958,77 @@ static const vec2 C13_WAY_220[] = {
     {66.893f, 670.922f},
     {65.912f, 672.469f}
 };
-static const int C13_WAY_220_N = 7;
+static const int C13_WAY_228_N = 7;
 
-static const vec2 C13_WAY_221[] = {
+static const vec2 C13_WAY_229[] = {
     {138.343f, 413.465f},
     {142.191f, 407.367f}
 };
-static const int C13_WAY_221_N = 2;
+static const int C13_WAY_229_N = 2;
 
-static const vec2 C13_WAY_222[] = {
+static const vec2 C13_WAY_230[] = {
     {138.343f, 413.465f},
     {142.191f, 407.367f}
 };
-static const int C13_WAY_222_N = 2;
+static const int C13_WAY_230_N = 2;
 
-static const vec2 C13_WAY_223[] = {
+static const vec2 C13_WAY_231[] = {
     {138.343f, 413.465f},
     {142.191f, 407.367f}
 };
-static const int C13_WAY_223_N = 2;
+static const int C13_WAY_231_N = 2;
 
-static const vec2 C13_WAY_224[] = {
+static const vec2 C13_WAY_232[] = {
     {267.622f, 569.751f},
     {264.510f, 564.176f}
 };
-static const int C13_WAY_224_N = 2;
+static const int C13_WAY_232_N = 2;
 
-static const vec2 C13_WAY_225[] = {
+static const vec2 C13_WAY_233[] = {
     {196.479f, 522.080f},
     {196.104f, 520.178f},
     {195.743f, 518.764f}
 };
-static const int C13_WAY_225_N = 3;
+static const int C13_WAY_233_N = 3;
 
-static const vec2 C13_WAY_226[] = {
+static const vec2 C13_WAY_234[] = {
     {286.985f, 681.171f},
     {285.950f, 681.916f},
     {284.928f, 682.629f}
 };
-static const int C13_WAY_226_N = 3;
+static const int C13_WAY_234_N = 3;
 
-static const vec2 C13_WAY_227[] = {
+static const vec2 C13_WAY_235[] = {
     {286.985f, 681.171f},
     {285.950f, 681.916f},
     {284.928f, 682.629f}
 };
-static const int C13_WAY_227_N = 3;
+static const int C13_WAY_235_N = 3;
 
-static const vec2 C13_WAY_228[] = {
+static const vec2 C13_WAY_236[] = {
     {286.985f, 681.171f},
     {285.950f, 681.916f},
     {284.928f, 682.629f}
 };
-static const int C13_WAY_228_N = 3;
+static const int C13_WAY_236_N = 3;
 
-static const vec2 C13_WAY_229[] = {
+static const vec2 C13_WAY_237[] = {
     {130.749f, 663.656f},
     {119.634f, 670.644f},
     {110.515f, 676.219f},
     {94.646f, 686.790f},
     {86.916f, 689.650f}
 };
-static const int C13_WAY_229_N = 5;
+static const int C13_WAY_237_N = 5;
 
-static const vec2 C13_WAY_230[] = {
+static const vec2 C13_WAY_238[] = {
     {-86.564f, 561.550f},
     {-90.180f, 559.124f},
     {-86.026f, 552.982f}
 };
-static const int C13_WAY_230_N = 3;
+static const int C13_WAY_238_N = 3;
 
-static const vec2 C13_WAY_231[] = {
+static const vec2 C13_WAY_239[] = {
     {214.350f, 529.191f},
     {213.444f, 527.911f},
     {212.708f, 527.422f},
@@ -2008,9 +2059,9 @@ static const vec2 C13_WAY_231[] = {
     {81.597f, 676.219f},
     {76.469f, 682.250f}
 };
-static const int C13_WAY_231_N = 29;
+static const int C13_WAY_239_N = 29;
 
-static const vec2 C13_WAY_232[] = {
+static const vec2 C13_WAY_240[] = {
     {214.350f, 529.191f},
     {213.444f, 527.911f},
     {212.708f, 527.422f},
@@ -2041,9 +2092,9 @@ static const vec2 C13_WAY_232[] = {
     {81.597f, 676.219f},
     {76.469f, 682.250f}
 };
-static const int C13_WAY_232_N = 29;
+static const int C13_WAY_240_N = 29;
 
-static const vec2 C13_WAY_233[] = {
+static const vec2 C13_WAY_241[] = {
     {214.350f, 529.191f},
     {213.444f, 527.911f},
     {212.708f, 527.422f},
@@ -2074,184 +2125,184 @@ static const vec2 C13_WAY_233[] = {
     {81.597f, 676.219f},
     {76.469f, 682.250f}
 };
-static const int C13_WAY_233_N = 29;
+static const int C13_WAY_241_N = 29;
 
-static const vec2 C13_WAY_234[] = {
+static const vec2 C13_WAY_242[] = {
     {319.254f, 538.115f},
     {320.000f, 536.797f}
 };
-static const int C13_WAY_234_N = 2;
+static const int C13_WAY_242_N = 2;
 
-static const vec2 C13_WAY_235[] = {
+static const vec2 C13_WAY_243[] = {
     {-125.432f, 704.850f},
     {-127.387f, 719.439f},
     {-127.459f, 720.000f}
 };
-static const int C13_WAY_235_N = 3;
+static const int C13_WAY_243_N = 3;
 
-static const vec2 C13_WAY_236[] = {
+static const vec2 C13_WAY_244[] = {
     {69.290f, 439.759f},
     {21.003f, 407.367f}
 };
-static const int C13_WAY_236_N = 2;
+static const int C13_WAY_244_N = 2;
 
-static const vec2 C13_WAY_237[] = {
+static const vec2 C13_WAY_245[] = {
     {151.631f, 543.568f},
     {132.663f, 531.172f},
     {90.131f, 501.628f},
     {42.000f, 468.312f},
     {-0.416f, 438.902f}
 };
-static const int C13_WAY_237_N = 5;
+static const int C13_WAY_245_N = 5;
 
-static const vec2 C13_WAY_238[] = {
+static const vec2 C13_WAY_246[] = {
     {-177.874f, 717.380f},
     {-151.619f, 719.238f},
     {-140.646f, 720.000f}
 };
-static const int C13_WAY_238_N = 3;
+static const int C13_WAY_246_N = 3;
 
-static const vec2 C13_WAY_239[] = {
+static const vec2 C13_WAY_247[] = {
     {-16.634f, 720.000f},
     {-16.421f, 719.939f},
     {-13.091f, 716.512f},
     {-11.756f, 715.689f},
     {-5.620f, 711.872f}
 };
-static const int C13_WAY_239_N = 5;
+static const int C13_WAY_247_N = 5;
 
-static const vec2 C13_WAY_240[] = {
+static const vec2 C13_WAY_248[] = {
     {237.301f, 462.058f},
     {234.482f, 464.673f},
     {232.262f, 468.390f}
 };
-static const int C13_WAY_240_N = 3;
-
-static const vec2 C13_WAY_241[] = {
-    {-86.026f, 552.982f},
-    {-79.242f, 542.933f}
-};
-static const int C13_WAY_241_N = 2;
-
-static const vec2 C13_WAY_242[] = {
-    {271.062f, 639.320f},
-    {262.766f, 642.247f}
-};
-static const int C13_WAY_242_N = 2;
-
-static const vec2 C13_WAY_243[] = {
-    {245.835f, 584.562f},
-    {243.724f, 586.542f},
-    {240.482f, 588.901f}
-};
-static const int C13_WAY_243_N = 3;
-
-static const vec2 C13_WAY_244[] = {
-    {284.928f, 682.629f},
-    {277.123f, 688.070f}
-};
-static const int C13_WAY_244_N = 2;
-
-static const vec2 C13_WAY_245[] = {
-    {284.928f, 682.629f},
-    {277.123f, 688.070f}
-};
-static const int C13_WAY_245_N = 2;
-
-static const vec2 C13_WAY_246[] = {
-    {284.928f, 682.629f},
-    {277.123f, 688.070f}
-};
-static const int C13_WAY_246_N = 2;
-
-static const vec2 C13_WAY_247[] = {
-    {288.095f, 680.359f},
-    {286.985f, 681.171f}
-};
-static const int C13_WAY_247_N = 2;
-
-static const vec2 C13_WAY_248[] = {
-    {288.095f, 680.359f},
-    {286.985f, 681.171f}
-};
-static const int C13_WAY_248_N = 2;
+static const int C13_WAY_248_N = 3;
 
 static const vec2 C13_WAY_249[] = {
-    {288.095f, 680.359f},
-    {286.985f, 681.171f}
+    {-86.026f, 552.982f},
+    {-79.242f, 542.933f}
 };
 static const int C13_WAY_249_N = 2;
 
 static const vec2 C13_WAY_250[] = {
-    {277.123f, 688.070f},
-    {176.130f, 720.000f}
+    {271.062f, 639.320f},
+    {262.766f, 642.247f}
 };
 static const int C13_WAY_250_N = 2;
 
 static const vec2 C13_WAY_251[] = {
-    {277.123f, 688.070f},
-    {176.130f, 720.000f}
+    {245.835f, 584.562f},
+    {243.724f, 586.542f},
+    {240.482f, 588.901f}
 };
-static const int C13_WAY_251_N = 2;
+static const int C13_WAY_251_N = 3;
 
 static const vec2 C13_WAY_252[] = {
-    {277.123f, 688.070f},
-    {176.130f, 720.000f}
+    {284.928f, 682.629f},
+    {277.123f, 688.070f}
 };
 static const int C13_WAY_252_N = 2;
 
 static const vec2 C13_WAY_253[] = {
-    {232.779f, 546.116f},
-    {222.836f, 541.565f}
+    {284.928f, 682.629f},
+    {277.123f, 688.070f}
 };
 static const int C13_WAY_253_N = 2;
 
 static const vec2 C13_WAY_254[] = {
-    {232.779f, 546.116f},
-    {222.836f, 541.565f}
+    {284.928f, 682.629f},
+    {277.123f, 688.070f}
 };
 static const int C13_WAY_254_N = 2;
 
 static const vec2 C13_WAY_255[] = {
-    {232.779f, 546.116f},
-    {222.836f, 541.565f}
+    {288.095f, 680.359f},
+    {286.985f, 681.171f}
 };
 static const int C13_WAY_255_N = 2;
 
 static const vec2 C13_WAY_256[] = {
-    {-206.233f, 668.085f},
-    {-212.335f, 668.052f},
-    {-217.648f, 668.007f}
+    {288.095f, 680.359f},
+    {286.985f, 681.171f}
 };
-static const int C13_WAY_256_N = 3;
+static const int C13_WAY_256_N = 2;
 
 static const vec2 C13_WAY_257[] = {
-    {-217.648f, 668.007f},
-    {-237.827f, 669.353f},
-    {-241.853f, 639.676f}
+    {288.095f, 680.359f},
+    {286.985f, 681.171f}
 };
-static const int C13_WAY_257_N = 3;
+static const int C13_WAY_257_N = 2;
 
 static const vec2 C13_WAY_258[] = {
-    {-241.853f, 639.676f},
-    {-242.956f, 633.278f},
-    {-242.663f, 628.493f}
+    {277.123f, 688.070f},
+    {176.130f, 720.000f}
 };
-static const int C13_WAY_258_N = 3;
+static const int C13_WAY_258_N = 2;
 
 static const vec2 C13_WAY_259[] = {
-    {-212.472f, 669.609f},
-    {-212.335f, 668.052f}
+    {277.123f, 688.070f},
+    {176.130f, 720.000f}
 };
 static const int C13_WAY_259_N = 2;
 
 static const vec2 C13_WAY_260[] = {
-    {-203.318f, 634.368f},
-    {-202.460f, 629.094f}
+    {277.123f, 688.070f},
+    {176.130f, 720.000f}
 };
 static const int C13_WAY_260_N = 2;
 
 static const vec2 C13_WAY_261[] = {
+    {232.779f, 546.116f},
+    {222.836f, 541.565f}
+};
+static const int C13_WAY_261_N = 2;
+
+static const vec2 C13_WAY_262[] = {
+    {232.779f, 546.116f},
+    {222.836f, 541.565f}
+};
+static const int C13_WAY_262_N = 2;
+
+static const vec2 C13_WAY_263[] = {
+    {232.779f, 546.116f},
+    {222.836f, 541.565f}
+};
+static const int C13_WAY_263_N = 2;
+
+static const vec2 C13_WAY_264[] = {
+    {-206.233f, 668.085f},
+    {-212.335f, 668.052f},
+    {-217.648f, 668.007f}
+};
+static const int C13_WAY_264_N = 3;
+
+static const vec2 C13_WAY_265[] = {
+    {-217.648f, 668.007f},
+    {-237.827f, 669.353f},
+    {-241.853f, 639.676f}
+};
+static const int C13_WAY_265_N = 3;
+
+static const vec2 C13_WAY_266[] = {
+    {-241.853f, 639.676f},
+    {-242.956f, 633.278f},
+    {-242.663f, 628.493f}
+};
+static const int C13_WAY_266_N = 3;
+
+static const vec2 C13_WAY_267[] = {
+    {-212.472f, 669.609f},
+    {-212.335f, 668.052f}
+};
+static const int C13_WAY_267_N = 2;
+
+static const vec2 C13_WAY_268[] = {
+    {-203.318f, 634.368f},
+    {-202.460f, 629.094f}
+};
+static const int C13_WAY_268_N = 2;
+
+static const vec2 C13_WAY_269[] = {
     {-27.591f, 680.982f},
     {-20.521f, 690.729f},
     {-15.624f, 702.936f},
@@ -2259,9 +2310,9 @@ static const vec2 C13_WAY_261[] = {
     {-10.237f, 719.516f},
     {-9.925f, 720.000f}
 };
-static const int C13_WAY_261_N = 6;
+static const int C13_WAY_269_N = 6;
 
-static const vec2 C13_WAY_262[] = {
+static const vec2 C13_WAY_270[] = {
     {-1.574f, 715.266f},
     {-5.620f, 711.872f},
     {-11.252f, 702.825f},
@@ -2271,9 +2322,9 @@ static const vec2 C13_WAY_262[] = {
     {-23.933f, 683.485f},
     {-27.591f, 680.982f}
 };
-static const int C13_WAY_262_N = 8;
+static const int C13_WAY_270_N = 8;
 
-static const vec2 C13_WAY_263[] = {
+static const vec2 C13_WAY_271[] = {
     {-1.574f, 715.266f},
     {-5.620f, 711.872f},
     {-11.252f, 702.825f},
@@ -2283,9 +2334,9 @@ static const vec2 C13_WAY_263[] = {
     {-23.933f, 683.485f},
     {-27.591f, 680.982f}
 };
-static const int C13_WAY_263_N = 8;
+static const int C13_WAY_271_N = 8;
 
-static const vec2 C13_WAY_264[] = {
+static const vec2 C13_WAY_272[] = {
     {-1.574f, 715.266f},
     {-5.620f, 711.872f},
     {-11.252f, 702.825f},
@@ -2295,32 +2346,32 @@ static const vec2 C13_WAY_264[] = {
     {-23.933f, 683.485f},
     {-27.591f, 680.982f}
 };
-static const int C13_WAY_264_N = 8;
+static const int C13_WAY_272_N = 8;
 
-static const vec2 C13_WAY_265[] = {
+static const vec2 C13_WAY_273[] = {
     {-137.616f, 641.401f},
     {-137.017f, 636.271f}
 };
-static const int C13_WAY_265_N = 2;
+static const int C13_WAY_273_N = 2;
 
-static const vec2 C13_WAY_266[] = {
+static const vec2 C13_WAY_274[] = {
     {-61.814f, 661.776f},
     {-60.663f, 658.359f}
 };
-static const int C13_WAY_266_N = 2;
+static const int C13_WAY_274_N = 2;
 
-static const vec2 C13_WAY_267[] = {
+static const vec2 C13_WAY_275[] = {
     {138.595f, 595.166f},
     {141.381f, 590.559f}
 };
-static const int C13_WAY_267_N = 2;
+static const int C13_WAY_275_N = 2;
 
-static const vec2 C13_WAY_268[] = {
+static const vec2 C13_WAY_276[] = {
     {137.240f, 609.320f},
     {140.448f, 605.025f},
     {147.653f, 595.244f}
 };
-static const int C13_WAY_268_N = 3;
+static const int C13_WAY_276_N = 3;
 
 static const GtamsWay C13_WAYS[] = {
     {C13_WAY_0, C13_WAY_0_N, 2.60f, 0.00f, 1, ""},
@@ -2402,269 +2453,276 @@ static const GtamsWay C13_WAYS[] = {
     {C13_WAY_76, C13_WAY_76_N, 5.20f, 0.00f, 0, "Blauwbrug"},
     {C13_WAY_77, C13_WAY_77_N, 2.00f, -3.74f, 2, "Blauwbrug"},
     {C13_WAY_78, C13_WAY_78_N, 2.00f, 3.74f, 2, "Blauwbrug"},
-    {C13_WAY_79, C13_WAY_79_N, 2.60f, 0.00f, 1, "Weesperstraat"},
-    {C13_WAY_80, C13_WAY_80_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_81, C13_WAY_81_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_82, C13_WAY_82_N, 5.20f, 0.00f, 0, "Nieuwe Doelenstraat"},
-    {C13_WAY_83, C13_WAY_83_N, 2.00f, -3.74f, 2, "Nieuwe Doelenstraat"},
-    {C13_WAY_84, C13_WAY_84_N, 2.00f, 3.74f, 2, "Nieuwe Doelenstraat"},
-    {C13_WAY_85, C13_WAY_85_N, 5.20f, 0.00f, 0, "Staalstraat"},
-    {C13_WAY_86, C13_WAY_86_N, 2.00f, -3.74f, 2, "Staalstraat"},
-    {C13_WAY_87, C13_WAY_87_N, 2.00f, 3.74f, 2, "Staalstraat"},
-    {C13_WAY_88, C13_WAY_88_N, 5.20f, 0.00f, 0, "Blauwbrug"},
-    {C13_WAY_89, C13_WAY_89_N, 2.00f, -3.74f, 2, "Blauwbrug"},
-    {C13_WAY_90, C13_WAY_90_N, 2.00f, 3.74f, 2, "Blauwbrug"},
-    {C13_WAY_91, C13_WAY_91_N, 5.20f, 0.00f, 0, "Blauwbrug"},
-    {C13_WAY_92, C13_WAY_92_N, 2.00f, -3.74f, 2, "Blauwbrug"},
-    {C13_WAY_93, C13_WAY_93_N, 2.00f, 3.74f, 2, "Blauwbrug"},
-    {C13_WAY_94, C13_WAY_94_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_95, C13_WAY_95_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_96, C13_WAY_96_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_97, C13_WAY_97_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_98, C13_WAY_98_N, 5.20f, 0.00f, 0, "Staalkade"},
-    {C13_WAY_99, C13_WAY_99_N, 2.00f, -3.74f, 2, "Staalkade"},
-    {C13_WAY_100, C13_WAY_100_N, 2.00f, 3.74f, 2, "Staalkade"},
-    {C13_WAY_101, C13_WAY_101_N, 2.60f, 0.00f, 1, "Staalstraat"},
-    {C13_WAY_102, C13_WAY_102_N, 2.30f, 0.00f, 2, "Lange Houtgang"},
-    {C13_WAY_103, C13_WAY_103_N, 5.20f, 0.00f, 0, "Kloveniersburgwal"},
-    {C13_WAY_104, C13_WAY_104_N, 2.00f, -3.74f, 2, "Kloveniersburgwal"},
-    {C13_WAY_105, C13_WAY_105_N, 2.00f, 3.74f, 2, "Kloveniersburgwal"},
-    {C13_WAY_106, C13_WAY_106_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_107, C13_WAY_107_N, 5.20f, 0.00f, 0, "Jodenbreestraat"},
-    {C13_WAY_108, C13_WAY_108_N, 2.00f, -3.74f, 2, "Jodenbreestraat"},
-    {C13_WAY_109, C13_WAY_109_N, 2.00f, 3.74f, 2, "Jodenbreestraat"},
-    {C13_WAY_110, C13_WAY_110_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_111, C13_WAY_111_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_112, C13_WAY_112_N, 3.40f, 0.00f, 2, "Jonas Daniël Meijerplein"},
-    {C13_WAY_113, C13_WAY_113_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_114, C13_WAY_114_N, 2.30f, 0.00f, 2, "Meester Visserplein"},
-    {C13_WAY_115, C13_WAY_115_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_116, C13_WAY_116_N, 2.60f, 0.00f, 1, "Jodenbreestraat"},
-    {C13_WAY_117, C13_WAY_117_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_79, C13_WAY_79_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_80, C13_WAY_80_N, 2.60f, 0.00f, 1, "Weesperstraat"},
+    {C13_WAY_81, C13_WAY_81_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_82, C13_WAY_82_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_83, C13_WAY_83_N, 5.20f, 0.00f, 0, "Aluminiumbrug"},
+    {C13_WAY_84, C13_WAY_84_N, 2.00f, -3.74f, 2, "Aluminiumbrug"},
+    {C13_WAY_85, C13_WAY_85_N, 2.00f, 3.74f, 2, "Aluminiumbrug"},
+    {C13_WAY_86, C13_WAY_86_N, 5.20f, 0.00f, 0, "Nieuwe Doelenstraat"},
+    {C13_WAY_87, C13_WAY_87_N, 2.00f, -3.74f, 2, "Nieuwe Doelenstraat"},
+    {C13_WAY_88, C13_WAY_88_N, 2.00f, 3.74f, 2, "Nieuwe Doelenstraat"},
+    {C13_WAY_89, C13_WAY_89_N, 5.20f, 0.00f, 0, "Staalstraat"},
+    {C13_WAY_90, C13_WAY_90_N, 2.00f, -3.74f, 2, "Staalstraat"},
+    {C13_WAY_91, C13_WAY_91_N, 2.00f, 3.74f, 2, "Staalstraat"},
+    {C13_WAY_92, C13_WAY_92_N, 5.20f, 0.00f, 0, "Staalstraat"},
+    {C13_WAY_93, C13_WAY_93_N, 2.00f, -3.74f, 2, "Staalstraat"},
+    {C13_WAY_94, C13_WAY_94_N, 2.00f, 3.74f, 2, "Staalstraat"},
+    {C13_WAY_95, C13_WAY_95_N, 5.20f, 0.00f, 0, "Blauwbrug"},
+    {C13_WAY_96, C13_WAY_96_N, 2.00f, -3.74f, 2, "Blauwbrug"},
+    {C13_WAY_97, C13_WAY_97_N, 2.00f, 3.74f, 2, "Blauwbrug"},
+    {C13_WAY_98, C13_WAY_98_N, 5.20f, 0.00f, 0, "Blauwbrug"},
+    {C13_WAY_99, C13_WAY_99_N, 2.00f, -3.74f, 2, "Blauwbrug"},
+    {C13_WAY_100, C13_WAY_100_N, 2.00f, 3.74f, 2, "Blauwbrug"},
+    {C13_WAY_101, C13_WAY_101_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_102, C13_WAY_102_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_103, C13_WAY_103_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_104, C13_WAY_104_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_105, C13_WAY_105_N, 5.20f, 0.00f, 0, "Staalkade"},
+    {C13_WAY_106, C13_WAY_106_N, 2.00f, -3.74f, 2, "Staalkade"},
+    {C13_WAY_107, C13_WAY_107_N, 2.00f, 3.74f, 2, "Staalkade"},
+    {C13_WAY_108, C13_WAY_108_N, 2.60f, 0.00f, 1, "Staalstraat"},
+    {C13_WAY_109, C13_WAY_109_N, 2.30f, 0.00f, 2, "Lange Houtgang"},
+    {C13_WAY_110, C13_WAY_110_N, 5.20f, 0.00f, 0, "Kloveniersburgwal"},
+    {C13_WAY_111, C13_WAY_111_N, 2.00f, -3.74f, 2, "Kloveniersburgwal"},
+    {C13_WAY_112, C13_WAY_112_N, 2.00f, 3.74f, 2, "Kloveniersburgwal"},
+    {C13_WAY_113, C13_WAY_113_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_114, C13_WAY_114_N, 5.20f, 0.00f, 0, "Jodenbreestraat"},
+    {C13_WAY_115, C13_WAY_115_N, 2.00f, -3.74f, 2, "Jodenbreestraat"},
+    {C13_WAY_116, C13_WAY_116_N, 2.00f, 3.74f, 2, "Jodenbreestraat"},
+    {C13_WAY_117, C13_WAY_117_N, 2.30f, 0.00f, 2, ""},
     {C13_WAY_118, C13_WAY_118_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_119, C13_WAY_119_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_120, C13_WAY_120_N, 5.20f, 0.00f, 0, "Amstel"},
-    {C13_WAY_121, C13_WAY_121_N, 2.00f, -3.74f, 2, "Amstel"},
-    {C13_WAY_122, C13_WAY_122_N, 2.00f, 3.74f, 2, "Amstel"},
-    {C13_WAY_123, C13_WAY_123_N, 5.20f, 0.00f, 0, "Waterlooplein"},
-    {C13_WAY_124, C13_WAY_124_N, 2.00f, -3.74f, 2, "Waterlooplein"},
-    {C13_WAY_125, C13_WAY_125_N, 2.00f, 3.74f, 2, "Waterlooplein"},
-    {C13_WAY_126, C13_WAY_126_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_127, C13_WAY_127_N, 2.30f, 0.00f, 2, "Vendelstraat"},
-    {C13_WAY_128, C13_WAY_128_N, 2.30f, 0.00f, 2, "Vendelstraat"},
-    {C13_WAY_129, C13_WAY_129_N, 2.30f, 0.00f, 2, "Meester Visserplein"},
-    {C13_WAY_130, C13_WAY_130_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_131, C13_WAY_131_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_132, C13_WAY_132_N, 2.30f, 0.00f, 2, "Verversstraat"},
+    {C13_WAY_119, C13_WAY_119_N, 3.40f, 0.00f, 2, "Jonas Daniël Meijerplein"},
+    {C13_WAY_120, C13_WAY_120_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_121, C13_WAY_121_N, 2.30f, 0.00f, 2, "Meester Visserplein"},
+    {C13_WAY_122, C13_WAY_122_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_123, C13_WAY_123_N, 2.60f, 0.00f, 1, "Jodenbreestraat"},
+    {C13_WAY_124, C13_WAY_124_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_125, C13_WAY_125_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_126, C13_WAY_126_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_127, C13_WAY_127_N, 5.20f, 0.00f, 0, "Amstel"},
+    {C13_WAY_128, C13_WAY_128_N, 2.00f, -3.74f, 2, "Amstel"},
+    {C13_WAY_129, C13_WAY_129_N, 2.00f, 3.74f, 2, "Amstel"},
+    {C13_WAY_130, C13_WAY_130_N, 5.20f, 0.00f, 0, "Waterlooplein"},
+    {C13_WAY_131, C13_WAY_131_N, 2.00f, -3.74f, 2, "Waterlooplein"},
+    {C13_WAY_132, C13_WAY_132_N, 2.00f, 3.74f, 2, "Waterlooplein"},
     {C13_WAY_133, C13_WAY_133_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_134, C13_WAY_134_N, 3.40f, 0.00f, 2, "Verversstraat"},
-    {C13_WAY_135, C13_WAY_135_N, 2.20f, 0.00f, 1, "Verversstraat"},
-    {C13_WAY_136, C13_WAY_136_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_137, C13_WAY_137_N, 5.20f, 0.00f, 0, "Kloveniersburgwal"},
-    {C13_WAY_138, C13_WAY_138_N, 2.00f, -3.74f, 2, "Kloveniersburgwal"},
-    {C13_WAY_139, C13_WAY_139_N, 2.00f, 3.74f, 2, "Kloveniersburgwal"},
-    {C13_WAY_140, C13_WAY_140_N, 5.20f, 0.00f, 0, "Nieuwe Doelenstraat"},
-    {C13_WAY_141, C13_WAY_141_N, 2.00f, -3.74f, 2, "Nieuwe Doelenstraat"},
-    {C13_WAY_142, C13_WAY_142_N, 2.00f, 3.74f, 2, "Nieuwe Doelenstraat"},
-    {C13_WAY_143, C13_WAY_143_N, 5.20f, 0.00f, 0, "Amstel"},
-    {C13_WAY_144, C13_WAY_144_N, 2.00f, -3.74f, 2, "Amstel"},
-    {C13_WAY_145, C13_WAY_145_N, 2.00f, 3.74f, 2, "Amstel"},
-    {C13_WAY_146, C13_WAY_146_N, 5.20f, 0.00f, 0, "Blauwbrug"},
-    {C13_WAY_147, C13_WAY_147_N, 2.00f, -3.74f, 2, "Blauwbrug"},
-    {C13_WAY_148, C13_WAY_148_N, 2.00f, 3.74f, 2, "Blauwbrug"},
-    {C13_WAY_149, C13_WAY_149_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_150, C13_WAY_150_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_151, C13_WAY_151_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_152, C13_WAY_152_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_153, C13_WAY_153_N, 2.30f, 0.00f, 2, "Meester Visserplein"},
-    {C13_WAY_154, C13_WAY_154_N, 5.20f, 0.00f, 0, "Meester Visserplein"},
-    {C13_WAY_155, C13_WAY_155_N, 2.00f, -3.74f, 2, "Meester Visserplein"},
-    {C13_WAY_156, C13_WAY_156_N, 2.00f, 3.74f, 2, "Meester Visserplein"},
-    {C13_WAY_157, C13_WAY_157_N, 5.20f, 0.00f, 0, "Amstel"},
-    {C13_WAY_158, C13_WAY_158_N, 2.00f, -3.74f, 2, "Amstel"},
-    {C13_WAY_159, C13_WAY_159_N, 2.00f, 3.74f, 2, "Amstel"},
-    {C13_WAY_160, C13_WAY_160_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_161, C13_WAY_161_N, 2.30f, 0.00f, 2, "Metrostation Waterlooplein"},
-    {C13_WAY_162, C13_WAY_162_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_163, C13_WAY_163_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_164, C13_WAY_164_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_165, C13_WAY_165_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_166, C13_WAY_166_N, 3.40f, 0.00f, 2, "Wagenstraat"},
+    {C13_WAY_134, C13_WAY_134_N, 2.30f, 0.00f, 2, "Vendelstraat"},
+    {C13_WAY_135, C13_WAY_135_N, 2.30f, 0.00f, 2, "Vendelstraat"},
+    {C13_WAY_136, C13_WAY_136_N, 2.30f, 0.00f, 2, "Meester Visserplein"},
+    {C13_WAY_137, C13_WAY_137_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_138, C13_WAY_138_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_139, C13_WAY_139_N, 2.30f, 0.00f, 2, "Verversstraat"},
+    {C13_WAY_140, C13_WAY_140_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_141, C13_WAY_141_N, 3.40f, 0.00f, 2, "Verversstraat"},
+    {C13_WAY_142, C13_WAY_142_N, 2.20f, 0.00f, 1, "Verversstraat"},
+    {C13_WAY_143, C13_WAY_143_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_144, C13_WAY_144_N, 5.20f, 0.00f, 0, "Kloveniersburgwal"},
+    {C13_WAY_145, C13_WAY_145_N, 2.00f, -3.74f, 2, "Kloveniersburgwal"},
+    {C13_WAY_146, C13_WAY_146_N, 2.00f, 3.74f, 2, "Kloveniersburgwal"},
+    {C13_WAY_147, C13_WAY_147_N, 5.20f, 0.00f, 0, "Nieuwe Doelenstraat"},
+    {C13_WAY_148, C13_WAY_148_N, 2.00f, -3.74f, 2, "Nieuwe Doelenstraat"},
+    {C13_WAY_149, C13_WAY_149_N, 2.00f, 3.74f, 2, "Nieuwe Doelenstraat"},
+    {C13_WAY_150, C13_WAY_150_N, 5.20f, 0.00f, 0, "Amstel"},
+    {C13_WAY_151, C13_WAY_151_N, 2.00f, -3.74f, 2, "Amstel"},
+    {C13_WAY_152, C13_WAY_152_N, 2.00f, 3.74f, 2, "Amstel"},
+    {C13_WAY_153, C13_WAY_153_N, 5.20f, 0.00f, 0, "Blauwbrug"},
+    {C13_WAY_154, C13_WAY_154_N, 2.00f, -3.74f, 2, "Blauwbrug"},
+    {C13_WAY_155, C13_WAY_155_N, 2.00f, 3.74f, 2, "Blauwbrug"},
+    {C13_WAY_156, C13_WAY_156_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_157, C13_WAY_157_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_158, C13_WAY_158_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_159, C13_WAY_159_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_160, C13_WAY_160_N, 2.30f, 0.00f, 2, "Meester Visserplein"},
+    {C13_WAY_161, C13_WAY_161_N, 5.20f, 0.00f, 0, "Meester Visserplein"},
+    {C13_WAY_162, C13_WAY_162_N, 2.00f, -3.74f, 2, "Meester Visserplein"},
+    {C13_WAY_163, C13_WAY_163_N, 2.00f, 3.74f, 2, "Meester Visserplein"},
+    {C13_WAY_164, C13_WAY_164_N, 5.20f, 0.00f, 0, "Amstel"},
+    {C13_WAY_165, C13_WAY_165_N, 2.00f, -3.74f, 2, "Amstel"},
+    {C13_WAY_166, C13_WAY_166_N, 2.00f, 3.74f, 2, "Amstel"},
     {C13_WAY_167, C13_WAY_167_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_168, C13_WAY_168_N, 5.20f, 0.00f, 0, "Kloveniersburgwal"},
-    {C13_WAY_169, C13_WAY_169_N, 2.00f, -3.74f, 2, "Kloveniersburgwal"},
-    {C13_WAY_170, C13_WAY_170_N, 2.00f, 3.74f, 2, "Kloveniersburgwal"},
+    {C13_WAY_168, C13_WAY_168_N, 2.30f, 0.00f, 2, "Metrostation Waterlooplein"},
+    {C13_WAY_169, C13_WAY_169_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_170, C13_WAY_170_N, 2.30f, 0.00f, 2, ""},
     {C13_WAY_171, C13_WAY_171_N, 2.30f, 0.00f, 2, ""},
     {C13_WAY_172, C13_WAY_172_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_173, C13_WAY_173_N, 2.60f, 0.00f, 1, "Ir. B. Bijvoetbrug"},
-    {C13_WAY_174, C13_WAY_174_N, 2.60f, 0.00f, 1, "Blauwbrug"},
-    {C13_WAY_175, C13_WAY_175_N, 2.60f, 0.00f, 1, "Rembrandtplein"},
-    {C13_WAY_176, C13_WAY_176_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_177, C13_WAY_177_N, 5.20f, 0.00f, 0, "Groenburgwal"},
-    {C13_WAY_178, C13_WAY_178_N, 2.00f, -3.74f, 2, "Groenburgwal"},
-    {C13_WAY_179, C13_WAY_179_N, 2.00f, 3.74f, 2, "Groenburgwal"},
-    {C13_WAY_180, C13_WAY_180_N, 5.20f, 0.00f, 0, "Kloveniersburgwal"},
-    {C13_WAY_181, C13_WAY_181_N, 2.00f, -3.74f, 2, "Kloveniersburgwal"},
-    {C13_WAY_182, C13_WAY_182_N, 2.00f, 3.74f, 2, "Kloveniersburgwal"},
-    {C13_WAY_183, C13_WAY_183_N, 2.30f, 0.00f, 2, "Oudemanhuispoort"},
-    {C13_WAY_184, C13_WAY_184_N, 2.30f, 0.00f, 2, "Vendelstraat"},
-    {C13_WAY_185, C13_WAY_185_N, 5.20f, 0.00f, 0, "Amstel"},
-    {C13_WAY_186, C13_WAY_186_N, 2.00f, -3.74f, 2, "Amstel"},
-    {C13_WAY_187, C13_WAY_187_N, 2.00f, 3.74f, 2, "Amstel"},
-    {C13_WAY_188, C13_WAY_188_N, 5.20f, 0.00f, 0, "Amstel"},
-    {C13_WAY_189, C13_WAY_189_N, 2.00f, -3.74f, 2, "Amstel"},
-    {C13_WAY_190, C13_WAY_190_N, 2.00f, 3.74f, 2, "Amstel"},
-    {C13_WAY_191, C13_WAY_191_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_192, C13_WAY_192_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_193, C13_WAY_193_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_194, C13_WAY_194_N, 2.60f, 0.00f, 1, "Jodenbreestraat"},
-    {C13_WAY_195, C13_WAY_195_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_196, C13_WAY_196_N, 3.40f, 0.00f, 2, "Rembrandtplein"},
-    {C13_WAY_197, C13_WAY_197_N, 5.20f, 0.00f, 0, "Waterlooplein"},
-    {C13_WAY_198, C13_WAY_198_N, 2.00f, -3.74f, 2, "Waterlooplein"},
-    {C13_WAY_199, C13_WAY_199_N, 2.00f, 3.74f, 2, "Waterlooplein"},
-    {C13_WAY_200, C13_WAY_200_N, 5.20f, 0.00f, 0, "Waterlooplein"},
-    {C13_WAY_201, C13_WAY_201_N, 2.00f, -3.74f, 2, "Waterlooplein"},
-    {C13_WAY_202, C13_WAY_202_N, 2.00f, 3.74f, 2, "Waterlooplein"},
+    {C13_WAY_173, C13_WAY_173_N, 3.40f, 0.00f, 2, "Wagenstraat"},
+    {C13_WAY_174, C13_WAY_174_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_175, C13_WAY_175_N, 5.20f, 0.00f, 0, "Kloveniersburgwal"},
+    {C13_WAY_176, C13_WAY_176_N, 2.00f, -3.74f, 2, "Kloveniersburgwal"},
+    {C13_WAY_177, C13_WAY_177_N, 2.00f, 3.74f, 2, "Kloveniersburgwal"},
+    {C13_WAY_178, C13_WAY_178_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_179, C13_WAY_179_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_180, C13_WAY_180_N, 2.60f, 0.00f, 1, "Ir. B. Bijvoetbrug"},
+    {C13_WAY_181, C13_WAY_181_N, 2.60f, 0.00f, 1, "Blauwbrug"},
+    {C13_WAY_182, C13_WAY_182_N, 2.60f, 0.00f, 1, "Rembrandtplein"},
+    {C13_WAY_183, C13_WAY_183_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_184, C13_WAY_184_N, 5.20f, 0.00f, 0, "Groenburgwal"},
+    {C13_WAY_185, C13_WAY_185_N, 2.00f, -3.74f, 2, "Groenburgwal"},
+    {C13_WAY_186, C13_WAY_186_N, 2.00f, 3.74f, 2, "Groenburgwal"},
+    {C13_WAY_187, C13_WAY_187_N, 5.20f, 0.00f, 0, "Kloveniersburgwal"},
+    {C13_WAY_188, C13_WAY_188_N, 2.00f, -3.74f, 2, "Kloveniersburgwal"},
+    {C13_WAY_189, C13_WAY_189_N, 2.00f, 3.74f, 2, "Kloveniersburgwal"},
+    {C13_WAY_190, C13_WAY_190_N, 2.30f, 0.00f, 2, "Oudemanhuispoort"},
+    {C13_WAY_191, C13_WAY_191_N, 2.30f, 0.00f, 2, "Vendelstraat"},
+    {C13_WAY_192, C13_WAY_192_N, 5.20f, 0.00f, 0, "Amstel"},
+    {C13_WAY_193, C13_WAY_193_N, 2.00f, -3.74f, 2, "Amstel"},
+    {C13_WAY_194, C13_WAY_194_N, 2.00f, 3.74f, 2, "Amstel"},
+    {C13_WAY_195, C13_WAY_195_N, 5.20f, 0.00f, 0, "Amstel"},
+    {C13_WAY_196, C13_WAY_196_N, 2.00f, -3.74f, 2, "Amstel"},
+    {C13_WAY_197, C13_WAY_197_N, 2.00f, 3.74f, 2, "Amstel"},
+    {C13_WAY_198, C13_WAY_198_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_199, C13_WAY_199_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_200, C13_WAY_200_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_201, C13_WAY_201_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_202, C13_WAY_202_N, 2.60f, 0.00f, 1, "Jodenbreestraat"},
     {C13_WAY_203, C13_WAY_203_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_204, C13_WAY_204_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_205, C13_WAY_205_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_206, C13_WAY_206_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_207, C13_WAY_207_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_208, C13_WAY_208_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_209, C13_WAY_209_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_210, C13_WAY_210_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_211, C13_WAY_211_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_204, C13_WAY_204_N, 3.40f, 0.00f, 2, "Rembrandtplein"},
+    {C13_WAY_205, C13_WAY_205_N, 5.20f, 0.00f, 0, "Waterlooplein"},
+    {C13_WAY_206, C13_WAY_206_N, 2.00f, -3.74f, 2, "Waterlooplein"},
+    {C13_WAY_207, C13_WAY_207_N, 2.00f, 3.74f, 2, "Waterlooplein"},
+    {C13_WAY_208, C13_WAY_208_N, 5.20f, 0.00f, 0, "Waterlooplein"},
+    {C13_WAY_209, C13_WAY_209_N, 2.00f, -3.74f, 2, "Waterlooplein"},
+    {C13_WAY_210, C13_WAY_210_N, 2.00f, 3.74f, 2, "Waterlooplein"},
+    {C13_WAY_211, C13_WAY_211_N, 2.30f, 0.00f, 2, ""},
     {C13_WAY_212, C13_WAY_212_N, 2.30f, 0.00f, 2, ""},
     {C13_WAY_213, C13_WAY_213_N, 2.30f, 0.00f, 2, ""},
     {C13_WAY_214, C13_WAY_214_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_215, C13_WAY_215_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_216, C13_WAY_216_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_217, C13_WAY_217_N, 5.20f, 0.00f, 0, "Blauwbrug"},
-    {C13_WAY_218, C13_WAY_218_N, 2.00f, -3.74f, 2, "Blauwbrug"},
-    {C13_WAY_219, C13_WAY_219_N, 2.00f, 3.74f, 2, "Blauwbrug"},
-    {C13_WAY_220, C13_WAY_220_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_221, C13_WAY_221_N, 5.20f, 0.00f, 0, "Houtkopersdwarsstraat"},
-    {C13_WAY_222, C13_WAY_222_N, 2.00f, -3.74f, 2, "Houtkopersdwarsstraat"},
-    {C13_WAY_223, C13_WAY_223_N, 2.00f, 3.74f, 2, "Houtkopersdwarsstraat"},
-    {C13_WAY_224, C13_WAY_224_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_225, C13_WAY_225_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_226, C13_WAY_226_N, 5.20f, 0.00f, 0, "Nieuwe Herengracht"},
-    {C13_WAY_227, C13_WAY_227_N, 2.00f, -3.74f, 2, "Nieuwe Herengracht"},
-    {C13_WAY_228, C13_WAY_228_N, 2.00f, 3.74f, 2, "Nieuwe Herengracht"},
-    {C13_WAY_229, C13_WAY_229_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_230, C13_WAY_230_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_231, C13_WAY_231_N, 5.20f, 0.00f, 0, "Waterlooplein"},
-    {C13_WAY_232, C13_WAY_232_N, 2.00f, -3.74f, 2, "Waterlooplein"},
-    {C13_WAY_233, C13_WAY_233_N, 2.00f, 3.74f, 2, "Waterlooplein"},
-    {C13_WAY_234, C13_WAY_234_N, 2.30f, 0.00f, 2, "Meester Visserplein"},
-    {C13_WAY_235, C13_WAY_235_N, 2.30f, 0.00f, 2, "Splinter Bakkerssteeg"},
-    {C13_WAY_236, C13_WAY_236_N, 3.40f, 0.00f, 2, "Waterlooplein"},
-    {C13_WAY_237, C13_WAY_237_N, 3.40f, 0.00f, 2, ""},
+    {C13_WAY_215, C13_WAY_215_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_216, C13_WAY_216_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_217, C13_WAY_217_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_218, C13_WAY_218_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_219, C13_WAY_219_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_220, C13_WAY_220_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_221, C13_WAY_221_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_222, C13_WAY_222_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_223, C13_WAY_223_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_224, C13_WAY_224_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_225, C13_WAY_225_N, 5.20f, 0.00f, 0, "Blauwbrug"},
+    {C13_WAY_226, C13_WAY_226_N, 2.00f, -3.74f, 2, "Blauwbrug"},
+    {C13_WAY_227, C13_WAY_227_N, 2.00f, 3.74f, 2, "Blauwbrug"},
+    {C13_WAY_228, C13_WAY_228_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_229, C13_WAY_229_N, 5.20f, 0.00f, 0, "Houtkopersdwarsstraat"},
+    {C13_WAY_230, C13_WAY_230_N, 2.00f, -3.74f, 2, "Houtkopersdwarsstraat"},
+    {C13_WAY_231, C13_WAY_231_N, 2.00f, 3.74f, 2, "Houtkopersdwarsstraat"},
+    {C13_WAY_232, C13_WAY_232_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_233, C13_WAY_233_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_234, C13_WAY_234_N, 5.20f, 0.00f, 0, "Nieuwe Herengracht"},
+    {C13_WAY_235, C13_WAY_235_N, 2.00f, -3.74f, 2, "Nieuwe Herengracht"},
+    {C13_WAY_236, C13_WAY_236_N, 2.00f, 3.74f, 2, "Nieuwe Herengracht"},
+    {C13_WAY_237, C13_WAY_237_N, 2.30f, 0.00f, 2, ""},
     {C13_WAY_238, C13_WAY_238_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_239, C13_WAY_239_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_240, C13_WAY_240_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_241, C13_WAY_241_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_242, C13_WAY_242_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_243, C13_WAY_243_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_244, C13_WAY_244_N, 5.20f, 0.00f, 0, "Nieuwe Herengracht"},
-    {C13_WAY_245, C13_WAY_245_N, 2.00f, -3.74f, 2, "Nieuwe Herengracht"},
-    {C13_WAY_246, C13_WAY_246_N, 2.00f, 3.74f, 2, "Nieuwe Herengracht"},
-    {C13_WAY_247, C13_WAY_247_N, 5.20f, 0.00f, 0, "Nieuwe Herengracht"},
-    {C13_WAY_248, C13_WAY_248_N, 2.00f, -3.74f, 2, "Nieuwe Herengracht"},
-    {C13_WAY_249, C13_WAY_249_N, 2.00f, 3.74f, 2, "Nieuwe Herengracht"},
-    {C13_WAY_250, C13_WAY_250_N, 5.20f, 0.00f, 0, "Nieuwe Herengracht"},
-    {C13_WAY_251, C13_WAY_251_N, 2.00f, -3.74f, 2, "Nieuwe Herengracht"},
-    {C13_WAY_252, C13_WAY_252_N, 2.00f, 3.74f, 2, "Nieuwe Herengracht"},
-    {C13_WAY_253, C13_WAY_253_N, 5.20f, 0.00f, 0, "Waterlooplein"},
-    {C13_WAY_254, C13_WAY_254_N, 2.00f, -3.74f, 2, "Waterlooplein"},
-    {C13_WAY_255, C13_WAY_255_N, 2.00f, 3.74f, 2, "Waterlooplein"},
-    {C13_WAY_256, C13_WAY_256_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_257, C13_WAY_257_N, 2.30f, 0.00f, 2, "Balk in 't Oogsteeg"},
-    {C13_WAY_258, C13_WAY_258_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_259, C13_WAY_259_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_260, C13_WAY_260_N, 2.30f, 0.00f, 2, ""},
-    {C13_WAY_261, C13_WAY_261_N, 2.60f, 0.00f, 1, ""},
-    {C13_WAY_262, C13_WAY_262_N, 5.20f, 0.00f, 0, "Amstel"},
-    {C13_WAY_263, C13_WAY_263_N, 2.00f, -3.74f, 2, "Amstel"},
-    {C13_WAY_264, C13_WAY_264_N, 2.00f, 3.74f, 2, "Amstel"},
-    {C13_WAY_265, C13_WAY_265_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_239, C13_WAY_239_N, 5.20f, 0.00f, 0, "Waterlooplein"},
+    {C13_WAY_240, C13_WAY_240_N, 2.00f, -3.74f, 2, "Waterlooplein"},
+    {C13_WAY_241, C13_WAY_241_N, 2.00f, 3.74f, 2, "Waterlooplein"},
+    {C13_WAY_242, C13_WAY_242_N, 2.30f, 0.00f, 2, "Meester Visserplein"},
+    {C13_WAY_243, C13_WAY_243_N, 2.30f, 0.00f, 2, "Splinter Bakkerssteeg"},
+    {C13_WAY_244, C13_WAY_244_N, 3.40f, 0.00f, 2, "Waterlooplein"},
+    {C13_WAY_245, C13_WAY_245_N, 3.40f, 0.00f, 2, ""},
+    {C13_WAY_246, C13_WAY_246_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_247, C13_WAY_247_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_248, C13_WAY_248_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_249, C13_WAY_249_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_250, C13_WAY_250_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_251, C13_WAY_251_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_252, C13_WAY_252_N, 5.20f, 0.00f, 0, "Nieuwe Herengracht"},
+    {C13_WAY_253, C13_WAY_253_N, 2.00f, -3.74f, 2, "Nieuwe Herengracht"},
+    {C13_WAY_254, C13_WAY_254_N, 2.00f, 3.74f, 2, "Nieuwe Herengracht"},
+    {C13_WAY_255, C13_WAY_255_N, 5.20f, 0.00f, 0, "Nieuwe Herengracht"},
+    {C13_WAY_256, C13_WAY_256_N, 2.00f, -3.74f, 2, "Nieuwe Herengracht"},
+    {C13_WAY_257, C13_WAY_257_N, 2.00f, 3.74f, 2, "Nieuwe Herengracht"},
+    {C13_WAY_258, C13_WAY_258_N, 5.20f, 0.00f, 0, "Nieuwe Herengracht"},
+    {C13_WAY_259, C13_WAY_259_N, 2.00f, -3.74f, 2, "Nieuwe Herengracht"},
+    {C13_WAY_260, C13_WAY_260_N, 2.00f, 3.74f, 2, "Nieuwe Herengracht"},
+    {C13_WAY_261, C13_WAY_261_N, 5.20f, 0.00f, 0, "Waterlooplein"},
+    {C13_WAY_262, C13_WAY_262_N, 2.00f, -3.74f, 2, "Waterlooplein"},
+    {C13_WAY_263, C13_WAY_263_N, 2.00f, 3.74f, 2, "Waterlooplein"},
+    {C13_WAY_264, C13_WAY_264_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_265, C13_WAY_265_N, 2.30f, 0.00f, 2, "Balk in 't Oogsteeg"},
     {C13_WAY_266, C13_WAY_266_N, 2.30f, 0.00f, 2, ""},
     {C13_WAY_267, C13_WAY_267_N, 2.30f, 0.00f, 2, ""},
     {C13_WAY_268, C13_WAY_268_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_269, C13_WAY_269_N, 2.60f, 0.00f, 1, ""},
+    {C13_WAY_270, C13_WAY_270_N, 5.20f, 0.00f, 0, "Amstel"},
+    {C13_WAY_271, C13_WAY_271_N, 2.00f, -3.74f, 2, "Amstel"},
+    {C13_WAY_272, C13_WAY_272_N, 2.00f, 3.74f, 2, "Amstel"},
+    {C13_WAY_273, C13_WAY_273_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_274, C13_WAY_274_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_275, C13_WAY_275_N, 2.30f, 0.00f, 2, ""},
+    {C13_WAY_276, C13_WAY_276_N, 2.30f, 0.00f, 2, ""},
 };
-static const int C13_WAYS_N = 269;
+static const int C13_WAYS_N = 277;
 
 static const vec2 C13_BRIDGE_0[] = {
-    {59.071f, 700.991f},
-    {13.528f, 719.185f}
+    {300.913f, 693.852f},
+    {304.869f, 704.510f}
 };
 static const int C13_BRIDGE_0_N = 2;
 
 static const vec2 C13_BRIDGE_1[] = {
-    {-308.563f, 616.375f},
-    {-297.638f, 569.751f}
+    {-280.666f, 483.668f},
+    {-274.012f, 487.429f}
 };
 static const int C13_BRIDGE_1_N = 2;
 
 static const vec2 C13_BRIDGE_2[] = {
-    {-101.779f, 512.811f},
-    {-76.784f, 521.168f}
+    {-176.512f, 502.084f},
+    {-182.164f, 501.394f},
+    {-187.838f, 500.738f}
 };
-static const int C13_BRIDGE_2_N = 2;
+static const int C13_BRIDGE_2_N = 3;
 
 static const vec2 C13_BRIDGE_3[] = {
-    {236.394f, 524.521f},
-    {275.800f, 516.272f}
+    {59.071f, 700.991f},
+    {13.528f, 719.185f}
 };
 static const int C13_BRIDGE_3_N = 2;
 
 static const vec2 C13_BRIDGE_4[] = {
-    {315.091f, 702.340f},
-    {314.162f, 699.461f}
+    {-308.563f, 616.375f},
+    {-297.638f, 569.751f}
 };
 static const int C13_BRIDGE_4_N = 2;
 
-static const GtamsBridge C13_BRIDGES[] = {
-    {C13_BRIDGE_0, C13_BRIDGE_0_N, 17.09f, 1.86f},
-    {C13_BRIDGE_1, C13_BRIDGE_1_N, 8.00f, 2.20f},
-    {C13_BRIDGE_2, C13_BRIDGE_2_N, 3.60f, 2.20f},
-    {C13_BRIDGE_3, C13_BRIDGE_3_N, 10.68f, 1.86f},
-    {C13_BRIDGE_4, C13_BRIDGE_4_N, 3.60f, 1.86f},
+static const vec2 C13_BRIDGE_5[] = {
+    {-101.779f, 512.811f},
+    {-76.784f, 521.168f}
 };
-static const int C13_BRIDGES_N = 5;
+static const int C13_BRIDGE_5_N = 2;
+
+static const vec2 C13_BRIDGE_6[] = {
+    {236.394f, 524.521f},
+    {275.800f, 516.272f}
+};
+static const int C13_BRIDGE_6_N = 2;
+
+static const GtamsBridge C13_BRIDGES[] = {
+    {C13_BRIDGE_0, C13_BRIDGE_0_N, 25.09f, 1.86f},
+    {C13_BRIDGE_1, C13_BRIDGE_1_N, 8.00f, 2.20f},
+    {C13_BRIDGE_2, C13_BRIDGE_2_N, 8.00f, 2.20f},
+    {C13_BRIDGE_3, C13_BRIDGE_3_N, 17.09f, 1.86f},
+    {C13_BRIDGE_4, C13_BRIDGE_4_N, 8.00f, 2.20f},
+    {C13_BRIDGE_5, C13_BRIDGE_5_N, 3.60f, 2.20f},
+    {C13_BRIDGE_6, C13_BRIDGE_6_N, 10.68f, 1.86f},
+};
+static const int C13_BRIDGES_N = 7;
 
 static const vec2 C13_WATER_0[] = {
-    {-184.977f, 506.468f},
-    {-202.153f, 539.762f},
-    {-207.227f, 548.942f},
-    {-209.986f, 562.195f},
-    {-211.477f, 592.863f}
-};
-static const int C13_WATER_0_N = 5;
-
-static const int C13_WATER_0_TRI[][3] = {
-    {0, 3, 4},
-    {3, 1, 2},
-    {3, 0, 1}
-};
-static const int C13_WATER_0_TRI_N = 3;
-
-static const vec2 C13_WATER_1[] = {
     {289.505f, 708.801f},
     {286.379f, 698.975f},
     {315.160f, 689.917f},
     {318.286f, 699.765f}
 };
-static const int C13_WATER_1_N = 4;
+static const int C13_WATER_0_N = 4;
 
-static const int C13_WATER_1_TRI[][3] = {
+static const int C13_WATER_0_TRI[][3] = {
     {3, 0, 1},
     {1, 2, 3}
 };
-static const int C13_WATER_1_TRI_N = 2;
+static const int C13_WATER_0_TRI_N = 2;
 
-static const vec2 C13_WATER_2[] = {
+static const vec2 C13_WATER_1[] = {
     {-291.277f, 571.286f},
     {-299.518f, 608.174f},
     {-297.761f, 617.933f},
@@ -2674,9 +2732,9 @@ static const vec2 C13_WATER_2[] = {
     {-304.490f, 567.281f},
     {-297.638f, 569.751f}
 };
-static const int C13_WATER_2_N = 8;
+static const int C13_WATER_1_N = 8;
 
-static const int C13_WATER_2_TRI[][3] = {
+static const int C13_WATER_1_TRI[][3] = {
     {7, 0, 1},
     {1, 2, 3},
     {7, 1, 3},
@@ -2684,45 +2742,9 @@ static const int C13_WATER_2_TRI[][3] = {
     {7, 3, 5},
     {5, 6, 7}
 };
-static const int C13_WATER_2_TRI_N = 6;
+static const int C13_WATER_1_TRI_N = 6;
 
-static const vec2 C13_WATER_3[] = {
-    {-279.760f, 490.167f},
-    {-309.877f, 547.596f},
-    {-327.639f, 588.712f}
-};
-static const int C13_WATER_3_N = 3;
-
-static const int C13_WATER_3_TRI[][3] = {
-    {2, 0, 1}
-};
-static const int C13_WATER_3_TRI_N = 1;
-
-static const vec2 C13_WATER_4[] = {
-    {279.010f, 706.742f},
-    {302.070f, 699.943f},
-    {325.833f, 691.931f}
-};
-static const int C13_WATER_4_N = 3;
-
-static const int C13_WATER_4_TRI[][3] = {
-    {2, 0, 1}
-};
-static const int C13_WATER_4_TRI_N = 1;
-
-static const vec2 C13_WATER_5[] = {
-    {-128.279f, 601.932f},
-    {-126.161f, 568.794f},
-    {-97.556f, 523.249f}
-};
-static const int C13_WATER_5_N = 3;
-
-static const int C13_WATER_5_TRI[][3] = {
-    {0, 1, 2}
-};
-static const int C13_WATER_5_TRI_N = 1;
-
-static const vec2 C13_WATER_6[] = {
+static const vec2 C13_WATER_2[] = {
     {57.419f, 675.273f},
     {57.549f, 675.551f},
     {58.080f, 677.299f},
@@ -2815,9 +2837,9 @@ static const vec2 C13_WATER_6[] = {
     {56.902f, 675.140f},
     {57.140f, 675.262f}
 };
-static const int C13_WATER_6_N = 91;
+static const int C13_WATER_2_N = 91;
 
-static const int C13_WATER_6_TRI[][3] = {
+static const int C13_WATER_2_TRI[][3] = {
     {90, 0, 1},
     {90, 1, 2},
     {90, 2, 3},
@@ -2908,23 +2930,9 @@ static const int C13_WATER_6_TRI[][3] = {
     {52, 88, 89},
     {52, 89, 90}
 };
-static const int C13_WATER_6_TRI_N = 89;
+static const int C13_WATER_2_TRI_N = 89;
 
-static const vec2 C13_WATER_7[] = {
-    {229.176f, 387.827f},
-    {251.726f, 384.377f},
-    {287.251f, 360.000f},
-    {266.376f, 360.000f}
-};
-static const int C13_WATER_7_N = 4;
-
-static const int C13_WATER_7_TRI[][3] = {
-    {0, 2, 3},
-    {2, 0, 1}
-};
-static const int C13_WATER_7_TRI_N = 2;
-
-static const vec2 C13_WATER_8[] = {
+static const vec2 C13_WATER_3[] = {
     {8.764f, 707.899f},
     {9.806f, 708.979f},
     {14.143f, 720.000f},
@@ -2960,9 +2968,9 @@ static const vec2 C13_WATER_8[] = {
     {55.410f, 687.825f},
     {7.252f, 706.564f}
 };
-static const int C13_WATER_8_N = 34;
+static const int C13_WATER_3_N = 34;
 
-static const int C13_WATER_8_TRI[][3] = {
+static const int C13_WATER_3_TRI[][3] = {
     {33, 31, 32},
     {33, 30, 31},
     {27, 25, 26},
@@ -2996,21 +3004,21 @@ static const int C13_WATER_8_TRI[][3] = {
     {3, 1, 2},
     {3, 0, 1}
 };
-static const int C13_WATER_8_TRI_N = 32;
+static const int C13_WATER_3_TRI_N = 32;
 
-static const vec2 C13_WATER_9[] = {
+static const vec2 C13_WATER_4[] = {
     {315.160f, 689.917f},
     {318.286f, 699.765f},
     {320.000f, 699.236f},
     {320.000f, 688.353f}
 };
-static const int C13_WATER_9_N = 4;
+static const int C13_WATER_4_N = 4;
 
-static const int C13_WATER_9_TRI[][3] = {
+static const int C13_WATER_4_TRI[][3] = {
     {0, 2, 3},
     {2, 0, 1}
 };
-static const int C13_WATER_9_TRI_N = 2;
+static const int C13_WATER_4_TRI_N = 2;
 
 static const GtamsWater C13_WATERS[] = {
     {C13_WATER_0, C13_WATER_0_N, C13_WATER_0_TRI, C13_WATER_0_TRI_N},
@@ -3018,13 +3026,8 @@ static const GtamsWater C13_WATERS[] = {
     {C13_WATER_2, C13_WATER_2_N, C13_WATER_2_TRI, C13_WATER_2_TRI_N},
     {C13_WATER_3, C13_WATER_3_N, C13_WATER_3_TRI, C13_WATER_3_TRI_N},
     {C13_WATER_4, C13_WATER_4_N, C13_WATER_4_TRI, C13_WATER_4_TRI_N},
-    {C13_WATER_5, C13_WATER_5_N, C13_WATER_5_TRI, C13_WATER_5_TRI_N},
-    {C13_WATER_6, C13_WATER_6_N, C13_WATER_6_TRI, C13_WATER_6_TRI_N},
-    {C13_WATER_7, C13_WATER_7_N, C13_WATER_7_TRI, C13_WATER_7_TRI_N},
-    {C13_WATER_8, C13_WATER_8_N, C13_WATER_8_TRI, C13_WATER_8_TRI_N},
-    {C13_WATER_9, C13_WATER_9_N, C13_WATER_9_TRI, C13_WATER_9_TRI_N},
 };
-static const int C13_WATERS_N = 10;
+static const int C13_WATERS_N = 5;
 
 static const vec2 C13_MASS_0[] = {
     {261.411f, 639.153f},

@@ -2002,17 +2002,7 @@ static const int C04_WATER_4_TRI[][3] = {
 };
 static const int C04_WATER_4_TRI_N = 8;
 
-static const vec2 C04_WATER_5[] = {
-    {-548.003f, -719.553f},
-    {-466.821f, -690.988f},
-    {-454.677f, -685.948f}
-};
-static const int C04_WATER_5_N = 3;
 
-static const int C04_WATER_5_TRI[][3] = {
-    {0, 1, 2}
-};
-static const int C04_WATER_5_TRI_N = 1;
 
 static const GtamsWater C04_WATERS[] = {
     {C04_WATER_0, C04_WATER_0_N, C04_WATER_0_TRI, C04_WATER_0_TRI_N},
@@ -2020,9 +2010,8 @@ static const GtamsWater C04_WATERS[] = {
     {C04_WATER_2, C04_WATER_2_N, C04_WATER_2_TRI, C04_WATER_2_TRI_N},
     {C04_WATER_3, C04_WATER_3_N, C04_WATER_3_TRI, C04_WATER_3_TRI_N},
     {C04_WATER_4, C04_WATER_4_N, C04_WATER_4_TRI, C04_WATER_4_TRI_N},
-    {C04_WATER_5, C04_WATER_5_N, C04_WATER_5_TRI, C04_WATER_5_TRI_N},
 };
-static const int C04_WATERS_N = 6;
+static const int C04_WATERS_N = 5;
 
 static const vec2 C04_MASS_0[] = {
     {-436.663f, -559.661f},

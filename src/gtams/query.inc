@@ -796,3 +796,30 @@ static bool gtamsInPark(float x, float z) {
     if (x >= k.x0 && x <= k.x1 && z >= k.z0 && z <= k.z1 && gtamsPointIn(x, z, GREENS[k.i].p, GREENS[k.i].n)) return true;
   return false;
 }
+// ---- Where a bridge deck carries a railing ----
+// e: a point on the deck's railing line, out: the way off the deck. Only where stepping over it means
+// open water within 1.8 m (OSM often cuts the water back from a bridge), and never on or across
+// another deck: a lane deck lying on a street bridge fenced its middle (Sint Antoniesluis).
+static bool gtamsBridgeRail(const GtamsBridge &self, vec2 e, vec2 out) {
+  auto deck = [&](vec2 p, bool twins) {
+    for (const GtamsUnit &u : GTAMS_UNITS)
+      for (int i = 0; i < u.bridgeN; i++) {
+        const GtamsBridge &b = u.bridges[i];
+        if (&b == &self || !b.p || !gtamsBoxHit(gi.bridge[gi.brOff[u.slot] + i], p.x, p.y)) continue;
+        for (int k = 0; k + 1 < b.n; k++) {
+          float t = 0;
+          const float d = gtamsSegDist(p.x, p.y, b.p[k], b.p[k + 1], t);
+          if (d < b.width * .5f - .02f) return true;
+          if (twins && &b < &self && t > 0 && t < 1 && fabsf(d - b.width * .5f - .08f) < .3f) return true;  // the same bridge baked twice: one railing
+        }
+      }
+    return false;
+  };
+  if (deck(e, true)) return false;
+  for (float k : {.05f, .6f, 1.2f, 1.8f}) {
+    const vec2 p = e + out * k;
+    if (k > .1f && deck(p, false)) return false;
+    if (gtamsInWaterPoly(p.x, p.y)) return true;
+  }
+  return false;
+}

@@ -191,19 +191,34 @@
         for (float s = walked; s < L - 2.f; s += 22.f)
           if (fabsf(L * .5f - s) < 1.3f) ladder = true;
       }
-      if (!bridge && !ladder) {
-        MB rail = mb();
-        rail.st = S(0x1c3a24, M_METAL, .42f);
-        vec2 ra = a + outv * .16f, rb = b + outv * .16f;
+      if (ladder) continue;
+      // Railing and wall in runs of about a metre, not one per edge tested at its middle: a long edge
+      // ran its railing (and an invisible wall) straight across a bridge. None where both sides are
+      // water (two canal outlines overlapping).
+      MB rail = mb();
+      rail.st = S(0x1c3a24, M_METAL, .42f);
+      const int cuts = std::max(1, (int)ceilf(L));
+      float from = -1;
+      for (int k = 0; k <= cuts; k++) {
+        const float s0 = L * k / cuts;
+        bool open_ = false;
+        if (k < cuts) {
+          const vec2 c = a + t * (L * (k + .5f) / cuts), o = c + outv * .4f, q = c - outv * .4f;
+          open_ = !gtamsOnBridge(c.x, c.y) && !(gtamsInWaterPoly(o.x, o.y) && gtamsInWaterPoly(q.x, q.y));
+        }
+        if (open_ && from < 0) from = s0;
+        if (open_ || from < 0) continue;
+        const vec2 ra = a + t * from + outv * .16f, rb = a + t * s0 + outv * .16f;
         rail.cyl({ra.x, .22f, ra.y}, {ra.x, 1.02f, ra.y}, .035f, .035f, 6);
         rail.cyl({ra.x, .98f, ra.y}, {rb.x, .98f, rb.y}, .03f, .03f, 6);
         rail.cyl({ra.x, .58f, ra.y}, {rb.x, .58f, rb.y}, .024f, .024f, 6);
+        if (solidOn && s0 - from >= .9f) {
+          const vec2 c = a + t * ((from + s0) * .5f) + outv * .08f;
+          // Tall enough that a walk stops at the quay. A jump can still clear it into the canal.
+          solid(SOL_BOX, {c.x, 0, c.y}, {(s0 - from) * .5f, 0, .18f}, atan2f(t.y, t.x), GTAMS_CANAL_BED, 1.02f, 1.02f, SF_BRICK, true);
+        }
+        from = -1;
       }
-      if (!solidOn || bridge || ladder || L < 1.2f) continue;
-      vec2 c = mid + outv * .08f;
-      float yaw = atan2f(t.y, t.x);
-      // Tall enough that a walk stops at the quay. A jump can still clear it into the canal.
-      solid(SOL_BOX, {c.x, 0, c.y}, {L * .5f, 0, .18f}, yaw, GTAMS_CANAL_BED, 1.02f, 1.02f, SF_BRICK, true);
     }
   }
   void gtamsCanalExits(float x0, float x1, float z0, float z1) {
@@ -312,6 +327,50 @@
   //    left a wedge-shaped gap on the outside of every curve.
   vec2 ribLastB{1e9f, 1e9f}, ribLastN{0, 0};
   float ribLastW = -1, ribLastOff = 0, ribLastY = 0;
+  // A flat paving quad, cut exactly at the quay edge: what lies over open water is left out, or the
+  // street looks walkable where the ground is canal (Groenburgwal / Staalkade). Decks keep theirs.
+  void gtamsPave(MB &m, vec2 a, vec2 b, vec2 c, vec2 d, float y) {
+    const float x0 = std::min({a.x, b.x, c.x, d.x}), x1 = std::max({a.x, b.x, c.x, d.x}), z0 = std::min({a.y, b.y, c.y, d.y}), z1 = std::max({a.y, b.y, c.y, d.y});
+    std::vector<Poly> land{Poly{a, b, c, d}}, deck;
+    bool cut = false;
+    auto water = [&](const vec2 *p, const int tri[][3], int tn, const GtamsBBox &bx) {
+      if (giReady && (bx.x0 > x1 || bx.x1 < x0 || bx.z0 > z1 || bx.z1 < z0)) return;
+      for (int i = 0; i < tn; i++) {
+        vec2 T[3] = {p[tri[i][0]], p[tri[i][1]], p[tri[i][2]]};
+        if (std::min({T[0].x, T[1].x, T[2].x}) > x1 || std::max({T[0].x, T[1].x, T[2].x}) < x0 || std::min({T[0].y, T[1].y, T[2].y}) > z1 ||
+            std::max({T[0].y, T[1].y, T[2].y}) < z0)
+          continue;
+        const float w = (T[1].x - T[0].x) * (T[2].y - T[0].y) - (T[1].y - T[0].y) * (T[2].x - T[0].x);
+        if (fabsf(w) < 1e-4f) continue;
+        if (w < 0) std::swap(T[1], T[2]);
+        std::vector<Poly> rest;
+        for (Poly q : land) {
+          for (int e = 0; e < 3 && q.size() >= 3; e++) {
+            const vec2 o = T[e], g = T[(e + 1) % 3] - o, in{-g.y, g.x};
+            Poly off = clipPoly(q, o, in * -1.f);
+            if (off.size() >= 3 && fabsf(polyArea(off)) > .002f) rest.push_back(off);
+            q = clipPoly(q, o, in);
+          }
+          if (q.size() < 3 || fabsf(polyArea(q)) < .002f) continue;
+          vec2 mid{0, 0};
+          for (vec2 v : q) mid = mid + v * (1.f / q.size());
+          if (gtamsOnBridge(mid.x, mid.y)) deck.push_back(q);
+          cut = true;
+        }
+        land.swap(rest);
+      }
+    };
+    for (const GtamsUnit &u : GTAMS_UNITS)
+      for (int i = 0; i < u.waterN; i++)
+        if (u.waters[i].p) water(u.waters[i].p, u.waters[i].tri, u.waters[i].tn, giReady ? gi.water[gi.waOff[u.slot] + i] : GtamsBBox{});
+    if (!cut) return gtamsFlatQuad(m, a, b, c, d, y, true);
+    for (auto *set : {&land, &deck})
+      for (const Poly &q : *set)
+        for (size_t k = 1; k + 1 < q.size(); k += 2) {
+          const vec2 e = k + 2 < q.size() ? q[k + 2] : q[k + 1];
+          gtamsFlatQuad(m, q[0], q[k], q[k + 1], e, y, true);
+        }
+  }
   void gtamsRibbonSeg(MB &m, vec2 a, vec2 b, float width, float offset, float y) {
     vec2 d = b - a;
     float L = len(d);
@@ -324,12 +383,17 @@
         dot(ribLastN, nrm) < .9995f) {
       const vec2 c0 = a + ribLastN * offset, c1 = a + nrm * offset;
       if (!side || !gtamsInCarriage((c0.x + c1.x) * .5f, (c0.y + c1.y) * .5f))
-        gtamsFlatQuad(m, c0 + ribLastN * hw, c1 + nrm * hw, c1 - nrm * hw, c0 - ribLastN * hw, y, true);
+        gtamsPave(m, c0 + ribLastN * hw, c1 + nrm * hw, c1 - nrm * hw, c0 - ribLastN * hw, y);
     }
     ribLastB = b, ribLastN = nrm, ribLastW = width, ribLastOff = offset, ribLastY = y;
     auto piece = [&](float s0, float s1) {
-      const vec2 c0 = a + t * s0 + nrm * offset, c1 = a + t * s1 + nrm * offset;
-      gtamsFlatQuad(m, c0 + nrm * hw, c1 + nrm * hw, c1 - nrm * hw, c0 - nrm * hw, y, true);
+      // short steps, so a piece at a bridge mouth is judged on its own
+      const int steps = std::max(1, (int)ceilf((s1 - s0) / 3.f));
+      for (int k = 0; k < steps; k++) {
+        const float e0 = s0 + (s1 - s0) * k / steps, e1 = s0 + (s1 - s0) * (k + 1) / steps;
+        const vec2 c0 = a + t * e0 + nrm * offset, c1 = a + t * e1 + nrm * offset;
+        gtamsPave(m, c0 + nrm * hw, c1 + nrm * hw, c1 - nrm * hw, c0 - nrm * hw, y);
+      }
     };
     if (!side) {
       piece(0, L);
@@ -485,12 +549,13 @@
           face(cope, {l0.x, y0 + .04f, l0.y}, {l1.x, y1 + .04f, l1.y}, {cl1.x, y1 + .04f, cl1.y}, {cl0.x, y0 + .04f, cl0.y}, true);
           face(cope, {cr0.x, y0 + .04f, cr0.y}, {cr1.x, y1 + .04f, cr1.y}, {r1.x, y1 + .04f, r1.y}, {r0.x, y0 + .04f, r0.y}, true);
           if (fine) {
-            rail.cyl({cl0.x, y0 + .92f, cl0.y}, {cl1.x, y1 + .92f, cl1.y}, .035f, .035f, 6);
-            rail.cyl({cl0.x, y0 + .52f, cl0.y}, {cl1.x, y1 + .52f, cl1.y}, .028f, .028f, 6);
-            rail.cyl({cr0.x, y0 + .92f, cr0.y}, {cr1.x, y1 + .92f, cr1.y}, .035f, .035f, 6);
-            rail.cyl({cr0.x, y0 + .52f, cr0.y}, {cr1.x, y1 + .52f, cr1.y}, .028f, .028f, 6);
-            rail.cyl({cl0.x, y0, cl0.y}, {cl0.x, y0 + .96f, cl0.y}, .038f, .038f, 6);
-            rail.cyl({cr0.x, y0, cr0.y}, {cr0.x, y0 + .96f, cr0.y}, .038f, .038f, 6);
+            const bool wl = gtamsBridgeRail(b, (cl0 + cl1) * .5f, n), wr = gtamsBridgeRail(b, (cr0 + cr1) * .5f, n * -1.f);
+            if (wl) rail.cyl({cl0.x, y0 + .92f, cl0.y}, {cl1.x, y1 + .92f, cl1.y}, .035f, .035f, 6);
+            if (wl) rail.cyl({cl0.x, y0 + .52f, cl0.y}, {cl1.x, y1 + .52f, cl1.y}, .028f, .028f, 6);
+            if (wr) rail.cyl({cr0.x, y0 + .92f, cr0.y}, {cr1.x, y1 + .92f, cr1.y}, .035f, .035f, 6);
+            if (wr) rail.cyl({cr0.x, y0 + .52f, cr0.y}, {cr1.x, y1 + .52f, cr1.y}, .028f, .028f, 6);
+            if (wl) rail.cyl({cl0.x, y0, cl0.y}, {cl0.x, y0 + .96f, cl0.y}, .038f, .038f, 6);
+            if (wr) rail.cyl({cr0.x, y0, cr0.y}, {cr0.x, y0 + .96f, cr0.y}, .038f, .038f, 6);
           }
         }
         walked += L;

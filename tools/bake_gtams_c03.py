@@ -37,6 +37,9 @@ from gtams_bridges import merge_parallel_decks, cover_water_crossings
 from shapely.geometry import Polygon
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+import sys as _sys_w
+_sys_w.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gtams_waters import is_area  # a waterway centre line is no canal
 OUT = os.path.join(ROOT, "src", "gtams", "c03_data.inc")
 CACHE = os.path.join(ROOT, "data", "gtams", "c03_osm.json")
 SOURCES = os.path.join(ROOT, "data", "gtams", "c03_sources.json")
@@ -497,7 +500,7 @@ def main() -> None:
             continue
         tags = el.get("tags") or {}
 
-        if tags.get("bridge") == "yes":
+        if tags.get("bridge") in ("yes", "movable"):
             pts = line(el)
             if len(pts) < 2 or not overlaps_box(pts, STRIP, 8.0):
                 continue
@@ -557,7 +560,7 @@ def main() -> None:
                 skipped.append(("street-square", el["id"], name))
             continue
 
-        if tags.get("natural") == "water" or tags.get("water") or tags.get("waterway") == "canal":
+        if (tags.get("natural") == "water" or tags.get("water") or tags.get("waterway") == "canal") and is_area(el):
             pts = ring(el)
             if len(pts) < 3:
                 continue

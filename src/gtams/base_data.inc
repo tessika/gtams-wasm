@@ -8223,113 +8223,21 @@ static const GtamsBridge GTAMS_BRIDGES[] = {
 };
 static const int GTAMS_BRIDGES_N = 41;
 
-static const vec2 GTAMS_WATER_0[] = {
-    {-20.841f, 364.503f},
-    {-46.279f, 346.532f},
-    {-87.388f, 333.636f},
-    {-149.507f, 313.784f}
-};
-static const int GTAMS_WATER_0_N = 4;
 
-static const int GTAMS_WATER_0_TRI[][3] = {
-    {0, 2, 3},
-    {2, 0, 1}
-};
-static const int GTAMS_WATER_0_TRI_N = 2;
 
-static const vec2 GTAMS_WATER_1[] = {
-    {130.456f, 139.649f},
-    {116.318f, 168.581f},
-    {90.376f, 191.036f}
-};
-static const int GTAMS_WATER_1_N = 3;
 
-static const int GTAMS_WATER_1_TRI[][3] = {
-    {0, 1, 2}
-};
-static const int GTAMS_WATER_1_TRI_N = 1;
 
-static const vec2 GTAMS_WATER_2[] = {
-    {-368.891f, 375.876f},
-    {-359.152f, 360.030f},
-    {-316.674f, 280.034f}
-};
-static const int GTAMS_WATER_2_N = 3;
 
-static const int GTAMS_WATER_2_TRI[][3] = {
-    {2, 0, 1}
-};
-static const int GTAMS_WATER_2_TRI_N = 1;
 
-static const vec2 GTAMS_WATER_3[] = {
-    {103.718f, 292.308f},
-    {129.013f, 267.582f},
-    {240.114f, 190.035f}
-};
-static const int GTAMS_WATER_3_N = 3;
 
-static const int GTAMS_WATER_3_TRI[][3] = {
-    {0, 1, 2}
-};
-static const int GTAMS_WATER_3_TRI_N = 1;
 
-static const vec2 GTAMS_WATER_4[] = {
-    {198.733f, -253.887f},
-    {190.492f, -230.497f},
-    {187.209f, -185.742f},
-    {192.093f, -152.059f},
-    {202.458f, -121.959f},
-    {211.237f, -105.891f}
-};
-static const int GTAMS_WATER_4_N = 6;
 
-static const int GTAMS_WATER_4_TRI[][3] = {
-    {0, 4, 5},
-    {0, 3, 4},
-    {0, 2, 3},
-    {2, 0, 1}
-};
-static const int GTAMS_WATER_4_TRI_N = 4;
 
-static const vec2 GTAMS_WATER_5[] = {
-    {-204.510f, -323.145f},
-    {-182.566f, -351.966f},
-    {-156.842f, -374.532f},
-    {-126.855f, -413.557f},
-    {-124.247f, -446.450f}
-};
-static const int GTAMS_WATER_5_N = 5;
 
-static const int GTAMS_WATER_5_TRI[][3] = {
-    {4, 2, 3},
-    {4, 1, 2},
-    {4, 0, 1}
-};
-static const int GTAMS_WATER_5_TRI_N = 3;
 
-static const vec2 GTAMS_WATER_6[] = {
-    {67.560f, -167.360f},
-    {127.896f, -369.759f},
-    {142.552f, -387.752f}
-};
-static const int GTAMS_WATER_6_N = 3;
 
-static const int GTAMS_WATER_6_TRI[][3] = {
-    {0, 1, 2}
-};
-static const int GTAMS_WATER_6_TRI_N = 1;
 
-static const vec2 GTAMS_WATER_7[] = {
-    {31.825f, -354.892f},
-    {105.516f, -412.121f},
-    {119.430f, -421.257f}
-};
-static const int GTAMS_WATER_7_N = 3;
 
-static const int GTAMS_WATER_7_TRI[][3] = {
-    {0, 1, 2}
-};
-static const int GTAMS_WATER_7_TRI_N = 1;
 
 static const vec2 GTAMS_WATER_8[] = {
     {257.931f, 207.483f},
@@ -10673,21 +10581,7 @@ static const int GTAMS_WATER_47_TRI[][3] = {
 };
 static const int GTAMS_WATER_47_TRI_N = 2;
 
-static const vec2 GTAMS_WATER_48[] = {
-    {-88.634f, 510.263f},
-    {-15.747f, 410.115f},
-    {1.824f, 395.649f},
-    {16.951f, 386.013f},
-    {40.693f, 357.894f}
-};
-static const int GTAMS_WATER_48_N = 5;
 
-static const int GTAMS_WATER_48_TRI[][3] = {
-    {0, 1, 2},
-    {4, 0, 2},
-    {2, 3, 4}
-};
-static const int GTAMS_WATER_48_TRI_N = 3;
 
 static const vec2 GTAMS_WATER_49[] = {
     {234.788f, -108.228f},
@@ -10753,145 +10647,27 @@ static const int GTAMS_WATER_52_TRI[][3] = {
 };
 static const int GTAMS_WATER_52_TRI_N = 3;
 
-static const vec2 GTAMS_WATER_53[] = {
-    {-309.713f, 267.939f},
-    {-285.924f, 224.730f},
-    {-239.517f, 143.510f}
-};
-static const int GTAMS_WATER_53_N = 3;
 
-static const int GTAMS_WATER_53_TRI[][3] = {
-    {0, 1, 2}
-};
-static const int GTAMS_WATER_53_TRI_N = 1;
 
-static const vec2 GTAMS_WATER_54[] = {
-    {-172.350f, 40.603f},
-    {-165.771f, 30.866f},
-    {-115.134f, -45.168f},
-    {-76.532f, -102.342f}
-};
-static const int GTAMS_WATER_54_N = 4;
 
-static const int GTAMS_WATER_54_TRI[][3] = {
-    {1, 2, 3},
-    {0, 1, 3}
-};
-static const int GTAMS_WATER_54_TRI_N = 2;
 
-static const vec2 GTAMS_WATER_55[] = {
-    {-70.545f, -111.700f},
-    {-40.749f, -155.765f},
-    {-14.725f, -191.551f}
-};
-static const int GTAMS_WATER_55_N = 3;
 
-static const int GTAMS_WATER_55_TRI[][3] = {
-    {0, 1, 2}
-};
-static const int GTAMS_WATER_55_TRI_N = 1;
 
-static const vec2 GTAMS_WATER_56[] = {
-    {-9.277f, -200.253f},
-    {14.506f, -239.255f},
-    {21.997f, -255.201f},
-    {24.667f, -267.152f}
-};
-static const int GTAMS_WATER_56_N = 4;
 
-static const int GTAMS_WATER_56_TRI[][3] = {
-    {0, 2, 3},
-    {2, 0, 1}
-};
-static const int GTAMS_WATER_56_TRI_N = 2;
 
-static const vec2 GTAMS_WATER_57[] = {
-    {25.035f, -272.626f},
-    {23.864f, -284.065f},
-    {19.552f, -296.050f},
-    {10.208f, -308.802f},
-    {-0.532f, -324.648f}
-};
-static const int GTAMS_WATER_57_N = 5;
 
-static const int GTAMS_WATER_57_TRI[][3] = {
-    {0, 3, 4},
-    {0, 2, 3},
-    {2, 0, 1}
-};
-static const int GTAMS_WATER_57_TRI_N = 3;
 
-static const vec2 GTAMS_WATER_58[] = {
-    {-126.379f, -135.034f},
-    {-88.675f, -184.719f},
-    {-67.440f, -218.624f}
-};
-static const int GTAMS_WATER_58_N = 3;
 
-static const int GTAMS_WATER_58_TRI[][3] = {
-    {2, 0, 1}
-};
-static const int GTAMS_WATER_58_TRI_N = 1;
 
-static const vec2 GTAMS_WATER_59[] = {
-    {-381.068f, 216.718f},
-    {-373.938f, 199.204f},
-    {-335.894f, 135.643f},
-    {-313.602f, 109.616f}
-};
-static const int GTAMS_WATER_59_N = 4;
 
-static const int GTAMS_WATER_59_TRI[][3] = {
-    {3, 0, 1},
-    {1, 2, 3}
-};
-static const int GTAMS_WATER_59_TRI_N = 2;
 
-static const vec2 GTAMS_WATER_60[] = {
-    {66.995f, 252.238f},
-    {78.015f, 272.601f},
-    {103.718f, 292.308f}
-};
-static const int GTAMS_WATER_60_N = 3;
 
-static const int GTAMS_WATER_60_TRI[][3] = {
-    {2, 0, 1}
-};
-static const int GTAMS_WATER_60_TRI_N = 1;
 
-static const vec2 GTAMS_WATER_61[] = {
-    {258.074f, 177.650f},
-    {298.937f, 150.888f},
-    {411.960f, 75.621f}
-};
-static const int GTAMS_WATER_61_N = 3;
 
-static const int GTAMS_WATER_61_TRI[][3] = {
-    {2, 0, 1}
-};
-static const int GTAMS_WATER_61_TRI_N = 1;
 
-static const vec2 GTAMS_WATER_62[] = {
-    {215.194f, -98.836f},
-    {225.853f, -84.304f},
-    {377.260f, 46.356f}
-};
-static const int GTAMS_WATER_62_N = 3;
 
-static const int GTAMS_WATER_62_TRI[][3] = {
-    {2, 0, 1}
-};
-static const int GTAMS_WATER_62_TRI_N = 1;
 
 static const GtamsWater GTAMS_WATERS[] = {
-    {GTAMS_WATER_0, GTAMS_WATER_0_N, GTAMS_WATER_0_TRI, GTAMS_WATER_0_TRI_N},
-    {GTAMS_WATER_1, GTAMS_WATER_1_N, GTAMS_WATER_1_TRI, GTAMS_WATER_1_TRI_N},
-    {GTAMS_WATER_2, GTAMS_WATER_2_N, GTAMS_WATER_2_TRI, GTAMS_WATER_2_TRI_N},
-    {GTAMS_WATER_3, GTAMS_WATER_3_N, GTAMS_WATER_3_TRI, GTAMS_WATER_3_TRI_N},
-    {GTAMS_WATER_4, GTAMS_WATER_4_N, GTAMS_WATER_4_TRI, GTAMS_WATER_4_TRI_N},
-    {GTAMS_WATER_5, GTAMS_WATER_5_N, GTAMS_WATER_5_TRI, GTAMS_WATER_5_TRI_N},
-    {GTAMS_WATER_6, GTAMS_WATER_6_N, GTAMS_WATER_6_TRI, GTAMS_WATER_6_TRI_N},
-    {GTAMS_WATER_7, GTAMS_WATER_7_N, GTAMS_WATER_7_TRI, GTAMS_WATER_7_TRI_N},
     {GTAMS_WATER_8, GTAMS_WATER_8_N, GTAMS_WATER_8_TRI, GTAMS_WATER_8_TRI_N},
     {GTAMS_WATER_9, GTAMS_WATER_9_N, GTAMS_WATER_9_TRI, GTAMS_WATER_9_TRI_N},
     {GTAMS_WATER_10, GTAMS_WATER_10_N, GTAMS_WATER_10_TRI, GTAMS_WATER_10_TRI_N},
@@ -10932,23 +10708,12 @@ static const GtamsWater GTAMS_WATERS[] = {
     {GTAMS_WATER_45, GTAMS_WATER_45_N, GTAMS_WATER_45_TRI, GTAMS_WATER_45_TRI_N},
     {GTAMS_WATER_46, GTAMS_WATER_46_N, GTAMS_WATER_46_TRI, GTAMS_WATER_46_TRI_N},
     {GTAMS_WATER_47, GTAMS_WATER_47_N, GTAMS_WATER_47_TRI, GTAMS_WATER_47_TRI_N},
-    {GTAMS_WATER_48, GTAMS_WATER_48_N, GTAMS_WATER_48_TRI, GTAMS_WATER_48_TRI_N},
     {GTAMS_WATER_49, GTAMS_WATER_49_N, GTAMS_WATER_49_TRI, GTAMS_WATER_49_TRI_N},
     {GTAMS_WATER_50, GTAMS_WATER_50_N, GTAMS_WATER_50_TRI, GTAMS_WATER_50_TRI_N},
     {GTAMS_WATER_51, GTAMS_WATER_51_N, GTAMS_WATER_51_TRI, GTAMS_WATER_51_TRI_N},
     {GTAMS_WATER_52, GTAMS_WATER_52_N, GTAMS_WATER_52_TRI, GTAMS_WATER_52_TRI_N},
-    {GTAMS_WATER_53, GTAMS_WATER_53_N, GTAMS_WATER_53_TRI, GTAMS_WATER_53_TRI_N},
-    {GTAMS_WATER_54, GTAMS_WATER_54_N, GTAMS_WATER_54_TRI, GTAMS_WATER_54_TRI_N},
-    {GTAMS_WATER_55, GTAMS_WATER_55_N, GTAMS_WATER_55_TRI, GTAMS_WATER_55_TRI_N},
-    {GTAMS_WATER_56, GTAMS_WATER_56_N, GTAMS_WATER_56_TRI, GTAMS_WATER_56_TRI_N},
-    {GTAMS_WATER_57, GTAMS_WATER_57_N, GTAMS_WATER_57_TRI, GTAMS_WATER_57_TRI_N},
-    {GTAMS_WATER_58, GTAMS_WATER_58_N, GTAMS_WATER_58_TRI, GTAMS_WATER_58_TRI_N},
-    {GTAMS_WATER_59, GTAMS_WATER_59_N, GTAMS_WATER_59_TRI, GTAMS_WATER_59_TRI_N},
-    {GTAMS_WATER_60, GTAMS_WATER_60_N, GTAMS_WATER_60_TRI, GTAMS_WATER_60_TRI_N},
-    {GTAMS_WATER_61, GTAMS_WATER_61_N, GTAMS_WATER_61_TRI, GTAMS_WATER_61_TRI_N},
-    {GTAMS_WATER_62, GTAMS_WATER_62_N, GTAMS_WATER_62_TRI, GTAMS_WATER_62_TRI_N},
 };
-static const int GTAMS_WATERS_N = 63;
+static const int GTAMS_WATERS_N = 44;
 
 static const vec2 GTAMS_MASS_0[] = {
     {-168.577f, -206.484f},

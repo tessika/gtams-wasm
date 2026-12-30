@@ -34,6 +34,9 @@ import gtams_corridor as corridor
 from shapely.geometry import Polygon
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+import sys as _sys_w
+_sys_w.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gtams_waters import is_area  # a waterway centre line is no canal
 OUT = os.path.join(ROOT, "src", "gtams", "c05_data.inc")
 CACHE = os.path.join(ROOT, "data", "gtams", "c05_osm.json")
 SOURCES = os.path.join(ROOT, "data", "gtams", "c05_sources.json")
@@ -407,7 +410,7 @@ def main() -> None:
                 skipped.append(("street-strip", el["id"], name))
             continue
 
-        if tags.get("natural") == "water" or tags.get("water") or tags.get("waterway") == "canal":
+        if (tags.get("natural") == "water" or tags.get("water") or tags.get("waterway") == "canal") and is_area(el):
             pts = ring(el)
             if len(pts) < 3:
                 continue

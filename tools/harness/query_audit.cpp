@@ -4,12 +4,16 @@
 #include "harness_prelude.inc"
 #include <map>
 #include <string>
-int main() {
+// query_audit [i n]: only grid rows i, i+n, ... (run.sh shares the same grid out over n processes)
+int main(int argc, char **argv) {
+  const int part = argc > 2 ? atoi(argv[1]) : 0, parts = argc > 2 ? atoi(argv[2]) : 1;
   gtamsBuildIndex();
   std::map<std::string, long> bad, total;
   auto check = [&](const char *name, auto fn) {
     // fn() returns a comparable float; evaluate indexed then exact.
-    for (float z = MAP_Z0; z <= MAP_Z1; z += 1.5f)
+    int row = 0;
+    for (float z = MAP_Z0; z <= MAP_Z1; z += 1.5f) {
+      if (row++ % parts != part) continue;
       for (float x = MAP_X0; x <= MAP_X1; x += 1.5f) {
         giReady = true;
         float a = fn(x, z);
@@ -22,6 +26,7 @@ int main() {
           bad[name]++;
         }
       }
+    }
   };
   // The corridor gives up at 26 m but way boxes only reach GTAMS_WAY_PAD past the kerb; beyond the
   // pad the box is the rule (DEV.md "Box index"), so exactness is checked inside it.

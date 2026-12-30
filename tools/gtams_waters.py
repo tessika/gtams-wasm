@@ -21,6 +21,19 @@ from shapely.geometry import LineString, Polygon, box
 from shapely.ops import polygonize, unary_union
 
 
+def is_area(el):
+    """Only a closed way (or a relation) outlines water. OSM also maps each canal as an open centre
+    line (waterway=canal); closing one into a ring laid false canals over streets and drew railings
+    and decks there (tools/audit_fake_waters.py must find none)."""
+    if el.get("type") == "relation":
+        return True
+    g = el.get("geometry") or []
+    if len(g) >= 4:
+        return abs(g[0]["lat"] - g[-1]["lat"]) < 1e-7 and abs(g[0]["lon"] - g[-1]["lon"]) < 1e-7
+    n = el.get("nodes") or []
+    return len(n) >= 4 and n[0] == n[-1]
+
+
 def _is_water(t):
     return t.get("natural") == "water" or bool(t.get("water")) or t.get("waterway") in ("canal", "riverbank", "river")
 
@@ -75,7 +88,7 @@ def strip_waters(osm, strip, owned_ids, xz, earclip, centroid, log=print):
             polys = [area] if area.geom_type == "Polygon" else [g for g in getattr(area, "geoms", []) if g.geom_type == "Polygon"]
             for k, g in enumerate(polys):
                 rings.append((-int(e["id"]) * 100 - k, g))
-        elif e.get("type") == "way" and e.get("geometry") and e["id"] not in owned_ids:
+        elif e.get("type") == "way" and e.get("geometry") and is_area(e) and e["id"] not in owned_ids:
             pts = [xz(p["lat"], p["lon"]) for p in e["geometry"]]
             if len(pts) >= 3:
                 cx, cz = centroid(pts)

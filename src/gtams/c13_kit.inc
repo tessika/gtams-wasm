@@ -92,7 +92,7 @@ void gtamsC13Bridges(float x0, float x1, float z0, float z1, bool fine) {
           // A railing only where its edge is over open water: where a deck meets a quay or a
           // crossing street (merged lane decks, the decks over thin water slivers) a railing over
           // land fenced the street off.
-          const bool wl = gtamsInWaterPoly((cl0.x + cl1.x) * .5f, (cl0.y + cl1.y) * .5f), wr = gtamsInWaterPoly((cr0.x + cr1.x) * .5f, (cr0.y + cr1.y) * .5f);
+          const bool wl = gtamsBridgeRail(b, (cl0 + cl1) * .5f, n), wr = gtamsBridgeRail(b, (cr0 + cr1) * .5f, n * -1.f);
           if (wl) rail.cyl({cl0.x, y0 + .52f, cl0.y}, {cl1.x, y1 + .52f, cl1.y}, .028f, .028f, 6);
           if (wr) rail.cyl({cr0.x, y0 + .92f, cr0.y}, {cr1.x, y1 + .92f, cr1.y}, .035f, .035f, 6);
           if (wr) rail.cyl({cr0.x, y0 + .52f, cr0.y}, {cr1.x, y1 + .52f, cr1.y}, .028f, .028f, 6);

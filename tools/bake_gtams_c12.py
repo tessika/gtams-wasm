@@ -39,6 +39,9 @@ import gtams_corridor as corridor
 from shapely.geometry import Polygon
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+import sys as _sys_w
+_sys_w.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gtams_waters import is_area  # a waterway centre line is no canal
 OUT = os.path.join(ROOT, "src", "gtams", "c12_data.inc")
 CACHE = os.path.join(ROOT, "data", "gtams", "c12_osm.json")
 SOURCES = os.path.join(ROOT, "data", "gtams", "c12_sources.json")
@@ -122,7 +125,7 @@ def is_indoor_way(tags: dict) -> bool:
     layer!=0 deck that is not tagged bridge=yes is an elevated walkway/ramp to skip."""
     if tags.get("_building_passage"):  # a public route under a building: outdoor (gtams_passages.py)
         return False
-    if tags.get("bridge") == "yes":
+    if tags.get("bridge") in ("yes", "movable"):
         return False
     if tags.get("indoor") == "yes":
         return True
@@ -402,7 +405,7 @@ def load_base_ids() -> tuple[set[int], set[int]]:
             continue
         tags = el.get("tags") or {}
         eid = el["id"]
-        if tags.get("bridge") == "yes":
+        if tags.get("bridge") in ("yes", "movable"):
             # base handles bridge ways first, with the same 20 m overlap test
             pts = line(el)
             if len(pts) >= 2 and overlaps_box(pts, BASE_BOX, 20.0):
@@ -417,7 +420,7 @@ def load_base_ids() -> tuple[set[int], set[int]]:
             # (base uses overlaps_map -> in_map(pad=20)); mirror that exactly.
             if overlaps_box(pts, BASE_BOX, 20.0):
                 emitted.add(eid)
-        elif tags.get("natural") == "water" or tags.get("water") or tags.get("waterway") == "canal":
+        elif (tags.get("natural") == "water" or tags.get("water") or tags.get("waterway") == "canal") and is_area(el):
             if eid in skip_water:
                 continue
             pts = ring(el)
@@ -537,7 +540,7 @@ def main() -> None:
         if el.get("type") != "way":
             continue
         tags = el.get("tags", {}) or {}
-        if tags.get("bridge") != "yes":
+        if tags.get("bridge") not in ("yes", "movable"):
             continue
         if tags.get("highway") == "construction":
             skipped.append(("bridge-construction", el["id"], tags.get("name") or ""))
@@ -545,7 +548,7 @@ def main() -> None:
         # A bridge way carries bridge=yes; its layer=1 simply says the deck rises over the
         # water, which is exactly what a welfbrug does. Only skip a layer!=0 deck that is NOT
         # tagged as a bridge (those are elevated walkways / ramps, not canal crossings).
-        if tags.get("bridge") != "yes" and tags.get("layer") not in (None, "0", 0):
+        if tags.get("bridge") not in ("yes", "movable") and tags.get("layer") not in (None, "0", 0):
             skipped.append(("bridge-layer", el["id"], tags.get("name") or ""))
             continue
         pts = line(el)
@@ -575,7 +578,7 @@ def main() -> None:
         if el.get("type") != "way":
             continue
         tags = el.get("tags", {}) or {}
-        if not (tags.get("natural") == "water" or tags.get("water") or tags.get("waterway") == "canal"):
+        if not (tags.get("natural") == "water" or tags.get("water") or tags.get("waterway") == "canal") or not is_area(el):
             continue
         pts = ring(el)
         if len(pts) < 3:

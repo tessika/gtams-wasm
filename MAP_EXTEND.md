@@ -367,6 +367,8 @@ corridor.audit(audit_ways, audit_masses, label=" C-11")      # 7. must print 0
 | `tools/gtams_frontage.py` | `wall_fronts_street(poly, streets, FRONTAGE_M)` | Light-map rule: bake a building only when its **nearest wall** is within `FRONTAGE_M` of an outdoor street. Measuring from the centroid dropped deep buildings whose facade is on the street (three on Rokin's east side). |
 | `tools/gtams_bridges.py` | `bridges = merge_parallel_decks(bridges)` before writing | OSM draws one wide crossing as several parallel `bridge=yes` ways. Baked separately they overlap with different arches: false floors, rails and side walls through the middle (Stationsplein, Sint Nicolaasbrug). |
 | `tools/gtams_bridges.py` | `bridges = cover_water_crossings(ways, waters, bridges, osm=osm)` before the merge | No street or path crosses open water without a deck (locks, thin quay slivers): a flat deck is laid wherever a centreline crosses any OSM water ring. Vehicles fell through at Heiligewegssluis. |
+| `gtams_waters.is_area(el)` + `tools/audit_fake_waters.py` | in every water test of the baker: `... and is_area(el)` | OSM maps a canal both as an area and as an **open centre line** (`waterway=canal`). A line closed into a ring is a false canal: 49 of them covered streets (Herengracht, Groenburgwal, Singelgracht), got quay walls and railings, blocked houses and made `cover_water_crossings` lay fake decks (one 184 m long). The audit must report no new ones (4 known in C-10: its real harbour water is still missing). |
+| `bridge` tags | `tags.get("bridge") in ("yes", "movable")` | Drawbridges are `movable`; with `yes` only, 8 bridges and their street pieces were missing (Amstel, Staalstraat, Aluminiumbrug, Weesperstraat...). |
 | `tools/gtams_waters.py` | after the strip's water loop: `for w in strip_waters(osm, STRIP, owned, A01.xz, A01.earclip, centroid): waters.append(w); source_waters.append(w["id"])` | The centroid rule misses water mapped as a multipolygon **relation** (the Amstel, relation 8730108) and big water ways centred in no built strip. Relations are polygonised from their member lines (outers minus inners) and every strip they cross clips its own slice; plain ways are taken only when no built strip (from `*_sources.json`) owns their centroid. The Amstel was missing from C-13/C-32 without it. Check with a quay test (water beside the canal-named quay streets, ~90%). |
 | `data/gtams/<unit>_sources.json` | read every prior unit's `osm_way_ids`; read `base_sources.json` for base | Ownership is what a unit **emitted**. Inferring it from `base_osm.json` left two holes (~56 m and ~47 m) in the Damrak west facade and 93 buildings undrawn. |
 
@@ -590,6 +592,11 @@ Compiles the engine's own `query.inc` prelude and the storefront code extracted 
   `retail: 120 of 147 status-0 anchors drawn (4 hotel entrances); must-draw missing: 0; overlapping boards: 0; mirrored frames: 0; facing into a building: 0`
   (baseline 2026-12-30), plus `boards past a building corner: 0` (must stay 0).
   **Exits 1** on a missing must-draw, a mirrored frame or a board facing into a building.
+- `paved_water`: paving over open water (cut at the quay when drawn, `Kit::gtamsPave`) and streets whose
+  middle crosses open water, i.e. a missing bridge or false water. Baseline 100 m, all lock and jetty paths
+  in the base; a new strip must add none. Bridge railings: `gtamsBridgeRail` (never across another deck).
+- all gates run in parallel: `tools/harness/run.sh` ~3 min, without `query_audit` under a minute
+  (`run.sh retail_audit nav deadend seal ribbons paved_water`).
 - dead-end and seal scans (they print, they do **not** fail the script):
   baseline `dead ends into a wall: 37`, `blocking (way, mass) pairs: 9, of which across units: 1`.
   **Your PR must not add any in its area**, and should remove the ones it touches.
