@@ -58154,6 +58154,7 @@ struct Traffic {
     vec3 col;
     int car = -1;
     float gone = -INF;
+    bool tested = false;  // GTAMS: checked against the built street furniture once, and moved clear of it
   };  // a parking space and the car in it; gone: when that car was taken away
   struct FarS {
     vec3 p;
@@ -68324,17 +68325,6 @@ inline void Traffic::init() {
     // a small alley or steeg where it would block the walk.
     auto parkBike = [&](vec2 c, float yaw) {
       if (!clearBike(c)) return;
-      // The whole bike stands on land, a metre clear of the canal: one tested at its middle only
-      // could hang a wheel over the quay edge, and on mounting it tipped into the water and threw
-      // the rider over the bars.
-      {
-        const vec2 f{cosf(yaw), sinf(yaw)}, sd{-f.y, f.x};
-        for (float u : {-1.f, 0.f, 1.f})
-          for (float v : {-1.f, 0.f, 1.f}) {
-            const vec2 q = c + f * (u * 1.9f) + sd * (v * 1.1f);
-            if (gtamsInWater(q.x, q.y)) return;
-          }
-      }
       for (auto &s : spot)
         if (s.kind == VK_BMX && len(vec2{s.p.x, s.p.z} - c) < .72f) return;
       Spot o;
@@ -68419,18 +68409,15 @@ inline void Traffic::init() {
               Kit::gtamsOnCycle(c.x, c.y))
             continue;
           if (gtamsStreetDist(c.x, c.y) > corW * .5f + .15f) continue;
-          if (kind == VK_SCOOTER) {  // a scooter at the canal kerb: wholly on land, a metre clear of the water
-            bool wet = false;
-            for (float u : {-1.f, 0.f, 1.f})
-              for (float v : {-1.f, 0.f, 1.f}) {
-                const vec2 qq = c + t * (u * 1.9f) + n * (v * 1.1f);
-                wet |= gtamsInWater(qq.x, qq.y);
-              }
-            if (wet) continue;
-          }
           Spot o;
           o.p = {c.x, 0, c.y};
           o.yaw = atan2f(t.y, t.x) + q.r(-.03f, .03f);
+          if (kind == VK_SCOOTER) {  // the two-wheeler slots: scooters, and motorbikes among them
+            const uint32_t hh = (uint32_t)(int)floorf(c.x * 3.1f) * 73856093u ^ (uint32_t)(int)floorf(c.y * 3.1f) * 19349663u;
+            const int r100 = (int)((hh ^ (hh >> 13)) % 100);
+            if (r100 < 22) kind = VK_SPORTBIKE;
+            else if (r100 < 32) kind = VK_CHOPPER;
+          }
           o.kind = (int8_t)kind;
           o.locked = q.chance(.4f);
           spot.push_back(o);
@@ -69041,39 +69028,54 @@ inline void Traffic::parked(vec3 c) {
       }
     if (taken) continue;
 #if GTAMS
-    // The spots were laid out before the street furniture: a lamp post, tree or bollard can stand
-    // in one. Once the tile there is built, test the car's length against its solids, and drop a
-    // spot that is blocked for good (a parked car stuck on a pole can never be moved).
-    {
+    // The spots were laid out before the street furniture: a lamp post, tree or bollard can stand in
+    // one. Once the tile there is built, test the vehicle's footprint once: a blocked spot slides
+    // along the kerb to the nearest clear place (a quay row next to its bollards keeps its cars), and
+    // is dropped only when nothing within 2.4 m is clear. Two-wheelers may lean on posts and railings;
+    // nothing may stand in a building. The result is kept, so this runs once per spot, not per frame.
+    if (!k.tested) {
       bool live = false;
-      for (auto &t : W.tile) live |= t->state == Tile::LIVE && t->dist(p) <= 0;
+      for (auto &t : W.tile)
+        if (fabsf(t->x0 + t->x1 - 2 * p.x) < t->x1 - t->x0 + 1 && fabsf(t->z0 + t->z1 - 2 * p.z) < t->z1 - t->z0 + 1 && t->state == Tile::LIVE &&
+            t->dist(p) <= 0) {
+          live = true;
+          break;
+        }
       if (!live) continue;  // wait until the tile with its furniture is built
-    }
-    {
-      const vec3 f = yawDir(k.yaw);
-      const float half = VEH[k.kind].half.x * .8f, wide = VEH[k.kind].half.z * .85f;
-      bool blocked = false;
-      // Cars only: a bike or scooter leans against a post or a railing (it did before this test came
-      // in), and dropping those spots left kind -1 ghosts at every quay and façade.
-      if (VEH[k.kind].cls == VC_CAR)
-        for (float u : {-half, 0.f, half}) {
-          vec3 q = p + f * u + vec3{0, .25f, 0}, nn;
-          if (W.collide(q, wide, .3f, 1.2f, nn)) blocked = true;
+      const vec3 f = yawDir(k.yaw), sd{-f.z, 0, f.x};
+      const VehSpec &vs = VEH[k.kind];
+      const bool car = vs.cls == VC_CAR;
+      auto clear = [&](vec3 q0) {
+        if (car)
+          for (float u : {-vs.half.x * .8f, 0.f, vs.half.x * .8f}) {
+            vec3 q = q0 + f * u + vec3{0, .25f, 0}, nn;
+            if (W.collide(q, vs.half.z * .85f, .3f, 1.2f, nn)) return false;
+          }
+        for (float u : {-1.f, 1.f})
+          for (float v : {-1.f, 1.f}) {
+            const vec3 c = q0 + f * (u * vs.half.x) + sd * (v * vs.half.z);
+            if (gtamsInsideMass(c.x, c.z) || (car && gtamsInWater(c.x, c.z))) return false;
+          }
+        return true;
+      };
+      bool ok = false;
+      for (float d : {0.f, .6f, -.6f, 1.2f, -1.2f, 1.8f, -1.8f, 2.4f, -2.4f})
+        if (clear(k.p + f * d)) {
+          k.p = k.p + f * d;
+          ok = true;
+          break;
         }
-      // nor may any corner of it stand inside a building (a bike half in a façade cannot be taken)
-      const vec3 sd{-f.z, 0, f.x};
-      for (float u : {-1.f, 1.f})
-        for (float v : {-1.f, 1.f}) {
-          const vec3 c = p + f * (u * VEH[k.kind].half.x) + sd * (v * VEH[k.kind].half.z);
-          if (gtamsInsideMass(c.x, c.z)) blocked = true;
-        }
-      if (blocked) {
+      k.tested = true;
+      if (!ok) {
         k.kind = -1;
         continue;
       }
     }
+    const vec3 pp = k.p;
+#else
+    const vec3 pp = p;
 #endif
-    const int i = cars.spawn(k.kind, p, k.yaw, VM_PARKED, k.col);
+    const int i = cars.spawn(k.kind, pp, k.yaw, VM_PARKED, k.col);
     if (i < 0) break;
     cars.v[i].gen = PARKED + o[e].second;
     cars.v[i].style = k.style;
