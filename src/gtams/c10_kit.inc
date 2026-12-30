@@ -89,11 +89,15 @@ void gtamsC10Bridges(float x0, float x1, float z0, float z1, bool fine) {
         face(cope, {l0.x, y0 + .04f, l0.y}, {l1.x, y1 + .04f, l1.y}, {cl1.x, y1 + .04f, cl1.y}, {cl0.x, y0 + .04f, cl0.y}, true);
         face(cope, {cr0.x, y0 + .04f, cr0.y}, {cr1.x, y1 + .04f, cr1.y}, {r1.x, y1 + .04f, r1.y}, {r0.x, y0 + .04f, r0.y}, true);
         if (fine && !railsOff) {
-          rail.cyl({cl0.x, y0 + .52f, cl0.y}, {cl1.x, y1 + .52f, cl1.y}, .028f, .028f, 6);
-          rail.cyl({cr0.x, y0 + .92f, cr0.y}, {cr1.x, y1 + .92f, cr1.y}, .035f, .035f, 6);
-          rail.cyl({cr0.x, y0 + .52f, cr0.y}, {cr1.x, y1 + .52f, cr1.y}, .028f, .028f, 6);
-          rail.cyl({cl0.x, y0, cl0.y}, {cl0.x, y0 + .96f, cl0.y}, .038f, .038f, 6);
-          rail.cyl({cr0.x, y0, cr0.y}, {cr0.x, y0 + .96f, cr0.y}, .038f, .038f, 6);
+          // A railing only where its edge is over open water: where a deck meets a quay or a
+          // crossing street (merged lane decks, the decks over thin water slivers) a railing over
+          // land fenced the street off.
+          const bool wl = gtamsInWaterPoly((cl0.x + cl1.x) * .5f, (cl0.y + cl1.y) * .5f), wr = gtamsInWaterPoly((cr0.x + cr1.x) * .5f, (cr0.y + cr1.y) * .5f);
+          if (wl) rail.cyl({cl0.x, y0 + .52f, cl0.y}, {cl1.x, y1 + .52f, cl1.y}, .028f, .028f, 6);
+          if (wr) rail.cyl({cr0.x, y0 + .92f, cr0.y}, {cr1.x, y1 + .92f, cr1.y}, .035f, .035f, 6);
+          if (wr) rail.cyl({cr0.x, y0 + .52f, cr0.y}, {cr1.x, y1 + .52f, cr1.y}, .028f, .028f, 6);
+          if (wl) rail.cyl({cl0.x, y0, cl0.y}, {cl0.x, y0 + .96f, cl0.y}, .038f, .038f, 6);
+          if (wr) rail.cyl({cr0.x, y0, cr0.y}, {cr0.x, y0 + .96f, cr0.y}, .038f, .038f, 6);
         }
       }
       walked += L;
