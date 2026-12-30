@@ -178,6 +178,19 @@ empty land, and the map fog covers the unbuilt cells. The next strips fill that 
   canals in `GTAMS_UNITS`. Gate: `tools/harness/run.sh edge` (never passable, never throws a rider, every
   destination well inside).
 
+### 3.0d What a finished strip contains, and how to prove it
+
+1. Real content: coffeeshops, hotels, major shops, attractions with their set pieces, **metro stations at
+   their real spots**, one `GTAMS_TRAVEL` row, and a bus line if a main street runs through it (a
+   `GtamsBusLine` that shares no street with another line).
+2. Water and bridges: `audit_fake_waters.py` reports nothing new; `paved_water` shows no new "middle"
+   metres; every OSM bridge (`yes` and `movable`) has a deck and its piece of street.
+3. Landmark roofs follow the footprint (`lmInsetCap`, `lmOnWall`), never its bounding box: Centraal
+   fills 63% of its box, so a box roof hung over the square with gables floating beside it.
+4. Parked cars and two-wheelers, the soft wall, the map fog and the GPS graph come by themselves from
+   `GTAMS_UNITS`: check them, do not place them by hand.
+5. `tools/harness/run.sh` passes, smoke passes, and a few small shots of the key places look like the photos.
+
 ### 3.1 The future map: zones and who builds what (2026-12-30)
 
 The game will grow from the centrum to greater Amsterdam: Jordaan and the Grachtengordel, Westerpark,

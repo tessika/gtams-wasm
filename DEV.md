@@ -203,6 +203,27 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
   It is game state only, with nothing personal, so it can go straight into a GitHub issue. Replay
   one headless with `tools/shots/dump_place.sh <dump.json> [--eval "..."]`: `wasm_dev_place`
   puts the walker exactly there (no street snap) at that hour, and the shot uses the dump's camera.
+- **From a player's report to a fix, the loop that works** (2026-12-30; it replaced guessing):
+  1. The player presses `*` on the spot; the dump says exactly where, on what ground, which vehicles are
+     real and which are only drawn, how busy it is and where the buses are.
+  2. `tools/shots/dump_place.sh <dump.json>` puts the headless game at that spot, hour and camera.
+  3. Measure before changing: count the thing across the whole city with a native gate or an `--eval`
+     (how many, where, since when), and compare with the last build that was right (`git worktree add
+     tmp/old_good <commit>`, build it, serve it on another port, same views and same probe).
+  4. Fix the cause in the shared code or the baker, never by deleting spots, vehicles or map pieces near
+     the symptom. Then the same probe again, `tools/shots/smoke.sh`, and only then a push.
+  5. Probes must use the real path: real key events (`KeyboardEvent` on `window`), existing vehicles,
+     no spawning. Check the game is not paused: a probe in the pause menu reports "nothing happens".
+- **Gates in parallel**: `tools/harness/run.sh` compiles and runs every native gate at once (`query_audit` is
+  shared out over half the cores, ~3 min; the others under a minute: `run.sh retail_audit nav deadend seal
+  ribbons paved_water edge`). `tools/harness/diff.sh main` compares with the last commit: run it when map
+  data, queries or shop fronts changed. `python3 tools/audit_fake_waters.py` after every bake.
+- **Dev probes on `Module`** (never bound to keys): `_wasm_debug_dump` (the `*` JSON), `_wasm_dev_place` /
+  `_wasm_dev_hero_at` (exact position), `_wasm_dev_wetbikes`, `_wasm_dev_veh_info`, `_wasm_dev_enter_why`
+  (why F takes or refuses a vehicle), `_wasm_dev_spots` (parking spots by kind), `_wasm_dev_bails`.
+- **Every release** clears `tmp/screenshots/` and scratch files in `tmp/`; open reports stay in
+  `tmp/reports/`. GitHub issues are checked about every 20 minutes, fixed, and closed with the build id and
+  an invitation to reopen with a new `*` report.
 - **Intro frame profile** (`tools/shots/prof.mjs`): headless Chrome lets the intro panorama play
   for `--secs` (30) and prints frame stats (mean, p50/p95/p99, frames over 20/33 ms, spike times);
   without `--notrace` it also saves a Chrome trace and a CPU profile in `--out`. For WASM names,
@@ -286,6 +307,15 @@ strip; the map fog covers the rest). Big parks are dressed per tile (trees, benc
 kiosks) and busy by day. Gates: nav routes failed 0 (foot 8027/8401, car 2721/3674), retail
 must-draw missing 0, Nieuwmarkt diff exit 0, dead ends 55 (+2). Next: West, northward along the
 new column (`tmp/agent-prompt-west-sloterdijk.md`).
+
+**Gameplay systems added 2026-12-30:** parked two-wheelers along canals and facades (`Traffic::parkTwos`);
+fast travel from the TOOLS menu only and the soft wall (`src/gtams/travel.inc`); bus lines 16, 24, 7 and 1
+and the cyclist stream at Centraal (`src/gtams/transit.inc`: moved along their path, pooled only near the
+player, never two buses within 22 m at spawn); the UNEMPLOYED career (a `GTAMS_CAREERS` row without
+`plan`); the game sleeps when its tab or window loses focus (`wasm_sleep`); loading screen art.
+**Roadmap (user):** real metro stations in every new strip (`tools/bake_gtams_metro.py`), later a metro ride
+between stops; boats on the larger canals and near Centraal; Museumplein set pieces ("I amsterdam");
+coffeeshops, hotels and attractions per strip; expansion into West.
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
