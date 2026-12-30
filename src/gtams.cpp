@@ -78486,11 +78486,7 @@ struct Front {
   // Called once per frame on the title. Cuts happen in the dark, where a moment's wait for the new surroundings does not show.
   View fly(float dt) {
 #if GTAMS
-    // A new flight every time one ends: the city at random, never the same few scenes on repeat.
-    if (leg >= 0 && !paths.empty() && legT >= paths[0].len) {
-      paths.clear();
-      leg = -1;
-    }
+    // Three random scenes, picked once per load and looped (user, 2026-12-30).
     if (paths.empty()) {
       // One random sequence for the whole title, seeded once from the clock and continued shot after
       // shot. (Reseeding per shot with (unsigned)(ms * 1000) saturated to the same value in wasm, so
@@ -78539,7 +78535,7 @@ struct Front {
         }
         flush();
       };
-      for (int n = 0; n < 48 && (int)paths.size() < 1; n++) {
+      for (int n = 0; n < 96 && (int)paths.size() < 3; n++) {
         int pick = -1, seen = 0;
         int wayN = 0;
         for (const GtamsUnit &u : GTAMS_UNITS) wayN += u.wayN;
