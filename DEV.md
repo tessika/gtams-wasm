@@ -400,6 +400,8 @@ coffeeshops, hotels and attractions per strip; expansion into West.
   and about 15 cyclists and scooters jammed together in one spot, passing through each other. Debug report with picture attached
   (build 0693cc8b3051), so reproducible. Medium. Recommend: yes; the surface looks like the overlapping cycle paths whose fix is on hold,
   the jam needs its own look.
+- #17 "Stubbe Haring": the herring stall on the Haarlemmersluis by the Singel (wooden stand, white roof with the name, blue awning, queue),
+  at (-415, -704). Debug report and photo attached. Small. Recommend: yes; a real landmark stall, and the Paradiso queue can be reused.
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
