@@ -5018,6 +5018,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/query.inc"
 #include "gtams/nav.inc"  // the GPS and career-stop graph: every street joined where it meets another
 #include "gtams/travel.inc"  // fast travel places, the soft wall round the built city
+#include "gtams/boats_data.inc"  // canal routes for the boats (tools/bake_gtams_boats.py)
 #include "gtams/landmarks_registry.inc"  // which baked masses are landmarks (the models: landmarks.inc)
 static inline bool inRiver(float x, float z = 0) { return gtamsInWater(x, z); }
 #else
@@ -65360,11 +65361,12 @@ struct Harbor {
         }
       }
   }
+#if GTAMS
+#include "gtams/boats.inc"
+#endif
   void draw(MB &b, const View &v) {
 #if GTAMS
-    (void)b;
-    (void)v;
-    return;  // Hudson ferries, buoys, gulls and the bridge lights are Manhattan; Amsterdam has its own canals
+    amsDraw(b, v);  // Hudson ferries, buoys, gulls and the bridge lights are Manhattan; Amsterdam has its own boats
 #else
     if (!built) build();
     static const Run run[] = {{RING, -880, 300, 5.2f, 44, 9.5f},     {FERRY, -960, -500, -7.5f, 32, 9},    {TUG, -1020, 700, 2.6f, 22, 7.4f},
@@ -81115,6 +81117,10 @@ EMSCRIPTEN_KEEPALIVE const char *wasm_debug_dump() {
   first = true;
   for (auto &v : cars.v)
     if (v.on && v.kind == VK_BUS) add("%s{\"id\": %d, \"x\": %.0f, \"z\": %.0f, \"speed\": %.1f}", first ? "" : ", ", v.id, v.p.x, v.p.z, len(v.v)), first = false;
+  add("],\n  \"boats\": [");
+  first = true;
+  for (vec3 q : harbor.boatsSeen)
+    if (len(flat(q - p)) < 150) add("%s[%.0f, %.0f]", first ? "" : ", ", q.x, q.z), first = false;
   add("]\n}\n");
   return o.c_str();
 }
