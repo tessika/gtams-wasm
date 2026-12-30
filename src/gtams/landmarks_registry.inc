@@ -31,6 +31,11 @@ static const GtamsLandmark *gtamsLandmarks(int &n) {
       {"C-03 station monolith", "C03", 0.f, -630.f, 40000.f, LM_RETIRED},
       // C-06's placeholder tower block (60 m) inside the station footprint: the towers are modelled.
       {"C-06 placeholder tower", "C06", -6.8f, -614.4f, 10.f, LM_RETIRED},
+      // Food stands that OSM has as little buildings: the stand itself is drawn there (gtamsStandList).
+      {"Stubbe Haring", "C04", -416.2f, -703.9f, 5.f, LM_RETIRED},
+      {"Haringkar de Gigant", "C17", -1120.f, -162.2f, 5.f, LM_RETIRED},
+      {"Haring & Zo", "C11", -674.4f, 5.9f, 5.f, LM_RETIRED},
+      {"Haringhandel Jonk", "C12", -651.5f, 432.4f, 5.f, LM_RETIRED},
   };
   n = (int)(sizeof L / sizeof L[0]);
   return L;

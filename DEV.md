@@ -400,8 +400,10 @@ coffeeshops, hotels and attractions per strip; expansion into West.
   no water under or beside them lie flat (`gtamsBridgeDry`, 48 decks, 23 of them in C-10 where the harbour water is still to come);
   the traffic graph keeps ways shorter than 8 m when they join two streets (`roads.inc`: 113 pieces became 21, the largest 628 -> 2404
   roads); cycle paths lie on top. Left: pavement pieces on the asphalt at some junctions.
-- #17 "Stubbe Haring": the herring stall on the Haarlemmersluis by the Singel (wooden stand, white roof with the name, blue awning, queue),
-  at (-415, -704). Debug report and photo attached. Small. Recommend: yes; a real landmark stall, and the Paradiso queue can be reused.
+- #17 "Stubbe Haring" (approved, **built** 2026-12-31): the herring stand (`gtamsHaringStand`, prop `PR_HARING`) with sellers, eaters at the
+  counter and a line, open 9 to 20:30. One mesh for all copies. `gtamsStandList` (dam_kit.inc) is the table of stands for the whole
+  city: Stubbe, Haringkar de Gigant, Frens, Haring & Zo and Jonk on their real spots, plus herring, hot dog and coffee stands on the
+  squares; parks place theirs along the paths (`greens_kit.inc`). New tourist spots: add a row, no new meshes.
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at

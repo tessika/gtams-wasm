@@ -83,6 +83,139 @@ void gtamsStationLife(float x0, float x1, float z0, float z1, bool fine) {
     if (gtamsAside(&bx, &bz, .5f)) prop(PR_TRASH, {bx, .04f, bz}, 0);
   }
 }
+// ---- Food stands: one table for the whole city ----
+// The herring stand: slatted wooden front, white posts and roof, a counter with trays, a blue awning at one end and flags on the
+// roof. Local +x runs along it, the counter is on -z (as foodCart). One mesh for every copy (PR_HARING): vendors, customers in
+// line and the snack for the player come with the prop (Life::survey, staff).
+void gtamsHaringStand() {
+  MB m = mb();
+  const float L = 2.1f, D = .95f;
+  m.st = S(0x9a5a34, M_WOOD, .8f);
+  m.bbox({-L, .12f, -D}, {L, 1.0f, -D + .08f});
+  for (float x : {-L, L - .08f}) m.bbox({x, .12f, -D + .08f}, {x + .08f, 1.0f, D});
+  m.st = S(0x7a4426, M_WOOD, .85f);
+  for (int i = 0; i < 15; i++) m.bbox({-L + .06f + i * .29f, .14f, -D - .015f}, {-L + .09f + i * .29f, .98f, -D});
+  m.st = S(0xf2f1ec, M_PLAIN, .5f);
+  m.bbox({-L, .12f, D - .06f}, {L, 2.36f, D});  // the back wall
+  for (float x : {-L, -.04f, L - .08f}) m.bbox({x, 1.0f, -D}, {x + .08f, 2.36f, -D + .08f});
+  m.bbox({-L - .3f, 2.36f, -D - .55f}, {L + .3f, 2.52f, D + .1f});  // roof
+  m.bbox({-L - .1f, 2.52f, -D - .3f}, {L + .1f, 2.60f, D});
+  m.st = S(0xb8bcc0, M_METAL, .3f, 0, .8f);
+  m.bbox({-L - .04f, 1.0f, -D - .28f}, {L + .04f, 1.05f, -D + .45f});  // counter
+  static const unsigned tray[4] = {0xc9d2d8, 0xd9927a, 0xf0ece0, 0x7a9a4a};  // herring, salmon, onions, pickles
+  for (int i = 0; i < 6; i++) {
+    m.st = S(tray[i & 3], M_PLAIN, .45f);
+    m.bbox({-1.8f + i * .62f, 1.05f, -.72f}, {-1.32f + i * .62f, 1.12f, -.52f});
+  }
+  m.st = S(0x2a5fae, M_CLOTH, .9f);  // awning at the end
+  m.quad({L + .3f, 2.42f, -D - .3f}, {L + .3f, 2.42f, D}, {L + 1.3f, 2.02f, D}, {L + 1.3f, 2.02f, -D - .3f});
+  m.quad({L + 1.3f, 2.02f, -D - .3f}, {L + 1.3f, 2.02f, D}, {L + .3f, 2.42f, D}, {L + .3f, 2.42f, -D - .3f});
+  for (float x : {-1.7f, 1.7f}) {  // flags
+    m.st = S(0xd8d8d8, M_METAL, .4f);
+    m.cyl({x, 2.6f, -D}, {x, 3.45f, -D}, .015f, .015f, 6);
+    static const unsigned f[3] = {0x1e4aa0, 0xf4f4f4, 0xae1c28};
+    for (int i = 0; i < 3; i++) {
+      m.st = S(f[i], M_CLOTH, .9f);
+      m.bbox({x + .015f, 3.1f + i * .1f, -D - .006f}, {x + .5f, 3.2f + i * .1f, -D + .006f});
+    }
+  }
+  m.st = S(0x9a5a34, M_WOOD, .8f);  // the back: boarded below, the name of the trade above
+  m.bbox({-L, .12f, D}, {L, 1.0f, D + .03f});
+  sign({-1.9f, 1.4f, D + .01f}, {3.8f, 0, 0}, {0, .6f, 0}, tHaring);
+  sign({1.6f, .38f, -D - .02f}, {-3.2f, 0, 0}, {0, .5f, 0}, tHaring);
+  sign({L + .29f, 2.38f, -D - .556f}, {-2 * L - .58f, 0, 0}, {0, .13f, 0}, tHaring);
+  solid(SOL_BOX, {0, 0, 0}, {L, 0, D}, 0, 0, 2.6f, 2.6f, SF_WOOD, true);
+}
+// Where they stand: near x, z; kind; name: a board of its own on the roof (tStand), -1 none; look: the way the counter looks,
+// {0, 0} the most open side. Real stands from OSM first, then the squares. Parks place theirs along the paths (greens_kit.inc).
+struct GtamsStand {
+  float x, z;
+  int kind, name;
+  vec2 look;
+  bool box;  // it takes the place of a little building of the map: exactly here, looking this way or the opposite one
+};
+static const std::vector<GtamsStand> &gtamsStandList() {
+  static const GtamsStand T[] = {
+      {-416.2f, -703.9f, PR_HARING, 0, {.69f, -.72f}, true},  // Stubbe, Haarlemmersluis (issue 17)
+      {-1120.f, -162.2f, PR_HARING, 1, {.05f, 1.f}, true},    // Westermarkt
+      {-741.9f, 606.4f, PR_HARING, 2, {0, 0}},      // Koningsplein
+      {-674.4f, 5.9f, PR_HARING, 3, {.98f, .19f}, true},      // behind the palace
+      {-651.5f, 432.4f, PR_HARING, 4, {.37f, .93f}, true},    // Spui
+      {-440, -60, PR_HOTDOG, -1, {0, 0}},           // Dam
+      {-535, -75, PR_HARING, -1, {0, 0}},
+      {-1178, 968, PR_HOTDOG, -1, {0, 0}},          // Leidseplein
+      {-1200, 1595, PR_HARING, -1, {0, 0}},         // Museumplein
+      {-1255, 1610, PR_HOTDOG, -1, {0, 0}},
+      {-1225, 1635, PR_CART, -1, {0, 0}},
+      {-225, 745, PR_HOTDOG, -1, {0, 0}},           // Rembrandtplein
+      {-500, 640, PR_CART, -1, {0, 0}},             // Muntplein
+      {62, 478, PR_HARING, -1, {0, 0}},             // Waterlooplein
+      {-1090, -185, PR_CART, -1, {0, 0}},           // by the Westerkerk
+      {-75, -640, PR_HARING, -1, {0, 0}},           // Stationsplein
+      {-1165, 1500, PR_CART, -1, {0, 0}},           // Paulus Potterstraat
+  };
+  static std::vector<GtamsStand> out;
+  static bool done = false;
+  if (done) return out;
+  done = true;
+  for (GtamsStand s : T) {  // the nearest place with room for it and for the people in front
+    const float hx = s.kind == PR_HARING ? 2.3f : 1.3f, hz = s.kind == PR_HARING ? 1.f : .7f, front = s.kind == PR_HARING ? 4.6f : 2.2f;
+    auto bad = [&](vec2 p) {
+      return gtamsInsideMass(p.x, p.y) || gtamsInWater(p.x, p.y) || gtamsOnBridge(p.x, p.y) || gtamsInCarriage(p.x, p.y, -.4f) || gtamsInCyclePath(p.x, p.y, -.2f);
+    };
+    bool found = false;
+    if (s.box) {
+      auto open = [&](vec2 d) {
+        float o = 2.4f;
+        while (o < 14 && !bad(vec2{s.x, s.z} + d * o)) o += .5f;
+        return o;
+      };
+      if (open(s.look * -1.f) > open(s.look)) s.look = s.look * -1.f;
+      out.push_back(s);
+      continue;
+    }
+    for (float R = 0; R <= 26 && !found; R += 1.5f)
+      for (int a = 0, n = R > 0 ? (int)(R * 4) : 1; a < n && !found; a++) {
+        const vec2 c{s.x + cosf(a * TAU / n) * R, s.z + sinf(a * TAU / n) * R};
+        if (bad(c)) continue;
+        float best = 0;
+        vec2 dir{0, 0};
+        for (int q = 0; q < 12; q++) {
+          const vec2 d{cosf(q * TAU / 12), sinf(q * TAU / 12)}, t{-d.y, d.x};
+          if (len(s.look) > 0 && dot(d, s.look) < .85f) continue;
+          float open = 0;
+          for (float o = -hz; o <= front + 6; o += .7f) {
+            bool ok = true;
+            for (float u : {-1.f, 0.f, 1.f}) ok = ok && !bad(c + d * o + t * (u * (o < 1.6f ? hx : .5f)));
+            if (!ok) break;
+            open = o;
+          }
+          if (open > front - .5f && open > best) best = open, dir = d;
+        }
+        if (best > 0) s.x = c.x, s.z = c.y, s.look = dir, found = true;
+      }
+    if (found) out.push_back(s);
+  }
+  return out;
+}
+static float gtamsStandYaw(int kind, vec2 look) { return kind == PR_HOTDOG ? atan2f(-look.x, look.y) : atan2f(look.x, -look.y); }  // its counter to look
+void gtamsStands(float x0, float x1, float z0, float z1, bool fine) {
+  if (!fine) return;
+  for (const GtamsStand &s : gtamsStandList()) {
+    if (s.x < x0 || s.x >= x1 || s.z < z0 || s.z >= z1) continue;
+    const float yaw = gtamsStandYaw(s.kind, s.look);
+    prop(s.kind, {s.x, .04f, s.z}, yaw);
+    if (s.name >= 0) {  // both ways: along the counter's side and the back
+      const mat4 X = mAt({s.x, .04f, s.z}, yaw);
+      MB m = mb();
+      m.X = X;
+      m.st = S(0xf4f2ea, M_PLAIN, .6f);
+      m.bbox({-1.5f, 2.6f, -.79f}, {1.5f, 3.1f, -.75f});
+      sign(xform(X, {1.5f, 2.6f, -.80f}), xdir(X, {-3.f, 0, 0}), {0, .5f, 0}, tStand[s.name]);
+      sign(xform(X, {-1.5f, 2.6f, -.74f}), xdir(X, {3.f, 0, 0}), {0, .5f, 0}, tStand[s.name]);
+    }
+  }
+}
 // Leidseplein (C-30): the café terraces along the fronts round the square. Tables stand on open
 // paving (off every carriageway, bike lane and tram track) within ~6 m of a building wall, where
 // the cafés put them, on a 3.5 m grid over the square; at most 18.

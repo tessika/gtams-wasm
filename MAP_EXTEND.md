@@ -149,6 +149,8 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
   Sidewalk and bike ribbons store the road centreline plus `offset`.
 - Ribbons (`gtamsRibbonSeg`, last argument = way kind): cycle paths lie on top (`GTAMS_CYCLE_Y`) and run on through crossings,
   with round ends at every vertex; their white edge (kind -1) stops inside any other cycle path or road. New kits must pass `w.kind`.
+- Every touristic square, park or sight gets food stands: rows in `gtamsStandList` (dam_kit.inc), reusing the existing kinds. OSM's little
+  building of a real stand is retired in `landmarks_registry.inc` and the row marked `box`.
 - A bridge with no water within 2.5 m of its deck is laid flat as street (`gtamsBridgeDry`). Bake its water and it arches again.
 - Waters, bridges: tables with `_N`. A unit with none emits an empty table with `N = 0`;
   queries must never dereference a null polygon.

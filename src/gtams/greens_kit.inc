@@ -190,9 +190,12 @@ void gtamsParkScatter(const GtamsMass &g, float x0, float x1, float z0, float z1
       }
       if (best > 9.f || at.x < x0 || at.x >= x1 || at.y < z0 || at.y >= z1 || !clear(at) || pathGap(at, nullptr) < .6f) continue;
       const float yaw = atan2f(dir.y, dir.x);
-      const bool kiosk = h % 100 < 3;  // now and then a coffee and ice-cream kiosk
+      const bool kiosk = h % 100 < 5;  // now and then something to eat, its counter to the path
       if (kiosk) {
-        if (pathGap(at, nullptr) > 1.6f) prop((h >> 4) & 1 ? PR_NEWSSTAND : PR_HOTDOG, {at.x, .04f, at.y}, yaw);
+        static const int K[4] = {PR_HOTDOG, PR_CART, PR_HARING, PR_NEWSSTAND};
+        const int kd = K[(h >> 9) & 3];
+        const vec2 p = at + nb * (kd == PR_HARING ? 1.1f : .6f);
+        if (clear(p) && pathGap(p, nullptr) > (kd == PR_HARING ? 1.4f : 1.f)) prop(kd, {p.x, .04f, p.y}, kd == PR_NEWSSTAND ? yaw : gtamsStandYaw(kd, nb * -1.f));
       } else if ((h >> 5) % 5 == 0)
         prop(PR_TRASH, {at.x, .04f, at.y}, yaw);
       else

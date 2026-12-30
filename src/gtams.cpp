@@ -7104,6 +7104,7 @@ enum PropKind {
   PR_CART,
   PR_PLANTER,
   PR_TOLLARM,
+  PR_HARING,  // herring stand (dam_kit.inc)
   PR_COUNT
 };
 struct Prop {
@@ -7129,7 +7130,8 @@ static const PropDef PROPS[PR_COUNT] = {{"LAMP POST", 90, .12f, 7.2f, true}, {"S
                                         {"SIGN POST", 16, .06f, 2.6f, true}, {"SIGNAL", 120, .14f, 5, true},     {"SIGNAL", 70, .1f, 3.6f, true},
                                         {"NEWS BOX", 28, .28f, 1.1f, true},  {"NEWS BOX", 28, .28f, 1.1f, true}, {"NEWS BOX", 28, .28f, 1.1f, true},
                                         {"SCAFFOLD", 160, 1.6f, 3.5f, true}, {"NEWSSTAND", 0, 2, 2.6f, true},    {"FOOD CART", 260, 1.2f, 2.3f, true},
-                                        {"PLANTER", 90, .5f, 1.1f, true},    {"TOLL ARM", 9, 1.6f, 1.2f, true}};
+                                        {"PLANTER", 90, .5f, 1.1f, true},    {"TOLL ARM", 9, 1.6f, 1.2f, true},
+                                        {"HERRING STAND", 0, 2.2f, 3.2f, true}};
 
 // Developer tally for the branded fronts, written by gtamsRetailFronts: offmap, no fascia, no
 // building edge, edge too short, drawn, eligible. Never shown in game.
@@ -7414,7 +7416,7 @@ struct Kit {
     return t.back().y;
   }
 
-  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tBelgSign, tParadiso, tGhost[3], tBoard, tXxx,
+  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tHaring, tStand[5], tBelgSign, tParadiso, tGhost[3], tBoard, tXxx,
       tHot, tWork, tMenu, tCabDoor, tPoliceDoor, tVan, tTruck, tBlade[8], tPole[2], tBanner, tBanner2, tDock, tSteel, tFlag, tDJ, tShuttle, tChalk[2], tCrown,
       tFresh, tMeter, tCD, tHydro;
 #if GTAMS
@@ -7717,6 +7719,20 @@ struct Kit {
 #if GTAMS
     tBelgArt = A.add(1400, 760, belgiqueWallArt);  // Café Belgique (belgique_art.inc)
     tBelgSign = A.add(300, 200, belgiqueSign);
+    tHaring = A.add(520, 90, [](Paint &p) {
+      p.all(0x1c4a8c);
+      p.text("HOLLANDSE NIEUWE", F_COND, 62, 260, 45, 0xffffff, 490);
+    });
+    {
+      static const char *const nm[] = {"STUBBE HARING", "HARINGKAR DE GIGANT", "FRENS HARINGHANDEL", "HARING & ZO", "HARINGHANDEL JONK"};
+      for (int i = 0; i < 5; i++)
+        tStand[i] = A.add(420, 70, [i](Paint &p) {
+          p.all(0xf4f2ea);
+          p.fill(0x1c4a8c, 0, 0, 420, 5);
+          p.fill(0x1c4a8c, 0, 65, 420, 5);
+          p.text(nm[i], F_IMPACT, 48, 210, 35, 0x1c4a8c, 396);
+        });
+    }
     tParadiso = A.add(620, 100, [](Paint &p) {
       p.all(0x0d0d10);
       p.text("PARADISO", F_FUTURA, 84, 310, 50, 0xfff4d8, 560);
@@ -16091,6 +16107,11 @@ struct Kit {
       case PR_CART:
         foodCart();
         break;
+#if GTAMS
+      case PR_HARING:
+        gtamsHaringStand();
+        break;
+#endif
       case PR_PLANTER:
         roundPlanter();
         break;
@@ -31587,6 +31608,7 @@ struct World {
           k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsStationLife(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsStands(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
@@ -31637,6 +31659,7 @@ struct World {
           k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsStationLife(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsStands(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
@@ -31725,6 +31748,7 @@ struct World {
         k.gtamsBloemenmarkt(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsStationLife(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsStands(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, false);
@@ -49930,7 +49954,7 @@ static void resolve(std::vector<Hit> &hits, float dt) {
 // Speed at which each kind of street furniture gives way to a 1700 kg car; a lighter thing needs more.
 static bool gives(int kind, float v, float m, float *lim = nullptr) {
   static const float need[] = {5,  6,    4,    3,   1.4f, .7f, 3, 1.6f, 0,    .8f,  2.5f, 99, 99, 99,   99, 5.5f,
-                               99, 2.6f, 2.2f, .4f, .2f,  2,   6, 4.5f, 1.4f, 1.4f, 1.4f, 6,  99, 2.4f, 3,  .3f};
+                               99, 2.6f, 2.2f, .4f, .2f,  2,   6, 4.5f, 1.4f, 1.4f, 1.4f, 6,  99, 2.4f, 3,  .3f, 99};
   static_assert(sizeof need / sizeof *need == PR_COUNT, "one per kind of prop");
   float l = need[kind] * sqrtf(1700 / m);
   if (lim) *lim = l;
@@ -55362,7 +55386,8 @@ struct Life {
     ST_NEWS,
     ST_BUS,
     ST_BUSSEAT,
-    ST_LEDGE
+    ST_LEDGE,
+    ST_QUEUE
   };  // LEDGE: a wall or a rim that skaters use as well
   struct Bird {
     vec3 p, v, home, tgt;
@@ -55855,6 +55880,10 @@ struct Life {
           } else if (q.kind == PR_CART) {
             put(ST_VEND, q.p + f * .1f + s * .10f, wrapPi(q.yaw - PI / 2));
             for (float x : {-.4f, .45f}) put(ST_COUNTER, q.p + f * x - s * 1.42f, wrapPi(q.yaw + PI / 2));
+          } else if (q.kind == PR_HARING) {  // two sell, three eat at the counter, the rest wait in line
+            for (float x : {-.7f, .8f}) put(ST_VEND, q.p + f * x + s * .15f, wrapPi(q.yaw - PI / 2));
+            for (float x : {-1.5f, -.75f, .2f}) put(ST_COUNTER, q.p + f * x - s * 1.5f, wrapPi(q.yaw + PI / 2));
+            for (int k = 0; k < 5; k++) put(ST_QUEUE, q.p + f * (.95f + .12f * (k & 1)) - s * (1.5f + .8f * k), wrapPi(q.yaw + PI / 2));
           } else if (q.kind == PR_NEWSSTAND)
             for (float z : {-1.f, .2f, 1.2f}) put(ST_NEWS, q.p + f * 1.15f + s * z, wrapPi(q.yaw + PI));
           else if (q.kind == PR_SHELTER) {
@@ -55937,13 +55966,18 @@ struct Life {
         n.lk = gWardrobe.put(n.look);
       }
     const float busy = sat(bustle(me)), h = gEnv.hour;
-    int sat_ = 0;
-    for (auto &n : folk()) sat_ += n.on && n.site >= 0 && n.mode == M_SIT;
+    int sat_ = 0, queue_ = 0;
+    for (auto &n : folk())
+      if (n.on && n.site >= 0) sat_ += n.mode == M_SIT, queue_ += n.mode == M_STAND && !n.vendor;
     for (size_t k = 0; k < sites.size(); k++) {
       Site &s = sites[k];
       if (s.who >= 0 || (s.cool > 0 && (s.cool -= 1) > 0) || !free_(s.p)) continue;
       if (s.kind == ST_VEND) {
+#if GTAMS
+        if (h < 9 || h > 20.5f) continue;  // the stands are open by day
+#else
         if (h < 6 || (h > 23 && busy < .5f)) continue;
+#endif
         int i = settle(s.p, s.yaw, M_STAND, AC_VEND);
         if (i < 0) return;
         Npc &n = npc[i];
@@ -55961,6 +55995,17 @@ struct Life {
         n.site = (int)k;
         s.who = i;
         n.lk = gWardrobe.put(l);
+#if GTAMS
+      } else if (s.kind == ST_COUNTER || s.kind == ST_QUEUE) {  // customers are there already when the player comes up
+        if (h < 10 || h > 19.5f || gEnv.rain > .4f || queue_ > (gLite > 1 ? 4 : 10) || !r.chance(now ? .75f : .10f)) continue;
+        int i = settle(s.p, s.yaw, M_STAND, s.kind == ST_COUNTER ? AC_BUY : r.chance(.3f) ? AC_PHOTO : AC_REST);
+        if (i < 0) return;
+        npc[i].site = (int)k;
+        npc[i].fuss = r.r(15, 70);
+        npc[i].lk = gWardrobe.put(npc[i].look);
+        s.who = i;
+        queue_++;
+#endif
       } else if ((s.kind == ST_SEAT || s.kind == ST_LEDGE || s.kind == ST_PICNIC || s.kind == ST_BUSSEAT) && sat_ < 16 && gEnv.rain < .4f &&
                  r.chance((now ? .55f : .03f) * busy * (s.kind == ST_LEDGE ? .45f : 1.f))) {
         int i = settle(s.p, s.yaw, M_SIT, r.chance(.25f) ? AC_PAPER : r.chance(.2f) ? AC_BUY : AC_REST);
@@ -57027,7 +57072,7 @@ struct Life {
         vec3 d = q.p - n.p;
         if (q.who >= 0 || q.cool > 0 || q.kind == ST_VEND || fabsf(d.x) > 8 || fabsf(d.z) > 8 || fabsf(d.y) > 1.2f || dot(d, l.d) < -1 || crowded(q.p, .5f, i))
           continue;
-        float w = q.kind == ST_COUNTER  ? .5f
+        float w = q.kind == ST_COUNTER || q.kind == ST_QUEUE ? .5f
                   : q.kind == ST_BOOTH  ? .3f
                   : q.kind == ST_NEWS   ? .3f
                   : q.kind == ST_BUS    ? .25f
@@ -57036,9 +57081,9 @@ struct Life {
                                         : .22f;
         if (n.kit && q.kind != ST_BUS) w = 0;
         if (!r.chance(w)) continue;
-        if (q.kind == ST_COUNTER) {
+        if (q.kind == ST_COUNTER || q.kind == ST_QUEUE) {
           bool open = false;
-          for (auto &m : folk()) open |= m.on && m.vendor && m.mode == M_STAND && len(m.p - q.p) < 3.2f;
+          for (auto &m : folk()) open |= m.on && m.vendor && m.mode == M_STAND && len(m.p - q.p) < (q.kind == ST_QUEUE ? 6.f : 3.2f);
           if (!open) continue;
         }
         n.site = (int)k;
@@ -57049,12 +57094,14 @@ struct Life {
            : q.kind == ST_BOOTH            ? AC_BOOTH
            : q.kind == ST_NEWS             ? AC_SHOP
            : q.kind == ST_BUS              ? AC_BUS
+           : q.kind == ST_QUEUE            ? AC_REST
            : r.chance(.4f) && !n.look.hold ? AC_PAPER
                                            : AC_REST,
            seat                   ? r.r(25, 90)
            : q.kind == ST_BUS     ? r.r(20, 60)
            : q.kind == ST_BOOTH   ? r.r(14, 40)
            : q.kind == ST_COUNTER ? r.r(7, 12)
+           : q.kind == ST_QUEUE   ? r.r(12, 30)
                                   : r.r(5, 12));
         return;
       }
@@ -71783,11 +71830,13 @@ struct Places {
         if (tl->state == Tile::LIVE && tl->dist(hero.p) < 3)
           for (int i = 0; i < tl->nprop; i++) {
             const Prop &q = W.props[tl->prop0 + i];
-            if ((q.kind == PR_HOTDOG || q.kind == PR_CART) && !q.broken && near2(q.p, hero.p, 2.3f, 1.5f)) near_ = i;
+            if ((q.kind == PR_HOTDOG || q.kind == PR_CART || q.kind == PR_HARING) && !q.broken && near2(q.p, hero.p, q.kind == PR_HARING ? 3.f : 2.3f, 1.5f)) near_ = i;
           }
       if (near_ >= 0) {
 #if GTAMS
-        gDash.hint(full(PU_FOOD) ? "Kroket: you are not hungry" : "E: kroket, EUR 3. Breakfast, lunch, first aid.", .2f);
+        const bool haring = W.props[near_].kind == PR_HARING;
+        gDash.hint(haring ? full(PU_FOOD) ? "Broodje haring: you are not hungry" : "E: broodje haring with onions, EUR 3. First aid by the tail."
+                   : full(PU_FOOD) ? "Kroket: you are not hungry" : "E: kroket, EUR 3. Breakfast, lunch, first aid.", .2f);
 #else
         gDash.hint(full(PU_FOOD) ? "Hot dog: you are not hungry" : "E: hot dog, $3. Breakfast, lunch, first aid.", .2f);
 #endif
