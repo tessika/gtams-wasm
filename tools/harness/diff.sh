@@ -5,7 +5,7 @@ H="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(cd "$H/../.." && pwd)"; REF="${1:-ma
 rm -rf "$OUT"; mkdir -p "$OUT/ref/src" "$OUT/cur"
 git -C "$ROOT" archive "$REF" src | tar -x -C "$OUT/ref"
 build() {  # $1 src root, $2 out dir
-  L=$(grep -n '#include "gtams/landmarks_registry.inc"' "$1/gtams.cpp" | cut -d: -f1)
+  L=$(grep -n '#include "gtams/landmarks_registry.inc"' "$1/gtams.cpp" | cut -d: -f1 || true)
   [ -n "$L" ] || L=$(grep -n '#include "gtams/query.inc"' "$1/gtams.cpp" | cut -d: -f1)  # refs from before the landmark registry
   { head -n "$L" "$1/gtams.cpp"; echo "#endif"; } > "$2/harness_prelude.inc"
   awk '/static vec2 gtamsFrontRight\(|void gtamsRetailFronts\(/{p=1} /void gtamsStreetLife\(/{p=0} p' "$1/gtams/kit.inc" > "$2/retail_fronts.inc"

@@ -844,10 +844,13 @@
           // The board stays as close to its address as it can, but always on its own wall: an
           // address near a corner used to keep the snap point and run the board past the corner,
           // a slice of shopfront standing in the air beside the building.
-          if (umin > umax + 1e-4f) continue;  // this width does not fit the wall: try narrower
-          const float u0 = clampf(0.f, umin, umax);
+          // The address point is kept wherever the board fits on the wall at all; only a board
+          // that would run past the wall's end is pulled back onto it.
+          const float hardMin = lo + W * .5f, hardMax = hi - W * .5f;
+          if (hardMin > hardMax + 1e-4f) continue;  // this width does not fit the wall: try narrower
+          const float u0 = clampf(0.f, hardMin, hardMax);
           auto freeAt = [&](float u) {
-            if (u < umin - 1e-4f || u > umax + 1e-4f) return false;
+            if (u != u0 && (u < umin - 1e-4f || u > umax + 1e-4f)) return false;
             for (auto &b : busy)
               if (u + W * .5f > b.first && u - W * .5f < b.second) return false;
             return true;
