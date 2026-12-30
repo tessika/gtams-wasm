@@ -589,6 +589,13 @@
       }
     }
   }
+  // The window pattern of a mass wall without house fronts (back yards, very tall blocks): brick with sash windows, a
+  // third each of the shader's tenement, pre-war and dark brick patterns, never its office grids. The Nieuwmarkt base
+  // unit keeps its own.
+  static float gtamsWallStyle(unsigned seed) {
+    static const int st[] = {0, 1, 7};
+    return st[seed % 3] / 8.f;
+  }
   void gtamsMasses(float x0, float x1, float z0, float z1, bool fine) {
     static const unsigned brick[] = {0x8d5b43, 0x7a4638, 0x9a6248, 0x6e4034, 0xa56a4c, 0x84503c, 0x734838};
     for (int i = 0; i < GTAMS_MASSES_N; i++) {
@@ -776,6 +783,7 @@
       // fascias()). Named brands belong to their real addresses only: dealing them at random put a
       // McDonald's or a Gucci on any wall.
       int fascia = (b.seed + e) % std::min(fasN, GTAMS_GENERIC_FASCIA);
+      if (const int tb = gtamsTradeBoard(mid, b.seed + e); tb >= 0) fascia = tb;
       int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
       if (cf >= 0) fascia = cf;
       shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
@@ -783,7 +791,6 @@
       gtamsShopMids.push_back(mid);
       placed++;
     };
-      if (const int tb = gtamsTradeBoard(mid, b.seed + e); tb >= 0) fascia = tb;
     // Budget per tile: the dense corridor fills every viable front, a normal tile keeps its ten.
     const int cap = gtamsCorridorDense((x0 + x1) * .5f, (z0 + z1) * .5f) ? 48 : 10;
     // One pass per area, in registry order; each area's own cap and street reach (GTAMS_UNITS).
@@ -798,13 +805,6 @@
       }
     }
   }
-  static int gtamsRetailFascia(const char *brand) {
-    const auto &f = fascias();
-    auto named = [&](const char *want) {
-      for (int i = 0; i < (int)f.size(); i++)
-        if (!strcmp(f[i].name, want)) return i;
-      return -1;
-    };
   // The board of retail row i. Looked up by name once: with hundreds of rows and boards the string search was the
   // most expensive thing in a tile build.
   static int gtamsRetailBoard(int i) {
@@ -830,6 +830,13 @@
     const unsigned h = (unsigned)(hit->x * 73856093) ^ (unsigned)(hit->z * 19349663) ^ (unsigned)(seed * 83492791);
     return gtamsFasciaTrade + GTAMS_TRADE_AT[hit->g] + (int)((h >> 7) % (unsigned)n);
   }
+  static int gtamsRetailFascia(const char *brand) {
+    const auto &f = fascias();
+    auto named = [&](const char *want) {
+      for (int i = 0; i < (int)f.size(); i++)
+        if (!strcmp(f[i].name, want)) return i;
+      return -1;
+    };
     int hit = named(brand);
     if (hit >= 0) return hit;
     if (!strcmp(brand, "AH to go")) return named("Albert Heijn");
@@ -1022,6 +1029,8 @@
               best = u;
             }
           if (bestD > 1e8f) continue;
+          const vec2 street = hit + r * best + n * 2.f;
+          if (gtamsInsideMass(street.x, street.y)) continue;  // the neighbour's wall is right in front of it
           GtamsBrandSlot &sl = out[i];
           sl.ok = true;
           sl.hotel = hotel;
@@ -1029,8 +1038,6 @@
           sl.inward = inward;
           sl.w = W;
           sl.h = mass->h;
-          const vec2 street = hit + r * best + n * 2.f;
-          if (gtamsInsideMass(street.x, street.y)) continue;  // the neighbour's wall is right in front of it
           sl.o = hit + r * (best - W * .5f);
           placed = true;
         }

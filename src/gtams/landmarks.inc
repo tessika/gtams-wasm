@@ -580,12 +580,13 @@ void lmChurch(const GtamsMass &b, float x0, float x1, float z0, float z1, bool f
 // (the Stadsschouwburg's loggia onto Leidseplein). `turret`: a domed corner tower on the corner
 // nearest `face` (the American Hotel's Art Nouveau corner).
 void lmCivic(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine, unsigned brick, unsigned stone, float H, vec2 face,
-             bool arcade, bool turret) {
+             bool arcade, bool turret, bool store = false) {
   const GtamsLmBox o = gtamsLmBoxOf(b);
   const float HT = H + 5.f, D = 6.f;
   const unsigned slate = 0x40454d;
   GtamsFacadeStyle st;
-  st.wallMat = M_BRICK;
+  const Mat wallM = (brick >> 16) > 0xb0 ? M_STONE : M_BRICK;  // a pale wall is sandstone
+  st.wallMat = wallM;
   st.wall = brick;
   st.stone = stone;
   st.frame = 0xe9e2d0;
@@ -598,7 +599,7 @@ void lmCivic(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fi
       mid = {q.x, q.z};
     }
     const bool front = arcade && L > 10 && dot(nrm, norm(face - mid)) > .6f;
-    m.st = S(brick, M_BRICK, .9f, 0, .2f);
+    m.st = S(brick, wallM, .9f, 0, .2f);
     m.quad({xa, 0, 0}, {xb, 0, 0}, {xb, H, 0}, {xa, H, 0});
     m.st = S(stone, M_STONE, .85f, 0, .3f);
     m.bbox({xa, 0, 0}, {xb, 1.f, .16f}, 1 | 2 | 16 | 4);
@@ -612,6 +613,12 @@ void lmCivic(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fi
         for (int i = 0; i < 8; i++) gfTri(m, {cx, ay}, fan[i], fan[i + 1], .02f);
         m.st = S(stone, M_STONE, .85f);
         for (int i = 0; i < 8; i++) gfBand(m, fan[i], fan[i + 1], .35f, {cx, ay}, 0, .08f);
+      } else if (store) {  // a department store: a tall display window in every bay, a dark awning rail over it
+        m.st = S(0xffffff, M_SHOPWIN, .1f);
+        m.quadUV({cx - 1.45f, .7f, .03f}, {cx + 1.45f, .7f, .03f}, {cx + 1.45f, 4.6f, .03f}, {cx - 1.45f, 4.6f, .03f}, {k * 3.f, 0, k * 3.f + 2.9f, 3.9f});
+        m.st = S(0x2a2420, M_METAL, .5f, 0, .5f);
+        for (float x : {-1.5f, 1.42f}) m.bbox({cx + x, .7f, 0}, {cx + x + .08f, 4.7f, .1f}, 16 | 1 | 2);
+        m.bbox({cx - 1.5f, 4.6f, 0}, {cx + 1.5f, 4.85f, .3f}, 16 | 4 | 8 | 1 | 2);
       } else
         gfWindow(m, cx - .8f, 1.6f, 1.6f, 2.6f, st, fine, k, b.seed + 3);
       for (float y = 7.2f; y + 2.6f < H - 1.2f; y += 4.2f) gfWindow(m, cx - .75f, y, 1.5f, 2.8f, st, fine, k, b.seed + (unsigned)y);
@@ -649,6 +656,192 @@ void lmCivic(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fi
   if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, H);
 }
 
+// ---- Beurs van Berlage ----
+// The exchange on the Damrak (H.P. Berlage, 1903): long red-brick halls with sandstone corner blocks and small groups
+// of narrow windows, stepped parapets, the square clock tower on the Damrak corner of the Beursplein front with its
+// open belfry arches, five round arches at the entrance under a sandstone relief and one big gridded window, and the
+// lower tower with a red pyramid roof at the other corner.
+void lmBeurs(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
+  const GtamsLmBox o = gtamsLmBoxOf(b);
+  const unsigned brick = 0x96452f, stone = 0xd8c7a2, slate = 0x4a4e55, tile = 0x9c4a34;
+  const float H = 16.f, HT = 23.f, D = 11.f;
+  GtamsFacadeStyle st;
+  st.wallMat = M_BRICK;
+  st.wall = brick;
+  st.stone = stone;
+  st.frame = 0x3c4a3a;  // dark green iron frames
+  st.smallPanes = true;
+  const Finish wallF = S(brick, M_BRICK, .9f, 0, .2f), stoneF = S(stone, M_STONE, .85f, 0, .3f);
+  // a round-arched opening: the dark or lit hole, its brick-and-stone arch and the sandstone imposts
+  auto arch = [&](MB &m, float cx, float y, float aw, float ay, float z, const Finish &in, float ring) {
+    const int N = fine ? 12 : 8;
+    std::vector<vec2> fan(N + 1);
+    for (int i = 0; i <= N; i++) fan[i] = {cx + cosf(PI * i / N) * aw, ay + sinf(PI * i / N) * aw};
+    m.st = in;
+    gfRect(m, cx - aw, y, cx + aw, ay, z);
+    for (int i = 0; i < N; i++) gfTri(m, {cx, ay}, fan[i], fan[i + 1], z);
+    m.st = stoneF;
+    if (fine)
+      for (int i = 0; i < N; i++) gfBand(m, {cx + cosf(PI * i / N) * (aw + ring), ay + sinf(PI * i / N) * (aw + ring)},
+                                         {cx + cosf(PI * (i + 1) / N) * (aw + ring), ay + sinf(PI * (i + 1) / N) * (aw + ring)}, ring, {cx, ay}, z - .02f, z + .12f);
+    for (float s : {-1.f, 1.f}) m.bbox({cx + s * (aw + ring * .5f) - ring * .6f, ay - .5f, z - .02f}, {cx + s * (aw + ring * .5f) + ring * .6f, ay, z + .16f}, 16);
+  };
+  const Finish dark = S(0x15120f, M_PLAIN, .9f), lit = S(0xffe0a6, M_GLOW, .5f, 0, .3f);
+  const vec2 SW{-341.9f, -211.3f}, SE{-313.f, -189.f};  // the ends of the Beursplein front: Damrak corner, Beursstraat corner
+  const float W = len(SE - SW);
+  const vec2 r = (SE - SW) * (1.f / W), out{-r.y, r.x};
+
+  lmBays(b, 4.2f, x0, x1, z0, z1, [&](MB &m, float xa, float xb, float L, vec2 nrm, int k, int) {
+    const float w = xb - xa, cx = (xa + xb) * .5f;
+    m.st = wallF;
+    m.quad({xa, 0, 0}, {xb, 0, 0}, {xb, H, 0}, {xa, H, 0});
+    m.st = stoneF;
+    m.bbox({xa, 0, 0}, {xb, .9f, .14f}, 1 | 2 | 16 | 4);
+    m.bbox({xa, H - .35f, 0}, {xb, H, .16f}, 1 | 2 | 16 | 4);
+    if (dot(nrm, out) > .95f && L > 10.f && xform(m.X, {cx, 0, 0}).x < -312.f) return;  // the Beursplein front has its own composition
+    if (w < 2.2f) return;
+    // ground floor: a low segmental window pair; first floor: three narrow lights; top: a pair under the parapet
+    for (float s : {-.95f, .95f}) gfWindow(m, cx + s - .6f, 1.7f, 1.2f, 2.3f, st, fine, k, b.seed + 3);
+    for (float s : {-1.1f, 0.f, 1.1f}) gfWindow(m, cx + s - .38f, 6.3f, .76f, 3.4f, st, fine, k, b.seed + 7);
+    for (float s : {-.7f, .7f}) gfWindow(m, cx + s - .35f, 11.8f, .7f, 1.7f, st, fine, k, b.seed + 11);
+    m.st = stoneF;
+    m.bbox({xa, 5.2f, 0}, {xb, 5.45f, .08f}, 1 | 2 | 16);
+    if (fine)
+      for (float y : {5.45f, 9.9f, 13.7f}) m.bbox({xa + .05f, y, 0}, {xa + .5f, y + .5f, .07f}, 1 | 2 | 16);  // corner blocks
+    if (L > 6.f && k == 0) {  // a stepped parapet over every section between the piers
+      const float c = L * .5f, h = std::min(L * .3f, 2.4f);
+      m.st = wallF;
+      m.bbox({c - h - .8f, H, -.6f}, {c + h + .8f, H + 1.1f, 0}, 4);
+      m.bbox({c - h * .55f, H + 1.1f, -.6f}, {c + h * .55f, H + 2.2f, 0}, 4);
+      m.st = stoneF;
+      m.bbox({c - h - .9f, H + 1.1f, -.7f}, {c + h + .9f, H + 1.3f, .1f});
+      m.bbox({c - h * .55f - .1f, H + 2.2f, -.7f}, {c + h * .55f + .1f, H + 2.4f, .1f});
+    }
+  });
+  {
+    MB m = mb();
+    m.st = S(slate, M_ROOF, .6f);
+    lmFootCap(m, b, H, x0, x1, z0, z1);
+    lmRoof(m, b, o, H, HT, D, x0, x1, z0, z1, fine);
+  }
+  if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, H);
+  if (!lmIn((SW + SE) * .5f, x0, x1, z0, z1)) return;
+  // ---- the Beursplein front ---- x from the Damrak corner, z out of the wall
+  MB m = facade({SW.x, 0, SW.y}, {r.x, 0, r.y}, {out.x, 0, out.y});
+  const float T = 8.6f;  // the clock tower's side
+  {                      // the clock tower
+    const float top = 38.f, z1t = .5f, z0t = z1t - T;
+    m.st = wallF;
+    m.bbox({-.5f, 0, z0t}, {T - .5f, top, z1t}, 4);
+    m.st = stoneF;
+    m.bbox({-.6f, 0, z0t - .1f}, {T - .4f, 1.1f, z1t + .1f}, 4);
+    m.bbox({-.65f, 21.f, z0t - .15f}, {T - .35f, 21.35f, z1t + .15f});
+    m.bbox({-.75f, top - .3f, z0t - .25f}, {T - .25f, top + .25f, z1t + .25f});
+    for (float x : {-.6f, T - 1.5f})  // sandstone corner blocks up the edges, and the crown's corner piers
+      for (float z : {z0t - .1f, z1t - 1.f}) {
+        for (float y = 5.f; y < top - 2 && fine; y += 4.6f) m.bbox({x, y, z}, {x + 1.1f, y + .7f, z + 1.1f}, 4 | 8);
+        m.bbox({x, top + .25f, z}, {x + 1.1f, top + 1.7f, z + 1.1f}, 4);
+      }
+    m.st = S(tile, M_ROOF, .7f);
+    lmPyramid(m, {T * .5f - .5f, top + .25f, z1t - T * .5f}, T * .5f - .7f, top + 3.4f);
+    // its four faces, each in its own frame: slit windows, the dial, the belfry arches above it
+    const vec2 c2 = SW + r * (T * .5f - .5f) + out * (z1t - T * .5f);
+    for (int f = 0; f < 4; f++) {
+      const vec2 n = f == 0 ? out : f == 1 ? r : f == 2 ? out * -1.f : r * -1.f, rr = gtamsFrontRight(n * -1.f);
+      const vec2 q = c2 + n * (T * .5f) - rr * (T * .5f);
+      MB t = facade({q.x, 0, q.y}, {rr.x, 0, rr.y}, {n.x, 0, n.y});
+      const float c = T * .5f;
+      if (f == 0 || f == 3) {
+        for (float y : {3.f, 8.5f, 13.5f}) gfWindow(t, c - .35f, y, .7f, 2.4f, st, fine, f, b.seed + (unsigned)y);
+      } else
+        gfWindow(t, c - .35f, 18.f, .7f, 2.2f, st, fine, f, b.seed + 5);
+      arch(t, c, 28.6f, 1.55f, 33.6f, .03f, dark, .4f);  // the belfry
+      t.st = wallF;
+      t.bbox({c - .16f, 28.6f, 0}, {c + .16f, 35.f, .1f}, 16 | 4);
+      t.st = stoneF;
+      t.bbox({c - 2.1f, 28.2f, 0}, {c + 2.1f, 28.6f, .25f}, 16);
+      const vec3 dc{c, 25.f, .02f};  // the dial: gold rim, blue ring, red heart, gold hands
+      t.st = S(0xd6a93c, M_METAL, .3f, 0, .9f);
+      t.cyl(dc, dc + vec3{0, 0, .1f}, 2.05f, 2.05f, 24, true);
+      t.st = S(0x1f3f86, M_PAINT, .5f);
+      t.cyl(dc + vec3{0, 0, .1f}, dc + vec3{0, 0, .14f}, 1.88f, 1.88f, 24, true);
+      t.st = S(0xb0342a, M_PAINT, .5f);
+      t.cyl(dc + vec3{0, 0, .14f}, dc + vec3{0, 0, .17f}, 1.05f, 1.05f, 20, true);
+      t.st = S(0xe6c050, M_METAL, .3f, 0, .9f);
+      if (fine)
+        for (int h = 0; h < 12; h++) {
+          const vec3 p = dc + vec3{cosf(TAU * h / 12) * 1.48f, sinf(TAU * h / 12) * 1.48f, .14f};
+          t.bbox(p - vec3{.09f, .16f, 0}, p + vec3{.09f, .16f, .04f}, 16);
+        }
+      t.bbox(dc + vec3{-.06f, -.2f, .17f}, dc + vec3{.06f, 1.55f, .21f}, 16);
+      t.bbox(dc + vec3{-.2f, -.07f, .17f}, dc + vec3{1.05f, .07f, .21f}, 16);
+    }
+  }
+  // the middle: a taller stepped gable wall over the entrance
+  const float a = T + .4f, z = W - 7.2f, c = (a + z) * .5f, G = H + 4.f;
+  m.st = wallF;
+  m.bbox({a, 0, -1.2f}, {z, G, .35f}, 4);
+  m.bbox({c - 5.f, G, -1.2f}, {c + 5.f, G + 1.6f, .35f}, 4);
+  m.bbox({c - 2.6f, G + 1.6f, -1.2f}, {c + 2.6f, G + 3.f, .35f}, 4);
+  m.st = stoneF;
+  m.bbox({a - .1f, G, -1.3f}, {c - 5.f, G + .25f, .5f});
+  m.bbox({c + 5.f, G, -1.3f}, {z + .1f, G + .25f, .5f});
+  m.bbox({c - 5.1f, G + 1.6f, -1.3f}, {c - 2.6f, G + 1.85f, .5f});
+  m.bbox({c + 2.6f, G + 1.6f, -1.3f}, {c + 5.1f, G + 1.85f, .5f});
+  m.bbox({c - 2.7f, G + 3.f, -1.3f}, {c + 2.7f, G + 3.3f, .5f});
+  for (float x : {a, z - .8f})
+    for (float y = 5.2f; y < G - 1 && fine; y += 4.4f) m.bbox({x, y, .3f}, {x + .8f, y + .7f, .45f}, 16 | 1 | 2);
+  for (int i = -2; i <= 2; i++) {  // the entrance arcade: the middle three lit
+    const float cx = c + i * 3.8f;
+    arch(m, cx, 0, 1.35f, 3.3f, .37f, i > -2 && i < 2 ? lit : dark, .38f);
+    if (i > -2 && i < 2) {  // doors
+      m.st = S(0x2f3f31, M_PAINT, .45f);
+      for (float s : {-1.3f, -.04f, 1.22f}) m.bbox({cx + s, 0, .37f}, {cx + s + .08f, 3.3f, .45f}, 16 | 1 | 2);
+      for (float y : {.0f, 2.4f, 3.22f}) m.bbox({cx - 1.3f, y, .37f}, {cx + 1.3f, y + .1f, .45f}, 16 | 4);
+    }
+  }
+  m.st = stoneF;  // the relief frieze
+  m.bbox({c - 7.f, 5.5f, .3f}, {c + 7.f, 7.5f, .5f}, 16 | 4 | 8);
+  if (fine) {
+    m.st = S(0xbfae8a, M_STONE, .9f);
+    for (int i = 0; i < 18; i++) {  // figures in low relief, standing and leaning
+      const float x = c - 6.6f + i * .76f, h = 1.25f + .3f * ((i * 7) % 3) * .5f, l = ((i * 5) % 3 - 1) * .12f;
+      m.bbox({x + l, 5.6f, .5f}, {x + l + .34f, 5.6f + h * .78f, .6f}, 16 | 1 | 2 | 4);
+      m.bbox({x + l + .07f, 5.6f + h * .8f, .5f}, {x + l + .27f, 5.6f + h, .6f}, 16 | 1 | 2 | 4);
+    }
+  }
+  // the great window: a grid of iron lights
+  m.st = S(0xffffff, M_WINDOW, .1f);
+  m.quadUV({c - 4.6f, 8.6f, .38f}, {c + 4.6f, 8.6f, .38f}, {c + 4.6f, 15.8f, .38f}, {c - 4.6f, 15.8f, .38f}, {400.f, .9f, 409.2f, 2.7f});
+  m.st = stoneF;
+  m.bbox({c - 5.f, 8.2f, .35f}, {c + 5.f, 8.6f, .55f}, 16 | 4);
+  m.bbox({c - 5.f, 15.8f, .35f}, {c + 5.f, 16.3f, .55f}, 16 | 4 | 8);
+  for (int i = 0; i <= 6; i++) {
+    const float x = c - 4.6f + i * 9.2f / 6, h = i % 2 ? .07f : .16f;
+    m.st = i % 2 ? S(st.frame, M_PAINT, .5f) : stoneF;
+    m.bbox({x - h, 8.6f, .38f}, {x + h, 15.8f, .48f}, 16 | 1 | 2);
+  }
+  m.st = S(st.frame, M_PAINT, .5f);
+  for (int i = 1; i < 5; i++) m.bbox({c - 4.6f, 8.6f + i * 1.44f - .05f, .38f}, {c + 4.6f, 8.6f + i * 1.44f + .05f, .45f}, 16 | 4);
+  for (float x : {a + 1.4f, z - 2.2f})
+    for (float y : {9.f, 13.f}) gfWindow(m, x, y, .8f, 2.4f, st, fine, 3, b.seed + (unsigned)y);
+  {  // the lower tower at the Beursstraat corner
+    const float t0 = W - 7.f, top = 22.f;
+    m.st = wallF;
+    m.bbox({t0, 0, -7.f}, {W + .3f, top, .5f}, 4);
+    m.st = stoneF;
+    m.bbox({t0 - .1f, 0, -7.1f}, {W + .4f, 1.1f, .6f}, 4);
+    m.bbox({t0 - .2f, top - .25f, -7.2f}, {W + .5f, top + .2f, .7f});
+    m.st = S(tile, M_ROOF, .7f);
+    lmPyramid(m, {t0 + 3.65f, top + .2f, -3.25f}, 3.9f, top + 6.f);
+    MB t = facade({SW.x + r.x * t0 + out.x * .5f, 0, SW.y + r.y * t0 + out.y * .5f}, {r.x, 0, r.y}, {out.x, 0, out.y});
+    arch(t, 3.65f, 1.2f, 1.2f, 3.2f, .03f, dark, .35f);
+    for (float y : {7.f, 11.5f})
+      for (float s : {-1.2f, 0.f, 1.2f}) gfWindow(t, 3.65f + s - .4f, y, .8f, 2.7f, st, fine, 5, b.seed + (unsigned)y);
+    for (float s : {-1.5f, 0.f, 1.5f}) arch(t, 3.65f + s, 16.8f, .5f, 19.f, .03f, dark, .2f);
+  }
+}
+
 // Draws the landmark mass b claims (only from its drawing copy).
 void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
   bool drawer = false;
@@ -663,6 +856,10 @@ void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, b
     case LM_RETIRED: break;
     case LM_CHURCH: lmChurch(b, x0, x1, z0, z1, fine); break;
     case LM_THEATRE: lmCivic(b, x0, x1, z0, z1, fine, 0x8e3f2e, 0xdcc9a3, 19.f, {-1215.f, 975.f}, true, false); break;  // Leidseplein's middle
+    case LM_BEURS: lmBeurs(b, x0, x1, z0, z1, fine); break;
+    case LM_BIJENKORF: lmCivic(b, x0, x1, z0, z1, fine, 0xc9b48c, 0xdccba6, 21.f, {-470.f, -60.f}, false, false, true); break;  // sandstone, shop windows below
+    case LM_INDUSTRIA: lmCivic(b, x0, x1, z0, z1, fine, 0x8a4a36, 0xd8c8a6, 26.f, {-450.f, 0.f}, false, true, true); break;
+    case LM_BEURSPLEIN5: lmCivic(b, x0, x1, z0, z1, fine, 0x7c4636, 0xd6c6a4, 21.f, {-330.f, -190.f}, true, false); break;
     case LM_AMERICAN: lmCivic(b, x0, x1, z0, z1, fine, 0x9a5a3a, 0xd8c4a0, 21.f, {-1240.f, 975.f}, false, true); break;
     case LM_RIJKS: lmCivic(b, x0, x1, z0, z1, fine, 0x8a3a2c, 0xd9cba8, 24.f, {-1043.f, 1300.f}, false, false); break;  // Cuypers' brick, sandstone bands
   }

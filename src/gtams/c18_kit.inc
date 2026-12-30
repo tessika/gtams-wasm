@@ -122,7 +122,7 @@ void gtamsC18Masses(float x0, float x1, float z0, float z1, bool fine) {
     MB wall = mb();
     wall.st = S(col, stone ? M_STONE : M_BRICK, .9f);
     MB face = mb();
-    face.st = S(col, M_FACADE, .9f, 0, (b.seed % 5) / 8.f);
+    face.st = S(col, M_FACADE, .9f, 0, gtamsWallStyle(b.seed));
     float u = 0;
     vec2 centre{b.cx, b.cz};
     for (int e = 0; e < b.n; e++) {

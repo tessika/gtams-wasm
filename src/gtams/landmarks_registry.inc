@@ -2,7 +2,7 @@
 // Global scope, after query.inc: the shop passes and the harness ask gtamsLandmarkOf too.
 #include <unordered_map>
 
-enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS };  // retired: a superseded mass, drawn by nothing
+enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS, LM_BEURS, LM_BIJENKORF, LM_INDUSTRIA, LM_BEURSPLEIN5 };  // retired: a superseded mass, drawn by nothing
 struct GtamsLandmark {
   const char *name;
   const char *unit;  // the unit whose mass it claims (GTAMS_UNITS tag), nullptr: any
@@ -14,6 +14,10 @@ static const GtamsLandmark *gtamsLandmarks(int &n) {
   static const GtamsLandmark L[] = {
       {"Paleis op de Dam", "C11", -612.f, -40.f, 3000.f, LM_PALACE},
       {"Nieuwe Kerk", "C11", -586.f, -126.f, 2500.f, LM_CHURCH},
+      {"Beurs van Berlage", "GTAMS", -290.f, -255.f, 5000.f, LM_BEURS},
+      {"De Bijenkorf", "C02", -416.f, -104.f, 3000.f, LM_BIJENKORF},
+      {"Industria", "C02", -411.f, -37.f, 400.f, LM_INDUSTRIA},  // the tall corner block with the turret on the Dam
+      {"Beursplein 5", "C01", -395.f, -224.f, 120.f, LM_BEURSPLEIN5},  // the stock exchange (1913) across the square
       {"Stadsschouwburg", "C30", -1253.3f, 931.9f, 2500.f, LM_THEATRE},
       {"American Hotel", "C30", -1306.3f, 995.f, 1200.f, LM_AMERICAN},
       {"Rijksmuseum west", "C31", -1043.f, 1415.f, 3000.f, LM_RIJKS},  // the building is two halves either side of its passage

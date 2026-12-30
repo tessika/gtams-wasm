@@ -2,7 +2,7 @@
 // Dresses the street- and canal-facing walls of the centre's masses with the facade library
 // (facades.inc, ASSETS.md §10): a row of canal houses per wall, the style picked by district.
 // Walls with a shopfront, branded front or coffeeshop get the houses with a plain ground floor
-// behind the shop. Leaves alone: hotels; landmarks; the
+// behind the shop; a hotel gets one style along its whole front. Leaves alone: landmarks; the
 // Nieuwmarkt base unit (the reference area, by agreement) and the station unit; tall institutional
 // blocks and sheds. The mass's own window overlay stays behind the fronts (they stand 0.06 m out).
 // Drawn by the tile that owns the mass, like its shopfronts; near and far versions.
@@ -21,6 +21,18 @@ int gtamsHouseDistrict(vec2 out) const {
   if (gtamsStreetCorridor(out.x, out.y) >= 6.2f) return GFD_SHOPSTREET;
   return GFD_WALLEN;  // the narrow streets and stegen: older, plainer gables
 }
+// Whether people see this wall from a street: a carriageway within 16 m, or anywhere to walk (pavements, pedestrian
+// streets, squares) within 20 m with no building between. The Damrak and the Dam are far wider than 16 m.
+static bool gtamsFacesStreet(vec2 mid, vec2 inward) {
+  const vec2 o = mid - inward * 2.2f;
+  if (gtamsStreetDist(o.x, o.y) <= 16.f) return true;
+  for (float r = 2.2f; r <= 20.f; r += 3.f) {
+    const vec2 p = mid - inward * r;
+    if (gtamsInsideMass(p.x, p.y)) return false;
+    if (gtamsOnTravel(p.x, p.y, .3f)) return true;
+  }
+  return false;
+}
 void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
   int houses = 0;
   const int cap = fine ? 60 : 160;  // ~400 triangles a house near: keep a dense tile within budget
@@ -29,7 +41,7 @@ void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
     for (int i = 0; i < u.massN && houses < cap; i++) {
       const GtamsMass &b = u.masses[i];
       if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;  // the owner tile dresses it
-      if (b.h < 7.f || b.h > 26.f || gtamsLandmarkOf(b) >= 0) continue;
+      if (b.h < 7.f || b.h > 34.f || gtamsLandmarkOf(b) >= 0) continue;
       const bool ccw = gtamsArea(b.p, b.n) >= 0;
       for (int e = 0; e < b.n && houses < cap; e++) {
         vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
@@ -39,8 +51,8 @@ void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
         if (!ccw) inward = inward * -1.f;
         const vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
         if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;  // a party wall, or straight onto water
-        if (gtamsStreetDist(out.x, out.y) > 16.f) continue;                        // a back yard, not a street
-        if (gtamsHotelOwnsWall(b, mid, inward)) continue;  // a hotel is its own building
+        const bool hotel = gtamsHotelOwnsWall(b, mid, inward);  // one building: every plot in one style
+        if (!hotel && !gtamsFacesStreet(mid, inward)) continue;  // a back yard, not a street
         // A wall with a shopfront keeps it: the houses above, with a plain (shop-ready) ground
         // floor behind the shop joinery (ASSETS.md 10.2, GGR_PLAIN).
         bool shop = false;
@@ -52,8 +64,9 @@ void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
         const int district = gtamsHouseDistrict(out);
         for (int k = 0; k < n && houses < cap; k++, houses++) {
           MB m = gtamsFacadeFrame(pl[k]);
-          GtamsFacadeStyle st = gtamsCanalStyle(pl[k].seed, district);
-          if (shop) st.ground = GGR_PLAIN;
+          GtamsFacadeStyle st = gtamsCanalStyle(hotel ? b.seed * 7u : pl[k].seed, district);
+          if (hotel && st.kind == GFK_CANAL) st.gable = GG_CORNICE;
+          if (shop || hotel) st.ground = GGR_PLAIN;
           gtamsCanalHouse(m, pl[k].w, b.h, st, pl[k].seed, fine);
         }
       }
