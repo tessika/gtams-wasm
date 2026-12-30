@@ -160,7 +160,7 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | --- | --- | --- | --- |
 | 0 | GTAMS (base) | Nieuwmarkt | the reference area: never change without the user's OK |
 | 1–11 | C01–C12 | the centrum | see each `DEV-C<nn>.md` / baker docstring |
-| 12 | C-14 (reserved) | [-1040, -880] × [-400, 180] | external agent (`docs/briefs/C-14.md`) |
+| 12 | free | - | was reserved for C-14; `new_strip.py hook` gives the next slot after the last |
 | 13 | C-30 | [-1320, -760] × [720, 1200] | Leidsestraat, Leidseplein, Leidsegracht, Max Euweplein |
 | 14 | C-15 | [-1040, -880] × [180, 720] | Herengracht/Keizersgracht south, Nine Streets, Koningsplein |
 | 15 | C-31 | [-1640, -760] × [1200, 1680] | Rijksmuseum, Museumplein north, Vondelpark gate |
