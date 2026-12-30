@@ -5005,6 +5005,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c13_data.inc"  // C-13 Waterlooplein / Stopera / Amstel north
 #include "gtams/c32_data.inc"  // C-32 Rembrandtplein / Reguliersgracht / Amstel / Magere Brug
 #include "gtams/c33_data.inc"  // C-33 Vondelpark / Vondelstraat
+#include "gtams/c16_data.inc"
 #include "gtams/greens_data.inc"
 #include "gtams/metro_data.inc"
 #include "gtams/street_data.inc"
@@ -30900,6 +30901,7 @@ struct Kit {
 #include "gtams/c13_kit.inc"
 #include "gtams/c32_kit.inc"
 #include "gtams/c33_kit.inc"
+#include "gtams/c16_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31305,6 +31307,7 @@ struct World {
           k.gtamsC32Near(t.x0, t.x1, t.z0, t.z1);
           ts[17] = emscripten_get_now();
           k.gtamsC33Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC16Near(t.x0, t.x1, t.z0, t.z1);
           ts[18] = emscripten_get_now();
           gAudit.msBase += ts[1] - ts[0];
           gAudit.msC01 += ts[2] - ts[1];
@@ -31359,6 +31362,7 @@ struct World {
         k.gtamsC13Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC32Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC33Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC16Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
@@ -31428,6 +31432,7 @@ struct World {
         k.gtamsC13Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC32Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC33Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC16Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, false);
