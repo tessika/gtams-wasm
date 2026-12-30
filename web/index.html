@@ -561,6 +561,34 @@
       z-index: 40;
     }
 
+    /* Loading art: web/loadbg.png zooming and drifting slowly behind a fixed slanted letterbox. The
+       picture has the same black bars baked in, so it is sized to keep those outside the opening at
+       every point of the move. Only transform is animated: the compositor keeps it going while the
+       engine blocks the main thread. */
+    .boot-art {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: polygon(0 15%, 100% 12%, 100% 88%, 0 85%);
+      pointer-events: none;
+    }
+    .boot-art img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      height: max(118vh, 66vw);
+      width: auto;
+      max-width: none;
+      aspect-ratio: 1672 / 941;
+      transform: translate3d(-50%, -50%, 0);
+      will-change: transform;
+      animation: boot-drift 26s cubic-bezier(.35, .35, .6, 1) infinite alternate;  /* loading takes ~10 s: moving from the first frame */
+    }
+    @keyframes boot-drift {
+      from { transform: translate3d(-45.5%, -51%, 0) scale(1); }
+      to { transform: translate3d(-54.5%, -49%, 0) scale(1.18); }
+    }
+
     .boot-card {
       position: relative;
       width: min(560px, 100%);
@@ -1020,6 +1048,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .boot-art img { animation: none; }
       .progress-fill,
       .pad-btn,
       #stick-base,
@@ -1035,6 +1064,7 @@
 
     <!-- GVB Ticket Loading Screen -->
     <section id="boot-screen" aria-label="Game loader">
+      <div class="boot-art" aria-hidden="true"><img src="loadbg.png" alt="" decoding="async" /></div>
       <div class="boot-card">
         <header class="ticket-header">
           <h1 class="ticket-title" id="ticket-title">Amsterdam Vibe City</h1>
