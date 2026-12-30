@@ -575,6 +575,9 @@ Compiles the engine's own `query.inc` prelude and the storefront code extracted 
 - `nav`: the GPS / career-stop graph. Baseline `nav car: 1939 of 2259 nodes reachable; routes ok
   237, failed 0`, `nav foot: 4217 of 4445 ...`; **routes failed must stay 0**, and a new unit
   should raise the reachable counts (its streets join the network), not add an island.
+- `ribbons`: pavement and bike ribbons over another street's road (`gtamsRibbonSeg` leaves those
+  runs out at draw time, and joins every bend). Baseline 2026-12-30: `3840 m ... (of 63646 m)`.
+  A new unit's pavements should not raise it much; look at its top spots if it does.
 - `tools/harness/holes.cpp` (build like the others): street centrelines over water with no deck.
   A new unit must add none.
 
