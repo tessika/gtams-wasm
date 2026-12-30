@@ -30,3 +30,6 @@ head -n "$L" "$ROOT/src/gtams.cpp" > "$OUT/nav_prelude.inc"
 clang++ -std=c++17 -O2 -w -I"$ROOT/src" -I"$OUT" "$H/nav.cpp" -o "$OUT/nav" \
   -framework Cocoa -framework OpenGL -framework AudioToolbox -framework CoreText -framework CoreGraphics -framework CoreFoundation
 "$OUT/nav"
+clang++ -std=c++17 -O2 -w -I"$ROOT/src" -I"$OUT" "$H/ribbons.cpp" -o "$OUT/ribbons" \
+  -framework Cocoa -framework OpenGL -framework AudioToolbox -framework CoreText -framework CoreGraphics -framework CoreFoundation
+"$OUT/ribbons" | tail -1

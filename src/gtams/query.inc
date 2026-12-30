@@ -378,6 +378,48 @@ static bool gtamsAside(float *x, float *z, float margin) {
   *z = bz;
   return true;
 }
+// Inside a carriageway's paved width (less `inset`)? Pavement and bike ribbons lie outside their own
+// street's carriageway by construction, so a ribbon point this returns true for lies on ANOTHER
+// street's road: a junction crossing that the ribbon must not paint over (gtamsRibbonSeg).
+static bool gtamsInCarriage(float x, float z, float inset = .3f) {
+  // A grid of 8 m cells holding the carriageway segments that reach into each, built once.
+  struct Seg {
+    vec2 a, b;
+    float r;
+  };
+  static std::vector<Seg> segs;
+  static std::vector<std::vector<int>> cell;
+  static const float C = 8.f, X0 = MAP_X0 - 60, Z0 = MAP_Z0 - 60;
+  static const int NX = (int)((MAP_X1 - MAP_X0 + 120) / C) + 1, NZ = (int)((MAP_Z1 - MAP_Z0 + 120) / C) + 1;
+  static bool built = false;
+  if (!built) {
+    built = true;
+    cell.assign(NX * NZ, {});
+    for (const GtamsUnit &u : GTAMS_UNITS)
+      for (int i = 0; i < u.wayN; i++) {
+        const GtamsWay &w = u.ways[i];
+        if (!gtamsCarriage(w.kind) || fabsf(w.offset) > .01f) continue;
+        for (int k = 0; k + 1 < w.n; k++) {
+          const Seg sg{w.p[k], w.p[k + 1], w.width * .5f};
+          const int id = (int)segs.size();
+          segs.push_back(sg);
+          const int i0 = (int)floorf((std::min(sg.a.x, sg.b.x) - sg.r - X0) / C), i1 = (int)floorf((std::max(sg.a.x, sg.b.x) + sg.r - X0) / C);
+          const int j0 = (int)floorf((std::min(sg.a.y, sg.b.y) - sg.r - Z0) / C), j1 = (int)floorf((std::max(sg.a.y, sg.b.y) + sg.r - Z0) / C);
+          for (int jj = std::max(0, j0); jj <= std::min(NZ - 1, j1); jj++)
+            for (int ii = std::max(0, i0); ii <= std::min(NX - 1, i1); ii++) cell[jj * NX + ii].push_back(id);
+        }
+      }
+  }
+  const int ci = (int)floorf((x - X0) / C), cj = (int)floorf((z - Z0) / C);
+  if (ci < 0 || cj < 0 || ci >= NX || cj >= NZ) return false;
+  for (int id : cell[cj * NX + ci]) {
+    const Seg &sg = segs[id];
+    const float r = sg.r - inset;
+    float t = 0;
+    if (r > 0 && gtamsSegDist(x, z, sg.a, sg.b, t) < r) return true;
+  }
+  return false;
+}
 static float gtamsStreetDist(float x, float z) {
   float best = 1e9f;
   auto scan = [&](const GtamsWay *ways, int n, int off) {

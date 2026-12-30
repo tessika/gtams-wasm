@@ -304,15 +304,48 @@
     b = {A.x + t1 * dx, A.y + t1 * dz};
     return len(b - a) > .05f;
   }
+  // One straight piece of a way ribbon (carriageway, pavement, bike path). Two junction fixes:
+  //  - a pavement or bike ribbon (offset from its street) is not painted where it runs onto ANOTHER
+  //    street's carriageway: it lies outside its own road by construction, so any road under it
+  //    is the street it meets (tools/harness/ribbons.cpp measures what this removes);
+  //  - consecutive pieces of the same ribbon are joined at the bend: drawn as separate quads they
+  //    left a wedge-shaped gap on the outside of every curve.
+  vec2 ribLastB{1e9f, 1e9f}, ribLastN{0, 0};
+  float ribLastW = -1, ribLastOff = 0, ribLastY = 0;
   void gtamsRibbonSeg(MB &m, vec2 a, vec2 b, float width, float offset, float y) {
     vec2 d = b - a;
     float L = len(d);
     if (L < .15f) return;
     vec2 t = d * (1.f / L), nrm{-t.y, t.x};
-    vec2 c0 = a + nrm * offset, c1 = b + nrm * offset;
-    vec2 l0 = c0 + nrm * (width * .5f), r0 = c0 - nrm * (width * .5f);
-    vec2 l1 = c1 + nrm * (width * .5f), r1 = c1 - nrm * (width * .5f);
-    gtamsFlatQuad(m, l0, l1, r1, r0, y, true);
+    const float hw = width * .5f;
+    const bool side = fabsf(offset) > .01f;
+    // the joint with the previous piece, when this one continues it
+    if (len(a - ribLastB) < .05f && fabsf(ribLastW - width) < .01f && fabsf(ribLastOff - offset) < .01f && fabsf(ribLastY - y) < .002f &&
+        dot(ribLastN, nrm) < .9995f) {
+      const vec2 c0 = a + ribLastN * offset, c1 = a + nrm * offset;
+      if (!side || !gtamsInCarriage((c0.x + c1.x) * .5f, (c0.y + c1.y) * .5f))
+        gtamsFlatQuad(m, c0 + ribLastN * hw, c1 + nrm * hw, c1 - nrm * hw, c0 - ribLastN * hw, y, true);
+    }
+    ribLastB = b, ribLastN = nrm, ribLastW = width, ribLastOff = offset, ribLastY = y;
+    auto piece = [&](float s0, float s1) {
+      const vec2 c0 = a + t * s0 + nrm * offset, c1 = a + t * s1 + nrm * offset;
+      gtamsFlatQuad(m, c0 + nrm * hw, c1 + nrm * hw, c1 - nrm * hw, c0 - nrm * hw, y, true);
+    };
+    if (!side) {
+      piece(0, L);
+      return;
+    }
+    // pavement / bike ribbon: draw the runs that stay off other streets' carriageways
+    const int n = std::max(1, (int)ceilf(L / 1.f));
+    float run0 = -1;
+    for (int i = 0; i < n; i++) {
+      const float s0 = L * i / n, s1 = L * (i + 1) / n;
+      const vec2 c = a + t * ((s0 + s1) * .5f) + nrm * offset;
+      const bool keep = !gtamsInCarriage(c.x, c.y);
+      if (keep && run0 < 0) run0 = s0;
+      if (!keep && run0 >= 0) piece(run0, s0), run0 = -1;
+    }
+    if (run0 >= 0) piece(run0, L);
   }
   void gtamsRibbon(const vec2 *p, int n, float width, float offset, float y, Finish fin) {
     MB m = mb();
