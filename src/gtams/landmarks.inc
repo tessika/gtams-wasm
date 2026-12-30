@@ -1038,6 +1038,211 @@ void lmHirsch(const GtamsMass &b, float x0, float x1, float z0, float z1, bool f
   m.ball(c + vec3{0, 4.1f, 0}, {3.8f, 1.7f, 3.8f}, 16, 6);
 }
 
+// ---- Paradiso (Weteringschans 6) ----
+// The meeting house of the Vrije Gemeente (G.B. Salm, 1880), a concert hall since 1968: dark brick, three storeys of round-arched
+// windows between stone bands, a frieze of little arches under a blue cornice, the clock in the gable over the stone portal.
+// Behind the front block lies the hall with its round end on the Singelgracht. There is always a show on: the windows burn in
+// stage colours (the pulsing lights, the beat and the queue are paradiso.inc).
+void lmParadiso(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
+  const unsigned brick = 0x6e463a, stone = 0xb7a88f, blue = 0x1f3a56;
+  const float H = 17.6f, HALL = 11.4f, DEPTH = 8.0f;
+  const Finish wallF = S(brick, M_BRICK, .9f, 0, .2f), redF = S(0x8a4a34, M_BRICK, .85f, 0, .2f), stoneF = S(stone, M_STONE, .85f, 0, .3f), blueF = S(blue, M_PAINT, .5f);
+  const vec2 A{-1107.4f, 1167.5f}, B{-1123.7f, 1154.9f};  // the front, from its left end as you face it
+  const float W = len(B - A);
+  const vec2 r = (B - A) * (1.f / W), out{-r.y, r.x};
+  static const unsigned show[] = {0xff2f9a, 0x3f6bff, 0xffa02a, 0xa23fff, 0x2fe0c0};
+  // a round-arched window, w wide from y to the springing at ay; lit: a stage colour behind the leaded glass
+  auto arch = [&](MB &m, float cx, float w, float y, float ay, int lit) {
+    const float a = w * .5f;
+    const int N = fine ? 10 : 6;
+    m.st = redF;
+    if (fine)
+      for (int i = 0; i < N; i++) gfBand(m, {cx + cosf(PI * i / N) * (a + .22f), ay + sinf(PI * i / N) * (a + .22f)}, {cx + cosf(PI * (i + 1) / N) * (a + .22f), ay + sinf(PI * (i + 1) / N) * (a + .22f)}, .22f, {cx, ay}, 0, .1f);
+    m.st = lit >= 0 ? S(show[lit % 5], M_GLOW, .4f, .06f) : S(0x171b22, M_PLAIN, .2f);
+    gfRect(m, cx - a, y, cx + a, ay, .02f);
+    for (int i = 0; i < N; i++) gfTri(m, {cx, ay}, {cx + cosf(PI * i / N) * a, ay + sinf(PI * i / N) * a}, {cx + cosf(PI * (i + 1) / N) * a, ay + sinf(PI * (i + 1) / N) * a}, .02f);
+    m.st = S(0x14161a, M_METAL, .6f);
+    if (fine) {
+      const int n = std::max(1, (int)(w / .4f));
+      for (int i = 1; i < n; i++) m.bbox({cx - a + w * i / n - .02f, y, .02f}, {cx - a + w * i / n + .02f, ay + a * .7f, .05f}, 16 | 1 | 2);
+      for (float q = y + .7f; q < ay + a * .5f; q += .7f) m.bbox({cx - a, q, .02f}, {cx + a, q + .035f, .05f}, 16 | 4);
+    }
+    m.st = stoneF;
+    m.bbox({cx - a - .15f, y - .2f, 0}, {cx + a + .15f, y, .16f}, 16 | 1 | 2 | 4 | 8);
+    if (fine) m.bbox({cx - .13f, ay + a, 0}, {cx + .13f, ay + a + .42f, .18f}, 16 | 1 | 2 | 4 | 8);
+  };
+  auto band = [&](MB &m, float a, float c, float y, float h, float z) {
+    m.st = stoneF;
+    m.bbox({a, y, 0}, {c, y + h, z}, 16 | 1 | 2 | 4 | 8);
+  };
+  auto frieze = [&](MB &m, float a, float c, float y) {  // the little arches under the cornice
+    m.st = stoneF;
+    if (!fine) return m.bbox({a, y + .5f, 0}, {c, y + .7f, .1f}, 16);
+    const int n = std::max(1, (int)lroundf((c - a) / .62f));
+    for (int i = 0; i < n; i++) {
+      const float w = (c - a) / n, x = a + w * (i + .5f);
+      m.bbox({x - w * .5f - .07f, y, 0}, {x - w * .5f + .07f, y + .55f, .13f}, 16 | 1 | 2 | 8);
+      for (int k = 0; k < 4; k++) gfBand(m, {x + cosf(PI * k / 4) * w * .5f, y + .5f + sinf(PI * k / 4) * w * .5f}, {x + cosf(PI * (k + 1) / 4) * w * .5f, y + .5f + sinf(PI * (k + 1) / 4) * w * .5f}, .1f, {x, y + .5f}, 0, .13f);
+    }
+  };
+  lmBays(b, 4.4f, x0, x1, z0, z1, [&](MB &m, float xa, float xb, float, vec2 nrm, int k, int) {
+    const float w = xb - xa, cx = (xa + xb) * .5f;
+    const vec3 q = xform(m.X, {cx, 0, 0});
+    if (dot(vec2{q.x, q.z} - A, out) > -DEPTH + .2f) return;  // the front block is drawn whole below
+    m.st = wallF;
+    m.quad({xa, 0, 0}, {xb, 0, 0}, {xb, HALL, 0}, {xa, HALL, 0});
+    band(m, xa, xb, 0, .9f, .14f), band(m, xa, xb, 5.3f, .25f, .1f), band(m, xa, xb, HALL - .4f, .4f, .25f);
+    if (w < 2.4f) return;
+    arch(m, cx, 1.5f, 6.4f, 8.8f, k + 1);
+    for (float s : {-.55f, .55f}) arch(m, cx + s, .75f, 2.f, 3.9f, -1);
+  });
+  {
+    MB m = mb();
+    m.st = S(0x6b7378, M_ROOF, .6f);
+    lmFootCap(m, b, HALL, x0, x1, z0, z1);
+    lmRoof(m, b, gtamsLmBoxOf(b), HALL, 14.2f, 7.f, x0, x1, z0, z1, fine);
+  }
+  if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, H);
+  if (!lmIn((A + B) * .5f - out * 2.f, x0, x1, z0, z1)) return;
+  // ---- the front block ---- x from the left corner as seen from the street, z out of the wall
+  MB m = facade({A.x, 0, A.y}, {r.x, 0, r.y}, {out.x, 0, out.y});
+  const float C = W * .5f, D = -DEPTH;
+  m.st = wallF;
+  m.bbox({0, 0, D}, {W, H, 0});
+  m.st = S(0x4c4a48, M_ROOF, .7f);  // the low tiled roof, the chimneys
+  for (float s : {0.f, 1.f}) {
+    const float a = s ? C + 2.6f : -.3f, e = s ? W + .3f : C - 2.6f, h = (e - a) * .5f;
+    const vec3 t{(a + e) * .5f, H + 2.6f, D * .5f};
+    const vec3 p[4] = {{a, H + .3f, .3f}, {e, H + .3f, .3f}, {e, H + .3f, D - .3f}, {a, H + .3f, D - .3f}};
+    (void)h;
+    for (int i = 0; i < 4; i++) {
+      const vec3 u = p[i], v = p[(i + 1) % 4], n = norm(cross(v - u, t - u));
+      const uint32_t k = m.vert(u, n, {0, 0});
+      m.vert(v, n, {1, 0}), m.vert(t, n, {.5f, 1});
+      m.tri(k, k + 1, k + 2);
+    }
+  }
+  m.st = wallF;
+  for (float x : {.8f, W - 1.7f}) {
+    m.bbox({x, H, D * .5f - .5f}, {x + .9f, H + 3.6f, D * .5f + .5f});
+    m.bbox({x - .1f, H + 3.1f, D * .5f - .6f}, {x + 1.f, H + 3.35f, D * .5f + .6f});
+  }
+  auto level = [&](MB &f, float w) {  // bands, frieze and cornice round one side
+    band(f, 0, w, 0, 1.1f, .18f), band(f, 0, w, 5.5f, .22f, .16f), band(f, 0, w, 6.2f, .22f, .2f), band(f, 0, w, 11.5f, .2f, .18f), band(f, 0, w, 12.2f, .28f, .3f);
+    if (fine)
+      for (float x = .2f; x < w - .1f; x += .42f)  // the patterned courses between the bands
+        for (float y : {5.8f, 11.78f}) {
+          f.st = redF;
+          f.bbox({x, y, 0}, {x + .22f, y + .26f, .07f}, 16 | 1 | 2 | 4 | 8);
+        }
+    frieze(f, 0, w, 15.7f);
+    f.st = blueF;
+    f.bbox({-.3f, H - .45f, 0}, {w + .3f, H - .1f, .45f});
+    f.bbox({-.4f, H - .1f, -.2f}, {w + .4f, H + .3f, .65f});
+  };
+  level(m, W);
+  int k = 0;
+  for (float x : {2.3f, 5.6f, W - 5.6f, W - 2.3f}) {
+    m.st = S(0x20262c, M_WINDOW, .1f);  // tall ground-floor windows
+    m.quadUV({x - .8f, 1.5f, .03f}, {x + .8f, 1.5f, .03f}, {x + .8f, 4.9f, .03f}, {x - .8f, 4.9f, .03f}, {k * 3.f, 0, k * 3.f + 1.6f, 3.f});
+    band(m, x - 1.f, x + 1.f, 4.9f, .3f, .14f);
+    arch(m, x, 1.85f, 7.1f, 9.9f, k);
+    for (float s : {-.5f, .5f}) arch(m, x + s, .62f, 12.9f, 14.5f, k & 1 ? k + 2 : -1);
+    k++;
+  }
+  // the middle: two tall windows, three small ones, the clock and the gable
+  m.st = wallF;
+  m.bbox({C - 2.7f, 6.4f, 0}, {C + 2.7f, H + 1.6f, .35f}, 16 | 1 | 2 | 4);
+  m.bbox({C - 2.7f, H, -3.6f}, {C + 2.7f, H + 1.6f, .35f}, 1 | 2 | 32);
+  gfTri(m, {C - 2.7f, H + 1.6f}, {C + 2.7f, H + 1.6f}, {C, H + 3.5f}, .35f);
+  {
+    const vec3 l{C - 2.7f, H + 1.6f, -3.6f}, rr{C + 2.7f, H + 1.6f, -3.6f}, t{C, H + 3.5f, -3.6f}, z{0, 0, 3.95f};
+    m.tri(m.vert(rr, {0, 0, -1}, {0, 0}), m.vert(l, {0, 0, -1}, {1, 0}), m.vert(t, {0, 0, -1}, {.5f, 1}));
+    m.st = S(0x4c4a48, M_ROOF, .7f);
+    m.quad(l, l + z, t + z, t);
+    m.quad(rr + z, rr, t, t + z);
+  }
+  m.X = m.X * mTrans({0, 0, .35f});
+  for (float s : {-1.05f, 1.05f}) arch(m, C + s, 1.7f, 7.1f, 9.95f, s < 0 ? 3 : 0);
+  for (float s : {-1.1f, 0.f, 1.1f}) arch(m, C + s, .62f, 12.8f, 14.6f, s == 0 ? 2 : -1);
+  band(m, C - 2.7f, C + 2.7f, 11.5f, .2f, .18f), band(m, C - 2.7f, C + 2.7f, 12.2f, .28f, .3f);
+  const vec3 dial{C, 16.6f, 0};
+  m.st = S(0x2a2a2c, M_METAL, .5f);
+  m.cyl(dial, dial + vec3{0, 0, .16f}, .85f, .85f, 20, true);
+  m.st = S(0xf2efe6, M_PLAIN, .5f, .06f);
+  m.cyl(dial + vec3{0, 0, .16f}, dial + vec3{0, 0, .19f}, .74f, .74f, 20, true);
+  m.st = S(0x141414, M_METAL, .5f);
+  m.bbox(dial + vec3{-.04f, 0, .19f}, dial + vec3{.04f, .6f, .22f}, 16);
+  m.bbox(dial + vec3{-.42f, -.04f, .19f}, dial + vec3{0, .05f, .22f}, 16);
+  m.st = blueF;
+  for (float s : {-1.f, 1.f}) gfBand(m, {C + s * 3.1f, H + 1.55f}, {C, H + 3.75f}, .38f, {C, H}, -1.2f, .45f);
+  m.X = m.X * mTrans({0, 0, -.35f});
+  // the stone portal: a deep arch under its own little gable, the way in to the show
+  const float P = 1.3f, py = 3.3f, pw = .95f;
+  m.st = stoneF;
+  m.bbox({C - P - pw, 0, 0}, {C - P, 5.9f, 1.1f});
+  m.bbox({C + P, 0, 0}, {C + P + pw, 5.9f, 1.1f});
+  const int N = 10;
+  for (int i = 0; i < N; i++) {
+    const vec2 a{C + cosf(PI * i / N) * P, py + sinf(PI * i / N) * P}, c{C + cosf(PI * (i + 1) / N) * P, py + sinf(PI * (i + 1) / N) * P};
+    gfTri(m, a, c, {a.x, 5.9f}, 1.1f);
+    gfTri(m, c, {c.x, 5.9f}, {a.x, 5.9f}, 1.1f);
+    gfBand(m, a, c, .14f, {C, py}, 0, 1.18f);
+  }
+  gfTri(m, {C - P - pw - .2f, 5.9f}, {C + P + pw + .2f, 5.9f}, {C, 7.5f}, 1.1f);
+  for (float s : {-1.f, 1.f}) gfBand(m, {C + s * (P + pw + .3f), 5.85f}, {C, 7.75f}, .32f, {C, 5.f}, 0, 1.32f);
+  if (fine)
+    for (float s : {-1.f, 1.f})  // the colonnettes
+      for (float q : {.12f, .42f}) m.cyl({C + s * (P + q), .9f, 1.16f}, {C + s * (P + q), py, 1.16f}, .10f, .10f, 8);
+  m.st = S(0x7a1fb0, M_GLOW, .5f, .10f);  // inside: the lit foyer, its light lines and the heads of the crowd
+  gfRect(m, C - P, 0, C + P, py, .12f);
+  for (int i = 0; i < N; i++) gfTri(m, {C, py}, {C + cosf(PI * i / N) * P, py + sinf(PI * i / N) * P}, {C + cosf(PI * (i + 1) / N) * P, py + sinf(PI * (i + 1) / N) * P}, .12f);
+  for (int i = 0; i < 6; i++) {
+    m.st = S(show[i % 5], M_GLOW, .4f, .5f);
+    gfTri(m, {C - .9f + i * .36f, 3.9f}, {C - 1.2f + i * .5f, 1.9f}, {C - 1.05f + i * .5f, 1.9f}, .13f);
+  }
+  m.st = S(0x0c060f, M_PLAIN, .9f);
+  Rng hr(5);
+  for (int i = 0; i < 9; i++) {
+    const float x = C - 1.15f + i * .29f, y = hr.r(1.35f, 1.65f);
+    m.bbox({x - .15f, 0, .13f}, {x + .15f, y, .15f}, 16);
+    m.ball({x, y + .10f, .14f}, {.10f, .13f, .01f}, 8, 5);
+    if (i % 3 == 1) m.bbox({x + .08f, y, .13f}, {x + .14f, y + .55f, .15f}, 16);  // hands in the air
+  }
+  m.st = S(0x0d0d10, M_PLAIN, .6f);  // the lit name over the portal's windows of posters
+  m.bbox({C - 2.2f, 5.0f, 1.12f}, {C + 2.2f, 5.75f, 1.24f});
+  decal(m, {C - 2.15f, 5.03f, 1.25f}, {4.3f, 0, 0}, {0, .69f, 0}, tParadiso, .5f);
+  if (fine) {
+    for (int i = 0; i < 16; i++) {  // the show posters along the foot of the wall
+      const float x = i < 8 ? .5f + i * .86f : C + 2.6f + (i - 8) * .86f;
+      if (x + .7f < W - .1f) decal(m, {x, .25f, .20f}, {.72f, 0, 0}, {0, .98f, 0}, tPosters[i % 12]);
+    }
+    m.st = S(0xc9a24a, M_METAL, .3f, 0, .9f);  // the rope that keeps the queue along the wall (left of the portal, paradiso.inc)
+    for (int i = 0; i < 5; i++) {
+      const float x = .6f + i * 1.75f;
+      m.cyl({x, .05f, 2.25f}, {x, .98f, 2.25f}, .03f, .03f, 8);
+      m.cyl({x, .05f, 2.25f}, {x, .08f, 2.25f}, .17f, .17f, 12, true);
+      m.ball({x, 1.01f, 2.25f}, {.05f, .05f, .05f}, 8, 6);
+    }
+    m.st = S(0x8c1220, M_CLOTH, .8f);
+    for (int i = 0; i < 4; i++)
+      for (int q = 0; q < 6; q++) {
+        auto pt = [&](float t) { return vec3{.6f + (i + t) * 1.75f, .92f - .6f * t * (1 - t), 2.25f}; };
+        m.cyl(pt(q / 6.f), pt((q + 1) / 6.f), .02f, .02f, 5, false);
+      }
+  }
+  // the block's short sides: the same storeys, one blind arch and small windows
+  for (float s : {0.f, 1.f}) {
+    const vec2 n = s ? r : r * -1.f, rr = gtamsFrontRight(n * -1.f);
+    const vec2 q = (s ? B : A) + (dot(rr, out) > 0 ? out * -DEPTH : vec2{0, 0});
+    MB f = facade({q.x, 0, q.y}, {rr.x, 0, rr.y}, {n.x, 0, n.y});
+    level(f, DEPTH);
+    arch(f, DEPTH * .5f, 1.9f, 7.f, 9.4f, -1);
+    for (float o : {-2.4f, -.45f, .45f, 2.4f}) arch(f, DEPTH * .5f + o, .62f, 12.9f, 14.5f, fabsf(o) < 1 ? 1 : -1);
+    for (float o : {-2.4f, 2.4f}) arch(f, DEPTH * .5f + o, .8f, 1.6f, 4.2f, -1);
+  }
+}
+
 // Draws the landmark mass b claims (only from its drawing copy).
 void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
   bool drawer = false;
@@ -1058,6 +1263,7 @@ void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, b
     case LM_BEURSPLEIN5: lmCivic(b, x0, x1, z0, z1, fine, 0x7c4636, 0xd6c6a4, 21.f, {-330.f, -190.f}, true, false); break;
     case LM_AMERICAN: lmCivic(b, x0, x1, z0, z1, fine, 0x9a5a3a, 0xd8c4a0, 21.f, {-1240.f, 975.f}, false, true); break;
     case LM_HIRSCH: lmHirsch(b, x0, x1, z0, z1, fine); break;
+    case LM_PARADISO: lmParadiso(b, x0, x1, z0, z1, fine); break;
     case LM_RIJKS: lmCivic(b, x0, x1, z0, z1, fine, 0x8a3a2c, 0xd9cba8, 24.f, {-1043.f, 1300.f}, false, false); break;  // Cuypers' brick, sandstone bands
   }
 }

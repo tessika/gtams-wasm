@@ -2,7 +2,7 @@
 // Global scope, after query.inc: the shop passes and the harness ask gtamsLandmarkOf too.
 #include <unordered_map>
 
-enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS, LM_BEURS, LM_BIJENKORF, LM_INDUSTRIA, LM_BEURSPLEIN5, LM_HIRSCH };  // retired: a superseded mass, drawn by nothing
+enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS, LM_BEURS, LM_BIJENKORF, LM_INDUSTRIA, LM_BEURSPLEIN5, LM_HIRSCH, LM_PARADISO };  // retired: a superseded mass, drawn by nothing
 struct GtamsLandmark {
   const char *name;
   const char *unit;  // the unit whose mass it claims (GTAMS_UNITS tag), nullptr: any
@@ -21,6 +21,7 @@ static const GtamsLandmark *gtamsLandmarks(int &n) {
       {"Stadsschouwburg", "C30", -1253.3f, 931.9f, 2500.f, LM_THEATRE},
       {"American Hotel", "C30", -1306.3f, 995.f, 1200.f, LM_AMERICAN},
       {"Hirsch building", "C30", -1212.f, 1025.f, 1500.f, LM_HIRSCH},  // the Apple Store on the corner
+      {"Paradiso", "C30", -1122.f, 1178.f, 500.f, LM_PARADISO},
       {"Rijksmuseum west", "C31", -1043.f, 1415.f, 3000.f, LM_RIJKS},  // the building is two halves either side of its passage
       {"Rijksmuseum east", "C31", -1000.f, 1415.f, 3000.f, LM_RIJKS},
       {"Amsterdam Centraal", "C06", 0.f, -630.f, 15000.f, LM_CENTRAAL},
@@ -102,3 +103,10 @@ static GtamsLmBox gtamsLmBoxOf(const GtamsMass &b) {
   return best;
 }
 
+// The pavement before Paradiso, where the queue stands (paradiso.inc): how far p has to move away from the wall to be `reach` clear
+// of it, 0 elsewhere. No containers there, and parked cars stand outside the rope.
+static float gtamsClubFront(vec2 p, float reach) {
+  const vec2 d{-.791f, -.612f}, q = p - vec2{-1107.4f, 1167.5f};
+  const float x = dot(q, d), z = dot(q, vec2{.612f, -.791f});
+  return x > -8 && x < 16 && z > -.5f && z < reach ? reach - z : 0;
+}

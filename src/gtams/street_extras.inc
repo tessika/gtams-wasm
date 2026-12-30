@@ -67,7 +67,7 @@ void gtamsStreetExtras(float x0, float x1, float z0, float z1) {
   auto owned = [&](vec2 p) { return p.x >= x0 && p.x < x1 && p.y >= z0 && p.y < z1; };
   const vec2 mid{(x0 + x1) * .5f, (z0 + z1) * .5f};
   if (mid.x > -130 && mid.x < 110 && mid.y > -110 && mid.y < 150 && !gtamsRedLight(mid.x, mid.y)) return;
-  auto open = [&](vec2 p, float walk) { return gtamsDressOpen(p.x, p.y) && !gtamsInCarriage(p.x, p.y, -.7f) && gtamsWalkClear(p.x, p.y, walk); };
+  auto open = [&](vec2 p, float walk) { return !gtamsClubFront(p, 4) && gtamsDressOpen(p.x, p.y) && !gtamsInCarriage(p.x, p.y, -.7f) && gtamsWalkClear(p.x, p.y, walk); };
   // terraces and A-boards, front by front
   int tables = 0, boards = 0;
   for (const GtamsShopAt &s : gtamsShopsAt) {

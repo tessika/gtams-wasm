@@ -7410,7 +7410,7 @@ struct Kit {
     return t.back().y;
   }
 
-  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tBelgSign, tGhost[3], tBoard, tXxx,
+  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tBelgSign, tParadiso, tGhost[3], tBoard, tXxx,
       tHot, tWork, tMenu, tCabDoor, tPoliceDoor, tVan, tTruck, tBlade[8], tPole[2], tBanner, tBanner2, tDock, tSteel, tFlag, tDJ, tShuttle, tChalk[2], tCrown,
       tFresh, tMeter, tCD, tHydro;
 #if GTAMS
@@ -7713,6 +7713,10 @@ struct Kit {
 #if GTAMS
     tBelgArt = A.add(1400, 760, belgiqueWallArt);  // Café Belgique (belgique_art.inc)
     tBelgSign = A.add(300, 200, belgiqueSign);
+    tParadiso = A.add(620, 100, [](Paint &p) {
+      p.all(0x0d0d10);
+      p.text("PARADISO", F_FUTURA, 84, 310, 50, 0xfff4d8, 560);
+    });
 #endif
     tGate = A.add(256, 256, [](Paint &p) {
       CGContextScaleCTM(p.g, .5f, .5f);
@@ -32203,6 +32207,17 @@ struct World {
       } else if (t->far.n)
         R.statics.push_back(&t->far);
       if (t->state != Tile::LIVE) continue;
+#if GTAMS
+      if (t->x0 <= -1115.55f && t->x1 > -1115.55f && t->z0 <= 1161.2f && t->z1 > 1161.2f && t->kind == TK_BLOCK) {  // Paradiso: stage light through the door and the windows, on the beat
+        const float night = lerp(.35f, 1.f, gEnv.night()), ph = gTime * (124 / 60.f), kick = 1 - .75f * (ph - floorf(ph));
+        static const vec3 col[] = {{1.f, .10f, .45f}, {.15f, .30f, 1.f}, {1.f, .45f, .08f}, {.50f, .12f, 1.f}};
+        const vec2 dir{-.791f, -.612f}, out{.612f, -.791f};
+        for (int q = 0; q < 3; q++) {
+          const vec2 p = vec2{-1115.55f, 1161.2f} + dir * ((q - 1) * 7.f) + out * 2.2f;
+          R.light({p.x, q == 1 ? 2.4f : 7.f, p.y}, col[((int)ph / 2 + q) & 3] * (60.f * night * kick), 15);
+        }
+      }
+#endif
       if (gEnv.lamps())
         for (auto &l : t->lights)
           if (len(l.p - eye) < l.r + 160) R.light(l.p, l.c * (gEnv.night() * .5f), l.r, l.d, l.cone);
@@ -68819,6 +68834,8 @@ inline void Traffic::init() {
         }
       }
     parkTwos();
+    for (Spot &o : spot)  // the pavement before Paradiso is the queue's: what is parked there stands outside the rope
+      if (const float in = gtamsClubFront({o.p.x, o.p.z}, 3.5f)) o.p += vec3{.612f, 0, -.791f} * in;
   }
 #endif
   Rng keep = cars.r;
@@ -74811,6 +74828,7 @@ void Missions::side(float dt) {
 #if GTAMS
 #include "gtams/story.inc"
 #include "gtams/careers.inc"  // the career registry and the shared job loop
+#include "gtams/paradiso.inc"  // the queue and the beat at Paradiso
 #include "gtams/transit.inc"  // GVB bus lines (test line 16: Centraal - Muntplein)
 #ifdef __EMSCRIPTEN__
 #include "gtams/character.inc"  // the character editor (its controls: web/index.html)
@@ -74965,6 +74983,7 @@ void Missions::step(float dt) {
     player.look = skaterLook();
   }
   gtamsBusLines(dt);  // public transport (transit.inc)
+  gParadiso.step(dt);
   careerEvents();  // rep: get-aways, crashes with a fare aboard, being lifted with the load
   // The active career's job loop runs outside the scripted jobs (the roadie career waits for
   // the ROADIE RUN tutorial, done bit 0; the others are open from the start).
