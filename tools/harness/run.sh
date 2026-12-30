@@ -13,6 +13,17 @@ awk '/static vec2 gtamsFrontRight\(|void gtamsRetailFronts\(/{p=1} /void gtamsSt
 awk '/static bool gtamsRetailOwnsWall\(/{p=1} /static int gtamsRetailFascia\(/{p=0} p' "$ROOT/src/gtams/kit.inc" > "$OUT/shops.inc"
 # GPS / career-stop navigation graph (nav.inc): this prelude runs to the traffic RoadMap global.
 L=$(grep -n '^static RoadMap gMap;' "$ROOT/src/gtams.cpp" | cut -d: -f1); head -n "$L" "$ROOT/src/gtams.cpp" > "$OUT/nav_prelude.inc"
+# On a Mac: clang and its frameworks. Anywhere else (or HARNESS_EM=1): Emscripten, run in Node, the same engine code.
+EM=${HARNESS_EM:-}; [ "$(uname)" = Darwin ] || EM=1
+build() {
+  if [ -n "$EM" ]; then
+    em++ -std=c++17 -O2 -w -I"$ROOT/src" -I"$OUT" "$H/$1.cpp" -o "$OUT/$1.js" -sUSE_WEBGL2=1 -sFULL_ES3=1 -sENVIRONMENT=node -sEXIT_RUNTIME=1 \
+      -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=268435456 -sMAXIMUM_MEMORY=2147483648 -sSTACK_SIZE=8388608 || return 1
+    printf '#!/bin/sh\nexec node "%s" "$@"\n' "$OUT/$1.js" > "$OUT/$1"; chmod +x "$OUT/$1"
+  else
+    clang++ -std=c++17 -O2 -w -I"$ROOT/src" -I"$OUT" "$H/$1.cpp" -o "$OUT/$1" $FW
+  fi
+}
 FW="-framework Cocoa -framework OpenGL -framework AudioToolbox -framework CoreText -framework CoreGraphics -framework CoreFoundation"
 # The exact-vs-indexed audit is brute force over the whole map: its grid is shared out over half the
 # cores (niced), then the counts are added up.
@@ -24,7 +35,7 @@ shards() {
     awk '/ samples /{n=$0; sub(/ +[0-9]+ samples.*/,"",n); s[n]+=$(NF-3); d[n]+=$(NF-1)} END{for(k in s) printf "%-26s %9d samples  %7d differ\n",k,s[k],d[k]}' "$OUT"/query_audit.[0-9]* | sort; } > "$OUT/query_audit.out"
   rm -f "$OUT"/query_audit.[0-9]*; return $rc
 }
-job() { clang++ -std=c++17 -O2 -w -I"$ROOT/src" -I"$OUT" "$H/$1.cpp" -o "$OUT/$1" $FW || return 9; [ "$2" = build ] && return 0; [ "$1" = query_audit ] && { shards; return; }; "$OUT/$1" > "$OUT/$1.out" 2>&1; }
+job() { build "$1" || return 9; [ "$2" = build ] && return 0; [ "$1" = query_audit ] && { shards; return; }; "$OUT/$1" > "$OUT/$1.out" 2>&1; }
 ALL="query_audit retail_audit nav deadend seal ribbons paved_water edge anchor probe"; [ $# -gt 0 ] && ALL="$*"
 for t in $ALL; do m=run; case $t in anchor|probe) m=build;; esac; ( job $t $m; echo $? > "$OUT/$t.rc" ) & done
 python3 "$ROOT/tools/audit_fake_waters.py" > "$OUT/fake.out" 2>&1 &
