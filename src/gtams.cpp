@@ -69053,10 +69053,13 @@ inline void Traffic::parked(vec3 c) {
       const vec3 f = yawDir(k.yaw);
       const float half = VEH[k.kind].half.x * .8f, wide = VEH[k.kind].half.z * .85f;
       bool blocked = false;
-      for (float u : {-half, 0.f, half}) {
-        vec3 q = p + f * u + vec3{0, .25f, 0}, nn;
-        if (W.collide(q, wide, .3f, 1.2f, nn)) blocked = true;
-      }
+      // Cars only: a bike or scooter leans against a post or a railing (it did before this test came
+      // in), and dropping those spots left kind -1 ghosts at every quay and façade.
+      if (VEH[k.kind].cls == VC_CAR)
+        for (float u : {-half, 0.f, half}) {
+          vec3 q = p + f * u + vec3{0, .25f, 0}, nn;
+          if (W.collide(q, wide, .3f, 1.2f, nn)) blocked = true;
+        }
       // nor may any corner of it stand inside a building (a bike half in a façade cannot be taken)
       const vec3 sd{-f.z, 0, f.x};
       for (float u : {-1.f, 1.f})
@@ -70236,6 +70239,7 @@ inline void Traffic::gather(const Snap &s, const View &v) {
   }
   for (int i : near_) {
     const Spot &k = spot[i];
+    if (k.kind < 0) continue;  // a spot dropped for good: no stand-in (VEH[-1] drew a ghost bike nobody could take)
     if ((s.t - k.gone < 900 && s.t > k.gone) || !inView(k.p, 4) || len(k.p - v.eye) > 250 || real(PARKED + i)) continue;
     VehS o;
     o.p = k.p;
@@ -80946,6 +80950,13 @@ EMSCRIPTEN_KEEPALIVE const char *wasm_debug_dump() {
     if (two && gBikes[i].gen == c.gen)
       add(", \"bike\": {\"mode\": %d, \"th\": %.3f, \"thV\": %.3f, \"ln\": %.3f}", gBikes[i].mode, gBikes[i].th, gBikes[i].thV, gBikes[i].ln);
     add("}");
+    first = false;
+  }
+  add("\n  ],\n  \"standIns\": [");  // vehicles only drawn (not simulated) within 25 m: should be none near the player
+  first = true;
+  for (const VehS &e : traffic.extra) {
+    if (len(flat(e.p - p)) > 25) continue;
+    add("%s\n    {\"kind\": %d, \"x\": %.2f, \"z\": %.2f, \"parkedSpot\": %d}", first ? "" : ",", (int)e.kind, e.p.x, e.p.z, e.gen >= Traffic::PARKED ? (int)(e.gen - Traffic::PARKED) : -1);
     first = false;
   }
   add("\n  ]\n}\n");
