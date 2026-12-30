@@ -396,6 +396,10 @@ coffeeshops, hotels and attractions per strip; expansion into West.
   (-528, -34). Debug report and photo attached. Medium. Recommend: yes, it completes the Dam next to the palace and the Bijenkorf.
 - #15 "Marnix Bowl" (**approved by the user on 2026-12-30, to start once the character editor is approved**): the concrete skate park by the Marnixstraat (bowl, quarter pipe, ledges, graffiti), at (-1367, -955). Debug report
   and photo attached. Medium to large: the bowl must be rideable. Recommend: yes, it suits the skateboard; after the three above.
+- #16 "spot issue street": broken road surface near (155, -398), east of Centraal: ragged pieces of cycle path and road over each other,
+  and about 15 cyclists and scooters jammed together in one spot, passing through each other. Debug report with picture attached
+  (build 0693cc8b3051), so reproducible. Medium. Recommend: yes; the surface looks like the overlapping cycle paths whose fix is on hold,
+  the jam needs its own look.
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
