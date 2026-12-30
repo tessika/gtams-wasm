@@ -78488,7 +78488,10 @@ struct Front {
       leg = -1;
     }
     if (paths.empty()) {
-      unsigned seed = (unsigned)(emscripten_get_now() * 1000.0) ^ 0x9e3779b9u;
+      // One random sequence for the whole title, seeded once from the clock and continued shot after
+      // shot. (Reseeding per shot with (unsigned)(ms * 1000) saturated to the same value in wasm, so
+      // every new shot picked the same street.)
+      static unsigned seed = (unsigned)fmod(emscripten_get_now() * 1000.0, 4294967296.0) ^ 0x9e3779b9u;
       auto rnd = [&]() {
         seed = seed * 1664525u + 1013904223u;
         return seed;
