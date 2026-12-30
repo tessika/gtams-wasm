@@ -4944,7 +4944,7 @@ static const int AV_N = 14, ST_LO = 33, ST_HI = 60;  // avenues 12..1 (index 0..
 static const float AV_P = 176, ST_P = 76, AV_X0 = -440, CURB = .14f, WALK_AV = 5, WALK_ST = 5.5f;
 static const float WATER_Y = -2.2f, SHORE_W = -478, SHORE_E = 1908, NJ_SHORE = -1270, NJ_TOP = -1375, NJ_Y = 40, NJ_LOW = 2, RIVERBED = -9;
 #if GTAMS
-static const float MAP_X0 = -1280, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 1200;  // Nieuwmarkt ring, north to Centraal, south-west through the canal ring to Leidseplein (C-30)
+static const float MAP_X0 = -1320, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 1200;  // Nieuwmarkt ring, north to Centraal, south-west through the canal ring to Leidseplein (C-30)
 #else
 static const float MAP_X0 = -1860, MAP_X1 = 3360, MAP_Z0 = -1410, MAP_Z1 = 1120;  // the player is turned back here
 #endif

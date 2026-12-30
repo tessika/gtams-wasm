@@ -4,7 +4,7 @@
 First strip south-west of the centrum, through the canal ring to Leidseplein:
 
   north z = 720    (seam with C-12 and C-15; this strip claims z >= 720)
-  west  x = -1280  (new MAP_X0; past the Leidseplein, towards the Vondelpark)
+  west  x = -1320  (new MAP_X0; takes in the American Hotel and the Melkweg on the Singelgracht)
   east  x = -760   (live; Vijzelstraat and the east of the canal ring are later strips)
   south z = 1200   (new MAP_Z1; the Singelgracht at the Stadhouderskade, Paradiso)
 
@@ -59,10 +59,10 @@ A01 = SourceFileLoader("bake_gtams_a01", os.path.join(ROOT, "tools", "bake_gtams
 # East band: the hole between C-03 (west, x <= 60), the base (south, z >= -340) and the
 # live north/east bounds. Ownership is half-open on the west and south seams (C-03 and
 # the base claim those inclusively). North z = -800 and east x = 320 are the live bounds.
-STRIP = (-1280.0, -760.0, 720.0, 1200.0)
+STRIP = (-1320.0, -760.0, 720.0, 1200.0)
 # Margin around the strip so ways crossing a seam are fetched whole and can be
 # clipped exactly at the seam edge (~45 m of margin on every side).
-OSM_BBOX = (52.36155, 4.88090, 52.36667, 4.88985)  # south, west, north, east (strip + 45 m)
+OSM_BBOX = (52.36155, 4.88031, 52.36667, 4.88985)  # south, west, north, east (strip + 45 m)
 
 # Frontage rule: a building is baked only when its centroid is within this many
 # metres of an outdoor street centreline. Beyond that it sits in a block interior
@@ -636,7 +636,7 @@ def main() -> None:
         # C-30: north (z = 180) and east (x = -320) are seams (claims z >= 180, x < -320); west
         # (x = -880) and south (z = 720) are the live bounds, where a straddler is baked whole if
         # its centroid is within EDGE_ALLOW.
-        # C-30: north (z = 720) is the seam with C-12 / C-15 (claims z >= 720); west (x = -1280),
+        # C-30: north (z = 720) is the seam with C-12 / C-15 (claims z >= 720); west (x = -1320),
         # east (x = -760) and south (z = 1200) are live bounds, where a straddler is baked whole.
         touches_map = max(xs) > STRIP[0] and min(xs) < STRIP[1] and min(zs) < STRIP[3]
         if not (STRIP[0] - EDGE_ALLOW <= cx < STRIP[1] + EDGE_ALLOW and STRIP[2] <= cz < STRIP[3] + EDGE_ALLOW and touches_map):
