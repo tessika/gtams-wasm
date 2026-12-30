@@ -40147,6 +40147,7 @@ extern "C" void fastTravelTo(vec3 p, float yaw, const char *name);
 
 enum BikePart {
   BP_BODY,
+void mapTravelTo(vec2 at);  // the big map: hold the mouse (or a finger) on a place
   BP_BARS,
   BP_LEGS,
   BP_ARM,
@@ -78222,7 +78223,11 @@ struct Chart {
     cur = {ink.W * .5f, ink.H * .5f};
   }
   // One frame of handling it. mv: held direction keys; zm: +1 in, -1 out; mouse in canvas units; press is held, click a finished press that did not drag.
-  // Returns true when a sound should tick.
+  // Returns 1 or 2 when a sound should tick (pin set, pin removed), 3 when the press was held HOLD seconds: travel to goAt.
+  static constexpr float HOLD = 5.f;
+  float holdT = 0;
+  bool canGo = false;  // false on the title screen's map and when the player is down
+  vec2 goAt{0, 0};
   int steer(float dt, vec2 mv, float zm, float wheel, vec2 mouse, bool mouseMoved, bool press, bool click, bool ok) {
     openT += dt;
     flashT += dt;
@@ -78248,6 +78253,12 @@ struct Chart {
       if (moved) look = grabLook - (cur - grabAt) * (1 / mag);
     }
     const GtamsExtent &ext = gtamsZonesExtent();
+    holdT = press && drag && !moved && canGo ? holdT + dt : 0;
+    if (holdT >= HOLD) {  // held on one spot: go there
+      holdT = 0;
+      goAt = view().back(cur);
+      return 3;
+    }
     float hx = ink.W * .5f / mag, hz = ink.H * .5f / mag, x0 = ext.x0 - 130, x1 = ext.x1 + 130, z0 = ext.z0 - 30, z1 = ext.z1 + 30;
     look.x = x1 - x0 < 2 * hx ? (x0 + x1) * .5f : clampf(look.x, x0 + hx, x1 - hx);
     look.y = z1 - z0 < 2 * hz ? (z0 + z1) * .5f : clampf(look.y, z0 + hz, z1 - hz);
@@ -78492,6 +78503,14 @@ struct Chart {
       ink.text(FN_STEN, 30, W_ * .5f, H - 92, Ink::C(flash == "PIN SET" ? 0xff8cc2 : Ink::PAPER, q), flash, 0, [] {
         Ink::Fx f;
         f.ol = 2.5f;
+    if (holdT > .5f) {  // the hold filling up round the pointer
+      const float q = sat((holdT - .5f) * 5);
+      ink.ring(cur.x, cur.y, 26, 6, Ink::C(Ink::NIGHT, .7f * q));
+      ink.arc(cur.x, cur.y, 26, 4, -PI / 2, -PI / 2 + TAU * holdT / HOLD, Ink::C(Ink::CAB, q));
+      Ink::Fx f;
+      f.ol = 2;
+      ink.text(FN_STEN, 20, cur.x, cur.y - 44, Ink::C(Ink::PAPER, q), "HOLD TO TRAVEL HERE", 0, f);
+    }
         f.drop = 2;
         return f;
       }());
@@ -79412,7 +79431,13 @@ struct Front {
       return NOTHING;
     }
     if (page == HOME) {
+      chart.canGo = !title && !hero.dead && !hero.busted;
       auto it = items();
+      if (s == 3) {
+        press = click = false;
+        mapTravelTo(chart.goAt);
+        return RESUME;
+      }
       int n = (int)it.size();
       if (dy) {
         sel = (sel + dy + n) % n;
@@ -81243,7 +81268,7 @@ EMSCRIPTEN_KEEPALIVE void wasm_tools_menu(int open) { gToolsOpen = open != 0; } 
 void fastTravelTo(vec3 p, float yaw, const char *name) {
   if (!WasmApp::ready) return;
 #if GTAMS
-  // Only the TOOLS menu may travel (wasm_teleport checks it is open and arms this), or the dev warp.
+  // Only the TOOLS menu may travel (wasm_teleport checks it is open and arms this), a held press on the big map, or the dev warp.
   // Anything else is refused and logged: players used to be yanked across the map mid-play.
   const bool ok = gTravelArmed || (name && !strcmp(name, "DEV TP"));
   gTravelArmed = false;
@@ -81290,6 +81315,23 @@ EMSCRIPTEN_KEEPALIVE const char *wasm_travel_name(int i) { return i >= 0 && i < 
 EMSCRIPTEN_KEEPALIVE void wasm_teleport(int spot) {
   if (!WasmApp::ready || !gToolsOpen || game.mode != Game::PLAY || spot < 0 || spot >= GTAMS_TRAVEL_N) return;
   gToolsOpen = false;
+// Travel from the big map: the nearest street to the spot, inside the built city. A press on the fog, on open water or
+// outside the edge first walks back in to where there is a city.
+extern "C++" void mapTravelTo(vec2 at) {
+#if GTAMS
+  at.x = clampf(at.x, MAP_X0, MAP_X1);
+  at.y = clampf(at.y, MAP_Z0, MAP_Z1);
+  for (int i = 0; i < 400; i++) {
+    vec2 g;
+    const float d = gtamsEdgeDist(at.x, at.y, &g);
+    if (d > 20 || (g.x == 0 && g.y == 0)) break;
+    at = at + g * std::max(3.f, (20 - d) * .5f);
+  }
+  at = gtamsSnapToStreet(at.x, at.y, 1e9f);
+  gTravelArmed = true;
+#endif
+  fastTravelTo({at.x, 0, at.y}, hero.yaw, "MAP");
+}
   gTravelArmed = true;
   const GtamsTravel &d = GTAMS_TRAVEL[spot];
   fastTravelTo({d.x, 0, d.z}, d.yaw, d.name);
