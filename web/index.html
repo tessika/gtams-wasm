@@ -1757,6 +1757,28 @@
         run.open = !document.hidden;
         keepRun();
       }
+      // ---- Loading trouble heals itself ----
+      // The usual cause is a page from an older deploy asking for game files that are gone (404). Once per
+      // two minutes, any failure before the game runs clears every cache, fetches the page anew and opens
+      // the plain address without parameters. Only when that did not help is the error shown.
+      function healOrShow(msg) {
+        let last = 0;
+        try { last = Number(sessionStorage.getItem('gtams_heal') || 0); } catch (_) {}
+        if (engineReady || window.location.protocol === 'file:' || !navigator.onLine || Date.now() - last < 120000 || /webgl/i.test(msg)) { showBootError(msg); return; }
+        if (window.__healing) return;
+        window.__healing = true;
+        try { sessionStorage.setItem('gtams_heal', String(Date.now())); sessionStorage.setItem('gtams_v', '1'); } catch (_) {}
+        console.warn('[gtams] loading failed, fetching the latest version:', msg);
+        bootStage.textContent = 'FETCHING THE LATEST VERSION';
+        const clean = window.location.origin + window.location.pathname;
+        const quiet = function (p) { return Promise.resolve(p).catch(function () {}); };
+        const work = Promise.all([
+          quiet('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations().then(function (l) { return Promise.all(l.map(function (r) { return r.unregister(); })); })),
+          quiet(window.caches && caches.keys().then(function (l) { return Promise.all(l.map(function (k) { return caches.delete(k); })); }))
+        ]).then(function () { return quiet(fetch(clean, { cache: 'reload' })); });
+        Promise.race([work, new Promise(function (r) { setTimeout(r, 6000); })]).then(function () { window.location.replace(clean); });
+      }
+
       function startEngine() {
         window.gtamsLite = handheld ? (run.light ? 2 : 1) : 0;
         document.getElementById('boot-retry').classList.add('is-hidden');
@@ -1778,7 +1800,7 @@
             var s = document.createElement('script');
             s.async = true;
             s.src = jsName + '?v=' + encodeURIComponent(window.__gtamsBuild);
-            s.onerror = function () { showBootError('The game could not be downloaded. Check your connection and reload.'); };
+            s.onerror = function () { healOrShow('The game could not be downloaded. Check your connection and reload.'); };
             document.body.appendChild(s);
           });
         let secs = 0;
@@ -1809,6 +1831,7 @@
           return;
         }
         markRun(pct >= 1 ? 'PLAYING' : (label || 'LOADING'));
+        if (pct >= 1 && window.location.search) { try { history.replaceState(null, '', window.location.pathname); } catch (_) {} }  // a clean address to bookmark and share
         const scaled = Math.max(0, Math.min(100, Math.round(20 + pct * 80)));
         bootStage.textContent = label || 'LOADING';
         bootPct.textContent = scaled + '%';
@@ -2678,7 +2701,7 @@
           }
         },
         onAbort: function (what) {
-          showBootError('Engine stopped: ' + String(what || 'unexpected error'));
+          healOrShow('Engine stopped: ' + String(what || 'unexpected error'));
         },
         printErr: function (text) {
           console.error('[gtams]', text);
@@ -2687,13 +2710,13 @@
 
       window.addEventListener('error', function (ev) {
         if (!engineReady) {
-          showBootError(ev.message || 'Script error while loading GTAms.');
+          healOrShow(ev.message || 'Script error while loading GTAms.');
         }
       });
 
       window.addEventListener('unhandledrejection', function (ev) {
         if (!engineReady) {
-          showBootError(String(ev.reason || 'Failed to load WebAssembly module.'));
+          healOrShow(String(ev.reason || 'Failed to load WebAssembly module.'));
         }
       });
 
