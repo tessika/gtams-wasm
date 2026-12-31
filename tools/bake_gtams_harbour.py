@@ -28,7 +28,7 @@ def shape(e):
     return part("outer").difference(part("inner"))
 
 
-strips = [box(-320, -340, 320, 360)]
+strips = [box(-320, -340, 320, 360), box(-560, -1000, 320, -500)]  # the base map; Centraal (C-06) and the waterside behind it
 for f in glob.glob(D("data/gtams/*_sources.json")):
     q = json.load(open(f)).get("strip")
     if isinstance(q, dict): strips.append(box(q["x0"], q["z0"], q["x1"], q["z1"]))

@@ -498,20 +498,34 @@ void lmShed(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fin
           vec3 f = P(ua, a);
           m.cyl({f.x, .9f, f.z}, {f.x, spring, f.z}, .32f, .28f, 8, false);
         }
-        // rails: two pairs per vault
-        m.st = S(0x3a3a3c, M_METAL, .4f);
-        for (float off : {-.3f, .3f})
-          for (float rv : {-.75f, .75f}) {
-            for (float g : {-.72f, .72f}) {
-              const float v = vc + half * rv * off * 2 + g;
-              vec2 qa = o.c + o.u * ua + o.v * v, qb = o.c + o.u * ub + o.v * v;
-              vec2 t = o.v * .04f;
-              m.quad({qa.x - t.x, .95f, qa.y - t.y}, {qa.x + t.x, .95f, qa.y + t.y}, {qb.x + t.x, .95f, qb.y + t.y}, {qb.x - t.x, .95f, qb.y - t.y});
-            }
-          }
+        // four tracks per vault, in their beds between the platforms
+        for (float tv : {-.66f, -.24f, .24f, .66f}) {
+          auto lay = [&](float v0, float v1, float y) {
+            const vec2 a0 = o.c + o.u * ua + o.v * v0, b0 = o.c + o.u * ub + o.v * v0, a1 = o.c + o.u * ua + o.v * v1, b1 = o.c + o.u * ub + o.v * v1;
+            const vec3 A{a0.x, y, a0.y}, B{b0.x, y, b0.y}, C{b1.x, y, b1.y}, D{a1.x, y, a1.y};
+            if (cross(B - A, D - A).y > 0) m.quad(A, B, C, D);
+            else m.quad(A, D, C, B);
+          };
+          const float v = vc + half * tv;
+          m.st = S(0x4a4640, M_ASPHALT, .95f);
+          lay(v - 1.7f, v + 1.7f, .915f);
+          m.st = S(0xe6e2d8, M_PLAIN, .7f);  // the white line along each platform
+          for (float e : {-2.3f, 2.3f}) lay(v + e - .07f, v + e + .07f, .915f);
+          m.st = S(0x8b8783, M_METAL, .35f, 0, .6f);
+          for (float g : {-.72f, .72f}) lay(v + g - .045f, v + g + .045f, .96f);
+        }
       }
     }
   }
+  // trains at the platforms: two Intercitys and a Sprinter
+  static const float train[][4] = {{0, -.24f, -52, 0}, {1, .24f, 18, 0}, {1, -.66f, -88, 1}};  // vault, place across it, front along it, kind
+  for (auto &t : train)
+    for (int i = 0; i < 4; i++) {
+      const float ua = t[2] + 26.4f * i, v = (t[0] > 0 ? .5f : -.5f) * o.hv + o.hv * .5f * t[1];
+      if (fabsf(ua) > o.hu || fabsf(ua + 26.4f) > o.hu) continue;
+      const vec2 A = o.c + o.u * ua + o.v * v, B = A + o.u * 25.7f;
+      if (lmIn((A + B) * .5f, x0, x1, z0, z1)) gtamsRailCar(B, A, (int)t[3], (i == 3 ? 1 : 0) | (i == 0 ? 2 : 0), fine, .76f);
+    }
   if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, spring + rise);
 }
 
