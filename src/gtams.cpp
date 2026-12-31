@@ -5202,6 +5202,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c54_data.inc"
 #include "gtams/c55_data.inc"
 #include "gtams/c56_data.inc"
+#include "gtams/c57_data.inc"
 #include "gtams/hand_data.inc"
 #include "gtams/dyke_data.inc"
 #include "gtams/ring_data.inc"
@@ -31385,6 +31386,7 @@ struct Kit {
 #include "gtams/c54_kit.inc"
 #include "gtams/c55_kit.inc"
 #include "gtams/c56_kit.inc"
+#include "gtams/c57_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31835,6 +31837,7 @@ struct World {
           k.gtamsC54Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC55Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC56Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC57Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, true);
@@ -31935,6 +31938,7 @@ struct World {
         k.gtamsC54Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC55Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC56Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC57Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, true);
@@ -32050,6 +32054,7 @@ struct World {
         k.gtamsC54Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC55Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC56Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC57Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsRing(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, false);

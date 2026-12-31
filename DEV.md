@@ -960,6 +960,10 @@ Goal: Bos en Lommerplein (-3830, -663), then Plein '40-'45 (-5597, -774) and the
 - `bake_gtams_boards.py` places shops only where a baked building stands (its X0 must follow `MAP_X0`).
 - Done (2026-12-31): postcode 1063 complete (C-42, C-43, C-54, C-55, C-56) up to the Haarlemmerweg, with the Westereindflat, the
   Sint-Catharinakerk and the mill De 1200 Roe. Open there: the school at Burgemeester Eliasstraat 76 as a landmark.
+- Done (2026-12-31): the south-east gap from the user's map screenshot, C-57 `[-760, 320] × [1200, 1680]` (slot 58): Weteringschans
+  with its planted runs, Frederiksplein, the Amstel and the Amstel Hotel (its centroid sits 5 m past the east bound, baked by the
+  straddler rule), Stadhouderskade, the Heineken brewery and the Rijksacademie on their OSM footprints. Landmark fronts for the
+  hotel, the brewery and the bank tower are a refinement left open.
 - Next: the holes C-52 and C-53 in the south-west, then the Haarlemmerweg eastwards to the Westerpark (C-38, C-39).
 - Open: a ditch near (-2550, -1021) that OSM only has as a line (no water drawn); the Centrale Markt is a bare yard;
   a post-war facade style for Slotermeer.

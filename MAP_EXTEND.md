@@ -210,11 +210,13 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 55 | C-54 | [-4720, -3920] × [-1400, -960] | Slotermeer north-east: Harry Koningsbergerstraat, Haarlemmerweg (postcode 1063) |
 | 56 | C-55 | [-5520, -4720] × [-1400, -960] | Slotermeer north: Burgemeester Eliasstraat, Sint-Catharinakerk / Mor Sharbil, Westereindflat |
 | 57 | C-56 | [-6080, -5520] × [-1400, -640] | Slotermeer west: mill De 1200 Roe, Burgemeester van Leeuwenlaan |
+| 58 | C-57 | [-760, 320] × [1200, 1680] | South-east ring: Weteringschans and its planted runs, Frederiksplein, the Amstel with the Amstel Hotel on the straddler rule, Stadhouderskade, the Heineken brewery, Rijksacademie |
 
-Postcode 1063 is complete; the Haarlemmerweg is its northern edge.
+Postcode 1063 is complete; the Haarlemmerweg is its northern edge. The south-east gap (the grey block east of the
+Grachtengordel in the user's map screenshot) is C-57; what remains unbuilt south-east of it is outside the live bounds.
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-34+. The next free slot is 58; the box index holds 64.
+south-west series continues at C-34+. The next free slot is 59; the box index holds 64.
 Live bounds (2026-12-31): `MAP_X0 = -6080, MAP_X1 = 320, MAP_Z0 = -1400, MAP_Z1 = 1680`. The greens baker keeps a green
 wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on empty land, and the map fog
 covers the unbuilt cells. Grids over the map (traffic lanes, walkers, collision cells, the soft wall) take their size from

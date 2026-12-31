@@ -3218,6 +3218,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-luckyjack-77-1283",
+  "brand": "Lucky Jack",
+  "address": "Amsterdam",
+  "sign": "Lucky Jack",
+  "x": -77.4,
+  "z": 1283.0,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-gallgall-3310-352",
   "brand": "Gall & Gall",
   "address": "Mercatorplein 14",
@@ -5766,6 +5780,34 @@
   "src": "osm"
  },
  {
+  "id": "osm-printerette-608-1449",
+  "brand": "Printerette",
+  "address": "Amsterdam",
+  "sign": "Printerette",
+  "x": -608.6,
+  "z": 1449.5,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-printerette-593-1290",
+  "brand": "Printerette",
+  "address": "Vijzelgracht 29-H",
+  "sign": "Printerette",
+  "x": -593.4,
+  "z": 1290.8,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Vijzelgracht",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-dior-1404-1407",
   "brand": "Dior",
   "address": "Amsterdam",
@@ -6830,6 +6872,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-basicfit-672-1643",
+  "brand": "Basic-Fit",
+  "address": "Stadhouderskade 75-H",
+  "sign": "Basic-Fit",
+  "x": -672.7,
+  "z": 1643.8,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Stadhouderskade",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-sportcity-2680--894",
   "brand": "SportCity",
   "address": "Willem de Zwijgerlaan 334",
@@ -6896,6 +6952,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Haarlemmer Houttuinen",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-sportcity-438-1412",
+  "brand": "SportCity",
+  "address": "Lijnbaansgracht 350",
+  "sign": "SportCity",
+  "x": -438.8,
+  "z": 1412.9,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Lijnbaansgracht",
   "keep": true,
   "src": "osm"
  },
@@ -9028,6 +9098,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-albertheijn-581-1450",
+  "brand": "Albert Heijn",
+  "address": "Weteringschans 165D",
+  "sign": "Albert Heijn",
+  "x": -581.4,
+  "z": 1450.0,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Weteringschans",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-albertheijn-553-1101",
   "brand": "Albert Heijn",
   "address": "Vijzelstraat 113",
@@ -9052,6 +9136,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Utrechtsestraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-albertheijn-40-1287",
+  "brand": "Albert Heijn",
+  "address": "Frederiksplein 1",
+  "sign": "Albert Heijn",
+  "x": -40.5,
+  "z": 1287.2,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Frederiksplein",
   "keep": true,
   "src": "osm"
  },
@@ -9290,6 +9388,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Alberdingk Thijmstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-lidl--78-1650",
+  "brand": "Lidl",
+  "address": "Hemonylaan 25A",
+  "sign": "Lidl",
+  "x": 78.7,
+  "z": 1650.7,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Hemonylaan",
   "keep": true,
   "src": "osm"
  },
@@ -9830,21 +9942,6 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-albertheijn--304-1225",
-  "brand": "Albert Heijn",
-  "address": "Amsterdam",
-  "sign": "Albert Heijn",
-  "x": 304.3,
-  "z": 1225.8,
-  "inside": 1,
-  "coverage": "current_slice",
-  "status": 0,
-  "street": "",
-  "keep": true,
-  "src": "osm",
-  "note": "game liberty: fills a gap between supermarkets"
- },
- {
   "id": "fill-albertheijn-1770-1666",
   "brand": "Albert Heijn",
   "address": "Amsterdam",
@@ -9875,10 +9972,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-jumbo-4075--67",
-  "brand": "Jumbo",
+  "id": "fill-albertheijn-4075--67",
+  "brand": "Albert Heijn",
   "address": "Amsterdam",
-  "sign": "Jumbo",
+  "sign": "Albert Heijn",
   "x": -4075.3,
   "z": -67.7,
   "inside": 1,
@@ -9890,10 +9987,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-albertheijn-4224--695",
-  "brand": "Albert Heijn",
+  "id": "fill-jumbo-4224--695",
+  "brand": "Jumbo",
   "address": "Amsterdam",
-  "sign": "Albert Heijn",
+  "sign": "Jumbo",
   "x": -4224.1,
   "z": -695.9,
   "inside": 1,
@@ -9935,10 +10032,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-jumbo-1936--782",
-  "brand": "Jumbo",
+  "id": "fill-albertheijn-1936--782",
+  "brand": "Albert Heijn",
   "address": "Amsterdam",
-  "sign": "Jumbo",
+  "sign": "Albert Heijn",
   "x": -1936.9,
   "z": -782.2,
   "inside": 1,
@@ -9950,10 +10047,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-albertheijn-2469-271",
-  "brand": "Albert Heijn",
+  "id": "fill-jumbo-2469-271",
+  "brand": "Jumbo",
   "address": "Amsterdam",
-  "sign": "Albert Heijn",
+  "sign": "Jumbo",
   "x": -2469.8,
   "z": 271.9,
   "inside": 1,
@@ -9986,6 +10083,21 @@
   "sign": "Albert Heijn",
   "x": -4515.0,
   "z": -105.4,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm",
+  "note": "game liberty: fills a gap between supermarkets"
+ },
+ {
+  "id": "fill-albertheijn--245-978",
+  "brand": "Albert Heijn",
+  "address": "Amsterdam",
+  "sign": "Albert Heijn",
+  "x": 245.6,
+  "z": 978.7,
   "inside": 1,
   "coverage": "current_slice",
   "status": 0,
@@ -10040,25 +10152,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-albertheijn-115-1216",
+  "id": "fill-albertheijn-3717-110",
   "brand": "Albert Heijn",
   "address": "Amsterdam",
   "sign": "Albert Heijn",
-  "x": -115.8,
-  "z": 1216.7,
-  "inside": 1,
-  "coverage": "current_slice",
-  "status": 0,
-  "street": "",
-  "keep": true,
-  "src": "osm",
-  "note": "game liberty: fills a gap between supermarkets"
- },
- {
-  "id": "fill-jumbo-3717-110",
-  "brand": "Jumbo",
-  "address": "Amsterdam",
-  "sign": "Jumbo",
   "x": -3717.8,
   "z": 110.3,
   "inside": 1,
@@ -10070,10 +10167,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-albertheijn-1503--24",
-  "brand": "Albert Heijn",
+  "id": "fill-jumbo-1503--24",
+  "brand": "Jumbo",
   "address": "Amsterdam",
-  "sign": "Albert Heijn",
+  "sign": "Jumbo",
   "x": -1503.4,
   "z": -24.5,
   "inside": 1,
@@ -10115,10 +10212,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-jumbo-2648--793",
-  "brand": "Jumbo",
+  "id": "fill-albertheijn-2648--793",
+  "brand": "Albert Heijn",
   "address": "Amsterdam",
-  "sign": "Jumbo",
+  "sign": "Albert Heijn",
   "x": -2648.0,
   "z": -793.0,
   "inside": 1,
@@ -10130,10 +10227,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-albertheijn-734--475",
-  "brand": "Albert Heijn",
+  "id": "fill-jumbo-734--475",
+  "brand": "Jumbo",
   "address": "Amsterdam",
-  "sign": "Albert Heijn",
+  "sign": "Jumbo",
   "x": -734.0,
   "z": -475.0,
   "inside": 1,
@@ -10175,12 +10272,12 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-jumbo--282-791",
-  "brand": "Jumbo",
+  "id": "fill-albertheijn-2909--498",
+  "brand": "Albert Heijn",
   "address": "Amsterdam",
-  "sign": "Jumbo",
-  "x": 282.6,
-  "z": 791.0,
+  "sign": "Albert Heijn",
+  "x": -2909.9,
+  "z": -498.8,
   "inside": 1,
   "coverage": "current_slice",
   "status": 0,
@@ -10190,12 +10287,12 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-albertheijn-2909--498",
-  "brand": "Albert Heijn",
+  "id": "fill-jumbo--310-1339",
+  "brand": "Jumbo",
   "address": "Amsterdam",
-  "sign": "Albert Heijn",
-  "x": -2909.9,
-  "z": -498.8,
+  "sign": "Jumbo",
+  "x": 310.0,
+  "z": 1339.8,
   "inside": 1,
   "coverage": "current_slice",
   "status": 0,
@@ -10235,10 +10332,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-jumbo-3440--1001",
-  "brand": "Jumbo",
+  "id": "fill-albertheijn-3440--1001",
+  "brand": "Albert Heijn",
   "address": "Amsterdam",
-  "sign": "Jumbo",
+  "sign": "Albert Heijn",
   "x": -3440.8,
   "z": -1001.9,
   "inside": 1,
@@ -10250,10 +10347,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-albertheijn-2370-653",
-  "brand": "Albert Heijn",
+  "id": "fill-jumbo-2370-653",
+  "brand": "Jumbo",
   "address": "Amsterdam",
-  "sign": "Albert Heijn",
+  "sign": "Jumbo",
   "x": -2370.8,
   "z": 653.3,
   "inside": 1,
@@ -10295,10 +10392,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-jumbo-2050-1278",
-  "brand": "Jumbo",
+  "id": "fill-albertheijn-2050-1278",
+  "brand": "Albert Heijn",
   "address": "Amsterdam",
-  "sign": "Jumbo",
+  "sign": "Albert Heijn",
   "x": -2050.4,
   "z": 1278.0,
   "inside": 1,
@@ -10310,10 +10407,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-albertheijn-3377-871",
-  "brand": "Albert Heijn",
+  "id": "fill-jumbo-3377-871",
+  "brand": "Jumbo",
   "address": "Amsterdam",
-  "sign": "Albert Heijn",
+  "sign": "Jumbo",
   "x": -3377.5,
   "z": 871.0,
   "inside": 1,
@@ -10355,10 +10452,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-jumbo-1307--852",
-  "brand": "Jumbo",
+  "id": "fill-albertheijn-1307--852",
+  "brand": "Albert Heijn",
   "address": "Amsterdam",
-  "sign": "Jumbo",
+  "sign": "Albert Heijn",
   "x": -1307.7,
   "z": -852.8,
   "inside": 1,
@@ -10370,10 +10467,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-albertheijn-2997--168",
-  "brand": "Albert Heijn",
+  "id": "fill-jumbo-2997--168",
+  "brand": "Jumbo",
   "address": "Amsterdam",
-  "sign": "Albert Heijn",
+  "sign": "Jumbo",
   "x": -2997.5,
   "z": -168.4,
   "inside": 1,
@@ -10415,10 +10512,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-jumbo-2359--1324",
-  "brand": "Jumbo",
+  "id": "fill-albertheijn-2359--1324",
+  "brand": "Albert Heijn",
   "address": "Amsterdam",
-  "sign": "Jumbo",
+  "sign": "Albert Heijn",
   "x": -2359.1,
   "z": -1324.0,
   "inside": 1,
@@ -10430,12 +10527,27 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-albertheijn-4186-520",
+  "id": "fill-jumbo-4186-520",
+  "brand": "Jumbo",
+  "address": "Amsterdam",
+  "sign": "Jumbo",
+  "x": -4186.9,
+  "z": 520.5,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm",
+  "note": "game liberty: fills a gap between supermarkets"
+ },
+ {
+  "id": "fill-albertheijn-283-1505",
   "brand": "Albert Heijn",
   "address": "Amsterdam",
   "sign": "Albert Heijn",
-  "x": -4186.9,
-  "z": 520.5,
+  "x": -283.5,
+  "z": 1505.0,
   "inside": 1,
   "coverage": "current_slice",
   "status": 0,
@@ -10550,6 +10662,21 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
+  "id": "fill-albertheijn-275-1138",
+  "brand": "Albert Heijn",
+  "address": "Amsterdam",
+  "sign": "Albert Heijn",
+  "x": -275.7,
+  "z": 1138.9,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm",
+  "note": "game liberty: fills a gap between supermarkets"
+ },
+ {
   "id": "fill-albertheijn-3955--633",
   "brand": "Albert Heijn",
   "address": "Amsterdam",
@@ -10580,10 +10707,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-albertheijn-774--1329",
-  "brand": "Albert Heijn",
+  "id": "fill-jumbo-774--1329",
+  "brand": "Jumbo",
   "address": "Amsterdam",
-  "sign": "Albert Heijn",
+  "sign": "Jumbo",
   "x": -774.4,
   "z": -1329.7,
   "inside": 1,
@@ -10595,10 +10722,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-jumbo-1064-1490",
-  "brand": "Jumbo",
+  "id": "fill-albertheijn-1064-1490",
+  "brand": "Albert Heijn",
   "address": "Amsterdam",
-  "sign": "Jumbo",
+  "sign": "Albert Heijn",
   "x": -1064.4,
   "z": 1490.8,
   "inside": 1,
@@ -10640,10 +10767,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-albertheijn-898--269",
-  "brand": "Albert Heijn",
+  "id": "fill-jumbo-898--269",
+  "brand": "Jumbo",
   "address": "Amsterdam",
-  "sign": "Albert Heijn",
+  "sign": "Jumbo",
   "x": -898.9,
   "z": -269.9,
   "inside": 1,
@@ -10655,10 +10782,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-jumbo-1889--1060",
-  "brand": "Jumbo",
+  "id": "fill-albertheijn-1889--1060",
+  "brand": "Albert Heijn",
   "address": "Amsterdam",
-  "sign": "Jumbo",
+  "sign": "Albert Heijn",
   "x": -1889.0,
   "z": -1060.2,
   "inside": 1,
@@ -10700,6 +10827,21 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
+  "id": "fill-jumbo--137-723",
+  "brand": "Jumbo",
+  "address": "Amsterdam",
+  "sign": "Jumbo",
+  "x": 137.4,
+  "z": 723.4,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm",
+  "note": "game liberty: fills a gap between supermarkets"
+ },
+ {
   "id": "fill-albertheijn-1724-99",
   "brand": "Albert Heijn",
   "address": "Amsterdam",
@@ -10715,10 +10857,10 @@
   "note": "game liberty: fills a gap between supermarkets"
  },
  {
-  "id": "fill-jumbo-375-116",
-  "brand": "Jumbo",
+  "id": "fill-albertheijn-375-116",
+  "brand": "Albert Heijn",
   "address": "Amsterdam",
-  "sign": "Jumbo",
+  "sign": "Albert Heijn",
   "x": -375.7,
   "z": 116.9,
   "inside": 1,

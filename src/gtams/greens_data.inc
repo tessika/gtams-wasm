@@ -52443,18 +52443,6 @@ static const int GREENS_1829_TRI[][3] = {
 static const int GREENS_1829_TRI_N = 2;
 
 static const vec2 GREENS_1830[] = {
-    {-43.064f, 1533.329f},
-    {-9.345f, 1524.794f},
-    {2.151f, 1566.389f},
-    {-32.630f, 1576.014f},
-};
-static const int GREENS_1830_TRI[][3] = {
-    {3, 0, 1},
-    {1, 2, 3}
-};
-static const int GREENS_1830_TRI_N = 2;
-
-static const vec2 GREENS_1831[] = {
     {-689.855f, 1546.482f},
     {-685.285f, 1537.914f},
     {-680.122f, 1543.166f},
@@ -52465,7 +52453,7 @@ static const vec2 GREENS_1831[] = {
     {-672.236f, 1561.448f},
     {-680.429f, 1553.292f},
 };
-static const int GREENS_1831_TRI[][3] = {
+static const int GREENS_1830_TRI[][3] = {
     {8, 0, 1},
     {8, 1, 2},
     {8, 2, 3},
@@ -52474,9 +52462,9 @@ static const int GREENS_1831_TRI[][3] = {
     {8, 5, 6},
     {6, 7, 8}
 };
-static const int GREENS_1831_TRI_N = 7;
+static const int GREENS_1830_TRI_N = 7;
 
-static const vec2 GREENS_1832[] = {
+static const vec2 GREENS_1831[] = {
     {-1939.384f, 1552.736f},
     {-1937.191f, 1549.119f},
     {-1935.536f, 1548.385f},
@@ -52484,41 +52472,41 @@ static const vec2 GREENS_1832[] = {
     {-1934.079f, 1554.905f},
     {-1939.500f, 1553.659f},
 };
-static const int GREENS_1832_TRI[][3] = {
+static const int GREENS_1831_TRI[][3] = {
     {5, 0, 1},
     {5, 1, 2},
     {5, 2, 3},
     {3, 4, 5}
 };
-static const int GREENS_1832_TRI_N = 4;
+static const int GREENS_1831_TRI_N = 4;
 
-static const vec2 GREENS_1833[] = {
+static const vec2 GREENS_1832[] = {
     {-690.549f, 1547.706f},
     {-681.559f, 1554.171f},
     {-675.280f, 1560.503f},
     {-678.406f, 1558.744f},
     {-692.354f, 1552.402f},
 };
-static const int GREENS_1833_TRI[][3] = {
+static const int GREENS_1832_TRI[][3] = {
     {4, 0, 1},
     {1, 2, 3},
     {1, 3, 4}
 };
-static const int GREENS_1833_TRI_N = 3;
+static const int GREENS_1832_TRI_N = 3;
 
-static const vec2 GREENS_1834[] = {
+static const vec2 GREENS_1833[] = {
     {-905.669f, 1547.328f},
     {-903.851f, 1547.350f},
     {-904.784f, 1562.439f},
     {-906.623f, 1562.416f},
 };
-static const int GREENS_1834_TRI[][3] = {
+static const int GREENS_1833_TRI[][3] = {
     {3, 0, 1},
     {1, 2, 3}
 };
-static const int GREENS_1834_TRI_N = 2;
+static const int GREENS_1833_TRI_N = 2;
 
-static const vec2 GREENS_1835[] = {
+static const vec2 GREENS_1834[] = {
     {-605.172f, 1560.402f},
     {-605.710f, 1567.980f},
     {-606.234f, 1575.313f},
@@ -52535,7 +52523,7 @@ static const vec2 GREENS_1835[] = {
     {-576.540f, 1551.890f},
     {-578.964f, 1555.851f},
 };
-static const int GREENS_1835_TRI[][3] = {
+static const int GREENS_1834_TRI[][3] = {
     {0, 1, 2},
     {2, 3, 4},
     {0, 2, 4},
@@ -52550,9 +52538,9 @@ static const int GREENS_1835_TRI[][3] = {
     {14, 10, 12},
     {12, 13, 14}
 };
-static const int GREENS_1835_TRI_N = 13;
+static const int GREENS_1834_TRI_N = 13;
 
-static const vec2 GREENS_1836[] = {
+static const vec2 GREENS_1835[] = {
     {-2015.949f, 1547.194f},
     {-2013.409f, 1545.925f},
     {-2010.147f, 1545.291f},
@@ -52578,7 +52566,7 @@ static const vec2 GREENS_1836[] = {
     {-2011.509f, 1553.804f},
     {-2016.944f, 1547.917f},
 };
-static const int GREENS_1836_TRI[][3] = {
+static const int GREENS_1835_TRI[][3] = {
     {23, 0, 1},
     {23, 1, 2},
     {23, 2, 3},
@@ -52602,9 +52590,9 @@ static const int GREENS_1836_TRI[][3] = {
     {23, 20, 21},
     {21, 22, 23}
 };
-static const int GREENS_1836_TRI_N = 22;
+static const int GREENS_1835_TRI_N = 22;
 
-static const vec2 GREENS_1837[] = {
+static const vec2 GREENS_1836[] = {
     {-605.172f, 1560.402f},
     {-605.710f, 1567.980f},
     {-606.234f, 1575.313f},
@@ -52631,7 +52619,7 @@ static const vec2 GREENS_1837[] = {
     {-576.540f, 1551.890f},
     {-578.964f, 1555.851f},
 };
-static const int GREENS_1837_TRI[][3] = {
+static const int GREENS_1836_TRI[][3] = {
     {0, 1, 2},
     {3, 4, 5},
     {2, 3, 5},
@@ -52656,21 +52644,21 @@ static const int GREENS_1837_TRI[][3] = {
     {24, 20, 22},
     {22, 23, 24}
 };
-static const int GREENS_1837_TRI_N = 23;
+static const int GREENS_1836_TRI_N = 23;
 
-static const vec2 GREENS_1838[] = {
+static const vec2 GREENS_1837[] = {
     {-247.253f, 1524.383f},
     {-228.483f, 1525.863f},
     {-226.420f, 1596.400f},
     {-255.365f, 1594.375f},
 };
-static const int GREENS_1838_TRI[][3] = {
+static const int GREENS_1837_TRI[][3] = {
     {3, 0, 1},
     {1, 2, 3}
 };
-static const int GREENS_1838_TRI_N = 2;
+static const int GREENS_1837_TRI_N = 2;
 
-static const vec2 GREENS_1839[] = {
+static const vec2 GREENS_1838[] = {
     {-1253.883f, 1539.805f},
     {-1247.167f, 1551.634f},
     {-1242.448f, 1559.902f},
@@ -52697,7 +52685,7 @@ static const vec2 GREENS_1839[] = {
     {-1256.042f, 1551.422f},
     {-1260.952f, 1543.633f},
 };
-static const int GREENS_1839_TRI[][3] = {
+static const int GREENS_1838_TRI[][3] = {
     {24, 0, 1},
     {24, 1, 2},
     {24, 2, 3},
@@ -52722,9 +52710,9 @@ static const int GREENS_1839_TRI[][3] = {
     {21, 22, 23},
     {21, 23, 24}
 };
-static const int GREENS_1839_TRI_N = 23;
+static const int GREENS_1838_TRI_N = 23;
 
-static const vec2 GREENS_1840[] = {
+static const vec2 GREENS_1839[] = {
     {-1095.236f, 1567.246f},
     {-1095.733f, 1571.597f},
     {-1097.804f, 1574.256f},
@@ -52738,7 +52726,7 @@ static const vec2 GREENS_1840[] = {
     {-1094.984f, 1563.218f},
     {-1094.889f, 1565.677f},
 };
-static const int GREENS_1840_TRI[][3] = {
+static const int GREENS_1839_TRI[][3] = {
     {0, 1, 2},
     {11, 0, 2},
     {11, 2, 3},
@@ -52750,9 +52738,9 @@ static const int GREENS_1840_TRI[][3] = {
     {11, 8, 9},
     {9, 10, 11}
 };
-static const int GREENS_1840_TRI_N = 10;
+static const int GREENS_1839_TRI_N = 10;
 
-static const vec2 GREENS_1841[] = {
+static const vec2 GREENS_1840[] = {
     {-2442.906f, 1553.295f},
     {-2448.527f, 1555.975f},
     {-2482.154f, 1569.615f},
@@ -52761,28 +52749,28 @@ static const vec2 GREENS_1841[] = {
     {-2519.963f, 1579.162f},
     {-2443.882f, 1550.889f},
 };
-static const int GREENS_1841_TRI[][3] = {
+static const int GREENS_1840_TRI[][3] = {
     {6, 0, 1},
     {6, 1, 2},
     {6, 2, 3},
     {6, 3, 4},
     {4, 5, 6}
 };
-static const int GREENS_1841_TRI_N = 5;
+static const int GREENS_1840_TRI_N = 5;
 
-static const vec2 GREENS_1842[] = {
+static const vec2 GREENS_1841[] = {
     {-540.982f, 1556.552f},
     {-527.360f, 1557.810f},
     {-529.356f, 1579.386f},
     {-542.984f, 1578.140f},
 };
-static const int GREENS_1842_TRI[][3] = {
+static const int GREENS_1841_TRI[][3] = {
     {3, 0, 1},
     {1, 2, 3}
 };
-static const int GREENS_1842_TRI_N = 2;
+static const int GREENS_1841_TRI_N = 2;
 
-static const vec2 GREENS_1843[] = {
+static const vec2 GREENS_1842[] = {
     {-2394.020f, 1562.038f},
     {-2384.499f, 1559.879f},
     {-2377.055f, 1559.323f},
@@ -52790,15 +52778,15 @@ static const vec2 GREENS_1843[] = {
     {-2386.358f, 1576.949f},
     {-2393.768f, 1578.184f},
 };
-static const int GREENS_1843_TRI[][3] = {
+static const int GREENS_1842_TRI[][3] = {
     {5, 0, 1},
     {5, 1, 2},
     {2, 3, 4},
     {2, 4, 5}
 };
-static const int GREENS_1843_TRI_N = 4;
+static const int GREENS_1842_TRI_N = 4;
 
-static const vec2 GREENS_1844[] = {
+static const vec2 GREENS_1843[] = {
     {-2154.573f, 1598.025f},
     {-2153.463f, 1590.191f},
     {-2150.902f, 1582.524f},
@@ -52820,7 +52808,7 @@ static const vec2 GREENS_1844[] = {
     {-2139.589f, 1590.002f},
     {-2153.898f, 1597.913f},
 };
-static const int GREENS_1844_TRI[][3] = {
+static const int GREENS_1843_TRI[][3] = {
     {19, 0, 1},
     {19, 1, 2},
     {19, 2, 3},
@@ -52840,9 +52828,9 @@ static const int GREENS_1844_TRI[][3] = {
     {19, 16, 17},
     {17, 18, 19}
 };
-static const int GREENS_1844_TRI_N = 18;
+static const int GREENS_1843_TRI_N = 18;
 
-static const vec2 GREENS_1845[] = {
+static const vec2 GREENS_1844[] = {
     {-878.064f, 1580.235f},
     {-873.224f, 1575.146f},
     {-874.837f, 1567.083f},
@@ -52860,7 +52848,7 @@ static const vec2 GREENS_1845[] = {
     {-878.933f, 1597.205f},
     {-879.033f, 1597.055f},
 };
-static const int GREENS_1845_TRI[][3] = {
+static const int GREENS_1844_TRI[][3] = {
     {15, 0, 1},
     {1, 2, 3},
     {3, 4, 5},
@@ -52876,9 +52864,9 @@ static const int GREENS_1845_TRI[][3] = {
     {15, 12, 13},
     {13, 14, 15}
 };
-static const int GREENS_1845_TRI_N = 14;
+static const int GREENS_1844_TRI_N = 14;
 
-static const vec2 GREENS_1846[] = {
+static const vec2 GREENS_1845[] = {
     {-1957.610f, 1567.279f},
     {-1951.099f, 1563.251f},
     {-1947.843f, 1561.081f},
@@ -52906,7 +52894,7 @@ static const vec2 GREENS_1846[] = {
     {-1954.988f, 1576.804f},
     {-1959.033f, 1568.292f},
 };
-static const int GREENS_1846_TRI[][3] = {
+static const int GREENS_1845_TRI[][3] = {
     {25, 0, 1},
     {1, 2, 3},
     {25, 1, 3},
@@ -52932,9 +52920,9 @@ static const int GREENS_1846_TRI[][3] = {
     {21, 23, 24},
     {21, 24, 25}
 };
-static const int GREENS_1846_TRI_N = 24;
+static const int GREENS_1845_TRI_N = 24;
 
-static const vec2 GREENS_1847[] = {
+static const vec2 GREENS_1846[] = {
     {-2334.638f, 1533.340f},
     {-2329.776f, 1535.688f},
     {-2330.743f, 1538.670f},
@@ -52971,7 +52959,7 @@ static const vec2 GREENS_1847[] = {
     {-2340.850f, 1539.249f},
     {-2336.375f, 1532.628f},
 };
-static const int GREENS_1847_TRI[][3] = {
+static const int GREENS_1846_TRI[][3] = {
     {34, 0, 1},
     {34, 1, 2},
     {34, 2, 3},
@@ -53006,35 +52994,35 @@ static const int GREENS_1847_TRI[][3] = {
     {34, 31, 32},
     {32, 33, 34}
 };
-static const int GREENS_1847_TRI_N = 33;
+static const int GREENS_1846_TRI_N = 33;
 
-static const vec2 GREENS_1848[] = {
+static const vec2 GREENS_1847[] = {
     {-302.944f, 1595.098f},
     {-481.818f, 1575.847f},
     {-481.818f, 1563.017f},
     {-430.963f, 1568.848f},
     {-302.944f, 1578.184f},
 };
-static const int GREENS_1848_TRI[][3] = {
+static const int GREENS_1847_TRI[][3] = {
     {4, 0, 1},
     {1, 2, 3},
     {1, 3, 4}
 };
-static const int GREENS_1848_TRI_N = 3;
+static const int GREENS_1847_TRI_N = 3;
 
-static const vec2 GREENS_1849[] = {
+static const vec2 GREENS_1848[] = {
     {255.922f, 1578.318f},
     {254.764f, 1575.558f},
     {257.481f, 1574.456f},
     {258.435f, 1577.261f},
 };
-static const int GREENS_1849_TRI[][3] = {
+static const int GREENS_1848_TRI[][3] = {
     {3, 0, 1},
     {1, 2, 3}
 };
-static const int GREENS_1849_TRI_N = 2;
+static const int GREENS_1848_TRI_N = 2;
 
-static const vec2 GREENS_1850[] = {
+static const vec2 GREENS_1849[] = {
     {-1827.881f, 1581.623f},
     {-1834.596f, 1582.991f},
     {-1841.652f, 1583.648f},
@@ -53069,7 +53057,7 @@ static const vec2 GREENS_1850[] = {
     {-1836.142f, 1569.494f},
     {-1831.865f, 1567.279f},
 };
-static const int GREENS_1850_TRI[][3] = {
+static const int GREENS_1849_TRI[][3] = {
     {32, 0, 1},
     {32, 1, 2},
     {32, 2, 3},
@@ -53102,9 +53090,9 @@ static const int GREENS_1850_TRI[][3] = {
     {4, 30, 31},
     {4, 31, 32}
 };
-static const int GREENS_1850_TRI_N = 31;
+static const int GREENS_1849_TRI_N = 31;
 
-static const vec2 GREENS_1851[] = {
+static const vec2 GREENS_1850[] = {
     {-2202.519f, 1555.517f},
     {-2198.535f, 1573.555f},
     {-2217.183f, 1576.927f},
@@ -53116,7 +53104,7 @@ static const vec2 GREENS_1851[] = {
     {-2257.154f, 1574.991f},
     {-2261.152f, 1561.893f},
 };
-static const int GREENS_1851_TRI[][3] = {
+static const int GREENS_1850_TRI[][3] = {
     {9, 0, 1},
     {9, 1, 2},
     {9, 2, 3},
@@ -53126,9 +53114,9 @@ static const int GREENS_1851_TRI[][3] = {
     {9, 6, 7},
     {7, 8, 9}
 };
-static const int GREENS_1851_TRI_N = 8;
+static const int GREENS_1850_TRI_N = 8;
 
-static const vec2 GREENS_1852[] = {
+static const vec2 GREENS_1851[] = {
     {255.424f, 1591.482f},
     {253.790f, 1580.232f},
     {252.462f, 1576.126f},
@@ -53137,16 +53125,16 @@ static const vec2 GREENS_1852[] = {
     {257.120f, 1587.075f},
     {256.807f, 1591.137f},
 };
-static const int GREENS_1852_TRI[][3] = {
+static const int GREENS_1851_TRI[][3] = {
     {6, 0, 1},
     {1, 2, 3},
     {6, 1, 3},
     {6, 3, 4},
     {4, 5, 6}
 };
-static const int GREENS_1852_TRI_N = 5;
+static const int GREENS_1851_TRI_N = 5;
 
-static const vec2 GREENS_1853[] = {
+static const vec2 GREENS_1852[] = {
     {-1752.528f, 1568.425f},
     {-1751.017f, 1577.261f},
     {-1754.851f, 1583.158f},
@@ -53162,7 +53150,7 @@ static const vec2 GREENS_1853[] = {
     {-1762.656f, 1565.454f},
     {-1758.297f, 1566.645f},
 };
-static const int GREENS_1853_TRI[][3] = {
+static const int GREENS_1852_TRI[][3] = {
     {13, 0, 1},
     {13, 1, 2},
     {13, 2, 3},
@@ -53176,23 +53164,23 @@ static const int GREENS_1853_TRI[][3] = {
     {10, 11, 12},
     {10, 12, 13}
 };
-static const int GREENS_1853_TRI_N = 12;
+static const int GREENS_1852_TRI_N = 12;
 
-static const vec2 GREENS_1854[] = {
+static const vec2 GREENS_1853[] = {
     {-906.568f, 1564.264f},
     {-904.750f, 1564.286f},
     {-906.739f, 1610.109f},
     {-909.184f, 1609.942f},
     {-907.515f, 1579.353f},
 };
-static const int GREENS_1854_TRI[][3] = {
+static const int GREENS_1853_TRI[][3] = {
     {4, 0, 1},
     {4, 1, 2},
     {2, 3, 4}
 };
-static const int GREENS_1854_TRI_N = 3;
+static const int GREENS_1853_TRI_N = 3;
 
-static const vec2 GREENS_1855[] = {
+static const vec2 GREENS_1854[] = {
     {258.516f, 1582.591f},
     {257.672f, 1580.966f},
     {258.162f, 1579.709f},
@@ -53202,7 +53190,7 @@ static const vec2 GREENS_1855[] = {
     {261.595f, 1593.507f},
     {259.954f, 1590.714f},
 };
-static const int GREENS_1855_TRI[][3] = {
+static const int GREENS_1854_TRI[][3] = {
     {0, 1, 2},
     {7, 0, 2},
     {7, 2, 3},
@@ -53210,9 +53198,9 @@ static const int GREENS_1855_TRI[][3] = {
     {7, 4, 5},
     {5, 6, 7}
 };
-static const int GREENS_1855_TRI_N = 6;
+static const int GREENS_1854_TRI_N = 6;
 
-static const vec2 GREENS_1856[] = {
+static const vec2 GREENS_1855[] = {
     {-2055.205f, 1572.819f},
     {-2055.205f, 1603.516f},
     {-2058.080f, 1598.881f},
@@ -53223,6 +53211,30 @@ static const vec2 GREENS_1856[] = {
     {-2064.776f, 1578.376f},
     {-2060.934f, 1575.636f},
     {-2055.817f, 1573.076f},
+};
+static const int GREENS_1855_TRI[][3] = {
+    {9, 0, 1},
+    {9, 1, 2},
+    {9, 2, 3},
+    {9, 3, 4},
+    {9, 4, 5},
+    {9, 5, 6},
+    {9, 6, 7},
+    {7, 8, 9}
+};
+static const int GREENS_1855_TRI_N = 8;
+
+static const vec2 GREENS_1856[] = {
+    {-1116.608f, 1573.889f},
+    {-1114.565f, 1572.999f},
+    {-1103.525f, 1577.016f},
+    {-1102.932f, 1579.074f},
+    {-1112.174f, 1617.898f},
+    {-1114.892f, 1619.946f},
+    {-1118.453f, 1620.124f},
+    {-1138.436f, 1610.554f},
+    {-1141.610f, 1607.828f},
+    {-1141.153f, 1603.844f},
 };
 static const int GREENS_1856_TRI[][3] = {
     {9, 0, 1},
@@ -53237,30 +53249,6 @@ static const int GREENS_1856_TRI[][3] = {
 static const int GREENS_1856_TRI_N = 8;
 
 static const vec2 GREENS_1857[] = {
-    {-1116.608f, 1573.889f},
-    {-1114.565f, 1572.999f},
-    {-1103.525f, 1577.016f},
-    {-1102.932f, 1579.074f},
-    {-1112.174f, 1617.898f},
-    {-1114.892f, 1619.946f},
-    {-1118.453f, 1620.124f},
-    {-1138.436f, 1610.554f},
-    {-1141.610f, 1607.828f},
-    {-1141.153f, 1603.844f},
-};
-static const int GREENS_1857_TRI[][3] = {
-    {9, 0, 1},
-    {9, 1, 2},
-    {9, 2, 3},
-    {9, 3, 4},
-    {9, 4, 5},
-    {9, 5, 6},
-    {9, 6, 7},
-    {7, 8, 9}
-};
-static const int GREENS_1857_TRI_N = 8;
-
-static const vec2 GREENS_1858[] = {
     {-712.098f, 1604.390f},
     {-720.932f, 1600.450f},
     {-726.339f, 1597.724f},
@@ -53273,7 +53261,7 @@ static const vec2 GREENS_1858[] = {
     {-697.789f, 1605.647f},
     {-695.439f, 1609.631f},
 };
-static const int GREENS_1858_TRI[][3] = {
+static const int GREENS_1857_TRI[][3] = {
     {10, 0, 1},
     {10, 1, 2},
     {2, 3, 4},
@@ -53284,9 +53272,9 @@ static const int GREENS_1858_TRI[][3] = {
     {10, 7, 8},
     {8, 9, 10}
 };
-static const int GREENS_1858_TRI_N = 9;
+static const int GREENS_1857_TRI_N = 9;
 
-static const vec2 GREENS_1859[] = {
+static const vec2 GREENS_1858[] = {
     {-1787.086f, 1561.860f},
     {-1795.864f, 1574.546f},
     {-1814.703f, 1588.933f},
@@ -53320,7 +53308,7 @@ static const vec2 GREENS_1859[] = {
     {-1810.085f, 1577.995f},
     {-1800.237f, 1571.797f},
 };
-static const int GREENS_1859_TRI[][3] = {
+static const int GREENS_1858_TRI[][3] = {
     {31, 0, 1},
     {31, 1, 2},
     {31, 2, 3},
@@ -53352,9 +53340,9 @@ static const int GREENS_1859_TRI[][3] = {
     {4, 29, 30},
     {4, 30, 31}
 };
-static const int GREENS_1859_TRI_N = 30;
+static const int GREENS_1858_TRI_N = 30;
 
-static const vec2 GREENS_1860[] = {
+static const vec2 GREENS_1859[] = {
     {-1813.940f, 1604.946f},
     {-1803.853f, 1597.624f},
     {-1802.818f, 1597.401f},
@@ -53363,28 +53351,28 @@ static const vec2 GREENS_1860[] = {
     {-1803.329f, 1609.608f},
     {-1804.391f, 1609.786f},
 };
-static const int GREENS_1860_TRI[][3] = {
+static const int GREENS_1859_TRI[][3] = {
     {6, 0, 1},
     {6, 1, 2},
     {6, 2, 3},
     {6, 3, 4},
     {4, 5, 6}
 };
-static const int GREENS_1860_TRI_N = 5;
+static const int GREENS_1859_TRI_N = 5;
 
-static const vec2 GREENS_1861[] = {
+static const vec2 GREENS_1860[] = {
     {-1971.973f, 1608.863f},
     {-1970.611f, 1600.807f},
     {-1962.350f, 1604.412f},
     {-1967.512f, 1606.893f},
 };
-static const int GREENS_1861_TRI[][3] = {
+static const int GREENS_1860_TRI[][3] = {
     {3, 0, 1},
     {1, 2, 3}
 };
-static const int GREENS_1861_TRI_N = 2;
+static const int GREENS_1860_TRI_N = 2;
 
-static const vec2 GREENS_1862[] = {
+static const vec2 GREENS_1861[] = {
     {-2008.989f, 1622.995f},
     {-2016.426f, 1622.995f},
     {-2024.143f, 1622.372f},
@@ -53410,7 +53398,7 @@ static const vec2 GREENS_1862[] = {
     {-2016.862f, 1620.936f},
     {-2010.480f, 1620.758f},
 };
-static const int GREENS_1862_TRI[][3] = {
+static const int GREENS_1861_TRI[][3] = {
     {23, 0, 1},
     {23, 1, 2},
     {3, 4, 5},
@@ -53434,21 +53422,21 @@ static const int GREENS_1862_TRI[][3] = {
     {2, 21, 22},
     {2, 22, 23}
 };
-static const int GREENS_1862_TRI_N = 22;
+static const int GREENS_1861_TRI_N = 22;
 
-static const vec2 GREENS_1863[] = {
+static const vec2 GREENS_1862[] = {
     {-771.187f, 1605.491f},
     {-768.619f, 1605.636f},
     {-770.138f, 1619.178f},
     {-772.631f, 1618.956f},
 };
-static const int GREENS_1863_TRI[][3] = {
+static const int GREENS_1862_TRI[][3] = {
     {3, 0, 1},
     {1, 2, 3}
 };
-static const int GREENS_1863_TRI_N = 2;
+static const int GREENS_1862_TRI_N = 2;
 
-static const vec2 GREENS_1864[] = {
+static const vec2 GREENS_1863[] = {
     {-2017.373f, 1610.198f},
     {-2012.476f, 1611.756f},
     {-2008.022f, 1612.702f},
@@ -53470,7 +53458,7 @@ static const vec2 GREENS_1864[] = {
     {-2023.496f, 1615.161f},
     {-2020.519f, 1613.459f},
 };
-static const int GREENS_1864_TRI[][3] = {
+static const int GREENS_1863_TRI[][3] = {
     {19, 0, 1},
     {19, 1, 2},
     {19, 2, 3},
@@ -53490,9 +53478,9 @@ static const int GREENS_1864_TRI[][3] = {
     {15, 17, 18},
     {15, 18, 19}
 };
-static const int GREENS_1864_TRI_N = 18;
+static const int GREENS_1863_TRI_N = 18;
 
-static const vec2 GREENS_1865[] = {
+static const vec2 GREENS_1864[] = {
     {-2359.191f, 1582.635f},
     {-2366.247f, 1592.116f},
     {-2375.025f, 1600.016f},
@@ -53531,7 +53519,7 @@ static const vec2 GREENS_1865[] = {
     {-2379.268f, 1583.247f},
     {-2368.215f, 1582.279f},
 };
-static const int GREENS_1865_TRI[][3] = {
+static const int GREENS_1864_TRI[][3] = {
     {36, 0, 1},
     {36, 1, 2},
     {36, 2, 3},
@@ -53568,9 +53556,9 @@ static const int GREENS_1865_TRI[][3] = {
     {36, 33, 34},
     {34, 35, 36}
 };
-static const int GREENS_1865_TRI_N = 35;
+static const int GREENS_1864_TRI_N = 35;
 
-static const vec2 GREENS_1866[] = {
+static const vec2 GREENS_1865[] = {
     {-2333.719f, 1657.112f},
     {-2347.361f, 1663.343f},
     {-2362.044f, 1668.462f},
@@ -53612,7 +53600,7 @@ static const vec2 GREENS_1866[] = {
     {-2310.052f, 1639.141f},
     {-2320.718f, 1648.366f},
 };
-static const int GREENS_1866_TRI[][3] = {
+static const int GREENS_1865_TRI[][3] = {
     {39, 0, 1},
     {39, 1, 2},
     {39, 2, 3},
@@ -53652,9 +53640,9 @@ static const int GREENS_1866_TRI[][3] = {
     {36, 37, 38},
     {36, 38, 39}
 };
-static const int GREENS_1866_TRI_N = 38;
+static const int GREENS_1865_TRI_N = 38;
 
-static const vec2 GREENS_1867[] = {
+static const vec2 GREENS_1866[] = {
     {-1797.387f, 1622.290f},
     {-1780.032f, 1614.822f},
     {-1779.835f, 1614.900f},
@@ -53662,15 +53650,15 @@ static const vec2 GREENS_1867[] = {
     {-1797.204f, 1622.692f},
     {-1797.399f, 1622.622f},
 };
-static const int GREENS_1867_TRI[][3] = {
+static const int GREENS_1866_TRI[][3] = {
     {5, 0, 1},
     {5, 1, 2},
     {5, 2, 3},
     {3, 4, 5}
 };
-static const int GREENS_1867_TRI_N = 4;
+static const int GREENS_1866_TRI_N = 4;
 
-static const vec2 GREENS_1868[] = {
+static const vec2 GREENS_1867[] = {
     {-2366.247f, 1662.095f},
     {-2366.247f, 1631.603f},
     {-2364.598f, 1631.474f},
@@ -53715,7 +53703,7 @@ static const vec2 GREENS_1868[] = {
     {-2354.461f, 1657.666f},
     {-2361.683f, 1660.461f},
 };
-static const int GREENS_1868_TRI[][3] = {
+static const int GREENS_1867_TRI[][3] = {
     {42, 0, 1},
     {42, 1, 2},
     {42, 2, 3},
@@ -53758,9 +53746,9 @@ static const int GREENS_1868_TRI[][3] = {
     {42, 39, 40},
     {40, 41, 42}
 };
-static const int GREENS_1868_TRI_N = 41;
+static const int GREENS_1867_TRI_N = 41;
 
-static const vec2 GREENS_1869[] = {
+static const vec2 GREENS_1868[] = {
     {-2169.672f, 1608.551f},
     {-2171.674f, 1614.961f},
     {-2177.102f, 1619.389f},
@@ -53775,7 +53763,7 @@ static const vec2 GREENS_1869[] = {
     {-2192.991f, 1612.847f},
     {-2178.594f, 1609.842f},
 };
-static const int GREENS_1869_TRI[][3] = {
+static const int GREENS_1868_TRI[][3] = {
     {12, 0, 1},
     {12, 1, 2},
     {12, 2, 3},
@@ -53788,9 +53776,9 @@ static const int GREENS_1869_TRI[][3] = {
     {12, 9, 10},
     {10, 11, 12}
 };
-static const int GREENS_1869_TRI_N = 11;
+static const int GREENS_1868_TRI_N = 11;
 
-static const vec2 GREENS_1870[] = {
+static const vec2 GREENS_1869[] = {
     {-2376.537f, 1634.734f},
     {-2371.974f, 1636.548f},
     {-2366.110f, 1636.837f},
@@ -53839,7 +53827,7 @@ static const vec2 GREENS_1870[] = {
     {-2382.633f, 1628.225f},
     {-2380.351f, 1631.685f},
 };
-static const int GREENS_1870_TRI[][3] = {
+static const int GREENS_1869_TRI[][3] = {
     {11, 12, 13},
     {10, 11, 13},
     {10, 13, 14},
@@ -53886,9 +53874,9 @@ static const int GREENS_1870_TRI[][3] = {
     {42, 44, 45},
     {42, 45, 46}
 };
-static const int GREENS_1870_TRI_N = 45;
+static const int GREENS_1869_TRI_N = 45;
 
-static const vec2 GREENS_1871[] = {
+static const vec2 GREENS_1870[] = {
     {-2442.663f, 1608.479f},
     {-2443.165f, 1605.489f},
     {-2442.785f, 1601.782f},
@@ -53944,7 +53932,7 @@ static const vec2 GREENS_1871[] = {
     {-2439.372f, 1614.237f},
     {-2440.933f, 1612.510f},
 };
-static const int GREENS_1871_TRI[][3] = {
+static const int GREENS_1870_TRI[][3] = {
     {53, 0, 1},
     {53, 1, 2},
     {53, 2, 3},
@@ -53998,9 +53986,9 @@ static const int GREENS_1871_TRI[][3] = {
     {40, 51, 52},
     {40, 52, 53}
 };
-static const int GREENS_1871_TRI_N = 52;
+static const int GREENS_1870_TRI_N = 52;
 
-static const vec2 GREENS_1872[] = {
+static const vec2 GREENS_1871[] = {
     {-1147.780f, 1610.610f},
     {-1144.899f, 1609.553f},
     {-1141.480f, 1610.710f},
@@ -54014,7 +54002,7 @@ static const vec2 GREENS_1872[] = {
     {-1155.061f, 1623.228f},
     {-1155.238f, 1620.380f},
 };
-static const int GREENS_1872_TRI[][3] = {
+static const int GREENS_1871_TRI[][3] = {
     {11, 0, 1},
     {11, 1, 2},
     {11, 2, 3},
@@ -54026,9 +54014,9 @@ static const int GREENS_1872_TRI[][3] = {
     {11, 8, 9},
     {9, 10, 11}
 };
-static const int GREENS_1872_TRI_N = 10;
+static const int GREENS_1871_TRI_N = 10;
 
-static const vec2 GREENS_1873[] = {
+static const vec2 GREENS_1872[] = {
     {-1262.539f, 1664.512f},
     {-1212.774f, 1596.355f},
     {-1210.111f, 1599.048f},
@@ -54039,7 +54027,7 @@ static const vec2 GREENS_1873[] = {
     {-1161.524f, 1641.633f},
     {-1166.543f, 1651.481f},
 };
-static const int GREENS_1873_TRI[][3] = {
+static const int GREENS_1872_TRI[][3] = {
     {8, 0, 1},
     {8, 1, 2},
     {8, 2, 3},
@@ -54048,21 +54036,21 @@ static const int GREENS_1873_TRI[][3] = {
     {8, 5, 6},
     {6, 7, 8}
 };
-static const int GREENS_1873_TRI_N = 7;
+static const int GREENS_1872_TRI_N = 7;
 
-static const vec2 GREENS_1874[] = {
+static const vec2 GREENS_1873[] = {
     {89.116f, 1623.095f},
     {93.734f, 1636.882f},
     {90.342f, 1643.547f},
     {83.170f, 1622.639f},
 };
-static const int GREENS_1874_TRI[][3] = {
+static const int GREENS_1873_TRI[][3] = {
     {3, 0, 1},
     {1, 2, 3}
 };
-static const int GREENS_1874_TRI_N = 2;
+static const int GREENS_1873_TRI_N = 2;
 
-static const vec2 GREENS_1875[] = {
+static const vec2 GREENS_1874[] = {
     {-1277.345f, 1660.450f},
     {-1276.085f, 1659.282f},
     {-1274.866f, 1658.069f},
@@ -54120,7 +54108,7 @@ static const vec2 GREENS_1875[] = {
     {-1279.947f, 1662.587f},
     {-1278.626f, 1661.541f},
 };
-static const int GREENS_1875_TRI[][3] = {
+static const int GREENS_1874_TRI[][3] = {
     {28, 29, 30},
     {28, 30, 31},
     {28, 31, 32},
@@ -54176,9 +54164,9 @@ static const int GREENS_1875_TRI[][3] = {
     {46, 53, 54},
     {46, 54, 55}
 };
-static const int GREENS_1875_TRI_N = 54;
+static const int GREENS_1874_TRI_N = 54;
 
-static const vec2 GREENS_1876[] = {
+static const vec2 GREENS_1875[] = {
     {-1865.700f, 1642.824f},
     {-1884.069f, 1657.646f},
     {-1900.326f, 1657.167f},
@@ -54205,7 +54193,7 @@ static const vec2 GREENS_1876[] = {
     {-1834.378f, 1633.577f},
     {-1848.619f, 1632.598f},
 };
-static const int GREENS_1876_TRI[][3] = {
+static const int GREENS_1875_TRI[][3] = {
     {0, 1, 2},
     {24, 0, 2},
     {2, 3, 4},
@@ -54230,9 +54218,9 @@ static const int GREENS_1876_TRI[][3] = {
     {24, 19, 22},
     {22, 23, 24}
 };
-static const int GREENS_1876_TRI_N = 23;
+static const int GREENS_1875_TRI_N = 23;
 
-static const vec2 GREENS_1877[] = {
+static const vec2 GREENS_1876[] = {
     {-2056.152f, 1611.511f},
     {-2056.432f, 1614.627f},
     {-2058.536f, 1616.541f},
@@ -54324,7 +54312,7 @@ static const vec2 GREENS_1877[] = {
     {-2058.039f, 1607.416f},
     {-2057.160f, 1609.041f},
 };
-static const int GREENS_1877_TRI[][3] = {
+static const int GREENS_1876_TRI[][3] = {
     {89, 0, 1},
     {89, 1, 2},
     {89, 2, 3},
@@ -54414,21 +54402,21 @@ static const int GREENS_1877_TRI[][3] = {
     {89, 86, 87},
     {87, 88, 89}
 };
-static const int GREENS_1877_TRI_N = 88;
+static const int GREENS_1876_TRI_N = 88;
 
-static const vec2 GREENS_1878[] = {
+static const vec2 GREENS_1877[] = {
     {-909.858f, 1649.445f},
     {-911.458f, 1649.378f},
     {-910.362f, 1630.562f},
     {-908.782f, 1630.662f},
 };
-static const int GREENS_1878_TRI[][3] = {
+static const int GREENS_1877_TRI[][3] = {
     {3, 0, 1},
     {1, 2, 3}
 };
-static const int GREENS_1878_TRI_N = 2;
+static const int GREENS_1877_TRI_N = 2;
 
-static const vec2 GREENS_1879[] = {
+static const vec2 GREENS_1878[] = {
     {-884.066f, 1657.724f},
     {-802.107f, 1619.801f},
     {-802.312f, 1622.194f},
@@ -54438,7 +54426,7 @@ static const vec2 GREENS_1879[] = {
     {-810.723f, 1666.693f},
     {-884.454f, 1661.151f},
 };
-static const int GREENS_1879_TRI[][3] = {
+static const int GREENS_1878_TRI[][3] = {
     {7, 0, 1},
     {7, 1, 2},
     {7, 2, 3},
@@ -54446,9 +54434,9 @@ static const int GREENS_1879_TRI[][3] = {
     {7, 3, 5},
     {5, 6, 7}
 };
-static const int GREENS_1879_TRI_N = 6;
+static const int GREENS_1878_TRI_N = 6;
 
-static const vec2 GREENS_1880[] = {
+static const vec2 GREENS_1879[] = {
     {-2665.832f, 1632.742f},
     {-2662.878f, 1640.041f},
     {-2694.885f, 1653.875f},
@@ -54457,16 +54445,16 @@ static const vec2 GREENS_1880[] = {
     {-2686.502f, 1637.749f},
     {-2685.201f, 1640.309f},
 };
-static const int GREENS_1880_TRI[][3] = {
+static const int GREENS_1879_TRI[][3] = {
     {6, 0, 1},
     {6, 1, 2},
     {6, 2, 3},
     {6, 3, 4},
     {4, 5, 6}
 };
-static const int GREENS_1880_TRI_N = 5;
+static const int GREENS_1879_TRI_N = 5;
 
-static const vec2 GREENS_1881[] = {
+static const vec2 GREENS_1880[] = {
     {-162.665f, 1667.304f},
     {-250.453f, 1659.560f},
     {-347.200f, 1649.178f},
@@ -54481,7 +54469,7 @@ static const vec2 GREENS_1881[] = {
     {-138.157f, 1663.223f},
     {-138.282f, 1663.380f},
 };
-static const int GREENS_1881_TRI[][3] = {
+static const int GREENS_1880_TRI[][3] = {
     {12, 0, 1},
     {2, 3, 4},
     {2, 4, 5},
@@ -54494,13 +54482,25 @@ static const int GREENS_1881_TRI[][3] = {
     {12, 9, 10},
     {10, 11, 12}
 };
-static const int GREENS_1881_TRI_N = 11;
+static const int GREENS_1880_TRI_N = 11;
 
-static const vec2 GREENS_1882[] = {
+static const vec2 GREENS_1881[] = {
     {-783.603f, 1667.683f},
     {-780.477f, 1642.468f},
     {-778.917f, 1642.713f},
     {-782.118f, 1667.850f},
+};
+static const int GREENS_1881_TRI[][3] = {
+    {3, 0, 1},
+    {1, 2, 3}
+};
+static const int GREENS_1881_TRI_N = 2;
+
+static const vec2 GREENS_1882[] = {
+    {-910.839f, 1668.328f},
+    {-912.466f, 1668.384f},
+    {-911.486f, 1650.825f},
+    {-909.912f, 1650.914f},
 };
 static const int GREENS_1882_TRI[][3] = {
     {3, 0, 1},
@@ -54509,18 +54509,6 @@ static const int GREENS_1882_TRI[][3] = {
 static const int GREENS_1882_TRI_N = 2;
 
 static const vec2 GREENS_1883[] = {
-    {-910.839f, 1668.328f},
-    {-912.466f, 1668.384f},
-    {-911.486f, 1650.825f},
-    {-909.912f, 1650.914f},
-};
-static const int GREENS_1883_TRI[][3] = {
-    {3, 0, 1},
-    {1, 2, 3}
-};
-static const int GREENS_1883_TRI_N = 2;
-
-static const vec2 GREENS_1884[] = {
     {-2738.790f, 1662.275f},
     {-2728.960f, 1658.414f},
     {-2730.270f, 1654.933f},
@@ -54530,7 +54518,7 @@ static const vec2 GREENS_1884[] = {
     {-2736.089f, 1670.068f},
     {-2736.282f, 1669.975f},
 };
-static const int GREENS_1884_TRI[][3] = {
+static const int GREENS_1883_TRI[][3] = {
     {7, 0, 1},
     {1, 2, 3},
     {1, 3, 4},
@@ -54538,9 +54526,9 @@ static const int GREENS_1884_TRI[][3] = {
     {7, 4, 5},
     {5, 6, 7}
 };
-static const int GREENS_1884_TRI_N = 6;
+static const int GREENS_1883_TRI_N = 6;
 
-static const vec2 GREENS_1885[] = {
+static const vec2 GREENS_1884[] = {
     {-2401.750f, 1670.098f},
     {-2411.408f, 1668.162f},
     {-2421.447f, 1664.923f},
@@ -54549,16 +54537,16 @@ static const vec2 GREENS_1885[] = {
     {-2412.790f, 1653.796f},
     {-2400.763f, 1656.288f},
 };
-static const int GREENS_1885_TRI[][3] = {
+static const int GREENS_1884_TRI[][3] = {
     {6, 0, 1},
     {6, 1, 2},
     {6, 2, 3},
     {3, 4, 5},
     {3, 5, 6}
 };
-static const int GREENS_1885_TRI_N = 5;
+static const int GREENS_1884_TRI_N = 5;
 
-static const vec2 GREENS_1886[] = {
+static const vec2 GREENS_1885[] = {
     {-1912.632f, 1675.150f},
     {-1907.563f, 1670.013f},
     {-1902.593f, 1666.277f},
@@ -54576,7 +54564,7 @@ static const vec2 GREENS_1886[] = {
     {-1914.166f, 1677.533f},
     {-1914.180f, 1677.342f},
 };
-static const int GREENS_1886_TRI[][3] = {
+static const int GREENS_1885_TRI[][3] = {
     {15, 0, 1},
     {15, 1, 2},
     {15, 2, 3},
@@ -54592,21 +54580,21 @@ static const int GREENS_1886_TRI[][3] = {
     {15, 12, 13},
     {13, 14, 15}
 };
-static const int GREENS_1886_TRI_N = 14;
+static const int GREENS_1885_TRI_N = 14;
 
-static const vec2 GREENS_1887[] = {
+static const vec2 GREENS_1886[] = {
     {-777.392f, 1667.405f},
     {-776.663f, 1658.992f},
     {-773.898f, 1659.371f},
     {-774.804f, 1667.616f},
 };
-static const int GREENS_1887_TRI[][3] = {
+static const int GREENS_1886_TRI[][3] = {
     {3, 0, 1},
     {1, 2, 3}
 };
-static const int GREENS_1887_TRI_N = 2;
+static const int GREENS_1886_TRI_N = 2;
 
-static const vec2 GREENS_1888[] = {
+static const vec2 GREENS_1887[] = {
     {-2380.774f, 1693.466f},
     {-2381.829f, 1687.390f},
     {-2387.434f, 1684.753f},
@@ -54633,7 +54621,7 @@ static const vec2 GREENS_1888[] = {
     {-2364.476f, 1687.668f},
     {-2379.071f, 1692.509f},
 };
-static const int GREENS_1888_TRI[][3] = {
+static const int GREENS_1887_TRI[][3] = {
     {24, 0, 1},
     {1, 2, 3},
     {24, 1, 3},
@@ -54658,9 +54646,9 @@ static const int GREENS_1888_TRI[][3] = {
     {17, 22, 23},
     {17, 23, 24}
 };
-static const int GREENS_1888_TRI_N = 23;
+static const int GREENS_1887_TRI_N = 23;
 
-static const vec2 GREENS_1889[] = {
+static const vec2 GREENS_1888[] = {
     {-1980.813f, 1686.411f},
     {-1974.841f, 1679.334f},
     {-1966.668f, 1663.488f},
@@ -54668,27 +54656,27 @@ static const vec2 GREENS_1889[] = {
     {-1961.573f, 1657.724f},
     {-1955.287f, 1671.466f},
 };
-static const int GREENS_1889_TRI[][3] = {
+static const int GREENS_1888_TRI[][3] = {
     {5, 0, 1},
     {5, 1, 2},
     {5, 2, 3},
     {3, 4, 5}
 };
-static const int GREENS_1889_TRI_N = 4;
+static const int GREENS_1888_TRI_N = 4;
 
-static const vec2 GREENS_1890[] = {
+static const vec2 GREENS_1889[] = {
     {-784.842f, 1679.278f},
     {-784.059f, 1671.633f},
     {-782.077f, 1671.767f},
     {-782.677f, 1679.489f},
 };
-static const int GREENS_1890_TRI[][3] = {
+static const int GREENS_1889_TRI[][3] = {
     {3, 0, 1},
     {1, 2, 3}
 };
-static const int GREENS_1890_TRI_N = 2;
+static const int GREENS_1889_TRI_N = 2;
 
-static const vec2 GREENS_1891[] = {
+static const vec2 GREENS_1890[] = {
     {-1308.095f, 1673.158f},
     {-1267.926f, 1667.705f},
     {-1287.459f, 1694.467f},
@@ -54703,7 +54691,7 @@ static const vec2 GREENS_1891[] = {
     {-1309.280f, 1673.670f},
     {-1308.715f, 1673.347f},
 };
-static const int GREENS_1891_TRI[][3] = {
+static const int GREENS_1890_TRI[][3] = {
     {12, 0, 1},
     {12, 1, 2},
     {12, 2, 3},
@@ -54716,9 +54704,9 @@ static const int GREENS_1891_TRI[][3] = {
     {12, 9, 10},
     {10, 11, 12}
 };
-static const int GREENS_1891_TRI_N = 11;
+static const int GREENS_1890_TRI_N = 11;
 
-static const vec2 GREENS_1892[] = {
+static const vec2 GREENS_1891[] = {
     {-2777.794f, 1679.936f},
     {-2777.738f, 1679.758f},
     {-2763.468f, 1673.653f},
@@ -54731,7 +54719,7 @@ static const vec2 GREENS_1892[] = {
     {-2774.781f, 1687.373f},
     {-2774.980f, 1687.289f},
 };
-static const int GREENS_1892_TRI[][3] = {
+static const int GREENS_1891_TRI[][3] = {
     {10, 0, 1},
     {10, 1, 2},
     {10, 2, 3},
@@ -54742,9 +54730,9 @@ static const int GREENS_1892_TRI[][3] = {
     {10, 7, 8},
     {8, 9, 10}
 };
-static const int GREENS_1892_TRI_N = 9;
+static const int GREENS_1891_TRI_N = 9;
 
-static const vec2 GREENS_1893[] = {
+static const vec2 GREENS_1892[] = {
     {-2528.979f, 1694.155f},
     {-2530.212f, 1691.629f},
     {-2531.785f, 1688.169f},
@@ -54766,7 +54754,7 @@ static const vec2 GREENS_1893[] = {
     {-2526.929f, 1691.429f},
     {-2528.482f, 1695.190f},
 };
-static const int GREENS_1893_TRI[][3] = {
+static const int GREENS_1892_TRI[][3] = {
     {0, 1, 2},
     {19, 0, 2},
     {2, 3, 4},
@@ -54786,9 +54774,9 @@ static const int GREENS_1893_TRI[][3] = {
     {13, 15, 18},
     {13, 18, 19}
 };
-static const int GREENS_1893_TRI_N = 18;
+static const int GREENS_1892_TRI_N = 18;
 
-static const vec2 GREENS_1894[] = {
+static const vec2 GREENS_1893[] = {
     {-2428.918f, 1674.437f},
     {-2429.926f, 1676.830f},
     {-2427.147f, 1679.679f},
@@ -54907,7 +54895,7 @@ static const vec2 GREENS_1894[] = {
     {-2444.725f, 1669.241f},
     {-2436.818f, 1672.468f},
 };
-static const int GREENS_1894_TRI[][3] = {
+static const int GREENS_1893_TRI[][3] = {
     {116, 0, 1},
     {116, 1, 2},
     {116, 2, 3},
@@ -55024,9 +55012,9 @@ static const int GREENS_1894_TRI[][3] = {
     {113, 114, 115},
     {113, 115, 116}
 };
-static const int GREENS_1894_TRI_N = 115;
+static const int GREENS_1893_TRI_N = 115;
 
-static const vec2 GREENS_1895[] = {
+static const vec2 GREENS_1894[] = {
     {-2665.553f, 1707.041f},
     {-2662.828f, 1699.519f},
     {-2656.052f, 1692.820f},
@@ -55073,7 +55061,7 @@ static const vec2 GREENS_1895[] = {
     {-2648.376f, 1700.064f},
     {-2663.632f, 1710.502f},
 };
-static const int GREENS_1895_TRI[][3] = {
+static const int GREENS_1894_TRI[][3] = {
     {44, 0, 1},
     {44, 1, 2},
     {44, 2, 3},
@@ -55118,9 +55106,9 @@ static const int GREENS_1895_TRI[][3] = {
     {11, 42, 43},
     {11, 43, 44}
 };
-static const int GREENS_1895_TRI_N = 43;
+static const int GREENS_1894_TRI_N = 43;
 
-static const vec2 GREENS_1896[] = {
+static const vec2 GREENS_1895[] = {
     {-1312.379f, 1678.410f},
     {-1288.848f, 1696.414f},
     {-1325.973f, 1747.501f},
@@ -55150,7 +55138,7 @@ static const vec2 GREENS_1896[] = {
     {-1313.659f, 1677.854f},
     {-1312.999f, 1678.087f},
 };
-static const int GREENS_1896_TRI[][3] = {
+static const int GREENS_1895_TRI[][3] = {
     {27, 0, 1},
     {27, 1, 2},
     {2, 3, 4},
@@ -55178,9 +55166,9 @@ static const int GREENS_1896_TRI[][3] = {
     {27, 24, 25},
     {25, 26, 27}
 };
-static const int GREENS_1896_TRI_N = 26;
+static const int GREENS_1895_TRI_N = 26;
 
-static const vec2 GREENS_1897[] = {
+static const vec2 GREENS_1896[] = {
     {-2249.240f, 1728.172f},
     {-2255.744f, 1710.135f},
     {-2257.651f, 1703.825f},
@@ -55197,7 +55185,7 @@ static const vec2 GREENS_1897[] = {
     {-2240.809f, 1725.135f},
     {-2245.120f, 1743.628f},
 };
-static const int GREENS_1897_TRI[][3] = {
+static const int GREENS_1896_TRI[][3] = {
     {0, 1, 2},
     {0, 2, 3},
     {0, 3, 4},
@@ -55212,21 +55200,21 @@ static const int GREENS_1897_TRI[][3] = {
     {14, 11, 12},
     {12, 13, 14}
 };
-static const int GREENS_1897_TRI_N = 13;
+static const int GREENS_1896_TRI_N = 13;
 
-static const vec2 GREENS_1898[] = {
+static const vec2 GREENS_1897[] = {
     {-1156.811f, 1652.216f},
     {-1203.954f, 1751.740f},
     {-1209.293f, 1748.858f},
     {-1163.621f, 1653.162f},
 };
-static const int GREENS_1898_TRI[][3] = {
+static const int GREENS_1897_TRI[][3] = {
     {3, 0, 1},
     {1, 2, 3}
 };
-static const int GREENS_1898_TRI_N = 2;
+static const int GREENS_1897_TRI_N = 2;
 
-static const vec2 GREENS_1899[] = {
+static const vec2 GREENS_1898[] = {
     {-2366.247f, 1964.328f},
     {-2366.247f, 1631.603f},
     {-2364.598f, 1631.474f},
@@ -55467,7 +55455,7 @@ static const vec2 GREENS_1899[] = {
     {-2346.150f, 1964.477f},
     {-2354.746f, 1964.833f},
 };
-static const int GREENS_1899_TRI[][3] = {
+static const int GREENS_1898_TRI[][3] = {
     {238, 0, 1},
     {238, 1, 2},
     {238, 2, 3},
@@ -55706,9 +55694,9 @@ static const int GREENS_1899_TRI[][3] = {
     {238, 235, 236},
     {236, 237, 238}
 };
-static const int GREENS_1899_TRI_N = 237;
+static const int GREENS_1898_TRI_N = 237;
 
-static const vec2 GREENS_1900[] = {
+static const vec2 GREENS_1899[] = {
     {-1151.717f, 1641.722f},
     {-1156.811f, 1652.216f},
     {-1203.954f, 1751.740f},
@@ -55764,7 +55752,7 @@ static const vec2 GREENS_1900[] = {
     {-1151.124f, 1639.964f},
     {-1151.328f, 1640.877f},
 };
-static const int GREENS_1900_TRI[][3] = {
+static const int GREENS_1899_TRI[][3] = {
     {53, 0, 1},
     {1, 2, 3},
     {1, 3, 4},
@@ -55818,9 +55806,9 @@ static const int GREENS_1900_TRI[][3] = {
     {53, 50, 51},
     {51, 52, 53}
 };
-static const int GREENS_1900_TRI_N = 52;
+static const int GREENS_1899_TRI_N = 52;
 
-static const vec2 GREENS_1901[] = {
+static const vec2 GREENS_1900[] = {
     {-1211.943f, 1747.712f},
     {-1212.712f, 1747.812f},
     {-1213.400f, 1748.358f},
@@ -55828,15 +55816,15 @@ static const vec2 GREENS_1901[] = {
     {-1264.459f, 1667.338f},
     {-1167.551f, 1653.941f},
 };
-static const int GREENS_1901_TRI[][3] = {
+static const int GREENS_1900_TRI[][3] = {
     {5, 0, 1},
     {5, 1, 2},
     {5, 2, 3},
     {3, 4, 5}
 };
-static const int GREENS_1901_TRI_N = 4;
+static const int GREENS_1900_TRI_N = 4;
 
-static const vec2 GREENS_1902[] = {
+static const vec2 GREENS_1901[] = {
     {-2241.932f, 1745.843f},
     {-2238.187f, 1726.025f},
     {-2235.633f, 1714.708f},
@@ -55861,7 +55849,7 @@ static const vec2 GREENS_1902[] = {
     {-2228.515f, 1752.230f},
     {-2233.065f, 1746.110f},
 };
-static const int GREENS_1902_TRI[][3] = {
+static const int GREENS_1901_TRI[][3] = {
     {22, 0, 1},
     {22, 1, 2},
     {22, 2, 3},
@@ -55884,9 +55872,9 @@ static const int GREENS_1902_TRI[][3] = {
     {18, 20, 21},
     {18, 21, 22}
 };
-static const int GREENS_1902_TRI_N = 21;
+static const int GREENS_1901_TRI_N = 21;
 
-static const vec2 GREENS_1903[] = {
+static const vec2 GREENS_1902[] = {
     {-2073.315f, 1729.797f},
     {-2071.776f, 1723.443f},
     {-2079.731f, 1723.209f},
@@ -55918,7 +55906,7 @@ static const vec2 GREENS_1903[] = {
     {-2064.271f, 1724.834f},
     {-2070.938f, 1728.951f},
 };
-static const int GREENS_1903_TRI[][3] = {
+static const int GREENS_1902_TRI[][3] = {
     {29, 0, 1},
     {4, 5, 6},
     {4, 6, 7},
@@ -55948,9 +55936,9 @@ static const int GREENS_1903_TRI[][3] = {
     {16, 27, 28},
     {16, 28, 29}
 };
-static const int GREENS_1903_TRI_N = 28;
+static const int GREENS_1902_TRI_N = 28;
 
-static const vec2 GREENS_1904[] = {
+static const vec2 GREENS_1903[] = {
     {-3087.355f, 1827.037f},
     {-3082.365f, 1816.829f},
     {-3043.555f, 1800.279f},
@@ -56172,7 +56160,7 @@ static const vec2 GREENS_1904[] = {
     {-3043.884f, 1970.381f},
     {-3050.366f, 1946.973f},
 };
-static const int GREENS_1904_TRI[][3] = {
+static const int GREENS_1903_TRI[][3] = {
     {219, 0, 1},
     {219, 1, 2},
     {219, 2, 3},
@@ -56392,7 +56380,7 @@ static const int GREENS_1904_TRI[][3] = {
     {219, 216, 217},
     {217, 218, 219}
 };
-static const int GREENS_1904_TRI_N = 218;
+static const int GREENS_1903_TRI_N = 218;
 
 static const GtamsMass GREENS[] = {
     {GREENS_0, 8, GREENS_0_TRI, GREENS_0_TRI_N, 0.f, -71.453f, -1521.207f, 6, 0},
@@ -58225,83 +58213,82 @@ static const GtamsMass GREENS[] = {
     {GREENS_1827, 47, GREENS_1827_TRI, GREENS_1827_TRI_N, 0.f, -779.516f, 1543.283f, 22, 5},
     {GREENS_1828, 4, GREENS_1828_TRI, GREENS_1828_TRI_N, 0.f, -2575.051f, 1547.419f, 73, 1},
     {GREENS_1829, 4, GREENS_1829_TRI, GREENS_1829_TRI_N, 0.f, -2283.814f, 1549.525f, 38, 4},
-    {GREENS_1830, 4, GREENS_1830_TRI, GREENS_1830_TRI_N, 0.f, -20.722f, 1550.132f, 89, 0},
-    {GREENS_1831, 9, GREENS_1831_TRI, GREENS_1831_TRI_N, 0.f, -676.377f, 1552.095f, 70, 0},
-    {GREENS_1832, 6, GREENS_1832_TRI, GREENS_1832_TRI_N, 0.f, -1936.479f, 1552.135f, 19, 0},
-    {GREENS_1833, 5, GREENS_1833_TRI, GREENS_1833_TRI_N, 0.f, -683.630f, 1554.705f, 32, 0},
-    {GREENS_1834, 4, GREENS_1834_TRI, GREENS_1834_TRI_N, 0.f, -905.232f, 1554.883f, 88, 0},
-    {GREENS_1835, 15, GREENS_1835_TRI, GREENS_1835_TRI_N, 0.f, -604.480f, 1559.506f, 89, 0},
-    {GREENS_1836, 24, GREENS_1836_TRI, GREENS_1836_TRI_N, 0.f, -1992.002f, 1559.517f, 43, 0},
-    {GREENS_1837, 25, GREENS_1837_TRI, GREENS_1837_TRI_N, 0.f, -611.784f, 1559.994f, 69, 0},
-    {GREENS_1838, 4, GREENS_1838_TRI, GREENS_1838_TRI_N, 0.f, -239.380f, 1560.255f, 51, 0},
-    {GREENS_1839, 25, GREENS_1839_TRI, GREENS_1839_TRI_N, 0.f, -1251.805f, 1562.744f, 8, 0},
-    {GREENS_1840, 12, GREENS_1840_TRI, GREENS_1840_TRI_N, 0.f, -1101.754f, 1566.979f, 27, 1},
-    {GREENS_1841, 7, GREENS_1841_TRI, GREENS_1841_TRI_N, 0.f, -2482.510f, 1567.899f, 45, 5},
-    {GREENS_1842, 4, GREENS_1842_TRI, GREENS_1842_TRI_N, 0.f, -535.170f, 1567.972f, 5, 4},
-    {GREENS_1843, 6, GREENS_1843_TRI, GREENS_1843_TRI_N, 0.f, -2385.720f, 1568.791f, 66, 0},
-    {GREENS_1844, 20, GREENS_1844_TRI, GREENS_1844_TRI_N, 0.f, -2133.354f, 1569.826f, 14, 0},
-    {GREENS_1845, 16, GREENS_1845_TRI, GREENS_1845_TRI_N, 0.f, -872.333f, 1570.480f, 44, 5},
-    {GREENS_1846, 26, GREENS_1846_TRI, GREENS_1846_TRI_N, 0.f, -1938.882f, 1570.881f, 14, 0},
-    {GREENS_1847, 35, GREENS_1847_TRI, GREENS_1847_TRI_N, 0.f, -2296.335f, 1575.001f, 31, 0},
-    {GREENS_1848, 5, GREENS_1848_TRI, GREENS_1848_TRI_N, 0.f, -400.097f, 1576.199f, 7, 0},
-    {GREENS_1849, 4, GREENS_1849_TRI, GREENS_1849_TRI_N, 0.f, 256.650f, 1576.398f, 16, 0},
-    {GREENS_1850, 33, GREENS_1850_TRI, GREENS_1850_TRI_N, 0.f, -1874.607f, 1579.637f, 86, 0},
-    {GREENS_1851, 10, GREENS_1851_TRI, GREENS_1851_TRI_N, 0.f, -2227.245f, 1580.452f, 24, 1},
-    {GREENS_1852, 7, GREENS_1852_TRI, GREENS_1852_TRI_N, 0.f, 254.853f, 1583.149f, 17, 0},
-    {GREENS_1853, 14, GREENS_1853_TRI, GREENS_1853_TRI_N, 0.f, -1776.407f, 1584.503f, 84, 0},
-    {GREENS_1854, 5, GREENS_1854_TRI, GREENS_1854_TRI_N, 0.f, -906.951f, 1585.591f, 87, 0},
-    {GREENS_1855, 8, GREENS_1855_TRI, GREENS_1855_TRI_N, 0.f, 260.110f, 1586.168f, 15, 0},
-    {GREENS_1856, 10, GREENS_1856_TRI, GREENS_1856_TRI_N, 0.f, -2060.456f, 1588.499f, 44, 0},
-    {GREENS_1857, 10, GREENS_1857_TRI, GREENS_1857_TRI_N, 0.f, -1120.435f, 1598.317f, 41, 4},
-    {GREENS_1858, 11, GREENS_1858_TRI, GREENS_1858_TRI_N, 0.f, -713.564f, 1600.325f, 48, 0},
-    {GREENS_1859, 32, GREENS_1859_TRI, GREENS_1859_TRI_N, 0.f, -1887.143f, 1601.425f, 77, 0},
-    {GREENS_1860, 7, GREENS_1860_TRI, GREENS_1860_TRI_N, 0.f, -1804.764f, 1603.240f, 67, 0},
-    {GREENS_1861, 4, GREENS_1861_TRI, GREENS_1861_TRI_N, 0.f, -1968.112f, 1605.244f, 74, 0},
-    {GREENS_1862, 24, GREENS_1862_TRI, GREENS_1862_TRI_N, 0.f, -2038.826f, 1611.081f, 32, 0},
-    {GREENS_1863, 4, GREENS_1863_TRI, GREENS_1863_TRI_N, 0.f, -770.644f, 1612.315f, 4, 0},
-    {GREENS_1864, 20, GREENS_1864_TRI, GREENS_1864_TRI_N, 0.f, -2009.970f, 1615.220f, 50, 0},
-    {GREENS_1865, 37, GREENS_1865_TRI, GREENS_1865_TRI_N, 0.f, -2403.269f, 1615.536f, 83, 0},
-    {GREENS_1866, 40, GREENS_1866_TRI, GREENS_1866_TRI_N, 0.f, -2348.409f, 1616.901f, 50, 0},
-    {GREENS_1867, 6, GREENS_1867_TRI, GREENS_1867_TRI_N, 0.f, -1788.628f, 1618.737f, 90, 5},
-    {GREENS_1868, 43, GREENS_1868_TRI, GREENS_1868_TRI_N, 0.f, -2338.448f, 1619.655f, 37, 1},
-    {GREENS_1869, 13, GREENS_1869_TRI, GREENS_1869_TRI_N, 0.f, -2197.527f, 1621.007f, 86, 0},
-    {GREENS_1870, 47, GREENS_1870_TRI, GREENS_1870_TRI_N, 0.f, -2359.345f, 1621.508f, 12, 0},
-    {GREENS_1871, 54, GREENS_1871_TRI, GREENS_1871_TRI_N, 0.f, -2408.318f, 1622.466f, 37, 1},
-    {GREENS_1872, 12, GREENS_1872_TRI, GREENS_1872_TRI_N, 0.f, -1133.397f, 1624.552f, 40, 4},
-    {GREENS_1873, 9, GREENS_1873_TRI, GREENS_1873_TRI_N, 0.f, -1194.263f, 1626.647f, 15, 0},
-    {GREENS_1874, 4, GREENS_1874_TRI, GREENS_1874_TRI_N, 0.f, 89.091f, 1631.541f, 28, 0},
-    {GREENS_1875, 56, GREENS_1875_TRI, GREENS_1875_TRI_N, 0.f, -1271.580f, 1636.441f, 9, 0},
-    {GREENS_1876, 25, GREENS_1876_TRI, GREENS_1876_TRI_N, 0.f, -1869.072f, 1637.044f, 67, 0},
-    {GREENS_1877, 90, GREENS_1877_TRI, GREENS_1877_TRI_N, 0.f, -2043.619f, 1639.229f, 86, 0},
-    {GREENS_1878, 4, GREENS_1878_TRI, GREENS_1878_TRI_N, 0.f, -910.115f, 1640.012f, 93, 0},
-    {GREENS_1879, 8, GREENS_1879_TRI, GREENS_1879_TRI_N, 0.f, -823.227f, 1640.249f, 53, 0},
-    {GREENS_1880, 7, GREENS_1880_TRI, GREENS_1880_TRI_N, 0.f, -2683.327f, 1640.838f, 6, 5},
-    {GREENS_1881, 13, GREENS_1881_TRI, GREENS_1881_TRI_N, 0.f, -317.468f, 1649.061f, 81, 5},
-    {GREENS_1882, 4, GREENS_1882_TRI, GREENS_1882_TRI_N, 0.f, -781.279f, 1655.178f, 55, 0},
-    {GREENS_1883, 4, GREENS_1883_TRI, GREENS_1883_TRI_N, 0.f, -911.176f, 1659.613f, 96, 0},
-    {GREENS_1884, 8, GREENS_1884_TRI, GREENS_1884_TRI_N, 0.f, -2728.039f, 1659.883f, 4, 5},
-    {GREENS_1885, 7, GREENS_1885_TRI, GREENS_1885_TRI_N, 0.f, -2412.097f, 1660.526f, 60, 0},
-    {GREENS_1886, 16, GREENS_1886_TRI, GREENS_1886_TRI_N, 0.f, -1889.950f, 1662.853f, 51, 5},
-    {GREENS_1887, 4, GREENS_1887_TRI, GREENS_1887_TRI_N, 0.f, -775.689f, 1663.346f, 11, 0},
-    {GREENS_1888, 25, GREENS_1888_TRI, GREENS_1888_TRI_N, 0.f, -2319.039f, 1666.232f, 20, 0},
-    {GREENS_1889, 6, GREENS_1889_TRI, GREENS_1889_TRI_N, 0.f, -1967.336f, 1669.955f, 1, 0},
-    {GREENS_1890, 4, GREENS_1890_TRI, GREENS_1890_TRI_N, 0.f, -783.414f, 1675.542f, 30, 0},
-    {GREENS_1891, 13, GREENS_1891_TRI, GREENS_1891_TRI_N, 0.f, -1304.824f, 1676.291f, 11, 0},
-    {GREENS_1892, 11, GREENS_1892_TRI, GREENS_1892_TRI_N, 0.f, -2763.089f, 1677.734f, 59, 5},
-    {GREENS_1893, 20, GREENS_1893_TRI, GREENS_1893_TRI_N, 0.f, -2531.544f, 1680.821f, 50, 0},
-    {GREENS_1894, 117, GREENS_1894_TRI, GREENS_1894_TRI_N, 0.f, -2493.458f, 1682.358f, 35, 0},
-    {GREENS_1895, 45, GREENS_1895_TRI, GREENS_1895_TRI_N, 0.f, -2588.323f, 1683.024f, 60, 0},
-    {GREENS_1896, 28, GREENS_1896_TRI, GREENS_1896_TRI_N, 0.f, -1318.187f, 1691.980f, 10, 0},
-    {GREENS_1897, 15, GREENS_1897_TRI, GREENS_1897_TRI_N, 0.f, -2247.552f, 1701.168f, 33, 0},
-    {GREENS_1898, 4, GREENS_1898_TRI, GREENS_1898_TRI_N, 0.f, -1183.420f, 1701.494f, 13, 0},
-    {GREENS_1899, 239, GREENS_1899_TRI, GREENS_1899_TRI_N, 0.f, -2210.726f, 1703.212f, 44, 0},
-    {GREENS_1900, 54, GREENS_1900_TRI, GREENS_1900_TRI_N, 0.f, -1266.220f, 1709.328f, 41, 0},
-    {GREENS_1901, 6, GREENS_1901_TRI, GREENS_1901_TRI_N, 0.f, -1225.876f, 1710.205f, 14, 0},
-    {GREENS_1902, 23, GREENS_1902_TRI, GREENS_1902_TRI_N, 0.f, -2209.122f, 1711.048f, 23, 0},
-    {GREENS_1903, 30, GREENS_1903_TRI, GREENS_1903_TRI_N, 0.f, -2063.019f, 1713.419f, 55, 0},
-    {GREENS_1904, 220, GREENS_1904_TRI, GREENS_1904_TRI_N, 0.f, -2721.845f, 1859.181f, 44, 0},
+    {GREENS_1830, 9, GREENS_1830_TRI, GREENS_1830_TRI_N, 0.f, -676.377f, 1552.095f, 70, 0},
+    {GREENS_1831, 6, GREENS_1831_TRI, GREENS_1831_TRI_N, 0.f, -1936.479f, 1552.135f, 19, 0},
+    {GREENS_1832, 5, GREENS_1832_TRI, GREENS_1832_TRI_N, 0.f, -683.630f, 1554.705f, 32, 0},
+    {GREENS_1833, 4, GREENS_1833_TRI, GREENS_1833_TRI_N, 0.f, -905.232f, 1554.883f, 88, 0},
+    {GREENS_1834, 15, GREENS_1834_TRI, GREENS_1834_TRI_N, 0.f, -604.480f, 1559.506f, 89, 0},
+    {GREENS_1835, 24, GREENS_1835_TRI, GREENS_1835_TRI_N, 0.f, -1992.002f, 1559.517f, 43, 0},
+    {GREENS_1836, 25, GREENS_1836_TRI, GREENS_1836_TRI_N, 0.f, -611.784f, 1559.994f, 69, 0},
+    {GREENS_1837, 4, GREENS_1837_TRI, GREENS_1837_TRI_N, 0.f, -239.380f, 1560.255f, 51, 0},
+    {GREENS_1838, 25, GREENS_1838_TRI, GREENS_1838_TRI_N, 0.f, -1251.805f, 1562.744f, 8, 0},
+    {GREENS_1839, 12, GREENS_1839_TRI, GREENS_1839_TRI_N, 0.f, -1101.754f, 1566.979f, 27, 1},
+    {GREENS_1840, 7, GREENS_1840_TRI, GREENS_1840_TRI_N, 0.f, -2482.510f, 1567.899f, 45, 5},
+    {GREENS_1841, 4, GREENS_1841_TRI, GREENS_1841_TRI_N, 0.f, -535.170f, 1567.972f, 5, 4},
+    {GREENS_1842, 6, GREENS_1842_TRI, GREENS_1842_TRI_N, 0.f, -2385.720f, 1568.791f, 66, 0},
+    {GREENS_1843, 20, GREENS_1843_TRI, GREENS_1843_TRI_N, 0.f, -2133.354f, 1569.826f, 14, 0},
+    {GREENS_1844, 16, GREENS_1844_TRI, GREENS_1844_TRI_N, 0.f, -872.333f, 1570.480f, 44, 5},
+    {GREENS_1845, 26, GREENS_1845_TRI, GREENS_1845_TRI_N, 0.f, -1938.882f, 1570.881f, 14, 0},
+    {GREENS_1846, 35, GREENS_1846_TRI, GREENS_1846_TRI_N, 0.f, -2296.335f, 1575.001f, 31, 0},
+    {GREENS_1847, 5, GREENS_1847_TRI, GREENS_1847_TRI_N, 0.f, -400.097f, 1576.199f, 7, 0},
+    {GREENS_1848, 4, GREENS_1848_TRI, GREENS_1848_TRI_N, 0.f, 256.650f, 1576.398f, 16, 0},
+    {GREENS_1849, 33, GREENS_1849_TRI, GREENS_1849_TRI_N, 0.f, -1874.607f, 1579.637f, 86, 0},
+    {GREENS_1850, 10, GREENS_1850_TRI, GREENS_1850_TRI_N, 0.f, -2227.245f, 1580.452f, 24, 1},
+    {GREENS_1851, 7, GREENS_1851_TRI, GREENS_1851_TRI_N, 0.f, 254.853f, 1583.149f, 17, 0},
+    {GREENS_1852, 14, GREENS_1852_TRI, GREENS_1852_TRI_N, 0.f, -1776.407f, 1584.503f, 84, 0},
+    {GREENS_1853, 5, GREENS_1853_TRI, GREENS_1853_TRI_N, 0.f, -906.951f, 1585.591f, 87, 0},
+    {GREENS_1854, 8, GREENS_1854_TRI, GREENS_1854_TRI_N, 0.f, 260.110f, 1586.168f, 15, 0},
+    {GREENS_1855, 10, GREENS_1855_TRI, GREENS_1855_TRI_N, 0.f, -2060.456f, 1588.499f, 44, 0},
+    {GREENS_1856, 10, GREENS_1856_TRI, GREENS_1856_TRI_N, 0.f, -1120.435f, 1598.317f, 41, 4},
+    {GREENS_1857, 11, GREENS_1857_TRI, GREENS_1857_TRI_N, 0.f, -713.564f, 1600.325f, 48, 0},
+    {GREENS_1858, 32, GREENS_1858_TRI, GREENS_1858_TRI_N, 0.f, -1887.143f, 1601.425f, 77, 0},
+    {GREENS_1859, 7, GREENS_1859_TRI, GREENS_1859_TRI_N, 0.f, -1804.764f, 1603.240f, 67, 0},
+    {GREENS_1860, 4, GREENS_1860_TRI, GREENS_1860_TRI_N, 0.f, -1968.112f, 1605.244f, 74, 0},
+    {GREENS_1861, 24, GREENS_1861_TRI, GREENS_1861_TRI_N, 0.f, -2038.826f, 1611.081f, 32, 0},
+    {GREENS_1862, 4, GREENS_1862_TRI, GREENS_1862_TRI_N, 0.f, -770.644f, 1612.315f, 4, 0},
+    {GREENS_1863, 20, GREENS_1863_TRI, GREENS_1863_TRI_N, 0.f, -2009.970f, 1615.220f, 50, 0},
+    {GREENS_1864, 37, GREENS_1864_TRI, GREENS_1864_TRI_N, 0.f, -2403.269f, 1615.536f, 83, 0},
+    {GREENS_1865, 40, GREENS_1865_TRI, GREENS_1865_TRI_N, 0.f, -2348.409f, 1616.901f, 50, 0},
+    {GREENS_1866, 6, GREENS_1866_TRI, GREENS_1866_TRI_N, 0.f, -1788.628f, 1618.737f, 90, 5},
+    {GREENS_1867, 43, GREENS_1867_TRI, GREENS_1867_TRI_N, 0.f, -2338.448f, 1619.655f, 37, 1},
+    {GREENS_1868, 13, GREENS_1868_TRI, GREENS_1868_TRI_N, 0.f, -2197.527f, 1621.007f, 86, 0},
+    {GREENS_1869, 47, GREENS_1869_TRI, GREENS_1869_TRI_N, 0.f, -2359.345f, 1621.508f, 12, 0},
+    {GREENS_1870, 54, GREENS_1870_TRI, GREENS_1870_TRI_N, 0.f, -2408.318f, 1622.466f, 37, 1},
+    {GREENS_1871, 12, GREENS_1871_TRI, GREENS_1871_TRI_N, 0.f, -1133.397f, 1624.552f, 40, 4},
+    {GREENS_1872, 9, GREENS_1872_TRI, GREENS_1872_TRI_N, 0.f, -1194.263f, 1626.647f, 15, 0},
+    {GREENS_1873, 4, GREENS_1873_TRI, GREENS_1873_TRI_N, 0.f, 89.091f, 1631.541f, 28, 0},
+    {GREENS_1874, 56, GREENS_1874_TRI, GREENS_1874_TRI_N, 0.f, -1271.580f, 1636.441f, 9, 0},
+    {GREENS_1875, 25, GREENS_1875_TRI, GREENS_1875_TRI_N, 0.f, -1869.072f, 1637.044f, 67, 0},
+    {GREENS_1876, 90, GREENS_1876_TRI, GREENS_1876_TRI_N, 0.f, -2043.619f, 1639.229f, 86, 0},
+    {GREENS_1877, 4, GREENS_1877_TRI, GREENS_1877_TRI_N, 0.f, -910.115f, 1640.012f, 93, 0},
+    {GREENS_1878, 8, GREENS_1878_TRI, GREENS_1878_TRI_N, 0.f, -823.227f, 1640.249f, 53, 0},
+    {GREENS_1879, 7, GREENS_1879_TRI, GREENS_1879_TRI_N, 0.f, -2683.327f, 1640.838f, 6, 5},
+    {GREENS_1880, 13, GREENS_1880_TRI, GREENS_1880_TRI_N, 0.f, -317.468f, 1649.061f, 81, 5},
+    {GREENS_1881, 4, GREENS_1881_TRI, GREENS_1881_TRI_N, 0.f, -781.279f, 1655.178f, 55, 0},
+    {GREENS_1882, 4, GREENS_1882_TRI, GREENS_1882_TRI_N, 0.f, -911.176f, 1659.613f, 96, 0},
+    {GREENS_1883, 8, GREENS_1883_TRI, GREENS_1883_TRI_N, 0.f, -2728.039f, 1659.883f, 4, 5},
+    {GREENS_1884, 7, GREENS_1884_TRI, GREENS_1884_TRI_N, 0.f, -2412.097f, 1660.526f, 60, 0},
+    {GREENS_1885, 16, GREENS_1885_TRI, GREENS_1885_TRI_N, 0.f, -1889.950f, 1662.853f, 51, 5},
+    {GREENS_1886, 4, GREENS_1886_TRI, GREENS_1886_TRI_N, 0.f, -775.689f, 1663.346f, 11, 0},
+    {GREENS_1887, 25, GREENS_1887_TRI, GREENS_1887_TRI_N, 0.f, -2319.039f, 1666.232f, 20, 0},
+    {GREENS_1888, 6, GREENS_1888_TRI, GREENS_1888_TRI_N, 0.f, -1967.336f, 1669.955f, 1, 0},
+    {GREENS_1889, 4, GREENS_1889_TRI, GREENS_1889_TRI_N, 0.f, -783.414f, 1675.542f, 30, 0},
+    {GREENS_1890, 13, GREENS_1890_TRI, GREENS_1890_TRI_N, 0.f, -1304.824f, 1676.291f, 11, 0},
+    {GREENS_1891, 11, GREENS_1891_TRI, GREENS_1891_TRI_N, 0.f, -2763.089f, 1677.734f, 59, 5},
+    {GREENS_1892, 20, GREENS_1892_TRI, GREENS_1892_TRI_N, 0.f, -2531.544f, 1680.821f, 50, 0},
+    {GREENS_1893, 117, GREENS_1893_TRI, GREENS_1893_TRI_N, 0.f, -2493.458f, 1682.358f, 35, 0},
+    {GREENS_1894, 45, GREENS_1894_TRI, GREENS_1894_TRI_N, 0.f, -2588.323f, 1683.024f, 60, 0},
+    {GREENS_1895, 28, GREENS_1895_TRI, GREENS_1895_TRI_N, 0.f, -1318.187f, 1691.980f, 10, 0},
+    {GREENS_1896, 15, GREENS_1896_TRI, GREENS_1896_TRI_N, 0.f, -2247.552f, 1701.168f, 33, 0},
+    {GREENS_1897, 4, GREENS_1897_TRI, GREENS_1897_TRI_N, 0.f, -1183.420f, 1701.494f, 13, 0},
+    {GREENS_1898, 239, GREENS_1898_TRI, GREENS_1898_TRI_N, 0.f, -2210.726f, 1703.212f, 44, 0},
+    {GREENS_1899, 54, GREENS_1899_TRI, GREENS_1899_TRI_N, 0.f, -1266.220f, 1709.328f, 41, 0},
+    {GREENS_1900, 6, GREENS_1900_TRI, GREENS_1900_TRI_N, 0.f, -1225.876f, 1710.205f, 14, 0},
+    {GREENS_1901, 23, GREENS_1901_TRI, GREENS_1901_TRI_N, 0.f, -2209.122f, 1711.048f, 23, 0},
+    {GREENS_1902, 30, GREENS_1902_TRI, GREENS_1902_TRI_N, 0.f, -2063.019f, 1713.419f, 55, 0},
+    {GREENS_1903, 220, GREENS_1903_TRI, GREENS_1903_TRI_N, 0.f, -2721.845f, 1859.181f, 44, 0},
 };
-static const int GREENS_N = 1905;
+static const int GREENS_N = 1904;
 
 // The iron fence of the parks that have one: a, b per stretch; then the stone piers of its gates.
 static const vec2 GREENS_FENCE[] = {
