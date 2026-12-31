@@ -48973,7 +48973,7 @@ struct Ears {
         o.roof = gEnv.rain * (hood ? 1.f : .5f);
       }
       if (rp) o.radio *= .45f;
-    } else {
+    } else if (!snd.world) {  // an internet station plays only for the one at the wheel: it stops when you get out
       const float d = std::max(0.f, len(c.p + vec3{0, 1, 0} - eye) - 2);
       o.radio = d > 60 ? 0 : (.50f + .3f * open) * fall(d, 7) * smooth(60, 40, d);
       o.radioPan = pan(c.p) * smooth(1, 6, d);
