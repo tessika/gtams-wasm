@@ -5180,6 +5180,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/hand_data.inc"
 #include "gtams/ring_data.inc"
 #include "gtams/fill_data.inc"
+#include "gtams/harbour_data.inc"  // Open Havenfront, IJ, Oosterdok (tools/bake_gtams_harbour.py)
 #include "gtams/greens_data.inc"
 #include "gtams/metro_data.inc"
 #include "gtams/street_data.inc"

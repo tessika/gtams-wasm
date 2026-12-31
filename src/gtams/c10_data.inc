@@ -2814,78 +2814,6 @@ static const int C10_WATER_0_TRI[][3] = {
 };
 static const int C10_WATER_0_TRI_N = 2;
 
-static const vec2 C10_WATER_1[] = {
-    {298.978f, -599.631f},
-    {293.686f, -589.138f},
-    {292.440f, -587.269f},
-    {290.846f, -585.277f},
-    {289.389f, -583.819f},
-    {286.903f, -581.749f},
-    {285.030f, -579.746f},
-    {282.953f, -576.775f},
-    {260.921f, -541.045f},
-    {240.359f, -506.472f},
-    {237.601f, -502.021f},
-    {215.303f, -515.485f},
-    {249.601f, -573.137f},
-    {259.558f, -589.516f},
-    {261.493f, -593.188f},
-    {262.235f, -595.792f},
-    {263.148f, -598.240f},
-    {275.870f, -621.341f},
-    {284.622f, -637.109f},
-    {287.591f, -640.926f},
-    {291.480f, -646.679f},
-    {294.851f, -652.053f},
-    {297.330f, -656.504f},
-    {299.455f, -660.199f},
-    {299.789f, -660.855f},
-    {333.787f, -657.161f},
-    {331.465f, -653.210f},
-    {328.897f, -648.670f},
-    {326.698f, -645.076f},
-    {326.289f, -644.409f},
-    {320.970f, -635.306f},
-    {317.646f, -629.219f},
-    {299.006f, -600.132f}
-};
-static const int C10_WATER_1_N = 33;
-
-static const int C10_WATER_1_TRI[][3] = {
-    {32, 0, 1},
-    {32, 1, 2},
-    {32, 2, 3},
-    {32, 3, 4},
-    {32, 4, 5},
-    {32, 5, 6},
-    {32, 6, 7},
-    {8, 9, 10},
-    {8, 10, 11},
-    {7, 8, 11},
-    {32, 7, 11},
-    {32, 11, 12},
-    {32, 12, 13},
-    {32, 13, 14},
-    {32, 14, 15},
-    {32, 15, 16},
-    {32, 16, 17},
-    {32, 17, 18},
-    {32, 18, 19},
-    {32, 19, 20},
-    {32, 20, 21},
-    {32, 21, 22},
-    {32, 22, 23},
-    {32, 23, 24},
-    {32, 24, 25},
-    {32, 25, 26},
-    {32, 26, 27},
-    {32, 27, 28},
-    {32, 28, 29},
-    {32, 29, 30},
-    {30, 31, 32}
-};
-static const int C10_WATER_1_TRI_N = 31;
-
 static const vec2 C10_WATER_2[] = {
     {222.720f, -476.950f},
     {221.331f, -474.791f},
@@ -2918,51 +2846,11 @@ static const int C10_WATER_2_TRI[][3] = {
 };
 static const int C10_WATER_2_TRI_N = 11;
 
-static const vec2 C10_WATER_3[] = {
-    {203.078f, -470.875f},
-    {185.616f, -445.749f},
-    {183.552f, -429.335f}
-};
-static const int C10_WATER_3_N = 3;
-
-static const int C10_WATER_3_TRI[][3] = {
-    {2, 0, 1}
-};
-static const int C10_WATER_3_TRI_N = 1;
-
-static const vec2 C10_WATER_4[] = {
-    {215.262f, -408.416f},
-    {286.883f, -367.633f},
-    {295.893f, -362.181f}
-};
-static const int C10_WATER_4_N = 3;
-
-static const int C10_WATER_4_TRI[][3] = {
-    {0, 1, 2}
-};
-static const int C10_WATER_4_TRI_N = 1;
-
-static const vec2 C10_WATER_5[] = {
-    {183.552f, -429.335f},
-    {200.517f, -416.817f},
-    {215.262f, -408.416f}
-};
-static const int C10_WATER_5_N = 3;
-
-static const int C10_WATER_5_TRI[][3] = {
-    {2, 0, 1}
-};
-static const int C10_WATER_5_TRI_N = 1;
-
 static const GtamsWater C10_WATERS[] = {
     {C10_WATER_0, C10_WATER_0_N, C10_WATER_0_TRI, C10_WATER_0_TRI_N},
-    {C10_WATER_1, C10_WATER_1_N, C10_WATER_1_TRI, C10_WATER_1_TRI_N},
     {C10_WATER_2, C10_WATER_2_N, C10_WATER_2_TRI, C10_WATER_2_TRI_N},
-    {C10_WATER_3, C10_WATER_3_N, C10_WATER_3_TRI, C10_WATER_3_TRI_N},
-    {C10_WATER_4, C10_WATER_4_N, C10_WATER_4_TRI, C10_WATER_4_TRI_N},
-    {C10_WATER_5, C10_WATER_5_N, C10_WATER_5_TRI, C10_WATER_5_TRI_N},
 };
-static const int C10_WATERS_N = 6;
+static const int C10_WATERS_N = 2;  // four pieces moved to harbour_data.inc
 
 static const vec2 C10_MASS_0[] = {
     {129.367f, -390.812f},
