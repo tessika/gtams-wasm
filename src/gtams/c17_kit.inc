@@ -185,6 +185,24 @@ void gtamsC17Masses(float x0, float x1, float z0, float z1, bool fine) {
     if (fine && owner) gtamsCollision(b.p, b.tri, b.tn, 0, b.h);
   }
 }
+// ---- The Westermarkt round the kerk (user, 2026-12-31): trees in pits, benches, bike racks and planters on the
+// square, hand-placed because the square is small and its shape is known (south strip z -180 to -163 by the
+// quay, north strip z -226 to -252). Guards as in every dressing pass: never inside a mass, in water or on the
+// carriageway. The plaza table (plazas_data.inc) is baked for the big squares; a dozen props do not belong in it.
+void gtamsC17Square(float x0, float x1, float z0, float z1, bool fine) {  // not static: it calls Kit::prop
+  if (!fine || x1 < -1162 || x0 > -1052 || z1 < -256 || z0 > -148) return;
+  auto ok = [](float x, float z) { return !gtamsInsideMass(x, z) && !gtamsInWater(x, z) && !gtamsInCarriage(x, z, -1.5f); };
+  static const int KIND[4] = {PR_TREE_A, PR_BENCH, PR_BIKERACK, PR_PLANTER};
+  int n = 0;
+  for (int row = 0; row < 2; row++)
+    for (float x = -1156.f; x <= -1060.f; x += 6.f) {
+      const float z = row ? -241.f + ((int)x & 1) * 6.f : -172.f + ((int)x & 1) * 5.f;
+      if (!ok(x, z)) continue;
+      const int k = (n + row) % 4;
+      prop(KIND[k] + (k ? 0 : n % 3), {x, 0, z}, k == 1 ? (row ? PI : 0.f) : n * .7f);
+      n++;
+    }
+}
 void gtamsC17Baseline(float x0, float x1, float z0, float z1, bool fine) {
   gtamsC17Ways(x0, x1, z0, z1);
   gtamsC17Waters(x0, x1, z0, z1);
@@ -194,6 +212,7 @@ void gtamsC17Baseline(float x0, float x1, float z0, float z1, bool fine) {
 void gtamsC17Near(float x0, float x1, float z0, float z1) {
   if (x1 < C17_X0 || x0 > C17_X1 || z1 < C17_Z0 || z0 > C17_Z1) return gtamsC17Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC17Baseline(x0, x1, z0, z1, true);
+  gtamsC17Square(x0, x1, z0, z1, true);
 }
 void gtamsC17Far(float x0, float x1, float z0, float z1) {
   if (x1 < C17_X0 || x0 > C17_X1 || z1 < C17_Z0 || z0 > C17_Z1) return gtamsC17Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it

@@ -1325,6 +1325,165 @@ void lmConcertgebouw(const GtamsMass &b, float x0, float x1, float z0, float z1,
   if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, HC);
 }
 
+// ---- Westerkerk (Prinsengracht 263, at the Westermarkt) ----
+// H. de Keyser's parish church (1620-21): brown brick bays divided by white pilasters, tall many-paned windows in
+// white surrounds, a central bay under a curved pediment, slate roofs with dormers, and at the east end the tower:
+// a square shaft with the clock, an octagonal belfry, the bulbous top and the imperial crown (photographs of 2015).
+// The frame faces the Prinsengracht: s runs WEST from the east end, +z is toward the water.
+void lmWesterkerk(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
+  const unsigned BRICK = 0x7a4636, TRIM = 0xe8dfca, SLATE = 0x4a5058;
+  const float H = 19.f, R = 25.5f;  // the body's eaves and ridge
+  const Finish wall = S(BRICK, M_BRICK, .9f), trim = S(TRIM, M_STONE, .85f), slate = S(SLATE, M_ROOF, .6f, 0, .25f),
+               glass = S(0x9fb6c2, M_WINDOW, .15f), dark = S(0x14161a, M_PLAIN, .5f),
+               gold = S(0xd6a93c, M_METAL, .3f, 0, .9f), blue = S(0x2e4a62, M_ROOF, .5f, 0, .2f),
+               red = S(0xa83232, M_PLAIN, .6f);
+  GtamsFacadeStyle st;
+  st.wallMat = M_BRICK, st.wall = BRICK, st.stone = TRIM;
+  // The front stands on the footprint's south edge, the sidewalk and quay side (the OSM way 99205257 spans
+  // z -180 to -226). Planted anywhere else, the footprint's own collision became an invisible wall in front
+  // of the kerk (user, 2026-12-31). The body then fills the whole footprint: 46 m deep.
+  const vec2 A{-1089.0f, -180.0f};
+  const vec2 t{-1.f, 0.f}, out{t.y, -t.x};
+  if (!lmIn({b.cx, b.cz}, x0, x1, z0, z1)) return;
+  MB m = facade({A.x, 0, A.y}, {t.x, 0, t.y}, {out.x, 0, out.y});
+  const float TS = 12.f, WL = 53.f, BW = (WL - TS) / 7;  // the bays: the tower takes the first 12 m
+  // ---- the body: wall, pilasters, two storeys of windows, string course and cornice
+  m.st = wall;
+  gfRect(m, TS, 0, WL, H, 0);
+  for (int i = 0; i <= 7; i++) {
+    const float s = TS + i * BW;
+    m.st = trim;
+    m.bbox({s - .4f, 0, 0}, {s + .4f, H - .6f, .24f}, 1 | 2 | 8 | 4);
+    if (i == 7) break;
+    const float c = s + BW * .5f;
+    lmArch(m, c, 6.2f, 1.55f, 13.6f, .03f, glass, trim, .3f, fine, TRIM, 6, 4);  // the tall window of the upper storey
+    lmArch(m, c, 1.f, 1.2f, 4.4f, .03f, glass, trim, .26f, fine, TRIM, 4, 2);    // and the lower one
+  }
+  m.st = trim;
+  gfRect(m, TS, 5.5f, WL, 5.9f, .1f);
+  gfCornice(m, TS, WL, H, .5f, st, fine);
+  // ---- the central bay: it stands a little proud, with the big window and a curved pediment over it
+  const float C0 = TS + 2.8f * BW, C1 = TS + 4.2f * BW, CC = (C0 + C1) * .5f;
+  m.st = wall;
+  gfRect(m, C0, 0, C1, H, .5f);  // proud of the wall by half a metre: it must not stand on the sidewalk
+  m.st = trim;
+  for (float s : {C0, C1}) m.bbox({s - .5f, 0, 0}, {s + .5f, H, .76f}, 1 | 2 | 8 | 4);
+  lmArch(m, CC, 6.5f, 2.3f, 15.f, .53f, glass, trim, .34f, fine, TRIM, 8, 5);
+  m.bbox({C0 - .3f, H, 0}, {C1 + .3f, H + 2.2f, .76f}, 4);  // the attic band under the pediment
+  for (int i = 0; i < 8; i++) {  // the segmental pediment: a band of arcs over the attic
+    const float a0 = PI * (.12f + .76f * i / 8), a1 = PI * (.12f + .76f * (i + 1) / 8);
+    const vec2 p0{CC + cosf(a0) * (C1 - C0) * .62f, H + 2.2f + sinf(a0) * 2.6f}, p1{CC + cosf(a1) * (C1 - C0) * .62f, H + 2.2f + sinf(a1) * 2.6f};
+    m.st = trim;
+    gfBand(m, p0, p1, .5f, {CC, H + 2.2f}, 0.4f, 0.8f);
+  }
+  for (float s : {C0 - .9f, C1 + .9f})  // the two volutes at its feet
+    for (int i = 0; i < 4; i++) {
+      const float a0 = PI * .5f * i / 4, a1 = PI * .5f * (i + 1) / 4;
+      const vec2 q0{s + (s < CC ? -1.f : 1.f) * cosf(a0) * .8f, H + 2.2f - sinf(a0) * .8f}, q1{s + (s < CC ? -1.f : 1.f) * cosf(a1) * .8f, H + 2.2f - sinf(a1) * .8f};
+      m.st = trim;
+      gfBand(m, q0, q1, .34f, {s, H + 2.2f}, 0.4f, 0.8f);
+    }
+  // ---- the roofs: two slopes to a ridge along the length, a gable at the west end, dormers on the south slope
+  m.st = slate;
+  m.quad({TS, H, 0}, {WL, H, 0}, {WL, R, -23}, {TS, R, -23});
+  m.quad({TS, R, -23}, {WL, R, -23}, {WL, H, -46}, {TS, H, -46});
+  m.st = wall;
+  m.quad({WL, H, 0}, {WL, H, -46}, {WL, R, -23}, {WL, R, -23});  // the west gable end, facing west
+  m.quad({WL, 0, 0}, {WL, 0, -46}, {WL, H, -46}, {WL, H, 0});    // the wall under it
+  m.quad({TS, 0, -46}, {TS, 0, 0}, {TS, H, 0}, {TS, H, -46});    // the east wall beside the tower
+  m.quad({TS, 0, -46}, {WL, 0, -46}, {WL, H, -46}, {TS, H, -46});  // the back wall, facing north
+  m.st = trim;  // the west end is dressed, not a blank 46 m of brick: pilaster strips and one tall window
+  for (float z : {-8.f, -23.f, -38.f}) m.bbox({WL - .02f, 0, z - .5f}, {WL + .18f, H - .6f, z + .5f}, 1 | 4 | 8);
+  m.st = dark;
+  m.quad({WL + .02f, 5.5f, -20.f}, {WL + .02f, 5.5f, -26.f}, {WL + .02f, 15.f, -26.f}, {WL + .02f, 15.f, -20.f});
+  m.st = trim;
+  for (float y : {5.2f, 15.f}) m.bbox({WL, y - .25f, -26.4f}, {WL + .2f, y + .25f, -19.6f}, 1 | 4 | 8);
+  const vec3 wc{WL + .06f, H + 2.6f, -23.f};
+  m.cyl(wc, wc + vec3{.12f, 0, 0}, 1.5f, 1.5f, fine ? 20 : 10, true);  // its round window
+  m.st = dark;
+  m.cyl(wc + vec3{.12f, 0, 0}, wc + vec3{.15f, 0, 0}, 1.2f, 1.2f, fine ? 20 : 10, true);
+  if (fine)
+    for (float s : {TS + 6.f, TS + 14.f, TS + 24.f, TS + 34.f}) {
+      m.st = wall;
+      m.bbox({s - .9f, H + 1.2f, -7.4f}, {s + .9f, H + 3.4f, -5.2f}, 1 | 2);
+      m.st = slate;
+      m.quad({s - 1.1f, H + 3.4f, -5.f}, {s + 1.1f, H + 3.4f, -5.f}, {s, H + 4.6f, -5.f}, {s, H + 4.6f, -5.f});
+      m.st = dark;
+      gfRect(m, s - .45f, H + 1.6f, s + .45f, H + 3.f, -5.16f);
+    }
+  // ---- the tower at the east end: shaft, clock, belfry, cupola and crown
+  const float sc = 6.5f, zc = -6.f, TH = 40.f;  // the shaft flush with the facade at the east end, as in the photographs
+  m.st = wall;
+  m.quad({.5f, 0, 0}, {12.5f, 0, 0}, {12.5f, TH, 0}, {.5f, TH, 0});
+  m.quad({12.5f, 0, -12}, {.5f, 0, -12}, {.5f, TH, -12}, {12.5f, TH, -12});
+  m.quad({.5f, 0, -12}, {.5f, 0, 0}, {.5f, TH, 0}, {.5f, TH, -12});
+  m.quad({12.5f, 0, 0}, {12.5f, 0, -12}, {12.5f, TH, -12}, {12.5f, TH, 0});
+  m.st = trim;
+  for (float s : {.5f, 12.5f})
+    for (float z : {0.f, -12.f}) m.bbox({s - .45f, 0, z - .45f}, {s + .45f, TH, z + .45f}, 8 | 4);
+  for (float y : {12.6f, 25.6f}) m.bbox({.1f, y, -.4f}, {12.9f, y + .5f, -11.6f}, 8 | 4);  // the string courses
+  for (float y : {19.f, 27.f})  // the louvre openings, two on each visible face
+    for (float s : {3.5f, 9.5f}) {
+      m.st = dark;
+      gfRect(m, s - .8f, y, s + .8f, y + 4.4f, .06f);
+      m.st = trim;
+      gfRect(m, s - 1.1f, y + 4.4f, s + 1.1f, y + 4.8f, .1f);
+    }
+  for (float s : {-.44f, 13.44f}) {  // and on the east and west faces
+    m.st = dark;
+    m.quad({s, 19, -2.f}, {s, 19, -10.f}, {s, 23.4f, -10.f}, {s, 23.4f, -2.f});
+    m.quad({s, 27, -2.f}, {s, 27, -10.f}, {s, 31.4f, -10.f}, {s, 31.4f, -2.f});
+  }
+  m.st = trim;  // the clock: a white ring, a red face, two hands
+  m.cyl(vec3{sc, 32.5f, .1f}, vec3{sc, 32.5f, .5f}, 2.6f, 2.6f, fine ? 24 : 12, true);
+  m.st = red;
+  m.cyl(vec3{sc, 32.5f, .52f}, vec3{sc, 32.5f, .58f}, 2.2f, 2.2f, fine ? 24 : 12, true);
+  m.st = trim;
+  gfRect(m, sc - .1f, 32.5f, sc + .1f, 34.5f, .6f);
+  gfRect(m, sc, 32.4f, sc + 1.5f, 32.6f, .6f);
+  m.st = trim;  // the cornice over the shaft, then the octagonal belfry with a column at every corner
+  m.bbox({.1f, TH, -.4f}, {12.9f, TH + 1.f, -11.6f}, 8 | 4);
+  const float BR = 5.f;
+  vec2 cp[8];
+  for (int i = 0; i < 8; i++) cp[i] = {sc + cosf(TAU * (i + .5f) / 8) * BR, zc + sinf(TAU * (i + .5f) / 8) * BR};
+  for (int i = 0; i < 8; i++) {
+    const vec2 p0 = cp[i], p1 = cp[(i + 1) % 8];
+    m.st = wall;
+    m.quad({p0.x, TH + 1, p0.y}, {p1.x, TH + 1, p1.y}, {p1.x, 61, p1.y}, {p0.x, 61, p0.y});
+    m.st = dark;  // the belfry opening on every face
+    const vec2 q0{sc + (p0.x - sc) * .62f + (p1.x - p0.x) * .18f, zc + (p0.y - zc) * .62f + (p1.y - p0.y) * .18f},
+               q1{sc + (p0.x - sc) * .62f + (p1.x - p0.x) * .82f, zc + (p0.y - zc) * .62f + (p1.y - p0.y) * .82f};
+    m.quad({q0.x, 45, q0.y}, {q1.x, 45, q1.y}, {q1.x, 57, q1.y}, {q0.x, 57, q0.y});
+  }
+  for (int i = 0; i < 8; i++) {
+    m.st = trim;
+    m.cyl(vec3{cp[i].x, TH + 1, cp[i].y}, vec3{cp[i].x, 61, cp[i].y}, .38f, .38f, 8, false);
+  }
+  m.st = trim;  // the balustrade over it
+  m.cyl(vec3{sc, 61, zc}, vec3{sc, 61.5f, zc}, BR + .5f, BR + .5f, 16, true);
+  m.cyl(vec3{sc, 62.6f, zc}, vec3{sc, 63.1f, zc}, BR + .5f, BR + .5f, 16, true);
+  for (int i = 0; i < 12; i++) {
+    const float a = TAU * i / 12;
+    m.cyl(vec3{sc + cosf(a) * (BR + .35f), 61.4f, zc + sinf(a) * (BR + .35f)}, vec3{sc + cosf(a) * (BR + .35f), 62.7f, zc + sinf(a) * (BR + .35f)}, .14f, .14f, 6, false);
+  }
+  m.st = blue;  // the drum, the bulb and the crown above it
+  m.cyl(vec3{sc, 63.1f, zc}, vec3{sc, 68.f, zc}, 3.6f, 3.2f, 8, true);
+  m.ball(vec3{sc, 70.6f, zc}, {3.5f, 4.f, 3.5f}, 12, 8);
+  m.st = gold;
+  m.cyl(vec3{sc, 74.2f, zc}, vec3{sc, 74.7f, zc}, 1.9f, 1.9f, 12, true);
+  m.cyl(vec3{sc, 77.6f, zc}, vec3{sc, 78.1f, zc}, 2.f, 2.f, 12, true);
+  for (int i = 0; i < 8; i++) {
+    const float a = TAU * i / 8;
+    m.cyl(vec3{sc + cosf(a) * 2.f, 74.6f, zc + sinf(a) * 2.f}, vec3{sc + cosf(a) * .5f, 78.4f, zc + sinf(a) * .5f}, .12f, .12f, 6, false);
+  }
+  m.ball(vec3{sc, 79.4f, zc}, {.85f, .85f, .85f}, 10, 7);
+  m.cyl(vec3{sc, 80.1f, zc}, vec3{sc, 84.f, zc}, .16f, .04f, 6, false);
+  // The low annex of the photographs is left out: on this footprint it stands at the BACK (the OSM way's
+  // protrusion is at z -216 to -226), inside the body's own depth, so there is nothing to draw. Anything
+  // placed in front of the wall would stand on the sidewalk and become the next invisible wall.
+  if (fine) gtamsCollision(b.p, b.tri, b.tn, 0, H);
+}
+
 // ---- Paradiso (Weteringschans 6) ----
 // The meeting house of the Vrije Gemeente (G.B. Salm, 1880), a concert hall since 1968: dark brick, three storeys of round-arched
 // windows between stone bands, a frieze of little arches under a blue cornice, the clock in the gable over the stone portal.
@@ -1553,6 +1712,7 @@ void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, b
     case LM_HIRSCH: lmHirsch(b, x0, x1, z0, z1, fine); break;
     case LM_PARADISO: lmParadiso(b, x0, x1, z0, z1, fine); break;
     case LM_CONCERTGEBOUW: lmConcertgebouw(b, x0, x1, z0, z1, fine); break;
+    case LM_WESTERKERK: lmWesterkerk(b, x0, x1, z0, z1, fine); break;
     case LM_ADAM: lmAdam(b, x0, x1, z0, z1, fine); break;  // (ij.inc)
     case LM_KOLENKIT: lmKolenkit(b, x0, x1, z0, z1, fine); break;  // (west.inc)
     case LM_BOOMKERK: lmBoomkerk(b, x0, x1, z0, z1, fine); break;  // (west_landmarks.inc)
