@@ -5180,6 +5180,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/hand_data.inc"
 #include "gtams/ring_data.inc"
 #include "gtams/fill_data.inc"
+#include "gtams/yard_data.inc"  // Food Center (tools/bake_gtams_yard.py)
 #include "gtams/rail_data.inc"  // tools/bake_gtams_rail.py
 #include "gtams/harbour_data.inc"  // Open Havenfront, IJ, Oosterdok (tools/bake_gtams_harbour.py)
 #include "gtams/greens_data.inc"
@@ -31174,6 +31175,7 @@ struct Kit {
 #include "gtams/landmarks2.inc"
 #include "gtams/torensluis.inc"
 #include "gtams/rail.inc"
+#include "gtams/yard.inc"
 #include "gtams/ring.inc"
 #include "gtams/landmarks.inc"         // Royal Palace, Centraal and its sheds: claimed masses with their own models
 #include "gtams/house_fronts.inc"      // the facade library on the centre's street and canal walls
@@ -31675,6 +31677,7 @@ struct World {
           k.gtamsStands(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsTorensluis(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsRail(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsYard(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
@@ -31732,6 +31735,7 @@ struct World {
           k.gtamsStands(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsTorensluis(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsRail(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsYard(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
@@ -31827,6 +31831,7 @@ struct World {
         k.gtamsStands(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsTorensluis(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsRail(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsYard(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
         k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, false);
