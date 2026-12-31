@@ -192,10 +192,10 @@ void gtamsC26Baseline(float x0, float x1, float z0, float z1, bool fine) {
   gtamsC26Masses(x0, x1, z0, z1, fine);
 }
 void gtamsC26Near(float x0, float x1, float z0, float z1) {
-  if (x1 < C26_X0 || x0 > C26_X1 || z1 < C26_Z0 || z0 > C26_Z1) return;
+  if (x1 < C26_X0 || x0 > C26_X1 || z1 < C26_Z0 || z0 > C26_Z1) return gtamsC26Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC26Baseline(x0, x1, z0, z1, true);
 }
 void gtamsC26Far(float x0, float x1, float z0, float z1) {
-  if (x1 < C26_X0 || x0 > C26_X1 || z1 < C26_Z0 || z0 > C26_Z1) return;
+  if (x1 < C26_X0 || x0 > C26_X1 || z1 < C26_Z0 || z0 > C26_Z1) return gtamsC26Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC26Baseline(x0, x1, z0, z1, false);
 }

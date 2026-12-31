@@ -192,10 +192,10 @@ void gtamsC23Baseline(float x0, float x1, float z0, float z1, bool fine) {
   gtamsC23Masses(x0, x1, z0, z1, fine);
 }
 void gtamsC23Near(float x0, float x1, float z0, float z1) {
-  if (x1 < C23_X0 || x0 > C23_X1 || z1 < C23_Z0 || z0 > C23_Z1) return;
+  if (x1 < C23_X0 || x0 > C23_X1 || z1 < C23_Z0 || z0 > C23_Z1) return gtamsC23Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC23Baseline(x0, x1, z0, z1, true);
 }
 void gtamsC23Far(float x0, float x1, float z0, float z1) {
-  if (x1 < C23_X0 || x0 > C23_X1 || z1 < C23_Z0 || z0 > C23_Z1) return;
+  if (x1 < C23_X0 || x0 > C23_X1 || z1 < C23_Z0 || z0 > C23_Z1) return gtamsC23Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC23Baseline(x0, x1, z0, z1, false);
 }

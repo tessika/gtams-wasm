@@ -197,18 +197,31 @@
         if (open) continue;
       }
       if (flip) std::swap(a, b);
-      vec3 a0{a.x, GTAMS_CANAL_BED, a.y}, b0{b.x, GTAMS_CANAL_BED, b.y}, b1{b.x, .18f, b.y}, a1{a.x, .18f, a.y};
-      wall.quad(a0, b0, b1, a1);
-      wall.quad(b0, a0, a1, b1);
       vec2 d = b - a;
       float L = len(d);
+      // In pieces: some outlines run 160 m straight, four tiles long, and such a wall went missing in front of the player.
+      const int pcs = std::max(1, (int)ceilf(L / 16));
+      auto piece = [&](int k, vec2 &u, vec2 &v) {
+        u = a + d * ((float)k / pcs), v = a + d * ((k + 1.f) / pcs);
+        return !offTile(std::min(u.x, v.x), std::max(u.x, v.x), std::min(u.y, v.y), std::max(u.y, v.y));
+      };
+      vec2 pu, pv;
+      for (int k = 0; k < pcs; k++) {
+        if (!piece(k, pu, pv)) continue;
+        const vec3 a0{pu.x, GTAMS_CANAL_BED, pu.y}, b0{pv.x, GTAMS_CANAL_BED, pv.y}, b1{pv.x, .18f, pv.y}, a1{pu.x, .18f, pu.y};
+        wall.quad(a0, b0, b1, a1);
+        wall.quad(b0, a0, a1, b1);
+      }
       if (L < .2f) continue;
       vec2 t = d * (1.f / L), outv{t.y, -t.x};
       vec2 mid = (a + b) * .5f;
       if (gtamsInWaterPoly(mid.x + outv.x * .4f, mid.y + outv.y * .4f)) outv = outv * -1.f;
-      vec2 ia = a - outv * .02f, ib = b - outv * .02f, oa = a + outv * .28f, ob = b + outv * .28f;
-      cope.quad({ia.x, .20f, ia.y}, {ib.x, .20f, ib.y}, {ob.x, .20f, ob.y}, {oa.x, .20f, oa.y});
-      cope.quad({oa.x, .20f, oa.y}, {ob.x, .20f, ob.y}, {ib.x, .20f, ib.y}, {ia.x, .20f, ia.y});
+      for (int k = 0; k < pcs; k++) {
+        if (!piece(k, pu, pv)) continue;
+        vec2 ia = pu - outv * .02f, ib = pv - outv * .02f, oa = pu + outv * .28f, ob = pv + outv * .28f;
+        cope.quad({ia.x, .20f, ia.y}, {ib.x, .20f, ib.y}, {ob.x, .20f, ob.y}, {oa.x, .20f, oa.y});
+        cope.quad({oa.x, .20f, oa.y}, {ob.x, .20f, ob.y}, {ib.x, .20f, ib.y}, {ia.x, .20f, ia.y});
+      }
       const bool bridge = gtamsOnBridge(mid.x, mid.y);
       const bool climbable = gtamsCanalClimbable(mid.x - outv.x * .9f, mid.y - outv.y * .9f);
       bool ladder = false;
@@ -217,7 +230,7 @@
         for (float s = walked; s < L - 2.f; s += 22.f)
           if (fabsf(L * .5f - s) < 1.3f) ladder = true;
       }
-      if (ladder) continue;
+      if (ladder && L < 30) continue;
       // Railing and wall in runs of about a metre, not one per edge tested at its middle: a long edge
       // ran its railing (and an invisible wall) straight across a bridge. None where both sides are
       // water (two canal outlines overlapping).
@@ -230,7 +243,7 @@
         bool open_ = false;
         if (k < cuts) {
           const vec2 c = a + t * (L * (k + .5f) / cuts), o = c + outv * .4f, q = c - outv * .4f;
-          open_ = !gtamsOnBridge(c.x, c.y) && !gtamsParkBank(o) && !(gtamsInWaterPoly(o.x, o.y) && gtamsInWaterPoly(q.x, q.y));
+          open_ = !offTile(c.x, c.x, c.y, c.y) && !gtamsOnBridge(c.x, c.y) && !gtamsParkBank(o) && !(gtamsInWaterPoly(o.x, o.y) && gtamsInWaterPoly(q.x, q.y));
         }
         if (open_ && from < 0) from = s0;
         if (open_ || from < 0) continue;
@@ -1267,6 +1280,38 @@
     if (gtamsHitsTile(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N, x0, x1, z0, z1)) quay(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N);
     for (int i = 0; i < GTAMS_WATERS_N && trees < 8; i++)
       if (gtamsHitsTile(GTAMS_WATERS[i].p, GTAMS_WATERS[i].n, x0, x1, z0, z1)) quay(GTAMS_WATERS[i].p, GTAMS_WATERS[i].n);
+  }
+  // The elms along every canal outside the Nieuwmarkt area (gtamsStreetLife plants that one): at the very edge, two
+  // cars apart, clear of the road, the cycle path, the bridges and the houses that stand in the water.
+  void gtamsQuayTrees(float x0, float x1, float z0, float z1) {
+    int trees = 0;
+    for (const GtamsUnit &u : GTAMS_UNITS) {
+      if (u.slot == 0) continue;
+      for (int i = 0; i < u.waterN; i++) {
+        const GtamsWater &w = u.waters[i];
+        if (!w.p || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
+        for (int e = 0; e < w.n; e++) {
+          const vec2 a = w.p[e], b = w.p[(e + 1) % w.n], d = b - a;
+          const float L = len(d);
+          if (L < 5.f || std::max(a.x, b.x) < x0 - 2 || std::min(a.x, b.x) > x1 + 2 || std::max(a.y, b.y) < z0 - 2 || std::min(a.y, b.y) > z1 + 2) continue;
+          const vec2 t = d * (1.f / L);
+          vec2 o{-t.y, t.x};
+          const vec2 m = (a + b) * .5f + o * .5f;
+          if (gtamsInWaterPoly(m.x, m.y)) o = o * -1.f;
+          const int n = std::max(1, (int)(L / 12.f));
+          for (int k = 0; k < n; k++) {
+            const vec2 at = a + d * ((k + .5f) / n), c = at + o * 1.05f, h = at + o * 3.5f, r = t * 5.f;
+            if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
+            const unsigned q = gfHash((unsigned)(int)(c.x * 4), (unsigned)(int)(c.y * 4));
+            if (q % 7 == 0 || (gLite > 1 && q & 1)) continue;
+            if (gtamsInWaterPoly(c.x, c.y) || gtamsOnTravel(c.x, c.y, .45f) || gtamsInsideMass(c.x, c.y) || gtamsInsideMass(h.x, h.y)) continue;
+            if (gtamsOnBridge(c.x, c.y) || gtamsOnBridge(c.x + r.x, c.y + r.y) || gtamsOnBridge(c.x - r.x, c.y - r.y)) continue;
+            prop(PR_TREE_A + (int)((q >> 4) % 3), {c.x, .04f, c.y}, (float)(q % 6));
+            if (++trees >= 10) return;
+          }
+        }
+      }
+    }
   }
   static bool gtamsOnCycle(float x, float z) {
     for (const GtamsUnit &u : GTAMS_UNITS)

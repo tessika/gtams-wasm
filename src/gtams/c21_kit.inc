@@ -192,10 +192,10 @@ void gtamsC21Baseline(float x0, float x1, float z0, float z1, bool fine) {
   gtamsC21Masses(x0, x1, z0, z1, fine);
 }
 void gtamsC21Near(float x0, float x1, float z0, float z1) {
-  if (x1 < C21_X0 || x0 > C21_X1 || z1 < C21_Z0 || z0 > C21_Z1) return;
+  if (x1 < C21_X0 || x0 > C21_X1 || z1 < C21_Z0 || z0 > C21_Z1) return gtamsC21Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC21Baseline(x0, x1, z0, z1, true);
 }
 void gtamsC21Far(float x0, float x1, float z0, float z1) {
-  if (x1 < C21_X0 || x0 > C21_X1 || z1 < C21_Z0 || z0 > C21_Z1) return;
+  if (x1 < C21_X0 || x0 > C21_X1 || z1 < C21_Z0 || z0 > C21_Z1) return gtamsC21Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC21Baseline(x0, x1, z0, z1, false);
 }

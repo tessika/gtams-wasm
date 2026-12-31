@@ -192,10 +192,10 @@ void gtamsC10Baseline(float x0, float x1, float z0, float z1, bool fine) {
   gtamsC10Masses(x0, x1, z0, z1, fine);
 }
 void gtamsC10Near(float x0, float x1, float z0, float z1) {
-  if (x1 < C10_X0 || x0 > C10_X1 || z1 < C10_Z0 || z0 > C10_Z1) return;
+  if (x1 < C10_X0 || x0 > C10_X1 || z1 < C10_Z0 || z0 > C10_Z1) return gtamsC10Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC10Baseline(x0, x1, z0, z1, true);
 }
 void gtamsC10Far(float x0, float x1, float z0, float z1) {
-  if (x1 < C10_X0 || x0 > C10_X1 || z1 < C10_Z0 || z0 > C10_Z1) return;
+  if (x1 < C10_X0 || x0 > C10_X1 || z1 < C10_Z0 || z0 > C10_Z1) return gtamsC10Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC10Baseline(x0, x1, z0, z1, false);
 }

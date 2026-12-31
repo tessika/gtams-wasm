@@ -192,10 +192,10 @@ void gtamsC32Baseline(float x0, float x1, float z0, float z1, bool fine) {
   gtamsC32Masses(x0, x1, z0, z1, fine);
 }
 void gtamsC32Near(float x0, float x1, float z0, float z1) {
-  if (x1 < C32_X0 || x0 > C32_X1 || z1 < C32_Z0 || z0 > C32_Z1) return;
+  if (x1 < C32_X0 || x0 > C32_X1 || z1 < C32_Z0 || z0 > C32_Z1) return gtamsC32Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC32Baseline(x0, x1, z0, z1, true);
 }
 void gtamsC32Far(float x0, float x1, float z0, float z1) {
-  if (x1 < C32_X0 || x0 > C32_X1 || z1 < C32_Z0 || z0 > C32_Z1) return;
+  if (x1 < C32_X0 || x0 > C32_X1 || z1 < C32_Z0 || z0 > C32_Z1) return gtamsC32Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC32Baseline(x0, x1, z0, z1, false);
 }

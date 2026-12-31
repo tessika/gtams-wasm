@@ -192,10 +192,10 @@ void gtamsC19Baseline(float x0, float x1, float z0, float z1, bool fine) {
   gtamsC19Masses(x0, x1, z0, z1, fine);
 }
 void gtamsC19Near(float x0, float x1, float z0, float z1) {
-  if (x1 < C19_X0 || x0 > C19_X1 || z1 < C19_Z0 || z0 > C19_Z1) return;
+  if (x1 < C19_X0 || x0 > C19_X1 || z1 < C19_Z0 || z0 > C19_Z1) return gtamsC19Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC19Baseline(x0, x1, z0, z1, true);
 }
 void gtamsC19Far(float x0, float x1, float z0, float z1) {
-  if (x1 < C19_X0 || x0 > C19_X1 || z1 < C19_Z0 || z0 > C19_Z1) return;
+  if (x1 < C19_X0 || x0 > C19_X1 || z1 < C19_Z0 || z0 > C19_Z1) return gtamsC19Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC19Baseline(x0, x1, z0, z1, false);
 }
