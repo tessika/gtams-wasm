@@ -1304,6 +1304,11 @@ void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, b
     case LM_PARADISO: lmParadiso(b, x0, x1, z0, z1, fine); break;
     case LM_ADAM: lmAdam(b, x0, x1, z0, z1, fine); break;  // (ij.inc)
     case LM_KOLENKIT: lmKolenkit(b, x0, x1, z0, z1, fine); break;  // (west.inc)
+    case LM_BOOMKERK: lmBoomkerk(b, x0, x1, z0, z1, fine); break;  // (west_landmarks.inc)
+    case LM_JERUZALEM: lmJeruzalem(b, x0, x1, z0, z1, fine); break;
+    case LM_JOSEPH: lmJoseph(b, x0, x1, z0, z1, fine); break;
+    case LM_MOZAIEK: lmMozaiek(b, x0, x1, z0, z1, fine); break;
+    case LM_GAK: lmGak(b, x0, x1, z0, z1, fine); break;
     case LM_EYE: lmEye(b, x0, x1, z0, z1, fine); break;
     case LM_MARKTHAL: lmMarkthal(b, x0, x1, z0, z1, fine); break;  // (yard.inc)
     case LM_RIJKS: lmRijks(b, x0, x1, z0, z1, fine); break;  // (landmarks2.inc, like the next three)

@@ -13,7 +13,10 @@ so the order matters, and a strip can only start when the one it leans on is mer
 | C-40 (built) | -3920 -3120 -800 -320 | Bos en Lommerplein | Bos en Lommerplein | Bos en Lommerweg, Hoofdweg |
 | C-42 (built) | -4720 -3920 -960 -480 | Kolenkitbuurt | De Kolenkit, De Vlugtlaan, Gerbrandypark | Bos en Lommerweg, Burgemeester de Vlugtlaan |
 | C-43 (built) | -5520 -4720 -960 -480 | Slotermeer | Plein '40-'45 | Burgemeester de Vlugtlaan, Slotermeerlaan |
-| C-37 | -3920 -3120 -1280 -800 | Landlust and Bosleeuw | Bosleeuw, Landlust, Hertspieghelplantsoen, Boomkerk | Admiraal De Ruijterweg, Bos en Lommerweg |
+| C-44 (built) | -4720 -3920 -480 0 | Overtoomse Veld north | ring railway | Jan van Galenstraat |
+| C-45 (built) | -3920 -3120 -320 160 | Erasmuspark | Erasmuspark, Jeruzalemkerk, Sint-Josephkerk | Jan van Galenstraat, Hoofdweg |
+| C-46 (next) | -4720 -3920 0 480 | Overtoomse Veld | metro station Jan van Galenstraat, Starhouse, Railhouse | Jan van Galenstraat |
+| C-37 (built) | -3920 -3120 -1280 -800 | Landlust and Bosleeuw | Bosleeuw, Landlust, Hertspieghelplantsoen, Boomkerk | Admiraal De Ruijterweg, Bos en Lommerweg |
 | C-38 | -3920 -3120 -1760 -1280 | Sloterdijk village and Molenwerf | Sloterdijk, Petruskerk | Haarlemmerweg, Molenwerf, Admiraal De Ruijterweg, Sloterdijkerweg, Changiweg, Velserweg |
 | C-39 | -4720 -3920 -2000 -1520 | Station Sloterdijk | Amsterdam Sloterdijk, Station Sloterdijk, Rhonepark | Radarweg, Kastrupstraat, Kingsfordweg, Barajasweg |
 

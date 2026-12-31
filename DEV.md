@@ -426,7 +426,7 @@ is silent while the game is paused and as soon as the player leaves the vehicle 
    Vredenhof cemetery, 87 car parks, 575 little squares, 277 block gardens; the ground now reaches the horizon. Passes and order: MAP_EXTEND.md §3.0f.
    Ideas left over: a working ferry to Buiksloterweg (the north bank can only be reached by boat now); IJdok and the Havengebouw as landmarks.
 2. ~~Expand to Plein '40-'45~~ **built 2026-12-31** (C-42, C-43, the railway dyke): De Kolenkit, metro station De Vlugtlaan, Gerbrandypark, the
-   Plein '40-'45 market with the Vrijheidscarillon, three hotels, bus 21, post-war house style. **Next: back down to complete the area.** Contiguity and density before pushing the edges: a compact city, roads
+   Plein '40-'45 market with the Vrijheidscarillon, three hotels, bus 21, post-war house style. **Back down, first part built 2026-12-31** (C-37 Landlust, C-44, C-45 Erasmuspark) with De Boomkerk, the Jeruzalemkerk, the Sint-Josephkerk, Podium Mozaïek and the GAK building as landmarks. Next: C-46 with metro station Jan van Galenstraat (its hotels Starhouse and Railhouse lie there), then the hole south of C-45 down to the Postjesweg. Contiguity and density before pushing the edges: a compact city, roads
    connected, easy to get around. Reuse and adapt what exists, and build each area's LANDMARKS accurately.
 
 **Radio display (user, 2026-12-31, to do):** the game radio announces a station in the big banner at the top, the online radio in a small one
