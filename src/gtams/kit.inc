@@ -700,8 +700,8 @@
   static bool gtamsOwnerTile(float x0, float x1, float z0, float z1) {
     return GTAMS_SPAWN.x >= x0 && GTAMS_SPAWN.x < x1 && GTAMS_SPAWN.z >= z0 && GTAMS_SPAWN.z < z1;
   }
-  // The named board of the real coffeeshop closest to a street point, -1 when none is close.
-  static int gtamsCoffeeFasciaAt(float x, float z) {
+  // The real coffeeshop closest to a street point (GTAMS_SHOPS index), -1 when none is close, and its named board.
+  static int gtamsCoffeeShopAt(float x, float z) {
     fascias();  // makes sure the named boards exist
     int best = -1;
     float bd = 13.f * 13.f;
@@ -709,12 +709,46 @@
       if (gtamsCoffeeOf[i] < 0) continue;
       float dx = GTAMS_SHOPS[i].x - x, dz = GTAMS_SHOPS[i].z - z;
       float d = dx * dx + dz * dz;
-      if (d < bd) {
-        bd = d;
-        best = gtamsCoffeeOf[i];
-      }
+      if (d < bd) bd = d, best = i;
     }
     return best;
+  }
+  static int gtamsCoffeeFasciaAt(float x, float z) {
+    const int i = gtamsCoffeeShopAt(x, z);
+    return i < 0 ? -1 : gtamsCoffeeOf[i];
+  }
+  // The house a coffeeshop is in: the one with the street wall nearest to its address that can take a front.
+  static const GtamsMass *gtamsCoffeeWall(int shop) {
+    static const std::vector<const GtamsMass *> v = [] {
+      std::vector<const GtamsMass *> o(GTAMS_SHOPS_N, nullptr);
+      std::vector<float> best(GTAMS_SHOPS_N, 13.f * 13.f);
+      for (const GtamsUnit &u : GTAMS_UNITS) {
+        if (!u.fronts) continue;
+        for (int i = 0; i < u.massN; i++) {
+          const GtamsMass &b = u.masses[i];
+          if (b.h < 6.f) continue;
+          int near = -1;
+          for (int s = 0; s < GTAMS_SHOPS_N && near < 0; s++)
+            if (fabsf(GTAMS_SHOPS[s].x - b.cx) < 60 && fabsf(GTAMS_SHOPS[s].z - b.cz) < 60) near = s;
+          if (near < 0 || gtamsLandmarkOf(b) >= 0) continue;
+          for (int e = 0; e < b.n; e++) {
+            const vec2 a = b.p[e], d = b.p[(e + 1) % b.n] - a, mid = a + d * .5f;
+            const float w = len(d);
+            const int s = w < 4.4f ? -1 : gtamsCoffeeShopAt(mid.x, mid.y);
+            if (s < 0) continue;
+            const float q = (mid.x - GTAMS_SHOPS[s].x) * (mid.x - GTAMS_SHOPS[s].x) + (mid.y - GTAMS_SHOPS[s].z) * (mid.y - GTAMS_SHOPS[s].z);
+            if (q >= best[s]) continue;
+            vec2 in = vec2{-d.y, d.x} * (1.f / w);
+            if (gtamsArea(b.p, b.n) < 0) in = in * -1.f;
+            const vec2 out = mid - in * 2.2f;
+            if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y) || gtamsStreetDist(out.x, out.y) > u.shopStreetReach || gtamsStreetCorridor(out.x, out.y) < 6.2f) continue;
+            best[s] = q, o[s] = &b;
+          }
+        }
+      }
+      return o;
+    }();
+    return shop < 0 ? nullptr : v[shop];
   }
   // Sanity check: is this wall point already spoken for by a branded retail front? Branded fronts
   // (the real businesses) own their walls; the random block fronts below must not double-allocate
@@ -768,6 +802,10 @@
     // belongs on a street wide enough to take it. Narrow alleys and stegen are houses: plain
     // brick, door, window, no storefront. The corridor gate keeps fronts off those walls.
     const float shopCorridorMin = 6.2f;
+    auto oneFront = [&](const GtamsMass &b, vec2 mid) {
+      if (mid.x > -130 && mid.x < 110 && mid.y > -110 && mid.y < 150) return true;
+      return gtamsCoffeeWall(gtamsCoffeeShopAt(mid.x, mid.y)) == &b;
+    };
     auto place = [&](const GtamsMass &b, int e, float streetReach) {
       vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
       float w = len(d);
@@ -807,7 +845,8 @@
       // McDonald's or a Gucci on any wall.
       int fascia = (b.seed + e) % std::min(fasN, GTAMS_GENERIC_FASCIA);
       if (const int tb = gtamsTradeBoard(mid, b.seed + e); tb >= 0) fascia = tb;
-      const int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
+      int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
+      if (cf >= 0 && !oneFront(b, mid)) cf = -1;
       if (cf < 0 && gtamsRedLight(mid.x, mid.y) && gfHash(b.seed, e + 31u) % 100 < 72) return;  // De Wallen: red windows instead (red.inc)
       if (cf < 0 && gtamsOnHomeStreet(mid, inward)) return;
       if (cf >= 0) fascia = cf;
@@ -817,9 +856,17 @@
       gtamsShopMids.push_back(mid);
       placed++;
     };
+    // A coffeeshop is one shop: only the house nearest to its address wears the name (it used to be every front within
+    // 13 m). The Nieuwmarkt keeps its fronts as they are. That house goes first, so a full tile never drops it.
+    auto coffeeHouse = [&](const GtamsMass &b, int e) {
+      const vec2 mid = (b.p[e] + b.p[(e + 1) % b.n]) * .5f;
+      const int s = mid.x > -130 && mid.x < 110 && mid.y > -110 && mid.y < 150 ? -1 : gtamsCoffeeShopAt(mid.x, mid.y);
+      return s >= 0 && gtamsCoffeeWall(s) == &b;
+    };
     // Budget per tile: the dense corridor fills every viable front, a normal tile keeps its ten.
     const int cap = gtamsCorridorDense((x0 + x1) * .5f, (z0 + z1) * .5f) ? 48 : 10;
     // One pass per area, in registry order; each area's own cap and street reach (GTAMS_UNITS).
+    for (const bool coffee : {true, false})
     for (const GtamsUnit &u : GTAMS_UNITS) {
       if (!u.fronts) continue;
       const int ucap = std::min(cap, u.shopCap);
@@ -827,7 +874,8 @@
         const GtamsMass &b = u.masses[i];
         if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
         if (b.h < 6.f || gtamsLandmarkOf(b) >= 0) continue;  // no random shopfronts on a landmark
-        for (int e = 0; e < b.n && placed < ucap; e++) place(b, e, u.shopStreetReach);
+        for (int e = 0; e < b.n && placed < ucap; e++)
+          if (coffee == coffeeHouse(b, e)) place(b, e, u.shopStreetReach);
       }
     }
   }

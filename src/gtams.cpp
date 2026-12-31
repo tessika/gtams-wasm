@@ -5191,6 +5191,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/query.inc"
 #include "gtams/nav.inc"  // the GPS and career-stop graph: every street joined where it meets another
 #include "gtams/travel.inc"  // fast travel places, the soft wall round the built city
+#include "gtams/houseboats_data.inc"  // the real houseboats (tools/bake_gtams_houseboats.py)
 #include "gtams/boats_data.inc"  // canal routes for the boats (tools/bake_gtams_boats.py)
 #include "gtams/landmarks_registry.inc"  // which baked masses are landmarks (the models: landmarks.inc)
 static inline bool inRiver(float x, float z = 0) { return gtamsInWater(x, z); }
@@ -6385,8 +6386,8 @@ static RoadMap gMap;
 
 // ---- printing for vehicles ---------------------------------------------------
 // Plates, liveries, badges, dials and cracked glass, painted once into the shared atlas before the meshes are built.
-struct CarSigns {
 static const unsigned VAN_BRAND[3] = {0xff6200, 0x00a0e2, 0xffc917};  // PostNL, Albert Heijn, Jumbo: CarSigns::van[3..5]
+struct CarSigns {
   static const int PLATES = 20;  // the last four are Saudi
   inline static vec4 plate[PLATES], cabDoor, cabRoof[2], cabMedal, cabAd[3], copDoor, copRear, copRoof, copWord, truck[4], truckRear, van[6], busAd[4], busDest[3],
       busNum, dials, radio, crack, shard, badge[9], gvbBand, gvbLogo;
@@ -6565,7 +6566,6 @@ static const unsigned VAN_BRAND[3] = {0xff6200, 0x00a0e2, 0xffc917};  // PostNL,
           p.text("SEWER - DRAIN - BOILER", F_HELV, 32, 250, 84, 0x1c3a5a, 470);
           p.text("NYC LIC. 0772", F_HELV, 22, 250, 38, 0x1c3a5a, 470);
 #endif
-        } else {
         } else if (i == 4) {
           p.text("ah", F_FUTURA, 150, 96, 110, 0xffffff, 170);
           p.text("Albert Heijn", F_FUTURA, 56, 330, 128, 0xffffff, 310);
@@ -6574,6 +6574,7 @@ static const unsigned VAN_BRAND[3] = {0xff6200, 0x00a0e2, 0xffc917};  // PostNL,
           p.poly(0x141414, {{10, 66}, {470, 66}, {490, 176}, {30, 176}});
           p.text("JUMBO", F_IMPACT, 104, 250, 120, 0xffc917, 430);
           p.text("HALLO JUMBO  -  BOODSCHAPPEN THUIS", F_HELV, 26, 250, 36, 0x141414, 470);
+        } else {
 #if GTAMS
           p.text("PostNL", F_FUTURA, 78, 250, 128, 0xffffff, 420);
           p.poly(0xffffff, {{20, 74}, {480, 74}, {466, 92}, {6, 92}});
@@ -7424,7 +7425,7 @@ struct Kit {
     return t.back().y;
   }
 
-  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tHaring, tStand[5], tBelgSign, tParadiso, tGhost[3], tBoard, tXxx,
+  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tHaring, tStand[5], tSibSign, tBelgSign, tParadiso, tGhost[3], tBoard, tXxx,
       tHot, tWork, tMenu, tCabDoor, tPoliceDoor, tVan, tTruck, tBlade[8], tPole[2], tBanner, tBanner2, tDock, tSteel, tFlag, tDJ, tShuttle, tChalk[2], tCrown,
       tFresh, tMeter, tCD, tHydro;
 #if GTAMS
@@ -7727,6 +7728,11 @@ struct Kit {
 #if GTAMS
     tBelgArt = A.add(1400, 760, belgiqueWallArt);  // Café Belgique (belgique_art.inc)
     tBelgSign = A.add(300, 200, belgiqueSign);
+    tSibSign = A.add(600, 162, [](Paint &p) {
+      p.all(0xe9e3d3);
+      p.text("COFFEESHOP", F_HELV, 40, 300, 136, 0x17181a, 330);
+      p.text("Siberi\u00eb", F_COPPER, 104, 300, 56, 0xb9bdc0, 560, 0, 0x3a3e42, 5);
+    });
     tHaring = A.add(520, 90, [](Paint &p) {
       p.all(0x1c4a8c);
       p.text("HOLLANDSE NIEUWE", F_COND, 62, 260, 45, 0xffffff, 490);
@@ -12183,6 +12189,7 @@ struct Kit {
     static std::once_flag coffeeFlag;
     std::call_once(coffeeFlag, [&] {
       static std::vector<std::string> keep;  // the sign names outlive the fascias() vector
+      keep.reserve(GTAMS_SHOPS_N);  // the boards point into it: it must never move
       gtamsFasciaTrade = (int)f.size() + GTAMS_BOARDS_NAMED;
       for (const Fascia &b : std::initializer_list<Fascia>{GTAMS_BOARDS}) f.push_back(b);
       gtamsFasciaBase = (int)f.size();
@@ -13816,6 +13823,7 @@ struct Kit {
     const Fascia &s = fascias()[k];
 #if GTAMS
     if (!strcmp(s.name, "Cafe Belgique")) return gtamsBelgiqueFront(m, x0, w);  // its own front (belgique.inc)
+    if (!strcmp(s.name, "SIBERIE")) return gtamsSiberieFront(m, x0, w);         // (siberie.inc)
 #endif
     Rng r(seed);
     const float gt = 2.85f, sg = 3.0f, sh = .84f, st = sg + sh + .06f;
@@ -31168,6 +31176,8 @@ struct Kit {
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
 #include "gtams/a03_kit.inc"
+#include "gtams/houseboats.inc"
+#include "gtams/siberie.inc"
 #include "gtams/belgique.inc"  // Café Belgique: its front and the painted wall
 #include "gtams/dam_kit.inc"  // C-07a: Dam Square plaza life — rim furniture, terraces, flower stands
 #endif
@@ -31619,6 +31629,7 @@ struct World {
           k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsStationLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsStands(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
@@ -31670,6 +31681,7 @@ struct World {
           k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsStationLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsStands(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
@@ -31759,6 +31771,7 @@ struct World {
         k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsStationLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsStands(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, false);
@@ -39264,6 +39277,9 @@ struct Garage {
 #endif
     }
     if (kind == VK_POLICE || kind == VK_BUS) return rgb(0xeef0f2);
+#if GTAMS
+    if (kind == VK_VAN && r.chance(.6f)) return rgb(VAN_BRAND[(int)(r.f() * 2.7f)]);
+#endif
     if (kind == VK_LIMO) return rgb(0x0c0d10);
     if (kind == VK_BMX) {
 #if GTAMS
@@ -39277,9 +39293,6 @@ struct Garage {
       if (style == BS_CITY) return rgb(city[r.i(18)]);
       if (style == BS_BMX) return rgb(bmx[r.i(8)]);
       return rgb(dutch[r.i(13)]);
-#if GTAMS
-    if (kind == VK_VAN && r.chance(.6f)) return rgb(VAN_BRAND[(int)(r.f() * 2.7f)]);
-#endif
 #else
       (void)style;
       return rgb(hot[r.i(7)]);
@@ -47047,6 +47060,9 @@ struct Mixer {
   Post post;
   Radio radio;
   std::atomic<bool> music{true};
+  std::atomic<int> volMusic{10}, volFx{7};  // OPTIONS, 0..10: tape, radios and theme; everything else
+  static float loud(int v) { return powf(v * .1f, 1.5f); }
+  float fxE = loud(7), musE = 1;
   std::atomic<int> station{0};
   std::atomic<int> world{0};  // 1: the car radio is an internet station, 2: one is tried in the panel, see setWorld
   AudioUnit unit = nullptr;
@@ -47071,9 +47087,6 @@ struct Mixer {
     float hum = 0, crowd = 0, crowdPan = 0, leaves = 0, water = 0, crickets = 0, wind = 0, fall = 0, rain = 0, roof = 0, steam = 0, steamPan = 0, inside = 0,
           street = .5f, sub = 0, heli = 0, hydPan = 0, founPan = 0, radio = 0, radioPan = 0, radioDull = 0;
   } am;
-  std::atomic<int> volMusic{10}, volFx{7};  // OPTIONS, 0..10: tape, radios and theme; everything else
-  static float loud(int v) { return powf(v * .1f, 1.5f); }
-  float fxE = loud(7), musE = 1;
   float talk[2] = {}, talkPan[2] = {};
   uint32_t talkKey[2] = {};
   double talkPos[2] = {}, babPos = 0;
@@ -47196,6 +47209,12 @@ struct Mixer {
     places(n, ease);
     chance(dt);
     vehicles(n);
+    const float fx0 = ease(fxE, loud(volFx), 12), dfx = (fxE - fx0) * inv;
+    for (int i = 0; i < n; i++) {
+      const float u = fx0 + dfx * (i + 1);
+      for (float *b : {wl, wr, nl, nr, send, ech}) b[i] *= u;
+    }
+    ease(musE, loud(volMusic), 12);
     tunes(n, ease);
     shots(n);
 
@@ -47220,12 +47239,6 @@ struct Mixer {
       te[k] = clampf(d * 2 / 340 * SR * (1.0f + .07f * k), 900, ECHO - 600);
       ge[k] = d < 85 ? .55f * smooth(85, 60, d) / (1 + d * .035f) : 0;
       if (fabsf(te[k] - eTap[k]) > 500) {
-    const float fx0 = ease(fxE, loud(volFx), 12), dfx = (fxE - fx0) * inv;
-    for (int i = 0; i < n; i++) {
-      const float u = fx0 + dfx * (i + 1);
-      for (float *b : {wl, wr, nl, nr, send, ech}) b[i] *= u;
-    }
-    ease(musE, loud(volMusic), 12);
         eGain[k] = std::max(0.f, eGain[k] - 6 * dt);
         if (eGain[k] <= 0) eTap[k] = te[k];
       } else {
@@ -78937,6 +78950,7 @@ struct SaveData {
   bool gone = false, asked = false, pinned = false;  // gone: the Vesper at the barricade has been taken; asked: Murray has rung about his cars
   bool music = true, shake = true, invert = false, mute = false;
   int kinds = 0;  // how many kinds of vehicle there were when it was written; 0 in files from before the Ittifaq
+  int volMusic = 10, volFx = 7;
   int gain = 2, sky = 0, view[2] = {}, quality = 2, tonemap = 1, mblur = 1;  // the options, which outlive a game. mute: car radios stay off; view: the cameras
   float rep = 100;  // roadie reputation, 0..100: what the shops think of him. Fewer calls and worse pay when it is low; rebuilt on clean runs and get-aways
   int runs = 0;     // roadie deliveries done; the pay creeps up with them
@@ -78967,7 +78981,6 @@ struct SaveData {
     v.set("spots", spots, SPOT_N);
     v.num("lap", lap, 0, 3600);
     v.set("wanted", list, VK_N);
-  int volMusic = 10, volFx = 7;
     v.num("hour", hour, 0, 23.999);
     v.num("score", score, 0, 1e12);
     v.num("combo", combo, 0, 1e12);
@@ -78987,6 +79000,8 @@ struct SaveData {
     v.num("pinned", pinned, 0, 1);
     v.row("pin", pin, 2, -9999, 9999);
     v.num("music", music, 0, 1);
+    v.num("volume_music", volMusic, 0, 10);
+    v.num("volume_fx", volFx, 0, 10);
     v.num("shake", shake, 0, 1);
     v.num("invert", invert, 0, 1);
     v.num("mouse", gain, 0, 4);
@@ -79017,8 +79032,6 @@ struct SaveData {
     if (pick >= (int)rides.size()) pick = 0;
   }
 };
-    v.num("volume_music", volMusic, 0, 10);
-    v.num("volume_fx", volFx, 0, 10);
 static_assert(TAPE_N <= 64 && JUMP_N <= 64, "a set has 64 places");
 
 struct SaveOut {
@@ -80330,6 +80343,8 @@ static Front front;
 // about to ring. What a job was in the middle of is not kept.
 void Saves::keep(SaveData &d) const {
   d.music = snd.music;
+  d.volMusic = snd.volMusic;
+  d.volFx = snd.volFx;
   d.shake = front.shake;
   d.invert = front.invert;
   d.gain = front.gain;
@@ -80344,6 +80359,8 @@ void Saves::keep(SaveData &d) const {
 void Saves::options() const {
   const SaveData &d = held;
   snd.music = d.music;
+  snd.volMusic = d.volMusic;
+  snd.volFx = d.volFx;
   front.shake = d.shake;
   front.invert = d.invert;
   front.gain = d.gain;
@@ -80360,8 +80377,6 @@ void Saves::options() const {
 void Saves::anew() {
   // A new game is a full reset: fresh state, player back at the start. Without the apply below the
   // old world (progress, cars, wanted level, score, hero where he stood) carried straight over.
-  d.volMusic = snd.volMusic;
-  d.volFx = snd.volFx;
   SaveData fresh;
   apply(fresh);
   if (front.startHour == held.hour) front.startHour = SaveData().hour;
@@ -80376,8 +80391,6 @@ std::array<long, 11> Saves::marks() const {
           (long)missions.beaten,
           (long)missions.raced,
           (long)(missions.best * 100),
-  snd.volMusic = d.volMusic;
-  snd.volFx = d.volFx;
           w,
           places.tapes,
           places.jumps,
@@ -82057,6 +82070,12 @@ EMSCRIPTEN_KEEPALIVE void wasm_dev_pose(float *out) {
 }
 EMSCRIPTEN_KEEPALIVE void wasm_spawn_ride(int preset) {
   if (!WasmApp::ready) return;
+  if (preset >= 100 && preset < 103) {  // dev: a brand's van
+    vec3 p = hero.p + yawDir(hero.yaw) * 7.f;
+    p.y = W.ground(p.x, p.z, p.y + 2.5f).y + .35f;
+    cars.spawn(VK_VAN, p, hero.yaw + 1.2f, VM_PARKED, rgb(VAN_BRAND[preset - 100]));
+    return;
+  }
   static const int kinds[] = {VK_SEDAN, VK_SPORT, VK_SUV, VK_MUSCLE, VK_SPORTBIKE, VK_ITTIFAQ};
   static const unsigned cols[] = {0xf4f2ea, 0xe8b52c, 0xeee8da, 0xc8ccd2, 0xf6f6f2, 0xf2f2ee};
   static const char *names[] = {"PEARL DRIFT V8", "RIYADH VESPER GT", "DESERT PEARL 4X4", "BANDIT 427 MUSCLE", "SHURIKEN 900R", "ITTIFAQ V6"};
@@ -82069,12 +82088,6 @@ EMSCRIPTEN_KEEPALIVE void wasm_spawn_ride(int preset) {
     gSand.nitro = 1.f;
     snd.play(SX_DOOR, .8f, 0, 1.15f);
     gSand.announce(names[k], "DELIVERED AHEAD  -  FULL NITRO", 0x52e596, 2.4f);
-  }
-  if (preset >= 100 && preset < 103) {  // dev: a brand's van
-    vec3 p = hero.p + yawDir(hero.yaw) * 7.f;
-    p.y = W.ground(p.x, p.z, p.y + 2.5f).y + .35f;
-    cars.spawn(VK_VAN, p, hero.yaw + 1.2f, VM_PARKED, rgb(VAN_BRAND[preset - 100]));
-    return;
   }
 }
 // Dev probe only, never bound to a key: drops a parked Politie wagon ahead so the livery can be

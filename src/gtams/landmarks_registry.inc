@@ -54,9 +54,16 @@ static int gtamsLandmarkOf(const GtamsMass &b, bool *drawer = nullptr) {
     int n;
     const GtamsLandmark *L = gtamsLandmarks(n);
     std::vector<bool> taken(n, false);
+    int boat = 0;
+    while (L[boat].style != LM_RETIRED) boat++;
     for (const GtamsUnit &u : GTAMS_UNITS)
       for (int i = 0; i < u.massN; i++) {
         const GtamsMass &m = u.masses[i];
+        // OSM's houseboats came through as 15 m blocks standing in the canal: houseboats.inc draws the real ones.
+        if (m.h > 14.8f && m.h < 15.f && gtamsLmArea(m.p, m.n) < 420.f && gtamsInWaterPoly(m.cx, m.cz)) {
+          claim[&m] = boat * 2 + 1;
+          continue;
+        }
         for (int l = 0; l < n; l++)
           if ((!L[l].unit || !strcmp(L[l].unit, u.tag)) && gtamsPointIn(L[l].x, L[l].z, m.p, m.n) && gtamsLmArea(m.p, m.n) >= L[l].minArea) {
             claim[&m] = l * 2 + (taken[l] ? 0 : 1);
