@@ -2,7 +2,7 @@
 // Global scope, after query.inc: the shop passes and the harness ask gtamsLandmarkOf too.
 #include <unordered_map>
 
-enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS, LM_BEURS, LM_BIJENKORF, LM_INDUSTRIA, LM_BEURSPLEIN5, LM_HIRSCH, LM_PARADISO, LM_NOORDER, LM_MAGNA, LM_TUSSAUDS, LM_ANNEXE };  // retired: a superseded mass, drawn by nothing
+enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS, LM_BEURS, LM_BIJENKORF, LM_INDUSTRIA, LM_BEURSPLEIN5, LM_HIRSCH, LM_PARADISO, LM_NOORDER, LM_MAGNA, LM_TUSSAUDS, LM_ANNEXE, LM_RING };  // retired: a superseded mass, drawn by nothing
 struct GtamsLandmark {
   const char *name;
   const char *unit;  // the unit whose mass it claims (GTAMS_UNITS tag), nullptr: any
@@ -42,6 +42,7 @@ static const GtamsLandmark *gtamsLandmarks(int &n) {
       {"Haringkar de Gigant", "C17", -1120.f, -162.2f, 5.f, LM_RETIRED},
       {"Haring & Zo", "C11", -674.4f, 5.9f, 5.f, LM_RETIRED},
       {"Haringhandel Jonk", "C12", -651.5f, 432.4f, 5.f, LM_RETIRED},
+      {"A10", "RING", 0, 0, 0, LM_RING},  // every slab of the unit (below)
   };
   n = (int)(sizeof L / sizeof L[0]);
   return L;
@@ -60,11 +61,16 @@ static int gtamsLandmarkOf(const GtamsMass &b, bool *drawer = nullptr) {
     int n;
     const GtamsLandmark *L = gtamsLandmarks(n);
     std::vector<bool> taken(n, false);
-    int boat = 0;
+    int boat = 0, ring = 0;
+    while (L[ring].style != LM_RING) ring++;
     while (L[boat].style != LM_RETIRED) boat++;
     for (const GtamsUnit &u : GTAMS_UNITS)
       for (int i = 0; i < u.massN; i++) {
         const GtamsMass &m = u.masses[i];
+        if (!strcmp(u.tag, "RING")) {
+          claim[&m] = ring * 2 + 1;
+          continue;
+        }
         // OSM's houseboats came through as 15 m blocks standing in the canal: houseboats.inc draws the real ones.
         if (m.h > 14.8f && m.h < 15.f && gtamsLmArea(m.p, m.n) < 420.f && gtamsInWaterPoly(m.cx, m.cz)) {
           claim[&m] = boat * 2 + 1;

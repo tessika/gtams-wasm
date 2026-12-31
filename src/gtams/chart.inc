@@ -91,6 +91,13 @@ static void gtamsChartBuild(Chart &c) {
     c.cut(mid, gtamsMapReach(g.p, g.n, mid) + 4);
   }
 
+  for (int i = 0; i < RING_ALL_N; i++) {  // the A10, in the red of a Dutch road map's motorways
+    const GtamsMass &g = RING_MASSES[i];
+    gtamsMapFill(c, g.p, g.n, C(0x9c3a2c));
+    const vec2 mid{g.cx, g.cz};
+    c.cut(mid, gtamsMapReach(g.p, g.n, mid) + 4);
+  }
+
   for (int pass = 0; pass < 3; pass++) {
     const int want = pass == 0 ? 2 : pass == 1 ? 1 : 0;
     auto drawWay = [&](const GtamsWay &w) {

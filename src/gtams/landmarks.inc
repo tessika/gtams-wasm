@@ -1254,7 +1254,8 @@ void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, b
     case LM_PALACE: lmPalace(b, x0, x1, z0, z1, fine); break;
     case LM_CENTRAAL: lmCentraal(b, x0, x1, z0, z1, fine); break;
     case LM_SHED: lmShed(b, x0, x1, z0, z1, fine); break;
-    case LM_RETIRED: break;
+    case LM_RETIRED:
+    case LM_RING: break;  // (ring.inc)
     case LM_CHURCH: lmChurch(b, x0, x1, z0, z1, fine); break;
     case LM_THEATRE: lmCivic(b, x0, x1, z0, z1, fine, 0x8e3f2e, 0xdcc9a3, 19.f, {-1215.f, 975.f}, true, false); break;  // Leidseplein's middle
     case LM_BEURS: lmBeurs(b, x0, x1, z0, z1, fine); break;

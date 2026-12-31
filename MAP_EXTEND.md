@@ -445,12 +445,12 @@ baker uses all of them (`c13`, `c15`, `c30`, `c31`, `c32` are the current templa
 - **Water** `gtams_waters.box_waters`: every OSM water area cut to the strip's box, minus the water already baked. No holes
   and no doubles in any order. Older bakers still use the centroid rule: do not bake them again without checking their water.
 - **Buildings** `dry_masses` (houseboats out), `flat_masses` (a building inside one as tall is dropped, a tower stays),
+  `gtams_heights.fix` (no height in OSM: sheds, toilets, kiosks and park pavilions get 3 to 5 m, not a canal house).
 - **Quays** come by themselves: walls, railings and elms (`gtamsQuayTrees`) follow every water ring, also where it runs past the strip's box
   (`gtamsCnnWaters`; do not gate it on the box).
 - **Houseboats** are never buildings. The real ones come from OSM (`building=houseboat`): after baking a strip with canals run
   `tools/bake_gtams_boats.py`, then `tools/bake_gtams_houseboats.py` (it keeps clear of bridges and boat routes); `houseboats.inc` draws them.
 - **Coffeeshops** wear their name on one house only, the nearest street wall to the address (`gtamsCoffeeWall`); the Nieuwmarkt is excepted.
-  `gtams_heights.fix` (no height in OSM: sheds, toilets, kiosks and park pavilions get 3 to 5 m, not a canal house).
 - **Bridges**: only `highway` ways become decks. Railway viaducts are not modelled.
 - **Bake again**: `python3 tools/rebake.py C14 C17 ...` bakes in that order and checks them side by side.
 - **Parks** `bake_gtams_greens.py` (after every strip): ponds are cut out of the lawn; a park named in `FENCED` gets its iron fence, open at

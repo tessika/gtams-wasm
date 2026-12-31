@@ -5178,6 +5178,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c36_data.inc"
 #include "gtams/c40_data.inc"
 #include "gtams/hand_data.inc"
+#include "gtams/ring_data.inc"
 #include "gtams/greens_data.inc"
 #include "gtams/metro_data.inc"
 #include "gtams/street_data.inc"
@@ -31163,6 +31164,7 @@ struct Kit {
 #include "gtams/facades.inc"           // Amsterdam centrum house-front asset library (not wired to buildings)
 #include "gtams/facades_showcase.inc"  // dev-only preview of it, off by default (wasm_dev_facade_showcase)
 #include "gtams/landmarks2.inc"
+#include "gtams/ring.inc"
 #include "gtams/landmarks.inc"         // Royal Palace, Centraal and its sheds: claimed masses with their own models
 #include "gtams/house_fronts.inc"      // the facade library on the centre's street and canal walls
 #include "gtams/red.inc"               // De Wallen: the red windows
@@ -31629,6 +31631,7 @@ struct World {
           k.gtamsC36Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC40Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
           ts[18] = emscripten_get_now();
           gAudit.msBase += ts[1] - ts[0];
           gAudit.msC01 += ts[2] - ts[1];
@@ -31706,6 +31709,7 @@ struct World {
         k.gtamsC36Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC40Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
+        k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
@@ -31798,6 +31802,7 @@ struct World {
         k.gtamsC36Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC40Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsRing(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, false);
