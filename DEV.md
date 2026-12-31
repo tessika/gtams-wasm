@@ -414,6 +414,10 @@ coffeeshops, hotels and attractions per strip; expansion into West.
   attached. Medium. Recommend: yes, together with #14 as they finish the surroundings of the Dam.
 - #22 "grafiiti tags": tags on alley walls, house doors and shutters, some stickers, mostly Red Light District, station area and outskirts; part of
   the surface, not stuck on. Request, no debug report needed; photos attached. Medium (shared textures). Recommend: yes, with #15, which needs graffiti too.
+- #23 "more vans logos": more variety in van logos, and more Albert Heijn, Jumbo and PostNL vans. Request, no debug report needed; no photo.
+  Small (van liveries only). Recommend: yes, a quick win.
+- #24 "noorderkerk": the Noorderkerk on the Noordermarkt (brick church, tall arched windows, round window in the gable) behind trees and a
+  playground, seen from (-896, -756). Already on the landmark list. Debug report and photo attached. Medium. Recommend: yes, together with #18.
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
