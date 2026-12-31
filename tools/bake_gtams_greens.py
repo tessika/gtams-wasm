@@ -81,7 +81,7 @@ LON0 = 4.900350012096773
 MLAT = 111132.92 - 559.82 * math.cos(2 * math.radians(LAT0))
 MLON = 111412.84 * math.cos(math.radians(LAT0)) - 93.5 * math.cos(3 * math.radians(LAT0))
 
-MAP_X0, MAP_X1, MAP_Z0, MAP_Z1 = -6080.0, 320.0, -1400.0, 1680.0  # the live map (src/gtams.cpp MAP_*)
+MAP_X0, MAP_X1, MAP_Z0, MAP_Z1 = -6080.0, 760.0, -1400.0, 2280.0  # the live map (src/gtams.cpp MAP_*)
 OLD_MAP_X0 = -1640.0  # the map's west edge before C-33; greens east of it are kept as they were
 import sys as _sys
 _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

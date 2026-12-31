@@ -350,7 +350,7 @@ the user's OK). Visual self-check: headless Chrome over CDP + `Module._wasm_dev_
 
 **MAJOR: the future map (user, 2026-12-30).** The game will cover greater Amsterdam: the centre,
 West, Nieuw-West (Geuzenveld, Osdorp, De Aker, Nieuw Sloten, Sloterplas), Bos en Lommer,
-Westerpark, Zuid, Oost, Zeeburg, and south-west through Badhoevedorp to Schiphol and Oude Meer.
+Westerpark, Zuid, Oost, Zeeburg, and south-west (since 2026-12-31 limited to the outline in `zones.json`: no Schiphol, no Oude Meer).
 Build the skeleton and zoning now so areas can be assigned to builders later; on the in-game map,
 undeveloped areas are hidden like undiscovered GTA map areas.
 
@@ -435,6 +435,11 @@ grid of grey fog squares that used to lie over it is gone, so nothing built can 
 `gtamsMapFrame` (clear of title, legend and keys). `run.sh edge` fails when there is no wall, when any point of a unit falls off the opening
 view, or when a baked file holds a broken or far-off point (the game ignores such points). A strip PR may not touch the core map files.
 The straight cut through the Vondelpark at z = 1680 was the end of C-33 and C-51, not a limiter: only the lawn's outline ran past it.
+
+**Southward (2026-12-31): row 1 is in**, C-58 to C-62 (slots 59 to 63, z 1680 to 2280): the rest of the Vondelpark, Oud-Zuid, De Pijp to the Amstel, with
+the Albert Cuyp market, metro De Pijp, 13 hotels. Next: row 2 (C-63 to C-67, z 2280 to 2840) down to the Amstelkanaal, the southern edge.
+Open in row 1: Concertgebouw, Obrechtkerk, Oranjekerk, Openluchttheater as landmarks; the district banner says GRACHTENGORDEL in De Pijp.
+The supermarkets the game adds in gaps are never renamed or dropped by a longer map (`bake_gtams_boards.py`).
 
 **Radio display (user, 2026-12-31, to do):** the game radio announces a station in the big banner at the top, the online radio in a small one
 at the bottom. Make them one:

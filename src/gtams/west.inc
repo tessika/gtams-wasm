@@ -338,6 +338,11 @@ void gtamsCarillon(vec2 c, float yaw, bool fine) {
     m.bbox({9.88f, 17.2f - i * .55f, -.015f}, {12.4f, 17.75f - i * .55f, .015f});
   }
 }
+void gtamsCuypMarket(float x0, float x1, float z0, float z1, bool fine) {
+  if (x1 < -615 || x0 > 72 || z1 < 1680 || z0 > 1990) return;
+  for (const GtamsStall &b : gtamsCuypStalls())
+    if (b.c.x >= x0 && b.c.x < x1 && b.c.y >= z0 && b.c.y < z1) gtamsMarketStall(b.c, b.yaw, b.kind, fine);
+}
 void gtamsPlein4045(float x0, float x1, float z0, float z1, bool fine) {
   if (x1 < -5440 || x0 > -5290 || z1 < -900 || z0 > -680) return;
   auto in = [&](vec2 p) { return p.x >= x0 && p.x < x1 && p.y >= z0 && p.y < z1; };

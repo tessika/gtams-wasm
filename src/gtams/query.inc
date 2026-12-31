@@ -118,6 +118,11 @@ static const GtamsUnit GTAMS_UNITS[] = {
     {"C55", 56, C55_MASSES, C55_MASSES_N, C55_WAYS, C55_WAYS_N, C55_BRIDGES, C55_BRIDGES_N, C55_WATERS, C55_WATERS_N, true, 24.f, 1 << 30},
     {"C56", 57, C56_MASSES, C56_MASSES_N, C56_WAYS, C56_WAYS_N, C56_BRIDGES, C56_BRIDGES_N, C56_WATERS, C56_WATERS_N, true, 24.f, 1 << 30},
     {"C57", 58, C57_MASSES, C57_MASSES_N, C57_WAYS, C57_WAYS_N, C57_BRIDGES, C57_BRIDGES_N, C57_WATERS, C57_WATERS_N, true, 24.f, 1 << 30},
+    {"C58", 59, C58_MASSES, C58_MASSES_N, C58_WAYS, C58_WAYS_N, C58_BRIDGES, C58_BRIDGES_N, C58_WATERS, C58_WATERS_N, true, 24.f, 1 << 30},
+    {"C59", 60, C59_MASSES, C59_MASSES_N, C59_WAYS, C59_WAYS_N, C59_BRIDGES, C59_BRIDGES_N, C59_WATERS, C59_WATERS_N, true, 24.f, 1 << 30},
+    {"C60", 61, C60_MASSES, C60_MASSES_N, C60_WAYS, C60_WAYS_N, C60_BRIDGES, C60_BRIDGES_N, C60_WATERS, C60_WATERS_N, true, 24.f, 1 << 30},
+    {"C61", 62, C61_MASSES, C61_MASSES_N, C61_WAYS, C61_WAYS_N, C61_BRIDGES, C61_BRIDGES_N, C61_WATERS, C61_WATERS_N, true, 24.f, 1 << 30},
+    {"C62", 63, C62_MASSES, C62_MASSES_N, C62_WAYS, C62_WAYS_N, C62_BRIDGES, C62_BRIDGES_N, C62_WATERS, C62_WATERS_N, true, 24.f, 1 << 30},
 };
 static const int GTAMS_UNIT_N = (int)(sizeof GTAMS_UNITS / sizeof GTAMS_UNITS[0]);
 static bool giReady = false;
@@ -351,7 +356,9 @@ static bool gtamsJordaan(float x, float z) {
 static bool gtamsJordaanLane(const GtamsWay &w) {
   return w.n > 0 && gtamsJordaan(w.p[0].x, w.p[0].y) && gtamsJordaan(w.p[w.n - 1].x, w.p[w.n - 1].y) && w.width < 6.5f && !(w.name && (strstr(w.name, "gracht") || strstr(w.name, "markt")));
 }
-static bool gtamsParkableQuay(const GtamsWay &w) { return (w.kind == 0 || w.kind == 4) && w.width >= 4.35f && !gtamsJordaanLane(w); }
+// The Albert Cuypstraat between the Ferdinand Bolstraat and the Van Woustraat: the market street, no parked cars.
+static bool gtamsCuypWay(const GtamsWay &w) { return w.kind == 0 && w.n > 1 && w.name && w.p[0].x > -690 && w.p[w.n - 1].x > -600 && !strcmp(w.name, "Albert Cuypstraat"); }
+static bool gtamsParkableQuay(const GtamsWay &w) { return (w.kind == 0 || w.kind == 4) && w.width >= 4.35f && !gtamsJordaanLane(w) && !gtamsCuypWay(w); }
 // Cars only park where the kerb row still leaves a car-width lane beside it. corW is the real
 // corridor across the street (edge to edge, façades and canal walls included), not the baked
 // ribbon width. The parked body reaches corW/2 - (kerb - carHalf) past the centre, so the lane
@@ -676,8 +683,9 @@ static float gtamsStreetDist(float x, float z) {
   return best;
 }
 static bool gtamsInBloom(float x, float z);
+static bool gtamsInCuyp(float x, float z);
 static bool gtamsInsideMass(float x, float z) {
-  if (gtamsInBloom(x, z)) return true;
+  if (gtamsInBloom(x, z) || gtamsInCuyp(x, z)) return true;
   auto scan = [&](const GtamsMass *ms, int n, int off) {
     for (int i = 0; i < n; i++)
       if (gtamsBoxHit(gi.massIn[off + i], x, z) && gtamsPointIn(x, z, ms[i].p, ms[i].n)) return true;
@@ -1128,6 +1136,52 @@ static const std::vector<GtamsBloomBay> &gtamsBloomBays() {
     return v;
   }();
   return out;
+}
+// The Albert Cuyp market: a row of stalls on both sides of the street, 20 m from wall to wall: the carriage and its pavements
+// stay free, and behind the stalls there is room to walk along the shops. The cross streets stay open.
+struct GtamsStall {
+  vec2 c;
+  float yaw;  // local z looks at the street
+  int kind;
+};
+static bool gtamsNearCuyp(float x, float z, float grow = 0) { return x > -612 - grow && x < 70 + grow && fabsf(z - 1824 + (x + 270) * .37f) < 34 + grow; }
+static const std::vector<GtamsStall> &gtamsCuypStalls() {
+  static const std::vector<GtamsStall> out = [] {
+    std::vector<GtamsStall> v;
+    for (const GtamsUnit &u : GTAMS_UNITS)
+      for (int i = 0; i < u.wayN; i++) {
+        const GtamsWay &w = u.ways[i];
+        if (!gtamsCuypWay(w)) continue;
+        float next = 3;
+        for (int k = 0; k + 1 < w.n; k++) {
+          const vec2 d = w.p[k + 1] - w.p[k];
+          const float L = len(d);
+          if (L < .01f) continue;
+          const vec2 t = d * (1.f / L), n{-t.y, t.x};
+          for (; next < L; next += 4.7f) {
+            const vec2 m = w.p[k] + t * next;
+            if (!gtamsNearCuyp(m.x, m.y)) continue;
+            for (float s : {-1.f, 1.f}) {
+              const vec2 c = m + n * (s * 6.4f);
+              bool ok = true;
+              for (float a : {-2.1f, 0.f, 2.1f}) ok = ok && !gtamsInCarriage(c.x + t.x * a, c.y + t.y * a, -3.f);
+              if (ok) v.push_back({c, atan2f(t.y, t.x) + (s > 0 ? PI : 0), (int)v.size() * 5 + (int)v.size() / 7});
+            }
+          }
+          next -= L;
+        }
+      }
+    return v;
+  }();
+  return out;
+}
+static bool gtamsInCuyp(float x, float z) {
+  if (!gtamsNearCuyp(x, z)) return false;
+  for (const GtamsStall &b : gtamsCuypStalls()) {
+    const vec2 q = vec2{x, z} - b.c, t{cosf(b.yaw), sinf(b.yaw)};
+    if (fabsf(dot(q, t)) < 2.1f && fabsf(dot(q, vec2{-t.y, t.x})) < 1.2f) return true;
+  }
+  return false;
 }
 static bool gtamsNearBloom(float x, float z, float grow = 0) { return x > -745 - grow && x < -485 + grow && z > 612 - grow && z < 682 + grow; }
 static bool gtamsInBloom(float x, float z) {

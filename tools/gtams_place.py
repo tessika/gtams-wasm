@@ -32,7 +32,7 @@ DATA = os.path.join(ROOT, "data", "gtams", "retail_placements.json")
 INC = os.path.join(ROOT, "src", "gtams", "retail.inc")
 
 # Live map bounds, kept in sync with src/gtams.cpp MAP_*.
-MAP_X0, MAP_X1, MAP_Z0, MAP_Z1 = -6080.0, 320.0, -1400.0, 1680.0
+MAP_X0, MAP_X1, MAP_Z0, MAP_Z1 = -6080.0, 760.0, -1400.0, 2280.0
 
 # The hard rule from DEV.md: storefronts need at least this much corridor.
 CORRIDOR_MIN = 6.2

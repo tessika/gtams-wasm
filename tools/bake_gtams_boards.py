@@ -260,7 +260,9 @@ def main():
     RG = next(i for i, l in enumerate(TRADES.strip().split("\n")) if l.startswith("red:"))
     # addresses
     P = D("data/gtams/retail_placements.json")
-    rows = [r for r in json.load(open(P)) if r.get("src") != "osm"]
+    was = json.load(open(P))
+    rows = [r for r in was if r.get("src") != "osm"]
+    rows += [r for r in was if r["id"].startswith("fill-")]  # a longer map never renames or drops an old shop
     canon = lambda b: names.get(key(b), b)
     at = [(canon(r["brand"]), r["x"], r["z"]) for r in rows]
     trades, added = [], Counter()

@@ -58,6 +58,10 @@ def start(u, box, area, here=False):
     if (x1 - x0) * (z1 - z0) > (1000 * 560 if here else 800 * 480): die("too big for one PR: at most 800 x 480 m")
     for n, b in built.items():
         if min(x1, b[1]) - max(x0, b[0]) > 0 and min(z1, b[3]) - max(z0, b[2]) > 0: die(f"overlaps {n} {b}: existing zones are never overwritten")
+    L = json.load(open(os.path.join(ROOT, "data/gtams/zones.json")))["limit"]  # the game area the user drew
+    def inside(x, z): return sum((a[1] > z) != (b[1] > z) and x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0] for a, b in zip(L, L[1:] + L[:1])) % 2 == 1
+    share = sum(inside(x0 + (x1 - x0) * (i + .5) / 20, z0 + (z1 - z0) * (j + .5) / 20) for i in range(20) for j in range(20)) / 400
+    if share < .4: die(f"only {share:.0%} of the strip lies in the game area (limit in data/gtams/zones.json): that part of the city is off the plan")
     seams = {n: shared(box, b) for n, b in built.items() if shared(box, b) > 0}
     if not seams: die("touches no built strip: a strip grows from the city, sharing a side with it")
     ws = ROOT if here else os.path.join(os.path.dirname(ROOT), "gtams-builders", u.lower())  # --here: the maintainer, straight on main

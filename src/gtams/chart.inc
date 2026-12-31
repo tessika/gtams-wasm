@@ -61,10 +61,11 @@ static void gtamsChartBuild(Chart &c) {
   const vec4 bike = C(0xc4161c), klinker = C(GTAMS_KLINKER), asphalt = C(0x2c2e32), canal = C(0x1d4c58), deck = C(0xc8bba2);
   const vec4 green = C(0x44562c), sand = C(0xb09a6e), court = C(0x39434a);
 
-  // Dark open land everywhere: what is not built yet is land to come, never water that is not there.
+  // Dark open land: what is not built yet is land to come, never water that is not there.
   const GtamsExtent &ext = gtamsBuiltExtent(), &fut = gtamsZonesExtent();
   c.rect(std::min(ext.x0 - 2000, fut.x0 - 1500), std::min(ext.z0 - 2000, fut.z0 - 1500), std::max(ext.x1 + 2000, fut.x1 + 1500),
-         std::max(ext.z1 + 2000, fut.z1 + 1500), C(0x4c4944));
+         std::max(ext.z1 + 2000, fut.z1 + 1500), C(0x34322f));
+  gtamsMapFill(c, GTAMS_LIMIT, GTAMS_LIMIT_N, C(0x4c4944));  // the game area: built, or to come
   c.cut({(ext.x0 + ext.x1) * .5f, (ext.z0 + ext.z1) * .5f}, 1e9f);  // the base is always drawn
   gtamsChartGround(c, land);
 

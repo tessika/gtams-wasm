@@ -102,6 +102,9 @@ for g in regions:
         if all(math.dist((p.x, p.y), t) > 3 for t in taken):
             put(p.x, p.y, math.atan2(p2.y - p.y, p2.x - p.x), RACK if rnd.random() < .7 else PLANT); taken.append((p.x, p.y))
         s += rnd.uniform(14, 30)
+was = open(D("src/gtams/plazas_data.inc")).read()
+was = int(re.search(r"PLAZA_PROPS_N = (\d+)", was)[1])
+if len(out) < was * .8 and "--force" not in sys.argv: sys.exit(f"plazas: {len(out)} pieces, {was} before: something covers the free ground (--force if meant)")
 with open(D("src/gtams/plazas_data.inc"), "w") as f:
     f.write("// Furniture of the little squares and corners. tools/bake_gtams_plazas.py. Do not edit.\nstruct GtamsPlazaProp {\n  float x, z, yaw;\n  int kind;  // 0 tree, 1 bench, 2 bicycle rack, 3 planter, 4 shrub\n};\nstatic const GtamsPlazaProp PLAZA_PROPS[] = {\n")
     f.write("".join(f"  {{{x:.2f}f, {z:.2f}f, {y:.3f}f, {k}}},\n" for x, z, y, k in out) + f"}};\nstatic const int PLAZA_PROPS_N = {len(out)};\n")

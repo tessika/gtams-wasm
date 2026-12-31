@@ -211,13 +211,18 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 56 | C-55 | [-5520, -4720] × [-1400, -960] | Slotermeer north: Burgemeester Eliasstraat, Sint-Catharinakerk / Mor Sharbil, Westereindflat |
 | 57 | C-56 | [-6080, -5520] × [-1400, -640] | Slotermeer west: mill De 1200 Roe, Burgemeester van Leeuwenlaan |
 | 58 | C-57 | [-760, 320] × [1200, 1680] | South-east ring: Weteringschans and its planted runs, Frederiksplein, the Amstel with the Amstel Hotel on the straddler rule, Stadhouderskade, the Heineken brewery, Rijksacademie |
+| 59 | C-58 | [-3120, -2440] × [1680, 2280] | Vondelpark west, Amstelveenseweg, Koninginneweg |
+| 60 | C-59 | [-2440, -1640] × [1680, 2280] | Vondelpark south, Willemsparkweg, De Lairessestraat |
+| 61 | C-60 | [-1640, -760] × [1680, 2280] | Museumplein south, Concertgebouw (still a plain mass), Van Baerlestraat, Roelof Hartplein |
+| 62 | C-61 | [-760, 0] × [1680, 2280] | De Pijp: Albert Cuyp market (`gtamsCuypStalls`, query.inc), Sarphatipark, metro De Pijp |
+| 63 | C-62 | [0, 760] × [1680, 2280] | De Pijp east, Van Woustraat, the Amstel, Weesperzijde |
 
 Postcode 1063 is complete; the Haarlemmerweg is its northern edge. The south-east gap (the grey block east of the
 Grachtengordel in the user's map screenshot) is C-57; what remains unbuilt south-east of it is outside the live bounds.
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-34+. The next free slot is 59; the box index holds 128.
-Live bounds (2026-12-31): `MAP_X0 = -6080, MAP_X1 = 320, MAP_Z0 = -1400, MAP_Z1 = 1680`. The greens baker keeps a green
+south-west series continues at C-34+. The next free slot is 64; the box index holds 128.
+Live bounds (2026-12-31): `MAP_X0 = -6080, MAP_X1 = 760, MAP_Z0 = -1400, MAP_Z1 = 2280`. The greens baker keeps a green
 wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on empty land. Grids over the map (traffic lanes, walkers, collision cells, the soft wall) take their size from
 `MAP_*`: never write a cell count by hand. Three of them had been outgrown, which left streets east of the Waag without traffic.
 
@@ -297,13 +302,15 @@ Phones draw only the coarser levels of detail (`slim()`), so parts under 6 cm ma
 ### 3.1 The future map: zones and who builds what (2026-12-30)
 
 The game will grow from the centrum to greater Amsterdam: Jordaan and the Grachtengordel, Westerpark,
-Bos en Lommer, Oud-West, Geuzenveld/Slotermeer, Slotervaart/Sloterplas, Osdorp/De Aker, Nieuw
-Sloten, Oud-Zuid/De Pijp, Zuidas, Oost, Zeeburg, Nieuwe Meer, Badhoevedorp, Schiphol and Oude Meer.
+Bos en Lommer, Oud-West, Geuzenveld/Slotermeer, Slotervaart/Sloterplas, Osdorp/De Aker,
+Oud-Zuid/De Pijp and the Olympisch Stadion. **The game area is the outline `limit` in `zones.json` (user, 2026-12-31)**: no Schiphol, Badhoevedorp,
+Sloten, Zuidas, Oost or Zeeburg for now; `new_strip.py start` refuses a strip with less than 40% inside it.
 
 - **`data/gtams/zones.json` is the zoning plan** and the only place zones are defined: one entry
   per district with `id`, `name`, a box (`"box": [lat_s, lat_n, lon_w, lon_e]` or
   `"local": [x0, z0, x1, z1]` in metres), `status` and `builder`. Bake it with
-  `python3 tools/bake_gtams_zones.py` → `src/gtams/zones_data.inc` (generated; never hand-edit).
+  `python3 tools/bake_gtams_zones.py` → `src/gtams/zones_data.inc` and `limit.inc` (generated; never hand-edit). The outline is not in a `*_data.inc`
+  on purpose: the passes read every such file, and once took it for one building over the whole city.
 - **Status:** `0` planned, `1` skeleton (streets and water only), `2` building, `3` live.
   The big map names every zone that is not live on dark open land; whatever is built shows, in any zone.
 - **Claiming a zone:** before you start, set `builder` (your unit or agent name) and
