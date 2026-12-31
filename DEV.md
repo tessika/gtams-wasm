@@ -408,6 +408,35 @@ coffeeshops, hotels and attractions per strip; expansion into West.
 - #22 "grafiiti tags" (closed on GitHub 2026-12-31 without a comment, not built: ask before starting): tags on alley walls, house doors and shutters, some stickers, mostly Red Light District, station area and outskirts; part of
   the surface, not stuck on. Request, no debug report needed; photos attached. Medium (shared textures). Recommend: yes, with #15, which needs graffiti too.
 
+**Triage 2026-12-31, eight new issues #25 to #32: NONE approved, discussed with the user first** (user: "users might also report
+wrong things"). All eight are requests with a photo, not fault reports: seven of the eight `*` dumps show no bail and nothing
+suspicious, and all come from builds older than the current one (4d290c3a8e4a, 2f3c3feb7623, ca4101c3f1a3). The x/z below are the
+reporter's own hero position from those dumps, so the *places* are certain; what is missing there is my reading of the code and
+still needs a look in game before anyone builds. Dumps and their screenshots are in `tmp/reports/` (gitignored).
+- #25 "Nieuwe Hoogstraat", stood at (3.7, 241.5), the east end of a street the map already has (baked x[-101, 19] z[199, 248],
+  with STACH at -84.7, 197.9): the ask is the look of the photo. Small to medium, the same work as #18. Recommend: ask which end
+  first, the street is long.
+- #26 "Sint Antoniesbreestraat" (35.7, 327.1) and #28 "Sint Antoniesbreestraat (starting spot)" (16.2, 225.1): the SAME street at
+  its two ends (baked x[5, 45] z[72, 344]), both asking for the photo's buildings and vibe. One job, two reports. Medium.
+  Recommend: yes as a single street pass, under the homes rule (no invented shops on a residential stretch).
+- #27 "Academie for dance and art" (59.0, 360.6): the dump says Jodenbreestraat, not the named school, and no file in the tree knows
+  that name. Unclear what and where: needs the address from the reporter, or a look at their photo, before it can be priced.
+- #29 "museumplein skatepark" (-1174.0, 1604.5), on Museumplein by Honthorststraat: a large park with ramps, half-pipes, bowls,
+  rails and quarter-pipes. The Marnix bowl from #15 is a different place (greens mass GREENS_325, six points at (-1348, -956),
+  Marnixkade) and it does draw, so this is not a duplicate. The only dump of the eight with bails (3, "Knocked off!") and no ground
+  named under the hero: it may also hide a real defect at the park surface. Large. Recommend: yes, but only after those bails are
+  understood.
+- #30 "Vondelpark Bridge" (-1626.2, 1376.8) on park ground where Van Baerlestraat and the Eerste Constantijn Huygensstraat come into
+  the park: a bridge over the park, plus trees of varying heights. The heights already vary (`greens_kit.inc`: trees at
+  10.5 + (h & 31) * .2 m, big trees among the small), so half of this may be there already; the bridge needs the photo to say which
+  crossing. Medium. Recommend: ask, and screenshot the spot before adding anything.
+- #31 "vondelpark lake" (-1678.4, 1403.4) on park and bike path: the lake should look like the photo. C-33 baked a pond for the
+  park, so this reads as dressing rather than a new water body, though no water name sits within 90 m in the baked data. Small.
+  Recommend: yes, after a screenshot of the spot.
+- #32 "westerkerk" (-1181.6, -228.8) on Prinsengracht at its west end: the church and its tower. Already on the roadmap as a
+  landmark to model (C-17 baked the strip; "Westerkerk with its tower" is listed under West). Medium. Recommend: yes, first of the
+  eight — a real landmark people pass often, and it needs no new system, only a builder like the other churches.
+
 **Built from GitHub, 2026-12-31** (approved by the user, closed with a picture, build 541fc99f334e):
 - #13 Rijksmuseum, #14 Madame Tussauds and P&C, #21 Magna Plaza, #24 Noorderkerk: `landmarks2.inc`, one builder each (`lmRijks`,
   `lmTussauds`, `lmMagna`, `lmNoorder`) on the baked footprints. The Rijksmuseum's passage (hall, piers, glass walls, both gable
