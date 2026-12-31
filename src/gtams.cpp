@@ -2442,6 +2442,11 @@ struct GpuMesh {
   GLsizei n = 0;
   std::vector<Chunk> ch;
   std::vector<vec3> wall;
+  float wallMax = 0;  // twice the area of its largest wall triangle
+  void sizeWalls() {
+    wallMax = 0;
+    for (size_t i = 0; i + 2 < wall.size(); i += 3) wallMax = std::max(wallMax, len(cross(wall[i + 1] - wall[i], wall[i + 2] - wall[i])));
+  }
   vec3 c, h;  // vaoI: the same buffers with per-instance attributes; wall: big walls, three corners each; c, h: bounds
   void layout(GLuint &a) const {
     glGenVertexArrays(1, &a);
@@ -2466,6 +2471,7 @@ struct GpuMesh {
     GLenum use = dyn ? GL_STREAM_DRAW : GL_STATIC_DRAW;
     ch = m.ch;
     wall = m.wall;
+    sizeWalls();
     c = (m.lo + m.hi) * .5f;
     h = (m.hi - m.lo) * .5f;
     glBufferData(GL_ARRAY_BUFFER, m.v.size() * sizeof(GVtx), m.v.data(), use);
@@ -2551,6 +2557,7 @@ void FarPage::put(std::vector<std::pair<GpuMesh *, Cooked>> &q, size_t a, size_t
     m.vao = g->vao;
     m.ch = c.ch;
     m.wall = c.wall;
+    m.sizeWalls();
     m.c = (c.lo + c.hi) * .5f;
     m.h = (c.hi - c.lo) * .5f;
     m.n = 0;
@@ -4021,7 +4028,7 @@ struct Renderer {
   }
   Veil veil;
   std::vector<vec4> air_;                                // what FS_AIR needs: the lights in view that show in the air
-  void hang(const Cull &cu, const mat4 &vp, vec3 eye) {  // draws the veil from the walls that fill most of the view
+  __attribute__((noinline)) void hang(const Cull &cu, const mat4 &vp, vec3 eye) {  // draws the veil from the walls that fill most of the view
     struct Q {
       float k;
       const vec3 *p;
@@ -4031,6 +4038,9 @@ struct Renderer {
     veil.begin(vp);
     for (const GpuMesh *m : statics) {
       if (m->wall.empty() || cu.out(m->c, m->h)) continue;
+      const vec3 g{std::max(0.f, fabsf(eye.x - m->c.x) - m->h.x), std::max(0.f, fabsf(eye.y - m->c.y) - m->h.y), std::max(0.f, fabsf(eye.z - m->c.z) - m->h.z)};
+      const float near_ = std::max(4.f, len(g) - .5f * sqrtf(m->wallMax));
+      if (m->wallMax <= .003f * near_ * near_) continue;  // too far for even its largest wall to count (the test below)
       for (size_t i = 0; i < m->wall.size(); i += 3) {
         const vec3 *p = &m->wall[i];
         vec3 n = cross(p[1] - p[0], p[2] - p[0]), e = eye - p[0];
@@ -4049,7 +4059,7 @@ struct Renderer {
     veil.finish();
   }
   // Instances inside a view, grouped by mesh and detail. Writes into `o` to avoid per-frame heap allocations.
-  void pickInto(std::vector<Batch> &o, const Cull &cu, vec3 eye, float small, float fine = 0, float maxD = 1e9f, const Veil *veil = nullptr, int only = -1) {
+  __attribute__((noinline)) void pickInto(std::vector<Batch> &o, const Cull &cu, vec3 eye, float small, float fine = 0, float maxD = 1e9f, const Veil *veil = nullptr, int only = -1) {
     o.clear();
     static std::vector<InstV> by[LODS];
     for (size_t i = 0; i < insts.size();) {
