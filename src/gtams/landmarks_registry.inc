@@ -2,7 +2,7 @@
 // Global scope, after query.inc: the shop passes and the harness ask gtamsLandmarkOf too.
 #include <unordered_map>
 
-enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS, LM_BEURS, LM_BIJENKORF, LM_INDUSTRIA, LM_BEURSPLEIN5, LM_HIRSCH, LM_PARADISO, LM_NOORDER, LM_MAGNA, LM_TUSSAUDS, LM_ANNEXE, LM_RING, LM_MARKTHAL };  // retired: a superseded mass, drawn by nothing
+enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS, LM_BEURS, LM_BIJENKORF, LM_INDUSTRIA, LM_BEURSPLEIN5, LM_HIRSCH, LM_PARADISO, LM_NOORDER, LM_MAGNA, LM_TUSSAUDS, LM_ANNEXE, LM_RING, LM_MARKTHAL, LM_ADAM, LM_EYE };  // retired: a superseded mass, drawn by nothing
 struct GtamsLandmark {
   const char *name;
   const char *unit;  // the unit whose mass it claims (GTAMS_UNITS tag), nullptr: any
@@ -43,6 +43,9 @@ static const GtamsLandmark *gtamsLandmarks(int &n) {
       {"Haring & Zo", "C11", -674.4f, 5.9f, 5.f, LM_RETIRED},
       {"Haringhandel Jonk", "C12", -651.5f, 432.4f, 5.f, LM_RETIRED},
       {"Centrale Markthal", "FILL", -2354.f, -670.f, 5000.f, LM_MARKTHAL},
+      {"A'DAM Toren", "C41", 120.f, -1236.f, 1000.f, LM_ADAM},
+      {"EYE Filmmuseum", "C41", 40.f, -1280.f, 3000.f, LM_EYE},
+      {"EYE terrace", "C41", 73.6f, -1258.1f, 50.f, LM_RETIRED},  // drawn with EYE
       {"A10", "RING", 0, 0, 0, LM_RING},  // every slab of the unit (below)
   };
   n = (int)(sizeof L / sizeof L[0]);

@@ -1,0 +1,829 @@
+{
+  "unit": "C-41",
+  "part": 8,
+  "origin": {
+    "lat": 52.37273788629033,
+    "lon": 4.900350012096773,
+    "note": "De Waag OSM centroid, unchanged"
+  },
+  "osm_bbox_swne": [
+    52.37952,
+    4.89411,
+    52.38465,
+    4.90571
+  ],
+  "strip": {
+    "x0": -380.0,
+    "x1": 320.0,
+    "z0": -1280.0,
+    "z1": -800.0
+  },
+  "seams": {
+    "west": "x = 60 (C-03 east edge; C-03 owns x <= 60)",
+    "south": "z = -340 (base north edge; base owns z >= -340)",
+    "north": "z = -800 (live MAP_Z0)",
+    "east": "x = 320 (live MAP_X1)"
+  },
+  "frontage_rule": {
+    "frontage_m": 16.0,
+    "skipped_interior": 4
+  },
+  "seam_continuation_way_ids": [
+    12849501,
+    86495023,
+    115726820,
+    601018471,
+    601018474,
+    601018486,
+    608921300
+  ],
+  "osm_way_ids": {
+    "streets_emitted": [
+      7375497,
+      7376039,
+      7376154,
+      7376158,
+      7376166,
+      12849501,
+      21821634,
+      28770886,
+      36950470,
+      38343337,
+      38343339,
+      38343340,
+      38343341,
+      38572023,
+      45355341,
+      46155280,
+      46155281,
+      67498387,
+      86495023,
+      115726820,
+      122769728,
+      174439372,
+      174439374,
+      183430626,
+      206275753,
+      206275754,
+      225435314,
+      227917823,
+      238448648,
+      312969440,
+      318049060,
+      321133061,
+      321294514,
+      321294518,
+      327998914,
+      340120620,
+      360266595,
+      360266596,
+      362101840,
+      381931788,
+      382853412,
+      382853413,
+      382853414,
+      382853416,
+      385736152,
+      393675629,
+      393675633,
+      456808888,
+      504938884,
+      526583461,
+      547532246,
+      547532247,
+      549577661,
+      601018462,
+      601018465,
+      601018467,
+      601018471,
+      601018472,
+      601018474,
+      601018475,
+      601018486,
+      601018489,
+      605729047,
+      605729050,
+      606417384,
+      606417385,
+      608921300,
+      609940679,
+      609962724,
+      621795576,
+      621795577,
+      621795579,
+      631880474,
+      645520903,
+      688170270,
+      738207528,
+      738207529,
+      738357504,
+      738357505,
+      738357507,
+      738357520,
+      738357521,
+      799407288,
+      801981718,
+      815395978,
+      828254342,
+      841987209,
+      879822417,
+      892869723,
+      892869730,
+      892869750,
+      892869752,
+      892869753,
+      903558663,
+      923175546,
+      974062652,
+      974062686,
+      1014938174,
+      1014938179,
+      1014938180,
+      1014938182,
+      1014938183,
+      1014938185,
+      1102701075,
+      1102701076,
+      1120984228,
+      1155023476,
+      1194937185,
+      1206726839,
+      1206982672,
+      1206982673,
+      1206982674,
+      1207014115,
+      1207014116,
+      1207014117,
+      1207014118,
+      1207014126,
+      1207014153,
+      1207503222,
+      1207525443,
+      1207525444,
+      1207525445,
+      1207525446,
+      1207525449,
+      1207525457,
+      1208047818,
+      1208047819,
+      1208047820,
+      1208115777,
+      1208115801,
+      1208115802,
+      1208115804,
+      1208116982,
+      1208116983,
+      1208825043,
+      1208825044,
+      1208825045,
+      1208889168,
+      1208889181,
+      1208889185,
+      1208889187,
+      1212526086,
+      1228523022,
+      1239725895,
+      1239725904,
+      1239725916,
+      1239725917,
+      1292361112,
+      1292361113,
+      1293430940,
+      1293430941,
+      1293430942,
+      1293430943,
+      1293467013,
+      1293653560,
+      1293653562,
+      1296633632,
+      1296633633,
+      1296633634,
+      1296633635,
+      1296633636,
+      1296633638,
+      1296633643,
+      1296633644,
+      1296633645,
+      1296633646,
+      1296633647,
+      1296633648,
+      1320959970,
+      1349133944,
+      1358121406,
+      1537650452,
+      1575347579,
+      1575347580,
+      1575347581,
+      1575347585,
+      1590184994,
+      1590184995
+    ],
+    "bridges_emitted": [
+      38343339,
+      38343340,
+      38343341,
+      38572023,
+      46104269,
+      46155281,
+      67498391,
+      143158876,
+      143163511,
+      312969436,
+      326971930,
+      328208284,
+      328331727,
+      328331728,
+      385736152,
+      547532246,
+      549577661,
+      549577662,
+      601018472,
+      738357505,
+      892869750,
+      892869752,
+      892869753,
+      1206982673,
+      1207014117,
+      1207014153
+    ],
+    "waters_emitted": [
+      55343293,
+      55343296,
+      55343312,
+      74080316,
+      108364844
+    ],
+    "masses_emitted": [
+      -207726082,
+      -207726081,
+      -207726080,
+      -180357884,
+      -180357883,
+      -180357882,
+      -180357881,
+      -180357880,
+      44824166,
+      44824383,
+      44824385,
+      44824393,
+      44824396,
+      44824402,
+      57859690,
+      57862513,
+      127505497,
+      170126478,
+      174440624,
+      266625960,
+      266626032,
+      266626321,
+      269124499,
+      269124500,
+      269296440,
+      490967874,
+      490968127,
+      490968129,
+      593068474,
+      998181851,
+      1206726812,
+      1206726843,
+      1206943849,
+      1207014127,
+      1207503211,
+      1207503213,
+      1207503214,
+      1207525453,
+      1208148011,
+      1208148012,
+      1208148013
+    ]
+  },
+  "skipped": [
+    {
+      "reason": "street-prior",
+      "id": 7376107,
+      "name": "Nieuwe Westerdokstraat"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 313016874,
+      "name": "Cuyperspassage"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 382853417,
+      "name": "Cuyperspassage"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523193,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523199,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523208,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523214,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523259,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523274,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 424523280,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 451398579,
+      "name": "IJ-hal"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 452780359,
+      "name": "IJ-passage"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 452780360,
+      "name": "IJ-hal"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 452780364,
+      "name": "Westtunnel"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 452780366,
+      "name": "IJ-hal"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 452780367,
+      "name": "Westtunnel"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499128,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499134,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499139,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499141,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499147,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 589499148,
+      "name": ""
+    },
+    {
+      "reason": "street-prior",
+      "id": 609997805,
+      "name": "Nieuwe Westerdokstraat"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 747814456,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 747814457,
+      "name": "IJ-passage"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 892869733,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 892869740,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 892869746,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 892869747,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 892869748,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 892869749,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 892869751,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 892869754,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 892869755,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 892869757,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 892869759,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1009024172,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1009024174,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1014938186,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702612,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1053702613,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1206660503,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1206660504,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1206660505,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1206660508,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1206660518,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1206660519,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1206660520,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1206660521,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1207470350,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1207503223,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1207525447,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1207525448,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1207525454,
+      "name": ""
+    },
+    {
+      "reason": "street-strip",
+      "id": 1239725901,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590268034,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590403209,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590403210,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590403211,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1590403212,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1594649150,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1594649151,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1594649152,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1594649153,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1594649154,
+      "name": ""
+    },
+    {
+      "reason": "street-indoor",
+      "id": 1594649155,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 513172555,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 513172583,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 513172591,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 513172594,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 513172595,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 513172596,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 513172597,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532251,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532253,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532257,
+      "name": "Spoor 12"
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532260,
+      "name": "Spoor 11"
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532262,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532267,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532268,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532269,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532271,
+      "name": "Spoor 7"
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532272,
+      "name": "Spoor 4"
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532273,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532275,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532276,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532279,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532281,
+      "name": ""
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 547532282,
+      "name": "Spoor 1"
+    },
+    {
+      "reason": "bridge-prior",
+      "id": 608921300,
+      "name": "Vluchthavenbrug"
+    },
+    {
+      "reason": "bridge-skip",
+      "id": 1565552233,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 174454540,
+      "name": "Paleis van Justitie"
+    },
+    {
+      "reason": "building-prior",
+      "id": 266625982,
+      "name": ""
+    },
+    {
+      "reason": "building-prior",
+      "id": 266626006,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 266626048,
+      "name": ""
+    },
+    {
+      "reason": "building-interior",
+      "id": 280834052,
+      "name": ""
+    },
+    {
+      "reason": "building-kind",
+      "id": 547532265,
+      "name": "roof"
+    },
+    {
+      "reason": "building-kind",
+      "id": 547532266,
+      "name": "roof"
+    },
+    {
+      "reason": "building-interior",
+      "id": 1160553257,
+      "name": ""
+    },
+    {
+      "reason": "building-kind",
+      "id": 1208115783,
+      "name": "roof"
+    },
+    {
+      "reason": "building-kind",
+      "id": 1208889164,
+      "name": "roof"
+    },
+    {
+      "reason": "building-interior",
+      "id": 1306199415,
+      "name": ""
+    }
+  ],
+  "clearance_m": {},
+  "corridor_guard": {
+    "module": "tools/gtams_corridor.py",
+    "clearance_m": 0.75,
+    "drop_fraction": 0.55,
+    "min_area": 12.0
+  },
+  "notes": [
+    "East band: the hole between C-03 (west), the base (south) and the live north/east bounds, inside the live map bounds.",
+    "Frontage rule (user 2026-12-29): only street-fronting buildings are baked; block-interior footprints (courtyards, gardens, yards) are skipped so the map stays light. Count logged under frontage_rule.skipped_interior.",
+    "Ways already emitted by base/c01..c06 are not restacked, except seam continuations: a prior way crossing into this strip is re-emitted clipped to this strip only, meeting the prior half exactly at the seam.",
+    "Prins Hendrikkade keeps the distributor profile so both seam halves at x = 60 carry the same ribbon class.",
+    "Indoor, covered, tunnel and elevated ways stay out of the street graph (sealed-route defect).",
+    "Masses use the corridor guard: footprints are clipped away from public way corridors and dropped when mostly corridor.",
+    "Swallow guard: no street centreline may sit inside a mass.",
+    "Visual references: real Oosterdok geography \u2014 Prins Hendrikkade east of Centraal, Geldersekaade canal blocks, steeg network between blocks (OSM ways listed above)."
+  ]
+}

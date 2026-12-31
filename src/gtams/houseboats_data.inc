@@ -629,6 +629,7 @@ static const GtamsHouseboat GTAMS_HOUSEBOATS[] = {
     {298.8f, 1055.1f, 2.856f, 12.7f, 3.5f},
     {303.6f, 165.7f, 2.491f, 19.6f, 4.2f},
     {304.0f, 8.3f, -2.392f, 27.8f, 4.9f},
+    {307.4f, -1016.4f, -2.316f, 20.7f, 6.0f},
     {307.8f, 169.0f, 2.532f, 24.4f, 4.3f},
     {309.7f, -43.4f, 0.743f, 12.0f, 6.0f},
     {320.2f, -33.8f, -2.412f, 14.5f, 6.0f},
@@ -643,4 +644,4 @@ static const GtamsHouseboat GTAMS_HOUSEBOATS[] = {
     {353.5f, 133.1f, -0.595f, 15.0f, 3.0f},
     {355.3f, 137.3f, -0.595f, 25.0f, 5.0f},
 };
-static const int GTAMS_HOUSEBOATS_N = 640;
+static const int GTAMS_HOUSEBOATS_N = 641;

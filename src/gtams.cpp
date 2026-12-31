@@ -5177,6 +5177,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c34_data.inc"
 #include "gtams/c36_data.inc"
 #include "gtams/c40_data.inc"
+#include "gtams/c41_data.inc"
 #include "gtams/hand_data.inc"
 #include "gtams/ring_data.inc"
 #include "gtams/fill_data.inc"
@@ -29547,13 +29548,26 @@ struct Kit {
     // A-01 has no Manhattan rivers. Carry a quiet ground plane out past the map so the square does not end in the Hudson.
     MB gm = mb();
     gm.st = S(0x5a534c, M_PAVER, .92f);
-    const float gy = -.04f;
-    for (float z = -2400; z < 2400; z += 200)
-      for (float x = -2400; x < 2400; x += 200) {
-        float x2 = x + 200, z2 = z + 200;
-        if (x2 > MAP_X0 && x < MAP_X1 && z2 > MAP_Z0 && z < MAP_Z1) continue;
+    const float gy = WATER_Y - .3f;
+    std::vector<float> gx, gz;  // the plane's grid lines: every 200 m, and the map's own edges, so it reaches right up to them
+    for (float v = -2400 + MAP_X0; v <= MAP_X1 + 2400; v += 200) gx.push_back(v);
+    for (float v = -2400 + MAP_Z0; v <= MAP_Z1 + 2400; v += 200) gz.push_back(v);
+    for (float v : {MAP_X0, MAP_X1}) gx.push_back(v);
+    for (float v : {MAP_Z0, MAP_Z1}) gz.push_back(v);
+    std::sort(gx.begin(), gx.end()), std::sort(gz.begin(), gz.end());
+    for (size_t j = 0; j + 1 < gz.size(); j++)
+      for (size_t i = 0; i + 1 < gx.size(); i++) {
+        const float x = gx[i], x2 = gx[i + 1], z = gz[j], z2 = gz[j + 1];
+        if (x2 - x < .1f || z2 - z < .1f || (x2 > MAP_X0 && x < MAP_X1 && z2 > MAP_Z0 && z < MAP_Z1)) continue;
         gm.quad({x, gy, z2}, {x2, gy, z2}, {x2, gy, z}, {x, gy, z});
       }
+    gm.st = S(0x1c333d, M_PLAIN, .12f);  // the IJ runs on past the edge
+    for (int i = 0; i < HARB_FAR_N; i++) {
+      const vec2 *t = HARB_FAR[i];
+      const vec3 A{t[0].x, WATER_Y, t[0].y}, B{t[1].x, WATER_Y, t[1].y}, C{t[2].x, WATER_Y, t[2].y};
+      if (cross(B - A, C - A).y > 0) gm.quad(A, B, C, C);
+      else gm.quad(A, C, B, B);
+    }
     return;
 #endif
     MB m = mb();
@@ -31176,6 +31190,7 @@ struct Kit {
 #include "gtams/torensluis.inc"
 #include "gtams/rail.inc"
 #include "gtams/yard.inc"
+#include "gtams/ij.inc"
 #include "gtams/ring.inc"
 #include "gtams/landmarks.inc"         // Royal Palace, Centraal and its sheds: claimed masses with their own models
 #include "gtams/house_fronts.inc"      // the facade library on the centre's street and canal walls
@@ -31216,6 +31231,7 @@ struct Kit {
 #include "gtams/c34_kit.inc"
 #include "gtams/c36_kit.inc"
 #include "gtams/c40_kit.inc"
+#include "gtams/c41_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31642,6 +31658,7 @@ struct World {
           k.gtamsC34Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC36Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC40Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC41Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
           ts[18] = emscripten_get_now();
@@ -31723,6 +31740,7 @@ struct World {
         k.gtamsC34Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC36Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC40Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC41Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
@@ -31819,6 +31837,7 @@ struct World {
         k.gtamsC34Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC36Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC40Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC41Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsRing(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);

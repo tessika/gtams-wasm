@@ -11,7 +11,7 @@ D = lambda *p: os.path.join(ROOT, *p)
 sys.path.insert(0, D("tools"))
 sp = importlib.util.spec_from_file_location("a01", D("tools/bake_gtams_a01.py")); A01 = importlib.util.module_from_spec(sp); sp.loader.exec_module(A01)
 OUT, SRC = D("src/gtams/harbour_data.inc"), D("data/gtams/harbour_osm.json")
-KEEP = {8387516, 108364844, 8878552}  # Open Havenfront, IJ, Oosterdok
+KEEP = {8387516, 108364844, 8878552, 74080316, 55343296, 55343312, 55343293}  # Open Havenfront, IJ, Oosterdok, Westertoegang, Tolhuiskanaal, Sixhaven
 LIST = "--list" in sys.argv
 
 
@@ -95,4 +95,19 @@ with open(OUT, "w") as f:
     f.write("static const GtamsWater HARB_WATERS[] = {\n")
     for k, (p, t) in enumerate(rows): f.write(f"    {{HARB_WATER_{k}, {len(p)}, HARB_WATER_{k}_TRI, {len(t)}}},\n")
     f.write(f"}};\nstatic const int HARB_WATERS_N = {len(rows)};\n")
+    # the same water past the edge of the map, for the horizon (`horizon` in gtams.cpp)
+    b = [float(v) for v in re.search(r"MAP_X0 = (-?\d+), MAP_X1 = (-?\d+), MAP_Z0 = (-?\d+), MAP_Z1 = (-?\d+);", open(D("src/gtams.cpp")).read()).groups()]
+    far = unary_union([shape(e) for e in json.load(open(SRC))["elements"]]).buffer(4).intersection(box(b[0] - 1500, b[2] - 1500, b[1] + 1800, b[3])).difference(box(b[0], b[2], b[1], b[3])).simplify(3)
+    tri, todo = [], [far]
+    while todo:
+        q = todo.pop()
+        if q.geom_type != "Polygon": todo += [k for k in q.geoms if k.geom_type == "Polygon"]; continue
+        if q.area < 300: continue
+        if q.interiors:
+            x = Polygon(q.interiors[0]).representative_point().x; w = q.bounds
+            todo += [q.intersection(box(w[0], w[1], x, w[3])), q.intersection(box(x, w[1], w[2], w[3]))]; continue
+        p = list(q.exterior.coords)[:-1]; p = p if q.exterior.is_ccw else p[::-1]
+        tri += [[p[i] for i in t] for t in A01.earclip(p)]
+    f.write("static const vec2 HARB_FAR[][3] = {\n" + "".join("  {" + ", ".join(f"{{{x:.0f}, {z:.0f}}}" for x, z in t) + "},\n" for t in tri) + f"}};\nstatic const int HARB_FAR_N = {len(tri)};\n")
+print(f"harbour: {len(tri)} triangles past the edge")
 print(f"harbour: {len(rows)} pieces, {sum(q.area for q in parts):.0f} m2")

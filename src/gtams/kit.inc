@@ -187,6 +187,7 @@
     for (int i = 0; i < n; i++) {
       vec2 a = p[i], b = p[(i + 1) % n];
       if (offTile(std::min(a.x, b.x), std::max(a.x, b.x), std::min(a.y, b.y), std::max(a.y, b.y))) continue;
+      if ((a.x == b.x && (a.x <= MAP_X0 || a.x >= MAP_X1)) || (a.y == b.y && (a.y <= MAP_Z0 || a.y >= MAP_Z1))) continue;  // the edge of the map: `horizon` carries the water on
       if (a.x == b.x || a.y == b.y) {  // where two map strips cut one canal: water goes on, no quay there
         bool open = true;
         for (float k : {.1f, .5f, .9f})

@@ -517,6 +517,29 @@ void lmShed(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fin
       }
     }
   }
+  // AMSTERDAM in red glass on the roof over the bus station, to be read from the IJ
+  {
+    static const char *const glyph[] = {"010101111101101", "101111111101101", "111100111001111", "111010010010010", "111100110100111", "110101110101101", "110101101101110"};  // A M S T E R D, 3 x 5
+    static const int text[] = {0, 1, 2, 3, 4, 5, 6, 0, 1};
+    const float s = o.u.x > 0 ? -1.f : 1.f, sv = o.v.y > 0 ? -1.f : 1.f, cell = 4.1f, vc = sv * o.hv * .5f, half = o.hv * .5f;
+    auto R = [&](float t, float q) {  // t metres along the word, q 0..1 up the slope facing the water
+      const float g = PI * lerp(.13f, .40f, q), v = vc + sv * cosf(g) * (half + .3f);
+      const vec2 w = o.c + o.u * (s * t) + o.v * v;
+      return vec3{w.x, spring + sinf(g) * (rise + .3f), w.y};
+    };
+    MB m = mb();
+    m.st = S(0xc01418, M_GLOW, .3f, .22f);
+    for (int c = 0; c < 9; c++)
+      for (int k = 0; k < 15; k++) {
+        if (glyph[text[c]][k] != '1') continue;
+        const float t0 = (c - 4.5f) * cell * 4 + (k % 3) * cell + cell * .5f, t1 = t0 + cell;
+        const float q1 = 1 - (k / 3) / 5.f, q0 = q1 - .2f;
+        const vec3 A = R(t0, q0), B = R(t1, q0), C = R(t1, q1), D = R(t0, q1);
+        if (!lmIn({(A.x + C.x) * .5f, (A.z + C.z) * .5f}, x0, x1, z0, z1)) continue;
+        if (cross(B - A, D - A).y > 0) m.quad(A, B, C, D);
+        else m.quad(A, D, C, B);
+      }
+  }
   // trains at the platforms: two Intercitys and a Sprinter
   static const float train[][4] = {{0, -.24f, -52, 0}, {1, .24f, 18, 0}, {1, -.66f, -88, 1}};  // vault, place across it, front along it, kind
   for (auto &t : train)
@@ -1279,6 +1302,8 @@ void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, b
     case LM_AMERICAN: lmCivic(b, x0, x1, z0, z1, fine, 0x9a5a3a, 0xd8c4a0, 21.f, {-1240.f, 975.f}, false, true); break;
     case LM_HIRSCH: lmHirsch(b, x0, x1, z0, z1, fine); break;
     case LM_PARADISO: lmParadiso(b, x0, x1, z0, z1, fine); break;
+    case LM_ADAM: lmAdam(b, x0, x1, z0, z1, fine); break;  // (ij.inc)
+    case LM_EYE: lmEye(b, x0, x1, z0, z1, fine); break;
     case LM_MARKTHAL: lmMarkthal(b, x0, x1, z0, z1, fine); break;  // (yard.inc)
     case LM_RIJKS: lmRijks(b, x0, x1, z0, z1, fine); break;  // (landmarks2.inc, like the next three)
     case LM_NOORDER: lmNoorder(b, x0, x1, z0, z1, fine); break;

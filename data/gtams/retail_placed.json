@@ -3745,6 +3745,19 @@
    "corridor": -1.0
   },
   {
+   "id": "osm-pancakesamsterdam-20--870",
+   "brand": "Pancakes Amsterdam",
+   "address": "De Ruijterkade 35",
+   "sign": "Pancakes Amsterdam",
+   "x": -20.6,
+   "z": -870.5,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "De Ruijterkade",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-puccinibomboni-119-501",
    "brand": "Puccini Bomboni",
    "address": "Staalstraat 21",
@@ -7450,6 +7463,19 @@
    "corridor": -1.0
   },
   {
+   "id": "osm-wagamama-40--830",
+   "brand": "Wagamama",
+   "address": "De Ruijterkade 36B",
+   "sign": "Wagamama",
+   "x": -40.3,
+   "z": -830.7,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "De Ruijterkade",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-dvijffvlieghen-795-351",
    "brand": "d'Vijff Vlieghen",
    "address": "Spuistraat 294-302",
@@ -8425,10 +8451,23 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn-1770-1666",
+   "id": "fill-albertheijn--309--1247",
    "brand": "Albert Heijn",
    "address": "Amsterdam",
    "sign": "Albert Heijn",
+   "x": 309.9,
+   "z": -1247.3,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "",
+   "corridor": -1.0
+  },
+  {
+   "id": "fill-jumbo-1770-1666",
+   "brand": "Jumbo",
+   "address": "Amsterdam",
+   "sign": "Jumbo",
    "x": -1770.7,
    "z": 1666.7,
    "inside": 1,
@@ -8438,10 +8477,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-jumbo-1966--804",
-   "brand": "Jumbo",
+   "id": "fill-albertheijn-1966--804",
+   "brand": "Albert Heijn",
    "address": "Amsterdam",
-   "sign": "Jumbo",
+   "sign": "Albert Heijn",
    "x": -1966.5,
    "z": -804.5,
    "inside": 1,
@@ -8477,10 +8516,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn-1501--603",
-   "brand": "Albert Heijn",
+   "id": "fill-jumbo-1501--603",
+   "brand": "Jumbo",
    "address": "Amsterdam",
-   "sign": "Albert Heijn",
+   "sign": "Jumbo",
    "x": -1501.1,
    "z": -603.5,
    "inside": 1,
@@ -8490,10 +8529,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-jumbo-1301-1616",
-   "brand": "Jumbo",
+   "id": "fill-albertheijn-1301-1616",
+   "brand": "Albert Heijn",
    "address": "Amsterdam",
-   "sign": "Jumbo",
+   "sign": "Albert Heijn",
    "x": -1301.1,
    "z": 1616.7,
    "inside": 1,
@@ -8529,10 +8568,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn-115-1216",
-   "brand": "Albert Heijn",
+   "id": "fill-jumbo-115-1216",
+   "brand": "Jumbo",
    "address": "Amsterdam",
-   "sign": "Albert Heijn",
+   "sign": "Jumbo",
    "x": -115.8,
    "z": 1216.7,
    "inside": 1,
@@ -8542,10 +8581,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-jumbo-1503--24",
-   "brand": "Jumbo",
+   "id": "fill-albertheijn-1503--24",
+   "brand": "Albert Heijn",
    "address": "Amsterdam",
-   "sign": "Jumbo",
+   "sign": "Albert Heijn",
    "x": -1503.4,
    "z": -24.5,
    "inside": 1,
@@ -8581,10 +8620,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn--282-791",
-   "brand": "Albert Heijn",
+   "id": "fill-jumbo--282-791",
+   "brand": "Jumbo",
    "address": "Amsterdam",
-   "sign": "Albert Heijn",
+   "sign": "Jumbo",
    "x": 282.6,
    "z": 791.0,
    "inside": 1,
@@ -8594,10 +8633,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-jumbo-2909--498",
-   "brand": "Jumbo",
+   "id": "fill-albertheijn-2909--498",
+   "brand": "Albert Heijn",
    "address": "Amsterdam",
-   "sign": "Jumbo",
+   "sign": "Albert Heijn",
    "x": -2909.9,
    "z": -498.8,
    "inside": 1,
@@ -8633,10 +8672,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn-2328--301",
-   "brand": "Albert Heijn",
+   "id": "fill-jumbo-2328--301",
+   "brand": "Jumbo",
    "address": "Amsterdam",
-   "sign": "Albert Heijn",
+   "sign": "Jumbo",
    "x": -2328.6,
    "z": -301.9,
    "inside": 1,
@@ -8646,10 +8685,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-jumbo-2050-1278",
-   "brand": "Jumbo",
+   "id": "fill-albertheijn-2050-1278",
+   "brand": "Albert Heijn",
    "address": "Amsterdam",
-   "sign": "Jumbo",
+   "sign": "Albert Heijn",
    "x": -2050.4,
    "z": 1278.0,
    "inside": 1,
@@ -8685,10 +8724,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn-1307--852",
-   "brand": "Albert Heijn",
+   "id": "fill-jumbo-1307--852",
+   "brand": "Jumbo",
    "address": "Amsterdam",
-   "sign": "Albert Heijn",
+   "sign": "Jumbo",
    "x": -1307.7,
    "z": -852.8,
    "inside": 1,
@@ -8698,10 +8737,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-jumbo-3696--289",
-   "brand": "Jumbo",
+   "id": "fill-albertheijn-3696--289",
+   "brand": "Albert Heijn",
    "address": "Amsterdam",
-   "sign": "Jumbo",
+   "sign": "Albert Heijn",
    "x": -3696.7,
    "z": -289.4,
    "inside": 1,
@@ -8737,10 +8776,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn-1336--359",
-   "brand": "Albert Heijn",
+   "id": "fill-jumbo-1336--359",
+   "brand": "Jumbo",
    "address": "Amsterdam",
-   "sign": "Albert Heijn",
+   "sign": "Jumbo",
    "x": -1336.8,
    "z": -359.3,
    "inside": 1,
@@ -8750,10 +8789,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-jumbo-1191-616",
-   "brand": "Jumbo",
+   "id": "fill-albertheijn-1191-616",
+   "brand": "Albert Heijn",
    "address": "Amsterdam",
-   "sign": "Jumbo",
+   "sign": "Albert Heijn",
    "x": -1191.7,
    "z": 616.8,
    "inside": 1,
@@ -8789,10 +8828,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn-2032-1007",
-   "brand": "Albert Heijn",
+   "id": "fill-jumbo-2032-1007",
+   "brand": "Jumbo",
    "address": "Amsterdam",
-   "sign": "Albert Heijn",
+   "sign": "Jumbo",
    "x": -2032.5,
    "z": 1007.1,
    "inside": 1,
@@ -8802,10 +8841,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-jumbo-597--1185",
-   "brand": "Jumbo",
+   "id": "fill-albertheijn-597--1185",
+   "brand": "Albert Heijn",
    "address": "Amsterdam",
-   "sign": "Jumbo",
+   "sign": "Albert Heijn",
    "x": -597.3,
    "z": -1185.6,
    "inside": 1,
@@ -8841,10 +8880,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn-787-1665",
-   "brand": "Albert Heijn",
+   "id": "fill-jumbo-787-1665",
+   "brand": "Jumbo",
    "address": "Amsterdam",
-   "sign": "Albert Heijn",
+   "sign": "Jumbo",
    "x": -787.3,
    "z": 1665.4,
    "inside": 1,
@@ -8854,10 +8893,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-jumbo-898--269",
-   "brand": "Jumbo",
+   "id": "fill-albertheijn-898--269",
+   "brand": "Albert Heijn",
    "address": "Amsterdam",
-   "sign": "Jumbo",
+   "sign": "Albert Heijn",
    "x": -898.9,
    "z": -269.9,
    "inside": 1,
@@ -8893,10 +8932,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn-778-257",
-   "brand": "Albert Heijn",
+   "id": "fill-jumbo-778-257",
+   "brand": "Jumbo",
    "address": "Amsterdam",
-   "sign": "Albert Heijn",
+   "sign": "Jumbo",
    "x": -778.4,
    "z": 257.5,
    "inside": 1,
@@ -8906,10 +8945,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-jumbo-2948--179",
-   "brand": "Jumbo",
+   "id": "fill-albertheijn-2948--179",
+   "brand": "Albert Heijn",
    "address": "Amsterdam",
-   "sign": "Jumbo",
+   "sign": "Albert Heijn",
    "x": -2948.7,
    "z": -179.3,
    "inside": 1,
