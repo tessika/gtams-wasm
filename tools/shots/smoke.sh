@@ -42,3 +42,6 @@ if len(files) < 3: print('smoke FAIL: missing shots'); bad += 1
 print('smoke: PASS' if not bad else 'smoke: FAIL - do not push this bundle')
 sys.exit(1 if bad else 0)
 PY
+rc=$?
+[ $rc = 0 ] && rm -rf "$OUT"  # the pictures stay only when something is wrong
+exit $rc

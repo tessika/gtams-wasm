@@ -400,7 +400,7 @@ coffeeshops, hotels and attractions per strip; expansion into West.
   squares; parks place theirs along the paths (`greens_kit.inc`). New tourist spots: add a row, no new meshes.
 - #18 "Jordaan Neighborhood": the narrow Jordaan streets round (-1275, -532) should feel like the photo: small shopfronts, striped awnings, benches
   and flags at the door, brick paving, few cars. Debug report and photo attached. Medium. Recommend: yes, with awnings and fronts the game already has.
-- #22 "grafiiti tags": tags on alley walls, house doors and shutters, some stickers, mostly Red Light District, station area and outskirts; part of
+- #22 "grafiiti tags" (closed on GitHub 2026-12-31 without a comment, not built: ask before starting): tags on alley walls, house doors and shutters, some stickers, mostly Red Light District, station area and outskirts; part of
   the surface, not stuck on. Request, no debug report needed; photos attached. Medium (shared textures). Recommend: yes, with #15, which needs graffiti too.
 
 **Built from GitHub, 2026-12-31** (approved by the user, closed with a picture, build 541fc99f334e):
