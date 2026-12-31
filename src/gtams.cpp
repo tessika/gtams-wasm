@@ -117,6 +117,7 @@ struct quat {
 static inline vec2 operator+(vec2 a, vec2 b) { return {a.x + b.x, a.y + b.y}; }
 static inline vec2 operator-(vec2 a, vec2 b) { return {a.x - b.x, a.y - b.y}; }
 static inline vec2 operator*(vec2 a, float s) { return {a.x * s, a.y * s}; }
+static inline float dot(vec2 a, vec2 b) { return a.x * b.x + a.y * b.y; }
 static inline vec3 operator+(vec3 a, vec3 b) { return {a.x + b.x, a.y + b.y, a.z + b.z}; }
 static inline vec3 operator-(vec3 a, vec3 b) { return {a.x - b.x, a.y - b.y, a.z - b.z}; }
 static inline vec3 operator-(vec3 a) { return {-a.x, -a.y, -a.z}; }
@@ -135,7 +136,6 @@ static inline vec3 &operator*=(vec3 &a, float s) {
   a = a * s;
   return a;
 }
-static inline float dot(vec2 a, vec2 b) { return a.x * b.x + a.y * b.y; }
 static inline float dot(vec3 a, vec3 b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 static inline vec3 cross(vec3 a, vec3 b) { return {a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x}; }
 static inline float len(vec2 a) { return sqrtf(dot(a, a)); }
@@ -7500,6 +7500,9 @@ struct Kit {
       tHot, tWork, tMenu, tCabDoor, tPoliceDoor, tVan, tTruck, tBlade[8], tPole[2], tBanner, tBanner2, tDock, tSteel, tFlag, tDJ, tShuttle, tChalk[2], tCrown,
       tFresh, tMeter, tCD, tHydro;
 #if GTAMS
+  inline static vec4 tConcertgebouw[3];  // the name of the Concertgebouw, one red show banner
+#endif
+#if GTAMS
   inline static vec4 tMLogo;  // Amsterdam metro roundel
   inline static vec4 tMetroAt[7];  // name boards of the stations past the Nieuwmarkt
 #endif
@@ -7923,6 +7926,18 @@ struct Kit {
     tParadiso = A.add(620, 100, [](Paint &p) {
       p.all(0x0d0d10);
       p.text("PARADISO", F_FUTURA, 84, 310, 50, 0xfff4d8, 560);
+    });
+    tConcertgebouw[0] = A.add(760, 50, [](Paint &p) {  // CONCERT-GEBOUW: cut to the proportion of the strip of entablature it
+      p.all(0xe4dcc8);                                 // is drawn on, or the letters come out stretched and sliced (2026-12-31)
+      p.frame(0xb9b2a2, 2, 1.5f);
+      p.text("CONCERT-GEBOUW", F_COPPER, 38, 380, 25, 0x6a4a18, 730, 0, 0x3a2a10, 1.2f);
+    });
+    tConcertgebouw[2] = A.add(300, 950, [](Paint &p) {  // a red show banner: its panel first, the letters on top
+      CGContextClearRect(p.g, CGRectMake(0, 0, p.w, p.h));
+      p.all(0xc8202c);
+      p.frame(0xe9e3d3, 4, 6);
+      p.text("CONCERT-GEBOUW", F_FUTURA, 40, 150, 860, 0xf4f2ea, 270);
+      p.text("MAJOR ORCHESTRA", F_HELV, 24, 150, 810, 0xf4f2ea, 270);
     });
 #endif
     tGate = A.add(256, 256, [](Paint &p) {

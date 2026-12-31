@@ -1075,6 +1075,256 @@ void lmHirsch(const GtamsMass &b, float x0, float x1, float z0, float z1, bool f
   m.ball(c + vec3{0, 4.1f, 0}, {3.8f, 1.7f, 3.8f}, 16, 6);
 }
 
+// ---- Concertgebouw (Museumplein 9) ----
+// A.L. van Gendt's concert hall (1883-86): red brick striped with natural stone, a wide temple front on Museumplein.
+// The front: two corner pavilions under steep mansards with iron cresting, a central six-column portico standing on
+// an arched loggia wall; its entablature carries the name, above it a big pediment and on its ridge the golden lyre.
+// The hall itself stands behind the front block with its round end (the curved back); along Museumplein a glass wing.
+// Heights and metres after Wikimedia Commons photographs of the front; the OSM footprint is the one claimed.
+void lmConcertgebouw(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
+  const unsigned BRICK = 0x7d4a3c, BRED = 0x8f5642, STONE = 0xc9c2b2, SLATE = 0x47505a;
+  const float HC = 15.6f, HP = 18.5f, H2 = 21.3f, H3 = 23.9f, HPED = 23.5f;  // eaves, entablature top, mansards, pavilions, pediment apex
+  const Finish wall = S(BRICK, M_BRICK, .9f), red = S(BRED, M_BRICK, .85f), stone = S(STONE, M_STONE, .8f),
+               slate = S(SLATE, M_ROOF, .55f), white = S(0xe8e2d4, M_STONE, .7f),
+               glass = S(0x2a343c, M_PLAIN, .15f), gold = S(0xd8a83c, M_METAL, .35f, .12f), iron = S(0x2a2c2e, M_METAL, .5f);
+  // the front: A at the south end of the Museumplein front, B north of it (seen from the square), outward to the east
+  const vec2 A{-1430.0f, 1793.8f}, B{-1409.2f, 1842.3f};
+  const float W = len(B - A);
+  const vec2 t = (B - A) * (1.f / W), out{t.y, -t.x};
+  auto at = [&](float s, float d) { return A + t * s + out * d; };
+  MB m = facade({A.x, 0, A.y}, {t.x, 0, t.y}, {out.x, 0, out.y});
+  const float PC = (18.0f + 35.2f) * .5f, PW = 35.2f - 18.0f;  // the portico: centre, width
+  auto level = [&](float a, float e) {  // one flat wall face from x=a to e: plinth, string courses, stone stripes
+    m.st = wall;
+    gfRect(m, a, 0, e, HC, 0);
+    m.st = stone;
+    for (float y : {0.f, 4.6f, 8.9f, 13.2f}) gfRect(m, a, y, e, y + (y ? .28f : .9f), .1f);
+    if (!fine) return;
+    m.st = stone;  // the band of stone the photos show under each floor's windows
+    for (float y : {4.9f, 9.2f, 13.5f}) gfRect(m, a + .4f, y, e - .4f, y + .22f, .09f);
+  };
+  auto window = [&](float x, float w, float y0, float y1) {  // a tall window: glass, its stone frame and sill, mullions
+    m.st = glass;
+    gfRect(m, x - w * .5f, y0, x + w * .5f, y1, .04f);
+    m.st = stone;
+    gfRect(m, x - w * .5f - .3f, y0 - .45f, x + w * .5f + .3f, y0, .14f);
+    gfRect(m, x - w * .5f - .26f, y0, x - w * .5f + .02f, y1 + .26f, .1f), gfRect(m, x + w * .5f - .02f, y0, x + w * .5f + .26f, y1 + .26f, .1f);
+    gfRect(m, x - w * .5f - .34f, y1, x + w * .5f + .34f, y1 + .3f, .16f);
+    if (!fine) return;
+    m.st = S(0x14161a, M_PLAIN, .5f);  // the mullions and the transom
+    gfRect(m, x - .05f, y0, x + .05f, y1, .07f);
+    gfRect(m, x - w * .5f, y1 - (y1 - y0) * .33f, x + w * .5f, y1 - (y1 - y0) * .33f + .07f, .07f);
+  };
+  // ---- the front block: wall at z=0, everything on it stands proud (x along the front, z out to the square)
+  level(0, W);
+  for (float e : {0.f, W}) {  // pavilions: stone quoins on the ends
+    m.st = stone;
+    for (float y : {1.2f, 5.5f, 9.8f, 14.1f}) gfRect(m, e - .5f, y, e + .5f, y + 1.4f, .16f);
+  }
+  // windows: the pavilions one by one; along the Museumplein front between them, bays of windows
+  auto bay = [&](float a, float e) {  // two storeys of windows: the tall ones over the short
+    const float n = std::max(1.f, floorf((e - a) / 5.6f)), w = (e - a) / n;
+    for (int i = 0; i < n; i++) {
+      const float x = a + w * (i + .5f), ww = std::min(2.3f, w - 1.9f);
+      window(x, ww, 5.9f, 8.3f);
+      window(x, ww, 10.4f, 13.9f);
+    }
+  };
+  bay(8.0f, 18.0f);
+  bay(35.2f, 45.0f);
+  bay(45.0f, W);
+  // ---- the portico: six columns on a plinth, its own wall behind them at z=4.0
+  m.st = stone;
+  gfRect(m, PC - PW * .5f - .6f, 0, PC + PW * .5f + .6f, 1.0f, 4.3f);  // its stylobate, standing proud
+  m.st = wall;
+  gfRect(m, PC - PW * .5f + .8f, 1.0f, PC + PW * .5f - .8f, 10.3f, 4.0f);
+  for (float dx : {-7.4f, -3.7f, 0.f, 3.7f, 7.4f}) window(PC + dx, 1.9f, 4.9f, 7.6f);
+  for (float dx : {-5.5f, -1.85f, 1.85f, 5.5f}) window(PC + dx, 2.0f, 8.6f, 9.9f);
+  for (float s : {-1.f, 1.f}) {  // the wall that carries it: pilasters at the ends
+    m.st = stone;
+    gfRect(m, PC + s * (PW * .5f - .35f) - .7f, 1.0f, PC + s * (PW * .5f - .35f) + .7f, 8.2f, 4.0f);
+  }
+  static const float colx[6] = {-8.2f, -6.0f, -2.0f, 2.0f, 6.0f, 8.2f};
+  for (float dx : colx) {
+    const float cx = PC + dx;
+    m.st = white;  // the columns: stone, a touch lighter than the wall behind
+    m.cyl({cx, 1.0f, 4.35f}, {cx, 7.9f, 4.35f}, .62f, .72f, fine ? 18 : 8);
+    gfRect(m, cx - .8f, 7.9f, cx + .8f, 8.45f, 4.35f);
+    gfRect(m, cx - .95f, 0, cx + .95f, 1.0f, 4.45f);
+    if (fine) {  // capitals and bases read even at a distance: rings round them
+      m.st = stone;
+      for (float y : {1.25f, 7.7f}) m.cyl({cx, y, 4.35f}, {cx, y + .25f, 4.35f}, .8f, .8f, fine ? 18 : 8);
+    }
+  }
+  for (int i = 0; i < 5; i++) {  // the round arches between the columns, dark behind them
+    const float x = (colx[i] + colx[i + 1]) * .5f + PC, hw = (colx[i + 1] - colx[i]) * .5f - .45f;
+    if (hw < .5f) continue;
+    const int N = fine ? 8 : 5;
+    for (int k = 0; k < N; k++) {
+      const float a0 = PI * k / N, a1 = PI * (k + 1) / N;
+      gfBand(m, {x + cosf(a0) * (hw + .35f), 7.9f + sinf(a0) * (hw + .35f)}, {x + cosf(a1) * (hw + .35f), 7.9f + sinf(a1) * (hw + .35f)}, .35f, {x, 4.f}, 0, 4.2f);
+    }
+    m.st = glass;
+    gfRect(m, x - hw, 4.6f, x + hw, 7.9f, 3.2f);
+    for (int k = 0; k < N; k++) {
+      const float a0 = PI * k / N, a1 = PI * (k + 1) / N;
+      gfTri(m, {x, 7.9f}, {x + cosf(a0) * hw, 7.9f + sinf(a0) * hw}, {x + cosf(a1) * hw, 7.9f + sinf(a1) * hw}, 3.2f);
+    }
+    m.st = stone;  // the arch stones, proud of the wall
+    for (int k = 0; k < N; k++) {
+      const float a0 = PI * k / N, a1 = PI * (k + 1) / N;
+      gfBand(m, {x + cosf(a0) * (hw + .35f), 7.9f + sinf(a0) * (hw + .35f)}, {x + cosf(a1) * (hw + .35f), 7.9f + sinf(a1) * (hw + .35f)}, .35f, {x, 4.f}, 0, 4.25f);
+    }
+  }
+  // the doors: three round-headed openings below, their fanlights lit after dark
+  for (float dx : {-2.6f, 0.f, 2.6f}) {
+    const float cx = PC + dx, hw = 1.25f, ys = 4.6f;
+    m.st = S(0x2a1d14, M_PLAIN, .5f);
+    gfRect(m, cx - hw, 0, cx + hw, ys, 3.98f);
+    const int N = fine ? 10 : 6;
+    for (int k = 0; k < N; k++) {
+      const float a0 = PI * k / N, a1 = PI * (k + 1) / N;
+      gfTri(m, {cx, ys}, {cx + cosf(a0) * hw, ys + sinf(a0) * hw}, {cx + cosf(a1) * hw, ys + sinf(a1) * hw}, 3.98f);
+    }
+    m.st = stone;  // their surrounds, like the windows
+    for (int k = 0; k < N; k++) {
+      const float a0 = PI * k / N, a1 = PI * (k + 1) / N;
+      gfBand(m, {cx + cosf(a0) * (hw + .25f), ys + sinf(a0) * (hw + .25f)}, {cx + cosf(a1) * (hw + .25f), ys + sinf(a1) * (hw + .25f)}, .25f, {cx, ys}, 0, 4.15f);
+    }
+    for (float sg : {-1.f, 1.f}) gfRect(m, cx + sg * (hw + .12f) - .12f, 0, cx + sg * (hw + .12f) + .12f, ys, 4.15f);
+    if (fine) {  // the fanlight and the leaves
+      m.st = S(0xffe8b0, M_GLOW, .4f, .25f);
+      const int M = fine ? 6 : 3;
+      for (int k = 0; k < M; k++) {
+        const float a0 = PI * (.25f + k * .1f), a1 = PI * (.35f + k * .1f);
+        gfTri(m, {cx, ys - .1f}, {cx + cosf(a0) * hw * .8f, ys - .1f + sinf(a0) * hw * .8f}, {cx + cosf(a1) * hw * .8f, ys - .1f + sinf(a1) * hw * .8f}, 4.02f);
+      }
+      m.st = S(0x3a2a1e, M_PLAIN, .5f);
+      gfRect(m, cx - .05f, 0, cx + .05f, ys + hw * .6f, 4.05f);
+    }
+  }
+  // the canopy over them: a dark slab on two slim posts, its edge lit
+  m.st = iron;
+  gfRect(m, PC - 3.6f, 4.35f, PC + 3.6f, 4.55f, 5.9f);
+  for (float s : {-3.4f, 3.4f}) m.cyl({PC + s, 1.0f, 5.75f}, {PC + s, 4.35f, 5.75f}, .09f, .09f, 8);
+  m.st = S(0xffe8b0, M_GLOW, .4f, .35f);
+  gfRect(m, PC - 3.6f, 4.28f, PC + 3.6f, 4.35f, 5.9f);
+  // the banners hanging between the columns (the hall is always full: red banners for the show)
+  if (fine) {
+    for (float dx : {-6.1f, -2.05f, 2.05f, 6.1f}) {
+      m.st = S(0xc8202c, M_SIGN, .85f);
+      const float x0 = PC + dx - 1.15f, x1 = PC + dx + 1.15f;
+      // a is the bottom-left: quadUV's normal is cross(b - a, c - a), and starting at the top made it face
+      // -z, into the building, so the banners never drew (facades.inc: +z is the street) (2026-12-31).
+      m.quadUV({x0, 4.9f, 4.2f}, {x1, 4.9f, 4.2f}, {x1, 13.0f, 4.2f}, {x0, 13.0f, 4.2f}, tConcertgebouw[2]);
+    }
+  }
+  // ---- the entablature above the columns: architrave, the name in letters, the cornice
+  m.st = stone;
+  gfRect(m, PC - PW * .5f - .9f, 8.2f, PC + PW * .5f + .9f, 10.3f, 4.6f);
+  m.st = white;
+  gfRect(m, PC - PW * .5f - 1.1f, 12.6f, PC + PW * .5f + 1.1f, HP, 5.0f);
+  gfRect(m, PC - PW * .5f - .7f, HP - .55f, PC + PW * .5f + .7f, HP, 4.85f);
+  // The name on the strip of the entablature the cornice in front of it (z = 5.0, from y = 12.6 up) leaves
+  // visible: 10.4 to 12.55. The texture is cut to that same proportion, or the letters stretch and slice.
+  m.st = S(0xffffff, M_SIGN, .95f);
+  // The ranges go over crossed (u1 v0 u0 v1): taken straight from the atlas the name came out upside down
+  // and then mirrored, and this is the combination that stands it upright on a bottom-left-first quad.
+  const vec4 tn = tConcertgebouw[0];
+  m.quadUV({PC - PW * .5f + 1.2f, 10.4f, 4.75f}, {PC + PW * .5f - 1.2f, 10.4f, 4.75f},
+           {PC + PW * .5f - 1.2f, 12.55f, 4.75f}, {PC - PW * .5f + 1.2f, 12.55f, 4.75f}, vec4{tn.z, tn.y, tn.x, tn.w});
+  // ---- the pediment on the top of it: its cornice follows the two slopes, the field is recessed
+  {
+    const float a = PC - PW * .5f - 1.0f, e = PC + PW * .5f + 1.0f;
+    m.st = stone;
+    for (float s : {0.f, 1.f}) {
+      const float x = s ? e : a;
+      const vec2 p{PC, HP}, q{x, HP}, r{x, HP + (HPED - HP) * (s ? (e - PC) : (PC - a)) / (e - PC) * (s ? 1.f : 1.f)};
+      gfBand(m, s ? q : r, s ? r : q, .5f, {PC, HP}, 0, 4.7f);
+    }
+    m.st = white;  // the sloping top: from each eave to the apex
+    const vec2 l{a, HP}, r2{e, HP}, tp{PC, HPED};
+    gfBand(m, l, tp, .5f, {PC, HP + 1.f}, 0, 4.6f);
+    gfBand(m, r2, tp, .5f, {PC, HP + 1.f}, 0, 4.6f);
+    m.st = S(STONE, M_STONE, .85f);  // the recessed field inside the cornice
+    const float k = .86f;
+    gfTri(m, {PC + (l.x - PC) * k, HP + (tp.y - HP) * k}, {PC + (r2.x - PC) * k, HP + (tp.y - HP) * k}, {PC, HPED - .5f}, 4.2f);
+    // the relief in it: a group of figures (kept simple: shapes and shadows, no faces at this scale)
+    if (fine) {
+      Rng rr(4);
+      m.st = S(0xded6c4, M_STONE, .8f);
+      for (int i = 0; i < 9; i++) {
+        const float x = PC + (i - 4) * 1.15f, h = rr.r(1.1f, 2.1f);
+        gfRect(m, x - .32f, HP + 1.2f, x + .32f, HP + 1.2f + h, 4.35f);
+        m.st = S(0xd2c9b6, M_STONE, .8f);
+        gfRect(m, x - .42f, HP + 1.2f + h, x + .42f, HP + 1.55f + h * .7f, 4.35f);
+        m.st = S(0xded6c4, M_STONE, .8f);
+      }
+    }
+  }
+  // ---- the golden lyre on its front: a crown of leaves and seven strings
+  {
+    const vec2 lp{PC, HPED + .6f};
+    m.st = gold;
+    m.cyl({lp.x, HPED + .2f, 4.5f}, {lp.x, HPED + 1.1f, 4.5f}, .16f, .2f, 10);
+    for (float s : {-1.f, 1.f}) {  // the two arms, curling in
+      const int N = 6;
+      vec2 prev{lp.x + s * .75f, HPED + 1.0f};
+      for (int i = 1; i <= N; i++) {
+        const float a = PI * .5f + s * i * .32f, R = .78f - i * .05f;
+        const vec2 q{lp.x + s * .75f - s * R + cosf(a) * R, HPED + 1.0f + sinf(a) * .9f + i * .28f};
+        gfBand(m, prev, q, .14f, {lp.x, HPED + 1.f}, 0, 4.62f);
+        prev = q;
+      }
+    }
+    gfRect(m, lp.x - .85f, HPED + 1.0f, lp.x + .85f, HPED + 1.3f, 4.62f);
+    m.st = S(0xf0d488, M_METAL, .3f, .25f);  // the strings
+    for (int i = 0; i < 7; i++) gfRect(m, lp.x - .6f + i * .2f, HPED + 1.3f, lp.x - .54f + i * .2f, HPED + 3.1f - fabsf(i - 3) * .22f, 4.6f);
+    // the little crown of leaves on top
+    for (int i = 0; i < 5; i++) {
+      const float a = PI * (.2f + .15f * i);
+      m.cyl({lp.x + cosf(a) * .5f, HPED + 3.1f, 4.55f}, {lp.x + cosf(a) * .85f, HPED + 3.7f, 4.55f}, .12f, .03f, 6);
+    }
+  }
+  // ---- the pavilions at each end of the front block: mansards with dormers and iron cresting
+  auto pavilion = [&](float a, float e) {
+    const float c = (a + e) * .5f;
+    m.st = wall;
+    gfRect(m, a, HC, e, H2 - 1.6f, .35f);
+    m.st = stone;  // the dormers, one in the middle of each face
+    gfRect(m, c - 1.3f, HC + .5f, c + 1.3f, H2 - 2.6f, .5f);
+    m.st = glass;
+    gfRect(m, c - 1.0f, HC + .8f, c + 1.0f, H2 - 2.9f, .56f);
+    m.st = stone;
+    gfTri(m, {c - 1.5f, H2 - 2.6f}, {c + 1.5f, H2 - 2.6f}, {c, H2 - .8f}, .5f);
+    m.st = slate;  // the mansard: steep, flat on top
+    gfRect(m, a - .4f, H2 - 1.6f, e + .4f, H2, .95f);
+    if (fine) {  // the iron cresting round it, and little obelisks at the corners
+      m.st = iron;
+      for (float x = a - .2f; x < e + .2f; x += 1.3f) gfRect(m, x - .05f, H2, x + .05f, H2 + .9f, .95f);
+      for (float x : {a - .2f, e + .2f}) m.cyl({x, H2, .95f}, {x, H2 + 1.6f, .95f}, .28f, .05f, 6);
+      for (float x = a - .2f; x < e + .2f; x += 1.3f) gfRect(m, x - .5f, H2 + .8f, x + .5f, H2 + .88f, .95f);
+    }
+    m.st = stone;  // the cornice under the mansard
+    gfRect(m, a - .5f, HC - .4f, e + .5f, HC, 1.05f);
+  };
+  pavilion(0, 8.0f);
+  pavilion(45.0f, W);
+  // ---- the hall behind: its roof rises from the block's eaves to a long ridge, the round end at the back
+  {
+    const vec2 c{at(26.5f, -31.f)};  // centre of the hall's footprint
+    const GtamsLmBox o = gtamsLmBoxOf(b);
+    m.st = slate;
+    lmRoof(m, b, o, 16.8f, 26.0f, 17.f, x0, x1, z0, z1, fine);
+    if (!fine || !lmIn(c, x0, x1, z0, z1)) return;
+    m.st = gold;  // the lyre's promise: a ball and spire on the ridge, over the hall
+    m.cyl({c.x, 25.4f, c.y}, {c.x, 26.6f, c.y}, .18f, .18f, 8);
+    m.ball({c.x, 26.8f, c.y}, {.42f, .5f, .42f}, 10, 7);
+  }
+  // the collision is still the footprint prism (the kit emits it); here only the front wall's own collision
+  if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, HC);
+}
+
 // ---- Paradiso (Weteringschans 6) ----
 // The meeting house of the Vrije Gemeente (G.B. Salm, 1880), a concert hall since 1968: dark brick, three storeys of round-arched
 // windows between stone bands, a frieze of little arches under a blue cornice, the clock in the gable over the stone portal.
@@ -1302,6 +1552,7 @@ void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, b
     case LM_AMERICAN: lmCivic(b, x0, x1, z0, z1, fine, 0x9a5a3a, 0xd8c4a0, 21.f, {-1240.f, 975.f}, false, true); break;
     case LM_HIRSCH: lmHirsch(b, x0, x1, z0, z1, fine); break;
     case LM_PARADISO: lmParadiso(b, x0, x1, z0, z1, fine); break;
+    case LM_CONCERTGEBOUW: lmConcertgebouw(b, x0, x1, z0, z1, fine); break;
     case LM_ADAM: lmAdam(b, x0, x1, z0, z1, fine); break;  // (ij.inc)
     case LM_KOLENKIT: lmKolenkit(b, x0, x1, z0, z1, fine); break;  // (west.inc)
     case LM_BOOMKERK: lmBoomkerk(b, x0, x1, z0, z1, fine); break;  // (west_landmarks.inc)
