@@ -287,7 +287,7 @@ in `FLAT` and draw hand-made pieces with `LINKS` (see `bake_gtams_c41.py`).
 ### 3.0e Street life that comes by itself
 
 Do not place these by hand: Dutch fronts on walls facing a street or a pedestrian way 3.2 m or wider, anonymous shops (their
-trade follows the nearest real business), terraces, containers, bags and flags. Real shops still need their retail row.
+trade follows the nearest real business), terraces, containers, bags and flags. Real shops still need their retail row. Waste containers, bags and flags go beside a street only: a footway more than 14 m from any carriageway (a plaza walk, a square) gets none (user, 2026-12-31).
 Phones draw only the coarser levels of detail (`slim()`), so parts under 6 cm may merge there; check nothing depends on them.
 
 ### 3.1 The future map: zones and who builds what (2026-12-30)

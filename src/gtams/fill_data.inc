@@ -1,4 +1,7 @@
 // Real buildings (OSM, (c) OpenStreetMap contributors) that fell between two strips. tools/find_missing_buildings.py --bake. Do not edit.
+// Hand-removed 2026-12-31 (also in tools/find_missing_buildings.py LEAVE): FILL_MASS_358,
+// the 20.5 m block at x[-3732,-3723] z[-682,-672] that closed the open pathway into
+// Bos en Lommerplein (user report: hero at -3728.7,-682.3).
 static const vec2 FILL_MASS_0[] = {{-3852.295f, 714.253f}, {-3825.414f, 713.496f}, {-3824.637f, 740.425f}, {-3851.526f, 741.193f}};
 static const int FILL_MASS_0_TRI[][3] = {{3, 0, 1}, {1, 2, 3}};
 static const vec2 FILL_MASS_1[] = {{-3658.240f, 265.157f}, {-3663.818f, 266.013f}, {-3665.017f, 258.113f}, {-3659.439f, 257.256f}};
@@ -715,8 +718,6 @@ static const vec2 FILL_MASS_356[] = {{-3307.405f, -893.860f}, {-3302.379f, -889.
 static const int FILL_MASS_356_TRI[][3] = {{3, 0, 1}, {1, 2, 3}};
 static const vec2 FILL_MASS_357[] = {{-4029.480f, -1069.648f}, {-4018.978f, -1070.004f}, {-4018.518f, -1056.428f}, {-4029.027f, -1056.083f}};
 static const int FILL_MASS_357_TRI[][3] = {{3, 0, 1}, {1, 2, 3}};
-static const vec2 FILL_MASS_358[] = {{-3726.168f, -682.337f}, {-3723.384f, -673.704f}, {-3729.467f, -671.741f}, {-3732.246f, -680.322f}};
-static const int FILL_MASS_358_TRI[][3] = {{3, 0, 1}, {1, 2, 3}};
 static const vec2 FILL_MASS_359[] = {{-4030.413f, -1097.400f}, {-4019.911f, -1097.756f}, {-4019.441f, -1083.880f}, {-4029.950f, -1083.524f}};
 static const int FILL_MASS_359_TRI[][3] = {{3, 0, 1}, {1, 2, 3}};
 static const vec2 FILL_MASS_360[] = {{-4031.816f, -1139.005f}, {-4021.314f, -1139.362f}, {-4020.844f, -1125.486f}, {-4031.346f, -1125.141f}};
@@ -2136,8 +2137,7 @@ static const GtamsMass FILL_MASSES[] = {
     {FILL_MASS_355, 4, FILL_MASS_355_TRI, 2, 5.70f, -3285.125f, -901.702f, 9},
     {FILL_MASS_356, 4, FILL_MASS_356_TRI, 2, 5.70f, -3308.663f, -887.490f, 13},
     {FILL_MASS_357, 4, FILL_MASS_357_TRI, 2, 14.40f, -4024.001f, -1063.038f, 45},
-    {FILL_MASS_358, 4, FILL_MASS_358_TRI, 2, 20.50f, -3727.813f, -677.013f, 58},
-    {FILL_MASS_359, 4, FILL_MASS_359_TRI, 2, 14.40f, -4024.929f, -1090.640f, 1},
+        {FILL_MASS_359, 4, FILL_MASS_359_TRI, 2, 14.40f, -4024.929f, -1090.640f, 1},
     {FILL_MASS_360, 4, FILL_MASS_360_TRI, 2, 14.40f, -4026.330f, -1132.245f, 25},
     {FILL_MASS_361, 4, FILL_MASS_361_TRI, 2, 5.70f, -3290.354f, -906.643f, 15},
     {FILL_MASS_362, 4, FILL_MASS_362_TRI, 2, 11.80f, -3344.622f, -1223.290f, 71},
@@ -2668,4 +2668,4 @@ static const GtamsMass FILL_MASSES[] = {
     {FILL_MASS_887, 4, FILL_MASS_887_TRI, 2, 12.60f, -2976.800f, 1220.190f, 35},
     {FILL_MASS_888, 6, FILL_MASS_888_TRI, 4, 3.20f, -1011.762f, 870.505f, 78},
 };
-static const int FILL_MASSES_N = 889;
+static const int FILL_MASSES_N = 888;

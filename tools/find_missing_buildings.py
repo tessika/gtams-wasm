@@ -55,7 +55,7 @@ if "--bake" not in sys.argv: sys.exit()
 from gtams_heights import guess, GUESS
 greens = [Polygon([A01.xz(q["lat"], q["lon"]) for q in e["geometry"]]).buffer(0) for f in glob.glob(os.path.join(ROOT, "data/gtams/*greens*osm.json")) for e in json.load(open(f)).get("elements", [])
           if (e.get("tags") or {}).get("leisure") == "park" and len(e.get("geometry") or []) > 3]
-LEAVE = {741634696, 57857054, 940729263, 266648771, 266934461, 266934434}  # inside Centraal and Industria, the squares, a wall of the Oudezijds; the Vondelparkpaviljoen, with a path through it
+LEAVE = {741634696, 57857054, 940729263, 266648771, 266934461, 266934434}  # inside Centraal and Industria, the squares, a wall of the Oudezijds; the Vondelparkpaviljoen, with a path through i, 276234718}  # the block at the Bos en Lommerplein corridor mouth: an open pathway to the plaza (user report 2026-12-31), not a shop block
 rows, names = [], []
 clear = lambda p: unary_union([roads[i] for i in TR.query(p)] + [masses[i] for i in TM.query(p)]).buffer(.3)
 taken = []

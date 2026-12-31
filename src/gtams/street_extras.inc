@@ -147,6 +147,9 @@ void gtamsStreetExtras(float x0, float x1, float z0, float z1) {
           if (!lmIn(c, x0 - 12, x1 + 12, z0 - 12, z1 + 12)) continue;
           const unsigned h = gfHash((unsigned)(int)(c.x * 4), (unsigned)(int)(c.y * 4));
           const float cor = gtamsStreetCorridor(c.x, c.y);
+          // Waste containers belong beside a street, never inside a plaza or a square (user,
+          // 2026-12-31): a footway more than 14 m from any carriageway gets none.
+          if (gtamsStreetDist(c.x, c.y) > 14.f) continue;
           if (h % 5 == 0 && flags < 2 && owned(c) && cor >= 6.5f && (gtamsCorridorDense(c.x, c.y) || w.kind != 0)) {
             // flags on a cable from front to front
             float hit[2] = {0, 0};

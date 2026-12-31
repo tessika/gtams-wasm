@@ -597,7 +597,7 @@ Not fixed (docs-only pass); each is a candidate `fix/` task:
 - The title flight looks at a random built street each load, so the city can be reviewed while work continues. The camera path stays on the carriageway and keeps clear of building walls and De Waag.
 - Streets stay lively with the original props: lamps, trees, planters, benches, bins, and the recycled shop windows on street-facing ground floors.
 - Canal bridges are brick welfbruggen: an open arch over the water, published clearance at the crown, stone coping, and dark green iron railings. The deck meets the quay at both ends. Street ribbons follow the deck. Trees, lamps, and signals stay off the span.
-- Street furniture follows the Amsterdam look. Underground container columns use the municipal register, with grey, yellow, blue, and green bands for rest, glass, paper, and organic waste. Lamps, signals, baskets, and racks use OpenStreetMap positions. Quays get Amsterdammertjes. Bike racks are dark fietsnietjes. Trees and furniture stay off bridge decks.
+- Street furniture follows the Amsterdam look. Underground container columns use the municipal register, with grey, yellow, blue, and green bands for rest, glass, paper, and organic waste.; they stand beside a street only (guard in street_extras.inc: no containers, bags or flags on a footway more than 14 m from any carriageway, user 2026-12-31). Lamps, signals, baskets, and racks use OpenStreetMap positions. Quays get Amsterdammertjes. Bike racks are dark fietsnietjes. Trees and furniture stay off bridge decks.
 - Parked bicycles are real rideable vehicles. They stand at racks, or side-on against a façade, clear of doorways. Do not pack every metre of pavement. About one in five is locked; a second try breaks the lock. Most bikes should be omafiets, herenfiets, or city bikes. Fatbikes are a visible minority. BMX bikes stay rare.
 - Canal walls are brick with a stone coping and a dark green rail, visible from the street and from the water. The street edge follows the canal polygon. The rail stops a walk from dropping in; a jump can still enter the water. Ladders sit in the water against the quay so a swimmer can climb out. People walk only on dry pavement and never on the canal.
 - Quiet quay and side streets share one brick carriageway, with klinker sidewalks and bikes against the façades. The Nieuwmarkt fietsroute (Geldersekade, Sint Antoniesbreestraat, Nieuwmarkt) keeps that shared carriageway and adds a contraflow red lane. Jodenbreestraat, Prins Hendrikkade, Valkenburgerstraat, and Mr. Visserplein keep asphalt and a red cycle lane on both sides, with no kerb parking.
@@ -971,6 +971,10 @@ Goal: Bos en Lommerplein (-3830, -663), then Plein '40-'45 (-5597, -774) and the
   exist (seam ownership changed since the original bake), so a future rebake must keep C40_WAY_468 (noted in the file head).
   The east row stays plain: its west face is staggered mass by mass (x -3593..-3616), one straight plinth would float;
   per-mass fronts are open.
+  The user's second report closed it again: the fill pass had baked a 20.5 m block (FILL_MASS_358, OSM 276234718) at the
+  corridor mouth with shop fronts across it. It is removed as the open pathway it should be (LEAVE in
+  tools/find_missing_buildings.py, noted in fill_data.inc), the walk re-centred on the opened gap at 3.2 m, and the waste
+  container that stood in the square went with the street-only guard.
 - Next: the holes C-52 and C-53 in the south-west, then the Haarlemmerweg eastwards to the Westerpark (C-38, C-39).
 - Open: a ditch near (-2550, -1021) that OSM only has as a line (no water drawn); the Centrale Markt is a bare yard;
   a post-war facade style for Slotermeer.
