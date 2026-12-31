@@ -302,6 +302,10 @@ in `FLAT` and draw hand-made pieces with `LINKS` (see `bake_gtams_c41.py`).
 
 Do not place these by hand: Dutch fronts on walls facing a street or a pedestrian way 3.2 m or wider, anonymous shops (their
 trade follows the nearest real business), terraces, containers, bags and flags. Real shops still need their retail row. Waste containers, bags and flags go beside a street only: a footway more than 14 m from any carriageway (a plaza walk, a square) gets none (user, 2026-12-31).
+The automatic rack pass (`gtamsBikeRacks`, kit.inc) wants a footway 3.2 m or wider; narrower ribbons get nothing on their own.
+A street whose photos show rows of bicycles gets a hand-walked pass instead — `gtamsSabFurniture` (street_extras.inc) for
+Sint Antoniesbreestraat, 2027-01-01: a hoop at the outer half of each ribbon every 6 m, planters and benches between them,
+guarded like every dressing pass (never in a mass, in water or on the carriageway, clear of the walking line).
 Phones draw only the coarser levels of detail (`slim()`), so parts under 6 cm may merge there; check nothing depends on them.
 
 ### 3.1 The future map: zones and who builds what (2026-12-30)

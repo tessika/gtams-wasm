@@ -419,6 +419,11 @@ still needs a look in game before anyone builds. Dumps and their screenshots are
 - #26 "Sint Antoniesbreestraat" (35.7, 327.1) and #28 "Sint Antoniesbreestraat (starting spot)" (16.2, 225.1): the SAME street at
   its two ends (baked x[5, 45] z[72, 344]), both asking for the photo's buildings and vibe. One job, two reports. Medium.
   Recommend: yes as a single street pass, under the homes rule (no invented shops on a residential stretch).
+  **Approved and first pass built 2027-01-01** (commits 20c1b63 + dcb71e0, bundle e678254): the 17 OSM businesses that pass the
+  storefront gate placed at their real addresses (San Francisco Sandwich Company deferred on the corridor rule, research kept),
+  plus the hand-walked bike rows, planters and benches the photos show (`gtamsSabFurniture`). The photos' white concrete frames,
+  balconies and arcaded ground floors are NOT built yet: that is a facade rebuild of the street-facing blocks, a bigger piece
+  than this pass, waiting on the user's word. Issues stay open until it is decided.
 - #27 "Academie for dance and art" (59.0, 360.6): the dump says Jodenbreestraat, not the named school, and no file in the tree knows
   that name. Unclear what and where: needs the address from the reporter, or a look at their photo, before it can be priced.
 - #29 "museumplein skatepark" (-1174.0, 1604.5), on Museumplein by Honthorststraat: a large park with ramps, half-pipes, bowls,
