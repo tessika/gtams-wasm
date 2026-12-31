@@ -445,6 +445,8 @@ baker uses all of them (`c13`, `c15`, `c30`, `c31`, `c32` are the current templa
 - **Water** `gtams_waters.box_waters`: every OSM water area cut to the strip's box, minus the water already baked. No holes
   and no doubles in any order. Older bakers still use the centroid rule: do not bake them again without checking their water.
 - **Buildings** `dry_masses` (houseboats out), `flat_masses` (a building inside one as tall is dropped, a tower stays),
+- **Quays** come by themselves: walls, railings and elms (`gtamsQuayTrees`) follow every water ring, also where it runs past the strip's box
+  (`gtamsCnnWaters`; do not gate it on the box).
 - **Houseboats** are never buildings. The real ones come from OSM (`building=houseboat`): after baking a strip with canals run
   `tools/bake_gtams_boats.py`, then `tools/bake_gtams_houseboats.py` (it keeps clear of bridges and boat routes); `houseboats.inc` draws them.
 - **Coffeeshops** wear their name on one house only, the nearest street wall to the address (`gtamsCoffeeWall`); the Nieuwmarkt is excepted.
@@ -641,7 +643,7 @@ or over 26 m, the Nieuwmarkt base and C06. Don't draw your own house fronts on t
 
 **Landmarks.** A building everyone knows gets its own model instead of the generic prism: add a
 row to `src/gtams/landmarks_registry.inc` (name, unit tag, a point inside the footprint, minimum
-area, style) and a builder in `src/gtams/landmarks.inc` (Royal Palace, Centraal and its sheds are
+area, style) and a builder in `src/gtams/landmarks.inc` or `landmarks2.inc` (which has `lmFront`, `lmArch`, `lmGable` and `lmHip` to build with) (Royal Palace, Centraal and its sheds are
 the worked examples). The claimed mass keeps its collision; the generic walls, overlay, random
 shopfronts and house fronts skip it. Retire a superseded or duplicate mass with `LM_RETIRED`.
 

@@ -390,12 +390,6 @@ coffeeshops, hotels and attractions per strip; expansion into West.
 **Proposed from GitHub (awaiting approval)** (triage only: nobody starts one before the user approves it by number):
 - #11 "multatuli statue": the bronze Multatuli bust on its red block on the Torensluis (-747, -201). Debug report and photo attached.
   Small. Recommend: yes, first; a real landmark on a bridge people pass often.
-- #13 "rijksmuseum": the museum exists (`lmRijks`), but the request shows the street front with the two towers, banners, big
-  window and arched passage, seen from (-972, 1349). Debug report and photo attached. Medium. Recommend: yes, a second pass on the front.
-- #14 "Madame Tussauds": the Peek & Cloppenburg building on the Dam (hipped roof, round window, Madame Tussauds letters), seen from
-  (-528, -34). Debug report and photo attached. Medium. Recommend: yes, it completes the Dam next to the palace and the Bijenkorf.
-- #15 "Marnix Bowl" (**approved by the user on 2026-12-30, to start once the character editor is approved**): the concrete skate park by the Marnixstraat (bowl, quarter pipe, ledges, graffiti), at (-1367, -955). Debug report
-  and photo attached. Medium to large: the bowl must be rideable. Recommend: yes, it suits the skateboard; after the three above.
 - #16 "spot issue street" (approved and **fixed** 2026-12-30): humps over dry ground at (155, -398) and a crowd of traffic. Bridges with
   no water under or beside them lie flat (`gtamsBridgeDry`, 48 decks, 23 of them in C-10 where the harbour water is still to come);
   the traffic graph keeps ways shorter than 8 m when they join two streets (`roads.inc`: 113 pieces became 21, the largest 628 -> 2404
@@ -406,18 +400,21 @@ coffeeshops, hotels and attractions per strip; expansion into West.
   squares; parks place theirs along the paths (`greens_kit.inc`). New tourist spots: add a row, no new meshes.
 - #18 "Jordaan Neighborhood": the narrow Jordaan streets round (-1275, -532) should feel like the photo: small shopfronts, striped awnings, benches
   and flags at the door, brick paving, few cars. Debug report and photo attached. Medium. Recommend: yes, with awnings and fronts the game already has.
-- #19 "siberie coffeshop": Siberië, Brouwersgracht 11, white front with lights and a flag, seen from (-487, -689). It is in the shop table
-  (`shops.inc`, (-503, -687)), so check first why the player does not see it. Debug report and photo attached. Small. Recommend: yes, first of these.
-- #20 "herengracht": two parts, seen from (-592, -713). (a) Bug: buildings standing in the middle of the canal. (b) The real canal house row (Herengracht,
-  UNESCO area). Debug report and photo attached; (a) not reproduced yet. (a) small to medium, (b) medium. Recommend: (a) soon, (b) after it.
-- #21 "Magna Plaza": the former post office behind the palace, striped brick with corner towers, seen from (-669, -34). Debug report and photo
-  attached. Medium. Recommend: yes, together with #14 as they finish the surroundings of the Dam.
 - #22 "grafiiti tags": tags on alley walls, house doors and shutters, some stickers, mostly Red Light District, station area and outskirts; part of
   the surface, not stuck on. Request, no debug report needed; photos attached. Medium (shared textures). Recommend: yes, with #15, which needs graffiti too.
-- #23 "more vans logos": more variety in van logos, and more Albert Heijn, Jumbo and PostNL vans. Request, no debug report needed; no photo.
-  Small (van liveries only). Recommend: yes, a quick win.
-- #24 "noorderkerk": the Noorderkerk on the Noordermarkt (brick church, tall arched windows, round window in the gable) behind trees and a
-  playground, seen from (-896, -756). Already on the landmark list. Debug report and photo attached. Medium. Recommend: yes, together with #18.
+
+**Built from GitHub, 2026-12-31** (approved by the user, closed with a picture, build 541fc99f334e):
+- #13 Rijksmuseum, #14 Madame Tussauds and P&C, #21 Magna Plaza, #24 Noorderkerk: `landmarks2.inc`, one builder each (`lmRijks`,
+  `lmTussauds`, `lmMagna`, `lmNoorder`) on the baked footprints. The Rijksmuseum's passage (hall, piers, glass walls, both gable
+  fronts) is drawn with the east half; the two thin OSM masses in it are retired. Reusable: `lmFront`, `lmArch`, `lmGable`, `lmHip`.
+- #15 Marnix Bowl: `gtamsMarnixBowl` (greens_kit.inc), from the existing ramps.
+- #19 Siberie: `siberie.inc`; a coffeeshop is one shop wide everywhere (`gtamsCoffeeShopAt`).
+- #20 Canals: 661 OSM houseboats (`houseboats.inc`), quay walls along water that runs past its map strip, elms on the quays
+  (`gtamsQuayTrees`). Left for later: the individual famous houses of the Herengracht; small stone triangles in some quay walls.
+- #23 Vans: `VAN_BRAND`, three liveries.
+
+**OPTIONS and online radio, 2026-12-31:** separate volumes for music and effects (`volMusic`, `volFx`, 0..10, saved). The online radio
+is silent while the game is paused and as soon as the player leaves the vehicle (our own stations keep playing in the parked car).
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
