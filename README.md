@@ -1,6 +1,4 @@
-# A'DAM Vibecity (ALPHA)
-<img width="800" alt="image" src="https://github.com/user-attachments/assets/637706be-d18c-420d-9914-07dcff929ae0" />
-
+# <img width="600" alt="adam_vibecity" src="https://github.com/user-attachments/assets/5498a3cd-8ddb-464d-b458-3f125be7e61d" />
 
 Amsterdam is your city. Walk the streets, ride Dutch bikes, explore the city and run roadie jobs to coffeeshops
 
