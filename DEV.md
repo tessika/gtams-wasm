@@ -921,7 +921,14 @@ window may use it). The pulsing stage light is drawn beside the tile lights in g
 
 Goal: Bos en Lommerplein (-3830, -663), then Plein '40-'45 (-5597, -774) and the 1063 quarter, where the user gives further guidance.
 - Done: C-34, C-35 and C-36 (x -3120 to -2320, z -1280 to 160), with the 1910-1940 brick blocks, Risky Business and NCC Power Flower.
-- Next: x -3920 to -3120, z -800 to -320 (Bos en Lommerplein); the A10 at x about -4075; then two strips to Plein '40-'45.
+- Done (2026-12-31): C-40, x -3920 to -3120, z -800 to -320: Bos en Lommerplein with its real shops (HEMA, Dirk, Vomar, Albert Heijn,
+  Kruidvat, FEBO, KFC). The A10 runs under the plein in its own unit: `tools/bake_gtams_ring.py` -> `ring_data.inc`, drawn by
+  `gtamsRing` (ring.inc): embankments, green sound screens, decks, piers, tunnel mouths. Streets on a deck over it are tagged
+  layer=1 in OSM and would be dropped as indoor: list them in the strip baker's `PLEIN_DECK`. The motorway is scenery, not in the road graph.
+- Re-baking a strip: move `ring_data.inc` and `fill_data.inc` out of `src/gtams` first, else its baker reads them as older
+  buildings; then run the ring, `find_missing_buildings.py --bake`, boats, houseboats, greens, boards and `gtams_place.py`.
+- `bake_gtams_boards.py` places shops only where a baked building stands (its X0 must follow `MAP_X0`).
+- Next: two strips to Plein '40-'45; the Haarlemmerweg as the marker below Sloterdijk that ties West to the Westerpark and the centre.
 - Open: a ditch near (-2550, -1021) that OSM only has as a line (no water drawn); the Centrale Markt is a bare yard;
   a post-war facade style for Slotermeer.
 

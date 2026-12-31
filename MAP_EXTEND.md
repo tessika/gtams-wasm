@@ -190,10 +190,12 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 34 | C-35 | [-3120, -2320] × [-800, -320] | Admiraal de Ruijterweg, Willem de Zwijgerlaan |
 | 35 | C-34 | [-3120, -2320] × [-1280, -800] | Bos en Lommerweg east, Westerpark west |
 | 36 | C-36 | [-3120, -2320] × [-320, 160] | Jan van Galenstraat, Geuzenbuurt, De Krommert |
+| 37 | C-40 | [-3920, -3120] × [-800, -320] | Bos en Lommerplein, over the A10 |
+| 38 | RING | the A10 between the strips | the motorway in its cutting: `ring_data.inc`, `ring.inc` |
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-34+. The next free slot is 37; the box index holds 64.
-Live bounds (2026-12-30): `MAP_X0 = -3120, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680` (C-35 moved the
+south-west series continues at C-34+. The next free slot is 40; the box index holds 64.
+Live bounds (2026-12-31): `MAP_X0 = -3920, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680` (C-35 moved the
 west edge from -2440). West of x = -1640 only C-33's strip is built so far: the greens baker keeps a
 green wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on
 empty land, and the map fog covers the unbuilt cells. The next strips fill that column northward

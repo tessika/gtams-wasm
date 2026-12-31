@@ -8,13 +8,16 @@
    business nearest to it (GTAMS_TRADES), so a street of tailors looks like one.
 Output: src/gtams/boards_data.inc, then run tools/gtams_place.py for retail.inc.
 """
-import json, os, re, unicodedata
+import glob, json, os, re, unicodedata
 from collections import Counter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 D = lambda *p: os.path.join(ROOT, *p)
-X0, X1, Z0, Z1 = -3120, 320, -1280, 1680  # MAP_* in src/gtams.cpp
-OSM = [q for q in json.load(open(D("data/gtams/retail_osm.json"))) if X0 + 5 < q[6] < X1 - 5 and Z0 + 5 < q[7] < Z1 - 5]
+X0, X1, Z0, Z1 = -3920, 320, -1280, 1680  # MAP_* in src/gtams.cpp
+# Only where the city is built: a baked building stands within 40 m.
+BUILT = {(int(float(m[0]) // 40) + i, int(float(m[1]) // 40) + j) for f in glob.glob(D("src/gtams/*_data.inc"))
+         for m in re.findall(r"MASS_\d+_TRI_N, [\d.]+f, (-?[\d.]+)f, (-?[\d.]+)f", open(f).read()) for i in (-1, 0, 1) for j in (-1, 0, 1)}
+OSM = [q for q in json.load(open(D("data/gtams/retail_osm.json"))) if X0 + 5 < q[6] < X1 - 5 and Z0 + 5 < q[7] < Z1 - 5 and (q[6] // 40, q[7] // 40) in BUILT]
 NIEUWMARKT = (-130, 110, -110, 150)  # the reference square: nothing changes there without the user's OK
 
 

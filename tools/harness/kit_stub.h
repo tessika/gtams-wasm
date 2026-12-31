@@ -28,7 +28,8 @@ struct Kit {
     for (int i = 0; i < (int)(sizeof H / sizeof H[0]); i++) if (!strcmp(b, H[i])) return 100 + i;
     return 0;
   }
-  static int gtamsCoffeeFasciaAt(float, float) { return -1; }
+  static inline int gtamsCoffeeOf[GTAMS_SHOPS_N] = {};  // every real coffeeshop has a board here
+#include "coffee.inc"
   vec3 o, r, n;
   bool mir = false;
   MB facade(vec3 o_, vec3 r_, vec3 n_) {

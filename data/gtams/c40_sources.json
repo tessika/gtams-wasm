@@ -133,7 +133,6 @@
       46431762,
       46431763,
       90115221,
-      90115228,
       93467510,
       93467514,
       108587040,
@@ -942,6 +941,11 @@
       "reason": "street-strip",
       "id": 37574624,
       "name": "Hoofdweg"
+    },
+    {
+      "reason": "street-indoor",
+      "id": 90115228,
+      "name": ""
     },
     {
       "reason": "street-indoor",

@@ -218,6 +218,7 @@ def overlaps_box(pts, box, pad=0.0) -> bool:
 
 
 # The square lies on top of the A10: OSM marks its streets as inside a building.
+INDOOR = {90115228}  # a private staircase inside the block south of the plein
 PLEIN_DECK = {35217083, 35217084, 1504344825, 1504344835}
 
 def height_of(tags: dict) -> float:
@@ -475,7 +476,7 @@ def main() -> None:
         if tags.get("area") == "yes":
             continue
         name = tags.get("name") or ""
-        if is_indoor_way(tags) and el["id"] not in PLEIN_DECK:
+        if el["id"] in INDOOR or is_indoor_way(tags) and el["id"] not in PLEIN_DECK:
             skipped.append(("street-indoor", el["id"], name))
             continue
         if name in SKIP_STREET_NAMES:

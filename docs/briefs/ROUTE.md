@@ -10,6 +10,7 @@ so the order matters, and a strip can only start when the one it leans on is mer
 | C-34 | -3120 -2320 -1280 -800 | Westerpark west and Bos en Lommerweg | - | Bos en Lommerweg, Admiraal De Ruijterweg, Willem de Zwijgerlaan |
 | C-35 | -3120 -2320 -800 -320 | Admiraal de Ruijterweg | Bolwerk | Willem de Zwijgerlaan, Admiraal De Ruijterweg |
 | C-36 | -3120 -2320 -320 160 | Geuzenbuurt and De Krommert | Westerwijk, Geuzenbuurt, De Krommert | Jan van Galenstraat, Willem de Zwijgerlaan, Jan Evertsenstraat, Admiraal De Ruijterweg |
+| C-40 (built) | -3920 -3120 -800 -320 | Bos en Lommerplein | Bos en Lommerplein | Bos en Lommerweg, Hoofdweg |
 | C-37 | -3920 -3120 -1280 -800 | Landlust and Bosleeuw | Bosleeuw, Landlust, Hertspieghelplantsoen, Boomkerk | Admiraal De Ruijterweg, Bos en Lommerweg |
 | C-38 | -3920 -3120 -1760 -1280 | Sloterdijk village and Molenwerf | Sloterdijk, Petruskerk | Haarlemmerweg, Molenwerf, Admiraal De Ruijterweg, Sloterdijkerweg, Changiweg, Velserweg |
 | C-39 | -4720 -3920 -2000 -1520 | Station Sloterdijk | Amsterdam Sloterdijk, Station Sloterdijk, Rhonepark | Radarweg, Kastrupstraat, Kingsfordweg, Barajasweg |

@@ -10,6 +10,7 @@ L=$(grep -n '#include "gtams/landmarks_registry.inc"' "$ROOT/src/gtams.cpp" | cu
 { head -n "$L" "$ROOT/src/gtams.cpp"; echo "#endif"; } > "$OUT/harness_prelude.inc"
 # gtamsRetailFronts, verbatim from kit.inc (from its signature to the closing brace before gtamsStreetLife).
 awk '/static vec2 gtamsFrontRight\(|void gtamsRetailFronts\(/{p=1} /void gtamsStreetLife\(/{p=0} p' "$ROOT/src/gtams/kit.inc" > "$OUT/retail_fronts.inc"
+awk '/static int gtamsCoffeeShopAt\(/{p=1} /static bool gtamsRetailOwnsWall\(/{p=0} p' "$ROOT/src/gtams/kit.inc" > "$OUT/coffee.inc"
 awk '/static bool gtamsRetailOwnsWall\(/{p=1} /static int gtamsRetailFascia\(/{p=0} p' "$ROOT/src/gtams/kit.inc" > "$OUT/shops.inc"
 # GPS / career-stop navigation graph (nav.inc): this prelude runs to the traffic RoadMap global.
 L=$(grep -n '^static RoadMap gMap;' "$ROOT/src/gtams.cpp" | cut -d: -f1); head -n "$L" "$ROOT/src/gtams.cpp" > "$OUT/nav_prelude.inc"
