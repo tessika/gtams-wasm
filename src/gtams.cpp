@@ -5975,6 +5975,10 @@ struct RoadMap {
   }
   // Lays a stretch of road between two junctions and its lanes, trimmed back to the stop lines.
   void addRoad(const char *name, RoadKind k, std::vector<vec3> p, float hw, std::vector<float> fwd, std::vector<float> back, float spd, int a, int b) {
+    // A cut that falls on a corner of the street leaves that point twice. Trimmed back to the stop line such a lane had no direction, its end
+    // was no number, and the traffic on it threw every rider in the street off (Oudezijds Voorburgwal, 2026-12-31).
+    for (size_t i = 1; i < p.size() && p.size() > 2;)
+      if (len(p[i] - p[i - 1]) < .05f) p.erase(p.begin() + (i + 1 < p.size() ? i : i - 1)); else i++;
     Road r{name, k, std::move(p), hw, std::move(fwd), std::move(back), spd, a, b};
     int id = (int)road.size();
     road.push_back(r);
@@ -5984,7 +5988,7 @@ struct RoadMap {
         const Junction &j = node[nd];
         while (w.size() > 2 && fabsf(w[1].x - j.p.x) < j.rx + 4 && fabsf(w[1].z - j.p.z) < j.rz + 4) w.erase(w.begin());
         vec3 d = w[1] - w[0];
-        float L = len(d);
+        float L = std::max(len(d), 1e-4f);
         d = d / L;
         float t = std::min(fabsf(d.x) > .01f ? (j.rx + 4.2f) / fabsf(d.x) : 1e9f, fabsf(d.z) > .01f ? (j.rz + 4.2f) / fabsf(d.z) : 1e9f);
         w[0] += d * std::min(t, L * .45f);
@@ -35702,6 +35706,7 @@ enum VehPart {
 };                                            // *_FL: front, left (-z)
 static int gDevBails = 0;  // dev checks only: player bails off a two-wheeler, and why
 static const char *gDevBailWhy = "";
+static char gDevHit[200] = "";  // what the player's two-wheeler last met hard: for the debug dump
 enum VehMode { VM_PARKED, VM_RAIL, VM_SIM };  // asleep at the kerb; placed by the traffic system along a lane; full physics
 enum VehLight { VL_HEAD = 1, VL_BRAKE = 2, VL_LEFT = 4, VL_RIGHT = 8, VL_REVERSE = 16, VL_SIREN = 32, VL_HORN = 64, VL_FIRE = 128, VL_TAXI = 256 };
 struct VehCtl {
@@ -51470,6 +51475,11 @@ struct BikeSim {  // one tick of one bike
       if (b.mode != BM_QUARTER && W.collide(q, rad, step, 1.35f, w, -1, &who)) {
         float vn = -dot(vel, w);
         int pi = W.sol[who].prop;
+        if (me && vn > 2) {
+          const Solid &o = W.sol[who];
+          snprintf(gDevHit, sizeof gDevHit, "solid type %d prop %s at %.2f,%.2f half %.2f,%.2f y %.2f..%.2f closing %.1f bike %.2f,%.2f", (int)o.t, pi >= 0 ? PROPS[W.props[pi].kind].name : "-", o.cx, o.cz, o.hx, o.hz, o.y0,
+                   o.yb, vn, c.p.x, c.p.z);
+        }
         if (pi >= 0 && gives(W.props[pi].kind, vn, s.mass)) {
           topple(pi, q + w * -rad + vec3{0, .5f, 0}, w, vn, vel, c.driver);
           float m = PROPS[W.props[pi].kind].mass;
@@ -51486,7 +51496,7 @@ struct BikeSim {  // one tick of one bike
         }
       }
       for (auto &o : cars.v) {
-        if (!o.on || o.id == c.id || fabsf(o.p.x - q0.x) > 7 || fabsf(o.p.z - q0.z) > 7) continue;
+        if (!o.on || o.id == c.id || !(fabsf(o.p.x - q0.x) <= 7 && fabsf(o.p.z - q0.z) <= 7)) continue;  // written so that a place that is no number is skipped too
         const VehSpec &e = o.s();
         vec3 l = o.local(c.p + f * x + vec3{0, .4f, 0});
         if (l.y > e.cy + e.half.y * (o.s().cls == VC_CAR ? .85f : 1.f) || l.y < -1) continue;
@@ -51496,6 +51506,7 @@ struct BikeSim {  // one tick of one bike
         c.p += flat(w2) * std::min(dx, dz);
         float vn = -dot(vel - o.v, w2);
         if (vn > 0) {
+          if (me && vn > 2) snprintf(gDevHit, sizeof gDevHit, "vehicle %d %s at %.2f,%.2f speed %.1f closing %.1f bike %.2f,%.2f", o.id, e.name, o.p.x, o.p.z, len(o.v), vn, c.p.x, c.p.z);
           if (vn > worst) {
             worst = vn;
             over = o.id;
@@ -82322,8 +82333,22 @@ EMSCRIPTEN_KEEPALIVE const char *wasm_debug_dump() {
       gDumpView.at.x, gDumpView.at.y, gDumpView.at.z);
   add("  \"world\": {\"hour\": %.2f, \"rain\": %.2f, \"cloud\": %.2f, \"wind\": %.1f, \"mapX0\": %.0f, \"mapX1\": %.0f, \"mapZ0\": %.0f, \"mapZ1\": %.0f},\n", gEnv.hour,
       gEnv.rain, gEnv.cloud, gEnv.wind, MAP_X0, MAP_X1, MAP_Z0, MAP_Z1);
-  add("  \"player\": {\"nearVeh\": %d, \"enterStage\": %d, \"target\": %d, \"bails\": %d, \"lastBail\": \"%s\"},\n", player.nearVeh, (int)player.stage,
-      player.target, gDevBails, gDevBailWhy);
+  add("  \"player\": {\"nearVeh\": %d, \"enterStage\": %d, \"target\": %d, \"bails\": %d, \"lastBail\": \"%s\", \"lastHit\": \"%s\"},\n", player.nearVeh, (int)player.stage,
+      player.target, gDevBails, gDevBailWhy, gDevHit);
+  int bad = 0;
+  for (const Lane &l : gMap.lane) bad += !(l.len > 0 && l.len < 1e5f);
+  add("  \"lanes\": %d, \"badLanes\": %d,\n", (int)gMap.lane.size(), bad);
+  add("  \"solids\": [");  // everything a wheel or a shin can meet within 8 m
+  int ns = 0;
+  for (size_t i = 0; i < W.sol.size() && ns < 60; i++) {
+    const Solid &q = W.sol[i];
+    float u, v;
+    if (q.yb < q.y0 || q.yb < p.y + .2f || q.y0 > p.y + 2 || !q.local(p.x, p.z, u, v, 8)) continue;
+    add("%s\n    {\"type\": %d, \"prop\": \"%s\", \"x\": %.2f, \"z\": %.2f, \"hx\": %.2f, \"hz\": %.2f, \"y0\": %.2f, \"y1\": %.2f, \"thin\": %d}", ns ? "," : "", (int)q.t,
+        q.prop >= 0 ? PROPS[W.props[q.prop].kind].name : "", q.cx, q.cz, q.hx, q.hz, q.y0, q.yb, q.thin ? 1 : 0);
+    ns++;
+  }
+  add("\n  ],\n");
   add("  \"vehicles\": [");
   bool first = true;
   for (int i = 0; i < VEH_MAX; i++) {
@@ -82433,6 +82458,12 @@ EMSCRIPTEN_KEEPALIVE void wasm_dev_hero_at(float x, float z) {  // dev only: ste
   hero.p = {x, W.ground(x, z, hero.p.y + 2).y, z};
 }
 EMSCRIPTEN_KEEPALIVE const char *wasm_dev_bail_why() { return gDevBailWhy; }
+EMSCRIPTEN_KEEPALIVE int wasm_dev_ride(int kind, float yaw) {  // dev only: sit the walker on a new vehicle of that kind, where he stands
+  if (hero.mode != PM_FOOT || kind < 0 || kind >= VK_N) return -1;
+  const int id = cars.spawn(kind, hero.p + vec3{0, .05f, 0}, yaw, VM_PARKED);
+  if (id >= 0) player.enter(id);
+  return id;
+}
 EMSCRIPTEN_KEEPALIVE void wasm_dev_tp(float x, float z, float yaw) {
   if (!WasmApp::ready) return;
   // Unattended checks: a warp means "put me in the street now", so if the title is still
