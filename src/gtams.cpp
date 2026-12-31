@@ -7425,7 +7425,7 @@ struct Kit {
     return t.back().y;
   }
 
-  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tHaring, tStand[5], tSibSign, tBelgSign, tParadiso, tGhost[3], tBoard, tXxx,
+  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tHaring, tStand[5], tSibSign, tTussauds, tPeek, tRijks[2], tBelgSign, tParadiso, tGhost[3], tBoard, tXxx,
       tHot, tWork, tMenu, tCabDoor, tPoliceDoor, tVan, tTruck, tBlade[8], tPole[2], tBanner, tBanner2, tDock, tSteel, tFlag, tDJ, tShuttle, tChalk[2], tCrown,
       tFresh, tMeter, tCD, tHydro;
 #if GTAMS
@@ -7728,6 +7728,33 @@ struct Kit {
 #if GTAMS
     tBelgArt = A.add(1400, 760, belgiqueWallArt);  // Café Belgique (belgique_art.inc)
     tBelgSign = A.add(300, 200, belgiqueSign);
+    tTussauds = A.add(640, 80, [](Paint &p) { p.text("MADAME TUSSAUDS", F_HELV, 62, 320, 40, 0xe3b93f, 620); });  // letters on their own: no ground
+    tPeek = A.add(720, 76, [](Paint &p) { p.text("PEEK & CLOPPENBURG", F_HELV, 62, 360, 38, 0x2f4f9a, 700); });
+    for (int i = 0; i < 2; i++)
+      tRijks[i] = A.add(224, 320, [i](Paint &p) {
+        p.all(i ? 0x241a14 : 0x6b6250);  // a kitchen with a maid pouring milk; a company of men in the dark (y counts up)
+        if (!i) {
+          p.disc(0xa79c84, 40, 210, 90, 120, .6f);
+          p.poly(0x2f4f8c, {{66, 62}, {168, 62}, {150, 160}, {84, 160}});  // skirt, bodice, sleeves, face, cap
+          p.poly(0xc79a35, {{84, 150}, {150, 150}, {156, 216}, {82, 216}});
+          p.poly(0xb98a4e, {{84, 196}, {60, 150}, {74, 142}, {98, 180}});
+          p.disc(0xd9a988, 118, 236, 17, 21);
+          p.disc(0xefe8d8, 118, 247, 22, 15);
+          p.poly(0x4a6b3a, {{0, 60}, {92, 60}, {92, 112}, {0, 112}});
+          p.disc(0xb0703a, 62, 132, 16, 13);
+          p.disc(0xc99a58, 26, 122, 22, 12);
+        } else
+          for (int k = 0; k < 11; k++) {
+            const float x = 18 + (k * 53) % 192, y = 96 + (k * 37) % 92;
+            const unsigned coat[] = {0x17120e, 0x5a1e18, 0xc9a24e, 0x2a221a};
+            p.poly(coat[k % 4], {{x - 20, 56}, {x + 20, 56}, {x + 15, y + 34}, {x - 15, y + 34}});
+            p.disc(0xe6ddc8, x, y + 38, 15, 7);
+            p.disc(0xcf9f78, x, y + 52, 9, 12);
+            p.disc(0x0f0c0a, x, y + 63, 17, 6);
+          }
+        p.text(i ? "OF DUTCH" : "HOME", F_HELV, 34, 112, 284, 0xf2efe6, 200);
+        p.text(i ? "MASTERPIECES" : "RIJKS MUSEUM", F_HELV, 30, 112, 22, 0xf2efe6, 204);
+      });
     tSibSign = A.add(600, 162, [](Paint &p) {
       p.all(0xe9e3d3);
       p.text("COFFEESHOP", F_HELV, 40, 300, 136, 0x17181a, 330);
@@ -31134,6 +31161,7 @@ struct Kit {
 #include "gtams/kit.inc"
 #include "gtams/facades.inc"           // Amsterdam centrum house-front asset library (not wired to buildings)
 #include "gtams/facades_showcase.inc"  // dev-only preview of it, off by default (wasm_dev_facade_showcase)
+#include "gtams/landmarks2.inc"
 #include "gtams/landmarks.inc"         // Royal Palace, Centraal and its sheds: claimed masses with their own models
 #include "gtams/house_fronts.inc"      // the facade library on the centre's street and canal walls
 #include "gtams/red.inc"               // De Wallen: the red windows

@@ -2,7 +2,7 @@
 // Global scope, after query.inc: the shop passes and the harness ask gtamsLandmarkOf too.
 #include <unordered_map>
 
-enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS, LM_BEURS, LM_BIJENKORF, LM_INDUSTRIA, LM_BEURSPLEIN5, LM_HIRSCH, LM_PARADISO };  // retired: a superseded mass, drawn by nothing
+enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS, LM_BEURS, LM_BIJENKORF, LM_INDUSTRIA, LM_BEURSPLEIN5, LM_HIRSCH, LM_PARADISO, LM_NOORDER, LM_MAGNA, LM_TUSSAUDS, LM_ANNEXE };  // retired: a superseded mass, drawn by nothing
 struct GtamsLandmark {
   const char *name;
   const char *unit;  // the unit whose mass it claims (GTAMS_UNITS tag), nullptr: any
@@ -24,6 +24,12 @@ static const GtamsLandmark *gtamsLandmarks(int &n) {
       {"Paradiso", "C30", -1122.f, 1178.f, 500.f, LM_PARADISO},
       {"Rijksmuseum west", "C31", -1043.f, 1415.f, 3000.f, LM_RIJKS},  // the building is two halves either side of its passage
       {"Rijksmuseum east", "C31", -1000.f, 1415.f, 3000.f, LM_RIJKS},
+      {"Rijksmuseum passage west", "C31", -1033.f, 1414.7f, 150.f, LM_RETIRED},  // its piers and glass: drawn with the east half
+      {"Rijksmuseum passage east", "C31", -1025.6f, 1420.4f, 150.f, LM_RETIRED},
+      {"Noorderkerk", "C16", -946.6f, -769.f, 800.f, LM_NOORDER},
+      {"Noorderkerk annexe", "C16", -926.f, -775.f, 20.f, LM_ANNEXE},
+      {"Magna Plaza", "C11", -705.f, -10.f, 2000.f, LM_MAGNA},
+      {"Madame Tussauds and P&C", "C09", -533.f, 18.f, 800.f, LM_TUSSAUDS},
       {"Amsterdam Centraal", "C06", 0.f, -630.f, 15000.f, LM_CENTRAAL},
       {"Centraal train shed", "C06", 61.f, -738.f, 15000.f, LM_SHED},
       // C-03 baked the station and its sheds as one 40 m stone monolith; C-06 re-baked them as the

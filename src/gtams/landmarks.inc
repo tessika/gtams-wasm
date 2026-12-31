@@ -1264,6 +1264,10 @@ void gtamsLandmark(const GtamsMass &b, float x0, float x1, float z0, float z1, b
     case LM_AMERICAN: lmCivic(b, x0, x1, z0, z1, fine, 0x9a5a3a, 0xd8c4a0, 21.f, {-1240.f, 975.f}, false, true); break;
     case LM_HIRSCH: lmHirsch(b, x0, x1, z0, z1, fine); break;
     case LM_PARADISO: lmParadiso(b, x0, x1, z0, z1, fine); break;
-    case LM_RIJKS: lmCivic(b, x0, x1, z0, z1, fine, 0x8a3a2c, 0xd9cba8, 24.f, {-1043.f, 1300.f}, false, false); break;  // Cuypers' brick, sandstone bands
+    case LM_RIJKS: lmRijks(b, x0, x1, z0, z1, fine); break;  // (landmarks2.inc, like the next three)
+    case LM_NOORDER: lmNoorder(b, x0, x1, z0, z1, fine); break;
+    case LM_ANNEXE: lmAnnexe(b, x0, x1, z0, z1, fine); break;
+    case LM_MAGNA: lmMagna(b, x0, x1, z0, z1, fine); break;
+    case LM_TUSSAUDS: lmTussauds(b, x0, x1, z0, z1, fine); break;
   }
 }
