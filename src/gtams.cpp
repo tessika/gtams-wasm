@@ -6386,8 +6386,9 @@ static RoadMap gMap;
 // ---- printing for vehicles ---------------------------------------------------
 // Plates, liveries, badges, dials and cracked glass, painted once into the shared atlas before the meshes are built.
 struct CarSigns {
+static const unsigned VAN_BRAND[3] = {0xff6200, 0x00a0e2, 0xffc917};  // PostNL, Albert Heijn, Jumbo: CarSigns::van[3..5]
   static const int PLATES = 20;  // the last four are Saudi
-  inline static vec4 plate[PLATES], cabDoor, cabRoof[2], cabMedal, cabAd[3], copDoor, copRear, copRoof, copWord, truck[4], truckRear, van[4], busAd[4], busDest[3],
+  inline static vec4 plate[PLATES], cabDoor, cabRoof[2], cabMedal, cabAd[3], copDoor, copRear, copRoof, copWord, truck[4], truckRear, van[6], busAd[4], busDest[3],
       busNum, dials, radio, crack, shard, badge[9], gvbBand, gvbLogo;
   // The Politie stripe field (copDoor under GTAMS), in car metres: x from FLANK_XR (rear) to FLANK_XF (nose),
   // w round the skin from FLANK_W0 up over the shoulder to FLANK_W1. The first band's rear edge meets the
@@ -6526,7 +6527,7 @@ struct CarSigns {
 #endif
         }
       });
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < 6; i++)
       van[i] = A.add(500, 196, [&](Paint &p) {  // lettering only: the paint shows through
         if (i == 0) {
 #if GTAMS
@@ -6565,8 +6566,15 @@ struct CarSigns {
           p.text("NYC LIC. 0772", F_HELV, 22, 250, 38, 0x1c3a5a, 470);
 #endif
         } else {
+        } else if (i == 4) {
+          p.text("ah", F_FUTURA, 150, 96, 110, 0xffffff, 170);
+          p.text("Albert Heijn", F_FUTURA, 56, 330, 128, 0xffffff, 310);
+          p.text("bezorgt aan huis", F_HELV, 30, 330, 66, 0xd8f0ff, 310);
+        } else if (i == 5) {
+          p.poly(0x141414, {{10, 66}, {470, 66}, {490, 176}, {30, 176}});
+          p.text("JUMBO", F_IMPACT, 104, 250, 120, 0xffc917, 430);
+          p.text("HALLO JUMBO  -  BOODSCHAPPEN THUIS", F_HELV, 26, 250, 36, 0x141414, 470);
 #if GTAMS
-          p.fill(0xff6200, 0, 0, 500, 196);
           p.text("PostNL", F_FUTURA, 78, 250, 128, 0xffffff, 420);
           p.poly(0xffffff, {{20, 74}, {480, 74}, {466, 92}, {6, 92}});
           p.text("PAKKETTEN  -  VANDAAG", F_HELV, 32, 250, 42, 0xffffff, 470);
@@ -35758,7 +35766,7 @@ enum CarLit {
   LT_N
 };                 // meshes that glow, drawn over the lamps while they are on
 struct CarModel {  // everything one kind of vehicle is made of, at one level of detail, in body axes
-  Mesh body, part[VP_N], pane[VP_N], dpane[4], guts, lit[LT_N], livery[4];
+  Mesh body, part[VP_N], pane[VP_N], dpane[4], guts, lit[LT_N], livery[6];
   vec3 pivot[VP_N];
   mat4 plate[2];
   int plateOn[2] = {-1, -1};
@@ -38696,7 +38704,7 @@ struct CarBuild {
         bus();
     }
     if (hi)
-      for (int i = 0; i < 4; i++) livery(i);
+      for (int i = 0; i < (kind == VK_VAN ? 6 : 4); i++) livery(i);
   }
 };
 
@@ -38913,7 +38921,7 @@ struct CarArt {
     GpuMesh body, guts, wheel, part[VP_N];
   } husk[VK_N];  // burnt out: bare, rusting metal and ash
   Lod lod[VK_N][2];
-  GpuMesh far[VK_N], mids[VK_N], guts[VK_N], lit[VK_N][LT_N], wheel[VK_N][3][3], helm, plate[CarSigns::PLATES], livery[VK_N][4], crack[VK_N][8], shard[VK_N][8],
+  GpuMesh far[VK_N], mids[VK_N], guts[VK_N], lit[VK_N][LT_N], wheel[VK_N][3][3], helm, plate[CarSigns::PLATES], livery[VK_N][6], crack[VK_N][8], shard[VK_N][8],
       sitter[2][CREW], crew;
   Mesh shape[VK_N];  // mids: the middle version with glass and wheels baked in, one draw per car. sitter[0] holds a steering wheel, [1] rides along; crack,
                      // shard: windscreen, rear, left, right, then the four door windows
@@ -39042,7 +39050,7 @@ struct CarArt {
         size[k][i] = (hi - lo) * .5f;
         pivot[k][i] = len(m.pivot[i]) > 0 ? m.pivot[i] : mid[k][i];
       }
-      for (int i = 0; i < 4; i++)
+      for (int i = 0; i < 6; i++)
         if (!m.livery[i].i.empty()) livery[k][i].upload(m.livery[i]);
       for (int i = 0; i < 8; i++) {
         const Mesh &a = i < 4 ? m.pane[VP_GLASS_F + i] : m.dpane[i - 4];
@@ -39269,6 +39277,9 @@ struct Garage {
       if (style == BS_CITY) return rgb(city[r.i(18)]);
       if (style == BS_BMX) return rgb(bmx[r.i(8)]);
       return rgb(dutch[r.i(13)]);
+#if GTAMS
+    if (kind == VK_VAN && r.chance(.6f)) return rgb(VAN_BRAND[(int)(r.f() * 2.7f)]);
+#endif
 #else
       (void)style;
       return rgb(hot[r.i(7)]);
@@ -53176,8 +53187,14 @@ inline void Garage::draw(const Snap &s, const View &vw) {
                                        mQuat(qmul(qaxis({1, 0, 0}, i & 1 ? .08f : -.08f), i & 1 ? quat() : qaxis({0, 1, 0}, PI))));
       continue;
     }
-    const int lv = id >> 4 & 3;
-    const GpuMesh *sign = k == VK_VAN && (id >> 9 & 3) == 0 ? nullptr : A.livery[k][lv].n ? &A.livery[k][lv] : nullptr;
+    int lv = id >> 4 & 3;
+    bool brand = false;
+    if (k == VK_VAN) {  // a van in a brand's colour carries that brand, whatever else happened to it; the rest are small firms
+      lv = (id >> 4) % 3;
+      for (int i = 0; i < 3; i++)
+        if (len(o.col - rgb(VAN_BRAND[i])) < .012f) lv = 3 + i, brand = true;
+    }
+    const GpuMesh *sign = k == VK_VAN && !brand && (id >> 9 & 3) == 0 ? nullptr : A.livery[k][lv].n ? &A.livery[k][lv] : nullptr;
     if (k == VK_MUSCLE && (gone | o.loose) >> VP_HOOD & 1) sign = nullptr;
     if (sign && Z < 260) {
       vec3 sc = k == VK_MUSCLE ? lerp(lv ? vec3{.05f, .05f, .055f} : vec3{.85f, .85f, .83f}, {.03f, .026f, .024f}, char_) : c;
@@ -82052,6 +82069,12 @@ EMSCRIPTEN_KEEPALIVE void wasm_spawn_ride(int preset) {
     gSand.nitro = 1.f;
     snd.play(SX_DOOR, .8f, 0, 1.15f);
     gSand.announce(names[k], "DELIVERED AHEAD  -  FULL NITRO", 0x52e596, 2.4f);
+  }
+  if (preset >= 100 && preset < 103) {  // dev: a brand's van
+    vec3 p = hero.p + yawDir(hero.yaw) * 7.f;
+    p.y = W.ground(p.x, p.z, p.y + 2.5f).y + .35f;
+    cars.spawn(VK_VAN, p, hero.yaw + 1.2f, VM_PARKED, rgb(VAN_BRAND[preset - 100]));
+    return;
   }
 }
 // Dev probe only, never bound to a key: drops a parked Politie wagon ahead so the livery can be
