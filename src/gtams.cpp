@@ -47034,7 +47034,7 @@ struct Mixer {
   Radio radio;
   std::atomic<bool> music{true};
   std::atomic<int> station{0};
-  std::atomic<bool> world{false};  // an internet station plays instead, see setWorld
+  std::atomic<int> world{0};  // 1: the car radio is an internet station, 2: one is tried in the panel, see setWorld
   AudioUnit unit = nullptr;
   std::vector<Wave> bank[SX_N];
   std::atomic<bool> up[SX_N] = {}, songUp{false}, talkUp{false};
@@ -47771,8 +47771,8 @@ struct Mixer {
     const int SN = songUp.load(std::memory_order_acquire) ? (int)song.size() : 0;
     const int st = world ? (int)ST_OFF : station.load(std::memory_order_relaxed);
     const float dk = 1.9f * (1 - .7f * (1 - duck));
-    const float b0 = ease(g[6], music && !world ? in.boom : 0.f, 5);
-    const float th0 = ease(themeG, world ? 0.f : in.theme, 1.6f);
+    const float b0 = ease(g[6], music && world < 2 ? in.boom : 0.f, 5);
+    const float th0 = ease(themeG, world > 1 ? 0.f : in.theme, 1.6f);
     const bool box = (g[6] > 0 || themeG > .001f) && SN > 4;
     // turning the dial: a burst of static and a whistle that slides away
     if (st != heard) {
@@ -47969,11 +47969,14 @@ struct Audio : Mixer {
     tuned = gTime;
     radio.want.store(++serial << 8 | (world ? ST_OFF : st), std::memory_order_release);
   }
-  // An internet station plays on the page (web/radio.js): the car radio, the tape and the theme keep quiet meanwhile,
-  // and the studio composes nothing.
-  void setWorld(bool on) {
+  float radioLevel() const { return in.radio * (1 - .5f * in.radioDull); }
+  // The car radio is an internet station, played by the page (web/radio.js) as loud as radioLevel says: our own stations
+  // are silent and the studio composes nothing. While one is tried in the panel (2) the tape and the theme wait too.
+  void setWorld(int on) {
     if (world == on) return;
+    const bool turn = !world != !on;
     world = on;
+    if (!turn) return;
     radio.want.store(++serial << 8 | (on ? ST_OFF : (int)station), std::memory_order_release);
   }
   // The B key: the next station at the wheel, the tape on or off anywhere else.
@@ -48916,7 +48919,7 @@ struct Ears {
     }
     if (radioCar < 0 || !tr[radioCar].seen || tr[radioCar].gen != radioGen) return;
     const VehS &c = s.veh_[radioCar];
-    if (c.burn > .5f || waterY(c.p.x, c.p.z) > c.p.y + .9f) return;
+    if (c.burn > .5f || waterY(c.p.x, c.p.z) > c.p.y + .5f) return;  // the canals are 1 m deep
     const bool closed = VEH[c.kind].cls == VC_CAR;
     int holes = 0;
     for (int g : {VP_GLASS_F, VP_GLASS_R, VP_GLASS_L, VP_GLASS_RT, VP_DOOR_FL, VP_DOOR_FR}) holes += c.broken >> g & 1;
@@ -77187,7 +77190,7 @@ struct Hud {
     }
     {
       const bool dial = (hero.mode == PM_CAR || hero.mode == PM_BIKE) && hero.veh >= 0 && cars.v[hero.veh].s().cls != VC_BICYCLE;
-      gDash.station = !dial ? "" : snd.world ? "WORLD RADIO" : snd.stationName();
+      gDash.station = !dial ? "" : snd.world ? "ONLINE RADIO" : snd.stationName();
       gDash.song = !dial || snd.world ? "" : snd.stationStyle();
     }
     if (gDash.station != station || gDash.song != song) {
@@ -82235,7 +82238,9 @@ EMSCRIPTEN_KEEPALIVE void wasm_set_quality(int q) {
   R.envBakeValid = false;
 }
 EMSCRIPTEN_KEEPALIVE void wasm_toggle_mute() { ears.mute = !ears.mute; }
-EMSCRIPTEN_KEEPALIVE void wasm_world_radio(int on) { snd.setWorld(on != 0); }
+EMSCRIPTEN_KEEPALIVE void wasm_world_radio(int on) { snd.setWorld(on); }
+// How loud the car radio is at the camera, 0..1: full at the wheel, less with every step away from the car, nothing when it burns or sinks.
+EMSCRIPTEN_KEEPALIVE float wasm_radio_level() { return WasmApp::ready ? sat(snd.radioLevel() / .85f) : 0; }
 EMSCRIPTEN_KEEPALIVE void wasm_set_mobile(int m) { WasmApp::isMobile = m != 0; }
 EMSCRIPTEN_KEEPALIVE void wasm_set_touch_ui(int on) { gWasmTouchUi = on != 0; }
 EMSCRIPTEN_KEEPALIVE void wasm_set_cover(float top, float foot, float left, float right) {

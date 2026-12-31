@@ -2122,16 +2122,20 @@
 
       // Real internet stations (radio.js): fetched the first time a player opens the panel, nothing of it runs before.
       let worldRadio = null;
-      function openWorldRadio() {
-        setMoreOpen(false);
-        if (worldRadio) { worldRadio.open(true); return; }
+      let radioLoading = false;
+      function openWorldRadio(resume) {
+        if (!resume) setMoreOpen(false);
+        if (worldRadio) { if (!resume) worldRadio.open(true); return; }
+        if (radioLoading) return;
+        radioLoading = true;
         const js = document.createElement('script');
         js.src = 'radio.js?v=' + (window.__gtamsBuild || '0');
         js.onload = function () {
           if (worldRadio) return;
           worldRadio = window.WorldRadio({
             stage: stage,
-            playing: function (on) { btnOnline.setAttribute('aria-pressed', on ? 'true' : 'false'); if (Module._wasm_world_radio) Module._wasm_world_radio(on ? 1 : 0); },
+            playing: function (mode, lit) { btnOnline.setAttribute('aria-pressed', lit ? 'true' : 'false'); if (Module._wasm_world_radio) Module._wasm_world_radio(mode); },
+            level: function () { return Module._wasm_radio_level ? Module._wasm_radio_level() : 0; },
             opened: function (on) {
               if (!on) return;
               if (document.pointerLockElement === canvas) document.exitPointerLock();
@@ -2139,10 +2143,25 @@
             }
           });
           hushWorldRadio();
-          worldRadio.open(true);
+          if (!resume) worldRadio.open(true);
+          worldRadio.resume();
         };
-        js.onerror = function () { js.remove(); };
+        js.onerror = function () { js.remove(); radioLoading = false; };
         document.head.appendChild(js);
+      }
+      // Online radio was on last time: go on with it at the first key, click or touch (browsers allow no sound earlier).
+      function resumeWorldRadio() {
+        if (!engineReady) return;
+        ['keydown', 'pointerup'].forEach(function (t) { window.removeEventListener(t, resumeWorldRadio); });
+        let was = null;
+        try { was = JSON.parse(localStorage.getItem('gtams_radio')); } catch (_) {}
+        if (was && was.online) openWorldRadio(true);
+      }
+      ['keydown', 'pointerup'].forEach(function (t) { window.addEventListener(t, resumeWorldRadio); });
+      // B turns the dial at the wheel only; on foot it is the tape, as always.
+      function onlineDial() {
+        const st = Module._wasm_state(), mode = (st >> 2) & 7;
+        return !!worldRadio && worldRadio.on && (mode === 2 || mode === 3) && !(st & 32);
       }
       function hushWorldRadio() { if (worldRadio) worldRadio.hush(audioMuted || asleep); }
 
@@ -2166,10 +2185,10 @@
       });
 
       btnCam.addEventListener('click', function (ev) { unfocus(ev); setMoreOpen(false); initAudio(); pulseKey(K.CAM, 1); });
-      btnRadio.addEventListener('click', function (ev) { unfocus(ev); setMoreOpen(false); initAudio(); if (worldRadio && worldRadio.on) worldRadio.next(); else pulseKey(K.MUSIC, 1); });
+      btnRadio.addEventListener('click', function (ev) { unfocus(ev); setMoreOpen(false); initAudio(); if (onlineDial()) worldRadio.next(); else pulseKey(K.MUSIC, 1); });
       const btnOnline = document.getElementById('btn-online');
       [btnOnline, document.getElementById('btn-world')].forEach(function (b) {
-        b.addEventListener('click', function (ev) { unfocus(ev); initAudio(); openWorldRadio(); });
+        b.addEventListener('click', function (ev) { unfocus(ev); initAudio(); openWorldRadio(false); });
       });
       btnSlowmo.addEventListener('click', function (ev) {
         unfocus(ev);
@@ -2682,7 +2701,7 @@
         if (ev.repeat) return;
         noteInput(false);
         initAudio();
-        if (k === K.MUSIC && worldRadio && worldRadio.on) {
+        if (k === K.MUSIC && onlineDial()) {
           worldRadio.next();
           return;
         }

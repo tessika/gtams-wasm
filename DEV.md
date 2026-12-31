@@ -1073,6 +1073,24 @@ radios/
     ...
 ```
 
+### Online radio (real internet stations, 2026-12-31)
+
+`web/radio.js` (loaded only when a player opens it, or chose online last time), opened by the radio icon beside the sound button or in TOOLS.
+Directory: Radio Browser (`de1/fi1/de2.api.radio-browser.info`, open, no key), answers kept a day in `localStorage.gtams_radio_dir`. Sound: one
+`<audio>` element, so the browser fetches and decodes off the game's thread; no server of ours, no dependency.
+
+- Only https streams in MP3 or AAC (GitHub Pages blocks http; HLS does not play everywhere). First list: the most played station per country.
+- **It is the car radio.** Its volume follows `wasm_radio_level()`, the same loudness the game's own car radio has: fades when the player walks
+  away, nothing on foot, nothing when the car burns or sinks. After 5 silent seconds, when muted or when the game sleeps, the connection closes.
+  In the open panel a station sounds as a preview (`wasm_world_radio(2)`: tape and theme wait; 1: only the car stations are silent; 0: game radio).
+- B at the wheel: My stations (or the list last played when there are none), then OFF, then the first again. On foot B stays the tape.
+- The choice (online, off, station, volume, favourites) is kept in `localStorage.gtams_radio` and resumed at the first key or touch.
+- Failures: a stalled stream gets one new try, then the next station; the failed one is left out for three days. Three in a row, or no network:
+  the game's own radio takes over, and the last good station is tried silently every 40 s until it plays. The choice stays online.
+- Artist and title only where the station allows it (about 1 in 5), read with one short request every 45 s.
+- Measured on the Mac: 60.5 fps with and without, frame p95/p99 16.7/16.8 ms. Not measured on phones. About 60 MB an hour at 128 kbit/s.
+- Privacy: the directory and the station see the player's internet address; the panel says so and nothing connects before the player chooses it.
+
 ## 9. History / handover log
 
 Older handover material, kept so nothing is lost. **Much of it is superseded**: version tags

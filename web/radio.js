@@ -15,7 +15,7 @@ window.WorldRadio = function (host) {
 
   function load(key, or) { try { return JSON.parse(localStorage.getItem(key)) || or; } catch (_) { return or; } }
   function store(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (_) {} }
-  const mine = Object.assign({ fav: [], bad: {}, vol: 0.7, view: 'world' }, load(SAVE, {}));
+  const mine = Object.assign({ fav: [], bad: {}, vol: 0.7, view: 'world', online: false, off: false }, load(SAVE, {}));
   const save = function () { store(SAVE, mine); };
   // A station that failed is left out for three days, then it gets another chance.
   Object.keys(mine.bad).forEach(function (u) { if (Date.now() - mine.bad[u] > 3 * DAY) delete mine.bad[u]; });
@@ -63,8 +63,9 @@ window.WorldRadio = function (host) {
   // ---- player ----
   const au = new Audio();
   au.preload = 'none';
-  let cur = null, queue = [], quiet = false, state = 'off', title = '';
+  let online = false, cur = null, queue = [], quiet = true, away = false, idle = true, gain = 0, heardAt = 0, state = 'off', title = '';
   let fails = 0, again = false, lastT = 0, movedAt = 0, startedAt = 0, timer = 0, run = 0;
+  let streak = [], trying = false, retry = 0;  // stations that failed one after another; a silent try while the game's own radio plays
   function halt() {
     run++;
     clearInterval(timer);
@@ -79,11 +80,11 @@ window.WorldRadio = function (host) {
     lastT = 0;
     movedAt = startedAt = Date.now();
     au.src = cur.url;
-    au.volume = mine.vol;
+    au.volume = mine.vol * gain;
     timer = setInterval(watch, 1000);
     au.play().catch(function (e) {
       if (me !== run) return;
-      if (e.name === 'NotAllowedError') { halt(); state = 'off'; note('Press play to start the radio'); host.playing(false); draw(); }
+      if (e.name === 'NotAllowedError') fallBack('');
       else if (e.name !== 'AbortError') lost();
     });
     draw();
@@ -96,6 +97,15 @@ window.WorldRadio = function (host) {
       if (state !== 'on') {
         state = 'on';
         fails = 0;
+        streak = [];
+        mine.last = cur;
+        save();
+        if (trying) {  // the network is back
+          trying = false;
+          clearInterval(retry);
+          online = true;
+          tell();
+        }
         note(line(cur));
         draw();
         titles(run);
@@ -107,51 +117,128 @@ window.WorldRadio = function (host) {
     if (!cur || quiet) return;
     if (state === 'on' && !again) { again = true; connect(); return; }
     halt();
-    if (navigator.onLine === false || ++fails > 6) {
-      state = 'off';
-      cur = null;
-      host.playing(false);
-      note('Online radio: no connection');
-      draw();
-      return;
-    }
+    if (trying) { trying = false; cur = null; state = 'off'; return; }
+    if (navigator.onLine === false || ++fails > 2) { fallBack('No internet radio now: game radio'); return; }
+    streak.push(cur.url);
     mine.bad[cur.url] = Date.now();
     save();
-    step(1);
+    step(true);
   }
+  // No network: the game's own radio takes over, and the last station that played is tried again without a word until
+  // it sounds. The choice for online radio stays. Three failures in a row are the network's fault, not the stations'.
+  function fallBack(text) {
+    streak.forEach(function (u) { delete mine.bad[u]; });
+    streak = [];
+    fails = 0;
+    save();
+    quit();
+    if (text) note(text);
+    clearInterval(retry);
+    retry = setInterval(tryAgain, 40000);
+  }
+  function tryAgain() {
+    if (online || cur || quiet || !mine.last || navigator.onLine === false) return;
+    trying = true;
+    cur = mine.last;
+    title = '';
+    connect();
+  }
+  window.addEventListener('online', function () { if (mine.online) setTimeout(tryAgain, 2000); });
   au.addEventListener('error', function () { if (cur && au.getAttribute('src')) lost(); });
   au.addEventListener('ended', function () { if (cur) lost(); });
-  function play(s, list) {
+  function play(s, list, silent) {
     if (list) queue = list.slice();
-    cur = mine.last = s;
+    cur = s;
+    trying = false;
+    clearInterval(retry);
+    mine.online = true;
+    mine.off = false;
     save();
     title = '';
     again = false;
-    host.playing(true);
+    online = true;
+    tell();
+    if (!silent) note(line(s));  // at once, before the first sound
     if (quiet) { state = 'tuning'; draw(); } else connect();
     if (s.id) fetch(API[0] + 'url/' + s.id).catch(function () {});  // the directory counts plays, that is its popularity order
   }
-  function step(by) {
-    const l = queue.filter(function (s) { return s === cur || s.url === (cur && cur.url) || !mine.bad[s.url]; });
+  // The next station of the list. After the last one the radio is off, and the next press starts again at the first;
+  // a station that is skipped because it failed (skip) goes round instead.
+  function step(skip) {
+    const l = queue.filter(function (s) { return (cur && s.url === cur.url) || !mine.bad[s.url]; });
     const at = l.findIndex(function (s) { return cur && s.url === cur.url; });
-    const s = l[(at + by + l.length) % l.length];
-    if (!s || mine.bad[s.url]) { stop(); note('Online radio: no station left in this list'); return; }
+    if (!skip && l.length && at === l.length - 1) { off(); return; }
+    const s = l[(at + 1) % l.length];
+    if (!s || mine.bad[s.url]) { fallBack('No station plays now: game radio'); return; }
     play(s);
   }
-  function stop() {
+  // B in the game: through My stations when there are any, otherwise through the list last played.
+  function cycle() {
+    fails = 0;
+    const good = mine.fav.filter(function (s) { return !mine.bad[s.url]; });
+    if (good.length) queue = good;
+    step();
+  }
+  // Off, but still online: the game's own radio stays quiet.
+  function off() {
     cur = null;
     state = 'off';
     halt();
-    host.playing(false);
+    mine.off = true;
+    save();
+    tell();
+    note('Radio off');
+    draw();
+  }
+  // The player chooses the game's own radio.
+  function stop() {
+    clearInterval(retry);
+    mine.online = false;
+    save();
+    quit();
+  }
+  // At the start of a game: go on with what was chosen last time.
+  function resume() {
+    if (!mine.online) return;
+    view.value = mine.view;
+    show(function (l) { if (queue.length < 2 && l.length) queue = l; });  // so that B has somewhere to go
+    if (mine.off) { online = true; tell(); draw(); }
+    else if (mine.last) play(mine.last, [mine.last], true);
+  }
+  function quit() {
+    online = trying = false;
+    cur = null;
+    state = 'off';
+    halt();
+    tell();
     draw();
   }
   // Muted, or the player is away: the connection closes, and opens again afterwards.
-  function hush(on) {
+  function hush(on) { away = on; settle(); }
+  function settle() {
+    const on = away || idle;
     if (on === quiet) return;
     quiet = on;
     if (!cur) return;
-    if (on) { halt(); state = 'tuning'; } else connect();
+    if (on) { halt(); if (trying) { trying = false; cur = null; } state = cur ? 'tuning' : 'off'; } else connect();
   }
+
+  // What the engine must know: 0 its own radio, 1 online, 2 a station is being tried in the panel.
+  function tell() { host.playing(online ? (isOpen && cur ? 2 : 1) : 0, online && !!cur); }
+  // The stream is the car radio: it follows the engine's own loudness for it, so it fades when the player walks away and
+  // stops when the car burns or sinks. In the open panel it always sounds. Five silent seconds close the connection.
+  setInterval(function () {
+    if (!online && !cur && !mine.online) return;
+    const want = isOpen ? 1 : host.level(), now = Date.now();
+    gain += (want - gain) * 0.35;
+    if (want < 0.01 && gain < 0.03) gain = 0;
+    au.volume = mine.vol * gain;
+    au.muted = gain === 0;
+    if (want > 0) heardAt = now;
+    const was = idle;
+    idle = now - heardAt > 5000;
+    if (was !== idle) settle();
+  }, 100);
 
   // ---- artist and title: some stations send them between the sound; reading them takes a second short request ----
   async function titles(me) {
@@ -207,18 +294,18 @@ window.WorldRadio = function (host) {
     return e;
   }
   const btn = function (text, fn) { return el('button', { type: 'button', className: 'rail-btn', textContent: text, onclick: fn }); };
-  const nowB = el('b'), nowS = el('span'), bNext = btn('Next', function () { step(1); });
+  const nowB = el('b'), nowS = el('span'), bNext = btn('Next', function () { fails = 0; step(); });
   // The switch: the game's own radio, or online (the last station heard, else the first of the list).
   const bGame = btn('Game radio', function () { stop(); });
   const bOnline = btn('Online radio', function () {
-    if (cur) return;
+    if (cur && !trying) return;
     fails = 0;
     if (mine.last) play(mine.last, shown.length ? shown : [mine.last]);
     else if (shown.length) play(shown[0], shown);
     else { wantFirst = true; show(); }
   });
   let wantFirst = false;
-  const vol = el('input', { type: 'range', min: 0, max: 1, step: 0.05, value: mine.vol, ariaLabel: 'Radio volume', oninput: function () { mine.vol = +vol.value; au.volume = mine.vol; save(); } });
+  const vol = el('input', { type: 'range', min: 0, max: 1, step: 0.05, value: mine.vol, ariaLabel: 'Radio volume', oninput: function () { mine.vol = +vol.value; save(); } });
   const view = el('select', { ariaLabel: 'Stations', onchange: function () { mine.view = view.value; save(); find.value = ''; show(); } });
   [['world', 'Top of the world'], ['fav', 'My stations']].concat(COUNTRIES).forEach(function (c) { view.appendChild(el('option', { value: c[0], textContent: c[1] })); });
   view.value = mine.view;
@@ -236,7 +323,7 @@ window.WorldRadio = function (host) {
       el('div', { className: 'wr-row' }, [view, by, find]),
       list,
       el('div', { className: 'wr-row', style: 'margin:8px 0 0' }, [skipped]),
-      el('p', { textContent: 'Stations come live from the internet: about 60 MB an hour. The station and the radio-browser.info directory see your internet address, as with any website. B plays the next station.' })
+      el('p', { textContent: 'You hear the station in cars and on scooters and motorbikes, like the game radio; here you can try it. It comes live from the internet: about 60 MB an hour. The station and the radio-browser.info directory see your internet address, as with any website. B goes through My stations (☆), then off.' })
     ])
   ]);
   const toast = el('div', { id: 'wr-note', role: 'status' });
@@ -251,11 +338,11 @@ window.WorldRadio = function (host) {
   }
   function line(s) { return [s.name, s.country, s.genre].filter(Boolean).join(' · '); }
   function draw() {
-    nowB.textContent = cur ? cur.name : 'Game radio';
-    nowS.textContent = !cur ? 'Switch to online radio, or pick a station below' : state === 'tuning' ? 'Tuning in…' : title || [cur.country, cur.genre].filter(Boolean).join(' · ') || 'On air';
-    bGame.setAttribute('aria-pressed', cur ? 'false' : 'true');
-    bOnline.setAttribute('aria-pressed', cur ? 'true' : 'false');
-    bNext.disabled = !cur;
+    nowB.textContent = cur ? cur.name : online ? 'Off' : 'Game radio';
+    nowS.textContent = !cur ? (online ? 'B or a station below turns it on again' : 'Switch to online radio, or pick a station below') : state === 'tuning' ? 'Tuning in…' : title || [cur.country, cur.genre].filter(Boolean).join(' · ') || 'On air';
+    bGame.setAttribute('aria-pressed', online ? 'false' : 'true');
+    bOnline.setAttribute('aria-pressed', online ? 'true' : 'false');
+    bNext.disabled = !online || !queue.length;
     const n = Object.keys(mine.bad).length;
     skipped.style.display = n ? '' : 'none';
     skipped.textContent = 'Retry ' + n + ' station' + (n > 1 ? 's' : '') + ' that failed';
@@ -279,20 +366,21 @@ window.WorldRadio = function (host) {
     list.scrollTop = 0;
     draw();
   }
-  async function from(get) {
+  async function from(get, then) {
     const me = ++asked;
     fill([], 'Loading stations…');
     try {
       const l = (await get()).filter(function (s) { return !mine.bad[s.url]; });
       if (me !== asked) return;
       fill(l, 'No stations found');
+      if (then) then(l);
       if (wantFirst && l.length) play(l[0], l);
       wantFirst = false;
     } catch (_) { if (me === asked) fill([], 'The station directory does not answer. Your own stations still work.'); }
   }
-  function show() {
+  function show(then) {
     if (view.value === 'fav') { asked++; fill(mine.fav.slice(), 'Press ☆ at a station to keep it here'); }
-    else from(view.value === 'world' ? world : function () { return ask('countrycode=' + view.value + '&limit=60'); });
+    else from(view.value === 'world' ? world : function () { return ask('countrycode=' + view.value + '&limit=60'); }, then);
   }
   function search() {
     const q = find.value.trim();
@@ -302,16 +390,18 @@ window.WorldRadio = function (host) {
   }
   function open(on) {
     isOpen = on;
+    if (on) heardAt = Date.now(), idle = false, settle();
+    tell();
     panel.classList.toggle('is-hidden', !on);
     host.opened(on);
     if (on) { if (!shown.length) show(); draw(); bClose.focus(); } else if (document.activeElement) document.activeElement.blur();
   }
   draw();
   return {
-    open: open, hush: hush, stop: stop,
-    next: function () { fails = 0; step(1); },
+    open: open, hush: hush, resume: resume,
+    next: cycle,
     get isOpen() { return isOpen; },
-    get on() { return !!cur; },
-    get debug() { return { cur: cur, state: state, title: title, t: au.currentTime, bad: Object.keys(mine.bad).length, n: shown.length }; }
+    get on() { return online; },
+    get debug() { return { cur: cur, state: state, online: online, trying: trying, pref: mine.online, title: title, t: au.currentTime, bad: Object.keys(mine.bad).length, n: shown.length }; }
   };
 };
