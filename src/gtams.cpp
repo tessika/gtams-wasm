@@ -13986,16 +13986,20 @@ struct Kit {
     }
 #if GTAMS
     // Dutch storefronts rarely carry a front tent; only the small fruit shops do. Keep it rare.
-    if (strchr("dgrylnc", s.trade) && r.chance(.08f)) {  // awning, striped or plain with a scalloped edge
+    const vec3 aw = xform(m.X, {c, 0, 0});
+    const bool jord = gtamsJordaan(aw.x, aw.z);  // there most small shops have one, red and white more often than not
+    if (jord ? r.chance(.6f) : strchr("dgrylnc", s.trade) && r.chance(.08f)) {  // awning, striped or plain with a scalloped edge
 #else
+    const bool jord = false;
     if (strchr("dgrylnc", s.trade) && r.chance(.62f)) {  // awning, striped or plain with a scalloped edge
 #endif
-      bool stripe = r.chance(.4f);
+      bool stripe = r.chance(jord ? .6f : .4f);
+      const vec3 cloth = jord && stripe ? rgb(r.chance(.6f) ? 0xb3202c : r.chance(.5f) ? 0x23513c : 0x2a3f66) : rgb(s.trade == 'r' || s.look == 5 ? s.trim : s.bg) * .9f;
       int n = stripe ? std::max(5, (int)(w / .55f)) : std::max(3, (int)(w / 1.6f));
       float d = r.r(.9f, 1.3f);
       for (int i = 0; i < n; i++) {
         float p = lerp(a, b, (float)i / n), q = lerp(a, b, (i + 1.f) / n), y = 2.42f;
-        m.st = S(stripe && !(i & 1) ? rgb(0xd8d2c4) : rgb(s.trade == 'r' || s.look == 5 ? s.trim : s.bg) * .9f, M_CLOTH, .9f);
+        m.st = S(stripe && !(i & 1) ? rgb(0xd8d2c4) : cloth, M_CLOTH, .9f);
         m.quad({p, y, d}, {q, y, d}, {q, sg - .02f, .1f}, {p, sg - .02f, .1f});
         m.quad({p, y - .16f, d}, {q, y - .16f, d}, {q, y, d}, {p, y, d});
       }

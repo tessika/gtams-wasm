@@ -63,6 +63,42 @@ void gtamsCityFlag(MB &m, vec3 top, vec3 r, float w, float h) {
     }
   }
 }
+// At the door of a small Jordaan shop: a flag on a slanting pole, a bench against the wall, or a rack of cards and crates.
+void gtamsJordaanDoor(vec2 mid, vec2 n, vec2 r, float w, unsigned h) {
+  MB m = facade({mid.x, 0, mid.y}, {r.x, 0, r.y}, {n.x, 0, n.y});
+  auto kerb = [&](float u, float d) { const vec2 p = mid + r * u + n * d; return !gtamsInCarriage(p.x, p.y, -.1f) && !gtamsInWater(p.x, p.y) && !gtamsInsideMass(p.x, p.y); };
+  if (h % 5 < 2) {
+    static const unsigned cloth[] = {0xe9e6dc, 0xb3202c, 0x2a3f66, 0xe0a42e};
+    const float x = (h & 16 ? 1.f : -1.f) * (w * .5f - .25f);
+    const vec3 a{x, 3.15f, .1f}, b{x, 4.25f, 1.15f};
+    m.st = S(0xd8d2c4, M_WOOD, .6f);
+    m.cyl(a, b, .018f, .014f, 5);
+    m.st = S(cloth[(h >> 5) & 3], M_CLOTH, .85f);
+    const vec3 p = lerp(a, b, .38f), lo{x, 2.75f, p.z + .06f}, hi{x + .06f, 3.05f, b.z - .1f};
+    for (float s : {-.008f, .008f}) {
+      const vec3 o{s, 0, 0};
+      if (s > 0) m.quad(p + o, lo + o, hi + o, b + o);
+      else m.quad(p + o, b + o, hi + o, lo + o);
+    }
+  }
+  const float u = (h & 32 ? 1.f : -1.f) * (w * .5f - .95f);
+  if ((h >> 7) % 3 == 0 && kerb(u - .7f, .5f) && kerb(u + .7f, .5f)) {
+    m.st = S((h >> 9) & 1 ? 0xa3352a : 0x6a4a32, M_WOOD, .7f);
+    m.bbox({u - .75f, .42f, .16f}, {u + .75f, .47f, .52f});
+    for (float q : {-.6f, .6f}) m.bbox({u + q - .04f, .04f, .2f}, {u + q + .04f, .42f, .48f});
+    const vec2 c = mid + r * u + n * .34f;
+    solid(SOL_BOX, {c.x, 0, c.y}, {.75f, 0, .18f}, atan2f(r.y, r.x), 0, .47f, .47f, SF_WOOD, true);
+  } else if ((h >> 7) % 3 == 1 && kerb(u, .5f)) {
+    m.st = S(0x2a2c2e, M_METAL, .5f, 0, .5f);
+    m.cyl({u, .04f, .4f}, {u, 1.6f, .4f}, .02f, .02f, 5);
+    static const unsigned card[] = {0xd8a03a, 0x4f7fae, 0xc85a6a, 0xe8e2d2, 0x5a8a5a};
+    for (int i = 0; i < 12; i++) {  // postcards on two sides
+      m.st = S(card[gfHash(h, i + 1u) % 5], M_PLAIN, .7f);
+      const float y = .55f + (i / 3) * .27f, x = u - .21f + (i % 3) * .15f;
+      m.bbox({x, y, .33f}, {x + .12f, y + .2f, .47f});
+    }
+  }
+}
 void gtamsStreetExtras(float x0, float x1, float z0, float z1) {
   auto owned = [&](vec2 p) { return p.x >= x0 && p.x < x1 && p.y >= z0 && p.y < z1; };
   const vec2 mid{(x0 + x1) * .5f, (z0 + z1) * .5f};
@@ -75,6 +111,7 @@ void gtamsStreetExtras(float x0, float x1, float z0, float z1) {
     const char tr = fascias()[s.fascia].trade;
     const vec2 r = gtamsFrontRight(s.inward), n = s.inward * -1.f;
     const unsigned h = gfHash((unsigned)(int)(s.mid.x * 8), (unsigned)(int)(s.mid.y * 8));
+    if (gtamsJordaan(s.mid.x, s.mid.y)) gtamsJordaanDoor(s.mid, n, r, s.w, h);
     if (strchr("brcp", tr) && tables < 8 && gtamsStreetCorridor(s.mid.x + n.x * 2, s.mid.y + n.y * 2) >= 8.5f) {
       const int rows = gtamsStreetCorridor(s.mid.x + n.x * 2, s.mid.y + n.y * 2) >= 16.f ? 2 : 1;
       for (int row = 0; row < rows; row++)

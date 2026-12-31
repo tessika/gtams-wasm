@@ -420,6 +420,12 @@ coffeeshops, hotels and attractions per strip; expansion into West.
 **OPTIONS and online radio, 2026-12-31:** separate volumes for music and effects (`volMusic`, `volFx`, 0..10, saved). The online radio
 is silent while the game is paused and as soon as the player leaves the vehicle (our own stations keep playing in the parked car).
 
+**NEXT (user, 2026-12-31), in this order:**
+1. Second pass over the built map: look for gaps (empty blocks, bare or skipped areas), check each against the real place and fix it in the
+   style of ITS neighbourhood.
+2. Expand to Plein '40-'45, then back down to complete the area. Contiguity and density before pushing the edges: a compact city, roads
+   connected, easy to get around. Reuse and adapt what exists, and build each area's LANDMARKS accurately.
+
 **Radio display (user, 2026-12-31, to do):** the game radio announces a station in the big banner at the top, the online radio in a small one
 at the bottom. Make them one:
 - Top banner: only the short RADIO ON / OFF / ONLINE notice, shown briefly as it is now.
@@ -429,7 +435,12 @@ at the bottom. Make them one:
 (`gtamsBloemenmarkt`, dam_kit.inc, Singel between Muntplein and Koningsplein), modelled after real photos: look them up first. It also needs
 tourists: people looking, buying and taking pictures by day.
 
-**Approved, not started:** #11 (Multatuli statue) and #18 (Jordaan look), user 2026-12-31, after the C-40 strip.
+**Built 2026-12-31:** #11 and #18.
+- #11: the Torensluis is a square 42 m wide. The water piece under it and its street deck are left out of C-11 (OSM 213850244, 445350583);
+  `torensluis.inc` draws the arches, benches and Multatuli.
+- #18: `gtamsJordaan` (query.inc) is the outline of the Jordaan. Inside it: grey-brown clinkers in the side streets (`gtamsJordaanLane`), no
+  parked rows there, small fronts wherever a real business stands, an awning on most, and flags, benches and card racks at the doors
+  (`gtamsJordaanDoor`, street_extras.inc). To give another neighbourhood its own look: add an outline and follow its uses.
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at

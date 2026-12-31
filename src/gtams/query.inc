@@ -316,7 +316,23 @@ static float gtamsKerbPark(float width, float carHalf) {
   return std::max(carHalf + .28f, half - carHalf - .12f);
 }
 // A parked body needs 1.94 m of width plus the kerb gap. Below that the street is scooter alley: no parked cars at all.
-static bool gtamsParkableQuay(const GtamsWay &w) { return (w.kind == 0 || w.kind == 4) && w.width >= 4.35f; }
+// The Jordaan inside its canals (Prinsengracht, Brouwersgracht, Lijnbaansgracht, Looiersgracht): small shops, awnings, flags
+// and benches at the doors, grey-brown clinkers, no parked rows in the side streets (issue #18).
+static bool gtamsJordaan(float x, float z) {
+  static const vec2 p[] = {{-1195, -1165}, {-985, -1010}, {-900, -830}, {-945, -690}, {-1015, -560}, {-1055, -430}, {-1110, -360},
+                           {-1165, -150}, {-1212, 0},     {-1225, 185}, {-1400, 260}, {-1590, 130}, {-1535, -300}, {-1448, -545}, {-1350, -795}, {-1262, -1020}};
+  if (x < -1590 || x > -900 || z < -1165 || z > 260) return false;
+  bool in = false;
+  const int n = (int)(sizeof p / sizeof p[0]);
+  for (int i = 0, j = n - 1; i < n; j = i++)
+    if ((p[i].y > z) != (p[j].y > z) && x < (p[j].x - p[i].x) * (z - p[i].y) / (p[j].y - p[i].y) + p[i].x) in = !in;
+  return in;
+}
+// Its side streets: everything but the canals and the wide shopping streets.
+static bool gtamsJordaanLane(const GtamsWay &w) {
+  return w.n > 0 && gtamsJordaan(w.p[0].x, w.p[0].y) && gtamsJordaan(w.p[w.n - 1].x, w.p[w.n - 1].y) && w.width < 6.5f && !(w.name && (strstr(w.name, "gracht") || strstr(w.name, "markt")));
+}
+static bool gtamsParkableQuay(const GtamsWay &w) { return (w.kind == 0 || w.kind == 4) && w.width >= 4.35f && !gtamsJordaanLane(w); }
 // Cars only park where the kerb row still leaves a car-width lane beside it. corW is the real
 // corridor across the street (edge to edge, façades and canal walls included), not the baked
 // ribbon width. The parked body reaches corW/2 - (kerb - carHalf) past the centre, so the lane

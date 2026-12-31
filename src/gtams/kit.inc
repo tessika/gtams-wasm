@@ -822,7 +822,8 @@
     auto place = [&](const GtamsMass &b, int e, float streetReach) {
       vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
       float w = len(d);
-      if (w < 4.4f) return;
+      const bool small = gtamsJordaan(a.x, a.y);  // the Jordaan: small fronts, also in its narrow streets where a real shop stands
+      if (w < (small ? 3.8f : 4.4f)) return;
       vec2 t = d * (1.f / w), inward = {-t.y, t.x};
       if (gtamsArea(b.p, b.n) < 0) inward = inward * -1.f;
       vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
@@ -833,8 +834,8 @@
       // wall counts when a real business stands at it.
       const bool walkStreet = gtamsWayWidthAt(out.x, out.y, 2) >= 3.2f && gtamsTradeBoard(mid, 0) >= 0;
       if (gtamsStreetDist(out.x, out.y) > streetReach && !walkStreet) return;
-      if (gtamsStreetCorridor(out.x, out.y) < (walkStreet ? 4.6f : shopCorridorMin)) return;
-      float shopW = std::min(w - .3f, 7.2f);
+      if (gtamsStreetCorridor(out.x, out.y) < (walkStreet || (small && gtamsTradeBoard(mid, 0) >= 0) ? 4.6f : shopCorridorMin)) return;
+      float shopW = std::min(w - .3f, small ? 5.4f : 7.2f);
       // The joinery is built facing local +z, so the facade normal must point at the street and the
       // frame must stay right-handed (r x up = n) or the lettering mirrors. The right vector comes
       // from the street normal, never from the edge direction: footprints are wound either way.
@@ -877,7 +878,7 @@
       return s >= 0 && gtamsCoffeeWall(s) == &b;
     };
     // Budget per tile: the dense corridor fills every viable front, a normal tile keeps its ten.
-    const int cap = gtamsCorridorDense((x0 + x1) * .5f, (z0 + z1) * .5f) ? 48 : 10;
+    const int cap = gtamsCorridorDense((x0 + x1) * .5f, (z0 + z1) * .5f) ? 48 : gtamsJordaan((x0 + x1) * .5f, (z0 + z1) * .5f) ? 24 : 10;
     // One pass per area, in registry order; each area's own cap and street reach (GTAMS_UNITS).
     for (const bool coffee : {true, false})
     for (const GtamsUnit &u : GTAMS_UNITS) {
