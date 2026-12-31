@@ -864,6 +864,7 @@
       if (cf >= 0 && !oneFront(b, mid)) cf = -1;
       if (cf < 0 && gtamsRedLight(mid.x, mid.y) && gfHash(b.seed, e + 31u) % 100 < 72) return;  // De Wallen: red windows instead (red.inc)
       if (cf < 0 && gtamsOnHomeStreet(mid, inward)) return;
+      if (cf < 0 && gtamsGardenCity(mid.x, mid.y) && !gtamsTradeNear(mid, 16.f)) return;  // the post-war west: flats, a shop only where there is one
       if (cf >= 0) fascia = cf;
       shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
       gtamsShopsAt.push_back({mid, inward, shopW, fascia});
@@ -918,6 +919,12 @@
     const int n = GTAMS_TRADE_AT[hit->g + 1] - GTAMS_TRADE_AT[hit->g];
     const unsigned h = (unsigned)(hit->x * 73856093) ^ (unsigned)(hit->z * 19349663) ^ (unsigned)(seed * 83492791);
     return gtamsFasciaTrade + GTAMS_TRADE_AT[hit->g] + (int)((h >> 7) % (unsigned)n);
+  }
+  static bool gtamsTradeNear(vec2 at, float r) {  // a real business within r metres
+    const GtamsTrade *z = GTAMS_TRADES + GTAMS_TRADES_N;
+    for (const GtamsTrade *q = std::lower_bound(GTAMS_TRADES, z, at.x - r, [](const GtamsTrade &t, float x) { return t.x < x; }); q < z && q->x < at.x + r; q++)
+      if ((q->x - at.x) * (q->x - at.x) + (q->z - at.y) * (q->z - at.y) < r * r) return true;
+    return false;
   }
   static int gtamsRetailFascia(const char *brand) {
     const auto &f = fascias();

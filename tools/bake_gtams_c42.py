@@ -633,7 +633,7 @@ def main() -> None:
                 "id": el["id"],
                 "pts": kept,
                 "tris": tris,
-                "h": height_of(tags),
+                "h": 3.0 if abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(kept, kept[1:] + kept[:1]))) < 140 and not (tags.get("height") or tags.get("building:levels")) else height_of(tags),  # a shed or garage nobody measured
                 "cx": cx,
                 "cz": cz,
                 "seed": el["id"] % 97,

@@ -32,7 +32,7 @@ def strips():
 
 
 def bounds():
-    m = re.search(r"static const float MAP_X0 = (-?\d+), MAP_X1 = (-?\d+), MAP_Z0 = (-?\d+), MAP_Z1 = (-?\d+);", rd("src/gtams.cpp"))
+    m = re.search(r"static constexpr float MAP_X0 = (-?\d+), MAP_X1 = (-?\d+), MAP_Z0 = (-?\d+), MAP_Z1 = (-?\d+);", rd("src/gtams.cpp"))
     return [float(v) for v in m.groups()]
 
 
@@ -122,7 +122,7 @@ def hook(u):
     n = [min(b[0], x0), max(b[1], x1), min(b[2], z0), max(b[3], z1)]
     if n != b:
         f = lambda v: "%d" % v
-        g = re.sub(r"static const float MAP_X0 = -?\d+, MAP_X1 = -?\d+, MAP_Z0 = -?\d+, MAP_Z1 = -?\d+;", f"static const float MAP_X0 = {f(n[0])}, MAP_X1 = {f(n[1])}, MAP_Z0 = {f(n[2])}, MAP_Z1 = {f(n[3])};", g)
+        g = re.sub(r"static constexpr float MAP_X0 = -?\d+, MAP_X1 = -?\d+, MAP_Z0 = -?\d+, MAP_Z1 = -?\d+;", f"static constexpr float MAP_X0 = {f(n[0])}, MAP_X1 = {f(n[1])}, MAP_Z0 = {f(n[2])}, MAP_Z1 = {f(n[3])};", g)
         for p in ("tools/gtams_place.py", "tools/bake_gtams_greens.py"):
             t = re.sub(r"MAP_X0, MAP_X1, MAP_Z0, MAP_Z1 = [-\d., ]+", f"MAP_X0, MAP_X1, MAP_Z0, MAP_Z1 = {n[0]}, {n[1]}, {n[2]}, {n[3]}" + ("  " if "greens" in p else ""), rd(p), count=1)
             open(os.path.join(ROOT, p), "w", encoding="utf-8").write(t)

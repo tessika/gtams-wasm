@@ -87,7 +87,7 @@ def check(tag):
     if tag != "BASE":
         for what, n in ((f"k.gtams{tag}Near(", 2), (f"k.gtams{tag}Far(", 1), (f'"gtams/{tag.lower()}_data.inc"', 1), (f'"gtams/{tag.lower()}_kit.inc"', 1)):
             if g.count(what) != n: FAIL("hook", f"src/gtams.cpp has {g.count(what)} x {what} (needs {n}): use tools/new_strip.py hook, not hand edits")
-    b = [float(v) for v in re.search(r"static const float MAP_X0 = (-?\d+), MAP_X1 = (-?\d+), MAP_Z0 = (-?\d+), MAP_Z1 = (-?\d+);", g).groups()]
+    b = [float(v) for v in re.search(r"static constexpr float MAP_X0 = (-?\d+), MAP_X1 = (-?\d+), MAP_Z0 = (-?\d+), MAP_Z1 = (-?\d+);", g).groups()]
     if x0 < b[0] or x1 > b[1] or z0 < b[2] or z1 > b[3]: FAIL("hook", "the strip lies outside MAP_X0..MAP_Z1")
 
     # sizes and shapes

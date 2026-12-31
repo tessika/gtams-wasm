@@ -5110,9 +5110,9 @@ static const int AV_N = 14, ST_LO = 33, ST_HI = 60;  // avenues 12..1 (index 0..
 static const float AV_P = 176, ST_P = 76, AV_X0 = -440, CURB = .14f, WALK_AV = 5, WALK_ST = 5.5f;
 static const float WATER_Y = -2.2f, SHORE_W = -478, SHORE_E = 1908, NJ_SHORE = -1270, NJ_TOP = -1375, NJ_Y = 40, NJ_LOW = 2, RIVERBED = -9;
 #if GTAMS
-static const float MAP_X0 = -5520, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680;  // Nieuwmarkt ring, north to Centraal, south-west through the canal ring to Leidseplein (C-30)
+static constexpr float MAP_X0 = -6080, MAP_X1 = 320, MAP_Z0 = -1400, MAP_Z1 = 1680;  // Nieuwmarkt ring, north to Centraal, south-west through the canal ring to Leidseplein (C-30)
 #else
-static const float MAP_X0 = -5520, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680;  // the player is turned back here
+static constexpr float MAP_X0 = -6080, MAP_X1 = 320, MAP_Z0 = -1400, MAP_Z1 = 1680;  // the player is turned back here
 #endif
 // Al-Tahlia / Riyadh Saudi Drift District east of the East River, linked by 34th St & 59th St causeways.
 static const float TAHLIA_X0 = 2260, TAHLIA_X1 = 3340, TAHLIA_Z0 = -990, TAHLIA_Z1 = 1070;
@@ -5199,6 +5199,9 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c49_data.inc"
 #include "gtams/c50_data.inc"
 #include "gtams/c51_data.inc"
+#include "gtams/c54_data.inc"
+#include "gtams/c55_data.inc"
+#include "gtams/c56_data.inc"
 #include "gtams/hand_data.inc"
 #include "gtams/dyke_data.inc"
 #include "gtams/ring_data.inc"
@@ -5859,7 +5862,7 @@ struct RoadMap {
   int grid[AV_N][ST_HI + 1], join = -1;  // join: where the ramps meet the bridge
   std::vector<std::vector<int>> bin;
   static constexpr float BIN = 48;
-  static const int BX = 114, BZ = 54;  // lanes hashed by where they pass
+  static const int BX = (int)((MAP_X1 - MAP_X0) / BIN) + 1, BZ = (int)((MAP_Z1 - MAP_Z0) / BIN) + 1;  // lanes hashed by where they pass; grows with the map
 
   static void seal(Lane &l) {
     l.d.assign(l.p.size(), 0);
@@ -31312,6 +31315,9 @@ struct Kit {
 #include "gtams/c49_kit.inc"
 #include "gtams/c50_kit.inc"
 #include "gtams/c51_kit.inc"
+#include "gtams/c54_kit.inc"
+#include "gtams/c55_kit.inc"
+#include "gtams/c56_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31401,7 +31407,14 @@ struct Slots {
 struct World {
   static constexpr float GC = 8, PAD = 1.3f, SWAP = .7f;
   float NEAR_R = 150, DROP_R = 230;
-  static const int GX = 700, GZ = 340;  // collision cells; NEAR_R: tiles closer than this are built in full, and dropped beyond DROP_R; SWAP: seconds in which
+#if GTAMS
+  static constexpr float GOX = MAP_X0 - 64, GOZ = MAP_Z0 - 64;  // the collision cells cover the map, whatever its size
+  static const int GX = (int)((MAP_X1 + 64 - GOX) / GC) + 1, GZ = (int)((MAP_Z1 + 64 - GOZ) / GC) + 1;
+#else
+  static constexpr float GOX = -2060, GOZ = -1480;
+  static const int GX = 700, GZ = 340;
+#endif
+  // collision cells; NEAR_R: tiles closer than this are built in full, and dropped beyond DROP_R; SWAP: seconds in which
                                         // one look melts into the other
   std::vector<Solid> sol;
   std::vector<Rail> rails;
@@ -31420,8 +31433,8 @@ struct World {
   int live = 0;  // version changes whenever the loaded set does
 
   // ---- queries. Indices into sol, rails and props stay valid while their tile is loaded ----
-  static int cx(float x) { return std::max(0, std::min(GX - 1, (int)floorf((x + 2060) / GC))); }
-  static int cz(float z) { return std::max(0, std::min(GZ - 1, (int)floorf((z + 1480) / GC))); }
+  static int cx(float x) { return std::max(0, std::min(GX - 1, (int)floorf((x - GOX) / GC))); }
+  static int cz(float z) { return std::max(0, std::min(GZ - 1, (int)floorf((z - GOZ) / GC))); }
   // Calls fn(index, solid) for every solid whose footprint may come within r of (x, z); fn returns true to stop.
   template <class F>
   void near(float x, float z, float r, F &&fn) const {
@@ -31511,7 +31524,7 @@ struct World {
     stamp++;
     float hx = fabsf(d.x) > 1e-6f ? GC / fabsf(d.x) : 1e9f, hz = fabsf(d.z) > 1e-6f ? GC / fabsf(d.z) : 1e9f;
     int a = cx(o.x), b = cz(o.z);
-    float gx = (o.x + 2060) / GC, gz = (o.z + 1480) / GC, tx = d.x > 0 ? (floorf(gx) + 1 - gx) * hx : (gx - floorf(gx)) * hx,
+    float gx = (o.x - GOX) / GC, gz = (o.z - GOZ) / GC, tx = d.x > 0 ? (floorf(gx) + 1 - gx) * hx : (gx - floorf(gx)) * hx,
           tz = d.z > 0 ? (floorf(gz) + 1 - gz) * hz : (gz - floorf(gz)) * hz, t = 0;
     for (int guard = 0; guard < 1200; guard++) {
       for (int i : cell[b * GX + a])
@@ -31751,6 +31764,9 @@ struct World {
           k.gtamsC49Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC50Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC51Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC54Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC55Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC56Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, true);
@@ -31848,6 +31864,9 @@ struct World {
         k.gtamsC49Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC50Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC51Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC54Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC55Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC56Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, true);
@@ -31960,6 +31979,9 @@ struct World {
         k.gtamsC49Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC50Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC51Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC54Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC55Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC56Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsRing(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, false);
@@ -54571,7 +54593,7 @@ struct WalkNet {
   std::vector<Node> node;
   std::vector<Link> link;
   static constexpr float CELL = 40;
-  static const int CX = 140, CZ = 66;
+  static const int CX = (int)((MAP_X1 - MAP_X0) / CELL) + 1, CZ = (int)((MAP_Z1 - MAP_Z0) / CELL) + 1;
   std::vector<std::vector<int>> cell;
   struct Corner {
     int n;

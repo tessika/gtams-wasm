@@ -1,7 +1,6 @@
 // ---- West of the A10: the post-war garden city (1948-1965) and its landmarks ----
 // Long rows of flats and family houses in open green: plain light or red brick, wide windows, concrete balconies with coloured
 // panels, a glazed stair over every porch, storage behind small windows on the ground floor, a low tiled roof with a white gutter.
-static bool gtamsGardenCity(float x, float z) { return x < -3942.f && z < 1200.f; }
 
 // One porch of a block, in a facade frame (gtamsFacadeFrame). `hash` is the block's: a whole row shares brick, frames and panels.
 void gtamsGardenFront(MB &m, float w, float wallH, unsigned hash, unsigned seed, bool shop, bool fine) {

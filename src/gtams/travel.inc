@@ -35,8 +35,9 @@ static const int GTAMS_TRAVEL_N = (int)(sizeof GTAMS_TRAVEL / sizeof GTAMS_TRAVE
 // lawn or a harbour in the middle never gets a wall. grad: the way back in.
 static float gtamsEdgeDist(float x, float z, vec2 *grad = nullptr) {
   static const float C = 12.5f, PAD = 100;
-  static const float X0 = MAP_X0 - PAD, Z0 = MAP_Z0 - PAD;
-  static const int NX = (int)((MAP_X1 - MAP_X0 + 2 * PAD) / C) + 1, NZ = (int)((MAP_Z1 - MAP_Z0 + 2 * PAD) / C) + 1;
+  // the cells keep their places when the map grows, or the wall would shift by half a street along every old edge
+  static const float X0 = -5620 + C * floorf((MAP_X0 - PAD + 5620) / C), Z0 = -1380 + C * floorf((MAP_Z0 - PAD + 1380) / C);
+  static const int NX = (int)((MAP_X1 + PAD - X0) / C) + 1, NZ = (int)((MAP_Z1 + PAD - Z0) / C) + 1;
   static std::vector<float> D;
   if (D.empty()) {
     std::vector<uint8_t> in(NX * NZ, 0);

@@ -639,3 +639,271 @@ void lmSieraad(const GtamsMass &b, float x0, float x1, float z0, float z1, bool 
   lmRoof(m, b, o, H, H + 3.4f, 8.f, x0, x1, z0, z1, fine);
   if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, H);
 }
+
+// ---- Slotermeer north (1063) ----
+// The Westereindflat (Jan Rietveld and P.R. Bloemsma, 1958) on the Harry Koningsbergerstraat, beside the railway: ten floors on a
+// grid of four metres, white, on a grey-blue base with a passage through it; windows from column to column that stand proud of the
+// wall, round balconies, windows round the corners, the lift tower at the back by the water.
+void lmWestereind(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
+  if (!lmIn({b.cx, b.cz}, x0, x1, z0, z1)) return;
+  const Finish white = S(0xeceae3, M_PLAIN, .6f), base = S(0x74828e, M_PLAIN, .75f), dark = S(0x23282c, M_PLAIN, .4f), roof = S(0x6a6e70, M_ROOF, .9f),
+               rail = S(0x9aa4aa, M_PLAIN, .5f), shade = S(0x4a4f52, M_PLAIN, .8f);
+  const float G = 4.1f, F = 3.02f, H = G + 9 * F + .75f;
+  float W;
+  MB m = lmFront({-4249.4f, -1222.2f}, {-4251.56f, -1296.f}, {-4240, -1260}, 0, W);  // the street side; 0 at the Haarlemmerweg end
+  const float D = 11.f;
+  m.st = base;
+  m.bbox({0, 0, -D}, {W, G, 0});
+  m.st = white;
+  m.bbox({0, G, -D}, {W, H, 0});
+  m.st = roof;
+  m.bbox({.3f, H, -D + .3f}, {W - .3f, H + .06f, -.3f});
+  m.st = white;
+  m.bbox({40.6f, 0, -D - 2.1f}, {48.8f, H + 1.6f, -D + 2.f});  // the tower of the lifts and stairs
+  m.bbox({12, H, -8}, {17, H + 2.2f, -4}), m.bbox({60, H, -8}, {64, H + 2.2f, -4});
+  m.st = base;
+  m.bbox({40.55f, 0, -D - 2.15f}, {48.85f, G, -D});
+  // one opening: a black frame, the glass and its upright bars, standing just out of the wall
+  auto window = [&](MB &f, float a, float c, float y, int id) {
+    const float ya = y + .8f, yb = y + 2.55f;
+    f.st = dark;
+    if (fine) f.bbox({a, ya, 0}, {c, yb, .12f});
+    else gfRect(f, a, ya, c, yb, .05f);
+    f.st = S(0xffffff, M_WINDOW, .1f);
+    const float z = fine ? .13f : .06f, u = (id % 53) * 7.f;
+    f.quadUV({a + .07f, ya + .07f, z}, {c - .07f, ya + .07f, z}, {c - .07f, yb - .07f, z}, {a + .07f, yb - .07f, z}, {u, .9f, u + c - a, 2.6f});
+    if (!fine) return;
+    f.st = dark;
+    const int n = std::max(2, (int)roundf((c - a) / .95f));
+    for (int i = 1; i < n; i++) gfRect(f, a + (c - a) * i / n - .03f, ya, a + (c - a) * i / n + .03f, yb, .14f);
+    gfRect(f, a, ya + 1.2f, c, ya + 1.25f, .14f);
+  };
+  auto side = [&](MB &f, float w, int bays, int seed, auto balcony) {
+    const float B = w / bays;
+    for (int j = 0; j < 9; j++)
+      for (int k = 0; k < bays; k++) {
+        const float a = B * k + .2f, c = B * (k + 1) - .2f, y = G + F * j;
+        if (!balcony(k)) {
+          window(f, a, c, y, seed + j * 31 + k * 7);
+          continue;
+        }
+        window(f, a, a + (c - a) * .42f, y, seed + j * 29 + k * 5);
+        f.st = shade;  // the recess with its door, and the round balcony before it
+        gfRect(f, a + (c - a) * .5f, y + .05f, c, y + 2.55f, .03f);
+        const float x = a + (c - a) * .75f, r = (c - a) * .27f;
+        f.st = white;
+        f.cyl({x, y - .12f, .1f}, {x, y + .04f, .1f}, r, r, fine ? 12 : 6);
+        f.st = rail;
+        f.cyl({x, y + .04f, .1f}, {x, y + .98f, .1f}, r - .03f, r - .03f, fine ? 12 : 6, false);
+      }
+  };
+  side(m, W, 18, 3, [](int k) { return k % 4 == 2; });
+  float w;
+  MB back = wlSide(m, 0, -D, W, -D, W * .5f, -5, w);
+  side(back, w, 18, 401, [](int k) { return k % 5 == 3; });
+  for (float x : {0.f, W}) {
+    MB e = wlSide(m, x, 0, x, -D, W * .5f, -5, w);
+    side(e, w, 3, 811 + (int)x, [](int k) { return k == 1; });
+  }
+  // the base: the entrance, the passage to the water, small windows of the stores
+  m.st = S(0x1c2126, M_PLAIN, .8f);
+  gfRect(m, 28.9f, .02f, 36.9f, 3.3f, .04f);
+  m.st = base;
+  m.bbox({32.7f, 0, 0}, {33.1f, 3.3f, .1f});
+  m.st = white;
+  m.bbox({44.5f, 2.9f, 0}, {50.5f, 3.12f, 2.f});
+  m.st = S(0xffffff, M_WINDOW, .1f);
+  m.quadUV({45, .05f, .05f}, {50, .05f, .05f}, {50, 2.8f, .05f}, {45, 2.8f, .05f}, {3, 0, 8, 2.7f});
+  for (int i = 0; i < 18; i++) {
+    const float x = W * (i + .5f) / 18;
+    if ((x > 27 && x < 39) || (x > 42 && x < 53)) continue;
+    m.st = dark;
+    gfRect(m, x - 1.4f, 2.2f, x + 1.4f, 3.1f, .04f);
+  }
+  if (fine) {
+    m.st = S(0x8a9094, M_METAL, .5f);
+    m.cyl({62, H + 2.2f, -6}, {62, H + 7, -6}, .06f, .03f, 5);
+    gtamsCollision(b.p, b.tri, b.tn, 0, H);
+  }
+}
+// The Sint-Catharinakerk (A. Evers and G.J.M. Sarlemijn, 1956), since 1993 the Syrian Orthodox Mor Sharbil: a yellow-brown brick
+// basilica after early Christian ones. Low walls all round with a stone band and round-arched doors, over them the nave with a hipped
+// roof, an open bell turret over the porch on the Burgemeester Eliasstraat, apses at the back.
+void lmCatharina(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
+  if (!lmIn({b.cx, b.cz}, x0, x1, z0, z1)) return;
+  const Finish brick = S(0x94805f, M_BRICK, .92f), stone = S(0xb3a88f, M_STONE, .88f), tile = S(0x5c5a55, M_ROOF, .85f), flat = S(0x66645f, M_ROOF, .9f),
+               door = S(0x4e3322, M_WOOD, .7f), glass = S(0x262c30, M_PLAIN, .2f), lead = S(0x6f7a7c, M_METAL, .6f);
+  const float L = 5.9f, N = 10.f, T = 13.9f;
+  wlBase(b, L, brick, flat);
+  float W;
+  MB m = lmFront({-4965.84f, -1149.89f}, {-4966.55f, -1175.5f}, {-4950, -1163}, .02f, W);
+  // the band along the top of the low walls: brick, stone, a parapet
+  for (int i = 0; i < b.n; i++) {
+    const vec2 a = b.p[i], c = b.p[(i + 1) % b.n];
+    if (len(c - a) < 1.5f) continue;
+    float w;
+    MB f = lmFront(a, c, {b.cx, b.cz}, 0, w);
+    const vec2 q = lmWorld(f, w * .5f, .6f);
+    if (gtamsPointIn(q.x, q.y, b.p, b.n)) continue;  // an inner corner looks the other way: the next edge covers it
+    f.st = stone;
+    f.bbox({0, L - .95f, -.1f}, {w, L - .75f, .1f}), f.bbox({0, L, -.32f}, {w, L + .14f, .08f});
+    if (fine) {
+      f.st = brick;
+      for (float x = .2f; x < w - .1f; x += .42f) f.bbox({x, L - .72f, 0}, {x + .2f, L - .55f, .07f});
+    }
+  }
+  // the nave
+  const float a = 5.2f, c = W - 5.2f, zf = -3.6f, zb = -33.f, o = .8f, xm = W * .5f, h = (c - a) * .5f;
+  m.st = brick;
+  m.bbox({a, L - .5f, zb}, {c, N, zf});
+  m.st = stone;
+  m.bbox({a - .1f, N - .5f, zb - .1f}, {c + .1f, N - .3f, zf + .1f});
+  m.st = tile;
+  const vec3 A{a - o, N, zf + o}, B{c + o, N, zf + o}, C{c + o, N, zb - o}, D{a - o, N, zb - o}, R{xm, T, zf - h}, Q{xm, T, zb + h};
+  ijFace(m, A, D, Q, R, {-1, 1, 0}), ijFace(m, B, C, Q, R, {1, 1, 0});
+  wlTri(m, A, B, R, {0, 1, 1}), wlTri(m, D, C, Q, {0, 1, -1});
+  m.st = S(0x4a4640, M_PLAIN, .9f);
+  m.quad(D, C, B, A);  // the eaves from below
+  m.quad(A, B, C, D);
+  m.st = lead;
+  m.bbox({xm - .05f, T - .1f, R.z - .05f}, {xm + .05f, T + 1.7f, R.z + .05f}), m.bbox({xm - .42f, T + 1.05f, R.z - .05f}, {xm + .42f, T + 1.16f, R.z + .05f});
+  for (int s = 0; s < 4; s++) {  // small round-headed windows under the eaves
+    float w;
+    MB f = s == 0 ? wlSide(m, a, zf, c, zf, xm, -10, w) : s == 1 ? wlSide(m, a, zb, c, zb, xm, -10, w) : s == 2 ? wlSide(m, a, zf, a, zb, xm, -10, w) : wlSide(m, c, zf, c, zb, xm, -10, w);
+    const int n = s < 2 ? 5 : 9;
+    for (int i = 0; i < n; i++) lmArch(f, w * (i + .5f) / n, 7.3f, .5f, 8.1f, .03f, glass, brick, .16f, fine);
+  }
+  // the front: three doors under white tympanums, two carved blocks on the parapet, lanterns
+  for (float x : {W * .13f, W * .5f, W * .87f}) {
+    lmArch(m, x, 0, 1.25f, 2.7f, .04f, stone, brick, .35f, fine);
+    m.st = door;
+    gfRect(m, x - 1.05f, .05f, x + 1.05f, 2.55f, .1f);
+    m.st = stone;
+    m.bbox({x - 1.7f, 0, 0}, {x + 1.7f, .16f, 1.f});
+  }
+  m.st = stone;
+  for (float x : {2.9f, W - 2.9f}) {
+    m.bbox({x - 1.6f, L + .1f, -.9f}, {x + 1.6f, L + 1.15f, .1f}), m.bbox({x - 1.8f, L + 1.15f, -1.f}, {x + 1.8f, L + 1.35f, .2f});
+  }
+  m.bbox({xm - .5f, 4.45f, 0}, {xm + .5f, 5.0f, .08f});
+  m.st = S(0x2a2c2c, M_METAL, .5f);
+  for (float x : {xm - 1.9f, xm + 1.9f}) m.bbox({x - .16f, 4.2f, .15f}, {x + .16f, 4.8f, .45f});
+  // the porch on the corner with its iron gate, the bell turret on it
+  {
+    float w;
+    MB p = lmFront({-4956.56f, -1145.47f}, {-4961.61f, -1145.34f}, {-4959, -1150}, .02f, w);
+    lmArch(p, w * .5f, 0, 1.2f, 3.1f, .04f, S(0x17191a, M_PLAIN, .9f), brick, .35f, fine, 0x2a2c2c, 5, 2);
+    MB q = lmFront({-4961.61f, -1145.34f}, {-4961.78f, -1150.f}, {-4958, -1147}, .02f, w);
+    lmArch(q, w * .5f, 0, 1.2f, 3.1f, .04f, S(0x17191a, M_PLAIN, .9f), brick, .35f, fine, 0x2a2c2c, 5, 2);
+    MB t = mb();
+    const vec3 o_{-4959.1f, L, -1147.7f};
+    t.st = stone;
+    t.cyl(o_, o_ + vec3{0, .5f, 0}, 1.5f, 1.5f, 8);
+    for (int i = 0; i < 8; i++) {
+      const float g = i * TAU / 8;
+      const vec3 u = o_ + vec3{cosf(g) * 1.25f, .5f, sinf(g) * 1.25f};
+      t.st = brick;
+      t.cyl(u, u + vec3{0, 2.1f, 0}, .19f, .19f, 6, false);
+    }
+    t.st = stone;
+    t.cyl(o_ + vec3{0, 2.6f, 0}, o_ + vec3{0, 2.95f, 0}, 1.55f, 1.6f, 8);
+    t.st = lead;
+    t.cyl(o_ + vec3{0, 2.95f, 0}, o_ + vec3{0, 3.7f, 0}, 1.7f, .1f, 8);
+    t.st = S(0x8a6a34, M_METAL, .4f, 0, .8f);
+    t.cyl(o_ + vec3{0, 1.2f, 0}, o_ + vec3{0, 2.1f, 0}, .55f, .25f, 10);
+  }
+  if (fine) {
+    gtamsCollision(b.p, b.tri, b.tn, 0, L);
+    const vec2 mid = lmWorld(m, xm, (zf + zb) * .5f), e = lmWorld(m, W, 0) - lmWorld(m, 0, 0);
+    solid(SOL_BOX, {mid.x, 0, mid.y}, {h, 0, (zf - zb) * .5f}, atan2f(e.y, e.x), L, N + 1.5f, N + 1.5f, SF_BRICK);
+  }
+}
+// De 1200 Roe (1632), the polder mill on the Haarlemmerweg, 1200 rods from the old city gate: an eight-sided thatched mill that
+// stands on the ground, white sails' beams with half-reefed brown cloth, a thatched cap with a tail to turn it by.
+void lmRoe(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
+  if (!lmIn({b.cx, b.cz}, x0, x1, z0, z1)) return;
+  const Finish thatch = S(0x7d7364, M_PLAIN, .98f), old = S(0x5a5248, M_PLAIN, .98f), brick = S(0x7a4a3a, M_BRICK, .9f), white = S(0xeeece2, M_PLAIN, .5f),
+               wood = S(0x4a3b2e, M_WOOD, .8f), green = S(0x2c4a38, M_PLAIN, .6f), cloth = S(0x6b5148, M_CLOTH, .95f);
+  const vec3 c{b.cx, 0, b.cz};
+  MB m = mb();
+  m.X = mAt(c, -2.35f);  // +x: where the wind comes from, over the Haarlemmerweg
+  auto eight = [&](float ya, float yb, float ra, float rb) {  // flat faces, not a round tower
+    for (int i = 0; i < 8; i++) {
+      const float p = (i - .5f) * TAU / 8, q = (i + .5f) * TAU / 8;
+      const vec3 A{cosf(p) * ra, ya, sinf(p) * ra}, B{cosf(q) * ra, ya, sinf(q) * ra}, C{cosf(q) * rb, yb, sinf(q) * rb}, D{cosf(p) * rb, yb, sinf(p) * rb};
+      ijFace(m, A, B, C, D, {cosf((p + q) * .5f), 0, sinf((p + q) * .5f)});
+    }
+  };
+  m.st = brick;
+  eight(0, 1.1f, 5.25f, 5.15f);
+  m.st = thatch;
+  eight(1.1f, 6.f, 5.35f, 4.15f), eight(6.f, 11.6f, 4.15f, 3.05f);
+  m.st = green;
+  m.cyl({0, 11.4f, 0}, {0, 11.9f, 0}, 3.35f, 3.35f, 16);
+  // doors and little white windows
+  for (int i : {0, 4}) {
+    const float g = i * TAU / 8 + TAU / 8;
+    const vec3 n{cosf(g), 0, sinf(g)}, s{-n.z, 0, n.x};
+    m.st = green;
+    const vec3 p = n * 4.98f, u{-n.x * .5f, 2.1f, -n.z * .5f};
+    ijFace(m, p - s * .6f, p + s * .6f, p + s * .6f + u, p - s * .6f + u, n);
+  }
+  for (int i = 0; i < 8; i += 2)
+    for (float y : {4.f, 8.6f}) {
+      const float g = i * TAU / 8, r = (y < 6 ? lerp(5.35f, 4.15f, (y - 1.1f) / 4.9f) : lerp(4.15f, 3.05f, (y - 6) / 5.6f)) * .924f + .04f;
+      const vec3 n{cosf(g), 0, sinf(g)}, s{-n.z, 0, n.x}, p = n * r + vec3{0, y, 0}, u = vec3{0, .8f, 0} - n * .18f;
+      m.st = white;
+      ijFace(m, p - s * .36f, p + s * .36f, p + s * .36f + u, p - s * .36f + u, n);
+      m.st = S(0x2a3238, M_PLAIN, .2f);
+      const vec3 p2 = p + n * .03f + u * .12f;
+      ijFace(m, p2 - s * .26f, p2 + s * .26f, p2 + s * .26f + u * .76f, p2 - s * .26f + u * .76f, n);
+    }
+  // the cap: a thatched boat upside down, its painted front board
+  m.st = old;
+  for (int i = 0; i < 6; i++) {
+    auto rib = [&](float x, float side) { return vec3{x, 11.8f, side * (x > 0 ? 2.7f - x * .22f : 2.7f + x * .32f)}; };
+    const float p = -3.4f + i * 1.1f, q = p + 1.1f;
+    auto top = [&](float x) { return vec3{x, 14.9f - (x < 0 ? x * x * .13f : 0.f), 0}; };
+    for (float s : {-1.f, 1.f}) {
+      auto mid = [&](float x) { return vec3{x, 13.7f - (x < 0 ? x * x * .1f : 0.f), rib(x, s).z * .72f}; };
+      ijFace(m, rib(p, s), rib(q, s), mid(q), mid(p), {0, .3f, s}), ijFace(m, mid(p), mid(q), top(q), top(p), {0, 1, s * .6f});
+    }
+  }
+  m.st = green;
+  for (float s : {-1.f, 1.f}) ijFace(m, {3.2f, 11.8f, 0}, {3.2f, 11.8f, s * 2.f}, {3.2f, 13.7f, s * 1.44f}, {3.2f, 14.9f, 0}, {1, 0, 0});
+  m.st = white;
+  m.bbox({3.15f, 12.1f, -1.7f}, {3.32f, 12.4f, 1.7f});
+  // the tail: long beams from the cap down to the ground, the wheel to haul it round
+  const vec3 foot{-8.6f, .7f, 0};
+  m.st = white;
+  m.cyl({-2.8f, 12.6f, 0}, foot, .16f, .2f, 6);
+  m.bbox({-1.7f, 12.3f, -5.2f}, {-1.45f, 12.6f, 5.2f});
+  for (float s : {-1.f, 1.f}) m.cyl({-1.6f, 12.4f, s * 5.1f}, foot, .1f, .12f, 6), m.cyl({1.2f, 12.3f, s * 3.4f}, {-1.6f, 12.4f, s * 5.1f}, .08f, .08f, 5);
+  m.st = wood;
+  for (int i = 0; i < 4; i++) {
+    const float g = i * PI / 4;
+    m.cyl(foot + vec3{0, .6f + sinf(g) * 1.f, cosf(g) * 1.f}, foot + vec3{0, .6f - sinf(g) * 1.f, -cosf(g) * 1.f}, .05f, .05f, 5);
+  }
+  // the sails
+  const vec3 hub{4.35f, 13.f, 0};
+  m.st = wood;
+  m.cyl({2.6f, 12.8f, 0}, hub + vec3{.35f, .04f, 0}, .34f, .3f, 8);
+  const float SL = 12.2f;
+  for (int i = 0; i < 4; i++) {
+    const float g = .5f + i * PI / 2;
+    const vec3 u{0, sinf(g), cosf(g)}, s{0, cosf(g), -sinf(g)}, h0 = hub + vec3{i & 1 ? .22f : 0.f, 0, 0};
+    m.st = white;
+    m.cyl(h0, h0 + u * SL, .2f, .1f, 6);
+    ijFace(m, h0 + u * 2.2f, h0 + u * SL, h0 + u * SL - s * .42f, h0 + u * 2.2f - s * .5f, {1, 0, 0}), ijFace(m, h0 + u * 2.2f, h0 + u * SL, h0 + u * SL - s * .42f, h0 + u * 2.2f - s * .5f, {-1, 0, 0});
+    m.st = wood;
+    const int n = fine ? 22 : 8;
+    for (int k = 0; k <= n; k++) {
+      const vec3 p = h0 + u * lerp(2.2f, SL - .1f, (float)k / n);
+      m.cyl(p, p + s * 1.95f + vec3{.12f, 0, 0}, .028f, .028f, 4, false);
+    }
+    for (float q : {.65f, 1.3f, 1.95f}) m.cyl(h0 + u * 2.2f + s * q, h0 + u * (SL - .1f) + s * q, .025f, .025f, 4, false);
+    m.st = cloth;  // half a cloth, rolled towards the beam
+    for (float d : {1.f, -1.f}) ijFace(m, h0 + u * 2.3f + vec3{.06f, 0, 0}, h0 + u * (SL - .3f) + vec3{.06f, 0, 0}, h0 + u * (SL - .3f) + s * .5f + vec3{.09f, 0, 0}, h0 + u * 2.3f + s * 1.8f + vec3{.14f, 0, 0}, {d, 0, 0});
+  }
+  if (fine) gtamsCollision(b.p, b.tri, b.tn, 0, 11.8f);
+}

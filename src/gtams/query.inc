@@ -114,6 +114,9 @@ static const GtamsUnit GTAMS_UNITS[] = {
     {"C49", 52, C49_MASSES, C49_MASSES_N, C49_WAYS, C49_WAYS_N, C49_BRIDGES, C49_BRIDGES_N, C49_WATERS, C49_WATERS_N, true, 24.f, 1 << 30},
     {"C50", 53, C50_MASSES, C50_MASSES_N, C50_WAYS, C50_WAYS_N, C50_BRIDGES, C50_BRIDGES_N, C50_WATERS, C50_WATERS_N, true, 24.f, 1 << 30},
     {"C51", 54, C51_MASSES, C51_MASSES_N, C51_WAYS, C51_WAYS_N, C51_BRIDGES, C51_BRIDGES_N, C51_WATERS, C51_WATERS_N, true, 24.f, 1 << 30},
+    {"C54", 55, C54_MASSES, C54_MASSES_N, C54_WAYS, C54_WAYS_N, C54_BRIDGES, C54_BRIDGES_N, C54_WATERS, C54_WATERS_N, true, 24.f, 1 << 30},
+    {"C55", 56, C55_MASSES, C55_MASSES_N, C55_WAYS, C55_WAYS_N, C55_BRIDGES, C55_BRIDGES_N, C55_WATERS, C55_WATERS_N, true, 24.f, 1 << 30},
+    {"C56", 57, C56_MASSES, C56_MASSES_N, C56_WAYS, C56_WAYS_N, C56_BRIDGES, C56_BRIDGES_N, C56_WATERS, C56_WATERS_N, true, 24.f, 1 << 30},
 };
 static const int GTAMS_UNIT_N = (int)(sizeof GTAMS_UNITS / sizeof GTAMS_UNITS[0]);
 static bool giReady = false;
@@ -1021,6 +1024,8 @@ static bool gtamsBridgeRail(const GtamsBridge &self, vec2 e, vec2 out) {
 }
 // The square and bridges between Centraal and the head of the Damrak: always a stream of people and bikes.
 static bool gtamsStationMouth(float x, float z) { return x > -230 && x < -20 && z > -605 && z < -425; }
+// The post-war garden city west of the ring railway: its own house fronts and roofs (west.inc), hardly any shops.
+static bool gtamsGardenCity(float x, float z) { return x < -3942.f && z < 1200.f; }
 // The Bloemenmarkt: a closed row of glasshouses on pontoons in the Singel, from the Koningsplein to the Muntplein. One bay is one
 // gable: a its west end on the edge of the quay, t the way east, L its width, D how far it comes onto the quay. The row counts as
 // built (gtamsInsideMass), so trees, lamps, bikes and stands keep clear of it. Drawn in bloemenmarkt.inc.
