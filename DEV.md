@@ -926,9 +926,11 @@ where it was: its only free qualifying wall is on the wrong (odd) side of Damstr
 - **Street extras:** `street_extras.inc`: terraces, A-boards, containers, bags, flags; near tiles only, not on the Nieuwmarkt.
 - **Shopping streets without cars** (Kalverstraat, Nieuwendijk) count as streets for shops and Dutch fronts when a real
   business is near (`walkStreet` in `gtamsShops`, `gtamsFacesStreet`).
-- **Traffic lights (next):** the engine's junction signals work but no Amsterdam junction has `signal = true`, and
-  `Kit::signalHeads` looks for Manhattan corners. Plan: group OSM `highway=traffic_signals` nodes (24 m), keep groups of four
-  or more, gate only the lanes that enter the group, one axis and one offset per group, live lamps on the Dutch pole.
+- **Traffic lights (2026-12-31):** the large junctions (OSM signals in groups of four or more) have lights that traffic obeys:
+  `gtamsSignals` (roads.inc) sets the junction nodes and phases, `gtamsSignalPoles` (kit.inc) draws the Dutch poles,
+  `Traffic::drawSignals` the lamps. Lanes inside a junction have phase 2: always green. Walkers do not look at them yet.
+- **Coffeeshops on their real corner:** `coffee_corners.inc`, rows in `GTAMS_CORNERS`. Next: the other key ones, a few at a time.
+- **Red is for cycle paths:** pavements grey, brick streets brown (`GTAMS_PAVEMENT`, `GTAMS_KLINKER`).
 
 ### 7.2f Café Belgique, police uniform (2026-12-30)
 - `belgique.inc`: the café's own front (`shopLite` hands the "Cafe Belgique" board to it) and the painted wall beside it; the art is
@@ -956,7 +958,9 @@ Goal: Bos en Lommerplein (-3830, -663), then Plein '40-'45 (-5597, -774) and the
 - Re-baking a strip: move `ring_data.inc` and `fill_data.inc` out of `src/gtams` first, else its baker reads them as older
   buildings; then run the ring, `find_missing_buildings.py --bake`, boats, houseboats, greens, boards and `gtams_place.py`.
 - `bake_gtams_boards.py` places shops only where a baked building stands (its X0 must follow `MAP_X0`).
-- Next: two strips to Plein '40-'45; the Haarlemmerweg as the marker below Sloterdijk that ties West to the Westerpark and the centre.
+- Done (2026-12-31): postcode 1063 complete (C-42, C-43, C-54, C-55, C-56) up to the Haarlemmerweg, with the Westereindflat, the
+  Sint-Catharinakerk and the mill De 1200 Roe. Open there: the school at Burgemeester Eliasstraat 76 as a landmark.
+- Next: the holes C-52 and C-53 in the south-west, then the Haarlemmerweg eastwards to the Westerpark (C-38, C-39).
 - Open: a ditch near (-2550, -1021) that OSM only has as a line (no water drawn); the Centrale Markt is a bare yard;
   a post-war facade style for Slotermeer.
 

@@ -76,7 +76,7 @@ Live units today (all in `src/gtams/`; box-index slot explained in §7):
 | G-01 | Parks and greens | `greens_*` | — | — |
 | M-01 | Metro pavilions, bus/tram stops | `metro_*` | — | — |
 
-Live map bounds: `grep -n "static const float MAP_X0" src/gtams.cpp`, the `#if GTAMS` branch (also in §3.0b).
+Live map bounds: `grep -n "static constexpr float MAP_X0" src/gtams.cpp`, the `#if GTAMS` branch (also in §3.0b).
 
 **Next free unit id: `python3 tools/new_strip.py list`.** C-07 is taken by the Dam plaza (C-07a). Never reuse an id that
 already has files, a branch (`git branch -a | grep -i c11`) or a board row in `DEV.md` §6.
@@ -207,14 +207,30 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 52 | C-49 | [-3920, -3120] × [720, 1200] | Hoofdweg south, Postjesweg, edge of the Rembrandtpark |
 | 53 | C-50 | [-4720, -3920] × [0, 480] | Overtoomse Veld; metro station Jan van Galenstraat on the dyke (`dyke.inc`) |
 | 54 | C-51 | [-3120, -2440] × [1200, 1680] | Overtoom west, west end of the Vondelpark |
+| 55 | C-54 | [-4720, -3920] × [-1400, -960] | Slotermeer north-east: Harry Koningsbergerstraat, Haarlemmerweg (postcode 1063) |
+| 56 | C-55 | [-5520, -4720] × [-1400, -960] | Slotermeer north: Burgemeester Eliasstraat, Sint-Catharinakerk / Mor Sharbil, Westereindflat |
+| 57 | C-56 | [-6080, -5520] × [-1400, -640] | Slotermeer west: mill De 1200 Roe, Burgemeester van Leeuwenlaan |
+
+Postcode 1063 is complete; the Haarlemmerweg is its northern edge.
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-34+. The next free slot is 55; the box index holds 64.
-Live bounds (2026-12-31): `MAP_X0 = -3920, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680` (C-35 moved the
-west edge from -2440). West of x = -1640 only C-33's strip is built so far: the greens baker keeps a
-green wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on
-empty land, and the map fog covers the unbuilt cells. The next strips fill that column northward
-(West, `tmp/agent-prompt-west-sloterdijk.md`).
+south-west series continues at C-34+. The next free slot is 58; the box index holds 64.
+Live bounds (2026-12-31): `MAP_X0 = -6080, MAP_X1 = 320, MAP_Z0 = -1400, MAP_Z1 = 1680`. The greens baker keeps a green
+wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on empty land, and the map fog
+covers the unbuilt cells. Grids over the map (traffic lanes, walkers, collision cells, the soft wall) take their size from
+`MAP_*`: never write a cell count by hand. Three of them had been outgrown, which left streets east of the Waag without traffic.
+
+### 3.0d Rules every strip follows since 2026-12-31
+
+- **Red is for cycle paths only.** Pavements use `GTAMS_PAVEMENT` (grey slabs), brick streets `GTAMS_KLINKER` (brown), both in
+  `query.inc`. People walk on the pavement ribbons; where a cycle path lies over one they stop and go on behind it (`WalkNet::build`).
+- **The garden city has shops only where a real business stands** within 16 m (`gtamsTradeNear`): the Harry Koningsbergerstraat has none.
+- **Unmeasured buildings** under 70 m² are sheds or garages and get 3.0 m, never the usual 14.9 m.
+- **Coffeeshops at their exact spot:** `GTAMS_CORNERS` (query.inc) gives the wall, the start and width of the front; the drawer and
+  the sign after a street photograph are in `coffee_corners.inc`. Done: Risky Business, Sensemillia. Take the corner from the
+  footprint, the side from the photo and the number from the address register.
+- **Traffic lights:** `tools/bake_gtams_signals.py --fetch` after the map grows (OSM signals, groups of four or more). The lanes that
+  stop, the phases and the poles follow by themselves (`gtamsSignals`, roads.inc); small streets get none.
 
 ### 3.0c Fast travel and the soft wall (`src/gtams/travel.inc`)
 
