@@ -66,7 +66,11 @@ def changed_files(base):
             if rem > MAY_REPLACE.get(f, 0): FAIL("existing files", f"{f}: {rem} existing lines removed or changed (at most {MAY_REPLACE.get(f, 0)}); a strip only adds")
             if add > ADD_ONLY[f]: WARN("existing files", f"{f}: {add} lines added, expected at most {ADD_ONLY[f]}")
         else: WARN("files", f"{f} changed: a strip PR should not need this")
+    if new:  # the maps, the wall and the gates are core: they follow GTAMS_UNITS by themselves, a strip never edits them
+        for f in git("diff", "--name-only", mb).stdout.split():
+            if f in CORE or (f.startswith("tools/harness/") and f not in ADD_ONLY): FAIL("core", f"{f} is part of the game's core: a strip PR must not change it, new strips appear on the maps by themselves")
     return sorted(set(new))
+CORE = {"src/gtams/chart.inc", "web/index.html", "tools/check_map_pr.py", "tools/new_strip.py", ".github/workflows/map-checks.yml"}
 
 
 # ---- 2. the strip itself ------------------------------------------------------------------------------
@@ -88,7 +92,9 @@ def check(tag):
         for what, n in ((f"k.gtams{tag}Near(", 2), (f"k.gtams{tag}Far(", 1), (f'"gtams/{tag.lower()}_data.inc"', 1), (f'"gtams/{tag.lower()}_kit.inc"', 1)):
             if g.count(what) != n: FAIL("hook", f"src/gtams.cpp has {g.count(what)} x {what} (needs {n}): use tools/new_strip.py hook, not hand edits")
     b = [float(v) for v in re.search(r"static constexpr float MAP_X0 = (-?\d+), MAP_X1 = (-?\d+), MAP_Z0 = (-?\d+), MAP_Z1 = (-?\d+);", g).groups()]
-    if x0 < b[0] or x1 > b[1] or z0 < b[2] or z1 > b[3]: FAIL("hook", "the strip lies outside MAP_X0..MAP_Z1")
+    if x0 < b[0] or x1 > b[1] or z0 < b[2] or z1 > b[3]: FAIL("hook", "the strip lies outside MAP_X0..MAP_Z1: python3 tools/new_strip.py hook sets the bounds")
+    A = [r for r in [S, *R.values()] if r]; want = [min(r[0] for r in A), max(r[1] for r in A), min(r[2] for r in A), max(r[3] for r in A)]
+    if b != want: FAIL("hook", f"MAP_X0..MAP_Z1 are {b}, but the built strips span {want}: do not type them, python3 tools/new_strip.py hook sets them")
 
     # sizes and shapes
     for n, p, w, o, k, nm in u.ways:

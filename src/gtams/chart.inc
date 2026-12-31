@@ -54,20 +54,19 @@ static float gtamsMapReach(const vec2 *p, int n, vec2 mid) {
   return r;
 }
 
-static void gtamsChartFog(Chart &c);
+static void gtamsChartGround(Chart &c, vec4 land);
 static void gtamsChartBuild(Chart &c) {
   auto C = [](unsigned h, float a = 1) { return Ink::C(h, a); };
   const vec4 land = C(0x6a6258), mass = C(0x3a342e), plaza = C(0x8d8478), walk = C(0x9a948a);
   const vec4 bike = C(0xc4161c), klinker = C(GTAMS_KLINKER), asphalt = C(0x2c2e32), canal = C(0x1d4c58), deck = C(0xc8bba2);
   const vec4 green = C(0x44562c), sand = C(0xb09a6e), court = C(0x39434a);
 
-  // Land under everything built; beyond it the plan is water, a margin filler so the edges of a
-  // growing map read as the city on its water rather than an unbuilt grey border.
+  // Dark open land everywhere: what is not built yet is land to come, never water that is not there.
   const GtamsExtent &ext = gtamsBuiltExtent(), &fut = gtamsZonesExtent();
   c.rect(std::min(ext.x0 - 2000, fut.x0 - 1500), std::min(ext.z0 - 2000, fut.z0 - 1500), std::max(ext.x1 + 2000, fut.x1 + 1500),
-         std::max(ext.z1 + 2000, fut.z1 + 1500), canal);
-  c.rect(ext.x0 - 20, ext.z0 - 20, ext.x1 + 20, ext.z1 + 20, land);
-  c.cut({(ext.x0 + ext.x1) * .5f, (ext.z0 + ext.z1) * .5f}, 1e9f);  // the base water and land are always drawn
+         std::max(ext.z1 + 2000, fut.z1 + 1500), C(0x4c4944));
+  c.cut({(ext.x0 + ext.x1) * .5f, (ext.z0 + ext.z1) * .5f}, 1e9f);  // the base is always drawn
+  gtamsChartGround(c, land);
 
   auto massOf = [&](const GtamsMass &b) {
     gtamsMapFill(c, b.p, b.n, mass);
@@ -196,66 +195,77 @@ static void gtamsChartBuild(Chart &c) {
     for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN);
   }
   c.band(std::vector<vec2>(GTAMS_REDLIGHT, GTAMS_REDLIGHT + GTAMS_REDLIGHT_N), 40, 0, Ink::C(0xd01830, .30f));  // the Red Light District, tinted
-  gtamsChartFog(c);  // the undiscovered future districts, over everything
 }
 
-// Undiscovered areas, as on a GTA map: the unbuilt parts of the future zones are a flat grey with
-// the district names on them (cloud discs read as blotches); built parts always show.
-// Called at the end of gtamsChartBuild, so it lies over everything else.
-static void gtamsChartFog(Chart &c) {
-  // Where the city really is: a 25 m grid marking every cell any building, street or canal
-  // touches, grown by one cell. The fog fills only unmarked cells, so it follows the city's own
-  // outline (no rectangle) and never hides anything that is built, even past the map bounds.
-  const GtamsExtent &fut = gtamsZonesExtent();
-  const float C = 25.f;
-  const int NX = (int)((fut.x1 - fut.x0) / C) + 2, NZ = (int)((fut.z1 - fut.z0) / C) + 2;
-  std::vector<uint8_t> built(NX * NZ, 0);
-  auto mark = [&](float x, float z) {
-    const int i = (int)((x - fut.x0) / C), j = (int)((z - fut.z0) / C);
-    if (i >= 0 && j >= 0 && i < NX && j < NZ) built[j * NX + i] = 1;
-  };
-  auto line = [&](vec2 a, vec2 b) {
-    const float L = std::max(len(b - a), 1e-3f);
-    for (float t = 0; t <= L; t += C * .5f) mark(a.x + (b.x - a.x) * (t / L), a.y + (b.y - a.y) * (t / L));
-    mark(b.x, b.y);
-  };
-  auto ringOf = [&](const vec2 *p, int n) {
-    for (int k = 0; k < n; k++) line(p[k], p[(k + 1) % n]);
-  };
-  for (const GtamsUnit &u : GTAMS_UNITS) {
-    for (int i = 0; i < u.massN; i++) ringOf(u.masses[i].p, u.masses[i].n);
-    for (int i = 0; i < u.wayN; i++)
-      for (int k = 0; k + 1 < u.ways[i].n; k++) line(u.ways[i].p[k], u.ways[i].p[k + 1]);
-    for (int i = 0; i < u.waterN; i++) ringOf(u.waters[i].p, u.waters[i].n);
-  }
-  std::vector<uint8_t> near_ = built;  // grown by one cell
-  for (int j = 0; j < NZ; j++)
-    for (int i = 0; i < NX; i++)
-      if (built[j * NX + i])
-        for (int dj = -1; dj <= 1; dj++)
-          for (int di = -1; di <= 1; di++) {
-            const int a = i + di, b = j + dj;
-            if (a >= 0 && b >= 0 && a < NX && b < NZ) near_[b * NX + a] = 1;
-          }
-  for (int zi = 0; zi < GTAMS_ZONES_N; zi++) {
-    const GtamsZone &z = GTAMS_ZONES[zi];
-    if (z.status >= 3) continue;
-    const vec4 col = Ink::C(z.status == 2 ? 0x8c9096 : 0x9a9ea4);  // one flat, opaque haze
-    const int i0 = std::max(0, (int)((z.x0 - fut.x0) / C)), i1 = std::min(NX - 1, (int)((z.x1 - fut.x0) / C));
-    const int j0 = std::max(0, (int)((z.z0 - fut.z0) / C)), j1 = std::min(NZ - 1, (int)((z.z1 - fut.z0) / C));
-    for (int j = j0; j <= j1; j++) {
-      int run = -1;
-      for (int i = i0; i <= i1 + 1; i++) {
-        const bool fog = i <= i1 && !near_[j * NX + i];
-        if (fog && run < 0) run = i;
-        if (!fog && run >= 0) {
-          c.rect(std::max(z.x0, fut.x0 + run * C), std::max(z.z0, fut.z0 + j * C), std::min(z.x1, fut.x0 + i * C), std::min(z.z1, fut.z0 + (j + 1) * C), col);
-          run = -1;
-        }
-      }
+// The built city's own ground, with a smooth outline, on the dark open land and before anything else. Nothing is ever
+// laid over the plan, so no part of the city that has data can be hidden, whatever its kind; the fog of
+// 25 m squares that used to go on top cut stairs into every edge (user, 2026-12-31).
+static void gtamsChartGround(Chart &c, vec4 land) {
+  const GtamsExtent &e = gtamsBuiltExtent();
+  const float C = 12.5f, X0 = e.x0 - 8 * C, Z0 = e.z0 - 8 * C;
+  const int NX = (int)((e.x1 - X0) / C) + 10, NZ = (int)((e.z1 - Z0) / C) + 10;
+  std::vector<float> f(NX * NZ, 0.f), g;
+  gtamsCityLines([&](vec2 a, vec2 b) {
+    const int n = std::max(1, (int)(len(b - a) / (C * .5f)));
+    for (int k = 0; k <= n; k++) {
+      const vec2 q = a + (b - a) * ((float)k / n);
+      f[(int)((q.y - Z0) / C) * NX + (int)((q.x - X0) / C)] = 1;
     }
-    c.cut({(z.x0 + z.x1) * .5f, (z.z0 + z.z1) * .5f}, len(vec2{z.x1 - z.x0, z.z1 - z.z0}) * .5f + 50);
+  });
+  // what the open country cannot reach is city too: the middle of a lawn, a courtyard, a harbour
+  std::vector<uint8_t> out(NX * NZ, 0);
+  std::vector<int> q{0};
+  out[0] = 1;
+  while (!q.empty()) {
+    const int a = q.back(), i = a % NX, j = a / NX;
+    q.pop_back();
+    const int to[4] = {i > 0 ? a - 1 : -1, i + 1 < NX ? a + 1 : -1, j > 0 ? a - NX : -1, j + 1 < NZ ? a + NX : -1};
+    for (int b : to)
+      if (b >= 0 && !out[b] && f[b] == 0) out[b] = 1, q.push_back(b);
   }
+  for (int a = 0; a < NX * NZ; a++) f[a] = out[a] ? 0.f : 1.f;
+  for (int pass = 0; pass < 3; pass++) {  // soften the squares into a field to draw a contour of
+    g = f;
+    for (int j = 1; j + 1 < NZ; j++)
+      for (int i = 1; i + 1 < NX; i++) {
+        float t = 0;
+        for (int d = -1; d <= 1; d++) t += g[(j + d) * NX + i - 1] + g[(j + d) * NX + i] + g[(j + d) * NX + i + 1];
+        f[j * NX + i] = t / 9;
+      }
+  }
+  const float T = .12f;  // low: the outline runs some 20 m outside whatever is built
+  auto at = [&](int i, int j) { return vec2{X0 + (i + .5f) * C, Z0 + (j + .5f) * C}; };
+  std::vector<std::pair<vec2, vec2>> rim;
+  for (int j = 0; j + 1 < NZ; j++) {
+    int run = -1;
+    for (int i = 0; i + 1 < NX; i++) {
+      const int ci[4] = {i, i + 1, i + 1, i}, cj[4] = {j, j, j + 1, j + 1};
+      float v[4];
+      int in = 0;
+      for (int k = 0; k < 4; k++) v[k] = f[cj[k] * NX + ci[k]] - T, in += v[k] > 0;
+      if (in == 4 && run < 0) run = i;
+      if (run >= 0 && (in < 4 || i + 2 == NX)) {  // a run of whole cells is one rectangle, lapped over its neighbours
+        const vec2 a = at(run, j) - vec2{.5f, .5f}, b = at(in == 4 ? i + 1 : i, j + 1) + vec2{.5f, .5f};
+        const vec2 r[4] = {a, {b.x, a.y}, b, {a.x, b.y}};
+        c.ears(r, 4, land);
+        run = -1;
+      }
+      if (in == 0 || in == 4) continue;
+      vec2 poly[8], cross[4];
+      int n = 0, m = 0;
+      for (int k = 0; k < 4; k++) {
+        const int h = (k + 1) & 3;
+        const vec2 a = at(ci[k], cj[k]), b = at(ci[h], cj[h]);
+        if (v[k] > 0) poly[n++] = a;
+        if ((v[k] > 0) != (v[h] > 0)) poly[n++] = cross[m++] = a + (b - a) * (v[k] / (v[k] - v[h]));
+      }
+      c.ears(poly, n, land);
+      for (int k = 0; k + 1 < m; k += 2)
+        if (len(cross[k + 1] - cross[k]) > .05f) rim.push_back({cross[k], cross[k + 1]});
+    }
+  }
+  for (auto &r : rim) c.band({r.first, r.second}, 1.6f, .7f, Ink::C(0x8b8375));  // the city limit, one soft line
+  c.cut({(e.x0 + e.x1) * .5f, (e.z0 + e.z1) * .5f}, 1e9f);
 }
 static void gtamsChartMarks(Chart &c) {
   c.marks = {{"DE WAAG", {0, 0}, 0}, {"NIEUWMARKT", {0, 18}, 0}, {"LASTAGE", {170, 20}, 1}, {"RED LIGHT DISTRICT", {-110, -110}, 0}, {"DAMSTRAAT", {-360, 68}, 1}, {"BEURSPLEIN", {-370, -150}, 1}};
@@ -299,12 +309,12 @@ static void gtamsChartNames(Chart &c, float k) {
   };
   for (const GtamsUnit &u : GTAMS_UNITS)
     for (int i = 0; i < u.wayN; i++) nameWay(u.ways[i]);
-  // The future districts, named on their fog when the map is zoomed out to them.
+  // The future districts, named on their dark ground when the map is zoomed out to them.
   if (k < .3f)
     for (int i = 0; i < GTAMS_ZONES_N; i++) {
       const GtamsZone &z = GTAMS_ZONES[i];
       if (z.status >= 3) continue;
-      c.name(FN_DIN, clampf(13.f * sqrtf(k / .1f), 10.f, 16.f), {(z.x0 + z.x1) * .5f, (z.z0 + z.z1) * .5f}, Ink::C(0x3a3f46, .85f), z.name, 0, .04f, 1.6f,
+      c.name(FN_DIN, clampf(13.f * sqrtf(k / .1f), 10.f, 16.f), {(z.x0 + z.x1) * .5f, (z.z0 + z.z1) * .5f}, Ink::C(Ink::PAPER, .5f), z.name, 0, .04f, 1.6f,
              false, 2);
     }
 }

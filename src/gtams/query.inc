@@ -33,7 +33,7 @@ struct GtamsBBox {
 struct GtamsBoxIndex {
   std::vector<GtamsBBox> mass, massIn, way, water, bridge;
   std::set<const GtamsBridge *> dry;  // bridges over dry ground: laid flat
-  int mOff[64] {}, wOff[64] {}, brOff[64] {}, waOff[64] {};  // one per GTAMS_UNITS slot (room to grow)
+  int mOff[128] {}, wOff[128] {}, brOff[128] {}, waOff[128] {};  // one per GTAMS_UNITS slot (room to grow)
   GtamsBBox gel {}, klv {}, square {}, waag {};
 };
 static GtamsBoxIndex gi;
@@ -947,32 +947,52 @@ static bool gtamsCornerShop(const char *id) {
   return false;
 }
 
-// Extent of everything built (all units' masses, ways and waters), computed once. The city map
-// fits and clamps to this, not to MAP_* (the playable bounds): baked strips reach past them
-// (base streets to x 466 / z 565, C03 to z -882), and the map must show the whole city as it grows.
+// ---- The city's own outline: the one source for the map's ground, its default zoom and the soft wall ----
+// It reads whatever GTAMS_UNITS and the greens hold, so a new strip, ours or contributed, shows up on the
+// maps by itself; nothing about the maps is ever typed in for a strip. Gate: tools/harness/edge.cpp.
+static constexpr float LAND_Z1 = MAP_Z1 > GREENS_Z1 ? MAP_Z1 : GREENS_Z1;  // tiles and ground reach this far south
+// A broken or far-off point in a baked file must not stretch or blank the map for everybody: it is left out here, and the gate reports it.
+static bool gtamsSanePoint(vec2 p) {
+  return p.x > MAP_X0 - 1500 && p.x < MAP_X1 + 1500 && p.y > MAP_Z0 - 1500 && p.y < LAND_Z1 + 1500;  // false for NaN as well
+}
+template <class F> static void gtamsCityLines(F line) {  // line(a, b) for every edge of every building, street, water and lawn
+  auto run = [&](const vec2 *p, int n, bool ring) {
+    for (int k = 0; p && k + (ring ? 0 : 1) < n; k++) {
+      const vec2 a = p[k], b = p[(k + 1) % n];
+      if (gtamsSanePoint(a) && gtamsSanePoint(b)) line(a, b);
+    }
+  };
+  for (const GtamsUnit &u : GTAMS_UNITS) {
+    for (int i = 0; i < u.massN; i++) run(u.masses[i].p, u.masses[i].n, true);
+    for (int i = 0; i < u.wayN; i++) run(u.ways[i].p, u.ways[i].n, false);
+    for (int i = 0; i < u.waterN; i++) run(u.waters[i].p, u.waters[i].n, true);
+  }
+  for (int i = 0; i < GREENS_N; i++) run(GREENS[i].p, GREENS[i].n, true);
+}
+// Extent of everything built, computed once. The city map fits and clamps to this, not to MAP_* (the playable bounds).
 struct GtamsExtent {
   float x0, x1, z0, z1;
 };
 static const GtamsExtent &gtamsBuiltExtent() {
   static const GtamsExtent e = [] {
     GtamsExtent r{MAP_X0, MAP_X1, MAP_Z0, MAP_Z1};
-    auto grow = [&](const vec2 *p, int n) {
-      for (int k = 0; p && k < n; k++) {
-        r.x0 = fminf(r.x0, p[k].x);
-        r.x1 = fmaxf(r.x1, p[k].x);
-        r.z0 = fminf(r.z0, p[k].y);
-        r.z1 = fmaxf(r.z1, p[k].y);
-      }
-    };
-    for (const GtamsUnit &u : GTAMS_UNITS) {
-      for (int i = 0; i < u.massN; i++) grow(u.masses[i].p, u.masses[i].n);
-      for (int i = 0; i < u.wayN; i++) grow(u.ways[i].p, u.ways[i].n);
-      for (int i = 0; i < u.waterN; i++) grow(u.waters[i].p, u.waters[i].n);
-    }
+    gtamsCityLines([&](vec2 a, vec2 b) {
+      r.x0 = fminf(r.x0, fminf(a.x, b.x)), r.x1 = fmaxf(r.x1, fmaxf(a.x, b.x));
+      r.z0 = fminf(r.z0, fminf(a.y, b.y)), r.z1 = fmaxf(r.z1, fmaxf(a.y, b.y));
+    });
     return r;
   }();
   return e;
 }
+// Where the big map may draw the city on a W x H canvas: the legend is at the right, the title above, the keys below.
+struct GtamsMapFrame {
+  float x, y, w, h;
+  float fit(const GtamsExtent &e) const { return std::min(h / (e.z1 - e.z0 + 60), w / (e.x1 - e.x0 + 60)); }  // pixels a metre
+  vec2 look(const GtamsExtent &e, float k, float W, float H) const {  // the map point for the middle of the canvas, so that e is centred in the frame
+    return {(e.x0 + e.x1) * .5f + (W * .5f - x - w * .5f) / k, (e.z0 + e.z1) * .5f + (H * .5f - y - h * .5f) / k};
+  }
+};
+static GtamsMapFrame gtamsMapFrame(float W, float H) { return {16, 108, W - 32 - (W > H * 1.2f ? 216.f : 0.f), H - 178}; }
 // The whole future map (GTAMS_ZONES, zones_data.inc) around the built city: the big map can zoom
 // out to it, with the zones that are not built yet under fog.
 static const GtamsExtent &gtamsZonesExtent() {

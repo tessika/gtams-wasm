@@ -37,17 +37,17 @@ static float gtamsEdgeDist(float x, float z, vec2 *grad = nullptr) {
   static const float C = 12.5f, PAD = 100;
   // the cells keep their places when the map grows, or the wall would shift by half a street along every old edge
   static const float X0 = -5620 + C * floorf((MAP_X0 - PAD + 5620) / C), Z0 = -1380 + C * floorf((MAP_Z0 - PAD + 1380) / C);
-  static const int NX = (int)((MAP_X1 + PAD - X0) / C) + 1, NZ = (int)((MAP_Z1 + PAD - Z0) / C) + 1;
+  static const int NX = (int)((MAP_X1 + PAD - X0) / C) + 1, NZ = (int)((LAND_Z1 + PAD - Z0) / C) + 1;
   static std::vector<float> D;
   if (D.empty()) {
     std::vector<uint8_t> in(NX * NZ, 0);
     auto mark = [&](float px, float pz) {
-      if (px < MAP_X0 || px > MAP_X1 || pz < MAP_Z0 || pz > MAP_Z1) return;
+      if (px < MAP_X0 || px > MAP_X1 || pz < MAP_Z0 || pz > LAND_Z1) return;
       const int i = (int)((px - X0) / C), j = (int)((pz - Z0) / C);
       for (int dj = -1; dj <= 1; dj++)
-        for (int di = -1; di <= 1; di++) {  // never past the map's own bounds: there is no ground there
+        for (int di = -1; di <= 1; di++) {  // never past the map's own bounds: there is no ground there, and the rim must stay open
           const float cx = X0 + (i + di + .5f) * C, cz = Z0 + (j + dj + .5f) * C;
-          if (cx > MAP_X0 && cx < MAP_X1 && cz > MAP_Z0 && cz < MAP_Z1) in[(j + dj) * NX + i + di] = 1;
+          if (cx > MAP_X0 && cx < MAP_X1 && cz > MAP_Z0 && cz < LAND_Z1) in[(j + dj) * NX + i + di] = 1;
         }
     };
     auto line = [&](vec2 a, vec2 b) {
@@ -55,14 +55,7 @@ static float gtamsEdgeDist(float x, float z, vec2 *grad = nullptr) {
       const int n = std::max(1, (int)(L / 6));
       for (int k = 0; k <= n; k++) mark(a.x + (b.x - a.x) * k / n, a.y + (b.y - a.y) * k / n);
     };
-    for (const GtamsUnit &u : GTAMS_UNITS) {
-      for (int i = 0; i < u.massN; i++)
-        for (int k = 0; k < u.masses[i].n; k++) line(u.masses[i].p[k], u.masses[i].p[(k + 1) % u.masses[i].n]);
-      for (int i = 0; i < u.wayN; i++)
-        for (int k = 0; k + 1 < u.ways[i].n; k++) line(u.ways[i].p[k], u.ways[i].p[k + 1]);
-      for (int i = 0; i < u.waterN; i++)
-        for (int k = 0; k < u.waters[i].n; k++) line(u.waters[i].p[k], u.waters[i].p[(k + 1) % u.waters[i].n]);
-    }
+    gtamsCityLines(line);
     std::vector<uint8_t> out(NX * NZ, 0);
     std::vector<int> q{0};
     out[0] = 1;

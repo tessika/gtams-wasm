@@ -31480,7 +31480,7 @@ struct World {
   float NEAR_R = 150, DROP_R = 230;
 #if GTAMS
   static constexpr float GOX = MAP_X0 - 64, GOZ = MAP_Z0 - 64;  // the collision cells cover the map, whatever its size
-  static const int GX = (int)((MAP_X1 + 64 - GOX) / GC) + 1, GZ = (int)((MAP_Z1 + 64 - GOZ) / GC) + 1;
+  static const int GX = (int)((MAP_X1 + 64 - GOX) / GC) + 1, GZ = (int)((LAND_Z1 + 64 - GOZ) / GC) + 1;
 #else
   static constexpr float GOX = -2060, GOZ = -1480;
   static const int GX = 700, GZ = 340;
@@ -31694,11 +31694,12 @@ struct World {
   void listTiles() {
 #if GTAMS
     const float gtw = 40.f, gtd = 40.f;
-    const int nx = (int)ceilf((MAP_X1 - MAP_X0) / gtw), nz = (int)ceilf((MAP_Z1 - MAP_Z0) / gtd);
+    const float zT = LAND_Z1;  // as far south as there is anything to stand on
+    const int nx = (int)ceilf((MAP_X1 - MAP_X0) / gtw), nz = (int)ceilf((zT - MAP_Z0) / gtd);
     for (int iz = 0; iz < nz; iz++)
       for (int ix = 0; ix < nx; ix++)
         addTile(TK_GTAMS, ix, iz, MAP_X0 + ix * gtw, std::min(MAP_X1, MAP_X0 + (ix + 1) * gtw), MAP_Z0 + iz * gtd,
-                std::min(MAP_Z1, MAP_Z0 + (iz + 1) * gtd));
+                std::min(zT, MAP_Z0 + (iz + 1) * gtd));
     addTile(TK_WATER, 0, 0, MAP_X0 - 40, MAP_X1 + 40, MAP_Z0 - 40, MAP_Z1 + 40);
     return;
 #endif
@@ -61471,7 +61472,7 @@ struct Player {
       hv = {0, 0, 0};
     }
     p.x = clampf(p.x, MAP_X0 - 5.4f, MAP_X1 - 3);
-    p.z = clampf(p.z, MAP_Z0 - 3.4f, MAP_Z1 + 3.4f);
+    p.z = clampf(p.z, MAP_Z0 - 3.4f, LAND_Z1 + 3.4f);
     for (auto &q : life.npc)
       if (q.on) {
         vec3 d = flat(p - q.p);
@@ -78976,21 +78977,14 @@ struct Chart {
   // water, which reach past the playable MAP_* bounds), so the map shows all of it and keeps doing
   // so as the city grows. It used to take the larger of the two ratios over MAP_* only, which
   // filled the screen and cropped the city around the original slice.
-  float least() const {  // zoomed all the way out: the whole future map (GTAMS_ZONES), fog and all
-    const GtamsExtent &e = gtamsZonesExtent();
-    return std::min(ink.H / (e.z1 - e.z0 + 60), ink.W / (e.x1 - e.x0 + 260));
-  }
-  float builtFit() const {  // what the map opens on: the built city
-    const GtamsExtent &e = gtamsBuiltExtent();
-    return std::min(ink.H / (e.z1 - e.z0 + 60), ink.W / (e.x1 - e.x0 + 260));
-  }
+  float least() const { return gtamsMapFrame(ink.W, ink.H).fit(gtamsZonesExtent()); }  // zoomed all the way out: the whole future map
   void open(vec3 p) {
     openT = 0;
     look = {p.x, p.z};
 #if GTAMS
-    magTo = builtFit();
-    mag = builtFit();
-    look = {(gtamsBuiltExtent().x0 + gtamsBuiltExtent().x1) * .5f, (gtamsBuiltExtent().z0 + gtamsBuiltExtent().z1) * .5f};  // the whole city, centred
+    const GtamsMapFrame f = gtamsMapFrame(ink.W, ink.H);  // all of the built city, however large it has become
+    magTo = mag = f.fit(gtamsBuiltExtent());
+    look = f.look(gtamsBuiltExtent(), mag, ink.W, ink.H);
 #else
     magTo = .62f;
     mag = .9f;

@@ -3,8 +3,8 @@
 // pitches. kind: 0 grass, 1 playground sand, 2 asphalt court, 3 gravel pitch,
 // 4 mown pitch, 5 woodland, 6 cemetery. Flat caps only; the kit dresses them with trees and benches.
 
-static const float GREENS_X0 = -6187.9f, GREENS_X1 = 478.1f;
-static const float GREENS_Z0 = -1644.2f, GREENS_Z1 = 2243.0f;
+static constexpr float GREENS_X0 = -6187.9f, GREENS_X1 = 478.1f;
+static constexpr float GREENS_Z0 = -1644.2f, GREENS_Z1 = 2243.0f;
 
 static const vec2 GREENS_0[] = {
     {-65.505f, -1480.298f},

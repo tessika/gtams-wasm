@@ -373,7 +373,7 @@ ones, low pavilions instead of five-storey blocks (OSM had no height for them).
 **C-33 Vondelpark (2026-12-30):** x[-2440,-1640] z[1200,1680], slot 18: the park with its pond,
 path network and playgrounds, the Overtoom, Vondelstraat, the Helmersstraten. Map west edge now
 -2440; west of -1640 only C-33 is built (greens there are kept only where they reach a built
-strip; the map fog covers the rest). Big parks are dressed per tile (trees, benches, bins,
+strip). Big parks are dressed per tile (trees, benches, bins,
 kiosks) and busy by day. Gates: nav routes failed 0 (foot 8027/8401, car 2721/3674), retail
 must-draw missing 0, Nieuwmarkt diff exit 0, dead ends 55 (+2). Next: West, northward along the
 new column (`tmp/agent-prompt-west-sloterdijk.md`).
@@ -429,10 +429,22 @@ is silent while the game is paused and as soon as the player leaves the vehicle 
    Plein '40-'45 market with the Vrijheidscarillon, three hotels, bus 21, post-war house style. **Back down, first part built 2026-12-31** (C-37 Landlust, C-44, C-45 Erasmuspark) with De Boomkerk, the Jeruzalemkerk, the Sint-Josephkerk, Podium Mozaïek and the GAK building as landmarks. **Second part the same day:** the hole of De Baarsjes filled (C-46 to C-49): Mercatorplein with both towers, the Westermoskee, Het Sieraad. C-50 with metro station Jan van Galenstraat, Starhouse and Railhouse, and C-51 at the west end of the Vondelpark followed. Next: [-3920, -3120] × [1200, 1680], [-4720, -3920] × [480, 1200] (Rembrandtpark, metro Postjesweg), then Sloterdijk (C-38, C-39). Contiguity and density before pushing the edges: a compact city, roads
    connected, easy to get around. Reuse and adapt what exists, and build each area's LANDMARKS accurately.
 
+**The maps follow the city by themselves (user, 2026-12-31):** the ground, the default zoom and the soft wall all read one outline,
+`gtamsCityLines` (query.inc), over whatever `GTAMS_UNITS` and the greens hold. Unbuilt land is drawn UNDER the plan with a smooth edge; the
+grid of grey fog squares that used to lie over it is gone, so nothing built can be hidden. The map opens on the whole city inside
+`gtamsMapFrame` (clear of title, legend and keys). `run.sh edge` fails when there is no wall, when any point of a unit falls off the opening
+view, or when a baked file holds a broken or far-off point (the game ignores such points). A strip PR may not touch the core map files.
+The straight cut through the Vondelpark at z = 1680 was the end of C-33 and C-51, not a limiter: only the lawn's outline ran past it.
+
 **Radio display (user, 2026-12-31, to do):** the game radio announces a station in the big banner at the top, the online radio in a small one
 at the bottom. Make them one:
 - Top banner: only the short RADIO ON / OFF / ONLINE notice, shown briefly as it is now.
 - Footer: what is playing, for BOTH radios (online names can be long). Less intrusive, and it stays on as long as the radio is on.
+
+**Online radio by default (user, 2026-12-31, to do):** "an absolutely amazing experience for the players", so it becomes the default.
+- New players start with the radio on ONLINE, with starting presets: a hand-picked list, or the most popular stations of the directory.
+- The game's own generated music stays for the title menu, and as the fallback offline or after several failed tries: silently,
+  without a message in the player's way or a hitch in the game. A choice the player has made (off, built-in) always wins.
 
 **Bloemenmarkt (user, 2026-12-31): built 2026-12-31.** `src/gtams/bloemenmarkt.inc`: about fifteen shops of two glasshouse gables each, on
 pontoons in the Singel, where the real numbers 600-630 lie (BAG has them as houseboats: `MARKET` in `bake_gtams_houseboats.py` keeps those out).

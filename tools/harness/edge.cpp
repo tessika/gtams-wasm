@@ -38,6 +38,29 @@ int main(int argc, char **argv) {
   int far = 0;
   for (const GtamsTravel &t : GTAMS_TRAVEL) if (gtamsEdgeDist(t.x, t.z) < 30) far++, printf("  %s is too near the edge\n", t.name);
   printf("soft wall: %ld of %ld street points within its 10 m band, %ld closer than 3 m; destinations too near the edge: %d\n", held, n, bad, far);
+  // a wall that is never reached is no wall: the open country must be outside, and the runs above must end at the edge
+  const bool open = gtamsEdgeDist(MAP_X0 - 60, MAP_Z0 - 60) < 0 && gtamsEdgeDist(MAP_X1 + 60, LAND_Z1 + 60) < 0, none = !open || deep > 20;
+  if (none) printf("soft wall: THERE IS NO WALL (open country %s)\n", open ? "is outside" : "counts as city");
+  // the maps: every unit whole on the big map as it opens, whatever the screen; no broken or far-off points
+  long stray = 0, off = 0;
+  for (const GtamsUnit &u : GTAMS_UNITS) {
+    auto look = [&](const vec2 *p, int n, const char *what, int i) {
+      for (int k = 0; p && k < n; k++) {
+        if (!gtamsSanePoint(p[k])) { if (stray++ < 8) printf("  %s %s %d has a point at (%.0f,%.0f)\n", u.tag, what, i, p[k].x, p[k].y); continue; }
+        for (vec2 s : {vec2{1280, 720}, vec2{1720, 720}, vec2{960, 720}, vec2{720, 1280}, vec2{720, 1560}}) {
+          const GtamsMapFrame f = gtamsMapFrame(s.x, s.y);
+          const float m = f.fit(gtamsBuiltExtent());
+          const vec2 q = (p[k] - f.look(gtamsBuiltExtent(), m, s.x, s.y)) * m + s * .5f;
+          off += q.x < f.x || q.x > f.x + f.w || q.y < f.y || q.y > f.y + f.h;
+        }
+      }
+    };
+    for (int i = 0; i < u.massN; i++) look(u.masses[i].p, u.masses[i].n, "building", i);
+    for (int i = 0; i < u.wayN; i++) look(u.ways[i].p, u.ways[i].n, "way", i);
+    for (int i = 0; i < u.waterN; i++) look(u.waters[i].p, u.waters[i].n, "water", i);
+  }
+  const GtamsExtent &x = gtamsBuiltExtent();
+  printf("map: city x [%.0f, %.0f] z [%.0f, %.0f]; %ld points off the opening view, %ld broken or far-off points\n", x.x0, x.x1, x.z0, x.z1, off, stray);
   // sliding fast along a ragged inner corner may cut it by a few centimetres: there is ground there, half a metre is the limit
-  return far || deep < -.5f || jolt > 2.5f;
+  return far || deep < -.5f || jolt > 2.5f || none || off || stray;
 }

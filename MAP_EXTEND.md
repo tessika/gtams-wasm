@@ -216,10 +216,9 @@ Postcode 1063 is complete; the Haarlemmerweg is its northern edge. The south-eas
 Grachtengordel in the user's map screenshot) is C-57; what remains unbuilt south-east of it is outside the live bounds.
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-34+. The next free slot is 59; the box index holds 64.
+south-west series continues at C-34+. The next free slot is 59; the box index holds 128.
 Live bounds (2026-12-31): `MAP_X0 = -6080, MAP_X1 = 320, MAP_Z0 = -1400, MAP_Z1 = 1680`. The greens baker keeps a green
-wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on empty land, and the map fog
-covers the unbuilt cells. Grids over the map (traffic lanes, walkers, collision cells, the soft wall) take their size from
+wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on empty land. Grids over the map (traffic lanes, walkers, collision cells, the soft wall) take their size from
 `MAP_*`: never write a cell count by hand. Three of them had been outgrown, which left streets east of the Waag without traffic.
 
 ### 3.0d Rules every strip follows since 2026-12-31
@@ -241,6 +240,11 @@ covers the unbuilt cells. Grids over the map (traffic lanes, walkers, collision 
   canals in `GTAMS_UNITS`. Gate: `tools/harness/run.sh edge` (never passable, never throws a rider, every
   destination well inside).
 
+**The maps need nothing either.** The big map, its default zoom, the radar and the wall read one outline (`gtamsCityLines`, query.inc) over
+`GTAMS_UNITS` and the greens. Never type a size, a zoom or a bound for a strip: `new_strip.py hook` sets `MAP_*`, `check_map_pr.py`
+fails when they are not exactly the span of the strips or when a strip PR touches a core map file, and `run.sh edge` fails when a unit
+does not fit the opening view or holds a broken or far-off point.
+
 ### 3.0d What a finished strip contains, and how to prove it
 
 1. Real content: coffeeshops, hotels, major shops, attractions with their set pieces, **metro stations at
@@ -250,7 +254,7 @@ covers the unbuilt cells. Grids over the map (traffic lanes, walkers, collision 
    metres; every OSM bridge (`yes` and `movable`) has a deck and its piece of street.
 3. Landmark roofs follow the footprint (`lmInsetCap`, `lmOnWall`), never its bounding box: Centraal
    fills 63% of its box, so a box roof hung over the square with gables floating beside it.
-4. Parked cars and two-wheelers, the soft wall, the map fog and the GPS graph come by themselves from
+4. Parked cars and two-wheelers, the soft wall, the big map and the radar, and the GPS graph come by themselves from
    `GTAMS_UNITS`: check them, do not place them by hand.
 5. `tools/harness/run.sh` passes, smoke passes, and a few small shots of the key places look like the photos.
 
@@ -301,8 +305,7 @@ Sloten, Oud-Zuid/De Pijp, Zuidas, Oost, Zeeburg, Nieuwe Meer, Badhoevedorp, Schi
   `"local": [x0, z0, x1, z1]` in metres), `status` and `builder`. Bake it with
   `python3 tools/bake_gtams_zones.py` → `src/gtams/zones_data.inc` (generated; never hand-edit).
 - **Status:** `0` planned, `1` skeleton (streets and water only), `2` building, `3` live.
-  The big map draws every zone that is not live under fog (`gtamsChartFog`, `chart.inc`), with its
-  name on it; a live zone shows its streets and buildings.
+  The big map names every zone that is not live on dark open land; whatever is built shows, in any zone.
 - **Claiming a zone:** before you start, set `builder` (your unit or agent name) and
   `status: 2` in your branch, and cut your work into `C-nn` strips inside the zone (§3 table).
   Strips are still 40 m-tile aligned and snapped to their neighbours' edges (§7). When a strip is

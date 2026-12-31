@@ -103,7 +103,7 @@ def hook(u):
     if f'{{"{u}",' in q: print("already hooked"); return
     rows = re.findall(r'^    \{"([A-Z]+\d*)", (\d+),', q, re.M)
     slot = max(int(n) for _, n in rows) + 1
-    if slot > 63: die("the box index is full (64 slots): tell the maintainer")
+    if slot > 127: die("the box index is full (128 slots): tell the maintainer")
     end, last = rows[-1][0], [n for n, _ in rows if re.fullmatch(r"C\d\d", n)][-1]  # the last row, and the last strip (HAND has no kit of its own)
 
     def after(txt, pat, new, what, count=1):

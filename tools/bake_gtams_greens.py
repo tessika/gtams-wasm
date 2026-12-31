@@ -367,8 +367,8 @@ def main():
         f.write("// G-01: green spaces over the live map - parks, gardens, grass, playgrounds,\n")
         f.write("// pitches. kind: 0 grass, 1 playground sand, 2 asphalt court, 3 gravel pitch,\n")
         f.write("// 4 mown pitch, 5 woodland, 6 cemetery. Flat caps only; the kit dresses them with trees and benches.\n\n")
-        f.write(f"static const float GREENS_X0 = {ux0:.1f}f, GREENS_X1 = {ux1:.1f}f;\n")
-        f.write(f"static const float GREENS_Z0 = {uz0:.1f}f, GREENS_Z1 = {uz1:.1f}f;\n\n")
+        f.write(f"static constexpr float GREENS_X0 = {ux0:.1f}f, GREENS_X1 = {ux1:.1f}f;\n")
+        f.write(f"static constexpr float GREENS_Z0 = {uz0:.1f}f, GREENS_Z1 = {uz1:.1f}f;\n\n")
         for i, g in enumerate(out):
             f.write(f"static const vec2 GREENS_{i}[] = {{\n")
             for x, z in g["pts"]:
