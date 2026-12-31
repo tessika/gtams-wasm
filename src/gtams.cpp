@@ -4710,7 +4710,7 @@ static Renderer R;
 
 static const char *F_COND = "HelveticaNeue-CondensedBlack", *F_HELV = "Helvetica-Bold", *F_MARK = "MarkerFelt-Wide", *F_IMPACT = "Impact",
                   *F_FUTURA = "Futura-CondensedExtraBold", *F_COPPER = "Copperplate-Bold", *F_BRUSH = "BrushScriptMT", *F_ROCK = "Rockwell-Bold",
-                  *F_CHALK = "Chalkduster", *F_VCR = "Menlo-Bold";
+                  *F_CHALK = "Chalkduster", *F_VCR = "Menlo-Bold", *F_ROMAN = "Times-Roman";
 
 struct Paint {  // thin drawing helper around a CGContext, y up, pixels
   CGContextRef g;
@@ -7428,7 +7428,7 @@ struct Kit {
     return t.back().y;
   }
 
-  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tHaring, tStand[5], tSibSign, tTussauds, tPeek, tRijks[2], tBelgSign, tParadiso, tGhost[3], tBoard, tXxx,
+  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tHaring, tStand[5], tSibSign, tTussauds, tMultatuli, tPeek, tRijks[2], tBelgSign, tParadiso, tGhost[3], tBoard, tXxx,
       tHot, tWork, tMenu, tCabDoor, tPoliceDoor, tVan, tTruck, tBlade[8], tPole[2], tBanner, tBanner2, tDock, tSteel, tFlag, tDJ, tShuttle, tChalk[2], tCrown,
       tFresh, tMeter, tCD, tHydro;
 #if GTAMS
@@ -7732,6 +7732,7 @@ struct Kit {
     tBelgArt = A.add(1400, 760, belgiqueWallArt);  // Café Belgique (belgique_art.inc)
     tBelgSign = A.add(300, 200, belgiqueSign);
     tTussauds = A.add(640, 80, [](Paint &p) { p.text("MADAME TUSSAUDS", F_HELV, 62, 320, 40, 0xe3b93f, 620); });  // letters on their own: no ground
+    tMultatuli = A.add(420, 92, [](Paint &p) { p.text("Multatuli", F_ROMAN, 84, 210, 44, 0xb9a49c, 410); });
     tPeek = A.add(720, 76, [](Paint &p) { p.text("PEEK & CLOPPENBURG", F_HELV, 62, 360, 38, 0x2f4f9a, 700); });
     for (int i = 0; i < 2; i++)
       tRijks[i] = A.add(224, 320, [i](Paint &p) {
@@ -31165,6 +31166,7 @@ struct Kit {
 #include "gtams/facades.inc"           // Amsterdam centrum house-front asset library (not wired to buildings)
 #include "gtams/facades_showcase.inc"  // dev-only preview of it, off by default (wasm_dev_facade_showcase)
 #include "gtams/landmarks2.inc"
+#include "gtams/torensluis.inc"
 #include "gtams/ring.inc"
 #include "gtams/landmarks.inc"         // Royal Palace, Centraal and its sheds: claimed masses with their own models
 #include "gtams/house_fronts.inc"      // the facade library on the centre's street and canal walls
@@ -31664,6 +31666,7 @@ struct World {
           k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsStationLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsStands(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsTorensluis(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
@@ -31719,6 +31722,7 @@ struct World {
           k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsStationLife(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsStands(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsTorensluis(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
@@ -31812,6 +31816,7 @@ struct World {
         k.gtamsLeidsepleinLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsStationLife(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsStands(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsTorensluis(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
         k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, false);

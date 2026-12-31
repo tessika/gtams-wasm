@@ -538,7 +538,7 @@ def main() -> None:
         if el.get("type") != "way":
             continue
         tags = el.get("tags", {}) or {}
-        if tags.get("bridge") not in ("yes", "movable"):
+        if tags.get("bridge") not in ("yes", "movable") or el["id"] == 445350583:  # the Torensluis, see the water below
             continue
         if tags.get("highway") == "construction":
             skipped.append(("bridge-construction", el["id"], tags.get("name") or ""))
@@ -587,6 +587,8 @@ def main() -> None:
         # Half-open seams: the units east of x = -560 own it inclusively, C-12 owns z >= 180,
         # so this strip claims STRIP[0] <= cx < STRIP[1] and STRIP[2] <= cz < STRIP[3].
         if not (STRIP[0] <= cx < STRIP[1] and STRIP[2] <= cz < STRIP[3]):
+            continue
+        if el["id"] == 213850244:  # under the Torensluis, a square 42 m wide: drawn as land (torensluis.inc); drop its street deck 445350583 too
             continue
         if el["id"] in base_emitted or el["id"] in prior_ids:
             skipped.append(("water-prior", el["id"], tags.get("name") or ""))

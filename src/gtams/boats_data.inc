@@ -6,11 +6,11 @@ static const vec2 BOAT_1[] = {{-811.8f, -865.8f}, {-821.2f, -850.6f}, {-964.9f, 
 static const vec2 BOAT_2[] = {{-567.6f, -723.1f}, {-892.4f, -141.3f}, {-925.2f, 435.3f}, {-929.3f, 553.3f}, {-924.0f, 569.9f}, {-668.9f, 807.1f}, {-527.8f, 838.7f}};
 static const vec2 BOAT_3[] = {{-559.1f, 986.3f}, {-737.4f, 946.4f}, {-749.6f, 939.5f}, {-956.7f, 745.0f}, {-1055.5f, 649.7f}, {-1065.4f, 634.5f}, {-1079.4f, 609.2f}, {-1083.5f, 578.1f}, {-1045.5f, -110.0f}};
 static const vec2 BOAT_4[] = {{-1474.7f, -1277.4f}, {-1580.8f, -1170.9f}, {-1799.7f, -944.4f}, {-1809.4f, -924.7f}, {-1812.5f, -916.0f}, {-1804.2f, -857.4f}, {-1822.3f, -774.7f}, {-1855.6f, -718.4f}, {-2023.5f, -408.1f}, {-2058.5f, -334.6f}, {-2082.3f, -288.8f}};
-static const vec2 BOAT_5[] = {{-751.8f, 577.9f}, {-839.2f, 470.1f}, {-851.0f, 447.4f}, {-852.0f, 437.6f}, {-807.2f, 54.3f}, {-785.5f, -44.5f}, {-781.2f, -71.6f}, {-751.7f, -190.8f}, {-732.2f, -225.4f}, {-568.1f, -472.3f}};
-static const vec2 BOAT_6[] = {{-1191.6f, -1200.9f}, {-1305.8f, -902.4f}, {-1392.4f, -679.7f}, {-1438.6f, -568.9f}, {-1437.0f, -561.0f}, {-1484.2f, -442.8f}, {-1548.9f, -275.7f}, {-1587.6f, -173.2f}, {-1595.6f, -141.1f}};
-static const vec2 BOAT_7[] = {{-2445.4f, -289.3f}, {-2452.1f, -316.4f}, {-2502.0f, -555.0f}, {-2553.4f, -790.1f}, {-2582.0f, -893.9f}, {-2611.8f, -1036.1f}, {-2626.8f, -1067.4f}, {-2648.0f, -1148.5f}, {-2690.9f, -1248.1f}, {-2695.3f, -1269.3f}, {-2695.4f, -1277.4f}};
-static const vec2 BOAT_8[] = {{164.1f, 1105.0f}, {137.8f, 1018.6f}, {42.6f, 726.0f}, {29.5f, 692.9f}, {20.1f, 680.6f}, {-86.3f, 617.6f}, {-128.3f, 601.9f}, {-211.5f, 592.9f}, {-327.6f, 588.7f}, {-385.8f, 609.7f}, {-398.9f, 612.3f}, {-411.0f, 611.3f}, {-420.5f, 607.4f}, {-432.8f, 598.4f}};
-static const vec2 BOAT_9[] = {{-1271.4f, -1273.3f}, {-1215.7f, -1245.9f}, {-1199.9f, -1235.6f}, {-1190.6f, -1223.1f}, {-1178.3f, -1200.0f}, {-1061.7f, -1094.7f}, {-811.8f, -865.8f}, {-709.3f, -774.5f}, {-688.1f, -762.6f}, {-583.5f, -724.9f}, {-553.4f, -721.0f}};
+static const vec2 BOAT_5[] = {{-1191.6f, -1200.9f}, {-1305.8f, -902.4f}, {-1392.4f, -679.7f}, {-1438.6f, -568.9f}, {-1437.0f, -561.0f}, {-1484.2f, -442.8f}, {-1548.9f, -275.7f}, {-1587.6f, -173.2f}, {-1595.6f, -141.1f}};
+static const vec2 BOAT_6[] = {{-2445.4f, -289.3f}, {-2452.1f, -316.4f}, {-2502.0f, -555.0f}, {-2553.4f, -790.1f}, {-2582.0f, -893.9f}, {-2611.8f, -1036.1f}, {-2626.8f, -1067.4f}, {-2648.0f, -1148.5f}, {-2690.9f, -1248.1f}, {-2695.3f, -1269.3f}, {-2695.4f, -1277.4f}};
+static const vec2 BOAT_7[] = {{164.1f, 1105.0f}, {137.8f, 1018.6f}, {42.6f, 726.0f}, {29.5f, 692.9f}, {20.1f, 680.6f}, {-86.3f, 617.6f}, {-128.3f, 601.9f}, {-211.5f, 592.9f}, {-327.6f, 588.7f}, {-385.8f, 609.7f}, {-398.9f, 612.3f}, {-411.0f, 611.3f}, {-420.5f, 607.4f}, {-432.8f, 598.4f}};
+static const vec2 BOAT_8[] = {{-1271.4f, -1273.3f}, {-1215.7f, -1245.9f}, {-1199.9f, -1235.6f}, {-1190.6f, -1223.1f}, {-1178.3f, -1200.0f}, {-1061.7f, -1094.7f}, {-811.8f, -865.8f}, {-709.3f, -774.5f}, {-688.1f, -762.6f}, {-583.5f, -724.9f}, {-553.4f, -721.0f}};
+static const vec2 BOAT_9[] = {{-751.8f, 577.9f}, {-839.2f, 470.1f}, {-851.0f, 447.4f}, {-852.0f, 437.6f}, {-807.2f, 54.3f}, {-785.5f, -44.5f}, {-781.2f, -71.6f}, {-752.3f, -188.2f}};
 static const vec2 BOAT_10[] = {{-1042.3f, -169.0f}, {-1041.1f, -183.6f}, {-982.2f, -294.6f}, {-709.3f, -774.5f}};
 static const vec2 BOAT_11[] = {{-1641.7f, 67.5f}, {-1645.0f, 84.0f}, {-1644.3f, 98.4f}, {-1499.0f, 441.1f}, {-1399.1f, 671.5f}};
 static const vec2 BOAT_12[] = {{-2117.4f, 929.8f}, {-2040.7f, 899.9f}, {-1940.7f, 851.6f}, {-1931.8f, 843.2f}, {-1746.8f, 757.9f}, {-1553.7f, 664.3f}};
@@ -41,54 +41,55 @@ static const vec2 BOAT_36[] = {{-2987.2f, 157.4f}, {-3017.8f, 0.0f}, {-3047.4f, 
 static const vec2 BOAT_37[] = {{-934.1f, 1687.3f}, {-921.3f, 1459.4f}, {-914.7f, 1430.2f}, {-894.2f, 1404.1f}, {-882.9f, 1386.8f}};
 static const vec2 BOAT_38[] = {{-412.0f, 390.9f}, {-411.2f, 372.9f}, {-396.4f, 292.8f}, {-381.1f, 216.7f}, {-373.9f, 199.2f}, {-335.9f, 135.6f}, {-312.9f, 108.7f}};
 static const vec2 BOAT_39[] = {{-128.3f, 601.9f}, {-126.2f, 568.8f}, {-88.6f, 510.3f}, {-15.7f, 410.1f}, {1.8f, 395.6f}, {17.0f, 386.0f}, {40.7f, 357.9f}};
-static const vec2 BOAT_40[] = {{-924.0f, 569.9f}, {-942.9f, 585.1f}, {-1055.5f, 649.7f}, {-1070.1f, 659.0f}, {-1175.2f, 718.2f}};
-static const vec2 BOAT_41[] = {{-87.4f, 333.6f}, {-180.7f, 497.6f}, {-207.2f, 548.9f}, {-210.0f, 562.2f}, {-211.5f, 592.9f}};
-static const vec2 BOAT_42[] = {{-1094.3f, -358.5f}, {-982.2f, -294.6f}, {-958.4f, -282.4f}, {-847.8f, -221.2f}};
-static const vec2 BOAT_43[] = {{-657.1f, -1146.6f}, {-626.7f, -1148.3f}, {-604.5f, -1147.8f}, {-553.5f, -1134.9f}, {-468.2f, -1155.8f}, {-391.9f, -1171.7f}, {-382.6f, -1171.9f}};
-static const vec2 BOAT_44[] = {{-721.2f, -1025.7f}, {-706.2f, -1041.7f}, {-697.5f, -1054.3f}, {-656.6f, -1121.7f}, {-657.1f, -1146.6f}, {-670.2f, -1125.8f}, {-707.2f, -1061.3f}, {-715.1f, -1049.9f}, {-721.2f, -1025.7f}};
-static const vec2 BOAT_45[] = {{-102.4f, 1185.2f}, {164.1f, 1105.0f}};
-static const vec2 BOAT_46[] = {{-374.4f, 384.3f}, {-359.2f, 360.0f}, {-316.7f, 280.0f}, {-239.2f, 142.9f}};
-static const vec2 BOAT_47[] = {{-1185.8f, 724.2f}, {-1364.9f, 830.1f}, {-1408.9f, 853.0f}, {-1422.3f, 857.4f}};
-static const vec2 BOAT_48[] = {{58.4f, 774.2f}, {108.8f, 759.7f}, {317.4f, 694.8f}};
-static const vec2 BOAT_49[] = {{-1449.4f, 555.2f}, {-1435.4f, 548.9f}, {-1289.7f, 471.0f}, {-1233.5f, 441.9f}, {-1209.7f, 442.9f}};
-static const vec2 BOAT_50[] = {{-559.8f, -484.6f}, {-434.4f, -672.0f}, {-428.4f, -679.8f}, {-411.0f, -698.1f}};
-static const vec2 BOAT_51[] = {{63.4f, -153.9f}, {127.9f, -369.8f}, {143.8f, -388.7f}};
-static const vec2 BOAT_52[] = {{105.0f, 919.0f}, {-117.3f, 987.7f}};
-static const vec2 BOAT_53[] = {{-3053.8f, -197.6f}, {-3054.9f, -203.4f}, {-3074.3f, -249.7f}, {-3108.7f, -421.3f}};
-static const vec2 BOAT_54[] = {{-160.7f, 842.3f}, {58.4f, 774.2f}};
-static const vec2 BOAT_55[] = {{-491.9f, 648.9f}, {-594.4f, 644.4f}, {-688.6f, 622.6f}, {-714.2f, 612.7f}};
-static const vec2 BOAT_56[] = {{317.4f, 851.8f}, {160.1f, 900.6f}, {105.0f, 919.0f}};
-static const vec2 BOAT_57[] = {{-432.8f, 598.4f}, {-440.8f, 582.1f}, {-516.5f, 482.3f}, {-532.3f, 448.9f}, {-543.9f, 409.4f}};
-static const vec2 BOAT_58[] = {{-2743.4f, -502.4f}, {-2582.4f, -538.6f}, {-2527.9f, -549.6f}};
-static const vec2 BOAT_59[] = {{169.8f, 22.2f}, {162.8f, 34.5f}, {146.2f, 85.9f}, {134.1f, 130.5f}, {130.5f, 139.6f}, {116.3f, 168.6f}, {76.8f, 201.9f}};
-static const vec2 BOAT_60[] = {{1.8f, 395.6f}, {-12.2f, 370.8f}, {-46.3f, 346.5f}, {-174.3f, 305.9f}};
-static const vec2 BOAT_61[] = {{-204.5f, -323.1f}, {-182.6f, -352.0f}, {-156.8f, -374.5f}, {-126.9f, -413.6f}, {-124.2f, -446.4f}, {-100.3f, -470.9f}};
-static const vec2 BOAT_62[] = {{-48.2f, -515.3f}, {102.5f, -503.3f}, {134.4f, -492.2f}};
-static const vec2 BOAT_63[] = {{-721.2f, -1025.7f}, {-770.4f, -940.3f}, {-811.8f, -865.8f}};
-static const vec2 BOAT_64[] = {{316.5f, -656.4f}, {226.5f, -507.5f}};
-static const vec2 BOAT_65[] = {{-1595.5f, -139.5f}, {-1595.3f, -131.6f}, {-1597.0f, -123.9f}, {-1602.5f, -109.3f}, {-1614.9f, -44.0f}, {-1633.8f, 27.8f}};
-static const vec2 BOAT_66[] = {{-471.9f, -1277.4f}, {-473.6f, -1268.1f}, {-472.8f, -1224.7f}, {-461.1f, -1186.8f}, {-451.9f, -1181.5f}, {-420.7f, -1190.8f}, {-391.9f, -1171.7f}};
-static const vec2 BOAT_67[] = {{-1911.3f, 134.3f}, {-1864.7f, 16.0f}, {-1868.4f, -16.6f}};
-static const vec2 BOAT_68[] = {{164.1f, 1105.0f}, {317.4f, 1060.9f}};
-static const vec2 BOAT_69[] = {{-1380.1f, 669.9f}, {-1242.8f, 596.5f}};
-static const vec2 BOAT_70[] = {{-848.9f, 1113.1f}, {-854.9f, 1120.8f}, {-861.8f, 1131.9f}, {-909.7f, 1218.3f}, {-920.4f, 1235.4f}};
-static const vec2 BOAT_71[] = {{38.8f, -360.3f}, {105.5f, -412.1f}, {119.4f, -421.3f}, {150.3f, -444.5f}};
-static const vec2 BOAT_72[] = {{-655.0f, -1277.4f}, {-657.1f, -1146.6f}};
-static const vec2 BOAT_73[] = {{-1696.5f, 305.1f}, {-1578.3f, 253.8f}};
-static const vec2 BOAT_74[] = {{280.2f, 1072.2f}, {317.4f, 1192.0f}};
-static const vec2 BOAT_75[] = {{-545.8f, -718.8f}, {-466.8f, -691.0f}, {-454.7f, -685.9f}, {-434.4f, -672.0f}};
-static const vec2 BOAT_76[] = {{-712.6f, -463.3f}, {-637.2f, -413.7f}, {-615.6f, -401.4f}};
+static const vec2 BOAT_40[] = {{-730.8f, -227.5f}, {-568.1f, -472.3f}};
+static const vec2 BOAT_41[] = {{-924.0f, 569.9f}, {-942.9f, 585.1f}, {-1055.5f, 649.7f}, {-1070.1f, 659.0f}, {-1175.2f, 718.2f}};
+static const vec2 BOAT_42[] = {{-87.4f, 333.6f}, {-180.7f, 497.6f}, {-207.2f, 548.9f}, {-210.0f, 562.2f}, {-211.5f, 592.9f}};
+static const vec2 BOAT_43[] = {{-1094.3f, -358.5f}, {-982.2f, -294.6f}, {-958.4f, -282.4f}, {-847.8f, -221.2f}};
+static const vec2 BOAT_44[] = {{-657.1f, -1146.6f}, {-626.7f, -1148.3f}, {-604.5f, -1147.8f}, {-553.5f, -1134.9f}, {-468.2f, -1155.8f}, {-391.9f, -1171.7f}, {-382.6f, -1171.9f}};
+static const vec2 BOAT_45[] = {{-721.2f, -1025.7f}, {-706.2f, -1041.7f}, {-697.5f, -1054.3f}, {-656.6f, -1121.7f}, {-657.1f, -1146.6f}, {-670.2f, -1125.8f}, {-707.2f, -1061.3f}, {-715.1f, -1049.9f}, {-721.2f, -1025.7f}};
+static const vec2 BOAT_46[] = {{-102.4f, 1185.2f}, {164.1f, 1105.0f}};
+static const vec2 BOAT_47[] = {{-374.4f, 384.3f}, {-359.2f, 360.0f}, {-316.7f, 280.0f}, {-239.2f, 142.9f}};
+static const vec2 BOAT_48[] = {{-1185.8f, 724.2f}, {-1364.9f, 830.1f}, {-1408.9f, 853.0f}, {-1422.3f, 857.4f}};
+static const vec2 BOAT_49[] = {{58.4f, 774.2f}, {108.8f, 759.7f}, {317.4f, 694.8f}};
+static const vec2 BOAT_50[] = {{-1449.4f, 555.2f}, {-1435.4f, 548.9f}, {-1289.7f, 471.0f}, {-1233.5f, 441.9f}, {-1209.7f, 442.9f}};
+static const vec2 BOAT_51[] = {{-559.8f, -484.6f}, {-434.4f, -672.0f}, {-428.4f, -679.8f}, {-411.0f, -698.1f}};
+static const vec2 BOAT_52[] = {{63.4f, -153.9f}, {127.9f, -369.8f}, {143.8f, -388.7f}};
+static const vec2 BOAT_53[] = {{105.0f, 919.0f}, {-117.3f, 987.7f}};
+static const vec2 BOAT_54[] = {{-3053.8f, -197.6f}, {-3054.9f, -203.4f}, {-3074.3f, -249.7f}, {-3108.7f, -421.3f}};
+static const vec2 BOAT_55[] = {{-160.7f, 842.3f}, {58.4f, 774.2f}};
+static const vec2 BOAT_56[] = {{-491.9f, 648.9f}, {-594.4f, 644.4f}, {-688.6f, 622.6f}, {-714.2f, 612.7f}};
+static const vec2 BOAT_57[] = {{317.4f, 851.8f}, {160.1f, 900.6f}, {105.0f, 919.0f}};
+static const vec2 BOAT_58[] = {{-432.8f, 598.4f}, {-440.8f, 582.1f}, {-516.5f, 482.3f}, {-532.3f, 448.9f}, {-543.9f, 409.4f}};
+static const vec2 BOAT_59[] = {{-2743.4f, -502.4f}, {-2582.4f, -538.6f}, {-2527.9f, -549.6f}};
+static const vec2 BOAT_60[] = {{169.8f, 22.2f}, {162.8f, 34.5f}, {146.2f, 85.9f}, {134.1f, 130.5f}, {130.5f, 139.6f}, {116.3f, 168.6f}, {76.8f, 201.9f}};
+static const vec2 BOAT_61[] = {{1.8f, 395.6f}, {-12.2f, 370.8f}, {-46.3f, 346.5f}, {-174.3f, 305.9f}};
+static const vec2 BOAT_62[] = {{-204.5f, -323.1f}, {-182.6f, -352.0f}, {-156.8f, -374.5f}, {-126.9f, -413.6f}, {-124.2f, -446.4f}, {-100.3f, -470.9f}};
+static const vec2 BOAT_63[] = {{-48.2f, -515.3f}, {102.5f, -503.3f}, {134.4f, -492.2f}};
+static const vec2 BOAT_64[] = {{-721.2f, -1025.7f}, {-770.4f, -940.3f}, {-811.8f, -865.8f}};
+static const vec2 BOAT_65[] = {{316.5f, -656.4f}, {226.5f, -507.5f}};
+static const vec2 BOAT_66[] = {{-1595.5f, -139.5f}, {-1595.3f, -131.6f}, {-1597.0f, -123.9f}, {-1602.5f, -109.3f}, {-1614.9f, -44.0f}, {-1633.8f, 27.8f}};
+static const vec2 BOAT_67[] = {{-471.9f, -1277.4f}, {-473.6f, -1268.1f}, {-472.8f, -1224.7f}, {-461.1f, -1186.8f}, {-451.9f, -1181.5f}, {-420.7f, -1190.8f}, {-391.9f, -1171.7f}};
+static const vec2 BOAT_68[] = {{-1911.3f, 134.3f}, {-1864.7f, 16.0f}, {-1868.4f, -16.6f}};
+static const vec2 BOAT_69[] = {{164.1f, 1105.0f}, {317.4f, 1060.9f}};
+static const vec2 BOAT_70[] = {{-1380.1f, 669.9f}, {-1242.8f, 596.5f}};
+static const vec2 BOAT_71[] = {{-848.9f, 1113.1f}, {-854.9f, 1120.8f}, {-861.8f, 1131.9f}, {-909.7f, 1218.3f}, {-920.4f, 1235.4f}};
+static const vec2 BOAT_72[] = {{38.8f, -360.3f}, {105.5f, -412.1f}, {119.4f, -421.3f}, {150.3f, -444.5f}};
+static const vec2 BOAT_73[] = {{-655.0f, -1277.4f}, {-657.1f, -1146.6f}};
+static const vec2 BOAT_74[] = {{-1696.5f, 305.1f}, {-1578.3f, 253.8f}};
+static const vec2 BOAT_75[] = {{280.2f, 1072.2f}, {317.4f, 1192.0f}};
+static const vec2 BOAT_76[] = {{-545.8f, -718.8f}, {-466.8f, -691.0f}, {-454.7f, -685.9f}, {-434.4f, -672.0f}};
+static const vec2 BOAT_77[] = {{-712.6f, -463.3f}, {-637.2f, -413.7f}, {-615.6f, -401.4f}};
 static const GtamsBoatRoute GTAMS_BOATS[] = {
     {BOAT_0, 51, 5.0f, "Singelgracht"},
     {BOAT_1, 20, 0.5f, "Prinsengracht"},
     {BOAT_2, 7, 6.3f, "Herengracht"},
     {BOAT_3, 9, 0.7f, "Keizersgracht"},
     {BOAT_4, 11, 4.6f, "Kostverlorenvaart"},
-    {BOAT_5, 10, 2.0f, "Singel"},
-    {BOAT_6, 9, 4.3f, "Lijnbaansgracht"},
-    {BOAT_7, 11, 3.4f, "Westelijk Marktkanaal"},
-    {BOAT_8, 14, 7.1f, "Amstel"},
-    {BOAT_9, 11, 2.6f, "Brouwersgracht"},
+    {BOAT_5, 9, 4.3f, "Lijnbaansgracht"},
+    {BOAT_6, 11, 3.4f, "Westelijk Marktkanaal"},
+    {BOAT_7, 14, 7.1f, "Amstel"},
+    {BOAT_8, 11, 2.6f, "Brouwersgracht"},
+    {BOAT_9, 8, 2.0f, "Singel"},
     {BOAT_10, 4, 2.0f, "Keizersgracht"},
     {BOAT_11, 5, 3.3f, "Lijnbaansgracht"},
     {BOAT_12, 6, 3.6f, "Jacob van Lennepkanaal"},
@@ -119,42 +120,43 @@ static const GtamsBoatRoute GTAMS_BOATS[] = {
     {BOAT_37, 5, 4.2f, "Boerenwetering"},
     {BOAT_38, 7, 3.3f, "Oudezijds Voorburgwal"},
     {BOAT_39, 7, 6.5f, "Zwanenburgwal"},
-    {BOAT_40, 5, 2.9f, "Leidsegracht"},
-    {BOAT_41, 5, 3.4f, "Groenburgwal"},
-    {BOAT_42, 4, 2.5f, "Leliegracht"},
-    {BOAT_43, 7, 6.6f, "Westerdoksluis"},
-    {BOAT_44, 9, 5.3f, "Korte Prinsengracht"},
-    {BOAT_45, 2, 2.6f, "Prinsengracht"},
-    {BOAT_46, 4, 3.7f, "Oudezijds Achterburgwal"},
-    {BOAT_47, 4, 1.3f, "Leidsegracht"},
-    {BOAT_48, 3, 5.1f, "Nieuwe Herengracht"},
-    {BOAT_49, 5, 2.9f, "Looiersgracht"},
-    {BOAT_50, 4, 3.2f, "Singel"},
-    {BOAT_51, 3, 4.8f, "Geldersekade"},
-    {BOAT_52, 2, 8.7f, "Keizersgracht"},
-    {BOAT_53, 4, 7.6f, "Admiralengracht"},
-    {BOAT_54, 2, 3.0f, "Herengracht"},
-    {BOAT_55, 4, 8.0f, "Singel"},
-    {BOAT_56, 3, 7.4f, "Nieuwe Keizersgracht"},
-    {BOAT_57, 5, 9.6f, "Rokin"},
-    {BOAT_58, 3, 5.5f, "De Rijpgracht"},
-    {BOAT_59, 7, 2.4f, "Krom Boomssloot"},
-    {BOAT_60, 4, 2.9f, "Raamgracht"},
-    {BOAT_61, 6, 3.3f, "Damrak"},
-    {BOAT_62, 3, 7.4f, "Open Havenfront"},
-    {BOAT_63, 3, 2.9f, "Korte Prinsengracht"},
-    {BOAT_64, 2, 7.1f, "Oostertoegang"},
-    {BOAT_65, 6, 2.9f, "Lijnbaansgracht"},
-    {BOAT_66, 7, 7.5f, "City Marina IJdock"},
-    {BOAT_67, 3, 5.9f, "Da Costagracht"},
-    {BOAT_68, 2, 9.3f, "Nieuwe Prinsengracht"},
-    {BOAT_69, 2, 3.2f, "Passeerdersgracht"},
-    {BOAT_70, 5, 2.9f, "Spiegelgracht"},
-    {BOAT_71, 4, 2.9f, "Oudezijds Kolk"},
-    {BOAT_72, 2, 7.6f, "Westerdok"},
-    {BOAT_73, 2, 4.9f, "Doorvaart P-Q"},
-    {BOAT_74, 2, 4.0f, "Onbekendegracht"},
-    {BOAT_75, 4, 2.2f, "Brouwersgracht"},
-    {BOAT_76, 3, 2.5f, "Blauwburgwal"},
+    {BOAT_40, 2, 7.6f, "Singel"},
+    {BOAT_41, 5, 2.9f, "Leidsegracht"},
+    {BOAT_42, 5, 3.4f, "Groenburgwal"},
+    {BOAT_43, 4, 2.5f, "Leliegracht"},
+    {BOAT_44, 7, 6.6f, "Westerdoksluis"},
+    {BOAT_45, 9, 5.3f, "Korte Prinsengracht"},
+    {BOAT_46, 2, 2.6f, "Prinsengracht"},
+    {BOAT_47, 4, 3.7f, "Oudezijds Achterburgwal"},
+    {BOAT_48, 4, 1.3f, "Leidsegracht"},
+    {BOAT_49, 3, 5.1f, "Nieuwe Herengracht"},
+    {BOAT_50, 5, 2.9f, "Looiersgracht"},
+    {BOAT_51, 4, 3.2f, "Singel"},
+    {BOAT_52, 3, 4.8f, "Geldersekade"},
+    {BOAT_53, 2, 8.7f, "Keizersgracht"},
+    {BOAT_54, 4, 7.6f, "Admiralengracht"},
+    {BOAT_55, 2, 3.0f, "Herengracht"},
+    {BOAT_56, 4, 8.0f, "Singel"},
+    {BOAT_57, 3, 7.4f, "Nieuwe Keizersgracht"},
+    {BOAT_58, 5, 9.6f, "Rokin"},
+    {BOAT_59, 3, 5.5f, "De Rijpgracht"},
+    {BOAT_60, 7, 2.4f, "Krom Boomssloot"},
+    {BOAT_61, 4, 2.9f, "Raamgracht"},
+    {BOAT_62, 6, 3.3f, "Damrak"},
+    {BOAT_63, 3, 7.4f, "Open Havenfront"},
+    {BOAT_64, 3, 2.9f, "Korte Prinsengracht"},
+    {BOAT_65, 2, 7.1f, "Oostertoegang"},
+    {BOAT_66, 6, 2.9f, "Lijnbaansgracht"},
+    {BOAT_67, 7, 7.5f, "City Marina IJdock"},
+    {BOAT_68, 3, 5.9f, "Da Costagracht"},
+    {BOAT_69, 2, 9.3f, "Nieuwe Prinsengracht"},
+    {BOAT_70, 2, 3.2f, "Passeerdersgracht"},
+    {BOAT_71, 5, 2.9f, "Spiegelgracht"},
+    {BOAT_72, 4, 2.9f, "Oudezijds Kolk"},
+    {BOAT_73, 2, 7.6f, "Westerdok"},
+    {BOAT_74, 2, 4.9f, "Doorvaart P-Q"},
+    {BOAT_75, 2, 4.0f, "Onbekendegracht"},
+    {BOAT_76, 4, 2.2f, "Brouwersgracht"},
+    {BOAT_77, 3, 2.5f, "Blauwburgwal"},
 };
-static const int GTAMS_BOATS_N = 77;
+static const int GTAMS_BOATS_N = 78;

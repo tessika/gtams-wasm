@@ -1285,7 +1285,8 @@
   // cars apart, clear of the road, the cycle path, the bridges and the houses that stand in the water.
   void gtamsQuayTrees(float x0, float x1, float z0, float z1) {
     int trees = 0;
-    static const vec2 square[] = {{-920, -780}, {-911, -782}, {-902, -784}, {-894, -785}, {-899, -776}, {-904, -767}, {-909, -758}, {-914, -749}, {-918, -741}, {-918, -756}, {-912, -769}, {-925, -746}};  // Noordermarkt
+    static const vec2 square[] = {{-920, -780}, {-911, -782}, {-902, -784}, {-894, -785}, {-899, -776}, {-904, -767}, {-909, -758}, {-914, -749}, {-918, -741}, {-918, -756}, {-912, -769}, {-925, -746},  // Noordermarkt
+                                  {-753.5f, -213}, {-744, -224}};  // Torensluis
     for (const vec2 &q : square)
       if (q.x >= x0 && q.x < x1 && q.y >= z0 && q.y < z1 && !gtamsOnTravel(q.x, q.y, .6f) && !gtamsInsideMass(q.x, q.y)) prop(PR_TREE_A + (int)(-q.x) % 3, {q.x, .04f, q.y}, (float)((int)-q.y % 6));
     for (const GtamsUnit &u : GTAMS_UNITS) {

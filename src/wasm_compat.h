@@ -216,6 +216,8 @@ EM_JS(void, js_cg_init_env, (), {
       return 'italic 700 ' + sz + '"Marker Felt", "Comic Sans MS", cursive, sans-serif';
     if (name.indexOf('Copperplate') >= 0 || name.indexOf('Rockwell') >= 0)
       return '700 ' + sz + 'Georgia, "Times New Roman", serif';
+    if (name.indexOf('Times') >= 0)
+      return '400 ' + sz + '"Times New Roman", Times, Georgia, serif';
     if (name.indexOf('Menlo') >= 0)
       return '700 ' + sz + 'Menlo, Consolas, "Courier New", monospace';
     return '700 ' + sz + '"Helvetica Neue", Helvetica, Arial, sans-serif';

@@ -3952,11 +3952,6 @@ static const vec2 C11_BRIDGE_11[] = {
 };
 static const int C11_BRIDGE_11_N = 2;
 
-static const vec2 C11_BRIDGE_12[] = {
-    {-727.769f, -199.374f},
-    {-763.620f, -203.268f}
-};
-static const int C11_BRIDGE_12_N = 2;
 
 static const vec2 C11_BRIDGE_13[] = {
     {-792.423f, -91.025f},
@@ -3977,10 +3972,9 @@ static const GtamsBridge C11_BRIDGES[] = {
     {C11_BRIDGE_9, C11_BRIDGE_9_N, 8.00f, 2.20f},
     {C11_BRIDGE_10, C11_BRIDGE_10_N, 8.00f, 2.20f},
     {C11_BRIDGE_11, C11_BRIDGE_11_N, 8.00f, 2.20f},
-    {C11_BRIDGE_12, C11_BRIDGE_12_N, 8.00f, 2.20f},
     {C11_BRIDGE_13, C11_BRIDGE_13_N, 8.00f, 2.20f},
 };
-static const int C11_BRIDGES_N = 14;
+static const int C11_BRIDGES_N = 13;
 
 static const vec2 C11_WATER_0[] = {
     {-798.402f, 67.031f},
@@ -4380,23 +4374,6 @@ static const int C11_WATER_11_TRI[][3] = {
 };
 static const int C11_WATER_11_TRI_N = 10;
 
-static const vec2 C11_WATER_12[] = {
-    {-761.863f, -195.112f},
-    {-751.668f, -190.761f},
-    {-743.073f, -187.089f},
-    {-724.528f, -219.103f},
-    {-732.230f, -225.368f},
-    {-739.565f, -231.332f}
-};
-static const int C11_WATER_12_N = 6;
-
-static const int C11_WATER_12_TRI[][3] = {
-    {0, 4, 5},
-    {0, 3, 4},
-    {3, 1, 2},
-    {3, 0, 1}
-};
-static const int C11_WATER_12_TRI_N = 4;
 
 static const vec2 C11_WATER_13[] = {
     {-847.752f, -774.779f},
@@ -4497,13 +4474,12 @@ static const GtamsWater C11_WATERS[] = {
     {C11_WATER_9, C11_WATER_9_N, C11_WATER_9_TRI, C11_WATER_9_TRI_N},
     {C11_WATER_10, C11_WATER_10_N, C11_WATER_10_TRI, C11_WATER_10_TRI_N},
     {C11_WATER_11, C11_WATER_11_N, C11_WATER_11_TRI, C11_WATER_11_TRI_N},
-    {C11_WATER_12, C11_WATER_12_N, C11_WATER_12_TRI, C11_WATER_12_TRI_N},
     {C11_WATER_13, C11_WATER_13_N, C11_WATER_13_TRI, C11_WATER_13_TRI_N},
     {C11_WATER_14, C11_WATER_14_N, C11_WATER_14_TRI, C11_WATER_14_TRI_N},
     {C11_WATER_15, C11_WATER_15_N, C11_WATER_15_TRI, C11_WATER_15_TRI_N},
     {C11_WATER_16, C11_WATER_16_N, C11_WATER_16_TRI, C11_WATER_16_TRI_N},
 };
-static const int C11_WATERS_N = 17;
+static const int C11_WATERS_N = 16;
 
 static const vec2 C11_MASS_0[] = {
     {-673.911f, -88.299f},
