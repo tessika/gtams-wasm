@@ -2120,7 +2120,7 @@
         }
       }
 
-      // Real internet stations (radio.js): fetched the first time a player opens the panel, nothing of it runs before.
+      // Real internet stations (radio.js), the car radio unless the player chose the game's own.
       let worldRadio = null;
       let radioLoading = false;
       function openWorldRadio(resume) {
@@ -2149,13 +2149,12 @@
         js.onerror = function () { js.remove(); radioLoading = false; };
         document.head.appendChild(js);
       }
-      // Online radio was on last time: go on with it at the first key, click or touch (browsers allow no sound earlier).
+      // Loaded at the first key, click or touch (browsers allow no sound earlier); radio.js knows what the player chose.
       function resumeWorldRadio() {
         if (!engineReady) return;
+        if (!worldRadio) { openWorldRadio(true); return; }
         ['keydown', 'pointerup'].forEach(function (t) { window.removeEventListener(t, resumeWorldRadio); });
-        let was = null;
-        try { was = JSON.parse(localStorage.getItem('gtams_radio')); } catch (_) {}
-        if (was && was.online) openWorldRadio(true);
+        worldRadio.unlock();
       }
       ['keydown', 'pointerup'].forEach(function (t) { window.addEventListener(t, resumeWorldRadio); });
       // B turns the dial at the wheel only; on foot it is the tape, as always.

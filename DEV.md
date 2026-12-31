@@ -441,10 +441,7 @@ at the bottom. Make them one:
 - Top banner: only the short RADIO ON / OFF / ONLINE notice, shown briefly as it is now.
 - Footer: what is playing, for BOTH radios (online names can be long). Less intrusive, and it stays on as long as the radio is on.
 
-**Online radio by default (user, 2026-12-31, to do):** "an absolutely amazing experience for the players", so it becomes the default.
-- New players start with the radio on ONLINE, with starting presets: a hand-picked list, or the most popular stations of the directory.
-- The game's own generated music stays for the title menu, and as the fallback offline or after several failed tries: silently,
-  without a message in the player's way or a hitch in the game. A choice the player has made (off, built-in) always wins.
+**Online radio by default (user, 2026-12-31): built 2026-12-31**, see "Online radio" below. Open: Safari and iPhone untested.
 
 **Bloemenmarkt (user, 2026-12-31): built 2026-12-31.** `src/gtams/bloemenmarkt.inc`: about fifteen shops of two glasshouse gables each, on
 pontoons in the Singel, where the real numbers 600-630 lie (BAG has them as houseboats: `MARKET` in `bake_gtams_houseboats.py` keeps those out).
@@ -1147,7 +1144,7 @@ radios/
 
 ### Online radio (real internet stations, 2026-12-31)
 
-`web/radio.js` (loaded only when a player opens it, or chose online last time), opened by the radio icon beside the sound button or in TOOLS.
+`web/radio.js` (loaded at the first key or touch), the car radio by default since 2026-12-31; its panel is opened by the radio icon beside the sound button or in TOOLS.
 Directory: Radio Browser (`de1/fi1/de2.api.radio-browser.info`, open, no key), answers kept a day in `localStorage.gtams_radio_dir`. Sound: one
 `<audio>` element, so the browser fetches and decodes off the game's thread; no server of ours, no dependency.
 
@@ -1156,12 +1153,18 @@ Directory: Radio Browser (`de1/fi1/de2.api.radio-browser.info`, open, no key), a
   away, nothing on foot, nothing when the car burns or sinks. After 5 silent seconds, when muted or when the game sleeps, the connection closes.
   In the open panel a station sounds as a preview (`wasm_world_radio(2)`: tape and theme wait; 1: only the car stations are silent; 0: game radio).
 - B at the wheel: My stations (or the list last played when there are none), then OFF, then the first again. On foot B stays the tape.
+- **Default (user, 2026-12-31):** a new player starts online with the first of `START` (seven popular directory stations: https, MP3, checked by hand);
+  B goes through them. Game radio is the title menu, the fallback, and the choice of whoever pressed "Game radio" (`chose`; in older saves: a
+  station played before and online is false). A browser with data saver on starts with game radio.
 - The choice (online, off, station, volume, favourites) is kept in `localStorage.gtams_radio` and resumed at the first key or touch.
 - Failures: a stalled stream gets one new try, then the next station; the failed one is left out for three days. Three in a row, or no network:
-  the game's own radio takes over, and the last good station is tried silently every 40 s until it plays. The choice stays online.
+  the game's own radio takes over, and the last good station, then the next of the list, is tried every 40 s until one plays. Game radio also
+  fills the silence while the next station is sought. All this without a message, unless the panel is open. The choice stays online.
 - Artist and title only where the station allows it (about 1 in 5), read with one short request every 45 s.
 - Measured on the Mac: 60.5 fps with and without, frame p95/p99 16.7/16.8 ms. Not measured on phones. About 60 MB an hour at 128 kbit/s.
-- Privacy: the directory and the station see the player's internet address; the panel says so and nothing connects before the player chooses it.
+- Privacy: the directory and the station see the player's internet address; the panel says so. A station is
+  contacted when its sound can be heard (first time in a vehicle), the directory only when the panel opens; nothing at the title or on foot.
+- Not tested: Safari and iPhone (`unlock()` is there for their rule that sound must start inside a touch).
 
 ## 9. History / handover log
 
