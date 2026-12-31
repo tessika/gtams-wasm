@@ -6,7 +6,11 @@
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"; OUT="${TMPDIR:-/tmp}/gtams-smoke"; mkdir -p "$OUT"; rm -f "$OUT"/s_*.png
 node "$ROOT/tools/shots/shot.mjs" stop >/dev/null 2>&1   # a fresh session: the build just changed
-node "$ROOT/tools/shots/shot.mjs" "$OUT/s" -185,-430,0 -300,-330,2.2 -450,-20,3.1416 --game --width 240 >/dev/null 2>&1 || { echo "smoke: shot tool failed"; exit 1; }
+# lanes: every traffic lane of the whole map, counted by the game itself. One without a valid end throws every rider near it
+# off his bike (Oudezijds Voorburgwal, 2026-12-31). GT_URL: another build than the one on 8777.
+LANES='const a = Module._wasm_debug_dump(), h = new Uint8Array(Module.HEAPF32.buffer); let e = a; while (h[e]) e++; const m = /"lanes": (\d+), "badLanes": (\d+)/.exec(new TextDecoder().decode(h.slice(a, e))); return view ? null : m ? "lanes " + m[1] + " broken " + m[2] : "lanes unknown"'
+said="$(node "$ROOT/tools/shots/shot.mjs" ${GT_URL:+--url "$GT_URL"} "$OUT/s" -185,-430,0 -300,-330,2.2 -450,-20,3.1416 --game --width 240 --eval "$LANES" 2>/dev/null)" || { echo "smoke: shot tool failed"; exit 1; }
+lanes="$(grep -Eo 'lanes ([0-9]+ broken [0-9]+|unknown)' <<<"$said" | head -1)"; echo "smoke $lanes"
 python3 - "$OUT" <<'PY'
 import sys, struct, zlib, glob
 def lum(p):
@@ -43,5 +47,6 @@ print('smoke: PASS' if not bad else 'smoke: FAIL - do not push this bundle')
 sys.exit(1 if bad else 0)
 PY
 rc=$?
+[[ "$lanes" =~ ^lanes\ [1-9][0-9]*\ broken\ 0$ ]] || { echo "smoke: FAIL - broken traffic lanes, do not push this bundle"; rc=1; }
 [ $rc = 0 ] && rm -rf "$OUT"  # the pictures stay only when something is wrong
 exit $rc

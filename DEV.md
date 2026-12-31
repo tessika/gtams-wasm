@@ -951,6 +951,15 @@ where it was: its only free qualifying wall is on the wrong (odd) side of Damstr
 - 34 of 85 drawn anchors are emitted by two tiles (both pass the +-12 m window); identical geometry,
   pre-existing.
 
+### 7.2i A traffic lane without a valid end throws every rider off (2026-12-31)
+
+Reported on the Oudezijds Voorburgwal: two-wheelers were thrown off with "Splash!" or "Slammed!" for no reason. A junction cut on a
+corner of a street stored that point twice; `trim` in `RoadMap::addRoad` divided by the distance between the two, and the vehicles on
+that lane got a position that was no number, which spread to every bike that measured its distance to them. 7 lanes had it, also on
+the Groenburgwal and the Oudezijds Achterburgwal. `addRoad` now drops repeated points and `BikeSim::walls` skips such vehicles.
+**Gate:** `smoke.sh` fails unless the game counts 0 broken lanes over the whole map, so a new strip cannot bring it back.
+The `*` dump has `lanes`, `badLanes`, `lastHit` and `solids`. Dev hook: `_wasm_dev_ride(kind, yaw)` seats the walker on a vehicle.
+
 ### 7.2b Recent systems (2026-12-30)
 
 - **Phones (`gLite`).** `web/index.html` sets `window.gtamsLite`: 0 computer, 2 phone or tablet, 3 the same after a run the
