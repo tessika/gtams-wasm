@@ -1598,6 +1598,7 @@
     gtamsRedWindows(x0, x1, z0, z1, true);  // De Wallen (red.inc): before the houses, which then keep a plain ground floor there
     gtamsSignalPoles(x0, x1, z0, z1, true);
     gtamsCornerShops(x0, x1, z0, z1, true);
+    gtamsBosPleinShops(x0, x1, z0, z1, true);  // the plint inside Bos en Lommerplein (bosplein.inc)
     gtamsHouseFronts(x0, x1, z0, z1, true);  // the canal-house fronts (house_fronts.inc)
     gtamsStreetLife(x0, x1, z0, z1);
     gtamsStreetDress(x0, x1, z0, z1, true);
@@ -1658,6 +1659,7 @@
     gtamsRedWindows(x0, x1, z0, z1, false);  // De Wallen (red.inc): before the houses, which then keep a plain ground floor there
     gtamsSignalPoles(x0, x1, z0, z1, false);
     gtamsCornerShops(x0, x1, z0, z1, false);
+    gtamsBosPleinShops(x0, x1, z0, z1, false);  // the plint inside Bos en Lommerplein (bosplein.inc)
     gtamsHouseFronts(x0, x1, z0, z1, false);  // the canal-house fronts (house_fronts.inc)
     gtamsStreetDress(x0, x1, z0, z1, false);
     if (gtamsOwnerTile(x0, x1, z0, z1)) gtamsWaag(false);

@@ -31394,6 +31394,7 @@ struct Kit {
 #include "gtams/houseboats.inc"
 #include "gtams/siberie.inc"
 #include "gtams/coffee_corners.inc"  // Risky Business and Sensemillia at their real corners
+#include "gtams/bosplein.inc"        // Bos en Lommerplein: the plint of shops inside the square
 #include "gtams/belgique.inc"  // Café Belgique: its front and the painted wall
 #include "gtams/bloemenmarkt.inc"
 #include "gtams/dam_kit.inc"  // C-07a: Dam Square plaza life — rim furniture, terraces, flower stands
