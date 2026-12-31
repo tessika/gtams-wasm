@@ -571,6 +571,7 @@ Not fixed (docs-only pass); each is a candidate `fix/` task:
 - Quiet canal streets park cars parallel on the quay side only, tight to that kerb, and leave the building side as a clear driving and walking lane. Narrow quays take compact cars and scooters. Traffic on those streets uses the open lane. See `src/gtams/query.inc` (`gtamsCanalSide`, `gtamsKerbPark`, `gtamsOpenLane`) and the parked-car loop in `src/gtams.cpp`.
 - Roads and bike paths stay free of fixed objects: lamps, trees, bins, racks, signals, plates, and bollards stand on the side. Loose clutter such as garbage bags may sit about. `gtamsAside` in `src/gtams/query.inc` pushes a fixed object off a carriageway or bike path. Parked cars stay on the quay kerb; they are not furniture.
 - People walk the sidewalk ribbons, and traffic uses the same lane logic as the original city, with street ends snapped onto shared junctions.
+- **Buses are solid (2026-12-31, `transit.inc`, `Vehicle::plough`).** A bus on its line is moved along its path, so the collision code never saw it and it drove through everything. Now it keeps right, brakes for what is ahead, honks, and after 1.5 s pushes vehicles out of its way at up to 3.5 m/s; empty bikes never stop it; walkers step aside; it waits 6 s for the player on foot, then creeps. A vehicle at rest must be kept awake near it (`idle = 0`), or `Garage::step` skips its contacts.
 - **For now nobody climbs out (`waterBounce`, user request 2026-12-31):** whoever ends up in the water, on foot, off a board or bike, or in a car, is thrown back onto the nearest pavement after 0.7 s. The canals are 1.0 m deep and `swim0` needs 1.15 m, so players stood on the bottom and could never climb. The rules in the next line (climbing, poison) are not reached while this is on.
 - Canals must be swimmable. Small canals, local span up to 38 m and quay rise under 3 m, are always climbable: jump against the wall to haul out, and ladders stay on those banks. Wide or tall water that cannot be climbed poisons the swimmer and respawns them on dry pavement near the fall. Houseboats wait until the larger canals.
 - A wipe during a roadie run does not clear the map or the directions. The player stands up near where they fell, and the current drop stays marked. Getting caught still ends the run.
@@ -1072,6 +1073,24 @@ radios/
     station.json
     ...
 ```
+
+### Online radio (real internet stations, 2026-12-31)
+
+`web/radio.js` (loaded only when a player opens it, or chose online last time), opened by the radio icon beside the sound button or in TOOLS.
+Directory: Radio Browser (`de1/fi1/de2.api.radio-browser.info`, open, no key), answers kept a day in `localStorage.gtams_radio_dir`. Sound: one
+`<audio>` element, so the browser fetches and decodes off the game's thread; no server of ours, no dependency.
+
+- Only https streams in MP3 or AAC (GitHub Pages blocks http; HLS does not play everywhere). First list: the most played station per country.
+- **It is the car radio.** Its volume follows `wasm_radio_level()`, the same loudness the game's own car radio has: fades when the player walks
+  away, nothing on foot, nothing when the car burns or sinks. After 5 silent seconds, when muted or when the game sleeps, the connection closes.
+  In the open panel a station sounds as a preview (`wasm_world_radio(2)`: tape and theme wait; 1: only the car stations are silent; 0: game radio).
+- B at the wheel: My stations (or the list last played when there are none), then OFF, then the first again. On foot B stays the tape.
+- The choice (online, off, station, volume, favourites) is kept in `localStorage.gtams_radio` and resumed at the first key or touch.
+- Failures: a stalled stream gets one new try, then the next station; the failed one is left out for three days. Three in a row, or no network:
+  the game's own radio takes over, and the last good station is tried silently every 40 s until it plays. The choice stays online.
+- Artist and title only where the station allows it (about 1 in 5), read with one short request every 45 s.
+- Measured on the Mac: 60.5 fps with and without, frame p95/p99 16.7/16.8 ms. Not measured on phones. About 60 MB an hour at 128 kbit/s.
+- Privacy: the directory and the station see the player's internet address; the panel says so and nothing connects before the player chooses it.
 
 ## 9. History / handover log
 

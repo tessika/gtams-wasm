@@ -35316,6 +35316,7 @@ struct Vehicle {  // PARKED and RAIL cars turn into SIM ones when something hits
                             // velocity and spin of the centre of mass, world frame
   float steer = 0, rpm = 900, thr = 0, spin[4] = {}, susp[4] = {SUSP_REST, SUSP_REST, SUSP_REST, SUSP_REST}, slip[4] = {};
   bool contact[4] = {};
+  bool plough = false;  // a bus on its line (transit.inc): moved along its route, and a rolling wall to everything it meets
   int gear = 1;
   float lean = 0;  // spin: wheel angle in radians; susp: 0 hanging .. 1 bottomed out
   float health = 1, fuel = 1, burn = 0, hitT = 9;
@@ -47034,6 +47035,7 @@ struct Mixer {
   Radio radio;
   std::atomic<bool> music{true};
   std::atomic<int> station{0};
+  std::atomic<int> world{0};  // 1: the car radio is an internet station, 2: one is tried in the panel, see setWorld
   AudioUnit unit = nullptr;
   std::vector<Wave> bank[SX_N];
   std::atomic<bool> up[SX_N] = {}, songUp{false}, talkUp{false};
@@ -47767,10 +47769,11 @@ struct Mixer {
     ease(sPan, in.boomPan, 9);
     ease(sTape, in.tape, 7);
     ease(sCut, lerp(.16f, .72f, sat(in.boom)), 6);
-    const int SN = songUp.load(std::memory_order_acquire) ? (int)song.size() : 0, st = station.load(std::memory_order_relaxed);
+    const int SN = songUp.load(std::memory_order_acquire) ? (int)song.size() : 0;
+    const int st = world ? (int)ST_OFF : station.load(std::memory_order_relaxed);
     const float dk = 1.9f * (1 - .7f * (1 - duck));
-    const float b0 = ease(g[6], music ? in.boom : 0.f, 5);
-    const float th0 = ease(themeG, in.theme, 1.6f);
+    const float b0 = ease(g[6], music && world < 2 ? in.boom : 0.f, 5);
+    const float th0 = ease(themeG, world > 1 ? 0.f : in.theme, 1.6f);
     const bool box = (g[6] > 0 || themeG > .001f) && SN > 4;
     // turning the dial: a burst of static and a whistle that slides away
     if (st != heard) {
@@ -47965,7 +47968,17 @@ struct Audio : Mixer {
   void tune(int st) {
     station = st;
     tuned = gTime;
-    radio.want.store(++serial << 8 | st, std::memory_order_release);
+    radio.want.store(++serial << 8 | (world ? ST_OFF : st), std::memory_order_release);
+  }
+  float radioLevel() const { return in.radio * (1 - .5f * in.radioDull); }
+  // The car radio is an internet station, played by the page (web/radio.js) as loud as radioLevel says: our own stations
+  // are silent and the studio composes nothing. While one is tried in the panel (2) the tape and the theme wait too.
+  void setWorld(int on) {
+    if (world == on) return;
+    const bool turn = !world != !on;
+    world = on;
+    if (!turn) return;
+    radio.want.store(++serial << 8 | (on ? ST_OFF : (int)station), std::memory_order_release);
   }
   // The B key: the next station at the wheel, the tape on or off anywhere else.
   void button() {
@@ -48907,7 +48920,7 @@ struct Ears {
     }
     if (radioCar < 0 || !tr[radioCar].seen || tr[radioCar].gen != radioGen) return;
     const VehS &c = s.veh_[radioCar];
-    if (c.burn > .5f || waterY(c.p.x, c.p.z) > c.p.y + .9f) return;
+    if (c.burn > .5f || waterY(c.p.x, c.p.z) > c.p.y + .5f) return;  // the canals are 1 m deep
     const bool closed = VEH[c.kind].cls == VC_CAR;
     int holes = 0;
     for (int g : {VP_GLASS_F, VP_GLASS_R, VP_GLASS_L, VP_GLASS_RT, VP_DOOR_FL, VP_DOOR_FR}) holes += c.broken >> g & 1;
@@ -50737,7 +50750,7 @@ inline void Garage::step(float dt) {
       if (on_[o.id]) continue;
       float hard = 0;
       for (size_t q = from; q < hits.size(); q++) hard = std::max(hard, -dot(a.vel(hits[q].p) - o.v, hits[q].n));
-      if (hard > .22f) {
+      if (hard > .22f && !o.plough) {
         if (o.mode == VM_RAIL) {
           o.lane = -1;
           o.in = VehCtl();
@@ -67832,10 +67845,14 @@ inline void Garage::people(float dt) {
   if (!recd.count) return;
   const Snap &s = recd.at(recd.count - 1);
   bool walking = (hero.mode == PM_FOOT || hero.mode == PM_BOARD) && !hero.dead;
-  for (int i : crash.act) {
+  std::vector<int> moving = crash.act;
+  for (Vehicle &c : v)
+    if (c.on && c.plough) crash.sh[c.id].set(c), crash.sh[c.id].fix(), moving.push_back(c.id);
+  for (int i : moving) {
     Shell &c = crash.sh[i];
     if (len(c.c->v) < .8f || !c.c->on) continue;
     c.pose(*c.c);
+    if (c.c->plough) c.fix();
     auto test = [&](int slot, int who, vec3 p) {
       if (quiet[slot] > 0 || p.x < c.lo.x - .4f || p.x > c.hi.x + .4f || p.z < c.lo.z - .4f || p.z > c.hi.z + .4f || p.y > c.hi.y || p.y + 1.7f < c.lo.y)
         return;
@@ -77178,8 +77195,8 @@ struct Hud {
     }
     {
       const bool dial = (hero.mode == PM_CAR || hero.mode == PM_BIKE) && hero.veh >= 0 && cars.v[hero.veh].s().cls != VC_BICYCLE;
-      gDash.station = dial ? snd.stationName() : "";
-      gDash.song = dial ? snd.stationStyle() : "";
+      gDash.station = !dial ? "" : snd.world ? "ONLINE RADIO" : snd.stationName();
+      gDash.song = !dial || snd.world ? "" : snd.stationStyle();
     }
     if (gDash.station != station || gDash.song != song) {
       bool st = gDash.station != station;
@@ -82226,6 +82243,9 @@ EMSCRIPTEN_KEEPALIVE void wasm_set_quality(int q) {
   R.envBakeValid = false;
 }
 EMSCRIPTEN_KEEPALIVE void wasm_toggle_mute() { ears.mute = !ears.mute; }
+EMSCRIPTEN_KEEPALIVE void wasm_world_radio(int on) { snd.setWorld(on); }
+// How loud the car radio is at the camera, 0..1: full at the wheel, less with every step away from the car, nothing when it burns or sinks.
+EMSCRIPTEN_KEEPALIVE float wasm_radio_level() { return WasmApp::ready ? sat(snd.radioLevel() / .85f) : 0; }
 EMSCRIPTEN_KEEPALIVE void wasm_set_mobile(int m) { WasmApp::isMobile = m != 0; }
 EMSCRIPTEN_KEEPALIVE void wasm_set_touch_ui(int on) { gWasmTouchUi = on != 0; }
 EMSCRIPTEN_KEEPALIVE void wasm_set_cover(float top, float foot, float left, float right) {
