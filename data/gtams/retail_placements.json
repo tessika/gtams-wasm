@@ -3359,6 +3359,110 @@
   "keep": true
  },
  {
+  "id": "hotel-hotel-okura",
+  "brand": "HOTEL OKURA",
+  "address": "Ferdinand Bolstraat 333, Amsterdam",
+  "sign": "Hotel Okura Amsterdam",
+  "x": -487,
+  "z": 2684,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Ferdinand Bolstraat",
+  "keep": true
+ },
+ {
+  "id": "hotel-hilton",
+  "brand": "HILTON",
+  "address": "Apollolaan 138, Amsterdam",
+  "sign": "Hilton Amsterdam",
+  "x": -1930,
+  "z": 2371,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Apollolaan",
+  "keep": true
+ },
+ {
+  "id": "hotel-apollo-hotel",
+  "brand": "APOLLO HOTEL",
+  "address": "Apollolaan 2, Amsterdam",
+  "sign": "Apollo Hotel Amsterdam",
+  "x": -1036,
+  "z": 2656,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Apollolaan",
+  "keep": true
+ },
+ {
+  "id": "hotel-garden-hotel",
+  "brand": "GARDEN HOTEL",
+  "address": "Dijsselhofplantsoen 7, Amsterdam",
+  "sign": "Bilderberg Garden Hotel",
+  "x": -1794,
+  "z": 2399,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Dijsselhofplantsoen",
+  "keep": true
+ },
+ {
+  "id": "hotel-the-delphi",
+  "brand": "THE DELPHI",
+  "address": "Apollolaan 101-105, Amsterdam",
+  "sign": "The Delphi Amsterdam Townhouse",
+  "x": -1595,
+  "z": 2482,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Apollolaan",
+  "keep": true
+ },
+ {
+  "id": "hotel-hotel-beethoven",
+  "brand": "HOTEL BEETHOVEN",
+  "address": "Beethovenstraat 43, Amsterdam",
+  "sign": "Hampshire Hotel Beethoven",
+  "x": -1564,
+  "z": 2730,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
+  "keep": true
+ },
+ {
+  "id": "hotel-savoy-hotel",
+  "brand": "SAVOY HOTEL",
+  "address": "Ferdinand Bolstraat 194, Amsterdam",
+  "sign": "Savoy Hotel",
+  "x": -622,
+  "z": 2560,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Ferdinand Bolstraat",
+  "keep": true
+ },
+ {
+  "id": "hotel-hotel-flipper",
+  "brand": "HOTEL FLIPPER",
+  "address": "Borssenburgstraat 5, Amsterdam",
+  "sign": "Hotel Flipper",
+  "x": 565,
+  "z": 2654,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Borssenburgstraat",
+  "keep": true
+ },
+ {
   "id": "fill-albertheijn-4427-334",
   "brand": "Albert Heijn",
   "address": "Amsterdam",
@@ -4626,6 +4730,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-gallgall-1603-2781",
+  "brand": "Gall & Gall",
+  "address": "Beethovenstraat 78",
+  "sign": "Gall & Gall",
+  "x": -1603.5,
+  "z": 2781.7,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-gallgall-1264-2076",
   "brand": "Gall & Gall",
   "address": "Van Baerlestraat 85",
@@ -4678,6 +4796,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Haarlemmerdijk",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-gallgall-575-2413",
+  "brand": "Gall & Gall",
+  "address": "Cornelis Troostplein 11",
+  "sign": "Gall & Gall",
+  "x": -575.2,
+  "z": 2413.5,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Cornelis Troostplein",
   "keep": true,
   "src": "osm"
  },
@@ -5074,6 +5206,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-hetzwartefietsenplan-1610-2827",
+  "brand": "Het Zwarte Fietsenplan",
+  "address": "Beethovenstraat 86",
+  "sign": "Het Zwarte Fietsenplan",
+  "x": -1610.1,
+  "z": 2827.7,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-hetzwartefietsenplan-658-1676",
   "brand": "Het Zwarte Fietsenplan",
   "address": "Ferdinand Bolstraat 8-H",
@@ -5140,6 +5286,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Spui",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-bruna-1594-2655",
+  "brand": "Bruna",
+  "address": "Beethovenstraat 42",
+  "sign": "Bruna",
+  "x": -1594.7,
+  "z": 2655.2,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
   "keep": true,
   "src": "osm"
  },
@@ -5382,6 +5542,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-coffeecompany-1609-2820",
+  "brand": "Coffee Company",
+  "address": "Beethovenstraat 84",
+  "sign": "Coffee Company",
+  "x": -1609.4,
+  "z": 2820.9,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-coffeecompany-1110-253",
   "brand": "Coffee Company",
   "address": "Berenstraat 6",
@@ -5466,6 +5640,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-debakkerswinkel-1030-2293",
+  "brand": "De Bakkerswinkel",
+  "address": "Roelof Hartstraat 68-H",
+  "sign": "De Bakkerswinkel",
+  "x": -1030.3,
+  "z": 2293.5,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Roelof Hartstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-debakkerswinkel-284--125",
   "brand": "De Bakkerswinkel",
   "address": "Warmoesstraat 133",
@@ -5532,6 +5720,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Noordermarkt",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-joethejuice--220-2381",
+  "brand": "Joe & The Juice",
+  "address": "Van Woustraat 189-H",
+  "sign": "Joe & The Juice",
+  "x": 220.7,
+  "z": 2381.1,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Van Woustraat",
   "keep": true,
   "src": "osm"
  },
@@ -6068,6 +6270,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-etos-3015-2359",
+  "brand": "Etos",
+  "address": "Amsterdam",
+  "sign": "Etos",
+  "x": -3015.7,
+  "z": 2359.0,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-etos-2723--259",
   "brand": "Etos",
   "address": "Jan van Galenstraat 98-100",
@@ -6134,6 +6350,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Overtoom",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-etos-1548-2689",
+  "brand": "Etos",
+  "address": "Beethovenstraat 37-39",
+  "sign": "Etos",
+  "x": -1548.4,
+  "z": 2689.3,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
   "keep": true,
   "src": "osm"
  },
@@ -6330,6 +6560,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Van Limburg Stirumstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-kruidvat-1572-2823",
+  "brand": "Kruidvat",
+  "address": "Beethovenstraat 69-75",
+  "sign": "Kruidvat",
+  "x": -1572.7,
+  "z": 2823.4,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
   "keep": true,
   "src": "osm"
  },
@@ -7678,6 +7922,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-rituals-1594-2682",
+  "brand": "RITUALS",
+  "address": "Beethovenstraat 48H",
+  "sign": "RITUALS",
+  "x": -1594.2,
+  "z": 2682.1,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-rituals-657-2033",
   "brand": "RITUALS",
   "address": "Ferdinand Bolstraat 73",
@@ -8210,6 +8468,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-febo-3056-2387",
+  "brand": "FEBO",
+  "address": "Zeilstraat 14-H",
+  "sign": "FEBO",
+  "x": -3056.1,
+  "z": 2387.2,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Zeilstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-febo-2189-723",
   "brand": "FEBO",
   "address": "Kinkerstraat 166",
@@ -8290,6 +8562,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Van Woustraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-febo--715-2807",
+  "brand": "FEBO",
+  "address": "Amsteldijk 132-133",
+  "sign": "FEBO",
+  "x": 715.1,
+  "z": 2807.6,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Amsteldijk",
   "keep": true,
   "src": "osm"
  },
@@ -9106,6 +9392,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-hollandbarrett-1544-2675",
+  "brand": "Holland & Barrett",
+  "address": "Beethovenstraat 33",
+  "sign": "Holland & Barrett",
+  "x": -1544.4,
+  "z": 2675.2,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-hollandbarrett-648-2066",
   "brand": "Holland & Barrett",
   "address": "Ferdinand Bolstraat 85-H",
@@ -9326,6 +9626,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Mercatorplein",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-ijscuypje-2979-2396",
+  "brand": "IJscuypje",
+  "address": "Amstelveenseweg 218",
+  "sign": "IJscuypje",
+  "x": -2979.0,
+  "z": 2396.3,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Amstelveenseweg",
   "keep": true,
   "src": "osm"
  },
@@ -9820,6 +10134,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-eyewish-1566-2798",
+  "brand": "Eye Wish",
+  "address": "Beethovenstraat 63-H",
+  "sign": "Eye Wish",
+  "x": -1566.5,
+  "z": 2798.5,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-eyewish-1020--1230",
   "brand": "Eye Wish",
   "address": "Haarlemmerdijk 154-H",
@@ -9918,6 +10246,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-pearle-1548-2681",
+  "brand": "Pearle",
+  "address": "Beethovenstraat 35",
+  "sign": "Pearle",
+  "x": -1548.3,
+  "z": 2681.3,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-pearle-628-2153",
   "brand": "Pearle",
   "address": "Ferdinand Bolstraat 95",
@@ -10002,6 +10344,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-douglas-1548-2569",
+  "brand": "Douglas",
+  "address": "Beethovenstraat 24-1",
+  "sign": "Douglas",
+  "x": -1548.1,
+  "z": 2569.2,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-douglas-1451-1451",
   "brand": "Douglas",
   "address": "Pieter Cornelisz. Hooftstraat 107",
@@ -10054,6 +10410,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Kalverstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-iciparisxl-1569-2598",
+  "brand": "ICI PARIS XL",
+  "address": "Beethovenstraat 34-H",
+  "sign": "ICI PARIS XL",
+  "x": -1569.9,
+  "z": 2598.4,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
   "keep": true,
   "src": "osm"
  },
@@ -10226,6 +10596,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-loetje-615-2492",
+  "brand": "Loetje",
+  "address": "Ferdinand Bolstraat 188A",
+  "sign": "Loetje",
+  "x": -615.5,
+  "z": 2492.9,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Ferdinand Bolstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-loetje--5--530",
   "brand": "Loetje",
   "address": "Stationsplein 10",
@@ -10306,6 +10690,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Nieuwendijk",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-pizzabeppe-3124-2457",
+  "brand": "Pizza Beppe",
+  "address": "Baarsstraat 3",
+  "sign": "Pizza Beppe",
+  "x": -3124.6,
+  "z": 2457.9,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Baarsstraat",
   "keep": true,
   "src": "osm"
  },
@@ -10530,6 +10928,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Ferdinand Bolstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-takumiramen-599-2765",
+  "brand": "Takumi Ramen",
+  "address": "Scheldestraat 1",
+  "sign": "Takumi Ramen",
+  "x": -599.4,
+  "z": 2765.0,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Scheldestraat",
   "keep": true,
   "src": "osm"
  },
@@ -11136,6 +11548,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-albertheijn-3162-2453",
+  "brand": "Albert Heijn",
+  "address": "Zeilstraat 47-H",
+  "sign": "Albert Heijn",
+  "x": -3162.3,
+  "z": 2453.2,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Zeilstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-albertheijn-3071-965",
   "brand": "Albert Heijn",
   "address": "Postjesweg 65",
@@ -11290,6 +11716,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-albertheijn-1536-2662",
+  "brand": "Albert Heijn",
+  "address": "Gerrit van der Veenstraat 57",
+  "sign": "Albert Heijn",
+  "x": -1536.2,
+  "z": 2662.5,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Gerrit van der Veenstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-albertheijn-1398-1728",
   "brand": "Albert Heijn",
   "address": "Van Baerlestraat 33A",
@@ -11374,6 +11814,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-albertheijn-574-2412",
+  "brand": "Albert Heijn",
+  "address": "Cornelis Troostplein 11",
+  "sign": "Albert Heijn",
+  "x": -574.0,
+  "z": 2412.4,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Cornelis Troostplein",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-albertheijn-553-1101",
   "brand": "Albert Heijn",
   "address": "Vijzelstraat 113",
@@ -11454,6 +11908,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Bercylaan",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-albertheijn--319-2795",
+  "brand": "Albert Heijn",
+  "address": "Rijnstraat 33",
+  "sign": "Albert Heijn",
+  "x": 319.7,
+  "z": 2795.2,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Rijnstraat",
   "keep": true,
   "src": "osm"
  },
@@ -11566,6 +12034,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Marie Heinekenplein",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-ekoplaza-2647-2744",
+  "brand": "Ekoplaza",
+  "address": "Marathonweg 18-24",
+  "sign": "Ekoplaza",
+  "x": -2647.7,
+  "z": 2744.8,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Marathonweg",
   "keep": true,
   "src": "osm"
  },
@@ -11696,6 +12178,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-jumbo-2712-2335",
+  "brand": "Jumbo",
+  "address": "Hendrik Jacobszstraat 9",
+  "sign": "Jumbo",
+  "x": -2712.1,
+  "z": 2335.2,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Hendrik Jacobszstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-jumbo-639-2104",
   "brand": "Jumbo",
   "address": "Ferdinand Bolstraat 89B",
@@ -11808,6 +12304,20 @@
   "src": "osm"
  },
  {
+  "id": "osm-simonlevelt-624-2281",
+  "brand": "Simon Levelt",
+  "address": "Ferdinand Bolstraat 154",
+  "sign": "Simon Levelt",
+  "x": -624.7,
+  "z": 2281.3,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Ferdinand Bolstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
   "id": "osm-simonlevelt--90-395",
   "brand": "Simon Levelt",
   "address": "Jodenbreestraat 20",
@@ -11860,6 +12370,20 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Kinkerstraat",
+  "keep": true,
+  "src": "osm"
+ },
+ {
+  "id": "osm-odido-1567-2776",
+  "brand": "Odido",
+  "address": "Beethovenstraat 57-H",
+  "sign": "Odido",
+  "x": -1567.8,
+  "z": 2776.3,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Beethovenstraat",
   "keep": true,
   "src": "osm"
  },
@@ -12268,5 +12792,140 @@
   "street": "Rembrandtplein",
   "keep": true,
   "src": "osm"
+ },
+ {
+  "id": "fill-albertheijn-1023-2695",
+  "brand": "Albert Heijn",
+  "address": "Amsterdam",
+  "sign": "Albert Heijn",
+  "x": -1023.1,
+  "z": 2695.6,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm",
+  "note": "game liberty: fills a gap between supermarkets"
+ },
+ {
+  "id": "fill-albertheijn-365-2820",
+  "brand": "Albert Heijn",
+  "address": "Amsterdam",
+  "sign": "Albert Heijn",
+  "x": -365.3,
+  "z": 2820.5,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm",
+  "note": "game liberty: fills a gap between supermarkets"
+ },
+ {
+  "id": "fill-albertheijn-1765-2391",
+  "brand": "Albert Heijn",
+  "address": "Amsterdam",
+  "sign": "Albert Heijn",
+  "x": -1765.8,
+  "z": 2391.1,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm",
+  "note": "game liberty: fills a gap between supermarkets"
+ },
+ {
+  "id": "fill-jumbo--672-2762",
+  "brand": "Jumbo",
+  "address": "Amsterdam",
+  "sign": "Jumbo",
+  "x": 672.7,
+  "z": 2762.3,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm",
+  "note": "game liberty: fills a gap between supermarkets"
+ },
+ {
+  "id": "fill-albertheijn-3131-2805",
+  "brand": "Albert Heijn",
+  "address": "Amsterdam",
+  "sign": "Albert Heijn",
+  "x": -3131.8,
+  "z": 2805.5,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm",
+  "note": "game liberty: fills a gap between supermarkets"
+ },
+ {
+  "id": "fill-albertheijn-914-2353",
+  "brand": "Albert Heijn",
+  "address": "Amsterdam",
+  "sign": "Albert Heijn",
+  "x": -914.6,
+  "z": 2353.2,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm",
+  "note": "game liberty: fills a gap between supermarkets"
+ },
+ {
+  "id": "fill-albertheijn-637-2739",
+  "brand": "Albert Heijn",
+  "address": "Amsterdam",
+  "sign": "Albert Heijn",
+  "x": -637.2,
+  "z": 2739.0,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm",
+  "note": "game liberty: fills a gap between supermarkets"
+ },
+ {
+  "id": "fill-jumbo-174-2438",
+  "brand": "Jumbo",
+  "address": "Amsterdam",
+  "sign": "Jumbo",
+  "x": -174.1,
+  "z": 2438.1,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm",
+  "note": "game liberty: fills a gap between supermarkets"
+ },
+ {
+  "id": "fill-albertheijn--220-2556",
+  "brand": "Albert Heijn",
+  "address": "Amsterdam",
+  "sign": "Albert Heijn",
+  "x": 220.9,
+  "z": 2556.3,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "",
+  "keep": true,
+  "src": "osm",
+  "note": "game liberty: fills a gap between supermarkets"
  }
 ]

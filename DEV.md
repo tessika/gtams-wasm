@@ -437,8 +437,9 @@ view, or when a baked file holds a broken or far-off point (the game ignores suc
 The straight cut through the Vondelpark at z = 1680 was the end of C-33 and C-51, not a limiter: only the lawn's outline ran past it.
 
 **Southward (2026-12-31): row 1 is in**, C-58 to C-62 (slots 59 to 63, z 1680 to 2280): the rest of the Vondelpark, Oud-Zuid, De Pijp to the Amstel, with
-the Albert Cuyp market, metro De Pijp, 13 hotels. Next: row 2 (C-63 to C-67, z 2280 to 2840) down to the Amstelkanaal, the southern edge.
-Open in row 1: Concertgebouw, Obrechtkerk, Oranjekerk, Openluchttheater as landmarks; the district banner says GRACHTENGORDEL in De Pijp.
+the Albert Cuyp market, metro De Pijp, 13 hotels. **Row 2 is in too**, C-63 to C-67 (slots 64 to 68, z 2280 to 2840),
+down to the Amstelkanaal, with 8 hotels. The map audit takes over 30 minutes at its own 1.5 m step now: `QA_STEP=8` (2.5 minutes) or 16 (under one).
+Open in row 1: Concertgebouw, Obrechtkerk, Oranjekerk, Openluchttheater as landmarks; Okura tower and Hilton.
 The supermarkets the game adds in gaps are never renamed or dropped by a longer map (`bake_gtams_boards.py`).
 
 **Radio display (user, 2026-12-31, to do):** the game radio announces a station in the big banner at the top, the online radio in a small one
@@ -447,6 +448,10 @@ at the bottom. Make them one:
 - Footer: what is playing, for BOTH radios (online names can be long). Less intrusive, and it stays on as long as the radio is on.
 
 **Online radio by default (user, 2026-12-31): built 2026-12-31**, see "Online radio" below. Open: Safari and iPhone untested.
+
+**Homes and shops, street by street (user, 2026-12-31: later).** Some streets are only residential: check every new street and do not fill it with
+invented shops. Measured on C-58 to C-67: some 14,100 fronts against 1,250 real businesses. The rule is easy (a front only within 10 m of a real
+business, `gtamsTradeNear`: 1,683 fronts left), but the houses behind then need a door and windows at street level instead of a blank wall.
 
 **FOOD COURIER STORY: real kitchens (user, 2026-12-31; to do once the city is complete).** The story's pickups come from the restaurants Amsterdam
 really orders from, each at its real spot. Rules from the user:

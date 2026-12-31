@@ -216,13 +216,18 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 61 | C-60 | [-1640, -760] × [1680, 2280] | Museumplein south, Concertgebouw (still a plain mass), Van Baerlestraat, Roelof Hartplein |
 | 62 | C-61 | [-760, 0] × [1680, 2280] | De Pijp: Albert Cuyp market (`gtamsCuypStalls`, query.inc), Sarphatipark, metro De Pijp |
 | 63 | C-62 | [0, 760] × [1680, 2280] | De Pijp east, Van Woustraat, the Amstel, Weesperzijde |
+| 64 | C-63 | [-3120, -2440] × [2280, 2840] | Hoofddorpplein side, Zeilstraat, Haarlemmermeerstation, Sint-Agneskerk (plain mass) |
+| 65 | C-64 | [-2440, -1640] × [2280, 2840] | Apollolaan west with the Hilton, Cornelis Krusemanstraat, Valeriusplein |
+| 66 | C-65 | [-1640, -760] × [2280, 2840] | Beethovenstraat, Apollolaan, Noorder Amstelkanaal |
+| 67 | C-66 | [-760, 0] × [2280, 2840] | De Pijp south, Hotel Okura (plain mass), Amstelkanaal |
+| 68 | C-67 | [0, 760] × [2280, 2840] | Rivierenbuurt north, Van Woustraat south, Amsteldijk, Weesperzijde |
 
 Postcode 1063 is complete; the Haarlemmerweg is its northern edge. The south-east gap (the grey block east of the
 Grachtengordel in the user's map screenshot) is C-57; what remains unbuilt south-east of it is outside the live bounds.
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-34+. The next free slot is 64; the box index holds 128.
-Live bounds (2026-12-31): `MAP_X0 = -6080, MAP_X1 = 760, MAP_Z0 = -1400, MAP_Z1 = 2280`. The greens baker keeps a green
+south-west series continues at C-34+. The next free slot is 69; the box index holds 128.
+Live bounds (2026-12-31): `MAP_X0 = -6080, MAP_X1 = 760, MAP_Z0 = -1400, MAP_Z1 = 2840`. The greens baker keeps a green
 wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on empty land. Grids over the map (traffic lanes, walkers, collision cells, the soft wall) take their size from
 `MAP_*`: never write a cell count by hand. Three of them had been outgrown, which left streets east of the Waag without traffic.
 
