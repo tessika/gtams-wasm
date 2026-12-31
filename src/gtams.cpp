@@ -35316,6 +35316,7 @@ struct Vehicle {  // PARKED and RAIL cars turn into SIM ones when something hits
                             // velocity and spin of the centre of mass, world frame
   float steer = 0, rpm = 900, thr = 0, spin[4] = {}, susp[4] = {SUSP_REST, SUSP_REST, SUSP_REST, SUSP_REST}, slip[4] = {};
   bool contact[4] = {};
+  bool plough = false;  // a bus on its line (transit.inc): moved along its route, and a rolling wall to everything it meets
   int gear = 1;
   float lean = 0;  // spin: wheel angle in radians; susp: 0 hanging .. 1 bottomed out
   float health = 1, fuel = 1, burn = 0, hitT = 9;
@@ -50749,7 +50750,7 @@ inline void Garage::step(float dt) {
       if (on_[o.id]) continue;
       float hard = 0;
       for (size_t q = from; q < hits.size(); q++) hard = std::max(hard, -dot(a.vel(hits[q].p) - o.v, hits[q].n));
-      if (hard > .22f) {
+      if (hard > .22f && !o.plough) {
         if (o.mode == VM_RAIL) {
           o.lane = -1;
           o.in = VehCtl();
@@ -67844,10 +67845,14 @@ inline void Garage::people(float dt) {
   if (!recd.count) return;
   const Snap &s = recd.at(recd.count - 1);
   bool walking = (hero.mode == PM_FOOT || hero.mode == PM_BOARD) && !hero.dead;
-  for (int i : crash.act) {
+  std::vector<int> moving = crash.act;
+  for (Vehicle &c : v)
+    if (c.on && c.plough) crash.sh[c.id].set(c), crash.sh[c.id].fix(), moving.push_back(c.id);
+  for (int i : moving) {
     Shell &c = crash.sh[i];
     if (len(c.c->v) < .8f || !c.c->on) continue;
     c.pose(*c.c);
+    if (c.c->plough) c.fix();
     auto test = [&](int slot, int who, vec3 p) {
       if (quiet[slot] > 0 || p.x < c.lo.x - .4f || p.x > c.hi.x + .4f || p.z < c.lo.z - .4f || p.z > c.hi.z + .4f || p.y > c.hi.y || p.y + 1.7f < c.lo.y)
         return;

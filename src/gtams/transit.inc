@@ -2,7 +2,9 @@
 // A line is a fixed path along the car-reachable streets (nav.inc's car graph) between two stops.
 // One bus drives it at bus pace, waits at each end and drives back. It is moved along the path
 // directly (not by the traffic AI, whose car network the car-free centre still splits), sits on
-// the ground under it and faces along it; other traffic and walkers treat it as an obstacle.
+// the ground under it, keeps right where the street is wide enough and faces along it. It is solid
+// (Vehicle::plough): it brakes for what stands or drives ahead, honks, and after a second and a half pushes a
+// vehicle out of its way, as heavy as a truck; an empty bike never stops it. Walkers step aside, it creeps up to them.
 // If the player takes it over, wrecks it or it leaves the pool, the line lets it go and puts a
 // fresh bus on the route a little later. More lines: another GtamsBusLine with its two stops.
 struct GtamsBusLine {
@@ -10,6 +12,8 @@ struct GtamsBusLine {
   std::vector<vec2> via;  // the stops and turning points, first and last are the end stops (local metres)
   std::vector<vec3> path;
   std::vector<float> at;  // distance along path at each point
+  std::vector<float> keep[2];  // how far right of the line it can drive there, one way and back
+  float cur = 0, blockT = 0, clearT = 0;  // its speed now; seconds held up; seconds free again
   int car = -1, old = -1;  // the bus on the line; the one it let go (cleared before the next)
   uint32_t gen = 0, oldGen = 0;
   float s = 0, dir = 1, wait = 0, respawn = 0;
@@ -31,6 +35,26 @@ struct GtamsBusLine {
     path.push_back({via.back().x, 0, via.back().y});
     at.assign(path.size(), 0.f);
     for (size_t i = 1; i < path.size(); i++) at[i] = at[i - 1] + len(flat(path[i] - path[i - 1]));
+    for (int k = 0; k < 2; k++) {
+      std::vector<float> raw(path.size(), 0.f);
+      for (size_t i = 0; i < path.size(); i++) {
+        const vec3 f = norm(flat(path[std::min(i + 1, path.size() - 1)] - path[i ? i - 1 : 0]) + vec3{1e-4f, 0, 0}) * (k ? -1.f : 1.f), r{-f.z, 0, f.x};
+        for (float o = .4f; o <= 2.6f; o += .2f) {
+          const vec3 e = path[i] + r * (o + 1.4f);
+          if (!gtamsInCarriage(e.x, e.z)) break;
+          raw[i] = o;
+        }
+      }
+      keep[k].assign(path.size(), 0.f);
+      std::vector<float> low = raw;  // the least of its neighbourhood, then smoothed: no weaving
+      for (int i = 0, n = (int)path.size(); i < n; i++)
+        for (int j = std::max(0, i - 2); j <= std::min(n - 1, i + 2); j++) low[i] = std::min(low[i], raw[j]);
+      for (int i = 0, n = (int)path.size(); i < n; i++) {
+        float sum = 0, w = 0;
+        for (int j = std::max(0, i - 3); j <= std::min(n - 1, i + 3); j++) sum += low[j], w += 1;
+        keep[k][i] = sum / w;
+      }
+    }
   }
   float total() const { return at.empty() ? 0 : at.back(); }
   void pose(float d, vec3 &p, vec3 &f) const {
@@ -39,6 +63,84 @@ struct GtamsBusLine {
     const float t = sat((d - at[i - 1]) / std::max(.01f, at[i] - at[i - 1]));
     p = path[i - 1] + (path[i] - path[i - 1]) * t;
     f = norm(flat(path[i] - path[i - 1]) + vec3{1e-4f, 0, 0});
+  }
+  // The same, on its own side of the street for the way it is going; f points where it drives.
+  void lane(float d, vec3 &p, vec3 &f) const {
+    pose(d, p, f);
+    f = f * dir;
+    size_t i = 1;
+    while (i + 1 < at.size() && at[i] < d) i++;
+    const std::vector<float> &k = keep[dir < 0];
+    if (k.size() == path.size()) p += vec3{-f.z, 0, f.x} * lerp(k[i - 1], k[i], sat((d - at[i - 1]) / std::max(.01f, at[i] - at[i - 1])));
+  }
+  // What the way ahead allows, in m/s. held: something keeps it waiting. Vehicles it already touches are woken so that the
+  // collision code can move them.
+  float ahead(const Vehicle &c, vec3 p, vec3 f, float want, bool pushing, bool &held, bool &person) {
+    const vec3 r{-f.z, 0, f.x}, h = c.s().half;
+    float v = want;
+    held = person = false;
+    auto stopAt = [](float gap) { return std::sqrt(2.f * 2.5f * std::max(0.f, gap)); };
+    for (Vehicle &o : cars.v) {
+      if (!o.on || o.id == c.id) continue;
+      const vec3 d = flat(o.p - p);
+      if (dot(d, d) > 26 * 26 || fabsf(o.p.y - c.p.y) > 2.5f) continue;
+      const vec3 q = o.s().half, X = flat(o.fwd()), Z = flat(o.right());
+      const float ex = fabsf(dot(X, f)) * q.x + fabsf(dot(Z, f)) * q.z, ez = fabsf(dot(X, r)) * q.x + fabsf(dot(Z, r)) * q.z;
+      const float gap = dot(d, f) - h.x - ex, off = fabsf(dot(d, r)) - h.z - ez;
+      if (off > .1f || gap < -2 * (h.x + ex)) continue;
+      if (gap < (cur > .1f ? .15f : -.2f) && off < 0 && o.mode != VM_SIM) {
+        if (o.mode == VM_RAIL) {
+          o.lane = -1;
+          o.in = VehCtl();
+        }
+        o.mode = VM_SIM;
+        o.idle = 0;
+      }
+      if (gap < .6f && o.mode == VM_SIM) o.idle = 0;  // at rest the collision code would skip it
+      // Whatever is inside the bus's outline goes out of it the short way, to the side or ahead, never into a wall or a canal.
+      if (gap < 0 && off < 0 && o.mode == VM_SIM) {
+        const float sd = dot(d, r) < 0 ? -1.f : 1.f;
+        const vec3 side = o.p + r * (sd * std::min(-off + .05f, 5 * DT)), wide = o.p + r * (sd * (.6f + ez));
+        const bool room = !gtamsInsideMass(wide.x, wide.z) && !gtamsInWaterPoly(wide.x, wide.z);
+        if (room && (-off < -gap || gap < -2)) o.p = side;
+        else {
+          if (gap > -2) o.p += f * std::min(-gap + .05f, (cur + 6) * DT);
+          if (const float to = cur + .5f - dot(o.v, f); to > 0) o.v += f * std::min(to, 25 * DT);  // carried along on the nose
+        }
+        o.idle = 0;
+      }
+      if (gap < -1.5f) continue;  // beside it already
+      const bool two = o.s().cls != VC_CAR;
+      if (two && o.driver < 0) {  // an empty bike never stopped a bus
+        if (gap < 4) v = std::min(v, 5.f);
+        continue;
+      }
+      const float along = std::max(0.f, dot(o.v, f)), can = along + stopAt(gap - 1.2f);
+      if (can < v) {
+        v = pushing && along < 2 ? std::max(can, std::min(v, 3.5f)) : can;
+        if (along < 2) held = true;
+      }
+    }
+    auto man = [&](vec3 q, bool him) {
+      const vec3 d = flat(q - p);
+      const float gap = dot(d, f) - h.x, off = fabsf(dot(d, r)) - h.z;
+      if (gap < -.6f || gap > 14 || off > .35f || fabsf(q.y - c.p.y) > 2) return;
+      const float can = stopAt(gap - 1.5f);
+      if (can >= v) return;
+      v = him && blockT < 6 ? can : std::min(v, std::max(can, .8f));
+      held = person = true;
+    };
+    if (hero.mode == PM_FOOT || hero.mode == PM_BOARD || hero.mode == PM_RAGDOLL) man(hero.p, true);
+    for (auto &n : life.npc) {
+      if (!n.on || n.rag >= 0) continue;
+      man(n.p, false);
+      const vec3 d = flat(n.p - p);  // walkers step out of its way
+      const float gap = dot(d, f) - h.x, off = dot(d, r);
+      if (gap < -1 || gap > 9 || fabsf(off) > h.z + .5f || fabsf(n.p.y - c.p.y) > 2) continue;
+      const vec3 to = n.p + r * ((off < 0 ? -1.7f : 1.7f) * DT);
+      if (gtamsWalkDry(to.x, to.z) && !gtamsInsideMass(to.x, to.z)) n.p.x = to.x, n.p.z = to.z;
+    }
+    return v;
   }
   bool ours() const { return car >= 0 && cars.v[car].on && cars.v[car].gen == gen; }
   static constexpr float SEEN = 280;  // a line keeps its bus in the vehicle pool only this near the player
@@ -56,7 +158,7 @@ struct GtamsBusLine {
     // bumped (physics woke it) is taken back and carries on: letting it go stranded one bus after
     // another where it was knocked.
     if (ours() && (cars.v[car].wrecked || hero.veh == car)) {
-      cars.v[car].mission = false;
+      cars.v[car].mission = cars.v[car].plough = false;
       old = car, oldGen = gen;
       car = -1;
       respawn = 40;
@@ -67,20 +169,31 @@ struct GtamsBusLine {
     const float L = total(), top = 8.5f;
     float v = 0;
     vec3 p, f;
-    pose(s, p, f);
-    if (wait > 0)
-      wait -= dt;  // at the stop, doors open
+    lane(s, p, f);
+    bool held = false;
+    bool person = false;
+    if (wait > 0) {
+      wait -= dt, cur = 0;  // at the stop, doors open
+      if (ours()) ahead(cars.v[car], p, f, 0, false, held, person), held = false;
+    }
     else {
       const float left = dir > 0 ? L - s : s;  // ease off into the stop and away from it
       v = std::min(top, std::max(1.2f, std::sqrt(2.f * 1.1f * std::max(0.f, left))));
-      if (ours() && otherBus(p + f * (dir * 11.f), car) < 11) v = 0;  // another bus just ahead: wait behind it
+      if (ours()) {
+        v = ahead(cars.v[car], p, f, v, blockT > 1.5f, held, person);
+        if (otherBus(p + f * 11.f, car) < 11) v = 0;  // another bus just ahead: wait behind it
+        if (held) blockT += dt, clearT = 0;
+        else if ((clearT += dt) > 2.5f) blockT = 0;
+        v = cur < v ? std::min(v, cur + 1.6f * dt) : std::max(v, cur - 6 * dt);
+      }
+      cur = v;
       s += dir * v * dt;
       if (s >= L || s <= 0) {
         s = clampf(s, 0, L);
         dir = -dir;
         wait = 12;
       }
-      pose(s, p, f);
+      lane(s, p, f);
     }
     const float D = len(flat(p - hero.p));
     if (ours() && D > SEEN + 40) {
@@ -97,9 +210,10 @@ struct GtamsBusLine {
       }
       old = -1;
       if (otherBus(p, -1) < 22) return;  // never on top of another line's bus
-      const int i = cars.spawn(VK_BUS, onLand(p + vec3{0, 1, 0}), atan2f(f.z * dir, f.x * dir), VM_PARKED);
+      const int i = cars.spawn(VK_BUS, onLand(p + vec3{0, 1, 0}), atan2f(f.z, f.x), VM_PARKED);
       if (i < 0) return;
       car = i;
+      cur = blockT = 0;
       gen = cars.v[i].gen;
       cars.v[i].mission = true;  // the streamer keeps it
       cars.v[i].engine = true;
@@ -107,13 +221,14 @@ struct GtamsBusLine {
     }
     Vehicle &c = cars.v[car];
     c.mode = VM_PARKED;
-    f = f * dir;
+    c.plough = true;
     p.y = W.ground(p.x, p.z, p.y + 3).y;
     c.p = p;
     c.q = qaxis({0, 1, 0}, -atan2f(f.z, f.x));
     c.v = f * v;
     c.w = {0, 0, 0};
-    c.lights = (gEnv.lamps() ? VL_HEAD : 0) | (v < 1 ? VL_BRAKE : 0);
+    if (v > 1) kickCones(c.p + f * c.s().half.x, c.v, DR_CIVIL);
+    c.lights = (gEnv.lamps() ? VL_HEAD : 0) | (v < 1 ? VL_BRAKE : 0) | (held && blockT > .5f && fmodf(blockT, 2.4f) < .9f ? VL_HORN : 0);
   }
 };
 // Line 16 (test): Stationsplein in front of Centraal, down Damrak, across the Dam, down Rokin to
