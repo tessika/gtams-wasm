@@ -244,9 +244,13 @@ static GtamsBusLine gtamsLine24{"24", {{-484.f, 682.f}, {-488.f, 709.f}, {-493.f
 static GtamsBusLine gtamsLine7{"7", {{-1132.f, 1137.f}, {-1095.f, 1168.f}, {-1054.f, 1200.f}, {-991.f, 1250.f}, {-954.f, 1279.f}, {-938.f, 1295.f}, {-923.f, 1284.f},
                                      {-915.f, 1292.f}, {-872.f, 1325.f}, {-831.f, 1359.f}, {-770.f, 1407.f}}};
 static GtamsBusLine gtamsLine1{"1", {{-1929.f, 1200.f}, {-1958.f, 1212.f}, {-2212.f, 1319.f}, {-2359.f, 1373.f}, {-2418.f, 1397.f}}};
+// Line 21 in the west: from the Bos en Lommerplein under the railway and down the Burgemeester de Vlugtlaan to Plein '40-'45.
+static GtamsBusLine gtamsLine21{"21", {{-3970.f, -598.f}, {-4019.f, -613.f}, {-4063.f, -624.f}, {-4172.f, -649.f}, {-4187.f, -651.f}, {-4205.f, -658.f}, {-4249.f, -669.f},
+                                       {-4284.f, -678.f}, {-4303.f, -683.f}, {-4343.f, -694.f}, {-4393.f, -708.f}, {-4630.f, -766.f}, {-4720.f, -791.f}, {-4946.f, -848.f},
+                                       {-5046.f, -875.f}, {-5182.f, -909.f}, {-5313.f, -942.f}}};
 static void gtamsStationBikesStep(float dt);
 static void gtamsBusLines(float dt) {
-  for (GtamsBusLine *l : {&gtamsLine16, &gtamsLine24, &gtamsLine7, &gtamsLine1}) l->step(dt);
+  for (GtamsBusLine *l : {&gtamsLine16, &gtamsLine24, &gtamsLine7, &gtamsLine1, &gtamsLine21}) l->step(dt);
   gtamsStationBikesStep(dt);
 }
 

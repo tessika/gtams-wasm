@@ -3043,6 +3043,71 @@
    "corridor": -1.0
   },
   {
+   "id": "hotel-xo-blue-tower",
+   "brand": "XO BLUE TOWER",
+   "address": "Amsterdam West",
+   "sign": "XO Hotels Blue Tower",
+   "x": -3708.0,
+   "z": -730.0,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Leeuwendalersweg",
+   "corridor": -1.0
+  },
+  {
+   "id": "hotel-cityden-bolo",
+   "brand": "CITYDEN BOLO",
+   "address": "Bos en Lommerplantsoen 45A, Amsterdam",
+   "sign": "Cityden BoLo District",
+   "x": -3811.0,
+   "z": -392.0,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "",
+   "corridor": -1.0
+  },
+  {
+   "id": "hotel-new-kit",
+   "brand": "HOTEL NEW KIT",
+   "address": "Bos en Lommerweg, Amsterdam",
+   "sign": "New Kit",
+   "x": -4210.0,
+   "z": -698.0,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Bos en Lommerweg",
+   "corridor": -1.0
+  },
+  {
+   "id": "hotel-xo-blue-square",
+   "brand": "XO BLUE SQUARE",
+   "address": "Slotermeerlaan 80, Amsterdam",
+   "sign": "XO Hotels Blue Square",
+   "x": -5428.0,
+   "z": -654.0,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Slotermeerlaan",
+   "corridor": -1.0
+  },
+  {
+   "id": "hotel-xo-infinity",
+   "brand": "XO INFINITY",
+   "address": "Slotermeerlaan 133, Amsterdam",
+   "sign": "XO Hotels Infinity",
+   "x": -5404.0,
+   "z": -933.0,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Slotermeerlaan",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-casinocity-144--272",
    "brand": "Casino City",
    "address": "Amsterdam",
@@ -4122,6 +4187,19 @@
    "corridor": -1.0
   },
   {
+   "id": "osm-etos-5263--826",
+   "brand": "Etos",
+   "address": "Joop van Weezelhof 15",
+   "sign": "Etos",
+   "x": -5263.1,
+   "z": -826.6,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Joop van Weezelhof",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-etos-3409--640",
    "brand": "Etos",
    "address": "Bos en Lommerweg 269",
@@ -4223,6 +4301,19 @@
    "coverage": 0,
    "status": 0,
    "street": "Haarlemmerdijk",
+   "corridor": -1.0
+  },
+  {
+   "id": "osm-kruidvat-5214--855",
+   "brand": "Kruidvat",
+   "address": "Willem Kraanstraat 22",
+   "sign": "Kruidvat",
+   "x": -5214.9,
+   "z": -855.8,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Willem Kraanstraat",
    "corridor": -1.0
   },
   {
@@ -4392,6 +4483,19 @@
    "coverage": 0,
    "status": 0,
    "street": "Kalverstraat",
+   "corridor": -1.0
+  },
+  {
+   "id": "osm-ca-5224--810",
+   "brand": "C&A",
+   "address": "Willem Kraanstraat 14",
+   "sign": "C&A",
+   "x": -5224.5,
+   "z": -810.6,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Willem Kraanstraat",
    "corridor": -1.0
   },
   {
@@ -5396,6 +5500,19 @@
    "corridor": -1.0
   },
   {
+   "id": "osm-hema-5275--765",
+   "brand": "HEMA",
+   "address": "Joop van Weezelhof 32",
+   "sign": "HEMA",
+   "x": -5275.7,
+   "z": -765.9,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Joop van Weezelhof",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-hema-3665--650",
    "brand": "HEMA",
    "address": "Bos en Lommerplein 124",
@@ -5679,6 +5796,19 @@
    "coverage": 0,
    "status": 0,
    "street": "",
+   "corridor": -1.0
+  },
+  {
+   "id": "osm-febo-5397--941",
+   "brand": "FEBO",
+   "address": "Slotermeerlaan 133A",
+   "sign": "FEBO",
+   "x": -5397.5,
+   "z": -941.0,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Slotermeerlaan",
    "corridor": -1.0
   },
   {
@@ -6332,6 +6462,19 @@
    "corridor": -1.0
   },
   {
+   "id": "osm-hollandbarrett-5247--879",
+   "brand": "Holland & Barrett",
+   "address": "Joop van Weezelhof 7",
+   "sign": "Holland & Barrett",
+   "x": -5247.6,
+   "z": -879.8,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Joop van Weezelhof",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-hollandbarrett-3660--633",
    "brand": "Holland & Barrett",
    "address": "Amsterdam",
@@ -6394,6 +6537,19 @@
    "coverage": 0,
    "status": 0,
    "street": "Bilderdijkstraat",
+   "corridor": -1.0
+  },
+  {
+   "id": "osm-xenos-5298--866",
+   "brand": "Xenos",
+   "address": "Joop van Weezelhof 14-15",
+   "sign": "Xenos",
+   "x": -5298.1,
+   "z": -866.1,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Joop van Weezelhof",
    "corridor": -1.0
   },
   {
@@ -6631,6 +6787,19 @@
    "corridor": -1.0
   },
   {
+   "id": "osm-primera-5295--848",
+   "brand": "Primera",
+   "address": "Joop van Weezelhof 18B",
+   "sign": "Primera",
+   "x": -5295.8,
+   "z": -848.8,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Joop van Weezelhof",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-primera-3427--642",
    "brand": "Primera",
    "address": "Bos en Lommerweg 277",
@@ -6839,6 +7008,19 @@
    "corridor": -1.0
   },
   {
+   "id": "osm-eyewish-5316--790",
+   "brand": "Eye Wish",
+   "address": "Amsterdam",
+   "sign": "Eye Wish",
+   "x": -5316.9,
+   "z": -790.7,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-eyewish-3311--670",
    "brand": "Eye Wish",
    "address": "Amsterdam",
@@ -6865,6 +7047,32 @@
    "corridor": -1.0
   },
   {
+   "id": "osm-hansanders-5243--901",
+   "brand": "Hans Anders",
+   "address": "Joop van Weezelhof 3",
+   "sign": "Hans Anders",
+   "x": -5243.8,
+   "z": -901.4,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Joop van Weezelhof",
+   "corridor": -1.0
+  },
+  {
+   "id": "osm-pearle-5252--903",
+   "brand": "Pearle",
+   "address": "Burgemeester De Vlugtlaan 14A3",
+   "sign": "Pearle",
+   "x": -5252.3,
+   "z": -903.6,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Burgemeester De Vlugtlaan",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-pearle-581-602",
    "brand": "Pearle",
    "address": "Amsterdam",
@@ -6875,6 +7083,19 @@
    "coverage": 0,
    "status": 0,
    "street": "",
+   "corridor": -1.0
+  },
+  {
+   "id": "osm-specsavers-5274--844",
+   "brand": "Specsavers",
+   "address": "Joop van Weezelhof 20",
+   "sign": "Specsavers",
+   "x": -5274.6,
+   "z": -844.2,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Joop van Weezelhof",
    "corridor": -1.0
   },
   {
@@ -7645,6 +7866,19 @@
    "corridor": -1.0
   },
   {
+   "id": "osm-nelsonschoenen-5250--869",
+   "brand": "Nelson Schoenen",
+   "address": "Joop van Weezelhof 8",
+   "sign": "Nelson Schoenen",
+   "x": -5250.8,
+   "z": -869.9,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Joop van Weezelhof",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-timberland-599-246",
    "brand": "Timberland",
    "address": "Kalverstraat 88",
@@ -7668,6 +7902,19 @@
    "coverage": 0,
    "status": 0,
    "street": "Oude Hoogstraat",
+   "corridor": -1.0
+  },
+  {
+   "id": "osm-vanharen-5267--812",
+   "brand": "vanHaren",
+   "address": "Joop van Weezelhof 26",
+   "sign": "vanHaren",
+   "x": -5267.0,
+   "z": -812.7,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Joop van Weezelhof",
    "corridor": -1.0
   },
   {
@@ -7759,6 +8006,19 @@
    "coverage": 0,
    "status": 0,
    "street": "",
+   "corridor": -1.0
+  },
+  {
+   "id": "osm-albertheijn-5240--769",
+   "brand": "Albert Heijn",
+   "address": "Willem Kraanstraat 2",
+   "sign": "Albert Heijn",
+   "x": -5240.0,
+   "z": -769.5,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Willem Kraanstraat",
    "corridor": -1.0
   },
   {
@@ -8165,6 +8425,19 @@
    "corridor": -1.0
   },
   {
+   "id": "osm-vodafone-5259--836",
+   "brand": "Vodafone",
+   "address": "Amsterdam",
+   "sign": "Vodafone",
+   "x": -5259.5,
+   "z": -836.5,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-melkweg-1306-884",
    "brand": "Melkweg",
    "address": "Lijnbaansgracht 234a",
@@ -8321,6 +8594,19 @@
    "corridor": -1.0
   },
   {
+   "id": "osm-intertoys-5245--890",
+   "brand": "Intertoys",
+   "address": "Joop van Weezelhof 5",
+   "sign": "Intertoys",
+   "x": -5245.2,
+   "z": -890.2,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Joop van Weezelhof",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-intertoys-1957-459",
    "brand": "Intertoys",
    "address": "Bilderdijkstraat 135-139",
@@ -8386,6 +8672,19 @@
    "corridor": -1.0
   },
   {
+   "id": "osm-action-5336--893",
+   "brand": "Action",
+   "address": "Plein '40-'45 13",
+   "sign": "Action",
+   "x": -5336.5,
+   "z": -893.8,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Plein '40-'45",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-flyingtiger-572-119",
    "brand": "Flying Tiger",
    "address": "Kalverstraat 36-38",
@@ -8425,6 +8724,19 @@
    "corridor": -1.0
   },
   {
+   "id": "fill-albertheijn-4443--705",
+   "brand": "Albert Heijn",
+   "address": "Amsterdam",
+   "sign": "Albert Heijn",
+   "x": -4443.3,
+   "z": -705.2,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "",
+   "corridor": -1.0
+  },
+  {
    "id": "fill-albertheijn-2349--1187",
    "brand": "Albert Heijn",
    "address": "Amsterdam",
@@ -8451,10 +8763,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn--309--1247",
-   "brand": "Albert Heijn",
+   "id": "fill-jumbo--309--1247",
+   "brand": "Jumbo",
    "address": "Amsterdam",
-   "sign": "Albert Heijn",
+   "sign": "Jumbo",
    "x": 309.9,
    "z": -1247.3,
    "inside": 1,
@@ -8464,10 +8776,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-jumbo-1770-1666",
-   "brand": "Jumbo",
+   "id": "fill-albertheijn-1770-1666",
+   "brand": "Albert Heijn",
    "address": "Amsterdam",
-   "sign": "Jumbo",
+   "sign": "Albert Heijn",
    "x": -1770.7,
    "z": 1666.7,
    "inside": 1,
@@ -8503,10 +8815,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn-2648--793",
-   "brand": "Albert Heijn",
+   "id": "fill-jumbo-2648--793",
+   "brand": "Jumbo",
    "address": "Amsterdam",
-   "sign": "Albert Heijn",
+   "sign": "Jumbo",
    "x": -2648.0,
    "z": -793.0,
    "inside": 1,
@@ -8516,10 +8828,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-jumbo-1501--603",
-   "brand": "Jumbo",
+   "id": "fill-albertheijn-1501--603",
+   "brand": "Albert Heijn",
    "address": "Amsterdam",
-   "sign": "Jumbo",
+   "sign": "Albert Heijn",
    "x": -1501.1,
    "z": -603.5,
    "inside": 1,
@@ -8555,10 +8867,10 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn-2168-1580",
-   "brand": "Albert Heijn",
+   "id": "fill-jumbo-2168-1580",
+   "brand": "Jumbo",
    "address": "Amsterdam",
-   "sign": "Albert Heijn",
+   "sign": "Jumbo",
    "x": -2168.4,
    "z": 1580.1,
    "inside": 1,
@@ -8568,12 +8880,25 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-jumbo-115-1216",
-   "brand": "Jumbo",
+   "id": "fill-albertheijn-115-1216",
+   "brand": "Albert Heijn",
    "address": "Amsterdam",
-   "sign": "Jumbo",
+   "sign": "Albert Heijn",
    "x": -115.8,
    "z": 1216.7,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "",
+   "corridor": -1.0
+  },
+  {
+   "id": "fill-albertheijn-4051--603",
+   "brand": "Albert Heijn",
+   "address": "Amsterdam",
+   "sign": "Albert Heijn",
+   "x": -4051.7,
+   "z": -603.0,
    "inside": 1,
    "coverage": 0,
    "status": 0,
@@ -8594,12 +8919,38 @@
    "corridor": -1.0
   },
   {
-   "id": "fill-albertheijn-734--475",
+   "id": "fill-jumbo-734--475",
+   "brand": "Jumbo",
+   "address": "Amsterdam",
+   "sign": "Jumbo",
+   "x": -734.0,
+   "z": -475.0,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "",
+   "corridor": -1.0
+  },
+  {
+   "id": "fill-albertheijn-5504--510",
    "brand": "Albert Heijn",
    "address": "Amsterdam",
    "sign": "Albert Heijn",
-   "x": -734.0,
-   "z": -475.0,
+   "x": -5504.5,
+   "z": -510.0,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "",
+   "corridor": -1.0
+  },
+  {
+   "id": "fill-albertheijn-4796--796",
+   "brand": "Albert Heijn",
+   "address": "Amsterdam",
+   "sign": "Albert Heijn",
+   "x": -4796.8,
+   "z": -796.6,
    "inside": 1,
    "coverage": 0,
    "status": 0,

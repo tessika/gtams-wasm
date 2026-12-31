@@ -9,6 +9,16 @@
 
 std::vector<vec2> gtamsShopMids;  // midpoints of the walls gtamsShops gave a front this tile
 
+// Whether a wall looks onto the service roads of the Food Center.
+static bool gtamsFoodCenter(vec2 p) {
+  if (p.x > -2100 || p.x < -2580 || p.y > -380 || p.y < -800) return false;
+  for (int i = 0; i < YARD_WAYS_N; i++)
+    for (int k = 0; k + 1 < YARD_WAYS[i].n; k++) {
+      float u = 0;
+      if (gtamsSegDist(p.x, p.y, YARD_WAYS[i].p[k], YARD_WAYS[i].p[k + 1], u) < 14.f) return true;
+    }
+  return false;
+}
 // The district style for a wall facing the street point `out`.
 int gtamsHouseDistrict(vec2 out) const {
   if (out.x < -2325.f && out.y < 1200.f) return GFD_BELT20;
@@ -44,6 +54,8 @@ void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
       const GtamsMass &b = u.masses[i];
       if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;  // the owner tile dresses it
       if (b.h < 7.f || b.h > 34.f || gtamsLandmarkOf(b) >= 0 || (base && !gtamsRedLight(b.cx, b.cz))) continue;
+      const bool garden = gtamsGardenCity(b.cx, b.cz);  // the post-war west has its own fronts and roofs (west.inc)
+      if (garden && b.h < 16.f) gtamsGardenRoof(b);
       const bool ccw = gtamsArea(b.p, b.n) >= 0;
       for (int e = 0; e < b.n && houses < cap; e++) {
         vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
@@ -53,8 +65,9 @@ void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
         if (!ccw) inward = inward * -1.f;
         const vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
         if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;  // a party wall, or straight onto water
+        if (gtamsFoodCenter(out)) continue;  // the wholesale halls: plain sheds
         const bool hotel = gtamsHotelOwnsWall(b, mid, inward);  // one building: every plot in one style
-        if (!hotel && !gtamsFacesStreet(mid, inward)) continue;  // a back yard, not a street
+        if (!hotel && !garden && !gtamsFacesStreet(mid, inward)) continue;  // a back yard, not a street
         // A wall with a shopfront keeps it: the houses above, with a plain (shop-ready) ground
         // floor behind the shop joinery (ASSETS.md 10.2, GGR_PLAIN).
         bool shop = false;
@@ -66,6 +79,10 @@ void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
         const int district = gtamsHouseDistrict(out);
         for (int k = 0; k < n && houses < cap; k++, houses++) {
           MB m = gtamsFacadeFrame(pl[k]);
+          if (garden) {
+            gtamsGardenFront(m, pl[k].w, b.h, gfHash((unsigned)(int)floorf(b.cx / 120), (unsigned)(int)floorf(b.cz / 120)), pl[k].seed, shop && !hotel, fine);
+            continue;
+          }
           GtamsFacadeStyle st = gtamsCanalStyle(hotel ? b.seed * 7u : pl[k].seed, district);
           if (district == GFD_BELT20) {  // built a street at a time: one brick, one storey height for some 90 m, doors that differ
             const unsigned door = st.door, ground = st.ground;

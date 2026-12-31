@@ -12,7 +12,7 @@ sys.path.insert(0, D("tools"))
 import bake_gtams_a01 as A01
 # squares furnished by hand: Nieuwmarkt, Dam, Beursplein, Leidseplein, Stationsplein, Waterlooplein, Museumplein, Rembrandtplein, Torensluis, Bloemenmarkt
 HAND = [(0, 0, 150), (-540, -60, 130), (-352, -180, 42), (-1290, 960, 110), (-60, -540, 130), (-1180, 1560, 260), (-620, -200, 30), (-760, -130, 45)]
-HAND += [(160, 640, 120)]
+HAND += [(160, 640, 120), (-5368, -822, 60), (-5385, -790, 45), (-5350, -735, 42), (-5385, -735, 38)]  # and Plein '40-'45
 b = [float(v) for v in re.search(r"MAP_X0 = (-?\d+), MAP_X1 = (-?\d+), MAP_Z0 = (-?\d+), MAP_Z1 = (-?\d+);", open(D("src/gtams.cpp")).read()).groups()]
 strips = [box(-320, -340, 320, 360)]
 for f in glob.glob(D("data/gtams/c*_sources.json")):
@@ -32,7 +32,7 @@ for f in glob.glob(D("src/gtams/*_data.inc")):
             if abs(o) > .01: l = l.offset_curve(-o)
             if not l.is_empty: used.append(l.buffer(float(m[2]) / 2)); roads.append(used[-1])
     for n, p in P.items():
-        if n in seen or "FENCE" in n: continue
+        if n in seen or re.search("FENCE|PIER|LAMP", n): continue
         if "RAIL" in n and len(p) > 1: used.append(LineString(p).buffer(2.6)); rails.append(used[-1])
         elif len(p) > 2: used.append(Polygon(p).buffer(0))
     for m in re.finditer(r"static const vec2 \w+\[\]\[3\] = \{(.*?)\n\};", s, re.S):
@@ -73,7 +73,7 @@ rnd = random.Random(1054)
 for g in regions:
     if g.area / g.length < 1.7: continue  # a sliver between two paths
     if along(g, TL, rails, 3) > .22: caps["BALLAST"] += tris(g.buffer(1.4, join_style=2)); continue
-    if along(g, TR, roads, 2.2) < .12:  # nobody can walk in from the street
+    if along(g, TR, roads, 2.2) < .12 or (g.centroid.x < -3942 and g.area > 180):  # nobody can walk in from the street; or the lawns between the flats of the garden city
         caps["GARDEN"] += tris(g.buffer(1.2, join_style=2)); n_g += 1; w = g.bounds
         for size, kind in ((160, TREE), (70, SHRUB)):
             for _ in range(int(g.area / size + rnd.random())):

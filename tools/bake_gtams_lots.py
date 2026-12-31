@@ -22,7 +22,7 @@ for f in glob.glob(D("src/gtams/*_data.inc")):
     if re.search(r"(lots|rail|greens)_data", f): continue
     s = open(f).read()
     P = {m[1]: [(float(a), float(c)) for a, c in re.findall(r"\{(-?[\d.]+)f?,\s*(-?[\d.]+)f?\}", m[2])] for m in re.finditer(r"static const vec2 (\w+)\[\] = \{(.*?)\};", s, re.S)}
-    solid += [Polygon(p).buffer(0) for n, p in P.items() if len(p) > 2 and re.search(r"(MASS|WATER|RING)_\d+$", n)]
+    solid += [Polygon(p).buffer(0) for n, p in P.items() if len(p) > 2 and re.search(r"(MASS|WATER|RING|SOLID)_\d+$", n)]
     for m in re.finditer(r"\{(\w*WAY_\d+), \w+, ([\d.]+)f, (-?[\d.]+)f", s):
         p = P.get(m[1], [])
         if len(p) > 1:

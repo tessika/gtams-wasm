@@ -100,8 +100,11 @@ static const GtamsUnit GTAMS_UNITS[] = {
     {"C34", 35, C34_MASSES, C34_MASSES_N, C34_WAYS, C34_WAYS_N, C34_BRIDGES, C34_BRIDGES_N, C34_WATERS, C34_WATERS_N, true, 24.f, 1 << 30},
     {"C36", 36, C36_MASSES, C36_MASSES_N, C36_WAYS, C36_WAYS_N, C36_BRIDGES, C36_BRIDGES_N, C36_WATERS, C36_WATERS_N, true, 24.f, 1 << 30},
     {"RING", 38, RING_MASSES, RING_MASSES_N, nullptr, 0, nullptr, 0, nullptr, 0, true, 24.f, 1 << 30},  // the A10 (ring.inc)
+    {"DYKE", 44, DYKE_SOLIDS, DYKE_SOLIDS_N, nullptr, 0, nullptr, 0, nullptr, 0, true, 24.f, 1 << 30},  // the ring railway (dyke.inc)
     {"C40", 37, C40_MASSES, C40_MASSES_N, C40_WAYS, C40_WAYS_N, C40_BRIDGES, C40_BRIDGES_N, C40_WATERS, C40_WATERS_N, true, 24.f, 1 << 30},
     {"C41", 42, C41_MASSES, C41_MASSES_N, C41_WAYS, C41_WAYS_N, C41_BRIDGES, C41_BRIDGES_N, C41_WATERS, C41_WATERS_N, true, 24.f, 1 << 30},
+    {"C42", 43, C42_MASSES, C42_MASSES_N, C42_WAYS, C42_WAYS_N, C42_BRIDGES, C42_BRIDGES_N, C42_WATERS, C42_WATERS_N, true, 24.f, 1 << 30},
+    {"C43", 45, C43_MASSES, C43_MASSES_N, C43_WAYS, C43_WAYS_N, C43_BRIDGES, C43_BRIDGES_N, C43_WATERS, C43_WATERS_N, true, 24.f, 1 << 30},
 };
 static const int GTAMS_UNIT_N = (int)(sizeof GTAMS_UNITS / sizeof GTAMS_UNITS[0]);
 static bool giReady = false;

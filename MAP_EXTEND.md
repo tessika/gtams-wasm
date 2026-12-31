@@ -195,9 +195,12 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 40 | HARB | round Centraal | the IJ, Open Havenfront, Oosterdok as ONE water: `tools/bake_gtams_harbour.py` (`--list`: missing water, whole map) |
 | 41 | YARD | Food Center | service roads, docks, building site: `tools/bake_gtams_yard.py`, `yard.inc` |
 | 42 | C-41 | [-380, 320] × [-1280, -800] | De Ruijterkade, the IJ, Buiksloterweg, A'DAM tower, EYE (`ij.inc`) |
+| 43 | C-42 | [-4720, -3920] × [-960, -480] | Kolenkitbuurt, Burgemeester de Vlugtlaan, Gerbrandypark; De Kolenkit (`west.inc`, its mass is C-40's) |
+| 44 | DYKE | x -4450 to -4100 | ring railway and metro 50 on their dyke, station De Vlugtlaan: `tools/bake_gtams_dyke.py`, `dyke.inc` |
+| 45 | C-43 | [-5520, -4720] × [-960, -480] | Slotermeer, Plein '40-'45 with market and Vrijheidscarillon (`west.inc`) |
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-34+. The next free slot is 43; the box index holds 64.
+south-west series continues at C-34+. The next free slot is 46; the box index holds 64.
 Live bounds (2026-12-31): `MAP_X0 = -3920, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680` (C-35 moved the
 west edge from -2440). West of x = -1640 only C-33's strip is built so far: the greens baker keeps a
 green wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on
@@ -227,18 +230,23 @@ empty land, and the map fog covers the unbuilt cells. The next strips fill that 
 6. **Neighbours first**: a strip can be cut off by a canal or a closed site although it touches the city (C-35 alone hung on one street
    corner). `check_map_pr.py` prints how much of its roads hangs together with the city: below 60%, bake its neighbours with it.
 7. **House style follows the age of the quarter** (`gtamsHouseDistrict`): canal gables stop at the Kostverlorenvaart; west of x = -2325 the
-   1910-1940 belt (`GFD_BELT20`) has brick blocks, flat tops, one brick for some 90 m. The post-war garden city (Slotermeer) needs its own.
-8. Shops: `fetch_retail_osm.py "S,W,N,E"` adds a box (all of Nieuw-West up to 4.805 is in), set `X0..Z1` in `bake_gtams_boards.py`, run it and
-   `gtams_place.py`.
+   1910-1940 belt (`GFD_BELT20`) has brick blocks, flat tops, one brick for some 90 m. West of x = -3942 the post-war
+   garden city (`gtamsGardenCity`, `west.inc`): flats with balconies on every side, tiled roofs on the low rows, lawns between them.
+8. Shops: `fetch_retail_osm.py "S,W,N,E"` adds a box (all of Nieuw-West up to 4.805 is in), the passes do the rest. Lawns, woods
+   and car parks: add the new box to `greens_more_osm.json` (in up to 4.806).
 
 ### 3.0f The ground between the strips' streets and houses (map-wide passes, re-run them after EVERY new strip)
 
 No strip draws what is neither street, building nor canal. These passes do, over the whole built map; the order matters:
 
+**`tools/rebake_passes.sh`** runs them all in order (two minutes); `tools/rebake_passes.sh c44` bakes strip C-44 first with the shared data out of
+the way. New strip: `new_strip.py start`, `rebake_passes.sh cNN`, `new_strip.py hook`, `rebake_passes.sh`.
+
 | Tool | What it adds | Drawn by |
 | --- | --- | --- |
 | `find_missing_buildings.py --bake` | houses two strips left to each other | the FILL unit |
 | `bake_gtams_harbour.py` | harbour water, and the IJ past the map's edge (`HARB_FAR`, `horizon`) | `gtamsHandMasses` |
+| `bake_gtams_dyke.py` | the ring railway west of the A10; streets of the strips get a deck over them by themselves | `dyke.inc` |
 | `bake_gtams_rail.py` | tracks, overhead line, trains | `rail.inc` |
 | `bake_gtams_greens.py` | parks, grass, pitches; kind 5 woodland, kind 6 cemetery (`greens_more_osm.json`) | `greens_kit.inc` |
 | `bake_gtams_lots.py` | car parks: asphalt, bays, and a parking space of the traffic system in each | `gtamsLots` |

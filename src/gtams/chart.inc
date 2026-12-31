@@ -98,6 +98,14 @@ static void gtamsChartBuild(Chart &c) {
     c.cut(mid, gtamsMapReach(g.p, g.n, mid) + 4);
   }
 
+  for (int k = 0; k < 2; k++)  // the ring railway on its dyke
+    for (int i = 0; i < (k ? DYKE_DECKS_N : DYKE_TOPS_N); i++) {
+      const GtamsMass &g = k ? DYKE_DECKS[i] : DYKE_TOPS[i];
+      gtamsMapFill(c, g.p, g.n, C(0x55585c));
+      const vec2 mid{g.cx, g.cz};
+      c.cut(mid, gtamsMapReach(g.p, g.n, mid) + 4);
+    }
+
   for (int pass = 0; pass < 3; pass++) {
     const int want = pass == 0 ? 2 : pass == 1 ? 1 : 0;
     auto drawWay = [&](const GtamsWay &w) {

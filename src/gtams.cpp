@@ -5110,9 +5110,9 @@ static const int AV_N = 14, ST_LO = 33, ST_HI = 60;  // avenues 12..1 (index 0..
 static const float AV_P = 176, ST_P = 76, AV_X0 = -440, CURB = .14f, WALK_AV = 5, WALK_ST = 5.5f;
 static const float WATER_Y = -2.2f, SHORE_W = -478, SHORE_E = 1908, NJ_SHORE = -1270, NJ_TOP = -1375, NJ_Y = 40, NJ_LOW = 2, RIVERBED = -9;
 #if GTAMS
-static const float MAP_X0 = -3920, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680;  // Nieuwmarkt ring, north to Centraal, south-west through the canal ring to Leidseplein (C-30)
+static const float MAP_X0 = -5520, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680;  // Nieuwmarkt ring, north to Centraal, south-west through the canal ring to Leidseplein (C-30)
 #else
-static const float MAP_X0 = -3920, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680;  // the player is turned back here
+static const float MAP_X0 = -5520, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680;  // the player is turned back here
 #endif
 // Al-Tahlia / Riyadh Saudi Drift District east of the East River, linked by 34th St & 59th St causeways.
 static const float TAHLIA_X0 = 2260, TAHLIA_X1 = 3340, TAHLIA_Z0 = -990, TAHLIA_Z1 = 1070;
@@ -5188,7 +5188,10 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c36_data.inc"
 #include "gtams/c40_data.inc"
 #include "gtams/c41_data.inc"
+#include "gtams/c42_data.inc"
+#include "gtams/c43_data.inc"
 #include "gtams/hand_data.inc"
+#include "gtams/dyke_data.inc"
 #include "gtams/ring_data.inc"
 #include "gtams/fill_data.inc"
 #include "gtams/plazas_data.inc"  // little squares, block gardens (tools/bake_gtams_plazas.py)
@@ -5642,7 +5645,7 @@ enum Special {
 enum District { DS_HELLS, DS_THEATER, DS_GARMENT, DS_MIDTOWN, DS_EAST, DS_TURTLE, DS_UPPER, DS_PIERS, DS_PARK, DS_JERSEY, DS_BRIDGE, DS_RIVER, DS_TAHLIA, DS_CAUSEWAY, DS_NIEUW };
 static const char *DS_NAME[] = {"HELL'S KITCHEN", "THEATER DISTRICT", "GARMENT DISTRICT",     "MIDTOWN",       "MIDTOWN EAST", "TURTLE BAY", "UPPER SIDE",
                                 "HUDSON PIERS",   "CENTRAL PARK",     "PALISADE HEIGHTS, NJ", "HUDSON BRIDGE", "HUDSON RIVER", "AL-TAHLIA BLVD",
-                                "AL-TAHLIA CAUSEWAY", "BINNENSTAD"};
+                                "AL-TAHLIA CAUSEWAY", "BINNENSTAD", "JORDAAN", "GRACHTENGORDEL", "OUD-WEST", "OUD-ZUID", "WESTERPARK", "DE BAARSJES", "BOS EN LOMMER", "SLOTERMEER", "NOORD"};
 typedef std::vector<vec2> Poly;  // convex, counter-clockwise seen from above with x right and z down the page (interior on the left of each edge in x,-z)
 struct Block {
   int id, i, n;
@@ -5722,6 +5725,22 @@ static int districtAt(vec3 p) {
   if (p.x < avX(A6)) return n < 40 ? DS_GARMENT : DS_THEATER;
   if (p.x < avX(APARK)) return DS_MIDTOWN;
   return p.x > avX(A3) && n < 51 && n > 40 ? DS_TURTLE : DS_EAST;
+}
+// Which name of DS_NAME to show for a place (districtAt itself decides how people and traffic behave).
+static int districtNameAt(vec3 p) {
+#if GTAMS
+  const float x = p.x, z = p.z;
+  if (z < -1150 && x > -400) return DS_NIEUW + 9;
+  if (x < -4300) return DS_NIEUW + 8;  // west of the ring railway
+  if (x < -2330) return DS_NIEUW + (z < -300 ? 7 : 6);
+  if (z > 1190 && x < -650) return DS_NIEUW + 4;
+  if (x < -1470) return DS_NIEUW + (z < -300 ? 5 : 3);
+  const float prinsen = z < -90 ? lerp(-1080.f, -876.f, sat((-90 - z) / 600)) : -1130.f;  // the Prinsengracht, roughly
+  if (x < prinsen && z < 560) return DS_NIEUW + 1;
+  if ((x < -700 && z > -480) || (z > 640 && x < 60)) return DS_NIEUW + 2;
+  return DS_NIEUW;
+#endif
+  return districtAt(p);
 }
 
 // ---- the plan of Riyadh ------------------------------------------------------
@@ -7449,7 +7468,7 @@ struct Kit {
       tFresh, tMeter, tCD, tHydro;
 #if GTAMS
   inline static vec4 tMLogo;  // Amsterdam metro roundel
-  inline static vec4 tMetroAt[4];  // name boards of the stations past the Nieuwmarkt
+  inline static vec4 tMetroAt[5];  // name boards of the stations past the Nieuwmarkt
 #endif
   static vec3 mix3(unsigned a, unsigned b, float t) { return lerp(rgb(a), rgb(b), t); }
   static unsigned hex(vec3 c) { return (unsigned)(sat(c.x) * 255) << 16 | (unsigned)(sat(c.y) * 255) << 8 | (unsigned)(sat(c.z) * 255); }
@@ -8198,8 +8217,8 @@ struct Kit {
     // The same board for the other stations, in GTAMS_METRO_NAME order (metro_kit.inc).
     static const struct {
       const char *name, *line[4];
-    } MB_[] = {{"Centraal Station", {"51", "52", "53", "54"}}, {"Rokin", {"52"}}, {"Vijzelgracht", {"52"}}, {"Waterlooplein", {"51", "53", "54"}}};
-    for (int k = 0; k < 4; k++)
+    } MB_[] = {{"Centraal Station", {"51", "52", "53", "54"}}, {"Rokin", {"52"}}, {"Vijzelgracht", {"52"}}, {"Waterlooplein", {"51", "53", "54"}}, {"De Vlugtlaan", {"50"}}};
+    for (int k = 0; k < 5; k++)
       tMetroAt[k] = A.add(640, 130, [k](Paint &p) {
         p.all(0x141414);
         p.fill(0xffffff, 0, 112, 640, 5);
@@ -8208,7 +8227,7 @@ struct Kit {
         while (n < 4 && MB_[k].line[n]) n++;
         for (int i = 0; i < n; i++) {
           const char *l = MB_[k].line[i];
-          p.disc(l[1] == '1' ? 0x00a1de : l[1] == '3' ? 0xd0121a : l[1] == '4' ? 0x1a7a3c : 0x2a5caa, 598 - (n - 1 - i) * 62.f, 56, 27);
+          p.disc(l[1] == '0' ? 0x2a9a4a : l[1] == '1' ? 0x00a1de : l[1] == '3' ? 0xd0121a : l[1] == '4' ? 0x1a7a3c : 0x2a5caa, 598 - (n - 1 - i) * 62.f, 56, 27);
           p.text(l, F_HELV, 40, 598 - (n - 1 - i) * 62.f, 56, 0xffffff);
         }
       });
@@ -12265,8 +12284,8 @@ struct Kit {
       gtamsFasciaHotel = (int)f.size();
       // The station-front four, then the city's major hotels at their real addresses (2026-12-30,
       // OSM tourism=hotel). Same order as the Amsterdam rows of inns() (GTAMS_INN0 + i).
-      static const char *HOTEL_NAMES[] = {"HOTEL VICTORIA", "BARBIZON PALACE", "ART'OTEL", "HOTEL THE EXCHANGE", "KRASNAPOLSKY", "HOTEL TWENTY SEVEN", "HOTEL DE L'EUROPE", "THE GRAND", "AMRATH HOTEL", "DE ROODE LEEUW", "SWISSOTEL", "INK HOTEL", "RADISSON BLU", "W AMSTERDAM", "RENAISSANCE", "KIMPTON DE WITT", "IBIS STYLES", "INNTEL HOTELS", "TIVOLI DOELEN", "HOTEL DES ARTS", "MAX BROWN HOTEL", "IBIS", "AMERICAN HOTEL", "ROSEWOOD", "HOTEL 717", "DIKKER & THIJS", "AMBASSADE HOTEL", "WALDORF ASTORIA", "HOTEL SCHILLER", "HOTEL CARANSA", "HOTEL ATLANTA", "EDEN HOTEL", "HOTEL AMSTELZICHT", "BANKS MANSION", "SEVEN BRIDGES", "HERMITAGE HOTEL", "NH FLOWER MARKET"};
-      static const char *HOTEL_SUBS[] = {"DAMRAK 1-5", "PRINS HENDRIKKADE 59-72", "PRINS HENDRIKKADE 33", "DAMRAK 50", "DAM 9", "DAM 27", "NIEUWE DOELENSTRAAT 2-14", "OUDEZIJDS VOORBURGWAL 197", "PRINS HENDRIKKADE 108", "DAMRAK 93", "DAMRAK 96", "NIEUWEZIJDS VOORBURGWAL 67", "RUSLAND 17", "SPUISTRAAT 175", "HEKELVELD 17", "NIEUWEZIJDS VOORBURGWAL 5", "MARTELAARSGRACHT 10", "NIEUWEZIJDS KOLK 19", "NIEUWE DOELENSTRAAT 24", "ROKIN 156", "HERENGRACHT 13-19", "STATIONSPLEIN 49", "LEIDSEKADE 97", "PRINSENGRACHT 436", "PRINSENGRACHT 717", "PRINSENGRACHT 444", "HERENGRACHT 341", "HERENGRACHT 548", "REMBRANDTPLEIN 26", "REMBRANDTPLEIN 19", "REMBRANDTPLEIN 8", "AMSTEL 144", "AMSTEL 104", "HERENGRACHT 519", "REGULIERSGRACHT 31", "NIEUWE KEIZERSGRACHT 16", "VIJZELSTRAAT 4"};
+      static const char *HOTEL_NAMES[] = {"HOTEL VICTORIA", "BARBIZON PALACE", "ART'OTEL", "HOTEL THE EXCHANGE", "KRASNAPOLSKY", "HOTEL TWENTY SEVEN", "HOTEL DE L'EUROPE", "THE GRAND", "AMRATH HOTEL", "DE ROODE LEEUW", "SWISSOTEL", "INK HOTEL", "RADISSON BLU", "W AMSTERDAM", "RENAISSANCE", "KIMPTON DE WITT", "IBIS STYLES", "INNTEL HOTELS", "TIVOLI DOELEN", "HOTEL DES ARTS", "MAX BROWN HOTEL", "IBIS", "AMERICAN HOTEL", "ROSEWOOD", "HOTEL 717", "DIKKER & THIJS", "AMBASSADE HOTEL", "WALDORF ASTORIA", "HOTEL SCHILLER", "HOTEL CARANSA", "HOTEL ATLANTA", "EDEN HOTEL", "HOTEL AMSTELZICHT", "BANKS MANSION", "SEVEN BRIDGES", "HERMITAGE HOTEL", "NH FLOWER MARKET", "XO BLUE TOWER", "CITYDEN BOLO", "HOTEL NEW KIT", "XO BLUE SQUARE", "XO INFINITY"};
+      static const char *HOTEL_SUBS[] = {"DAMRAK 1-5", "PRINS HENDRIKKADE 59-72", "PRINS HENDRIKKADE 33", "DAMRAK 50", "DAM 9", "DAM 27", "NIEUWE DOELENSTRAAT 2-14", "OUDEZIJDS VOORBURGWAL 197", "PRINS HENDRIKKADE 108", "DAMRAK 93", "DAMRAK 96", "NIEUWEZIJDS VOORBURGWAL 67", "RUSLAND 17", "SPUISTRAAT 175", "HEKELVELD 17", "NIEUWEZIJDS VOORBURGWAL 5", "MARTELAARSGRACHT 10", "NIEUWEZIJDS KOLK 19", "NIEUWE DOELENSTRAAT 24", "ROKIN 156", "HERENGRACHT 13-19", "STATIONSPLEIN 49", "LEIDSEKADE 97", "PRINSENGRACHT 436", "PRINSENGRACHT 717", "PRINSENGRACHT 444", "HERENGRACHT 341", "HERENGRACHT 548", "REMBRANDTPLEIN 26", "REMBRANDTPLEIN 19", "REMBRANDTPLEIN 8", "AMSTEL 144", "AMSTEL 104", "HERENGRACHT 519", "REGULIERSGRACHT 31", "NIEUWE KEIZERSGRACHT 16", "VIJZELSTRAAT 4", "AMSTERDAM WEST", "BOS EN LOMMERPLANTSOEN 45A", "AMSTERDAM WEST", "SLOTERMEERLAAN 80", "SLOTERMEERLAAN 133"};
       static_assert(sizeof HOTEL_NAMES == sizeof HOTEL_SUBS, "one address per hotel");
       for (size_t i = 0; i < sizeof HOTEL_NAMES / sizeof HOTEL_NAMES[0]; i++) f.push_back({'b', HOTEL_NAMES[i], HOTEL_SUBS[i], 0x14305c, 0xe8c870, 0xc8a050, 2, 1});
       gtamsFasciaStation = (int)f.size();  // after the hotels: never dealt to a shop or hotel
@@ -12430,7 +12449,12 @@ struct Kit {
                                        {"BANKS MANSION", 0x1a2a24, 0xd8c8a0, 5},
                                        {"SEVEN BRIDGES", 0x3a1a12, 0xe8c870, 5},
                                        {"HERMITAGE HOTEL", 0x14305c, 0xffffff, 1},
-                                       {"NH FLOWER MARKET", 0x111111, 0xe8e8e8, 1}
+                                       {"NH FLOWER MARKET", 0x111111, 0xe8e8e8, 1},
+                                       {"XO BLUE TOWER", 0x14406e, 0xffffff, 1},
+                                       {"CITYDEN BOLO", 0x2c3432, 0xf2e8d0, 1},
+                                       {"HOTEL NEW KIT", 0x7a2a1c, 0xffffff, 1},
+                                       {"XO BLUE SQUARE", 0x14406e, 0xffffff, 1},
+                                       {"XO INFINITY", 0x14406e, 0xffffff, 1}
 #endif
     };
     return s;
@@ -29570,7 +29594,7 @@ struct Kit {
     for (size_t j = 0; j + 1 < gz.size(); j++)
       for (size_t i = 0; i + 1 < gx.size(); i++) {
         const float x = gx[i], x2 = gx[i + 1], z = gz[j], z2 = gz[j + 1];
-        if (x2 - x < .1f || z2 - z < .1f || (x2 > MAP_X0 && x < MAP_X1 && z2 > MAP_Z0 && z < MAP_Z1)) continue;
+        if (x2 - x < .1f || z2 - z < .1f) continue;  // under the map too: land between the strips that is not built yet
         gm.quad({x, gy, z2}, {x2, gy, z2}, {x2, gy, z}, {x, gy, z});
       }
     gm.st = S(0x1c333d, M_PLAIN, .12f);  // the IJ runs on past the edge
@@ -31203,6 +31227,8 @@ struct Kit {
 #include "gtams/rail.inc"
 #include "gtams/yard.inc"
 #include "gtams/ij.inc"
+#include "gtams/west.inc"
+#include "gtams/dyke.inc"
 #include "gtams/ring.inc"
 #include "gtams/landmarks.inc"         // Royal Palace, Centraal and its sheds: claimed masses with their own models
 #include "gtams/house_fronts.inc"      // the facade library on the centre's street and canal walls
@@ -31244,6 +31270,8 @@ struct Kit {
 #include "gtams/c36_kit.inc"
 #include "gtams/c40_kit.inc"
 #include "gtams/c41_kit.inc"
+#include "gtams/c42_kit.inc"
+#include "gtams/c43_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31671,8 +31699,11 @@ struct World {
           k.gtamsC36Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC40Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC41Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC42Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC43Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, true);
           ts[18] = emscripten_get_now();
           gAudit.msBase += ts[1] - ts[0];
           gAudit.msC01 += ts[2] - ts[1];
@@ -31712,6 +31743,7 @@ struct World {
           k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsPlein4045(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
           k.gtamsBelgiqueWall(t.x0, t.x1, t.z0, t.z1);
@@ -31755,8 +31787,11 @@ struct World {
         k.gtamsC36Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC40Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC41Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC42Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC43Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
+        k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsGreensNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroNear(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, true);
@@ -31773,6 +31808,7 @@ struct World {
           k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsPlein4045(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
           k.gtamsBelgiqueWall(t.x0, t.x1, t.z0, t.z1);
@@ -31854,8 +31890,11 @@ struct World {
         k.gtamsC36Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC40Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC41Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC42Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC43Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsRing(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsGreensFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsMetroFar(t.x0, t.x1, t.z0, t.z1);
         k.gtamsDamLife(t.x0, t.x1, t.z0, t.z1, false);
@@ -31872,6 +31911,7 @@ struct World {
         k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
         k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsPlein4045(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, false);
         break;
@@ -74809,7 +74849,7 @@ void Missions::taxi(float dt) {
       }
       if (!l) mark[0] = gMap.node[r.i((int)gMap.node.size())].p;
       mark[0].y += .5f;
-      where = std::string(gMap.nameAt(mark[0])) + ", " + DS_NAME[districtAt(mark[0])];
+      where = std::string(gMap.nameAt(mark[0])) + ", " + DS_NAME[districtNameAt(mark[0])];
       const float d = len(flat(mark[0] - hero.p));
       float way = 0;
       const auto w = gMap.route(hero.p, mark[0], c->fwd());
@@ -76995,7 +77035,7 @@ struct Hud {
     askT -= dt;
     if (askT <= 0) {
       askT = .25f;
-      distNew = districtAt(s.pos);
+      distNew = districtNameAt(s.pos);
       streetNew = address(gMap.nameAt(s.pos), s.pos);
       if (distNew == DS_PARK || streetNew == DS_NAME[distNew]) streetNew.clear();
       if (distNew != dist || streetNew != street)
@@ -78979,7 +79019,7 @@ struct Chart {
       ink.text(FN_STEN, 46, 36, 48, Ink::C(Ink::NIGHT), "THE MAP", -1);
     }
     const char *st = gMap.nameAt(w3);
-    std::string here = DS_NAME[districtAt(w3)];
+    std::string here = DS_NAME[districtNameAt(w3)];
     if (*st) here += std::string("   ") + st;
     Ink::Fx sh;
     sh.ol = 1.6f;

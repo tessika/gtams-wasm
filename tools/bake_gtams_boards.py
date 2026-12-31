@@ -13,7 +13,7 @@ from collections import Counter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 D = lambda *p: os.path.join(ROOT, *p)
-X0, X1, Z0, Z1 = -3920, 320, -1280, 1680  # MAP_* in src/gtams.cpp
+X0, X1, Z0, Z1 = (int(v) for v in re.search(r"MAP_X0 = (-?\d+), MAP_X1 = (-?\d+), MAP_Z0 = (-?\d+), MAP_Z1 = (-?\d+);", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../src/gtams.cpp")).read()).groups())
 # Only where the city is built: a baked building stands within 40 m.
 BUILT = {(int(float(m[0]) // 40) + i, int(float(m[1]) // 40) + j) for f in glob.glob(D("src/gtams/*_data.inc"))
          for m in re.findall(r"MASS_\d+_TRI_N, [\d.]+f, (-?[\d.]+)f, (-?[\d.]+)f", open(f).read()) for i in (-1, 0, 1) for j in (-1, 0, 1)}

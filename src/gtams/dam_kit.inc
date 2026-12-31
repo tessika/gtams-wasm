@@ -153,6 +153,8 @@ static const std::vector<GtamsStand> &gtamsStandList() {
       {-1090, -185, PR_CART, -1, {0, 0}},           // by the Westerkerk
       {-75, -640, PR_HARING, -1, {0, 0}},           // Stationsplein
       {-1165, 1500, PR_CART, -1, {0, 0}},           // Paulus Potterstraat
+      {-5343, -757, PR_HARING, -1, {0, 0}},         // Plein '40-'45
+      {-5375, -752, PR_HOTDOG, -1, {0, 0}},
   };
   static std::vector<GtamsStand> out;
   static bool done = false;

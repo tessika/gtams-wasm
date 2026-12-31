@@ -11,7 +11,7 @@
 """
 import argparse, glob, json, math, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-TEMPLATE = "c28"  # the newest strip: the baker and kit are copied from it
+TEMPLATE = "c42"  # the newest strip: the baker and kit are copied from it
 BASE = (-320.0, 320.0, -340.0, 360.0)
 LAT0, LON0 = 52.37273788629033, 4.900350012096773
 MLAT = 111132.92 - 559.82 * math.cos(2 * math.radians(LAT0))
