@@ -21,6 +21,8 @@ static const GtamsTravel GTAMS_TRAVEL[] = {
     {"VONDELPARK", -1950, 1490, PI},
     {"DE BAARSJES", -2820, -125, -PI / 2},
     {"BOS EN LOMMERWEG", -3050, -1150, -PI / 2},
+    {"MERCATORPLEIN", -3398, 372, -.43f},
+    {"WESTERMOSKEE", -2732, 739, -1.09f},
     {"ERASMUSPARK", -3605, -80, 0},
     {"DE KOLENKIT", -3895, -575, PI * .8f},
     {"PLEIN '40-'45", -5345, -752, -2.2f},

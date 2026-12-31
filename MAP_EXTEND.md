@@ -201,9 +201,13 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 46 | C-37 | [-3920, -3120] × [-1280, -800] | Landlust, Bosleeuw; De Boomkerk (`west_landmarks.inc`) |
 | 47 | C-44 | [-4720, -3920] × [-480, 0] | between the ring railway and the A10, south of De Vlugtlaan |
 | 48 | C-45 | [-3920, -3120] × [-320, 160] | Erasmuspark, Jan van Galenstraat; Jeruzalemkerk (its mass is FILL's), Sint-Josephkerk (`west_landmarks.inc`) |
+| 49 | C-46 | [-3120, -2160] × [160, 720] | De Baarsjes; Westermoskee (`west_landmarks.inc`) |
+| 50 | C-47 | [-3120, -2120] × [720, 1200] | Postjesbuurt, Admiralengracht; Het Sieraad (`west_landmarks.inc`) |
+| 51 | C-48 | [-3920, -3120] × [160, 720] | Mercatorplein with Berlage's two towers and gates (`west_landmarks.inc`) |
+| 52 | C-49 | [-3920, -3120] × [720, 1200] | Hoofdweg south, Postjesweg, edge of the Rembrandtpark |
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-34+. The next free slot is 49; the box index holds 64.
+south-west series continues at C-34+. The next free slot is 53; the box index holds 64.
 Live bounds (2026-12-31): `MAP_X0 = -3920, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680` (C-35 moved the
 west edge from -2440). West of x = -1640 only C-33's strip is built so far: the greens baker keeps a
 green wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on

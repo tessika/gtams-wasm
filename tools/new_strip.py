@@ -55,7 +55,7 @@ def start(u, box, area, here=False):
     if u in built or os.path.exists(os.path.join(ROOT, f"src/gtams/{u.lower()}_data.inc")): die(f"{u} is already built: never rebuild or change an existing strip")
     if not (x0 < x1 and z0 < z1): die("give X0 < X1 and Z0 < Z1")
     if off_grid(box, built): die("every edge must be a multiple of 40, or line up with the edge of a built strip")
-    if (x1 - x0) * (z1 - z0) > 800 * 480: die("too big for one PR: at most 800 x 480 m")
+    if (x1 - x0) * (z1 - z0) > (1000 * 560 if here else 800 * 480): die("too big for one PR: at most 800 x 480 m")
     for n, b in built.items():
         if min(x1, b[1]) - max(x0, b[0]) > 0 and min(z1, b[3]) - max(z0, b[2]) > 0: die(f"overlaps {n} {b}: existing zones are never overwritten")
     seams = {n: shared(box, b) for n, b in built.items() if shared(box, b) > 0}

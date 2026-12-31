@@ -1,4 +1,4 @@
-// ---- Landmarks of Bos en Lommer (members of Kit): De Boomkerk, the Jeruzalemkerk, the Sint-Josephkerk, Podium Mozaïek
+// ---- Landmarks of Bos en Lommer and De Baarsjes (members of Kit): De Boomkerk, the Jeruzalemkerk, the Sint-Josephkerk, Podium Mozaïek
 // and the GAK building. Each is drawn whole by the tile its middle is in. Inside a front frame (lmFront) x runs along the
 // front, y is up, z points at the viewer, so the building runs back into -z. ----
 void wlTri(MB &m, vec3 A, vec3 B, vec3 C, vec3 out) {
@@ -408,4 +408,234 @@ void lmGak(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine
     }
   }
   if (fine) gtamsCollision(b.p, b.tri, b.tn, 0, 40.f);
+}
+
+// ---- De Baarsjes ----
+// A dome from the ring at y0 (radius r) up to height h, in bands.
+void wlDome(MB &m, vec2 c, float y0, float r, float h, int seg, int bands) {
+  for (int i = 0; i < bands; i++) {
+    const float a = PI * .5f * i / bands, e = PI * .5f * (i + 1) / bands;
+    m.cyl({c.x, y0 + sinf(a) * h, c.y}, {c.x, y0 + sinf(e) * h, c.y}, cosf(a) * r, std::max(.02f, cosf(e) * r), seg, false);
+  }
+}
+// Mercatorplein (H.P. Berlage 1927): a 35 m brick tower with a clock beside an arched gate over the street, on two corners of
+// the square. x runs along the front as one stands on the square: the tower on tx0..tx1, the gate on gx0..gx1, `back` behind it.
+void wlMercator(vec2 A, vec2 B, vec2 inside, float tx0, float tx1, float gx0, float gx1, float ax, float hw, float back, bool fine) {
+  const Finish brick = S(0x8a4634, M_BRICK, .88f), stone = S(0xb4aea2, M_STONE, .85f), tile = S(0x9a4a32, M_ROOF, .8f), white = S(0xe9e4d6, M_PLAIN, .6f),
+               glass = S(0x232b33, M_PLAIN, .15f), clock = S(0xf0ead8, M_PLAIN, .5f), dark = S(0x24211f, M_PLAIN, .8f);
+  float W;
+  MB m = lmFront(A, B, inside, 0, W);
+  const float D = 8.8f, tw = tx1 - tx0, tc = (tx0 + tx1) * .5f;
+  // the shaft, the narrower head with the clocks
+  m.st = brick;
+  m.bbox({tx0, 0, -D}, {tx1, 28.f, 0});
+  const float hh = tw * .36f, hz = -D * .5f;
+  m.bbox({tc - hh, 28.f, hz - hh}, {tc + hh, 34.6f, hz + hh});
+  m.bbox({tx0 + .3f, 28.f, hz - 1.1f}, {tx1 - .3f, 30.4f, hz + 1.1f});  // shoulders
+  m.bbox({tc - 1.1f, 28.f, -D + .3f}, {tc + 1.1f, 30.4f, -.3f});
+  m.st = stone;
+  m.bbox({tx0 - .06f, 0, -D - .06f}, {tx1 + .06f, 1.1f, .06f});
+  m.bbox({tx0 - .06f, 27.7f, -D - .06f}, {tx1 + .06f, 28.05f, .06f});
+  m.bbox({tc - hh - .1f, 34.6f, hz - hh - .1f}, {tc + hh + .1f, 35.f, hz + hh + .1f});
+  for (int e = 0; e < 4; e++) {
+    const vec2 k[4] = {{-1, 1}, {1, 1}, {1, -1}, {-1, -1}}, p = k[e], q = k[(e + 1) % 4];
+    float w;
+    MB h = wlSide(m, tc + p.x * hh, hz + p.y * hh, tc + q.x * hh, hz + q.y * hh, tc, hz, w);
+    const int N = fine ? 16 : 8;
+    for (int i = 0; i < N; i++) {
+      const float a = 2 * PI * i / N, c = 2 * PI * (i + 1) / N, R = w * .4f;
+      h.st = clock;
+      gfTri(h, {w * .5f, 32.4f}, {w * .5f + cosf(a) * R, 32.4f + sinf(a) * R}, {w * .5f + cosf(c) * R, 32.4f + sinf(c) * R}, .05f);
+    }
+    h.st = dark;
+    gfRect(h, w * .5f - .07f, 32.4f, w * .5f + .07f, 32.4f + w * .32f, .08f), gfRect(h, w * .5f, 32.33f, w * .5f + w * .24f, 32.47f, .08f);
+    MB s = wlSide(m, tc + p.x * tw * .5f, hz + p.y * D * .5f, tc + q.x * tw * .5f, hz + q.y * D * .5f, tc, hz, w);
+    for (float y = 4.4f; y < 27; y += 3.7f) {  // small windows in threes, balconies on the corners higher up
+      s.st = white;
+      gfRect(s, w * .5f - 1.25f, y - .1f, w * .5f + 1.25f, y + 1.7f, .03f);
+      s.st = glass;
+      for (int i = -1; i < 2; i++) gfRect(s, w * .5f + i * .8f - .34f, y, w * .5f + i * .8f + .34f, y + 1.6f, .05f);
+      if (y < 15) continue;
+      s.st = white;
+      s.bbox({w - 1.5f, y - .5f, -.1f}, {w + .5f, y + .35f, .55f});
+    }
+  }
+  // the gate: a wall over a pointed arch, a room above it with a wide bay window, a steep tiled roof
+  const float EY = 10.6f, SY = 3.f, TY = 6.2f, zb = -back, zg = -back - D;
+  const int N = fine ? 12 : 6;
+  auto arch = [&](float x) {
+    const float t = fabsf(x - ax) / hw;
+    return t >= 1 ? 0.f : SY + (TY - SY) * powf(1 - t, .62f);
+  };
+  for (int i = 0; i < N; i++) {
+    const float xa = ax - hw + 2 * hw * i / N, xb = ax - hw + 2 * hw * (i + 1) / N;
+    const float ya = i ? arch(xa) : SY, yb = i + 1 < N ? arch(xb) : SY;
+    m.st = brick;
+    ijFace(m, {xa, ya, zb}, {xb, yb, zb}, {xb, EY, zb}, {xa, EY, zb}, {0, 0, 1});
+    ijFace(m, {xa, ya, zg}, {xb, yb, zg}, {xb, EY, zg}, {xa, EY, zg}, {0, 0, -1});
+    m.st = S(0xa5745a, M_BRICK, .9f);
+    ijFace(m, {xa, ya, zb}, {xb, yb, zb}, {xb, yb, zg}, {xa, ya, zg}, {0, -1, 0});
+    m.st = stone;  // the ring of stone round the arch
+    ijFace(m, {xa, ya, zb + .06f}, {xb, yb, zb + .06f}, {xb, yb + .4f, zb + .06f}, {xa, ya + .4f, zb + .06f}, {0, 0, 1});
+  }
+  m.st = brick;
+  if (ax - hw > gx0 + .05f) m.bbox({gx0, 0, zg}, {ax - hw, EY, zb});
+  if (gx1 > ax + hw + .05f) m.bbox({ax + hw, 0, zg}, {gx1, EY, zb});
+  wlGable(m, gx0, gx1, zg, zb, EY, EY + 5.2f, true, tile, brick);
+  for (int s = 0; s < 2; s++) {
+    float w;
+    MB f = s ? wlSide(m, gx0, zg, gx1, zg, ax, zb, w) : wlSide(m, gx0, zb, gx1, zb, ax, zg, w);
+    const float c = s ? gx1 - ax : ax - gx0;
+    f.st = white;
+    f.bbox({c - 2.f, 7.4f, -.1f}, {c + 2.f, 9.9f, .6f});
+    f.st = glass;
+    for (int i = 0; i < 5; i++) gfRect(f, c - 1.88f + i * .77f, 7.9f, c - 1.88f + i * .77f + .67f, 9.6f, .63f);
+    f.st = stone;
+    f.bbox({0, 6.75f, -.1f}, {w, 7.f, .07f});
+  }
+  if (!fine) return;
+  auto solid4 = [&](float xa, float xb, float za, float zc, float y0, float y1) {
+    const Poly q = {lmWorld(m, xa, za), lmWorld(m, xb, za), lmWorld(m, xb, zc), lmWorld(m, xa, zc)};
+    solidPoly(q, y0, y1, SF_BRICK);
+  };
+  solid4(tx0, tx1, 0, -D, 0, 35.f);
+  if (ax - hw > gx0 + .3f) solid4(gx0, ax - hw, zb, zg, 0, EY);
+  if (gx1 > ax + hw + .3f) solid4(ax + hw, gx1, zb, zg, 0, EY);
+  solid4(gx0, gx1, zb, zg, TY, EY + 2.f);
+}
+void lmMercator(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
+  if (!lmIn({b.cx, b.cz}, x0, x1, z0, z1)) return;
+  if (b.cz < 330) wlMercator({-3357.5f, 260.7f}, {-3335.8f, 254.6f}, {-3344, 246}, 11.2f, 18.9f, 0.f, 11.2f, 5.6f, 5.f, 0, fine);  // north, over the Mercatorstraat
+  else wlMercator({-3369.7f, 420.5f}, {-3391.f, 426.6f}, {-3378, 436}, 0.f, 6.9f, 6.9f, 22.f, 13.8f, 4.9f, 3.6f, fine);           // south, over the Van Spilbergenstraat
+}
+
+// Westermoskee (M. and N. Breitman 2015): an Ottoman mosque in Dutch red brick with stone bands: a ribbed lead dome of 25 m,
+// four quarter domes, an arcade of seven arches with seven little domes, and a minaret of 42 m.
+void lmWestermoskee(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
+  if (!lmIn({b.cx, b.cz}, x0, x1, z0, z1)) return;
+  const Finish brick = S(0x8c3f2e, M_BRICK, .88f), stone = S(0xdcd3bf, M_STONE, .8f), lead = S(0x7d868c, M_METAL, .55f), pale = S(0xc9ced0, M_METAL, .5f),
+               glass = S(0x26323c, M_PLAIN, .15f), gold = S(0xd6a93c, M_METAL, .3f, 0, .9f), roof = S(0x6b7074, M_ROOF, .8f);
+  const vec2 P0{-2701.5f, 747.f}, d1{-.8f, -.6f}, d2{.6f, -.8f};
+  auto at = [&](float a, float c) { return P0 + d1 * a + d2 * c; };
+  wlBase(b, 5.6f, brick, roof);
+  const vec2 C = at(13.8f, 14.2f);
+  auto block = [&](float a0, float a1, float c0, float c1, float y0, float y1, auto &&deco) {
+    const vec2 q[4] = {at(a0, c0), at(a1, c0), at(a1, c1), at(a0, c1)};
+    MB r = mb();
+    r.st = roof;
+    lmCap(r, q, 4, y1, x0 - 90, x1 + 90, z0 - 90, z1 + 90);
+    for (int e = 0; e < 4; e++) {
+      float w;
+      MB f = lmFront(q[e], q[(e + 1) % 4], at((a0 + a1) * .5f, (c0 + c1) * .5f), 0, w);
+      f.st = brick;
+      f.quad({0, y0, 0}, {w, y0, 0}, {w, y1, 0}, {0, y1, 0});
+      deco(f, w, e);
+      f.st = stone;
+      f.bbox({-.15f, y1 - .4f, -.2f}, {w + .15f, y1, .2f});
+    }
+  };
+  block(0, 27.4f, .2f, 28.3f, 0, 11.5f, [&](MB &f, float w, int e) {
+    f.st = stone;
+    for (float y = 1.f; y < 11; y += 1.25f) gfRect(f, 0, y, w, y + .16f, .02f);
+    const int n = 5;
+    for (int k = 0; k < n; k++) {
+      const float x = w * (k + .5f) / n;
+      lmArch(f, x, 1.6f, .8f, 3.6f, .04f, glass, stone, .2f, fine, 0xe9e4d6, 3, 3);
+      lmArch(f, x, 6.6f, .7f, 8.8f, .04f, glass, stone, .2f, fine, 0xe9e4d6, 2, 3);
+    }
+  });
+  block(4.3f, 23.3f, 4.7f, 23.7f, 11.5f, 16.2f, [&](MB &f, float w, int) {  // the cube under the dome: a great arch on each side
+    lmArch(f, w * .5f, 11.5f, 5.6f, 11.6f, .03f, S(0x9d5a46, M_BRICK, .9f), stone, .5f, false);
+    for (int k = -2; k < 3; k++) lmArch(f, w * .5f + k * 1.7f, 11.9f, .45f, 13.2f + (abs(k) == 2 ? 0 : .7f), .06f, glass, stone, .1f, false);
+  });
+  MB m = mb();
+  const int sg = fine ? 28 : 14;
+  m.st = brick;
+  m.cyl({C.x, 16.2f, C.y}, {C.x, 18.f, C.y}, 8.7f, 8.7f, sg, false);
+  m.st = stone;
+  m.cyl({C.x, 17.9f, C.y}, {C.x, 18.2f, C.y}, 9.1f, 9.1f, sg);
+  for (int k = 0; k < 20; k++) {  // windows round the drum
+    const float a = 2 * PI * k / 20, da = .055f, R = 8.74f;
+    m.st = glass;
+    ijFace(m, {C.x + cosf(a - da) * R, 16.5f, C.y + sinf(a - da) * R}, {C.x + cosf(a + da) * R, 16.5f, C.y + sinf(a + da) * R}, {C.x + cosf(a + da) * R, 17.7f, C.y + sinf(a + da) * R},
+           {C.x + cosf(a - da) * R, 17.7f, C.y + sinf(a - da) * R}, {cosf(a), 0, sinf(a)});
+  }
+  m.st = lead;
+  wlDome(m, C, 18.2f, 8.8f, 6.4f, sg, fine ? 8 : 4);
+  if (fine)  // the ribs in the lead
+    for (int k = 0; k < 28; k++) {
+      const float a = 2 * PI * k / 28;
+      m.st = S(0x676f75, M_METAL, .6f);
+      for (int i = 0; i < 6; i++) {
+        const float p = PI * .5f * i / 6, q = PI * .5f * (i + 1) / 6;
+        m.cyl({C.x + cosf(a) * cosf(p) * 8.84f, 18.2f + sinf(p) * 6.44f, C.y + sinf(a) * cosf(p) * 8.84f}, {C.x + cosf(a) * cosf(q) * 8.84f, 18.2f + sinf(q) * 6.44f, C.y + sinf(a) * cosf(q) * 8.84f},
+              .06f, .06f, 3, false);
+      }
+    }
+  m.st = gold;
+  m.cyl({C.x, 24.5f, C.y}, {C.x, 26.2f, C.y}, .12f, .03f, 6, false);
+  m.st = lead;
+  for (float a : {4.3f, 23.3f})  // the corner domes
+    for (float c : {4.7f, 23.7f}) wlDome(m, at(a, c), 11.5f, 3.3f, 3.4f, fine ? 14 : 8, 4);
+  // the arcade on the Piri Reïsplein, and the row of little domes on the water side
+  {
+    float w;
+    MB f = lmFront(at(33.9f, 1.3f), at(33.9f, 27.6f), C, .04f, w);
+    for (int k = 0; k < 7; k++) {
+      const float x = w * (k + .5f) / 7;
+      lmArch(f, x, 0, 1.35f, 3.1f, .02f, S(0x3a2a26, M_PLAIN, .9f), stone, .28f, fine);
+      f.st = S(0xe6e1d4, M_STONE, .7f);
+      f.cyl({w * k / 7 + .02f, 0, .3f}, {w * k / 7 + .02f, 3.1f, .3f}, .2f, .17f, 8, false);
+    }
+    f.st = stone;
+    f.bbox({0, 5.2f, -.2f}, {w, 5.65f, .3f});
+  }
+  m.st = pale;
+  for (int k = 0; k < 7; k++) wlDome(m, at(30.7f, 1.3f + 26.3f * (k + .5f) / 7), 5.6f, 1.6f, 1.6f, fine ? 12 : 8, 3);
+  for (int k = 0; k < 9; k++) wlDome(m, at(1.8f + k * 3.f, 26.6f), 11.5f, 1.15f, 1.2f, fine ? 10 : 6, 3);
+  // the minaret on the corner of the arcade
+  const vec2 q = at(28.4f, 1.6f);
+  auto shaft = [&](float ya, float yb, float ra, float rb, const Finish &f) {
+    m.st = f;
+    m.cyl({q.x, ya, q.y}, {q.x, yb, q.y}, ra, rb, 10, false);
+  };
+  shaft(0, 11.5f, 1.75f, 1.75f, brick), shaft(11.5f, 13.f, 1.75f, 1.2f, stone), shaft(13.f, 22.f, 1.2f, 1.15f, brick);
+  for (float y : {22.f, 29.5f}) {
+    shaft(y, y + 1.1f, 1.15f, 1.9f, stone), shaft(y + 1.1f, y + 2.1f, 1.9f, 1.9f, stone);
+    m.cyl({q.x, y + 1.1f, q.y}, {q.x, y + 1.25f, q.y}, 1.9f, 1.9f, 10);
+  }
+  shaft(23.f, 29.5f, 1.05f, 1.f, brick), shaft(30.5f, 34.f, .9f, .9f, brick), shaft(34.f, 34.4f, 1.2f, 1.2f, stone), shaft(34.4f, 40.4f, 1.15f, .05f, lead);
+  shaft(40.3f, 42.f, .09f, .03f, gold);
+  if (fine) gtamsCollision(b.p, b.tri, b.tn, 0, 11.5f);
+}
+
+// Het Sieraad, the trade school on the water (A.J. Westerman 1924): purple-brown brick, bands of stone, long rows of white
+// windows with small panes, a curved slate roof.
+void lmSieraad(const GtamsMass &b, float x0, float x1, float z0, float z1, bool fine) {
+  const Finish brick = S(0x6f4a3e, M_BRICK, .9f), stone = S(0xcfc6b2, M_STONE, .85f), white = S(0xece8dc, M_PLAIN, .55f), glass = S(0x2a343c, M_PLAIN, .15f);
+  const float H = 12.4f;
+  lmBays(b, 3.3f, x0, x1, z0, z1, [&](MB &m, float xa, float xb, float L, vec2, int k, int nb) {
+    m.st = brick;
+    m.quad({xa, 0, 0}, {xb, 0, 0}, {xb, H, 0}, {xa, H, 0});
+    m.st = stone;
+    for (float y : {.9f, 4.7f, 8.4f, H - .4f}) m.bbox({xa, y, -.05f}, {xb, y + (y < 12 ? .25f : .4f), y < 12 ? .08f : .35f});
+    m.st = S(0x59616a, M_ROOF, .5f);  // the foot of the roof, up from the gutter
+    m.bbox({xa, H, -.5f}, {xb, H + 1.1f, .05f});
+    if (xb - xa < 1.8f) return;
+    for (float y : {1.8f, 5.5f, 9.2f}) {
+      m.st = white;
+      gfRect(m, xa + .35f, y, xb - .35f, y + 2.3f, .03f);
+      m.st = glass;
+      const int nx = fine ? 4 : 2, ny = fine ? 3 : 1;
+      const float cw = (xb - xa - .8f) / nx, ch = 2.2f / ny;
+      for (int i = 0; i < nx; i++)
+        for (int j = 0; j < ny; j++) gfRect(m, xa + .4f + cw * i + .04f, y + .05f + ch * j + .04f, xa + .4f + cw * (i + 1) - .04f, y + .05f + ch * (j + 1) - .04f, .05f);
+    }
+  });
+  const GtamsLmBox o = gtamsLmBoxOf(b);
+  MB m = mb();
+  m.st = S(0x3f454c, M_ROOF, .6f);
+  lmFootCap(m, b, H, x0, x1, z0, z1);
+  lmRoof(m, b, o, H, H + 3.4f, 8.f, x0, x1, z0, z1, fine);
+  if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, H);
 }

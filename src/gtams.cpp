@@ -5193,6 +5193,10 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c37_data.inc"
 #include "gtams/c44_data.inc"
 #include "gtams/c45_data.inc"
+#include "gtams/c46_data.inc"
+#include "gtams/c47_data.inc"
+#include "gtams/c48_data.inc"
+#include "gtams/c49_data.inc"
 #include "gtams/hand_data.inc"
 #include "gtams/dyke_data.inc"
 #include "gtams/ring_data.inc"
@@ -12287,8 +12291,8 @@ struct Kit {
       gtamsFasciaHotel = (int)f.size();
       // The station-front four, then the city's major hotels at their real addresses (2026-12-30,
       // OSM tourism=hotel). Same order as the Amsterdam rows of inns() (GTAMS_INN0 + i).
-      static const char *HOTEL_NAMES[] = {"HOTEL VICTORIA", "BARBIZON PALACE", "ART'OTEL", "HOTEL THE EXCHANGE", "KRASNAPOLSKY", "HOTEL TWENTY SEVEN", "HOTEL DE L'EUROPE", "THE GRAND", "AMRATH HOTEL", "DE ROODE LEEUW", "SWISSOTEL", "INK HOTEL", "RADISSON BLU", "W AMSTERDAM", "RENAISSANCE", "KIMPTON DE WITT", "IBIS STYLES", "INNTEL HOTELS", "TIVOLI DOELEN", "HOTEL DES ARTS", "MAX BROWN HOTEL", "IBIS", "AMERICAN HOTEL", "ROSEWOOD", "HOTEL 717", "DIKKER & THIJS", "AMBASSADE HOTEL", "WALDORF ASTORIA", "HOTEL SCHILLER", "HOTEL CARANSA", "HOTEL ATLANTA", "EDEN HOTEL", "HOTEL AMSTELZICHT", "BANKS MANSION", "SEVEN BRIDGES", "HERMITAGE HOTEL", "NH FLOWER MARKET", "XO BLUE TOWER", "CITYDEN BOLO", "HOTEL NEW KIT", "XO BLUE SQUARE", "XO INFINITY", "DUTCHIES HOSTEL"};
-      static const char *HOTEL_SUBS[] = {"DAMRAK 1-5", "PRINS HENDRIKKADE 59-72", "PRINS HENDRIKKADE 33", "DAMRAK 50", "DAM 9", "DAM 27", "NIEUWE DOELENSTRAAT 2-14", "OUDEZIJDS VOORBURGWAL 197", "PRINS HENDRIKKADE 108", "DAMRAK 93", "DAMRAK 96", "NIEUWEZIJDS VOORBURGWAL 67", "RUSLAND 17", "SPUISTRAAT 175", "HEKELVELD 17", "NIEUWEZIJDS VOORBURGWAL 5", "MARTELAARSGRACHT 10", "NIEUWEZIJDS KOLK 19", "NIEUWE DOELENSTRAAT 24", "ROKIN 156", "HERENGRACHT 13-19", "STATIONSPLEIN 49", "LEIDSEKADE 97", "PRINSENGRACHT 436", "PRINSENGRACHT 717", "PRINSENGRACHT 444", "HERENGRACHT 341", "HERENGRACHT 548", "REMBRANDTPLEIN 26", "REMBRANDTPLEIN 19", "REMBRANDTPLEIN 8", "AMSTEL 144", "AMSTEL 104", "HERENGRACHT 519", "REGULIERSGRACHT 31", "NIEUWE KEIZERSGRACHT 16", "VIJZELSTRAAT 4", "AMSTERDAM WEST", "BOS EN LOMMERPLANTSOEN 45A", "AMSTERDAM WEST", "SLOTERMEERLAAN 80", "SLOTERMEERLAAN 133", "KRELIS LOUWENSTRAAT 5M"};
+      static const char *HOTEL_NAMES[] = {"HOTEL VICTORIA", "BARBIZON PALACE", "ART'OTEL", "HOTEL THE EXCHANGE", "KRASNAPOLSKY", "HOTEL TWENTY SEVEN", "HOTEL DE L'EUROPE", "THE GRAND", "AMRATH HOTEL", "DE ROODE LEEUW", "SWISSOTEL", "INK HOTEL", "RADISSON BLU", "W AMSTERDAM", "RENAISSANCE", "KIMPTON DE WITT", "IBIS STYLES", "INNTEL HOTELS", "TIVOLI DOELEN", "HOTEL DES ARTS", "MAX BROWN HOTEL", "IBIS", "AMERICAN HOTEL", "ROSEWOOD", "HOTEL 717", "DIKKER & THIJS", "AMBASSADE HOTEL", "WALDORF ASTORIA", "HOTEL SCHILLER", "HOTEL CARANSA", "HOTEL ATLANTA", "EDEN HOTEL", "HOTEL AMSTELZICHT", "BANKS MANSION", "SEVEN BRIDGES", "HERMITAGE HOTEL", "NH FLOWER MARKET", "XO BLUE TOWER", "CITYDEN BOLO", "HOTEL NEW KIT", "XO BLUE SQUARE", "XO INFINITY", "DUTCHIES HOSTEL", "FASHION HOTEL"};
+      static const char *HOTEL_SUBS[] = {"DAMRAK 1-5", "PRINS HENDRIKKADE 59-72", "PRINS HENDRIKKADE 33", "DAMRAK 50", "DAM 9", "DAM 27", "NIEUWE DOELENSTRAAT 2-14", "OUDEZIJDS VOORBURGWAL 197", "PRINS HENDRIKKADE 108", "DAMRAK 93", "DAMRAK 96", "NIEUWEZIJDS VOORBURGWAL 67", "RUSLAND 17", "SPUISTRAAT 175", "HEKELVELD 17", "NIEUWEZIJDS VOORBURGWAL 5", "MARTELAARSGRACHT 10", "NIEUWEZIJDS KOLK 19", "NIEUWE DOELENSTRAAT 24", "ROKIN 156", "HERENGRACHT 13-19", "STATIONSPLEIN 49", "LEIDSEKADE 97", "PRINSENGRACHT 436", "PRINSENGRACHT 717", "PRINSENGRACHT 444", "HERENGRACHT 341", "HERENGRACHT 548", "REMBRANDTPLEIN 26", "REMBRANDTPLEIN 19", "REMBRANDTPLEIN 8", "AMSTEL 144", "AMSTEL 104", "HERENGRACHT 519", "REGULIERSGRACHT 31", "NIEUWE KEIZERSGRACHT 16", "VIJZELSTRAAT 4", "AMSTERDAM WEST", "BOS EN LOMMERPLANTSOEN 45A", "AMSTERDAM WEST", "SLOTERMEERLAAN 80", "SLOTERMEERLAAN 133", "KRELIS LOUWENSTRAAT 5M", "H. STOFFELSSTRAAT 1"};
       static_assert(sizeof HOTEL_NAMES == sizeof HOTEL_SUBS, "one address per hotel");
       for (size_t i = 0; i < sizeof HOTEL_NAMES / sizeof HOTEL_NAMES[0]; i++) f.push_back({'b', HOTEL_NAMES[i], HOTEL_SUBS[i], 0x14305c, 0xe8c870, 0xc8a050, 2, 1});
       gtamsFasciaStation = (int)f.size();  // after the hotels: never dealt to a shop or hotel
@@ -12458,7 +12462,8 @@ struct Kit {
                                        {"HOTEL NEW KIT", 0x7a2a1c, 0xffffff, 1},
                                        {"XO BLUE SQUARE", 0x14406e, 0xffffff, 1},
                                        {"XO INFINITY", 0x14406e, 0xffffff, 1},
-                                       {"DUTCHIES HOSTEL", 0xd8661c, 0xffffff, 1}
+                                       {"DUTCHIES HOSTEL", 0xd8661c, 0xffffff, 1},
+                                       {"FASHION HOTEL", 0x1c1c20, 0xffffff, 1}
 #endif
     };
     return s;
@@ -31280,6 +31285,10 @@ struct Kit {
 #include "gtams/c37_kit.inc"
 #include "gtams/c44_kit.inc"
 #include "gtams/c45_kit.inc"
+#include "gtams/c46_kit.inc"
+#include "gtams/c47_kit.inc"
+#include "gtams/c48_kit.inc"
+#include "gtams/c49_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31712,6 +31721,10 @@ struct World {
           k.gtamsC37Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC44Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC45Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC46Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC47Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC48Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC49Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, true);
@@ -31803,6 +31816,10 @@ struct World {
         k.gtamsC37Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC44Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC45Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC46Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC47Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC48Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC49Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, true);
@@ -31909,6 +31926,10 @@ struct World {
         k.gtamsC37Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC44Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC45Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC46Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC47Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC48Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC49Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsRing(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, false);

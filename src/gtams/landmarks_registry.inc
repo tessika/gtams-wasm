@@ -2,7 +2,7 @@
 // Global scope, after query.inc: the shop passes and the harness ask gtamsLandmarkOf too.
 #include <unordered_map>
 
-enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS, LM_BEURS, LM_BIJENKORF, LM_INDUSTRIA, LM_BEURSPLEIN5, LM_HIRSCH, LM_PARADISO, LM_NOORDER, LM_MAGNA, LM_TUSSAUDS, LM_ANNEXE, LM_RING, LM_MARKTHAL, LM_ADAM, LM_EYE, LM_KOLENKIT, LM_BOOMKERK, LM_JERUZALEM, LM_JOSEPH, LM_MOZAIEK, LM_GAK };  // retired: a superseded mass, drawn by nothing
+enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS, LM_BEURS, LM_BIJENKORF, LM_INDUSTRIA, LM_BEURSPLEIN5, LM_HIRSCH, LM_PARADISO, LM_NOORDER, LM_MAGNA, LM_TUSSAUDS, LM_ANNEXE, LM_RING, LM_MARKTHAL, LM_ADAM, LM_EYE, LM_KOLENKIT, LM_BOOMKERK, LM_JERUZALEM, LM_JOSEPH, LM_MOZAIEK, LM_GAK, LM_MERCATOR, LM_MOSKEE, LM_SIERAAD };  // retired: a superseded mass, drawn by nothing
 struct GtamsLandmark {
   const char *name;
   const char *unit;  // the unit whose mass it claims (GTAMS_UNITS tag), nullptr: any
@@ -49,6 +49,10 @@ static const GtamsLandmark *gtamsLandmarks(int &n) {
       {"Sint-Josephkerk", "C45", -3743.f, -53.5f, 900.f, LM_JOSEPH},
       {"Podium Moza\xc3\xaf" "ek", "C35", -3132.4f, -817.7f, 600.f, LM_MOZAIEK},
       {"GAK building", "C40", -3799.6f, -410.f, 2000.f, LM_GAK},
+      {"Mercatorplein north tower", "C48", -3342.f, 250.f, 60.f, LM_MERCATOR},
+      {"Mercatorplein south tower", "C48", -3371.f, 428.f, 60.f, LM_MERCATOR},
+      {"Westermoskee", "C46", -2705.f, 725.f, 600.f, LM_MOSKEE},
+      {"Het Sieraad", "C47", -2735.f, 780.f, 800.f, LM_SIERAAD},
       {"A'DAM Toren", "C41", 120.f, -1236.f, 1000.f, LM_ADAM},
       {"EYE Filmmuseum", "C41", 40.f, -1280.f, 3000.f, LM_EYE},
       {"EYE terrace", "C41", 73.6f, -1258.1f, 50.f, LM_RETIRED},  // drawn with EYE
