@@ -473,7 +473,8 @@ The straight cut through the Vondelpark at z = 1680 was the end of C-33 and C-51
 **Southward (2026-12-31): row 1 is in**, C-58 to C-62 (slots 59 to 63, z 1680 to 2280): the rest of the Vondelpark, Oud-Zuid, De Pijp to the Amstel, with
 the Albert Cuyp market, metro De Pijp, 13 hotels. **Row 2 is in too**, C-63 to C-67 (slots 64 to 68, z 2280 to 2840),
 down to the Amstelkanaal, with 8 hotels. The map audit takes over 30 minutes at its own 1.5 m step now: `QA_STEP=8` (2.5 minutes) or 16 (under one).
-Open in row 1: Concertgebouw, Obrechtkerk, Oranjekerk, Openluchttheater as landmarks; Okura tower and Hilton.
+Open in row 1: ~~Concertgebouw~~ **built 2026-12-31** (build 54ffcc7c017b, DEV.md 7.2j), Obrechtkerk, Oranjekerk,
+Openluchttheater as landmarks; Okura tower and Hilton.
 The supermarkets the game adds in gaps are never renamed or dropped by a longer map (`bake_gtams_boards.py`).
 
 **Radio display (user, 2026-12-31, to do):** the game radio announces a station in the big banner at the top, the online radio in a small one
@@ -988,6 +989,20 @@ that lane got a position that was no number, which spread to every bike that mea
 the Groenburgwal and the Oudezijds Achterburgwal. `addRoad` now drops repeated points and `BikeSim::walls` skips such vehicles.
 **Gate:** `smoke.sh` fails unless the game counts 0 broken lanes over the whole map, so a new strip cannot bring it back.
 The `*` dump has `lanes`, `badLanes`, `lastHit` and `solids`. Dev hook: `_wasm_dev_ride(kind, yaw)` seats the walker on a vehicle.
+
+### 7.2j Writing a name on a wall (2026-12-31, the Concertgebouw)
+
+Three separate faults made the name come out as a garbled dark band, and each hid the next:
+- **Proportion.** Cut the texture to the proportion of the strip it is drawn on. A 760x90 texture on a strip whose visible part is
+  33.4 x 2.15 m came out stretched twice over and sliced: measure the *visible* strip first, because a cornice at a nearer z hides
+  every band above its top edge.
+- **Winding.** `quadUV`'s normal is `cross(b - a, c - a)` with `a` the bottom-left. Starting the corners at the top makes the quad
+  face -z, into the building, and it never draws (facades.inc: +z is the street). The Concertgebouw's banners were invisible for
+  this reason.
+- **The atlas ranges.** Taken straight from `Atlas::add` the name landed upside down, and then mirrored once that was fixed;
+  crossing them (u1 v0 u0 v1 over a bottom-left-first quad) stands it upright. `Kit::decal`, as the Paradiso sign uses, is the safe
+  path on an axis-aligned wall; a landmark in its own facade frame has to cross them by hand.
+Look at any wall text in a shot before shipping it: `look.sh` on the front, then crop the band and magnify it.
 
 ### 7.2b Recent systems (2026-12-30)
 
