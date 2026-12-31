@@ -8594,9 +8594,10 @@ struct Kit {
     m.quad({-L - .12f, .003f, w}, {-L + .25f, .012f + h * .25f / (2 * L), w}, {-L + .25f, .012f + h * .25f / (2 * L), -w}, {-L - .12f, .003f, -w});
     solid(SOL_WEDGE, {x, 0, z}, {L, 0, w}, yaw, by, by, by + h, SF_WOOD, true);
   }
+  unsigned rampPaint = 0;  // not 0: the next quarter pipes are poured concrete, their curve painted this colour
   void quarter(float x, float z, float yaw, float L, float w, float h, float deck, const char *name,
                float by = CURB) {  // x,z = centre of the transition; rises along +x
-    int si = solid(SOL_QUARTER, {x, 0, z}, {L, 0, w}, yaw, by, by, by + h, SF_WOOD);
+    int si = solid(SOL_QUARTER, {x, 0, z}, {L, 0, w}, yaw, by, by, by + h, rampPaint ? SF_CONCRETE : SF_WOOD);
     const Solid s = sol[si];
     MB m = mb();
     m.X = mAt({x, 0, z}, yaw);
@@ -8607,7 +8608,7 @@ struct Kit {
       float a = amax * i / N;
       pr.push_back({-L + s.R * sinf(a), by + s.R - s.R * cosf(a)});
     }
-    m.st = S(0xb08a5a, M_PLY, .5f);
+    m.st = rampPaint ? S(rampPaint, M_STONE, .6f) : S(0xb08a5a, M_PLY, .5f);
     float run = 0;
     for (int i = 0; i < N; i++) {
       float a0 = amax * i / N, a1 = amax * (i + 1) / N, r2 = run + len(pr[i + 1] - pr[i]);
@@ -8620,16 +8621,17 @@ struct Kit {
       m.tri(k, k + 2, k + 3);
       run = r2;
     }
-    m.st = S(0x7c5c38, M_WOOD, .8f);
+    const Finish con = S(0xaca89e, M_STONE, .75f);
+    m.st = rampPaint ? con : S(0x7c5c38, M_WOOD, .8f);
     for (float q : {-1.f, 1.f})
       for (int i = 0; i < N; i++) m.quad({pr[i].x, by, w * q}, {pr[i + 1].x, by, w * q}, {pr[i + 1].x, pr[i + 1].y, w * q}, {pr[i].x, pr[i].y, w * q});
     float x0 = L, x1 = L + 2 * deck;
-    m.st = S(0xa27e50, M_WOOD, .7f);
+    m.st = rampPaint ? con : S(0xa27e50, M_WOOD, .7f);
     m.quad({x0, by + h, w}, {x1, by + h, w}, {x1, by + h, -w}, {x0, by + h, -w});
-    m.st = S(0x6a4c2e, M_WOOD, .8f);
+    m.st = rampPaint ? con : S(0x6a4c2e, M_WOOD, .8f);
     m.quad({x1, by, w}, {x1, by, -w}, {x1, by + h, -w}, {x1, by + h, w});
     for (float q : {-1.f, 1.f}) m.quad({x0, by, w * q}, {x1, by, w * q}, {x1, by + h, w * q}, {x0, by + h, w * q});
-    solid(SOL_BOX, vec3{x, 0, z} + yawDir(yaw) * (L + deck), {deck, 0, w}, yaw, by, by + h, by + h, SF_WOOD);
+    solid(SOL_BOX, vec3{x, 0, z} + yawDir(yaw) * (L + deck), {deck, 0, w}, yaw, by, by + h, by + h, rampPaint ? SF_CONCRETE : SF_WOOD);
     m.st = S(0xc8ccd0, M_METAL, .28f, 0, .95f);
     m.cyl({L, by + h - .01f, -w}, {L, by + h - .01f, w}, .032f, .032f, 10);
     vec3 f = yawDir(yaw), r{-f.z, 0, f.x}, c = vec3{x, by + h + .02f, z} + f * L;
