@@ -21,9 +21,8 @@ void gtamsBosPleinShops(float x0, float x1, float z0, float z1, bool fine) {
       // north wing, south face (housing above the shops)
       {{-3720.f, -675.f}, {-3662.f, -693.f}, {0.3f, 1}, {"HEMA", "FEBO", "Xenos", "Kruidvat",
                                                          "Basic-Fit", "TrainMore"}, 6},
-      // east row, west face
-      {{-3640.f, -700.f}, {-3652.f, -640.f}, {-1, 0}, {"Albert Heijn", "Vomar", "KFC",
-                                                       "ADL Markt", "Mimoza Smashburgers", "De Valentino's"}, 6},
+      // The east row is left plain: its west face is staggered mass by mass (x -3593..-3616 over
+      // 80 m), so one straight plinth would float in front of it. Per-mass fronts come later.
   };
   for (const Row &q : rows) {
     if (!(q.a.x >= x0 && q.a.x < x1 && q.a.y >= z0 && q.a.y < z1)) continue;

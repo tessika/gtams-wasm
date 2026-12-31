@@ -964,6 +964,13 @@ Goal: Bos en Lommerplein (-3830, -663), then Plein '40-'45 (-5597, -774) and the
   with its planted runs, Frederiksplein, the Amstel and the Amstel Hotel (its centroid sits 5 m past the east bound, baked by the
   straddler rule), Stadhouderskade, the Heineken brewery and the Rijksacademie on their OSM footprints. Landmark fronts for the
   hotel, the brewery and the bank tower are a refinement left open.
+- Done (2026-12-31): Bos en Lommerplein as the user saw it (hero at -3729,-683): a plint of shops on the inner faces of the
+  west and north wings (`bosplein.inc`, the brands of the square's shop list), and the paved walk C40_WAY_468 from
+  Leeuwendalersweg through the gap between the two podium wings into the plaza. The walk is also in
+  `tools/bake_gtams_c40.py`, but it was appended to `c40_data.inc` by hand: rebaking C-40 is not safe now that C-54..C-57
+  exist (seam ownership changed since the original bake), so a future rebake must keep C40_WAY_468 (noted in the file head).
+  The east row stays plain: its west face is staggered mass by mass (x -3593..-3616), one straight plinth would float;
+  per-mass fronts are open.
 - Next: the holes C-52 and C-53 in the south-west, then the Haarlemmerweg eastwards to the Westerpark (C-38, C-39).
 - Open: a ditch near (-2550, -1021) that OSM only has as a line (no water drawn); the Centrale Markt is a bare yard;
   a post-war facade style for Slotermeer.
