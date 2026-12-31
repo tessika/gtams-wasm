@@ -833,7 +833,7 @@
       // A pedestrian shopping street (Kalverstraat, Nieuwendijk, the Negen Straatjes' ends) has no carriageway: there a
       // wall counts when a real business stands at it.
       const bool walkStreet = gtamsWayWidthAt(out.x, out.y, 2) >= 3.2f && gtamsTradeBoard(mid, 0) >= 0;
-      if (gtamsStreetDist(out.x, out.y) > streetReach && !walkStreet) return;
+      if (gtamsStreetDist(out.x, out.y) > (small ? std::min(streetReach, 9.f) : streetReach) && !walkStreet) return;  // no shops in a Jordaan courtyard
       if (gtamsStreetCorridor(out.x, out.y) < (walkStreet || (small && gtamsTradeBoard(mid, 0) >= 0) ? 4.6f : shopCorridorMin)) return;
       float shopW = std::min(w - .3f, small ? 5.4f : 7.2f);
       // The joinery is built facing local +z, so the facade normal must point at the street and the
