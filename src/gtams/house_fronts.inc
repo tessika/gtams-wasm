@@ -57,6 +57,12 @@ void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
       const bool garden = gtamsGardenCity(b.cx, b.cz);  // the post-war west has its own fronts and roofs (west.inc)
       if (garden && b.h < 16.f) gtamsGardenRoof(b);
       const bool ccw = gtamsArea(b.p, b.n) >= 0;
+      unsigned brick = 0;  // a corner coffeeshop's building wears its real brick
+      for (const GtamsCorner &q : GTAMS_CORNERS)
+        for (int e = 0; e < b.n; e++)
+          if (len(b.p[e] - q.a) < .1f && len(b.p[(e + 1) % b.n] - q.a) > .1f)
+            for (int f = 0; f < b.n; f++)
+              if (len(b.p[f] - q.b) < .1f) brick = q.brick;
       for (int e = 0; e < b.n && houses < cap; e++) {
         vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
         const float w = len(d);
@@ -91,6 +97,15 @@ void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
           }
           if (hotel && st.kind == GFK_CANAL) st.gable = GG_CORNICE;
           if (shop || (hotel && st.ground == GGR_WAREHOUSE)) st.ground = GGR_PLAIN;
+          if (brick) {
+            st.wall = brick, st.wallMat = M_BRICK;
+            if (st.kind == GFK_STUCCO19) st.kind = GFK_BRICK20;
+            for (const GtamsCorner &q : GTAMS_CORNERS) {  // the shop's stretch of the wall: no front door behind it
+              const vec2 g = (q.b - q.a) * (1.f / len(q.b - q.a)), s = q.a + g * (q.s + q.w * .5f);
+              const float along = (s.x - pl[k].o.x) * pl[k].r.x + (s.y - pl[k].o.z) * pl[k].r.z;
+              if (fabsf((s.x - pl[k].o.x) * pl[k].n.x + (s.y - pl[k].o.z) * pl[k].n.z) < .3f && along > -q.w * .5f && along < pl[k].w + q.w * .5f) st.ground = GGR_PLAIN;
+            }
+          }
           gtamsCanalHouse(m, pl[k].w, b.h, st, pl[k].seed, fine);
         }
       }

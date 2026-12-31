@@ -7476,7 +7476,7 @@ struct Kit {
     return t.back().y;
   }
 
-  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tHaring, tBloomSign[6], tBloomTag[3], tStand[5], tSibSign, tTussauds, tMultatuli, tPeek, tRijks[2], tBelgSign, tParadiso, tGhost[3], tBoard, tXxx,
+  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tHaring, tBloomSign[6], tBloomTag[3], tRisky[3], tSense[2], tStand[5], tSibSign, tTussauds, tMultatuli, tPeek, tRijks[2], tBelgSign, tParadiso, tGhost[3], tBoard, tXxx,
       tHot, tWork, tMenu, tCabDoor, tPoliceDoor, tVan, tTruck, tBlade[8], tPole[2], tBanner, tBanner2, tDock, tSteel, tFlag, tDJ, tShuttle, tChalk[2], tCrown,
       tFresh, tMeter, tCD, tHydro;
 #if GTAMS
@@ -7842,6 +7842,64 @@ struct Kit {
           p.text(pr[i], F_IMPACT, 30, 48, 22, i == 1 ? 0xc02018 : 0xf4f2ea, 88);
         });
     }
+    // Two coffeeshop signs after photographs of the real ones (coffee_corners.inc).
+    tRisky[0] = A.add(760, 104, [](Paint &p) {
+      p.all(0x2a2f33);
+      p.text("Coffeeshop", F_FUTURA, 62, 165, 52, 0xfff6e2, 250);
+      const unsigned c = 0xfff6e2;  // the owl, wings spread
+      for (float s : {-1.f, 1.f}) {
+        for (int i = 0; i < 6; i++) {
+          const float a = .52f - i * .24f, L = 62 - i * 5.f, x = 380 + s * 12, y = 62;
+          const vec2 d{cosf(a) * s, sinf(a) * .55f - .1f}, q{-d.y, d.x};
+          const vec2 e = vec2{x, y} + d * L;
+          p.poly(c, {vec2{x, y} + q * 3.f, e + q * 4.f, e + d * 6.f, e - q * 4.f, vec2{x, y} - q * 3.f});
+        }
+        p.poly(c, {{380 + s * 3, 80}, {380 + s * 15, 93}, {380 + s * 14, 74}});
+      }
+      p.poly(c, {{362, 66}, {398, 66}, {392, 30}, {380, 14}, {368, 30}});
+      p.disc(c, 380, 73, 16, 13);
+      for (float s : {-1.f, 1.f}) p.disc(0x2a2f33, 380 + s * 6.5f, 75, 5), p.disc(c, 380 + s * 6.5f, 75, 2);
+      p.poly(0x2a2f33, {{377, 71}, {383, 71}, {380, 64}});
+      for (int i = 0; i < 3; i++) p.line(0x2a2f33, 372, 54 - i * 9.f, 380, 49 - i * 9.f, 1.6f), p.line(0x2a2f33, 380, 49 - i * 9.f, 388, 54 - i * 9.f, 1.6f);
+      p.text("Risky", F_BRUSH, 70, 525, 52, c, 128);
+      p.text("B U S I N E S S", F_HELV, 21, 670, 48, c, 146);
+    });
+    tRisky[1] = A.add(200, 70, [](Paint &p) {
+      p.all(0x2a2f33);
+      p.text("Coffeeshop", F_FUTURA, 44, 100, 35, 0xfff6e2, 180);
+    });
+    tRisky[2] = A.add(180, 58, [](Paint &p) {
+      p.all(0x1c2c7c);
+      p.frame(0xf2f2f2, 3, 2);
+      p.text("BOS EN LOMMER", F_HELV, 19, 90, 39, 0xf2f2f2, 162);
+      p.text("WEG", F_HELV, 19, 90, 17, 0xf2f2f2, 162);
+    });
+    tSense[0] = A.add(560, 84, [](Paint &p) {
+      p.all(0x12894a);
+      p.frame(0xe8efe8, 3, 5);
+      p.text("Coffeeshop Sensemillia", F_HELV, 46, 280, 42, 0xffffff, 510);
+    });
+    tSense[1] = A.add(256, 256, [](Paint &p) {  // the horse's head on the window, cut out round its edge
+      p.disc(0x9fd4f0, 122, 124, 74, 92);
+      const std::vector<vec2> head = {{74, 60}, {92, 92}, {66, 104}, {58, 120}, {64, 134}, {92, 172}, {112, 192}, {142, 200}, {160, 186}, {178, 188}, {172, 170}, {196, 164},
+                                      {182, 148}, {204, 138}, {184, 126}, {200, 112}, {178, 106}, {190, 90}, {168, 88}, {172, 60}};
+      p.poly(0xf4f4f6, head);
+      for (size_t i = 0; i < head.size(); i++) p.line(0xc8202c, head[i].x, head[i].y, head[(i + 1) % head.size()].x, head[(i + 1) % head.size()].y, 4);
+      p.poly(0x1c46c0, {{88, 60}, {116, 78}, {124, 112}, {140, 134}, {152, 112}, {150, 60}});
+      p.line(0xc8202c, 104, 172, 122, 166, 4);
+      p.disc(0xc8202c, 112, 160, 4);
+      p.line(0xc8202c, 66, 118, 84, 114, 3);
+      p.line(0xc8202c, 126, 150, 122, 118, 3);
+      p.disc(0xc8202c, 70, 124, 3);
+      const char *t = "COFFEE SHOP";
+      for (int i = 0; t[i]; i++) {
+        const char s[2] = {t[i], 0};
+        const float a = PI * .5f + (5 - i) * .165f;
+        p.text(s, F_HELV, 24, 122 + cosf(a) * 92, 130 + sinf(a) * 106, 0xe8a0a4, 40, 0, 0, 0, a - PI * .5f);
+      }
+      p.fill(0xc8202c, 14, 28, 228, 34);
+      p.text("SENSEMILLIA", F_IMPACT, 32, 128, 45, 0xf4f4f6, 218);
+    });
     tParadiso = A.add(620, 100, [](Paint &p) {
       p.all(0x0d0d10);
       p.text("PARADISO", F_FUTURA, 84, 310, 50, 0xfff4d8, 560);
@@ -31333,6 +31391,7 @@ struct Kit {
 #include "gtams/a03_kit.inc"
 #include "gtams/houseboats.inc"
 #include "gtams/siberie.inc"
+#include "gtams/coffee_corners.inc"  // Risky Business and Sensemillia at their real corners
 #include "gtams/belgique.inc"  // Café Belgique: its front and the painted wall
 #include "gtams/bloemenmarkt.inc"
 #include "gtams/dam_kit.inc"  // C-07a: Dam Square plaza life — rim furniture, terraces, flower stands

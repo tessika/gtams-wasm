@@ -924,6 +924,28 @@ static const char *gtamsStreetName(float x, float z) {
   return best;
 }
 
+// Coffeeshops drawn at their exact place with their own front (coffee_corners.inc). a..b: the wall, from its left end seen
+// from the street; the front starts s metres along it and is w wide; out: how far it stands off the wall line; h: height of
+// the house drawn with it on a wall too short for the house fronts (0: none); brick: the building's real brick colour.
+struct GtamsCorner {
+  const char *shop;
+  vec2 a, b;
+  float s, w, out, h;
+  unsigned brick;
+  int kind;
+};
+static const GtamsCorner GTAMS_CORNERS[] = {
+    {"risky-business", {-3062.741f, -920.505f}, {-3071.519f, -911.175f}, 1.05f, 3.5f, .08f, 0, 0x7e3f30, 0},
+    {"sensemillia", {-1978.893f, -267.986f}, {-1980.278f, -264.596f}, 0, 3.66f, .1f, 16.8f, 0x7a3428, 1},
+    {"sensemillia", {-1980.278f, -264.596f}, {-1975.688f, -260.721f}, 0, 6.0f, .24f, 16.8f, 0x7a3428, 2},
+    {"sensemillia", {-1975.688f, -260.721f}, {-1969.882f, -258.639f}, 0, 6.17f, .1f, 16.8f, 0x7a3428, 3},  // 3: the house only
+};
+static bool gtamsCornerShop(const char *id) {
+  for (const GtamsCorner &q : GTAMS_CORNERS)
+    if (!strcmp(q.shop, id)) return true;
+  return false;
+}
+
 // Extent of everything built (all units' masses, ways and waters), computed once. The city map
 // fits and clamps to this, not to MAP_* (the playable bounds): baked strips reach past them
 // (base streets to x 466 / z 565, C03 to z -882), and the map must show the whole city as it grows.
