@@ -217,6 +217,9 @@ def overlaps_box(pts, box, pad=0.0) -> bool:
     return any(in_box(x, z, box, pad) for x, z in pts)
 
 
+# The square lies on top of the A10: OSM marks its streets as inside a building.
+PLEIN_DECK = {35217083, 35217084, 1504344825, 1504344835}
+
 def height_of(tags: dict) -> float:
     raw = tags.get("height")
     if raw:
@@ -452,7 +455,7 @@ def main() -> None:
             continue
         tags = el.get("tags", {}) or {}
         if tags.get("highway") in STREET_W and tags.get("area") != "yes":
-            if is_indoor_way(tags):
+            if is_indoor_way(tags) and el["id"] not in PLEIN_DECK:
                 continue
             pts = line(el)
             if len(pts) >= 2 and overlaps_box(pts, STRIP, 30.0):
@@ -472,7 +475,7 @@ def main() -> None:
         if tags.get("area") == "yes":
             continue
         name = tags.get("name") or ""
-        if is_indoor_way(tags):
+        if is_indoor_way(tags) and el["id"] not in PLEIN_DECK:
             skipped.append(("street-indoor", el["id"], name))
             continue
         if name in SKIP_STREET_NAMES:

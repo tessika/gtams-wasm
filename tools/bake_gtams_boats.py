@@ -15,7 +15,8 @@ for f in glob.glob(os.path.join(ROOT, "src/gtams/*_data.inc")):
 water = unary_union(polys); sail = unary_union([water, unary_union(decks)])  # OSM cuts the water at some bridges
 names = collections.defaultdict(list); seen = set()
 for f in glob.glob(os.path.join(ROOT, "data/gtams/*_osm.json")):
-    for e in json.load(open(f))["elements"]:
+    d = json.load(open(f))
+    for e in d["elements"] if isinstance(d, dict) else []:
         t = e.get("tags") or {}; g = e.get("geometry") or []
         if e["type"] != "way" or t.get("waterway") not in ("canal", "river", "fairway") or e["id"] in seen or len(g) < 2 or t.get("tunnel"): continue
         seen.add(e["id"]); names[t.get("name") or ""].append(LineString([((p["lon"] - O0) * M, -(p["lat"] - L0) * A) for p in g]))
