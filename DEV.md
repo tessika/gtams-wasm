@@ -22,6 +22,11 @@ Status of this overview: checked against the tree at commit `98eb29f` (2026-12-2
 
 ### 1.1 What the game is now
 
+**Name (user, 2026-12-31): the game is called "A'DAM Vibecity".** Everything a player reads uses that name. `GTAMS`, `gtams*`
+identifiers, file names, the save key and the repository address keep the old one, so saves and links go on working.
+The logo is drawn from outlines in `src/gtams/logo.inc` (`Ink::mark`, `logo()`), not from a font, so it looks the same on every device.
+A new sketch: `python3 tools/bake_gtams_logo.py SKETCH.png PREVIEW.png`, look at the preview, rebuild.
+
 Modern Amsterdam, starting at the Nieuwmarkt and grown west to the Dam, north to Centraal and
 east along Prins Hendrikkade. Walkable and drivable streets, red bike paths, canals with brick
 quays and welfbruggen, real street names, OSM street furniture, real shops, hotels and

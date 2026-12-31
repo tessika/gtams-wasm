@@ -1,7 +1,7 @@
 {
-  "name": "GTAms",
-  "short_name": "GTAms",
-  "description": "GTAms: Amsterdam Lifestyle Sim.",
+  "name": "A'DAM Vibecity",
+  "short_name": "A'DAM Vibecity",
+  "description": "A'DAM Vibecity: Amsterdam Lifestyle Sim.",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

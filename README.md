@@ -1,4 +1,4 @@
-# GTAmsterdam: Vibe City (ALPHA)
+# A'DAM Vibecity (ALPHA)
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/637706be-d18c-420d-9914-07dcff929ae0" />
 
 
@@ -42,7 +42,7 @@ For the browser, install [Emscripten](https://emscripten.org/) and run
 ./build.sh wasm
 ```
 
-Development builds stay on WASM. Do not treat a native macOS binary as the GTAms target.
+Development builds stay on WASM. Do not treat a native macOS binary as the target.
 
 Extending the city? Follow the rulebook in [`MAP_EXTEND.md`](MAP_EXTEND.md); the developer handbook is [`DEV.md`](DEV.md).
 

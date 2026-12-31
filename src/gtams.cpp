@@ -1,5 +1,5 @@
 // ============================================================================
-//  GTAms  -  Amsterdam Lifestyle Sim. Forked from Gridlock; the engine still lives in this file.
+//  A'DAM Vibecity (GTAms)  -  Amsterdam Lifestyle Sim. Forked from Gridlock; the engine still lives in this file.
 //
 //  Modern Amsterdam, starting on the Nieuwmarkt. Steal a car, ride Dutch bikes and
 //  scooters, skate the old square, wreck soft-body cars, run from the politie, or
@@ -5232,6 +5232,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/a03_data.inc"
 #include "gtams/dam_data.inc"  // C-07a: the Dam Square ring, hand-authored because GTAMS_SQUARE is Nieuwmarkt
 #include "gtams/beurs_data.inc"  // Beursplein outline and furniture, baked from OSM (tools/bake_gtams_beursplein.py)
+#include "gtams/logo.inc"       // the outlines of the logo (tools/bake_gtams_logo.py)
 #include "gtams/limit.inc"      // the outline of the whole game area
 #include "gtams/zones_data.inc"  // future map zoning (data/gtams/zones.json, tools/bake_gtams_zones.py)
 #include "gtams/query.inc"
@@ -75841,10 +75842,10 @@ struct Ink {
     float u0 = 0, v0 = 0, u1 = 0, v1 = 0, w = 0, h = 0, ox = 0, oy = 0, adv = 0;
   };  // texture corners, then size, offset of the lower left corner and advance in ems
   typedef InkFx Fx;
-  static const int N = 2048, IRIM = 18;
+  static const int N = 2048, IRIM = 18, MARK = 170, MRIM = 26;  // MARK: the logo's capitals in the atlas
   static const unsigned NIGHT = 0x0f0d13, PAPER = 0xf7f0de, CAB = 0xfbb51c, STOP = 0xe5361f, GO = 0x5bd07a, SIGN = 0x0c6b45, COP = 0x3d7bff, DUST = 0x8d8676;
   std::vector<V> vb;
-  Glyph gl[FN_N][96], ic[IC_N];
+  Glyph gl[FN_N][96], ic[IC_N], mk[3];
   float cap[FN_N] = {}, em[FN_N] = {}, rim[FN_N] = {}, px = 1, W = 1280, H = 720, dim = 1, y0 = -1e9f, y1 = 1e9f;
   GLuint tex = 0, vao = 0, vbo = 0, fb = 0;
   int pw = 0, ph = 0;
@@ -76000,6 +76001,30 @@ struct Ink {
       };
       job.push_back(j);
     }
+#if GTAMS
+    for (int i = 0; i < 3; i++) {  // the logo: painted from its own outlines, so it looks the same on every device
+      const GtamsLogoPart &q = GTAMS_LOGO[i];
+      Job j;
+      j.w = (int)ceilf((q.box.z - q.box.x) * MARK) + 2 * MRIM + 1;
+      j.h = (int)ceilf((q.box.w - q.box.y) * MARK) + 2 * MRIM + 1;
+      j.rim = MRIM;
+      j.out = &mk[i];
+      mk[i].w = (float)j.w / MARK, mk[i].h = (float)j.h / MARK, mk[i].ox = q.box.x - (float)MRIM / MARK, mk[i].oy = q.box.y - (float)MRIM / MARK;
+      const float H2 = j.h * SS;
+      j.draw = [&q, H2](CGContextRef g) {
+        const vec2 *p = q.p;
+        for (int k = 0; k < q.n; p += q.run[k++][0]) {
+          CGContextSetGrayFillColor(g, q.run[k][1] ? 0 : 1, 1);
+          for (int e = 0; e < q.run[k][0]; e++) {
+            const float X = ((p[e].x - q.box.x) * MARK + MRIM) * 2, Y = H2 - ((p[e].y - q.box.y) * MARK + MRIM) * 2;
+            e ? CGContextAddLineToPoint(g, X, Y) : CGContextMoveToPoint(g, X, Y);
+          }
+          CGContextFillPath(g);
+        }
+      };
+      job.push_back(j);
+    }
+#endif
     std::vector<int> ord(job.size());
     for (size_t i = 0; i < ord.size(); i++) ord[i] = (int)i;
     std::sort(ord.begin(), ord.end(), [&](int a, int b) { return job[a].h > job[b].h; });
@@ -76463,6 +76488,20 @@ struct Ink {
       }
     }
     return w;
+  }
+  // A part of the logo: x the left foot of the A, base the line it stands on, sz the height of the capitals.
+  void mark(int i, float x, float base, float sz, vec4 c, const Fx &fx) {
+    const Glyph &g = mk[i];
+    const float k0 = 2.f * MRIM / MARK * sz * tf.k;
+    const vec2 u[4] = {{g.u0, g.v0}, {g.u1, g.v0}, {g.u1, g.v1}, {g.u0, g.v1}};
+    for (int pass = fx.drop > 0 ? 0 : 1; pass < 2; pass++) {
+      const float xa = x + g.ox * sz + (pass ? 0 : fx.drop * .55f), ya = base + g.oy * sz + (pass ? 0 : fx.drop), xb = xa + g.w * sz, yb = ya + g.h * sz;
+      const vec2 p[4] = {{xa, ya}, {xb, ya}, {xb, yb}, {xa, yb}};
+      const float k[4] = {1, k0, std::min(fx.ol * tf.k, k0 * .46f), 0};
+      vec4 o = fx.oc;
+      o.w *= c.w;
+      quad(p, u, k, pass ? fx.wear * tf.k : 0, pass ? x * .01f : 0, pass ? c : o, pass ? c : o, fx.oc);
+    }
   }
   // Shrinks the lettering until it fits.
   float fit(Face f, float sz, float x, float y, vec4 c, const std::string &s, float room, int align = -1, const Fx &fx = Fx()) {
@@ -80424,20 +80463,31 @@ struct Front {
       x += ink.width(FN_BODY, 16, e.d) + 22;
     }
   }
+#if GTAMS
+  void logo(float x, float y, float z, float in) {  // the name of the game: A'DAM Vibecity (logo.inc), its shadow of paint, the three crosses, the chequers
+    Ink::Turn r(ink, x, y, -.045f);
+    const float c = z * .67f, base = y + c * .5f, w = GTAMS_LOGO[2].box.z * c, a = sat(in * 2), mx = x + w + c * .33f;  // c: the height of the capitals
+    ink.brush(x - z * .28f, y - z * .54f, w + z * .86f, z * 1.06f, C(Ink::NIGHT, .88f * a), .58f, .99f * smooth(0, .45f, in));
+    for (int k = 0; k < 3; k++) {
+      const float cy = base + c * (-1.04f + .46f * k), s = c * .16f;
+      ink.line({mx - s, cy - s}, {mx + s, cy + s}, c * .062f, C(0xe10613, a));
+      ink.line({mx - s, cy + s}, {mx + s, cy - s}, c * .062f, C(0xe10613, a));
+    }
+    const float on = smooth(.12f, .5f, in), late = smooth(.35f, .65f, in);
+    static const unsigned paint[3] = {0xf5eee0, 0xe8131c, 0xfa1482};
+    Ink::Fx edge, f;
+    edge.ol = c * .105f, edge.oc = C(Ink::NIGHT), edge.drop = c * .05f;
+    f.wear = c * .011f;
+    for (int k = 0; k < 3; k++) ink.mark(k, x, base, c, C(Ink::NIGHT, k == 2 ? late : on), edge);  // the dark edge of all three first
+    for (int k = 0; k < 3; k++) ink.mark(k, x, base, c, C(paint[k], k == 2 ? late : on), k ? Ink::Fx() : f);
+    ink.checkRow(x - 2, base + c * .27f, std::max(2.f, (w + z * .02f) * smooth(.3f, .9f, in)), z * .058f, a);
+  }
+#else
   void logo(float x, float y, float z, float in) {  // the name of the game
     Ink::Turn r(ink, x, y, -.045f);
-    const float w = GTAMS ? ink.width(FN_STEN, z, "GTA") + ink.width(FN_MARK, z * .78f, "msterdam") + z * .06f : ink.width(FN_STEN, z, "GRIDLOCK"), a = sat(in * 2);
-#if GTAMS
-    const float mx = x + w + z * .38f;
-    for (int k = 0; k < 3; k++) {
-      const float cy = y - z * .42f + k * z * .38f, s = z * .13f;
-      ink.line({mx - s, cy - s}, {mx + s, cy + s}, z * .05f, C(0xe10613, a));
-      ink.line({mx - s, cy + s}, {mx + s, cy - s}, z * .05f, C(0xe10613, a));
-    }
-#else
+    const float w = ink.width(FN_STEN, z, "GRIDLOCK"), a = sat(in * 2);
     ink.spray(x + w + z * .72f, y - z * .02f, z * 1.30f, C(Ink::STOP, a), .35f);
     ink.spray(x + w + z * 1.5f, y + z * .34f, z * .62f, C(Ink::STOP, .9f * a), .8f);
-#endif
     ink.brush(x - z * .28f, y - z * .60f, w + z * .62f, z * 1.16f, C(Ink::NIGHT, .88f * a), .58f, .99f * smooth(0, .45f, in));
     Ink::Fx f;
     f.ol = z * .052f;
@@ -80445,13 +80495,7 @@ struct Front {
     f.drop = z * .055f;
     f.wear = z * .011f;
     f.low = C(0xf08c12);
-#if GTAMS
-    ink.text(FN_STEN, z, x, y, C(0xffd23e, smooth(.12f, .5f, in)), "GTA", -1, f);
-    ink.text(FN_MARK, z * .78f, x + ink.width(FN_STEN, z, "GTA") + z * .04f, y - z * .056f, C(0xffe7a0, smooth(.12f, .5f, in)), "msterdam", -1, f);  // 20% of its height higher than before (user), in line with GTA
-#else
     ink.text(FN_STEN, z, x, y, C(0xffd23e, smooth(.12f, .5f, in)), "GRIDLOCK", -1, f);
-#endif
-#if !GTAMS
     {
       Ink::Turn q(ink, x + w, y, -.09f, lerp(1.5f, 1, smooth(.4f, .7f, in)));
       Ink::Fx g;
@@ -80460,10 +80504,10 @@ struct Front {
       g.drop = z * .05f;
       ink.text(FN_MARK, z * .90f, x + w * 1.03f, y + z * .10f, C(0xffffff, smooth(.4f, .6f, in)), "'02", -1, g);
     }
-#endif
     float cw = (w + z * .1f) * smooth(.3f, .9f, in);
     ink.checkRow(x - 2, y + z * .60f, std::max(2.f, cw), z * .058f, a);
   }
+#endif
   void column(float x, float y, float a) {
     Ink::Dim d(ink, a);
     auto it = items();
