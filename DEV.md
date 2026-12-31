@@ -1016,6 +1016,10 @@ Three separate faults made the name come out as a garbled dark band, and each hi
 - **The atlas ranges.** Taken straight from `Atlas::add` the name landed upside down, and then mirrored once that was fixed;
   crossing them (u1 v0 u0 v1 over a bottom-left-first quad) stands it upright. `Kit::decal`, as the Paradiso sign uses, is the safe
   path on an axis-aligned wall; a landmark in its own facade frame has to cross them by hand.
+- **Collision must equal the drawn volume.** Twice the kerk grew an invisible wall because the footprint's
+  collision prism stood where nothing was drawn: first with the whole front planted 30 m north of it, then
+  with a 12 m strip east of it behind the tower. Plant a landmark on its footprint and fill all of it, or
+  shave the collision back to what is drawn; a `*` dump's `solids` list names the boxes, so match them.
 Look at any wall text in a shot before shipping it: `look.sh` on the front, then crop the band and magnify it.
 
 ### 7.2b Recent systems (2026-12-30)
