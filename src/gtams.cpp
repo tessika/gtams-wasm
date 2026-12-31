@@ -54784,7 +54784,31 @@ struct WalkNet {
           continue;
         }
         if (line.empty() || len(vec2{line.back().x, line.back().z} - p) > .4f) line.push_back({p.x, .07f, p.y});
-        line.push_back({q.x, .07f, q.y});
+        // Where the map lays a cycle path over this pavement for more than a crossing's width, nobody walks: the line stops
+        // and goes on behind it.
+        const int m = std::max(1, (int)(L / 2.5f));
+        int bad = 0;
+        vec2 good = p;
+        for (int j = 1; j <= m; j++) {
+          const vec2 s = p + (q - p) * ((float)j / m);
+          if (gtamsOnBikePath(s.x, s.y)) {
+            bad++;
+            continue;
+          }
+          if (bad > 2) {
+            if (!line.empty() && len(vec2{line.back().x, line.back().z} - good) > .4f) line.push_back({good.x, .07f, good.y});
+            if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
+            line.assign(1, {s.x, .07f, s.y});
+          }
+          bad = 0, good = s;
+        }
+        if (bad > 2) {
+          if (!line.empty() && len(vec2{line.back().x, line.back().z} - good) > .4f) line.push_back({good.x, .07f, good.y});
+          if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
+          line.clear();
+          continue;
+        }
+        if (line.empty() || len(vec2{line.back().x, line.back().z} - q) > .1f) line.push_back({q.x, .07f, q.y});
       }
       if (line.size() >= 2) strip(line, SIDE, -.45f, .45f);
     }

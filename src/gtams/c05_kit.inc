@@ -10,9 +10,9 @@ void gtamsC05Ways(float x0, float x1, float z0, float z1) {
     const GtamsWay &w = C05_WAYS[i];
     if (!gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
     Finish fin = w.kind == 1   ? S(0xc4161c, M_ASPHALT, .58f)
-                  : w.kind == 2 ? S(0x8d5346, M_PAVER, .9f)
+                  : w.kind == 2 ? GTAMS_PAVEMENT
                   : w.kind == 3 ? S(0x2c2e32, M_ASPHALT, .86f)
-                                : S(0x8e4638, M_PAVER, .92f);
+                                : S(GTAMS_KLINKER, M_PAVER, .92f);
     float y = w.kind == 1 ? GTAMS_CYCLE_Y : w.kind == 2 ? .068f : w.kind == 3 ? .040f : .038f;
     MB m = mb();
     m.st = fin;

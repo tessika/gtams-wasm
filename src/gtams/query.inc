@@ -497,6 +497,30 @@ static const std::vector<int> *gtamsTravelCell(float x, float z) {
   if (ci < 0 || cj < 0 || ci >= NX || cj >= NZ) return nullptr;
   return &cell[cj * NX + ci];
 }
+// What the streets are paved with. Red is for cycle paths only (user, 2026-12-31: red pavements read as bike lanes):
+// pavements are grey slabs, brick streets brown.
+static const unsigned GTAMS_KLINKER = 0x64544a;
+#define GTAMS_PAVEMENT S(0x857f75, M_STONE, .88f)
+// On a cycle path, half a step in from its edge.
+static bool gtamsOnBikePath(float x, float z) {
+  const std::vector<int> *c = gtamsTravelCell(x, z);
+  if (!c) return false;
+  for (int e : *c) {
+    const GtamsUnit &u = GTAMS_UNITS[e >> 16];
+    const int i = e & 0xffff;
+    const GtamsWay &w = u.ways[i];
+    if (w.kind != 1 || !gtamsBoxHit(gi.way[gi.wOff[u.slot] + i], x, z)) continue;
+    for (int k = 0; k + 1 < w.n; k++) {
+      const vec2 a = w.p[k], d = w.p[k + 1] - a;
+      const float L = len(d);
+      float t = 0;
+      if (L < 1e-3f) continue;
+      const vec2 o = vec2{-d.y / L, d.x / L} * w.offset;
+      if (gtamsSegDist(x, z, a + o, a + d + o, t) < w.width * .5f - .15f) return true;
+    }
+  }
+  return false;
+}
 // Carriageways and bike paths stay clear. Fixed furniture is pushed onto the side.
 static bool gtamsOnTravel(float x, float z, float margin) {
   auto hit = [&](const GtamsWay *ways, int n, int off) {

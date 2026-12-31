@@ -57,8 +57,8 @@ static float gtamsMapReach(const vec2 *p, int n, vec2 mid) {
 static void gtamsChartFog(Chart &c);
 static void gtamsChartBuild(Chart &c) {
   auto C = [](unsigned h, float a = 1) { return Ink::C(h, a); };
-  const vec4 land = C(0x6a6258), mass = C(0x3a342e), plaza = C(0x8d8478), walk = C(0x8d5346);
-  const vec4 bike = C(0xc4161c), klinker = C(0x8e4638), asphalt = C(0x2c2e32), canal = C(0x1d4c58), deck = C(0xc8bba2);
+  const vec4 land = C(0x6a6258), mass = C(0x3a342e), plaza = C(0x8d8478), walk = C(0x9a948a);
+  const vec4 bike = C(0xc4161c), klinker = C(GTAMS_KLINKER), asphalt = C(0x2c2e32), canal = C(0x1d4c58), deck = C(0xc8bba2);
   const vec4 green = C(0x44562c), sand = C(0xb09a6e), court = C(0x39434a);
 
   // Land under everything built; beyond it the plan is water, a margin filler so the edges of a
