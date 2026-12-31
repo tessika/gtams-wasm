@@ -388,7 +388,7 @@ between stops; boats on the larger canals and near Centraal; Museumplein set pie
 coffeeshops, hotels and attractions per strip; expansion into West.
 
 **Proposed from GitHub (awaiting approval)** (triage only: nobody starts one before the user approves it by number):
-- #11 "multatuli statue": the bronze Multatuli bust on its red block on the Torensluis (-747, -201). Debug report and photo attached.
+- #11 "multatuli statue" (approved 2026-12-31; a second photo shows the square: benches, bikes, terrace parasols): the bronze Multatuli bust on its red block on the Torensluis (-747, -201). Debug report and photo attached.
   Small. Recommend: yes, first; a real landmark on a bridge people pass often.
 - #16 "spot issue street" (approved and **fixed** 2026-12-30): humps over dry ground at (155, -398) and a crowd of traffic. Bridges with
   no water under or beside them lie flat (`gtamsBridgeDry`, 48 decks, 23 of them in C-10 where the harbour water is still to come);
@@ -398,7 +398,7 @@ coffeeshops, hotels and attractions per strip; expansion into West.
   counter and a line, open 9 to 20:30. One mesh for all copies. `gtamsStandList` (dam_kit.inc) is the table of stands for the whole
   city: Stubbe, Haringkar de Gigant, Frens, Haring & Zo and Jonk on their real spots, plus herring, hot dog and coffee stands on the
   squares; parks place theirs along the paths (`greens_kit.inc`). New tourist spots: add a row, no new meshes.
-- #18 "Jordaan Neighborhood": the narrow Jordaan streets round (-1275, -532) should feel like the photo: small shopfronts, striped awnings, benches
+- #18 "Jordaan Neighborhood" (approved 2026-12-31): the narrow Jordaan streets round (-1275, -532) should feel like the photo: small shopfronts, striped awnings, benches
   and flags at the door, brick paving, few cars. Debug report and photo attached. Medium. Recommend: yes, with awnings and fronts the game already has.
 - #22 "grafiiti tags" (closed on GitHub 2026-12-31 without a comment, not built: ask before starting): tags on alley walls, house doors and shutters, some stickers, mostly Red Light District, station area and outskirts; part of
   the surface, not stuck on. Request, no debug report needed; photos attached. Medium (shared textures). Recommend: yes, with #15, which needs graffiti too.
@@ -419,6 +419,17 @@ coffeeshops, hotels and attractions per strip; expansion into West.
 
 **OPTIONS and online radio, 2026-12-31:** separate volumes for music and effects (`volMusic`, `volFx`, 0..10, saved). The online radio
 is silent while the game is paused and as soon as the player leaves the vehicle (our own stations keep playing in the parked car).
+
+**Radio display (user, 2026-12-31, to do):** the game radio announces a station in the big banner at the top, the online radio in a small one
+at the bottom. Make them one:
+- Top banner: only the short RADIO ON / OFF / ONLINE notice, shown briefly as it is now.
+- Footer: what is playing, for BOTH radios (online names can be long). Less intrusive, and it stays on as long as the radio is on.
+
+**Bloemenmarkt (user, 2026-12-31, roadmap):** the flower market is iconic and must look much better than it does. New, more detailed stalls
+(`gtamsBloemenmarkt`, dam_kit.inc, Singel between Muntplein and Koningsplein), modelled after real photos: look them up first. It also needs
+tourists: people looking, buying and taking pictures by day.
+
+**Approved, not started:** #11 (Multatuli statue) and #18 (Jordaan look), user 2026-12-31, after the C-40 strip.
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
@@ -487,7 +498,7 @@ glasses, beard) is already the whole description, and `skaterLook()` + `gHeroOut
 saved player look slots in (careers then dress on top of it). Reuse the NPC wardrobe pieces
 (`roleLook`, `citizenLook`); a menu page with option rows and a live preview; saved with the game.
 
-**Open features, in order:** future-map zoning + map fog; Bloemenmarkt stalls; C-13 (Waterlooplein,
+**Open features, in order:** future-map zoning + map fog; Bloemenmarkt (see above); C-13 (Waterlooplein,
 x[-320,320] z[360,720]); place the facade library by district (`ASSETS.md` §10, user approval in
 the showcase first); C-14 review and C-15+ briefs; more bikes and tourist life; Street View style
 pass (Damrak first).
