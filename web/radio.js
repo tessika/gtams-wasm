@@ -230,7 +230,7 @@ window.WorldRadio = function (host) {
   setInterval(function () {
     if (!online && !cur && !mine.online) return;
     const want = isOpen ? 1 : host.level(), now = Date.now();
-    gain += (want - gain) * 0.35;
+    gain += (want - gain) * (want ? 0.35 : 0.6);  // paused, or out of earshot: gone in a moment
     if (want < 0.01 && gain < 0.03) gain = 0;
     au.volume = mine.vol * gain;
     au.muted = gain === 0;

@@ -47060,6 +47060,9 @@ struct Mixer {
     float hum = 0, crowd = 0, crowdPan = 0, leaves = 0, water = 0, crickets = 0, wind = 0, fall = 0, rain = 0, roof = 0, steam = 0, steamPan = 0, inside = 0,
           street = .5f, sub = 0, heli = 0, hydPan = 0, founPan = 0, radio = 0, radioPan = 0, radioDull = 0;
   } am;
+  std::atomic<int> volMusic{10}, volFx{7};  // OPTIONS, 0..10: tape, radios and theme; everything else
+  static float loud(int v) { return powf(v * .1f, 1.5f); }
+  float fxE = loud(7), musE = 1;
   float talk[2] = {}, talkPan[2] = {};
   uint32_t talkKey[2] = {};
   double talkPos[2] = {}, babPos = 0;
@@ -47206,6 +47209,12 @@ struct Mixer {
       te[k] = clampf(d * 2 / 340 * SR * (1.0f + .07f * k), 900, ECHO - 600);
       ge[k] = d < 85 ? .55f * smooth(85, 60, d) / (1 + d * .035f) : 0;
       if (fabsf(te[k] - eTap[k]) > 500) {
+    const float fx0 = ease(fxE, loud(volFx), 12), dfx = (fxE - fx0) * inv;
+    for (int i = 0; i < n; i++) {
+      const float u = fx0 + dfx * (i + 1);
+      for (float *b : {wl, wr, nl, nr, send, ech}) b[i] *= u;
+    }
+    ease(musE, loud(volMusic), 12);
         eGain[k] = std::max(0.f, eGain[k] - 6 * dt);
         if (eGain[k] <= 0) eTap[k] = te[k];
       } else {
@@ -47773,7 +47782,7 @@ struct Mixer {
     ease(sCut, lerp(.16f, .72f, sat(in.boom)), 6);
     const int SN = songUp.load(std::memory_order_acquire) ? (int)song.size() : 0;
     const int st = world ? (int)ST_OFF : station.load(std::memory_order_relaxed);
-    const float dk = 1.9f * (1 - .7f * (1 - duck));
+    const float dk = 1.9f * (1 - .7f * (1 - duck)) * musE;
     const float b0 = ease(g[6], music && world < 2 ? in.boom : 0.f, 5);
     const float th0 = ease(themeG, world > 1 ? 0.f : in.theme, 1.6f);
     const bool box = (g[6] > 0 || themeG > .001f) && SN > 4;
@@ -47906,15 +47915,16 @@ struct Mixer {
             orr += s * q.gr;
           }
         }
-      dl *= .62f;
-      dr *= .62f;
-      ol *= .62f;
-      orr *= .62f;
+      const float lv = .62f * fxE;
+      dl *= lv;
+      dr *= lv;
+      ol *= lv;
+      orr *= lv;
       nl[i] += dl;
       nr[i] += dr;
       wl[i] += ol;
       wr[i] += orr;
-      ech[i] += ec * .62f;
+      ech[i] += ec * lv;
       float m = dl + dr + ol + orr;
       send[i] += m * .20f;
     }
@@ -47972,7 +47982,7 @@ struct Audio : Mixer {
     tuned = gTime;
     radio.want.store(++serial << 8 | (world ? ST_OFF : st), std::memory_order_release);
   }
-  float radioLevel() const { return in.radio * (1 - .5f * in.radioDull); }
+  float radioLevel() const { return in.master > 0 ? in.radio * (1 - .5f * in.radioDull) * loud(volMusic) : 0; }  // master 0: paused
   // The car radio is an internet station, played by the page (web/radio.js) as loud as radioLevel says: our own stations
   // are silent and the studio composes nothing. While one is tried in the panel (2) the tape and the theme wait too.
   void setWorld(int on) {
@@ -78940,6 +78950,7 @@ struct SaveData {
     v.set("spots", spots, SPOT_N);
     v.num("lap", lap, 0, 3600);
     v.set("wanted", list, VK_N);
+  int volMusic = 10, volFx = 7;
     v.num("hour", hour, 0, 23.999);
     v.num("score", score, 0, 1e12);
     v.num("combo", combo, 0, 1e12);
@@ -78989,6 +79000,8 @@ struct SaveData {
     if (pick >= (int)rides.size()) pick = 0;
   }
 };
+    v.num("volume_music", volMusic, 0, 10);
+    v.num("volume_fx", volFx, 0, 10);
 static_assert(TAPE_N <= 64 && JUMP_N <= 64, "a set has 64 places");
 
 struct SaveOut {
@@ -79635,13 +79648,19 @@ struct Front {
     h = fmodf(h + 24, 24.f);
     return h < 5 ? 6 : h < 7.5f ? 0 : h < 11 ? 1 : h < 14 ? 2 : h < 17.6f ? 3 : h < 19.6f ? 4 : h < 23 ? 5 : 6;
   }
-  void option(int i, int d) {
+  // The rows as they are shown; the numbers are the options' own.
+  static int optAt(int row) { return row == 1 ? 9 : row > 1 ? row - 1 : 0; }
+  void option(int row, int d) {
+    const int i = optAt(row);
     static const float H[] = {6.2f, 9, 12.5f, 16, 18.4f, 21.3f, .5f};
     if (!d) d = 1;
     tick_(d > 0 ? 1.8f : 1.5f);
     switch (i) {
       case 0:
-        snd.music = !snd.music;
+        snd.volMusic = std::max(0, std::min(10, snd.volMusic + d));
+        break;
+      case 9:
+        snd.volFx = std::max(0, std::min(10, snd.volFx + d));
         break;
       case 1:
         shake = !shake;
@@ -79670,12 +79689,17 @@ struct Front {
         break;
     }
   }
-  static const int OPT_N = 9;
-  std::string optValue(int i) const {
+  static const int OPT_N = 10;
+  std::string optValue(int row) const {
+    const int i = optAt(row);
     static const char *D[] = {"DAWN", "MORNING", "NOON", "AFTERNOON", "GOLDEN HOUR", "NIGHT", "MIDNIGHT"}, *S[] = {"AS IT COMES", "CLEAR", "RAIN", "FOG"},
                       *G[] = {"SLOW", "EASY", "NORMAL", "QUICK", "FAST"}, *Q[] = {"LOW", "MEDIUM", "HIGH", "ULTRA"}, *T[] = {"AGX", "ACES"},
                       *B[] = {"OFF", "SUBTLE", "CINEMATIC"};
-    return i == 0   ? snd.music ? "ON" : "OFF"
+    if (i == 0 || i == 9) {
+      const int v = i ? snd.volFx : snd.volMusic;
+      return !v ? "OFF" : fmt("%d%%", v * 10);
+    }
+    return i == 0   ? ""
            : i == 1 ? shake ? "ON" : "OFF"
            : i == 2 ? invert ? "ON" : "OFF"
            : i == 3 ? G[gain]
@@ -79778,7 +79802,7 @@ struct Front {
          esc = in.hit[K_PAUSE] || (page != HOME && page != CHART && in.hit[K_HELP]);
     int dy = in.hit[K_DOWN] - in.hit[K_UP], dx = in.hit[K_RIGHT] - in.hit[K_LEFT];
     Act act = NOTHING;
-    if (in.hit[K_MUSIC]) option(0, 1);
+    if (in.hit[K_MUSIC]) snd.music = !snd.music, tick_();
     int at = over();
     if (page == CHART) {
       if (esc || in.hit[K_METHOD] || in.hit[K_HELP]) {
@@ -80001,7 +80025,7 @@ struct Front {
       ink.side(0, 0, W_ * .75f, H, C(Ink::NIGHT, .72f), C(Ink::NIGHT, 0));
     }
     const float bx = W_ < 760 ? 24 : 392, bw = std::min(W_ - bx - 44, 900.f), by = title ? (page == OPTIONS ? 176.f : 262.f) : 160.f,
-                bh = std::min(H - by - 74, page == OPTIONS ? 84 + OPT_N * 41 - 12.f
+                bh = std::min(H - by - 74, page == OPTIONS ? 84 + OPT_N * 39 - 12.f
                                            : page == STATS ? 404.f
                                                            : 999.f);
     if (title) {
@@ -80059,15 +80083,15 @@ struct Front {
     Hud::list(tab, x + 26, y + 84, w - 50, h - 92, z);
   }
   void options(float x, float y, float w) {
-    static const char *N[OPT_N] = {"Music", "Camera shake", "Invert look", "Mouse speed", "Time of day", "Weather", "Graphics", "Tone map", "Motion blur"};
-    static const int I[OPT_N] = {IC_RADIO, IC_TAPE, IC_CHEV, IC_ARROW, IC_SUN, IC_RAIN, IC_WRENCH, IC_FLAME, IC_TAPE};
+    static const char *N[OPT_N] = {"Music volume", "Effects volume", "Camera shake", "Invert look", "Mouse speed", "Time of day", "Weather", "Graphics", "Tone map", "Motion blur"};
+    static const int I[OPT_N] = {IC_RADIO, IC_CAR, IC_TAPE, IC_CHEV, IC_ARROW, IC_SUN, IC_RAIN, IC_WRENCH, IC_FLAME, IC_TAPE};
     ink.text(FN_STEN, 25, x + 28, y + 30, C(Ink::CAB), "HOW YOU LIKE IT");
     ink.checkRow(x + 22, y + 52, w - 44, 3.6f, .85f);
     // Value column shrinks on narrow panels so it never sits on top of the labels.
     const float vw = std::max(110.f, std::min(236.f, w - 250.f)), vx = x + w - vw - 30;
     valueX = vx + vw * .5f;
     for (int i = 0; i < OPT_N; i++) {
-      float yy = y + 84 + i * 41;
+      float yy = y + 84 + i * 39;
       bool on = i == opt;
       if (on) ink.box(x + 18, yy - 18, w - 36, 36, 8, C(0x34313b));
       ink.icon(I[i], x + 46, yy, 21, C(on ? Ink::CAB : Ink::PAPER));
@@ -80075,7 +80099,7 @@ struct Front {
       ink.box(vx, yy - 14, vw, 28, 6, C(on ? Ink::CAB : 0x24222a));
       ink.fit(FN_CAPS, 16, vx + vw * .5f, yy + .5f, C(on ? Ink::NIGHT : Ink::PAPER), optValue(i), vw - 46, 0);
       for (float s : {-1.f, 1.f}) ink.icon(IC_CHEV, vx + vw * .5f + s * (vw * .5f - 15), yy, 11, C(on ? Ink::NIGHT : Ink::DUST), Ink::Fx(), s * PI / 2);
-      spots.push_back({x + 18, yy - 20, w - 36, 40, 200 + i});
+      spots.push_back({x + 18, yy - 19, w - 36, 39, 200 + i});
     }
   }
   static std::string miles(double m) { return m * 6.2137e-4 < 10 ? fmt("%.2f mi", m * 6.2137e-4) : fmt("%.1f mi", m * 6.2137e-4); }
@@ -80319,6 +80343,8 @@ void Saves::options() const {
 void Saves::anew() {
   // A new game is a full reset: fresh state, player back at the start. Without the apply below the
   // old world (progress, cars, wanted level, score, hero where he stood) carried straight over.
+  d.volMusic = snd.volMusic;
+  d.volFx = snd.volFx;
   SaveData fresh;
   apply(fresh);
   if (front.startHour == held.hour) front.startHour = SaveData().hour;
@@ -80333,6 +80359,8 @@ std::array<long, 11> Saves::marks() const {
           (long)missions.beaten,
           (long)missions.raced,
           (long)(missions.best * 100),
+  snd.volMusic = d.volMusic;
+  snd.volFx = d.volFx;
           w,
           places.tapes,
           places.jumps,
