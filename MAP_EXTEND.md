@@ -451,6 +451,9 @@ baker uses all of them (`c13`, `c15`, `c30`, `c31`, `c32` are the current templa
   `tools/bake_gtams_boats.py`, then `tools/bake_gtams_houseboats.py` (it keeps clear of bridges and boat routes); `houseboats.inc` draws them.
 - **Coffeeshops** wear their name on one house only, the nearest street wall to the address (`gtamsCoffeeWall`); the Nieuwmarkt is excepted.
   `gtams_heights.fix` (no height in OSM: sheds, toilets, kiosks and park pavilions get 3 to 5 m, not a canal house).
+- **Buildings between two strips**: a strip leaves out a house none of its *own* streets passes, and its neighbour does the same at the seam.
+  After every strip run `tools/find_missing_buildings.py` (list) and with `--bake` (fills unit `FILL`, `fill_data.inc`): 620 houses were
+  missing this way, one whole block of the Prinsengracht among them.
 - **Bridges**: only `highway` ways become decks. Railway viaducts are not modelled.
 - **Bake again**: `python3 tools/rebake.py C14 C17 ...` bakes in that order and checks them side by side.
 - **Parks** `bake_gtams_greens.py` (after every strip): ponds are cut out of the lawn; a park named in `FENCED` gets its iron fence, open at

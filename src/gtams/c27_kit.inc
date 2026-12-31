@@ -200,4 +200,7 @@ void gtamsC27Far(float x0, float x1, float z0, float z1) {
   if (x1 < C27_X0 || x0 > C27_X1 || z1 < C27_Z0 || z0 > C27_Z1) return gtamsC27Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
   gtamsC27Baseline(x0, x1, z0, z1, false);
 }
-void gtamsHandMasses(float x0, float x1, float z0, float z1, bool fine) { gtamsC27Masses(x0, x1, z0, z1, fine, HAND_MASSES, HAND_MASSES_N); }
+void gtamsHandMasses(float x0, float x1, float z0, float z1, bool fine) { 
+  gtamsC27Masses(x0, x1, z0, z1, fine, HAND_MASSES, HAND_MASSES_N);
+  gtamsC27Masses(x0, x1, z0, z1, fine, FILL_MASSES, FILL_MASSES_N);  // buildings that fell between two strips (fill_data.inc)
+}

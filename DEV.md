@@ -413,6 +413,10 @@ coffeeshops, hotels and attractions per strip; expansion into West.
   (`gtamsQuayTrees`). Left for later: the individual famous houses of the Herengracht; small stone triangles in some quay walls.
 - #23 Vans: `VAN_BRAND`, three liveries.
 
+**Missing buildings, 2026-12-31** (user report, Prinsengracht at (-868, -697)): 620 real buildings in 265 places had fallen between strips
+(MAP_EXTEND 6.3b, `find_missing_buildings.py`); the row and the Centrale Markt are filled. Left out on purpose: the Vondelparkpaviljoen
+(a path runs through its footprint), 87 footprints that stand on a street and 14 over water.
+
 **OPTIONS and online radio, 2026-12-31:** separate volumes for music and effects (`volMusic`, `volFx`, 0..10, saved). The online radio
 is silent while the game is paused and as soon as the player leaves the vehicle (our own stations keep playing in the parked car).
 
