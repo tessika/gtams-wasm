@@ -1346,7 +1346,10 @@ void lmWesterkerk(const GtamsMass &b, float x0, float x1, float z0, float z1, bo
   const vec2 t{-1.f, 0.f}, out{t.y, -t.x};
   if (!lmIn({b.cx, b.cz}, x0, x1, z0, z1)) return;
   MB m = facade({A.x, 0, A.y}, {t.x, 0, t.y}, {out.x, 0, out.y});
-  const float TS = 12.f, WL = 53.f, BW = (WL - TS) / 7;  // the bays: the tower takes the first 12 m
+  // The body fills the footprint's whole length: a strip east of it was collision without walls, an invisible
+  // block beside the tower (user, 2026-12-31). TS starts a little west of the footprint's east edge so the
+  // east wall covers it exactly. The tower stands proud of the facade at this end instead.
+  const float TS = -0.3f, WL = 53.f, BW = (WL - TS) / 7;
   // ---- the body: wall, pilasters, two storeys of windows, string course and cornice
   m.st = wall;
   gfRect(m, TS, 0, WL, H, 0);
@@ -1403,7 +1406,7 @@ void lmWesterkerk(const GtamsMass &b, float x0, float x1, float z0, float z1, bo
   m.st = dark;
   m.cyl(wc + vec3{.12f, 0, 0}, wc + vec3{.15f, 0, 0}, 1.2f, 1.2f, fine ? 20 : 10, true);
   if (fine)
-    for (float s : {TS + 6.f, TS + 14.f, TS + 24.f, TS + 34.f}) {
+    for (float s : {16.f, 24.f, 32.f, 40.f}) {
       m.st = wall;
       m.bbox({s - .9f, H + 1.2f, -7.4f}, {s + .9f, H + 3.4f, -5.2f}, 1 | 2);
       m.st = slate;
@@ -1412,22 +1415,22 @@ void lmWesterkerk(const GtamsMass &b, float x0, float x1, float z0, float z1, bo
       gfRect(m, s - .45f, H + 1.6f, s + .45f, H + 3.f, -5.16f);
     }
   // ---- the tower at the east end: shaft, clock, belfry, cupola and crown
-  const float sc = 6.5f, zc = -6.f, TH = 40.f;  // the shaft flush with the facade at the east end, as in the photographs
+  const float sc = 6.5f, zc = -5.4f, TH = 40.f;  // the shaft at the east end, standing proud of the facade
   m.st = wall;
-  m.quad({.5f, 0, 0}, {12.5f, 0, 0}, {12.5f, TH, 0}, {.5f, TH, 0});
-  m.quad({12.5f, 0, -12}, {.5f, 0, -12}, {.5f, TH, -12}, {12.5f, TH, -12});
-  m.quad({.5f, 0, -12}, {.5f, 0, 0}, {.5f, TH, 0}, {.5f, TH, -12});
-  m.quad({12.5f, 0, 0}, {12.5f, 0, -12}, {12.5f, TH, -12}, {12.5f, TH, 0});
+  m.quad({.5f, 0, .6f}, {12.5f, 0, .6f}, {12.5f, TH, .6f}, {.5f, TH, .6f});
+  m.quad({12.5f, 0, -11.4f}, {.5f, 0, -11.4f}, {.5f, TH, -11.4f}, {12.5f, TH, -11.4f});
+  m.quad({.5f, 0, -11.4f}, {.5f, 0, .6f}, {.5f, TH, .6f}, {.5f, TH, -11.4f});
+  m.quad({12.5f, 0, .6f}, {12.5f, 0, -11.4f}, {12.5f, TH, -11.4f}, {12.5f, TH, .6f});
   m.st = trim;
   for (float s : {.5f, 12.5f})
-    for (float z : {0.f, -12.f}) m.bbox({s - .45f, 0, z - .45f}, {s + .45f, TH, z + .45f}, 8 | 4);
-  for (float y : {12.6f, 25.6f}) m.bbox({.1f, y, -.4f}, {12.9f, y + .5f, -11.6f}, 8 | 4);  // the string courses
+    for (float z : {.6f, -11.4f}) m.bbox({s - .45f, 0, z - .45f}, {s + .45f, TH, z + .45f}, 8 | 4);
+  for (float y : {12.6f, 25.6f}) m.bbox({.1f, y, .2f}, {12.9f, y + .5f, -11.8f}, 8 | 4);  // the string courses
   for (float y : {19.f, 27.f})  // the louvre openings, two on each visible face
     for (float s : {3.5f, 9.5f}) {
       m.st = dark;
-      gfRect(m, s - .8f, y, s + .8f, y + 4.4f, .06f);
+      gfRect(m, s - .8f, y, s + .8f, y + 4.4f, .66f);
       m.st = trim;
-      gfRect(m, s - 1.1f, y + 4.4f, s + 1.1f, y + 4.8f, .1f);
+      gfRect(m, s - 1.1f, y + 4.4f, s + 1.1f, y + 4.8f, .7f);
     }
   for (float s : {-.44f, 13.44f}) {  // and on the east and west faces
     m.st = dark;
@@ -1435,14 +1438,14 @@ void lmWesterkerk(const GtamsMass &b, float x0, float x1, float z0, float z1, bo
     m.quad({s, 27, -2.f}, {s, 27, -10.f}, {s, 31.4f, -10.f}, {s, 31.4f, -2.f});
   }
   m.st = trim;  // the clock: a white ring, a red face, two hands
-  m.cyl(vec3{sc, 32.5f, .1f}, vec3{sc, 32.5f, .5f}, 2.6f, 2.6f, fine ? 24 : 12, true);
+  m.cyl(vec3{sc, 32.5f, .7f}, vec3{sc, 32.5f, 1.1f}, 2.6f, 2.6f, fine ? 24 : 12, true);
   m.st = red;
-  m.cyl(vec3{sc, 32.5f, .52f}, vec3{sc, 32.5f, .58f}, 2.2f, 2.2f, fine ? 24 : 12, true);
+  m.cyl(vec3{sc, 32.5f, 1.12f}, vec3{sc, 32.5f, 1.18f}, 2.2f, 2.2f, fine ? 24 : 12, true);
   m.st = trim;
-  gfRect(m, sc - .1f, 32.5f, sc + .1f, 34.5f, .6f);
-  gfRect(m, sc, 32.4f, sc + 1.5f, 32.6f, .6f);
+  gfRect(m, sc - .1f, 32.5f, sc + .1f, 34.5f, 1.2f);
+  gfRect(m, sc, 32.4f, sc + 1.5f, 32.6f, 1.2f);
   m.st = trim;  // the cornice over the shaft, then the octagonal belfry with a column at every corner
-  m.bbox({.1f, TH, -.4f}, {12.9f, TH + 1.f, -11.6f}, 8 | 4);
+  m.bbox({.1f, TH, .2f}, {12.9f, TH + 1.f, -11.8f}, 8 | 4);
   const float BR = 5.f;
   vec2 cp[8];
   for (int i = 0; i < 8; i++) cp[i] = {sc + cosf(TAU * (i + .5f) / 8) * BR, zc + sinf(TAU * (i + .5f) / 8) * BR};
