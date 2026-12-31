@@ -1589,6 +1589,7 @@
     gtamsShops(x0, x1, z0, z1);
     gtamsRetailFronts(x0, x1, z0, z1);
     gtamsRedWindows(x0, x1, z0, z1, true);  // De Wallen (red.inc): before the houses, which then keep a plain ground floor there
+    gtamsSignalPoles(x0, x1, z0, z1, true);
     gtamsHouseFronts(x0, x1, z0, z1, true);  // the canal-house fronts (house_fronts.inc)
     gtamsStreetLife(x0, x1, z0, z1);
     gtamsStreetDress(x0, x1, z0, z1, true);
@@ -1601,6 +1602,43 @@
     lights.push_back({{-25, 4.2f, 70}, rgb(0xffd2a0), 14.f, .5f});
     gtamsWaag(true);
   }
+  // Dutch traffic lights: a grey pole with black and white bands, a black housing on a white-edged board; over the larger
+  // streets an arm carries a second one (posts: gtamsSignals, roads.inc).
+  void gtamsSignalPoles(float x0, float x1, float z0, float z1, bool fine) {
+    auto head = [&](MB &m, vec3 c) {
+      if (fine) {
+        m.st = S(0xf2f2ee, M_PLAIN, .5f);
+        m.box(c + vec3{-.115f, 0, 0}, {.008f, .62f, .30f});
+      }
+      m.st = S(0x101214, M_PLAIN, .5f);
+      m.box(c + vec3{-.1f, 0, 0}, {.01f, .58f, .26f});
+      m.box(c + vec3{-.05f, 0, 0}, {.06f, .46f, .16f});
+      if (!fine) return;
+      for (int i = -1; i <= 1; i++)
+        for (int k = 0; k < 6; k++) {  // the hoods
+          const float a = PI * k / 6 - .1f, e = PI * (k + 1) / 6 + .1f;
+          const vec3 p = c + vec3{.01f, i * .3f + sinf(a) * .13f, cosf(a) * .13f}, q = c + vec3{.01f, i * .3f + sinf(e) * .13f, cosf(e) * .13f};
+          m.quad(q, p, p + vec3{.17f, -.02f, 0}, q + vec3{.17f, -.02f, 0});
+        }
+    };
+    for (const GtamsSignalPost &s : gtamsSignalPosts) {
+      if (s.p.x < x0 || s.p.x >= x1 || s.p.z < z0 || s.p.z >= z1) continue;
+      MB m = mb();
+      m.X = mAt(s.p, atan2f(s.n.z, s.n.x));
+      const float H = s.arm > 0 ? 6.f : 3.4f;
+      m.st = S(0x8d9396, M_METAL, .5f, 0, .4f);
+      m.cyl({-.1f, 0, 0}, {-.1f, H, 0}, s.arm > 0 ? .085f : .06f, .055f, 8);
+      if (s.arm > 0) m.cyl({-.1f, 5.9f, -.1f}, {-.1f, 6.15f, s.arm + .2f}, .05f, .035f, 6), m.cyl({-.1f, 5.85f, s.arm}, {-.1f, 6.1f, s.arm}, .03f, .03f, 5);
+      if (fine)
+        for (int i = 0; i < 4; i++) {
+          m.st = S(i & 1 ? 0xf2f2ee : 0x17181a, M_PLAIN, .55f);
+          m.cyl({-.1f, .7f + i * .28f, 0}, {-.1f, .98f + i * .28f, 0}, .092f, .092f, 8, false);
+        }
+      head(m, {.1f, 2.75f, 0});
+      if (s.arm > 0) head(m, {.1f, 5.3f, s.arm});
+      if (fine) solid(SOL_CYL, s.p, {.1f, 0, .1f}, 0, 0, H, H, SF_METAL, true);
+    }
+  }
   void gtamsFar(float x0, float x1, float z0, float z1) {
     farView = true;
     gtamsGround(x0, x1, z0, z1, false);
@@ -1610,6 +1648,7 @@
     gtamsShops(x0, x1, z0, z1);
     gtamsRetailFronts(x0, x1, z0, z1);
     gtamsRedWindows(x0, x1, z0, z1, false);  // De Wallen (red.inc): before the houses, which then keep a plain ground floor there
+    gtamsSignalPoles(x0, x1, z0, z1, false);
     gtamsHouseFronts(x0, x1, z0, z1, false);  // the canal-house fronts (house_fronts.inc)
     gtamsStreetDress(x0, x1, z0, z1, false);
     if (gtamsOwnerTile(x0, x1, z0, z1)) gtamsWaag(false);

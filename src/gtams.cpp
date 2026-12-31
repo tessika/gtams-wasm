@@ -5934,7 +5934,7 @@ struct RoadMap {
   static constexpr float CYCLE = 44, G_AV = 22, G_ST = 14, YEL = 3, ALLRED = 1;
   Signal light(int nd, int phase, float t) const {
     const Junction &j = node[nd];
-    if (!j.signal) return SG_GREEN;
+    if (!j.signal || phase == 2) return SG_GREEN;  // 2: inside a junction of several nodes (gtamsSignals)
     float q = fmodf(t + j.off, CYCLE);
     if (q < 0) q += CYCLE;
     if (phase == 1) q -= G_AV + YEL + ALLRED;
@@ -13050,6 +13050,15 @@ struct Kit {
   // Lamp housings on the corner posts of a junction. The traffic system lights them.
   static void signalHeads(int node, std::vector<SignalHead> &out) {
     out.clear();
+#if GTAMS
+    for (const GtamsSignalPost &s : gtamsSignalPosts) {
+      if (s.node != node) continue;
+      const mat4 X = mAt(s.p, atan2f(s.n.z, s.n.x));
+      out.push_back({xform(X, {.1f, 2.75f, 0}), s.n, s.phase, false, s.p});
+      if (s.arm > 0) out.push_back({xform(X, {.1f, 5.3f, s.arm}), s.n, s.phase, false, s.p});
+    }
+    return;
+#endif
     const Junction &j = gMap.node[node];
     bool in[4] = {false, false, false, false};
     for (int l : j.in) {

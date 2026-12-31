@@ -1,5 +1,74 @@
 // Builds the A-01 road graph. Nieuwmarkt is a square, so the graph carries the
 // streets that touch it rather than a Manhattan lattice.
+#include "signals_data.inc"
+// A pole with lights at a stop line: foot, the way the lamps face (towards the drivers), how far its arm reaches over the
+// road, whose light it shows. Filled with the roads; drawn by Kit::gtamsSignalPoles, lit by Traffic::drawSignals.
+struct GtamsSignalPost {
+  vec3 p, n;
+  float arm;
+  int phase, node;
+};
+static std::vector<GtamsSignalPost> gtamsSignalPosts;
+// The large junctions get their lights (GTAMS_SIGNAL_AT, from OpenStreetMap). On our map such a junction is several road
+// nodes close together. Everything that drives into the group stops at its edge; the short stretches inside always have the
+// green (phase 2), so nobody is caught in the middle. One rhythm per group, its two phases along the axes of its own streets.
+static void gtamsSignals(RoadMap &m) {
+  gtamsSignalPosts.clear();
+  for (const GtamsSignalAt &g : GTAMS_SIGNAL_AT) {
+    if (g.x > -130 && g.x < 110 && g.z > -110 && g.z < 150) continue;  // the Nieuwmarkt stays as it is
+    std::vector<int> nd;
+    auto in = [&](int i) { return std::find(nd.begin(), nd.end(), i) != nd.end(); };
+    for (int i = 0; i < (int)m.node.size(); i++)
+      if (!m.node[i].signal && !m.node[i].in.empty() && len(flat(m.node[i].p - vec3{g.x, 0, g.z})) < clampf(g.r + 5, 16, 34)) nd.push_back(i);
+    struct Way {
+      int lane;
+      vec3 e, d;
+      float hw;
+    };
+    std::vector<Way> way;
+    vec2 ax{0, 0};
+    int big = 0;
+    for (int i : nd)
+      for (int l : m.node[i].in) {
+        if (in(m.lane[l].n0)) continue;
+        Way w{l, {}, {}, m.road[m.lane[l].road].hw};
+        w.e = m.at(l, m.lane[l].len, &w.d);
+        const float a = 2 * atan2f(w.d.z, w.d.x);
+        ax = ax + vec2{cosf(a), sinf(a)} * (w.hw * w.hw);
+        big += w.hw >= 3.2f;
+        way.push_back(w);
+      }
+    if (way.size() < 3 || big < 2) continue;  // small streets do without
+    const float axis = .5f * atan2f(ax.y, ax.x);
+    const vec3 A{cosf(axis), 0, sinf(axis)};
+    int sides[2] = {0, 0};
+    for (const Way &w : way) sides[fabsf(dot(w.d, A)) < .707f]++;
+    if (!sides[0] || !sides[1]) continue;  // nothing crosses here
+    for (int i : nd) {
+      m.node[i].signal = true;
+      m.node[i].off = fabsf(g.x * .37f + g.z * .61f);
+      for (int l : m.node[i].in)
+        if (in(m.lane[l].n0)) m.lane[l].phase = 2;
+    }
+    for (const Way &w : way) {
+      const int ph = fabsf(dot(w.d, A)) < .707f;
+      m.lane[w.lane].phase = ph;
+      const Lane &L = m.lane[w.lane];
+      const vec3 r{-w.d.z, 0, w.d.x};
+      const Road &rd = m.road[L.road];
+      const float off = rd.fwd.empty() ? 0 : rd.back.empty() && !rd.fwd.empty() ? rd.fwd[0] : 1.65f;
+      const vec3 q = w.e + r * std::max(1.4f, w.hw - off + .55f);
+      float x = q.x, z = q.z;
+      if (!gtamsAside(&x, &z, .35f)) continue;
+      const vec3 p{x, 0, z}, to = w.e - p;
+      const float side = dot(to, r) * -1.f;
+      if (len(p - q) > 7 || side < .8f || fabsf(dot(to, w.d)) > 5) continue;
+      bool dup = false;
+      for (const GtamsSignalPost &o : gtamsSignalPosts) dup |= len(o.p - p) < 2.5f && dot(o.n, w.d) < -.8f;
+      if (!dup) gtamsSignalPosts.push_back({p, w.d * -1.f, w.hw >= 3.2f ? clampf(side, 0, 7) : 0, ph, L.n1});
+    }
+  }
+}
 static void gtamsBuildRoads(RoadMap &m) {
   for (auto &g : m.grid)
     for (int &v : g) v = -1;
@@ -200,6 +269,7 @@ static void gtamsBuildRoads(RoadMap &m) {
   const int nS = m.node.empty() ? m.addNode({0, 0, 28}, 2, 2, false) : 0;
   for (auto &g : m.grid)
     for (int &v : g) v = nS;
+  gtamsSignals(m);  // before the turns are laid: a turn has the light of the lane it comes from
   m.connect();
   m.bin.assign(RoadMap::BX * RoadMap::BZ, {});
   for (int id = 0; id < (int)m.lane.size(); id++) {
