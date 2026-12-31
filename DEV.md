@@ -433,9 +433,14 @@ still needs a look in game before anyone builds. Dumps and their screenshots are
 - #31 "vondelpark lake" (-1678.4, 1403.4) on park and bike path: the lake should look like the photo. C-33 baked a pond for the
   park, so this reads as dressing rather than a new water body, though no water name sits within 90 m in the baked data. Small.
   Recommend: yes, after a screenshot of the spot.
-- #32 "westerkerk" (-1181.6, -228.8) on Prinsengracht at its west end: the church and its tower. Already on the roadmap as a
-  landmark to model (C-17 baked the strip; "Westerkerk with its tower" is listed under West). Medium. Recommend: yes, first of the
-  eight — a real landmark people pass often, and it needs no new system, only a builder like the other churches.
+- #32 "westerkerk" (-1181.6, -228.8) on Prinsengracht at its west end: the church and its tower. **Approved and built
+  2026-12-31.** The reporter stood on Prinsengracht, but the church's own footprint is at (-1112, -197): the OSM way 99205257,
+  baked as C17_MASS_2 (the same bbox and area), which no landmark claimed, so it drew as a plain box. `lmWesterkerk`
+  (landmarks.inc) draws it from the photographs: brick bays in white pilasters, two storeys of paned windows, a central bay under
+  a curved pediment, slate roofs, the low annex in front of the west end, and the tower with its clock, octagonal belfry, bulb
+  and imperial crown. **Closed on GitHub 2026-12-31** with a picture (build 1b078219ab94); the user
+  approved it after checking on 8777, including the invisible wall report that moved the front onto the
+  footprint's south edge. The square round it is dressed by `gtamsC17Square`.
 
 **Built from GitHub, 2026-12-31** (approved by the user, closed with a picture, build 541fc99f334e):
 - #13 Rijksmuseum, #14 Madame Tussauds and P&C, #21 Magna Plaza, #24 Noorderkerk: `landmarks2.inc`, one builder each (`lmRijks`,
@@ -476,6 +481,10 @@ down to the Amstelkanaal, with 8 hotels. The map audit takes over 30 minutes at 
 Open in row 1: ~~Concertgebouw~~ **built 2026-12-31** (build 54ffcc7c017b, DEV.md 7.2j), Obrechtkerk, Oranjekerk,
 Openluchttheater as landmarks; Okura tower and Hilton.
 The supermarkets the game adds in gaps are never renamed or dropped by a longer map (`bake_gtams_boards.py`).
+
+**Roadmap (tooling, user 2026-12-31):** scope `query_audit` to one area with `QA_BOX=x0,z0,x1,z1` so a
+strip or an area of interest can be validated in minutes with readable output; until then the whole-map
+audit is an extreme-case tool only, and build + smoke + the user's look on 8777 is the standing gate.
 
 **Radio display (user, 2026-12-31, to do):** the game radio announces a station in the big banner at the top, the online radio in a small one
 at the bottom. Make them one:
@@ -962,6 +971,11 @@ where it was: its only free qualifying wall is on the wrong (odd) side of Damstr
 - `run.sh` — gates: `retail_audit` (lists undrawn status-0 anchors and overlapping boards; fails
   if a must-draw anchor is missing) and `query_audit` (indexed == exact over the whole map).
   Also builds `anchor` and `probe` into `$TMPDIR/gtams_harness/`.
+  **The whole-map query audit is for extreme cases only (user, 2026-12-31):** at the grown map it ran for
+  an hour on half the cores and its output is unmanageable; agree with the user before ever running it.
+  The standing gate for a change is `./build.sh wasm` plus `tools/shots/smoke.sh`, then the user looks at
+  it on 8777. Scoping the audit to one area (`QA_BOX=x0,z0,x1,z1`) is on the roadmap below; until it
+  exists, a strip is validated by smoke and the retail gate, not by the whole-map audit.
 - `diff.sh [ref]` — rebuilds `ref` (default `main`) and the working tree, diffs every query
   answer and replays the real per-tile storefront pass; **fails on any change inside the
   pure-Nieuwmarkt zone**. Run it before every PR that touches `query.inc`, `kit.inc` or data.
