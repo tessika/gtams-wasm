@@ -141,6 +141,15 @@ brings back the default hero.
 - **Wheels** ("gira la moda"): head, top, bottom and shoes. The strips are cut from the generators
   that dress the street (`citizenLook`, `roleLook`, `castLook` ...), so new NPC clothes turn up by
   themselves. Never copy clothes or option lists into the page.
+- **Man | Woman** above the picture (`CharEditor::gender`): hair and beard change along and come back
+  when it is switched back. Surprise keeps the chosen one.
+- **Whole outfit** (`outfit`): the clothes, hat, shoes and bag of one model per name in `model`, on the
+  player's own body, face and hair. New roles and story characters join by themselves.
+- **Locks** (page, `charLocks`): bits 0-3 the wheels, 4 body and face; Spin and Surprise leave them alone.
+- **Undo** (page, `charMark` before every change): 60 steps; dragging one slider or colour is one step.
+- **Poses** (`stand`): the game's own walk, dance and fight clips. The figure twirls when clothes change and
+  turns its back while the bag or the print is being changed (`charLook`).
+- **Idle controls** are hidden: `CHAR_NEED` says which option of which field a control needs.
 - **Nobody edited** (`gHeroOwnOn` false): `skaterLook()` returns exactly the hero it always did.
 - **Careers**: the default hero changes clothes as before. An edited character chooses under
   "On a job, wear": *Work clothes* (the career's outfit on his own body, face and hair; no hat) or
@@ -171,7 +180,7 @@ version.
 (on foot, two wheels, car, and as taxi driver and courier); a few edited characters in the same
 places; reload; export, Default, import; a broken file (must say so and change nothing); a phone
 width. From the console: `Module._wasm_char_set(field, value)`, `_wasm_char_wheel(strip, steps)`,
-`_wasm_char_random()`, `_wasm_char_default()`.
+`_wasm_char_random(locks)`, `_wasm_char_outfit(1)`, `_wasm_char_gender(1)`, `_wasm_char_pose(0..4)`, `_wasm_char_default()`.
 
 ### 1.3 Live map
 
@@ -379,12 +388,38 @@ between stops; boats on the larger canals and near Centraal; Museumplein set pie
 coffeeshops, hotels and attractions per strip; expansion into West.
 
 **Proposed from GitHub (awaiting approval)** (triage only: nobody starts one before the user approves it by number):
-- (none; #9 "apple store" was approved and shipped on 2026-12-30)
+- #11 "multatuli statue": the bronze Multatuli bust on its red block on the Torensluis (-747, -201). Debug report and photo attached.
+  Small. Recommend: yes, first; a real landmark on a bridge people pass often.
+- #16 "spot issue street" (approved and **fixed** 2026-12-30): humps over dry ground at (155, -398) and a crowd of traffic. Bridges with
+  no water under or beside them lie flat (`gtamsBridgeDry`, 48 decks, 23 of them in C-10 where the harbour water is still to come);
+  the traffic graph keeps ways shorter than 8 m when they join two streets (`roads.inc`: 113 pieces became 21, the largest 628 -> 2404
+  roads); cycle paths lie on top. Left: pavement pieces on the asphalt at some junctions.
+- #17 "Stubbe Haring" (approved, **built** 2026-12-31): the herring stand (`gtamsHaringStand`, prop `PR_HARING`) with sellers, eaters at the
+  counter and a line, open 9 to 20:30. One mesh for all copies. `gtamsStandList` (dam_kit.inc) is the table of stands for the whole
+  city: Stubbe, Haringkar de Gigant, Frens, Haring & Zo and Jonk on their real spots, plus herring, hot dog and coffee stands on the
+  squares; parks place theirs along the paths (`greens_kit.inc`). New tourist spots: add a row, no new meshes.
+- #18 "Jordaan Neighborhood": the narrow Jordaan streets round (-1275, -532) should feel like the photo: small shopfronts, striped awnings, benches
+  and flags at the door, brick paving, few cars. Debug report and photo attached. Medium. Recommend: yes, with awnings and fronts the game already has.
+- #22 "grafiiti tags" (closed on GitHub 2026-12-31 without a comment, not built: ask before starting): tags on alley walls, house doors and shutters, some stickers, mostly Red Light District, station area and outskirts; part of
+  the surface, not stuck on. Request, no debug report needed; photos attached. Medium (shared textures). Recommend: yes, with #15, which needs graffiti too.
+
+**Built from GitHub, 2026-12-31** (approved by the user, closed with a picture, build 541fc99f334e):
+- #13 Rijksmuseum, #14 Madame Tussauds and P&C, #21 Magna Plaza, #24 Noorderkerk: `landmarks2.inc`, one builder each (`lmRijks`,
+  `lmTussauds`, `lmMagna`, `lmNoorder`) on the baked footprints. The Rijksmuseum's passage (hall, piers, glass walls, both gable
+  fronts) is drawn with the east half; the two thin OSM masses in it are retired. Reusable: `lmFront`, `lmArch`, `lmGable`, `lmHip`.
+- #15 Marnix Bowl: `gtamsMarnixBowl` (greens_kit.inc), from the existing ramps.
+- #19 Siberie: `siberie.inc`; a coffeeshop is one shop wide everywhere (`gtamsCoffeeShopAt`).
+- #20 Canals: 661 OSM houseboats (`houseboats.inc`), quay walls along water that runs past its map strip, elms on the quays
+  (`gtamsQuayTrees`). Left for later: the individual famous houses of the Herengracht; small stone triangles in some quay walls.
+- #23 Vans: `VAN_BRAND`, three liveries.
+
+**OPTIONS and online radio, 2026-12-31:** separate volumes for music and effects (`volMusic`, `volFx`, 0..10, saved). The online radio
+is silent while the game is paused and as soon as the player leaves the vehicle (our own stations keep playing in the parked car).
 
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
-   crossings/T-junctions, dead-end one-way stubs two-way; the car network remains 44 pieces
-   because the car-free centre splits it). Remaining:  and one-way direction
+   crossings/T-junctions, dead-end one-way stubs two-way; short ways between two
+   streets kept; the car network is 21 pieces, the largest holds nearly all of it). Remaining:  and one-way direction
    comes from the OSM drawing order, so traffic routes are mostly impossible and vehicles face the
    wrong way on one-ways (roadblocks). The GPS no longer uses it (`nav.inc`); traffic still does.
    Fix: split at crossings/T-junctions like `nav.inc`, real `oneway` tags from the bakers.
@@ -412,6 +447,9 @@ coffeeshops, hotels and attractions per strip; expansion into West.
 - **More hotels** across the city at the real locations of the major hotels in each area we build,
   and backfill the built areas that have none (hotels are buildings: `gtamsHotelOwnsWall`,
   `hotelDoor`, the `inns()` table).
+- **Game controllers** (user, 2026-12-31; players ask for it): support any gamepad through the browser's Gamepad API beside the
+  keyboard, which stays the primary control. A standard layout by default, every action remappable in the settings and saved with
+  them, dead zones, prompts that follow the device last used.
 - **Royal Palace:** remove the extra dark shape on the roof; the rear and sides need work so the
   building sits right in its surroundings (nothing fancy).
 
@@ -534,6 +572,8 @@ Not fixed (docs-only pass); each is a candidate `fix/` task:
 - Quiet canal streets park cars parallel on the quay side only, tight to that kerb, and leave the building side as a clear driving and walking lane. Narrow quays take compact cars and scooters. Traffic on those streets uses the open lane. See `src/gtams/query.inc` (`gtamsCanalSide`, `gtamsKerbPark`, `gtamsOpenLane`) and the parked-car loop in `src/gtams.cpp`.
 - Roads and bike paths stay free of fixed objects: lamps, trees, bins, racks, signals, plates, and bollards stand on the side. Loose clutter such as garbage bags may sit about. `gtamsAside` in `src/gtams/query.inc` pushes a fixed object off a carriageway or bike path. Parked cars stay on the quay kerb; they are not furniture.
 - People walk the sidewalk ribbons, and traffic uses the same lane logic as the original city, with street ends snapped onto shared junctions.
+- **Buses are solid (2026-12-31, `transit.inc`, `Vehicle::plough`).** A bus on its line is moved along its path, so the collision code never saw it and it drove through everything. Now it keeps right, brakes for what is ahead, honks, and after 1.5 s pushes vehicles out of its way at up to 3.5 m/s; empty bikes never stop it; walkers step aside; it waits 6 s for the player on foot, then creeps. A vehicle at rest must be kept awake near it (`idle = 0`), or `Garage::step` skips its contacts.
+- **For now nobody climbs out (`waterBounce`, user request 2026-12-31):** whoever ends up in the water, on foot, off a board or bike, or in a car, is thrown back onto the nearest pavement after 0.7 s. The canals are 1.0 m deep and `swim0` needs 1.15 m, so players stood on the bottom and could never climb. The rules in the next line (climbing, poison) are not reached while this is on.
 - Canals must be swimmable. Small canals, local span up to 38 m and quay rise under 3 m, are always climbable: jump against the wall to haul out, and ladders stay on those banks. Wide or tall water that cannot be climbed poisons the swimmer and respawns them on dry pavement near the fall. Houseboats wait until the larger canals.
 - A wipe during a roadie run does not clear the map or the directions. The player stands up near where they fell, and the current drop stays marked. Getting caught still ends the run.
 - While driving a bike, motorcycle, or car, Space is the brake. Hop, wall ride, motorcycle slide, and car handbrake sit on Alt, beside the spacebar. Space stays jump, ollie, and climb out when the player is not driving.
@@ -1034,6 +1074,24 @@ radios/
     station.json
     ...
 ```
+
+### Online radio (real internet stations, 2026-12-31)
+
+`web/radio.js` (loaded only when a player opens it, or chose online last time), opened by the radio icon beside the sound button or in TOOLS.
+Directory: Radio Browser (`de1/fi1/de2.api.radio-browser.info`, open, no key), answers kept a day in `localStorage.gtams_radio_dir`. Sound: one
+`<audio>` element, so the browser fetches and decodes off the game's thread; no server of ours, no dependency.
+
+- Only https streams in MP3 or AAC (GitHub Pages blocks http; HLS does not play everywhere). First list: the most played station per country.
+- **It is the car radio.** Its volume follows `wasm_radio_level()`, the same loudness the game's own car radio has: fades when the player walks
+  away, nothing on foot, nothing when the car burns or sinks. After 5 silent seconds, when muted or when the game sleeps, the connection closes.
+  In the open panel a station sounds as a preview (`wasm_world_radio(2)`: tape and theme wait; 1: only the car stations are silent; 0: game radio).
+- B at the wheel: My stations (or the list last played when there are none), then OFF, then the first again. On foot B stays the tape.
+- The choice (online, off, station, volume, favourites) is kept in `localStorage.gtams_radio` and resumed at the first key or touch.
+- Failures: a stalled stream gets one new try, then the next station; the failed one is left out for three days. Three in a row, or no network:
+  the game's own radio takes over, and the last good station is tried silently every 40 s until it plays. The choice stays online.
+- Artist and title only where the station allows it (about 1 in 5), read with one short request every 45 s.
+- Measured on the Mac: 60.5 fps with and without, frame p95/p99 16.7/16.8 ms. Not measured on phones. About 60 MB an hour at 128 kbit/s.
+- Privacy: the directory and the station see the player's internet address; the panel says so and nothing connects before the player chooses it.
 
 ## 9. History / handover log
 

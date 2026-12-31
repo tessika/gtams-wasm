@@ -197,18 +197,31 @@
         if (open) continue;
       }
       if (flip) std::swap(a, b);
-      vec3 a0{a.x, GTAMS_CANAL_BED, a.y}, b0{b.x, GTAMS_CANAL_BED, b.y}, b1{b.x, .18f, b.y}, a1{a.x, .18f, a.y};
-      wall.quad(a0, b0, b1, a1);
-      wall.quad(b0, a0, a1, b1);
       vec2 d = b - a;
       float L = len(d);
+      // In pieces: some outlines run 160 m straight, four tiles long, and such a wall went missing in front of the player.
+      const int pcs = std::max(1, (int)ceilf(L / 16));
+      auto piece = [&](int k, vec2 &u, vec2 &v) {
+        u = a + d * ((float)k / pcs), v = a + d * ((k + 1.f) / pcs);
+        return !offTile(std::min(u.x, v.x), std::max(u.x, v.x), std::min(u.y, v.y), std::max(u.y, v.y));
+      };
+      vec2 pu, pv;
+      for (int k = 0; k < pcs; k++) {
+        if (!piece(k, pu, pv)) continue;
+        const vec3 a0{pu.x, GTAMS_CANAL_BED, pu.y}, b0{pv.x, GTAMS_CANAL_BED, pv.y}, b1{pv.x, .18f, pv.y}, a1{pu.x, .18f, pu.y};
+        wall.quad(a0, b0, b1, a1);
+        wall.quad(b0, a0, a1, b1);
+      }
       if (L < .2f) continue;
       vec2 t = d * (1.f / L), outv{t.y, -t.x};
       vec2 mid = (a + b) * .5f;
       if (gtamsInWaterPoly(mid.x + outv.x * .4f, mid.y + outv.y * .4f)) outv = outv * -1.f;
-      vec2 ia = a - outv * .02f, ib = b - outv * .02f, oa = a + outv * .28f, ob = b + outv * .28f;
-      cope.quad({ia.x, .20f, ia.y}, {ib.x, .20f, ib.y}, {ob.x, .20f, ob.y}, {oa.x, .20f, oa.y});
-      cope.quad({oa.x, .20f, oa.y}, {ob.x, .20f, ob.y}, {ib.x, .20f, ib.y}, {ia.x, .20f, ia.y});
+      for (int k = 0; k < pcs; k++) {
+        if (!piece(k, pu, pv)) continue;
+        vec2 ia = pu - outv * .02f, ib = pv - outv * .02f, oa = pu + outv * .28f, ob = pv + outv * .28f;
+        cope.quad({ia.x, .20f, ia.y}, {ib.x, .20f, ib.y}, {ob.x, .20f, ob.y}, {oa.x, .20f, oa.y});
+        cope.quad({oa.x, .20f, oa.y}, {ob.x, .20f, ob.y}, {ib.x, .20f, ib.y}, {ia.x, .20f, ia.y});
+      }
       const bool bridge = gtamsOnBridge(mid.x, mid.y);
       const bool climbable = gtamsCanalClimbable(mid.x - outv.x * .9f, mid.y - outv.y * .9f);
       bool ladder = false;
@@ -217,7 +230,7 @@
         for (float s = walked; s < L - 2.f; s += 22.f)
           if (fabsf(L * .5f - s) < 1.3f) ladder = true;
       }
-      if (ladder) continue;
+      if (ladder && L < 30) continue;
       // Railing and wall in runs of about a metre, not one per edge tested at its middle: a long edge
       // ran its railing (and an invisible wall) straight across a bridge. None where both sides are
       // water (two canal outlines overlapping).
@@ -230,7 +243,7 @@
         bool open_ = false;
         if (k < cuts) {
           const vec2 c = a + t * (L * (k + .5f) / cuts), o = c + outv * .4f, q = c - outv * .4f;
-          open_ = !gtamsOnBridge(c.x, c.y) && !gtamsParkBank(o) && !(gtamsInWaterPoly(o.x, o.y) && gtamsInWaterPoly(q.x, q.y));
+          open_ = !offTile(c.x, c.x, c.y, c.y) && !gtamsOnBridge(c.x, c.y) && !gtamsParkBank(o) && !(gtamsInWaterPoly(o.x, o.y) && gtamsInWaterPoly(q.x, q.y));
         }
         if (open_ && from < 0) from = s0;
         if (open_ || from < 0) continue;
@@ -397,13 +410,17 @@
           gtamsFlatQuad(m, q[0], q[k], q[k + 1], e, y, true);
         }
   }
-  void gtamsRibbonSeg(MB &m, vec2 a, vec2 b, float width, float offset, float y) {
+  // Cycle paths lie on top of roads and pavements and run on through the crossings. Their white edge (kind -1) stops
+  // where it would run over another cycle path or a road, so meeting paths read as one surface.
+  static constexpr float GTAMS_CYCLE_Y = .071f;
+  void gtamsRibbonSeg(MB &m, vec2 a, vec2 b, float width, float offset, float y, int kind = 0) {
     vec2 d = b - a;
     float L = len(d);
     if (L < .15f) return;
     vec2 t = d * (1.f / L), nrm{-t.y, t.x};
     const float hw = width * .5f;
-    const bool side = fabsf(offset) > .01f;
+    const bool side = fabsf(offset) > .01f && kind != 1;
+    if (kind == 1 && y != GTAMS_CYCLE_Y) y += .015f;  // on a bridge deck: above the road ribbon there
     // the joint with the previous piece, when this one continues it
     if (len(a - ribLastB) < .05f && fabsf(ribLastW - width) < .01f && fabsf(ribLastOff - offset) < .01f && fabsf(ribLastY - y) < .002f &&
         dot(ribLastN, nrm) < .9995f) {
@@ -421,17 +438,26 @@
         gtamsPave(m, c0 + nrm * hw, c1 + nrm * hw, c1 - nrm * hw, c0 - nrm * hw, y);
       }
     };
+    if (kind == 1)  // a round end at both vertices closes the gaps at bends and where one way continues in the next
+      for (vec2 v : {a, b}) {
+        const vec2 c = v + nrm * offset;
+        const float q = hw * .7071f;
+        gtamsPave(m, c - t * q + nrm * q, c + nrm * hw, c - nrm * hw, c - t * q - nrm * q, y);
+        gtamsPave(m, c + nrm * hw, c + t * q + nrm * q, c + t * q - nrm * q, c - nrm * hw, y);
+        gtamsPave(m, c - t * hw, c - t * q + nrm * q, c - t * q - nrm * q, c - t * hw, y);
+        gtamsPave(m, c + t * q + nrm * q, c + t * hw, c + t * hw, c + t * q - nrm * q, y);
+      }
     if (!side) {
       piece(0, L);
       return;
     }
     // pavement / bike ribbon: draw the runs that stay off other streets' carriageways
-    const int n = std::max(1, (int)ceilf(L / 1.f));
+    const int n = std::max(1, (int)ceilf(L / (kind < 0 ? .25f : 1.f)));
     float run0 = -1;
     for (int i = 0; i < n; i++) {
       const float s0 = L * i / n, s1 = L * (i + 1) / n;
       const vec2 c = a + t * ((s0 + s1) * .5f) + nrm * offset;
-      const bool keep = !gtamsInCarriage(c.x, c.y);
+      const bool keep = kind < 0 ? !gtamsInCarriage(c.x, c.y, 0) && !gtamsInCyclePath(c.x, c.y) : !gtamsInCarriage(c.x, c.y);
       if (keep && run0 < 0) run0 = s0;
       if (!keep && run0 >= 0) piece(run0, s0), run0 = -1;
     }
@@ -493,7 +519,7 @@
                    : w.kind == 2 ? S(0x8d5346, M_PAVER, .9f)
                    : w.kind == 3 ? S(0x2c2e32, M_ASPHALT, .86f)
                                  : S(0x8e4638, M_PAVER, .92f);
-      float y = w.kind == 1 ? .050f : w.kind == 2 ? .068f : w.kind == 3 ? .040f : .038f;
+      float y = w.kind == 1 ? GTAMS_CYCLE_Y : w.kind == 2 ? .068f : w.kind == 3 ? .040f : .038f;
       MB m = mb();
       m.st = fin;
       for (int k = 0; k + 1 < w.n; k++) {
@@ -503,12 +529,12 @@
         vec2 mid = (a + b) * .5f;
         if (gtamsOnBridge(mid.x, mid.y, &by)) ry = by + .02f;
         else if (gtamsInWaterPoly(mid.x, mid.y) || gtamsInWaterPoly(a.x, a.y) || gtamsInWaterPoly(b.x, b.y)) continue;
-        gtamsRibbonSeg(m, a, b, w.width, w.offset, ry);
+        gtamsRibbonSeg(m, a, b, w.width, w.offset, ry, w.kind);
         if (w.kind == 1) {
           float side = w.offset >= 0 ? 1.f : -1.f;
           if (fabsf(w.offset) < .01f) side = 1.f;
           m.st = S(0xcfc6b8, M_STONE, .7f);
-          gtamsRibbonSeg(m, a, b, .16f, w.offset + side * (w.width * .5f + .08f), .074f);
+          gtamsRibbonSeg(m, a, b, .16f, w.offset + side * (w.width * .5f + .08f), .074f, -1);
           m.st = fin;
         }
       }
@@ -687,8 +713,8 @@
   static bool gtamsOwnerTile(float x0, float x1, float z0, float z1) {
     return GTAMS_SPAWN.x >= x0 && GTAMS_SPAWN.x < x1 && GTAMS_SPAWN.z >= z0 && GTAMS_SPAWN.z < z1;
   }
-  // The named board of the real coffeeshop closest to a street point, -1 when none is close.
-  static int gtamsCoffeeFasciaAt(float x, float z) {
+  // The real coffeeshop closest to a street point (GTAMS_SHOPS index), -1 when none is close, and its named board.
+  static int gtamsCoffeeShopAt(float x, float z) {
     fascias();  // makes sure the named boards exist
     int best = -1;
     float bd = 13.f * 13.f;
@@ -696,12 +722,46 @@
       if (gtamsCoffeeOf[i] < 0) continue;
       float dx = GTAMS_SHOPS[i].x - x, dz = GTAMS_SHOPS[i].z - z;
       float d = dx * dx + dz * dz;
-      if (d < bd) {
-        bd = d;
-        best = gtamsCoffeeOf[i];
-      }
+      if (d < bd) bd = d, best = i;
     }
     return best;
+  }
+  static int gtamsCoffeeFasciaAt(float x, float z) {
+    const int i = gtamsCoffeeShopAt(x, z);
+    return i < 0 ? -1 : gtamsCoffeeOf[i];
+  }
+  // The house a coffeeshop is in: the one with the street wall nearest to its address that can take a front.
+  static const GtamsMass *gtamsCoffeeWall(int shop) {
+    static const std::vector<const GtamsMass *> v = [] {
+      std::vector<const GtamsMass *> o(GTAMS_SHOPS_N, nullptr);
+      std::vector<float> best(GTAMS_SHOPS_N, 13.f * 13.f);
+      for (const GtamsUnit &u : GTAMS_UNITS) {
+        if (!u.fronts) continue;
+        for (int i = 0; i < u.massN; i++) {
+          const GtamsMass &b = u.masses[i];
+          if (b.h < 6.f) continue;
+          int near = -1;
+          for (int s = 0; s < GTAMS_SHOPS_N && near < 0; s++)
+            if (fabsf(GTAMS_SHOPS[s].x - b.cx) < 60 && fabsf(GTAMS_SHOPS[s].z - b.cz) < 60) near = s;
+          if (near < 0 || gtamsLandmarkOf(b) >= 0) continue;
+          for (int e = 0; e < b.n; e++) {
+            const vec2 a = b.p[e], d = b.p[(e + 1) % b.n] - a, mid = a + d * .5f;
+            const float w = len(d);
+            const int s = w < 4.4f ? -1 : gtamsCoffeeShopAt(mid.x, mid.y);
+            if (s < 0) continue;
+            const float q = (mid.x - GTAMS_SHOPS[s].x) * (mid.x - GTAMS_SHOPS[s].x) + (mid.y - GTAMS_SHOPS[s].z) * (mid.y - GTAMS_SHOPS[s].z);
+            if (q >= best[s]) continue;
+            vec2 in = vec2{-d.y, d.x} * (1.f / w);
+            if (gtamsArea(b.p, b.n) < 0) in = in * -1.f;
+            const vec2 out = mid - in * 2.2f;
+            if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y) || gtamsStreetDist(out.x, out.y) > u.shopStreetReach || gtamsStreetCorridor(out.x, out.y) < 6.2f) continue;
+            best[s] = q, o[s] = &b;
+          }
+        }
+      }
+      return o;
+    }();
+    return shop < 0 ? nullptr : v[shop];
   }
   // Sanity check: is this wall point already spoken for by a branded retail front? Branded fronts
   // (the real businesses) own their walls; the random block fronts below must not double-allocate
@@ -755,6 +815,10 @@
     // belongs on a street wide enough to take it. Narrow alleys and stegen are houses: plain
     // brick, door, window, no storefront. The corridor gate keeps fronts off those walls.
     const float shopCorridorMin = 6.2f;
+    auto oneFront = [&](const GtamsMass &b, vec2 mid) {
+      if (mid.x > -130 && mid.x < 110 && mid.y > -110 && mid.y < 150) return true;
+      return gtamsCoffeeWall(gtamsCoffeeShopAt(mid.x, mid.y)) == &b;
+    };
     auto place = [&](const GtamsMass &b, int e, float streetReach) {
       vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
       float w = len(d);
@@ -794,7 +858,8 @@
       // McDonald's or a Gucci on any wall.
       int fascia = (b.seed + e) % std::min(fasN, GTAMS_GENERIC_FASCIA);
       if (const int tb = gtamsTradeBoard(mid, b.seed + e); tb >= 0) fascia = tb;
-      const int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
+      int cf = gtamsCoffeeFasciaAt(mid.x, mid.y);  // a real coffeeshop wears its own name
+      if (cf >= 0 && !oneFront(b, mid)) cf = -1;
       if (cf < 0 && gtamsRedLight(mid.x, mid.y) && gfHash(b.seed, e + 31u) % 100 < 72) return;  // De Wallen: red windows instead (red.inc)
       if (cf < 0 && gtamsOnHomeStreet(mid, inward)) return;
       if (cf >= 0) fascia = cf;
@@ -804,9 +869,17 @@
       gtamsShopMids.push_back(mid);
       placed++;
     };
+    // A coffeeshop is one shop: only the house nearest to its address wears the name (it used to be every front within
+    // 13 m). The Nieuwmarkt keeps its fronts as they are. That house goes first, so a full tile never drops it.
+    auto coffeeHouse = [&](const GtamsMass &b, int e) {
+      const vec2 mid = (b.p[e] + b.p[(e + 1) % b.n]) * .5f;
+      const int s = mid.x > -130 && mid.x < 110 && mid.y > -110 && mid.y < 150 ? -1 : gtamsCoffeeShopAt(mid.x, mid.y);
+      return s >= 0 && gtamsCoffeeWall(s) == &b;
+    };
     // Budget per tile: the dense corridor fills every viable front, a normal tile keeps its ten.
     const int cap = gtamsCorridorDense((x0 + x1) * .5f, (z0 + z1) * .5f) ? 48 : 10;
     // One pass per area, in registry order; each area's own cap and street reach (GTAMS_UNITS).
+    for (const bool coffee : {true, false})
     for (const GtamsUnit &u : GTAMS_UNITS) {
       if (!u.fronts) continue;
       const int ucap = std::min(cap, u.shopCap);
@@ -814,7 +887,8 @@
         const GtamsMass &b = u.masses[i];
         if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;
         if (b.h < 6.f || gtamsLandmarkOf(b) >= 0) continue;  // no random shopfronts on a landmark
-        for (int e = 0; e < b.n && placed < ucap; e++) place(b, e, u.shopStreetReach);
+        for (int e = 0; e < b.n && placed < ucap; e++)
+          if (coffee == coffeeHouse(b, e)) place(b, e, u.shopStreetReach);
       }
     }
   }
@@ -1206,6 +1280,41 @@
     if (gtamsHitsTile(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N, x0, x1, z0, z1)) quay(GTAMS_KLOVENIERSBURGWAL, GTAMS_KLOVENIERSBURGWAL_N);
     for (int i = 0; i < GTAMS_WATERS_N && trees < 8; i++)
       if (gtamsHitsTile(GTAMS_WATERS[i].p, GTAMS_WATERS[i].n, x0, x1, z0, z1)) quay(GTAMS_WATERS[i].p, GTAMS_WATERS[i].n);
+  }
+  // The elms along every canal outside the Nieuwmarkt area (gtamsStreetLife plants that one): at the very edge, two
+  // cars apart, clear of the road, the cycle path, the bridges and the houses that stand in the water.
+  void gtamsQuayTrees(float x0, float x1, float z0, float z1) {
+    int trees = 0;
+    static const vec2 square[] = {{-920, -780}, {-911, -782}, {-902, -784}, {-894, -785}, {-899, -776}, {-904, -767}, {-909, -758}, {-914, -749}, {-918, -741}, {-918, -756}, {-912, -769}, {-925, -746}};  // Noordermarkt
+    for (const vec2 &q : square)
+      if (q.x >= x0 && q.x < x1 && q.y >= z0 && q.y < z1 && !gtamsOnTravel(q.x, q.y, .6f) && !gtamsInsideMass(q.x, q.y)) prop(PR_TREE_A + (int)(-q.x) % 3, {q.x, .04f, q.y}, (float)((int)-q.y % 6));
+    for (const GtamsUnit &u : GTAMS_UNITS) {
+      if (u.slot == 0) continue;
+      for (int i = 0; i < u.waterN; i++) {
+        const GtamsWater &w = u.waters[i];
+        if (!w.p || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
+        for (int e = 0; e < w.n; e++) {
+          const vec2 a = w.p[e], b = w.p[(e + 1) % w.n], d = b - a;
+          const float L = len(d);
+          if (L < 5.f || std::max(a.x, b.x) < x0 - 2 || std::min(a.x, b.x) > x1 + 2 || std::max(a.y, b.y) < z0 - 2 || std::min(a.y, b.y) > z1 + 2) continue;
+          const vec2 t = d * (1.f / L);
+          vec2 o{-t.y, t.x};
+          const vec2 m = (a + b) * .5f + o * .5f;
+          if (gtamsInWaterPoly(m.x, m.y)) o = o * -1.f;
+          const int n = std::max(1, (int)(L / 12.f));
+          for (int k = 0; k < n; k++) {
+            const vec2 at = a + d * ((k + .5f) / n), c = at + o * 1.05f, h = at + o * 3.5f, r = t * 5.f;
+            if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
+            const unsigned q = gfHash((unsigned)(int)(c.x * 4), (unsigned)(int)(c.y * 4));
+            if (q % 7 == 0 || (gLite > 1 && q & 1)) continue;
+            if (gtamsInWaterPoly(c.x, c.y) || gtamsOnTravel(c.x, c.y, .45f) || gtamsInsideMass(c.x, c.y) || gtamsInsideMass(h.x, h.y)) continue;
+            if (gtamsOnBridge(c.x, c.y) || gtamsOnBridge(c.x + r.x, c.y + r.y) || gtamsOnBridge(c.x - r.x, c.y - r.y)) continue;
+            prop(PR_TREE_A + (int)((q >> 4) % 3), {c.x, .04f, c.y}, (float)(q % 6));
+            if (++trees >= 10) return;
+          }
+        }
+      }
+    }
   }
   static bool gtamsOnCycle(float x, float z) {
     for (const GtamsUnit &u : GTAMS_UNITS)

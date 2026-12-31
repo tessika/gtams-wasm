@@ -10,7 +10,7 @@
                    : w.kind == 2 ? S(0x8d5346, M_PAVER, .9f)
                    : w.kind == 3 ? S(0x2c2e32, M_ASPHALT, .86f)
                                  : S(0x8e4638, M_PAVER, .92f);
-      float y = w.kind == 1 ? .050f : w.kind == 2 ? .068f : w.kind == 3 ? .040f : .038f;
+      float y = w.kind == 1 ? GTAMS_CYCLE_Y : w.kind == 2 ? .068f : w.kind == 3 ? .040f : .038f;
       MB m = mb();
       m.st = fin;
       for (int k = 0; k + 1 < w.n; k++) {
@@ -20,12 +20,12 @@
         vec2 mid = (a + b) * .5f;
         if (gtamsOnBridge(mid.x, mid.y, &by)) ry = by + .02f;
         else if (gtamsInWaterPoly(mid.x, mid.y) || gtamsInWaterPoly(a.x, a.y) || gtamsInWaterPoly(b.x, b.y)) continue;
-        gtamsRibbonSeg(m, a, b, w.width, w.offset, ry);
+        gtamsRibbonSeg(m, a, b, w.width, w.offset, ry, w.kind);
         if (w.kind == 1) {
           float side = w.offset >= 0 ? 1.f : -1.f;
           if (fabsf(w.offset) < .01f) side = 1.f;
           m.st = S(0xcfc6b8, M_STONE, .7f);
-          gtamsRibbonSeg(m, a, b, .16f, w.offset + side * (w.width * .5f + .08f), .074f);
+          gtamsRibbonSeg(m, a, b, .16f, w.offset + side * (w.width * .5f + .08f), .074f, -1);
           m.st = fin;
         }
       }
@@ -179,10 +179,10 @@
     gtamsC01Masses(x0, x1, z0, z1, fine);
   }
   void gtamsC01Near(float x0, float x1, float z0, float z1) {
-    if (x1 < C01_X0 || x0 > C01_X1 || z1 < C01_Z0 || z0 > C01_Z1) return;
+    if (x1 < C01_X0 || x0 > C01_X1 || z1 < C01_Z0 || z0 > C01_Z1) return gtamsC01Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
     gtamsC01Baseline(x0, x1, z0, z1, true);
   }
   void gtamsC01Far(float x0, float x1, float z0, float z1) {
-    if (x1 < C01_X0 || x0 > C01_X1 || z1 < C01_Z0 || z0 > C01_Z1) return;
+    if (x1 < C01_X0 || x0 > C01_X1 || z1 < C01_Z0 || z0 > C01_Z1) return gtamsC01Waters(x0, x1, z0, z1);  // a canal runs on past the strip that baked it
     gtamsC01Baseline(x0, x1, z0, z1, false);
   }

@@ -2,7 +2,7 @@
 // Global scope, after query.inc: the shop passes and the harness ask gtamsLandmarkOf too.
 #include <unordered_map>
 
-enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS, LM_BEURS, LM_BIJENKORF, LM_INDUSTRIA, LM_BEURSPLEIN5, LM_HIRSCH, LM_PARADISO };  // retired: a superseded mass, drawn by nothing
+enum GtamsLandmarkStyle { LM_PALACE, LM_CENTRAAL, LM_SHED, LM_RETIRED, LM_CHURCH, LM_THEATRE, LM_AMERICAN, LM_RIJKS, LM_BEURS, LM_BIJENKORF, LM_INDUSTRIA, LM_BEURSPLEIN5, LM_HIRSCH, LM_PARADISO, LM_NOORDER, LM_MAGNA, LM_TUSSAUDS, LM_ANNEXE };  // retired: a superseded mass, drawn by nothing
 struct GtamsLandmark {
   const char *name;
   const char *unit;  // the unit whose mass it claims (GTAMS_UNITS tag), nullptr: any
@@ -24,6 +24,12 @@ static const GtamsLandmark *gtamsLandmarks(int &n) {
       {"Paradiso", "C30", -1122.f, 1178.f, 500.f, LM_PARADISO},
       {"Rijksmuseum west", "C31", -1043.f, 1415.f, 3000.f, LM_RIJKS},  // the building is two halves either side of its passage
       {"Rijksmuseum east", "C31", -1000.f, 1415.f, 3000.f, LM_RIJKS},
+      {"Rijksmuseum passage west", "C31", -1033.f, 1414.7f, 150.f, LM_RETIRED},  // its piers and glass: drawn with the east half
+      {"Rijksmuseum passage east", "C31", -1025.6f, 1420.4f, 150.f, LM_RETIRED},
+      {"Noorderkerk", "C16", -946.6f, -769.f, 800.f, LM_NOORDER},
+      {"Noorderkerk annexe", "C16", -926.f, -775.f, 20.f, LM_ANNEXE},
+      {"Magna Plaza", "C11", -705.f, -10.f, 2000.f, LM_MAGNA},
+      {"Madame Tussauds and P&C", "C09", -533.f, 18.f, 800.f, LM_TUSSAUDS},
       {"Amsterdam Centraal", "C06", 0.f, -630.f, 15000.f, LM_CENTRAAL},
       {"Centraal train shed", "C06", 61.f, -738.f, 15000.f, LM_SHED},
       // C-03 baked the station and its sheds as one 40 m stone monolith; C-06 re-baked them as the
@@ -31,6 +37,11 @@ static const GtamsLandmark *gtamsLandmarks(int &n) {
       {"C-03 station monolith", "C03", 0.f, -630.f, 40000.f, LM_RETIRED},
       // C-06's placeholder tower block (60 m) inside the station footprint: the towers are modelled.
       {"C-06 placeholder tower", "C06", -6.8f, -614.4f, 10.f, LM_RETIRED},
+      // Food stands that OSM has as little buildings: the stand itself is drawn there (gtamsStandList).
+      {"Stubbe Haring", "C04", -416.2f, -703.9f, 5.f, LM_RETIRED},
+      {"Haringkar de Gigant", "C17", -1120.f, -162.2f, 5.f, LM_RETIRED},
+      {"Haring & Zo", "C11", -674.4f, 5.9f, 5.f, LM_RETIRED},
+      {"Haringhandel Jonk", "C12", -651.5f, 432.4f, 5.f, LM_RETIRED},
   };
   n = (int)(sizeof L / sizeof L[0]);
   return L;
@@ -49,9 +60,16 @@ static int gtamsLandmarkOf(const GtamsMass &b, bool *drawer = nullptr) {
     int n;
     const GtamsLandmark *L = gtamsLandmarks(n);
     std::vector<bool> taken(n, false);
+    int boat = 0;
+    while (L[boat].style != LM_RETIRED) boat++;
     for (const GtamsUnit &u : GTAMS_UNITS)
       for (int i = 0; i < u.massN; i++) {
         const GtamsMass &m = u.masses[i];
+        // OSM's houseboats came through as 15 m blocks standing in the canal: houseboats.inc draws the real ones.
+        if (m.h > 14.8f && m.h < 15.f && gtamsLmArea(m.p, m.n) < 420.f && gtamsInWaterPoly(m.cx, m.cz)) {
+          claim[&m] = boat * 2 + 1;
+          continue;
+        }
         for (int l = 0; l < n; l++)
           if ((!L[l].unit || !strcmp(L[l].unit, u.tag)) && gtamsPointIn(L[l].x, L[l].z, m.p, m.n) && gtamsLmArea(m.p, m.n) >= L[l].minArea) {
             claim[&m] = l * 2 + (taken[l] ? 0 : 1);

@@ -32,6 +32,7 @@ struct GtamsBBox {
 };
 struct GtamsBoxIndex {
   std::vector<GtamsBBox> mass, massIn, way, water, bridge;
+  std::set<const GtamsBridge *> dry;  // bridges over dry ground: laid flat
   int mOff[64] {}, wOff[64] {}, brOff[64] {}, waOff[64] {};  // one per GTAMS_UNITS slot (room to grow)
   GtamsBBox gel {}, klv {}, square {}, waag {};
 };
@@ -141,6 +142,22 @@ static GtamsBBox gtamsPolyBox(const vec2 *p, int n, float pad) {
 // ask "is this point inside"); ways and bridges are boxes around every offset segment inflated by the
 // widest threshold any caller uses (offset + half width + search reach), so a box miss is a proof no
 // answer exists. Waters carry their own pads. Called once at boot from World::init.
+static bool gtamsInWaterPoly(float x, float z);
+static bool gtamsBridgeWet(const GtamsBridge &b) {
+  for (int k = 0; k + 1 < b.n; k++) {
+    const vec2 d = b.p[k + 1] - b.p[k];
+    const float L = len(d);
+    if (L < .01f) continue;
+    const vec2 t = d * (1.f / L), nrm{-t.y, t.x};
+    const float side = b.width * .5f + 2.5f;
+    for (float s = 0; s <= L; s += .5f)
+      for (float o = -1; o <= 1; o += .25f) {
+        const vec2 q = b.p[k] + t * s + nrm * (o * side);
+        if (gtamsInWaterPoly(q.x, q.y)) return true;
+      }
+  }
+  return false;
+}
 static void gtamsBuildIndex() {
   if (giReady) return;
   giReady = true;
@@ -198,7 +215,13 @@ static void gtamsBuildIndex() {
       if (k == 0 || k == 3 || k == 4 || (k == 2 && U.ways[i].width >= 3.2f)) gcStreet.add(gi.way[gi.wOff[U.slot] + i], u << 16 | i);
     }
   }
+  // A bridge with no water under or beside its deck (its water is not built yet, or it spans a railway or a road) lies
+  // flat, as plain street: a hump there stood on flat ground and people went through it (issue 16).
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.bridgeN; i++)
+      if (u.bridges[i].p && !gtamsBridgeWet(u.bridges[i])) gi.dry.insert(&u.bridges[i]);
 }
+static bool gtamsBridgeDry(const GtamsBridge &b) { return gi.dry.count(&b) > 0; }
 static float gtamsBridgeSpan(const GtamsBridge &b) {
   float L = 0;
   for (int k = 0; k + 1 < b.n; k++) L += len(b.p[k + 1] - b.p[k]);
@@ -214,6 +237,7 @@ static float gtamsBridgeU(const GtamsBridge &b, int k, float t) {
 static float gtamsBridgeDeckY(const GtamsBridge &b, float u) {
   float crown = WATER_Y + b.clear + GTAMS_BRIDGE_DECK;
   float end = .08f;
+  if (gtamsBridgeDry(b)) return .026f;  // under every street ribbon: it only paves what they leave open
   return end + (std::max(crown, end) - end) * sinf(sat(u) * PI);
 }
 // Soffit springs from just above the water and reaches the published clearance at the crown.
@@ -229,7 +253,7 @@ static bool gtamsOnBridge(float x, float z, float *yOut = nullptr) {
     for (int i = 0; i < n; i++) {
       const GtamsBridge &b = bridges[i];
       if (b.n < 2 || !b.p) continue;
-      if (!gtamsBoxHit(gi.bridge[off + i], x, z)) continue;
+      if (!gtamsBoxHit(gi.bridge[off + i], x, z) || gtamsBridgeDry(b)) continue;
       for (int k = 0; k + 1 < b.n; k++) {
         float t = 0, d = gtamsSegDist(x, z, b.p[k], b.p[k + 1], t);
         if (d < b.width * .5f + .35f && d < best) {
@@ -527,7 +551,8 @@ static bool gtamsAside(float *x, float *z, float margin) {
 // Inside a carriageway's paved width (less `inset`)? Pavement and bike ribbons lie outside their own
 // street's carriageway by construction, so a ribbon point this returns true for lies on ANOTHER
 // street's road: a junction crossing that the ribbon must not paint over (gtamsRibbonSeg).
-static bool gtamsInCarriage(float x, float z, float inset = .3f) {
+template <bool CYCLE>  // the carriageways, or the cycle paths
+static bool gtamsInRibbons(float x, float z, float inset) {
   // A grid of 8 m cells holding the carriageway segments that reach into each, built once.
   struct Seg {
     vec2 a, b;
@@ -544,9 +569,11 @@ static bool gtamsInCarriage(float x, float z, float inset = .3f) {
     for (const GtamsUnit &u : GTAMS_UNITS)
       for (int i = 0; i < u.wayN; i++) {
         const GtamsWay &w = u.ways[i];
-        if (!gtamsCarriage(w.kind) || fabsf(w.offset) > .01f) continue;
+        if (CYCLE ? w.kind != 1 : !gtamsCarriage(w.kind) || fabsf(w.offset) > .01f) continue;
         for (int k = 0; k + 1 < w.n; k++) {
-          const Seg sg{w.p[k], w.p[k + 1], w.width * .5f};
+          const vec2 d = w.p[k + 1] - w.p[k];
+          const vec2 off = CYCLE ? vec2{-d.y, d.x} * (w.offset / std::max(len(d), 1e-3f)) : vec2{0, 0};
+          const Seg sg{w.p[k] + off, w.p[k + 1] + off, w.width * .5f};
           const int id = (int)segs.size();
           segs.push_back(sg);
           const int i0 = (int)floorf((std::min(sg.a.x, sg.b.x) - sg.r - X0) / C), i1 = (int)floorf((std::max(sg.a.x, sg.b.x) + sg.r - X0) / C);
@@ -566,6 +593,8 @@ static bool gtamsInCarriage(float x, float z, float inset = .3f) {
   }
   return false;
 }
+static bool gtamsInCarriage(float x, float z, float inset = .3f) { return gtamsInRibbons<false>(x, z, inset); }
+static bool gtamsInCyclePath(float x, float z, float inset = .03f) { return gtamsInRibbons<true>(x, z, inset); }
 static float gtamsStreetDist(float x, float z) {
   float best = 1e9f;
   auto scan = [&](const GtamsWay *ways, int n, int off) {

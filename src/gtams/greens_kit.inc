@@ -190,23 +190,107 @@ void gtamsParkScatter(const GtamsMass &g, float x0, float x1, float z0, float z1
       }
       if (best > 9.f || at.x < x0 || at.x >= x1 || at.y < z0 || at.y >= z1 || !clear(at) || pathGap(at, nullptr) < .6f) continue;
       const float yaw = atan2f(dir.y, dir.x);
-      const bool kiosk = h % 100 < 3;  // now and then a coffee and ice-cream kiosk
+      const bool kiosk = h % 100 < 5;  // now and then something to eat, its counter to the path
       if (kiosk) {
-        if (pathGap(at, nullptr) > 1.6f) prop((h >> 4) & 1 ? PR_NEWSSTAND : PR_HOTDOG, {at.x, .04f, at.y}, yaw);
+        static const int K[4] = {PR_HOTDOG, PR_CART, PR_HARING, PR_NEWSSTAND};
+        const int kd = K[(h >> 9) & 3];
+        const vec2 p = at + nb * (kd == PR_HARING ? 1.1f : .6f);
+        if (clear(p) && pathGap(p, nullptr) > (kd == PR_HARING ? 1.4f : 1.f)) prop(kd, {p.x, .04f, p.y}, kd == PR_NEWSSTAND ? yaw : gtamsStandYaw(kd, nb * -1.f));
       } else if ((h >> 5) % 5 == 0)
         prop(PR_TRASH, {at.x, .04f, at.y}, yaw);
       else
         prop(PR_BENCH, {at.x, .04f, at.y}, atan2f(-nb.x, nb.y));  // the rim benches' convention: it faces -nb, the path
     }
 }
+// The Marnix Bowl (issue #15): the concrete skate park by the Marnixstraat, on its real outline (a green of the map). All of
+// it is the skateboard's own kit: quarter pipes in concrete round a bowl, a ledge, a flat bar, a kicker, and the tags.
+static bool gtamsIsMarnixBowl(const GtamsMass &g) { return len(vec2{g.cx + 1346.f, g.cz + 958.f}) < 9 && g.n == 6; }
+void gtamsMarnixBowl(bool fine) {
+  const float Y = .04f;
+  const Finish con = S(0xaca89e, M_STONE, .75f), iron = S(0xb8bcc0, M_METAL, .3f, 0, .9f);
+  // A straight low wall anywhere: painted, steel edges to grind, tags on both faces.
+  auto wall = [&](vec2 a, vec2 b, float h, float th, Finish s, const char *name, int tag) {
+    const vec2 d = b - a;
+    const float L = len(d) * .5f, yaw = atan2f(d.y, d.x);
+    const vec3 c{(a.x + b.x) * .5f, 0, (a.y + b.y) * .5f}, f{d.x / (2 * L), 0, d.y / (2 * L)}, r{-f.z, 0, f.x};
+    MB m = mb();
+    m.X = mAt(c, yaw);
+    m.st = s;
+    m.box({0, Y + h * .5f, 0}, {L, h * .5f, th});
+    if (!fine) return;
+    m.st = iron;
+    for (float q : {-1.f, 1.f}) m.box({0, Y + h - .02f, q * th}, {L, .025f, .02f});
+    solid(SOL_BOX, c, {L, 0, th}, yaw, 0, Y + h, Y + h, SF_CONCRETE, h < 1.2f);
+    for (float q : {-1.f, 1.f}) rail({c - f * L + r * (q * th) + vec3{0, Y + h, 0}, c + f * L + r * (q * th) + vec3{0, Y + h, 0}}, SF_METAL, name);
+    if (tag < 0) return;
+    const float w = h * 2.2f;
+    for (int i = 0; i < (int)(2 * L / (w * 1.25f)); i++)
+      for (float q : {-1.f, 1.f}) sign(c + f * (q * (-L + .3f + i * w * 1.25f)) + r * (q * (th + .012f)) + vec3{0, Y + h * .06f, 0}, f * (q * w), {0, h * .84f, 0}, tTags[(tag + i * 3 + (q > 0)) & 7]);
+  };
+  wall({-1354.6f, -948.f}, {-1362.2f, -957.8f}, .62f, .16f, S(0x6e3626, M_STONE, .8f, 0, .5f), "Marnix Wall", 1);
+  wall({-1362.2f, -957.8f}, {-1361.2f, -962.4f}, .62f, .16f, S(0x6e3626, M_STONE, .8f, 0, .5f), "Marnix Wall", 4);
+  const vec2 B{-1340.7f, -964.9f};  // the middle of the bowl
+  const float yaw0 = .358f;         // its back is parallel to the Marnixstraat
+  static const unsigned PAINT[4] = {0xb9b2a6, 0x2f62b8, 0xd98aa6, 0xb7c0b4};
+  if (!fine) {
+    for (int k = 0; k < 4; k++) {
+      const float a = yaw0 + (k - 1) * PI / 4;
+      MB m = mb();
+      m.X = mAt({B.x + cosf(a) * 7.4f, 0, B.y + sinf(a) * 7.4f}, a);
+      m.st = S(PAINT[k], M_STONE, .6f);
+      m.box({0, .85f, 0}, {1.2f, .85f, 3.1f});
+    }
+    return;
+  }
+  // A tag laid over the curve of a quarter pipe (x, z, yaw, L, h as given to quarter()).
+  auto mural = [&](float x, float z, float yaw, float L, float h, float w, vec4 uv) {
+    const float R = (4 * L * L + h * h) / (2 * h), top = asinf(2 * L / R);
+    MB m = mb();
+    m.X = mAt({x, 0, z}, yaw);
+    m.st = S(0xffffff, M_SIGN, .55f);
+    auto at = [&](float u) { return vec3{-L + (R - .012f) * sinf(top * u), Y + R - (R - .012f) * cosf(top * u), 0}; };
+    for (int i = 0; i < 8; i++) {
+      const float u0 = .22f + .7f * i / 8, u1 = .22f + .7f * (i + 1) / 8;
+      const vec3 a = at(u0), b = at(u1), s{0, 0, w};
+      m.quadUV(a - s, a + s, b + s, b - s, {uv.x, lerp(uv.y, uv.w, i / 8.f), uv.z, lerp(uv.y, uv.w, (i + 1) / 8.f)});
+    }
+  };
+  for (int k = 0; k < 4; k++) {
+    const float a = yaw0 + (k - 1) * PI / 4, x = B.x + cosf(a) * 6.2f, z = B.y + sinf(a) * 6.2f, h = 1.7f + k * .004f;
+    rampPaint = PAINT[k];
+    quarter(x, z, a, 1.5f, 3.4f, h, .5f, "Marnix Bowl", Y);
+    mural(x, z, a, 1.5f, h, 2.1f, tTags[(k * 3 + 2) & 7]);
+  }
+  const vec2 q{-1348.1f, -947.95f};  // the ramp on the south side, beside the painted hut
+  rampPaint = 0xe6e0cc;
+  quarter(q.x, q.y, 1.968f, 1.4f, 3.2f, 1.55f, .65f, "Marnix Quarter", Y);
+  mural(q.x, q.y, 1.968f, 1.4f, 1.55f, 2.6f, tTags[6]);
+  rampPaint = 0;
+  wall({-1343.6f, -946.6f}, {-1341.1f, -945.6f}, 2.5f, 1.0f, S(0x3c4046, M_STONE, .85f), "Marnix Hut", 2);
+  wall({-1352.4f, -957.2f}, {-1348.4f, -958.8f}, .34f, .26f, S(0x3f7d52, M_STONE, .6f), "Green Ledge", -1);
+  kicker(-1354.6f, -962.1f, -.38f, 1.1f, .8f, .5f, Y);
+  pipeRail({-1356.4f, Y + .42f, -954.4f}, {-1351.2f, Y + .42f, -952.6f}, .034f, S(0xf2c21a, M_METAL, .35f), "Marnix Flat Bar", 2.6f, true);
+  static const float ART[4][3] = {{-1357.6f, -958.6f, 4}, {-1346.6f, -953.6f, 1}, {-1345.8f, -961.4f, 7}, {-1340.6f, -964.6f, 3}};
+  for (auto &e : ART) groundArt({e[0], 0, e[1]}, {2.9f, 0, -1.17f}, {-.47f, 0, -1.17f}, tTags[(int)e[2]], Y + .012f);
+  prop(PR_BENCH, {-1349.5f, Y, -966.4f}, -.38f);
+  prop(PR_TRASH, {-1346.6f, Y, -967.4f}, 0);
+  for (int i = 0; i < 3; i++) {  // the bikes along the wall
+    float x = -1356.2f - i * 2.4f, z = -950.0f + (i ? -1 : -.9f) * i * 3.1f;
+    x -= 1.5f, z += 1.1f;
+    if (gtamsAside(&x, &z, .9f)) prop(PR_BIKERACK, {x, Y, z}, .911f);
+  }
+}
 void gtamsGreens(float x0, float x1, float z0, float z1, bool fine) {
   for (int i = 0; i < GREENS_N; i++) {
     const GtamsMass &g = GREENS[i];
     const bool owner = g.cx >= x0 && g.cx < x1 && g.cz >= z0 && g.cz < z1;
     if (!owner && !gtamsHitsTile(g.p, g.n, x0, x1, z0, z1)) continue;
+    const bool bowl = gtamsIsMarnixBowl(g);
     const int kind = g.stage;  // 0 grass, 1 playground sand, 2 asphalt court, 3 gravel pitch, 4 mown pitch
     Finish top;
-    if (kind == 1)
+    if (bowl)
+      top = S(0xb4b0a6, M_SIDEWALK, .75f);
+    else if (kind == 1)
       top = S(0xc9b183, M_PLAIN, .95f, 0, .8f);  // sand
     else if (kind == 2)
       top = S(0x3e4a52, M_ASPHALT, .9f);  // court
@@ -231,6 +315,10 @@ void gtamsGreens(float x0, float x1, float z0, float z1, bool fine) {
       }
     } else
       gtamsCap(g.p, g.tri, g.tn, .035f + lift, top);
+    if (bowl) {
+      if (owner) gtamsMarnixBowl(fine);
+      continue;
+    }
     if (!fine) {
       if (std::fabs(gtamsArea(g.p, g.n)) > 20000.f && kind == 0) gtamsParkScatter(g, x0, x1, z0, z1, false);
       continue;
