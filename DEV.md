@@ -448,6 +448,24 @@ at the bottom. Make them one:
 
 **Online radio by default (user, 2026-12-31): built 2026-12-31**, see "Online radio" below. Open: Safari and iPhone untested.
 
+**FOOD COURIER STORY: real kitchens (user, 2026-12-31; to do once the city is complete).** The story's pickups come from the restaurants Amsterdam
+really orders from, each at its real spot. Rules from the user:
+- Names spoofed JUST slightly, still recognisable. Real spot first; if the place does not exist in the game, build it or let it replace a nearby
+  generic shop (never a real one). One that falls outside the game area is left out. More kitchens may be added where an area has none.
+- A pickup pops up within the player's reach. MOST deliveries are nearby, some harder and crazy, none impossible (check a route on `nav`).
+  The destination can be anywhere on the map, and a person stands there waiting.
+- Draft names (street; the user's list, order counts not checked):
+  West: Il Delfino Bleu (Pieter Calandlaan) · Pizza Boi (Spaarndammerstraat) · Thunderbunz (Mercatorplein) · Banana Burger (Willem de Zwijgerlaan) ·
+  Le Smesh (De Clercqstraat) · The Butchest (Foodhallen, Albert Cuyp) · Bonne Burger (Jacob van Lennepkade) · Burger Haus (Johan Huizingalaan,
+  Martelaarsgracht, Rozengracht) · De Pizzabakkerij (Overtoom, Spaarndammerstraat) · Doner Plaza Mercado (Mercatorplein) · Roti Shoppe, Tandoori Expresso
+  (Kinkerstraat) · Tandoori Restaurante (Vespuccistraat) · Sanka Sushi (Pieter Calandlaan) · Freddy Fryyay (De Clercqstraat, Lijnbaanssteeg) ·
+  Burger 'n Shakes (Osdorp) · NA 082 (Hugo de Grootplein)
+  Centre: Maillard Smash (Rozengracht, Berenstraat) · Smashd. (Nieuwendijk) · Azurro (Zeedijk) · Burger Baar (Kolksteeg, Reguliersbreestraat) ·
+  Kam Yum (Warmoesstraat) · Fat Phil's (address missing in the list: look up)
+  South: Pizzarello (Aalsmeerweg) · Presto Italia (Kastelenstraat) · Kibbutz Grill (Amstelveenseweg). The last two look to be south of the game area: check, then leave out
+  Chains: New Yorker Pizza (Jan Evertsenstraat, Bos en Lommer, Osdorp, Overtoom) · Dominoo's (Kinkerstraat, Plein '40-'45, Osdorp, Jan van Galenstraat) ·
+  Johnnie's Burger Co. (Bos en Lommer) · Taco Mondo (Overtoom, Bos en Lommer)
+
 **Bloemenmarkt (user, 2026-12-31): built 2026-12-31.** `src/gtams/bloemenmarkt.inc`: about fifteen shops of two glasshouse gables each, on
 pontoons in the Singel, where the real numbers 600-630 lie (BAG has them as houseboats: `MARKET` in `bake_gtams_houseboats.py` keeps those out).
 - Layout: `gtamsBloomBays` (query.inc). The row counts as built in `gtamsInsideMass`, so trees, lamps, bikes and stands keep clear of it.
