@@ -5179,6 +5179,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c40_data.inc"
 #include "gtams/hand_data.inc"
 #include "gtams/ring_data.inc"
+#include "gtams/fill_data.inc"
 #include "gtams/greens_data.inc"
 #include "gtams/metro_data.inc"
 #include "gtams/street_data.inc"
