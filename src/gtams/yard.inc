@@ -255,3 +255,23 @@ void gtamsYard(float x0, float x1, float z0, float z1, bool fine) {
   for (int i = 0; i < YARD_FRAMES_N; i++)
     if (mine({YARD_FRAMES[i][0], YARD_FRAMES[i][1]})) gtamsBuildFrame({YARD_FRAMES[i][0], YARD_FRAMES[i][1]}, YARD_FRAMES[i][2], i, fine);
 }
+
+// Car parks: the asphalt and a white line on either side of each bay. The cars are the traffic system's (Traffic::park).
+void gtamsLots(float x0, float x1, float z0, float z1, bool fine) {
+  MB m = mb();
+  m.st = S(0x55565a, M_ASPHALT, .92f);
+  for (int i = 0; i < LOTS_GROUND_N; i++) {
+    const vec2 *q = LOTS_GROUND[i];
+    if (std::max({q[0].x, q[1].x, q[2].x}) < x0 || std::min({q[0].x, q[1].x, q[2].x}) > x1 || std::max({q[0].y, q[1].y, q[2].y}) < z0 || std::min({q[0].y, q[1].y, q[2].y}) > z1) continue;
+    lmCap(m, q, 3, .041f, x0, x1, z0, z1);
+  }
+  if (!fine) return;
+  for (int i = 0; i < LOTS_BAYS_N; i++) {
+    const vec3 &b = LOTS_BAYS[i];
+    if (b.x < x0 || b.x >= x1 || b.y < z0 || b.y >= z1) continue;
+    MB l = mb();
+    l.X = mAt({b.x, .047f, b.y}, b.z);
+    l.st = S(0xe4e2dc, M_PLAIN, .7f);
+    for (float s : {-1.28f, 1.28f}) l.quad({-2.4f, 0, s + .05f}, {2.4f, 0, s + .05f}, {2.4f, 0, s - .05f}, {-2.4f, 0, s - .05f});
+  }
+}

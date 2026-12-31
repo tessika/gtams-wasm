@@ -5181,6 +5181,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/hand_data.inc"
 #include "gtams/ring_data.inc"
 #include "gtams/fill_data.inc"
+#include "gtams/lots_data.inc"  // car parks (tools/bake_gtams_lots.py)
 #include "gtams/yard_data.inc"  // Food Center (tools/bake_gtams_yard.py)
 #include "gtams/rail_data.inc"  // tools/bake_gtams_rail.py
 #include "gtams/harbour_data.inc"  // Open Havenfront, IJ, Oosterdok (tools/bake_gtams_harbour.py)
@@ -31695,6 +31696,7 @@ struct World {
           k.gtamsTorensluis(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsRail(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsYard(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsLots(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
@@ -31754,6 +31756,7 @@ struct World {
           k.gtamsTorensluis(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsRail(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsYard(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsLots(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
@@ -31851,6 +31854,7 @@ struct World {
         k.gtamsTorensluis(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsRail(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsYard(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsLots(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
         k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, false);
@@ -69117,6 +69121,21 @@ inline void Traffic::init() {
             }
         }
       }
+    Rng lq(1040);  // the car parks: two bays in three taken
+    for (int i = 0; i < LOTS_BAYS_N; i++) {
+      const float f = lq.f(), tw = lq.r(-.03f, .03f);
+      const bool lock = lq.chance(.5f), turn = lq.chance(.4f);
+      const vec3 &b = LOTS_BAYS[i];
+      bool hit = f > .66f;
+      for (const Spot &q2 : spot) hit |= fabsf(q2.p.x - b.x) < 3.2f && fabsf(q2.p.z - b.y) < 3.2f && len(vec2{q2.p.x - b.x, q2.p.z - b.y}) < 2.4f;
+      if (hit) continue;
+      Spot o;
+      o.p = {b.x, 0, b.y};
+      o.yaw = b.z + tw + (turn ? PI : 0.f);
+      o.kind = (int8_t)(f < .33f ? VK_COMPACT : VK_SEDAN);
+      o.locked = lock;
+      spot.push_back(o);
+    }
     parkTwos();
     for (Spot &o : spot)  // the pavement before Paradiso is the queue's: what is parked there stands outside the rope
       if (const float in = gtamsClubFront({o.p.x, o.p.z}, 3.5f)) o.p += vec3{.612f, 0, -.791f} * in;

@@ -146,11 +146,12 @@ void gtamsParkScatter(const GtamsMass &g, float x0, float x1, float z0, float z1
   };
   auto clear = [&](vec2 q) { return gtamsPointIn(q.x, q.y, g.p, g.n) && !gtamsInWater(q.x, q.y) && !gtamsOnBridge(q.x, q.y) && !gtamsInsideMass(q.x, q.y); };
   // trees: one chance per 11 m cell, jittered inside it, kept 2.5 m off any path
-  const float C = 11.f;
+  const bool wood = g.stage == 5, grave = g.stage == 6;
+  const float C = wood ? 7.f : 11.f;
   for (int cj = (int)floorf(z0 / C); cj * C < z1; cj++)
     for (int ci = (int)floorf(x0 / C); ci * C < x1; ci++) {
       const uint32_t h = hash(ci, cj, 1);
-      if (h % 100 >= 62) continue;
+      if ((int)(h % 100) >= (wood ? 78 : grave ? 42 : 62)) continue;
       const vec2 q{(ci + .15f + .7f * ((h >> 7) & 63) / 63.f) * C, (cj + .15f + .7f * ((h >> 1) & 63) / 63.f) * C};
       const bool big = (h >> 9) % 5 < 2;  // two in five are full-grown, among the small ones
       if (!big && !fine) continue;
@@ -162,7 +163,38 @@ void gtamsParkScatter(const GtamsMass &g, float x0, float x1, float z0, float z1
       }
       prop(PR_TREE_A + (int)(h % 3), {q.x, .04f, q.y}, (float)(h % 6));
     }
-  if (!fine) return;
+  if (wood) {  // undergrowth
+    MB m = mb();
+    const float U = fine ? 3.6f : 7.2f;
+    for (int cj = (int)floorf(z0 / U); cj * U < z1; cj++)
+      for (int ci = (int)floorf(x0 / U); ci * U < x1; ci++) {
+        const uint32_t h = hash(ci, cj, 3);
+        const vec2 q{(ci + .2f + .6f * ((h >> 7) & 63) / 63.f) * U, (cj + .2f + .6f * ((h >> 1) & 63) / 63.f) * U};
+        if (h % 100 >= 58 || q.x < x0 || q.x >= x1 || q.y < z0 || q.y >= z1 || !clear(q) || pathGap(q, nullptr) < 1.1f) continue;
+        static const unsigned LEAF[4] = {0x46592a, 0x55652c, 0x3d5228, 0x7a6a30};
+        const float r = .75f + (h & 15) * .05f;
+        m.crown({q.x, r * .62f, q.y}, {r, r * .75f, r}, rgb(LEAF[(h >> 11) & 3]), (float)(h & 7));
+      }
+  }
+  if (!fine || wood) return;
+  if (grave) {  // rows of headstones, each before its bed, with the paths kept free
+    MB m = mb();
+    static const unsigned STONE[5] = {0x4a4a4c, 0x8b8985, 0xc9c5ba, 0x6d6660, 0x35373a};
+    const vec2 u{.965f, .262f}, v{-.262f, .965f};  // (Vredenhof lies along the canal)
+    for (int j = (int)floorf(std::min(z0 * v.y + x0 * v.x, z0 * v.y + x1 * v.x) / 3.1f); j * 3.1f < std::max(z1 * v.y + x0 * v.x, z1 * v.y + x1 * v.x); j++)
+      for (int i = (int)floorf((x0 * u.x + z0 * u.y) / 1.7f); i * 1.7f < x1 * u.x + z1 * u.y; i++) {
+        const uint32_t h = hash(i, j, 4);
+        const vec2 q = u * (i * 1.7f) + v * (j * 3.1f);
+        if (h % 100 >= 74 || q.x < x0 || q.x >= x1 || q.y < z0 || q.y >= z1 || !clear(q) || pathGap(q, nullptr) < 1.3f) continue;
+        MB t = mb();
+        t.X = mAt({q.x, .035f, q.y}, atan2f(u.y, u.x));
+        const float w = .3f + ((h >> 8) & 3) * .05f, y = .7f + ((h >> 10) & 7) * .08f;
+        t.st = S(STONE[(h >> 4) % 5], M_PLAIN, .5f);
+        t.bbox({-w, 0, -.07f}, {w, y, .07f}, 8);
+        t.bbox({-w - .05f, 0, .1f}, {w + .05f, .1f, 1.8f}, 8);
+        if ((h >> 13) & 1) t.crown({0, .22f, .5f}, {.2f, .18f, .2f}, rgb((h >> 14) & 1 ? 0xb84a5a : 0xd8c050));
+      }
+  }
   // benches and bins along the paths, one chance per 16 m cell, set 1 m off the path edge facing it
   const float B = 16.f;
   for (int cj = (int)floorf(z0 / B); cj * B < z1; cj++)
@@ -298,6 +330,8 @@ void gtamsGreens(float x0, float x1, float z0, float z1, bool fine) {
       top = S(0x9a8d74, M_PLAIN, .95f, 0, .9f);  // gravel pitch
     else if (kind == 4)
       top = S(0x5a6a34, M_GRASS, .95f);  // mown pitch
+    else if (kind == 5)
+      top = S(0x3d4526, M_GRASS, .97f);  // the floor of a wood
     else
       top = S((i & 1) ? 0x4c5e2c : 0x55682e, M_GRASS, .95f);
     // A green that straddles a tile boundary is drawn by both tiles; coplanar caps z-fight into
@@ -320,10 +354,14 @@ void gtamsGreens(float x0, float x1, float z0, float z1, bool fine) {
       continue;
     }
     if (!fine) {
-      if (std::fabs(gtamsArea(g.p, g.n)) > 20000.f && kind == 0) gtamsParkScatter(g, x0, x1, z0, z1, false);
+      if (kind >= 5 || (std::fabs(gtamsArea(g.p, g.n)) > 20000.f && kind == 0)) gtamsParkScatter(g, x0, x1, z0, z1, false);
       continue;
     }
 
+    if (kind >= 5) {
+      gtamsParkScatter(g, x0, x1, z0, z1, true);
+      continue;
+    }
     // Court markings: painted pairs around the asphalt basketball court.
     if (kind == 2 && GREENS_MARK_N >= 2) {
       MB paint = mb();
