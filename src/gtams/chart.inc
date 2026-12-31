@@ -149,6 +149,12 @@ static void gtamsChartBuild(Chart &c) {
     for (int i = 0; i < u.waterN; i++)
       if (u.waters[i].p && u.waters[i].n >= 3) water(u.waters[i].p, u.waters[i].n);
   }
+  const vec4 bloom = C(0x2f5a3c);
+  for (const GtamsBloomBay &b : gtamsBloomBays()) {  // the Bloemenmarkt on its pontoons
+    const vec2 q[4] = {b.at(0, -GTAMS_BLOOM_BACK), b.at(b.L, -GTAMS_BLOOM_BACK), b.at(b.L, b.D), b.at(0, b.D)};
+    gtamsMapFill(c, q, 4, bloom);
+    c.cut(b.at(b.L * .5f, 0), 10);
+  }
 
   auto bridgeOf = [&](const GtamsBridge &b) {
     if (b.n < 2 || !b.p) return;

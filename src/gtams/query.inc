@@ -647,7 +647,9 @@ static float gtamsStreetDist(float x, float z) {
     for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN, gi.wOff[u.slot]);
   return best;
 }
+static bool gtamsInBloom(float x, float z);
 static bool gtamsInsideMass(float x, float z) {
+  if (gtamsInBloom(x, z)) return true;
   auto scan = [&](const GtamsMass *ms, int n, int off) {
     for (int i = 0; i < n; i++)
       if (gtamsBoxHit(gi.massIn[off + i], x, z) && gtamsPointIn(x, z, ms[i].p, ms[i].n)) return true;
@@ -995,3 +997,73 @@ static bool gtamsBridgeRail(const GtamsBridge &self, vec2 e, vec2 out) {
 }
 // The square and bridges between Centraal and the head of the Damrak: always a stream of people and bikes.
 static bool gtamsStationMouth(float x, float z) { return x > -230 && x < -20 && z > -605 && z < -425; }
+// The Bloemenmarkt: a closed row of glasshouses on pontoons in the Singel, from the Koningsplein to the Muntplein. One bay is one
+// gable: a its west end on the edge of the quay, t the way east, L its width, D how far it comes onto the quay. The row counts as
+// built (gtamsInsideMass), so trees, lamps, bikes and stands keep clear of it. Drawn in bloemenmarkt.inc.
+struct GtamsBloomBay {
+  vec2 a, t;
+  float L, D;
+  int shop, k;  // k: 0 the west gable of its shop, 1 the east one
+  vec2 n() const { return {-t.y, t.x}; }  // from the water to the street
+  vec2 at(float x, float z) const { return a + t * x + n() * z; }
+};
+static const float GTAMS_BLOOM_BACK = 5.f, GTAMS_BLOOM_SHOW = 1.1f;  // out over the water; the flowers in front
+static const std::vector<GtamsBloomBay> &gtamsBloomBays() {
+  static const std::vector<GtamsBloomBay> out = [] {
+    std::vector<GtamsBloomBay> v;
+    static const vec2 W[] = {{-735.7f, 623.52f}, {-705.5f, 642.39f}, {-666.82f, 653.3f}, {-614.27f, 664.82f}, {-589.28f, 668.99f}, {-543.6f, 671.95f}, {-491.01f, 672.13f}};
+    const int N = (int)(sizeof W / sizeof W[0]);
+    // the edge of the quay, s metres along the walk; r its distance from the walk's middle
+    auto edge = [&](float s, vec2 &e, vec2 &c) {
+      for (int i = 0; i + 1 < N; i++) {
+        const vec2 d = W[i + 1] - W[i];
+        const float L = len(d);
+        if (s > L && i + 2 < N) {
+          s -= L;
+          continue;
+        }
+        if (s > L) return false;
+        const vec2 t = d * (1.f / L), n{t.y, -t.x};
+        c = W[i] + t * s;
+        for (float r = 5; r < 11; r += .1f)
+          if (gtamsInWaterPoly(c.x + n.x * r, c.y + n.y * r)) {
+            e = c + n * r;
+            return !gtamsOnBridge(e.x, e.y);
+          }
+        return false;
+      }
+      return false;
+    };
+    const float bay = 7.2f;  // two gables to a shop: fifteen or so, as many as there are
+    int shop = 0;
+    for (float s = 10; s < 238;) {
+      vec2 p[3], c[3];
+      bool ok = true;
+      for (int k = 0; k < 3; k++) ok = ok && edge(s + bay * k, p[k], c[k]);
+      if (!ok) {
+        s += 1;
+        continue;
+      }
+      for (int k = 0; k < 2; k++) {
+        const vec2 d = p[k + 1] - p[k];
+        GtamsBloomBay b{p[k], d * (1.f / len(d)), len(d), 0, shop, k};
+        b.D = clampf(std::min(dot(c[k] - p[k], b.n()), dot(c[k + 1] - p[k], b.n())) - 4.5f, 2.2f, 4.8f);
+        v.push_back(b);
+      }
+      if (v.size() > 1) v[v.size() - 2].D = v.back().D = std::min(v[v.size() - 2].D, v.back().D);
+      s += bay * 2 + (++shop % 5 ? 0.f : 2.2f);  // now and then a view of the water
+    }
+    return v;
+  }();
+  return out;
+}
+static bool gtamsNearBloom(float x, float z, float grow = 0) { return x > -745 - grow && x < -485 + grow && z > 612 - grow && z < 682 + grow; }
+static bool gtamsInBloom(float x, float z) {
+  if (!gtamsNearBloom(x, z)) return false;
+  for (const GtamsBloomBay &b : gtamsBloomBays()) {
+    const vec2 q = vec2{x, z} - b.a;
+    const float u = dot(q, b.t), w = dot(q, b.n());
+    if (u >= 0 && u <= b.L && w >= -GTAMS_BLOOM_BACK && w <= b.D + GTAMS_BLOOM_SHOW) return true;
+  }
+  return false;
+}

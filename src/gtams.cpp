@@ -7473,7 +7473,7 @@ struct Kit {
     return t.back().y;
   }
 
-  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tHaring, tStand[5], tSibSign, tTussauds, tMultatuli, tPeek, tRijks[2], tBelgSign, tParadiso, tGhost[3], tBoard, tXxx,
+  inline static vec4 tPolice, tTaxi, tPlate, tMail, tNews[4], tPay, tOneWay, tMetro, tBus, tAds[8], tTags[8], tPosters[12], tMural, tGraf, tBelgArt, tHaring, tBloomSign[6], tBloomTag[3], tStand[5], tSibSign, tTussauds, tMultatuli, tPeek, tRijks[2], tBelgSign, tParadiso, tGhost[3], tBoard, tXxx,
       tHot, tWork, tMenu, tCabDoor, tPoliceDoor, tVan, tTruck, tBlade[8], tPole[2], tBanner, tBanner2, tDock, tSteel, tFlag, tDJ, tShuttle, tChalk[2], tCrown,
       tFresh, tMeter, tCD, tHydro;
 #if GTAMS
@@ -7821,6 +7821,22 @@ struct Kit {
           p.fill(0x1c4a8c, 0, 0, 420, 5);
           p.fill(0x1c4a8c, 0, 65, 420, 5);
           p.text(nm[i], F_IMPACT, 48, 210, 35, 0x1c4a8c, 396);
+        });
+    }
+    {
+      static const char *const nm[] = {"BLOEMENMARKT", "TULIPS & BULBS", "BLOEMBOLLEN", "FLOWERS FROM HOLLAND", "TULPEN  -  ZADEN", "SOUVENIRS & SEEDS"};
+      static const unsigned bg[] = {0x23482f, 0xf2c81e, 0xf2efe6, 0x2f66b0, 0x23482f, 0xb8302a}, fg[] = {0xf2efe6, 0x18181a, 0x23482f, 0xffffff, 0xf2c81e, 0xffffff};
+      for (int i = 0; i < 6; i++)
+        tBloomSign[i] = A.add(460, 50, [i](Paint &p) {
+          p.all(bg[i]);
+          p.text(nm[i], i % 2 ? F_COND : F_COPPER, 38, 230, 25, fg[i], 436);
+        });
+      static const char *const pr[] = {"\u20ac 10,-", "\u20ac 7,50", "\u20ac 5,-"}, *const wh[] = {"50 TULPEN", "3 BOSSEN", "10 BULBS"};
+      for (int i = 0; i < 3; i++)
+        tBloomTag[i] = A.add(96, 68, [i](Paint &p) {
+          p.all(i == 1 ? 0xf2d020 : 0x17191a);
+          p.text(wh[i], F_COND, 19, 48, 50, i == 1 ? 0x17191a : 0xf4f2ea, 88);
+          p.text(pr[i], F_IMPACT, 30, 48, 22, i == 1 ? 0xc02018 : 0xf4f2ea, 88);
         });
     }
     tParadiso = A.add(620, 100, [](Paint &p) {
@@ -31303,6 +31319,7 @@ struct Kit {
 #include "gtams/houseboats.inc"
 #include "gtams/siberie.inc"
 #include "gtams/belgique.inc"  // Café Belgique: its front and the painted wall
+#include "gtams/bloemenmarkt.inc"
 #include "gtams/dam_kit.inc"  // C-07a: Dam Square plaza life — rim furniture, terraces, flower stands
 #endif
   void waterFar() {
@@ -55632,7 +55649,8 @@ struct Life {
     ST_BUS,
     ST_BUSSEAT,
     ST_LEDGE,
-    ST_QUEUE
+    ST_QUEUE,
+    ST_BROWSE  // looking at what a market stall has out (the Bloemenmarkt)
   };  // LEDGE: a wall or a rim that skaters use as well
   struct Bird {
     vec3 p, v, home, tgt;
@@ -55704,7 +55722,7 @@ struct Life {
       const bool station = p.x > -330 && p.x < 120 && p.z > -780 && p.z < -560;
       const bool leidseplein = p.x > -1330 && p.x < -1100 && p.z > 860 && p.z < 1180;  // with the Leidsestraat's end and the Max Euweplein
       const bool rembrandtplein = p.x > -330 && p.x < -150 && p.z > 700 && p.z < 840;  // with the Thorbeckeplein
-      const bool heart = station || leidseplein || rembrandtplein || gtamsOnDam(p.x, p.z) || Kit::gtamsCorridorDense(p.x, p.z);
+      const bool heart = station || gtamsNearBloom(p.x, p.z) || leidseplein || rembrandtplein || gtamsOnDam(p.x, p.z) || Kit::gtamsCorridorDense(p.x, p.z);
       // The big parks fill up by day (joggers, strollers, picnics) and empty after dark.
       const bool park = !heart && gtamsInPark(p.x, p.z);
       if (gtamsRedLight(p.x, p.z)) return hourly(h, .66f, 1.f, .82f) * (1 - .28f * gEnv.rain);  // De Wallen is full from dusk until the small hours
@@ -56137,6 +56155,19 @@ struct Life {
           }
         }
       }
+#if GTAMS
+    if (gtamsNearBloom(me.x, me.z, 70))
+      for (const GtamsBloomBay &b : gtamsBloomBays()) {
+        const vec2 n = b.n(), v = b.at(b.L * (b.k ? .3f : .7f), b.D - .5f);
+        if (len(v - vec2{me.x, me.z}) > 70) continue;
+        const float out = atan2f(n.y, n.x), in = wrapPi(out + PI);
+        put(ST_VEND, {v.x, .04f, v.y}, out);
+        for (int k = 0; k < 4; k++) {
+          const vec2 q = b.at(b.L * (.14f + .24f * k), b.D + GTAMS_BLOOM_SHOW + .38f + .3f * ((k * 3 + b.shop) % 3));
+          put(ST_BROWSE, {q.x, .04f, q.y}, wrapPi(in + .35f * ((k + b.shop) % 3 - 1)));
+        }
+      }
+#endif
     std::vector<int> to(old.size(), -1);
     for (size_t i = 0; i < old.size(); i++)
       if (old[i].who >= 0 || old[i].cool > 0)
@@ -56211,9 +56242,12 @@ struct Life {
         n.lk = gWardrobe.put(n.look);
       }
     const float busy = sat(bustle(me)), h = gEnv.hour;
-    int sat_ = 0, queue_ = 0;
+    int sat_ = 0, queue_ = 0, browse_ = 0;
     for (auto &n : folk())
-      if (n.on && n.site >= 0) sat_ += n.mode == M_SIT, queue_ += n.mode == M_STAND && !n.vendor;
+      if (n.on && n.site >= 0) {
+        const bool look = sites[n.site].kind == ST_BROWSE;
+        sat_ += n.mode == M_SIT, browse_ += look, queue_ += !look && n.mode == M_STAND && !n.vendor;
+      }
     for (size_t k = 0; k < sites.size(); k++) {
       Site &s = sites[k];
       if (s.who >= 0 || (s.cool > 0 && (s.cool -= 1) > 0) || !free_(s.p)) continue;
@@ -56250,6 +56284,15 @@ struct Life {
         npc[i].lk = gWardrobe.put(npc[i].look);
         s.who = i;
         queue_++;
+      } else if (s.kind == ST_BROWSE) {  // tourists along the flowers
+        if (h < 9.5f || h > 18.5f || gEnv.rain > .6f || browse_ > (gLite > 1 ? 5 : 20) || !r.chance(now ? .55f : .12f)) continue;
+        int i = settle(s.p, s.yaw, M_STAND, r.chance(.5f) ? AC_SHOP : r.chance(.5f) ? AC_PHOTO : AC_REST);
+        if (i < 0) return;
+        npc[i].site = (int)k;
+        npc[i].fuss = r.r(12, 60);
+        npc[i].lk = gWardrobe.put(npc[i].look);
+        s.who = i;
+        browse_++;
 #endif
       } else if ((s.kind == ST_SEAT || s.kind == ST_LEDGE || s.kind == ST_PICNIC || s.kind == ST_BUSSEAT) && sat_ < 16 && gEnv.rain < .4f &&
                  r.chance((now ? .55f : .03f) * busy * (s.kind == ST_LEDGE ? .45f : 1.f))) {
@@ -57320,6 +57363,7 @@ struct Life {
         float w = q.kind == ST_COUNTER || q.kind == ST_QUEUE ? .5f
                   : q.kind == ST_BOOTH  ? .3f
                   : q.kind == ST_NEWS   ? .3f
+                  : q.kind == ST_BROWSE ? .15f
                   : q.kind == ST_BUS    ? .25f
                   : q.kind == ST_PICNIC ? 0.f
                   : gEnv.rain > .3f     ? 0.f
@@ -57338,6 +57382,7 @@ struct Life {
            q.kind == ST_COUNTER            ? AC_BUY
            : q.kind == ST_BOOTH            ? AC_BOOTH
            : q.kind == ST_NEWS             ? AC_SHOP
+           : q.kind == ST_BROWSE           ? (r.chance(.6f) ? AC_SHOP : AC_PHOTO)
            : q.kind == ST_BUS              ? AC_BUS
            : q.kind == ST_QUEUE            ? AC_REST
            : r.chance(.4f) && !n.look.hold ? AC_PAPER

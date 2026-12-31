@@ -22,6 +22,7 @@ for n, w in re.findall(r"\{(BOAT_\d+), \d+, ([\d.]+)f", s):  # the lanes of boat
     w = float(w)
     if w >= 2.4: over.append(LineString(pts[n]).buffer(max(min(2.4, w - 2.2) + 1.95, min(2.2, w - 1.5) + 1.2) if w >= 5 else min(1.4, w - 1.5) + 1.2))
 water = unary_union(polys); parts = list(getattr(water, "geoms", [water])); tree = STRtree(parts); busy = STRtree(over)
+MARKET = range(266907890, 266907904)  # Singel 600-630: the pontoons of the Bloemenmarkt (src/gtams/bloemenmarkt.inc)
 ids = set(); rows = []; mine = []; why = {"no water": 0, "in the way": 0}
 for f in sorted(glob.glob(os.path.join(ROOT, "data/gtams/*_osm.json"))):
     d = json.load(open(f)); els = d.get("elements", []) if isinstance(d, dict) else d
@@ -35,6 +36,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "data/gtams/*_osm.json"))):
         u = (c[1][0] - c[0][0], c[1][1] - c[0][1]) if a > b else (c[2][0] - c[1][0], c[2][1] - c[1][1])
         L, B = max(a, b), min(min(a, b), 6.); x, z = q.minimum_rotated_rectangle.centroid.coords[0]; yaw = math.atan2(u[1], u[0])
         if L < 8 or L > 45 or B < 2.4: continue
+        if e["id"] in MARKET: continue
         fx, fz = math.cos(yaw), math.sin(yaw)
         def shape(x, z, L=L): return Polygon([(x + fx * i * L / 2 - fz * j * B / 2, z + fz * i * L / 2 + fx * j * B / 2) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
         best = None; wet = False

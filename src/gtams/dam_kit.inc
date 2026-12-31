@@ -31,46 +31,6 @@ void gtamsFlowerStall(vec2 c, float yaw, int canopy, bool solidOn) {
   }
   if (solidOn) solidBox({c.x - 1.35f, 0, c.y - .85f}, {c.x + 1.35f, 1.9f, c.y + .85f}, SF_WOOD, true);
 }
-// The Bloemenmarkt (Singel 610-616, between Muntplein and Koningsplein): a continuous row of flower
-// stalls on the Singel's water edge, facing the walkway along it. The C-12 Singel walkway (kind 2,
-// the market strip) is walked in 3.2 m steps; at each step the water edge within 10 m sets where
-// the stall stands, on the quay at the waterline, counter towards the walkers.
-void gtamsBloemenmarkt(float x0, float x1, float z0, float z1, bool fine) {
-  if (x1 < -745 || x0 > -470 || z1 < 595 || z0 > 700) return;
-  int canopy = 0;
-  for (const GtamsUnit &u : GTAMS_UNITS)
-    for (int i = 0; i < u.wayN; i++) {
-      const GtamsWay &w = u.ways[i];
-      if (w.kind != 2 || fabsf(w.offset) > .01f || !w.name || strcmp(w.name, "Singel")) continue;
-      float walked = 1.6f;
-      for (int k = 0; k + 1 < w.n; k++) {
-        const vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        const float L = len(d);
-        if (L < .3f) continue;
-        const vec2 t = d * (1.f / L), n{-t.y, t.x};
-        for (float s0 = walked; s0 < L; s0 += 3.2f) {
-          const vec2 c = a + t * s0;
-          walked = s0 + 3.2f - L;
-          if (c.x < -740 || c.x > -480 || c.y < 600 || c.y > 690) continue;
-          for (int side = -1; side <= 1; side += 2) {
-            float edge = -1;
-            for (float r = 1.f; r <= 10.f; r += .5f)
-              if (gtamsInWaterPoly(c.x + n.x * side * r, c.y + n.y * side * r)) {
-                edge = r;
-                break;
-              }
-            if (edge < 2.4f) continue;  // no water on this side, or too close to stand a stall
-            const vec2 at = c + n * (side * (edge - .95f));
-            if (at.x < x0 || at.x >= x1 || at.y < z0 || at.y >= z1) break;
-            if (gtamsOnBridge(at.x, at.y) || gtamsInsideMass(at.x, at.y)) break;
-            gtamsFlowerStall(at, atan2f(c.y - at.y, c.x - at.x), canopy++, fine);
-            break;
-          }
-        }
-        walked = std::max(0.f, walked);
-      }
-    }
-}
 // Hotdog stands on the way from Centraal to the Damrak: two on the station square, one by the bridge.
 void gtamsStationLife(float x0, float x1, float z0, float z1, bool fine) {
   if (!fine) return;

@@ -673,7 +673,8 @@ Prefer adapting an existing builder over new geometry. `ASSETS.md` inventories t
 `Kit::hotelDoor`, `lobby`, `bladeSign`, `flagpole`, `fountainAt`, `bench`, `wTable` (terrace
 table + chairs), the shop joinery `shopLite` / `facade()`, and in `src/gtams/kit.inc` / `dam_kit.inc`:
 `gtamsLampPost`, `gtamsBollard`, `gtamsBinColumn`, `gtamsBasket`, `gtamsStreetPlate`,
-`gtamsDutchSignal`, `gtamsNietjes`, `gtamsFlowerStall`, `gtamsFlagPole`, `gtamsMonument`.
+`gtamsDutchSignal`, `gtamsNietjes`, `gtamsFlowerStall`, `gtamsFlagPole`, `gtamsMonument`; `gtamsBloomShow`
+(bloemenmarkt.inc) for a table of flowers, bulbs or souvenirs. Places where people stop and look: `ST_BROWSE` in `Life::survey`.
 Find each with `grep -n "void <name>(" src/gtams.cpp src/gtams/*.inc`. Keep NYC originals
 intact behind `#if GTAMS`.
 

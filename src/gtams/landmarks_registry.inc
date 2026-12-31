@@ -41,6 +41,8 @@ static const GtamsLandmark *gtamsLandmarks(int &n) {
       {"Stubbe Haring", "C04", -416.2f, -703.9f, 5.f, LM_RETIRED},
       {"Haringkar de Gigant", "C17", -1120.f, -162.2f, 5.f, LM_RETIRED},
       {"Haring & Zo", "C11", -674.4f, 5.9f, 5.f, LM_RETIRED},
+      {"Bloemenmarkt west", "C12", -550.7f, 663.1f, 50.f, LM_RETIRED},  // bloemenmarkt.inc draws the whole row
+      {"Bloemenmarkt east", "C12", -536.2f, 663.3f, 50.f, LM_RETIRED},
       {"Haringhandel Jonk", "C12", -651.5f, 432.4f, 5.f, LM_RETIRED},
       {"Centrale Markthal", "FILL", -2354.f, -670.f, 5000.f, LM_MARKTHAL},
       {"De Kolenkit", "C40", -3924.f, -555.5f, 300.f, LM_KOLENKIT},

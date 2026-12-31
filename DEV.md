@@ -434,9 +434,12 @@ at the bottom. Make them one:
 - Top banner: only the short RADIO ON / OFF / ONLINE notice, shown briefly as it is now.
 - Footer: what is playing, for BOTH radios (online names can be long). Less intrusive, and it stays on as long as the radio is on.
 
-**Bloemenmarkt (user, 2026-12-31, roadmap):** the flower market is iconic and must look much better than it does. New, more detailed stalls
-(`gtamsBloemenmarkt`, dam_kit.inc, Singel between Muntplein and Koningsplein), modelled after real photos: look them up first. It also needs
-tourists: people looking, buying and taking pictures by day.
+**Bloemenmarkt (user, 2026-12-31): built 2026-12-31.** `src/gtams/bloemenmarkt.inc`: about fifteen shops of two glasshouse gables each, on
+pontoons in the Singel, where the real numbers 600-630 lie (BAG has them as houseboats: `MARKET` in `bake_gtams_houseboats.py` keeps those out).
+- Layout: `gtamsBloomBays` (query.inc). The row counts as built in `gtamsInsideMass`, so trees, lamps, bikes and stands keep clear of it.
+- Five displays: tulips in paper, bulb packets, branches in white bins, crates of bulbs, wooden tulips and clogs.
+- People: `Life::survey` puts a seller in every gable and `ST_BROWSE` places in front (looking, taking pictures), by day; `bustle` counts it as the
+  tourist heart. Fast travel: BLOEMENMARKT. The old wooden stall (`gtamsFlowerStall`) is still on the Dam and the Waterlooplein.
 
 **Built 2026-12-31:** #11 and #18.
 - #11: the Torensluis is a square 42 m wide. The water piece under it and its street deck are left out of C-11 (OSM 213850244, 445350583);
@@ -512,7 +515,7 @@ glasses, beard) is already the whole description, and `skaterLook()` + `gHeroOut
 saved player look slots in (careers then dress on top of it). Reuse the NPC wardrobe pieces
 (`roleLook`, `citizenLook`); a menu page with option rows and a live preview; saved with the game.
 
-**Open features, in order:** future-map zoning + map fog; Bloemenmarkt (see above); C-13 (Waterlooplein,
+**Open features, in order:** future-map zoning + map fog; C-13 (Waterlooplein,
 x[-320,320] z[360,720]); place the facade library by district (`ASSETS.md` §10, user approval in
 the showcase first); C-14 review and C-15+ briefs; more bikes and tourist life; Street View style
 pass (Damrak first).

@@ -13,6 +13,7 @@ static const GtamsTravel GTAMS_TRAVEL[] = {
     {"JORDAAN", -850, -250, PI / 2},
     {"NINE STREETS", -960, 420, PI / 2},
     {"MUNTPLEIN", -481, 621, 0},
+    {"BLOEMENMARKT", -640, 660, 0},
     {"WATERLOOPLEIN", 60, 470, 0},
     {"REMBRANDTPLEIN", -240, 770, 0},
     {"MAGERE BRUG", 90, 1030, 0},
