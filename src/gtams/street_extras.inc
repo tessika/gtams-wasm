@@ -99,7 +99,39 @@ void gtamsJordaanDoor(vec2 mid, vec2 n, vec2 r, float w, unsigned h) {
     }
   }
 }
+// ---- Sint Antoniesbreestraat (issues #26 / #28, the reporters' photos): the street parks its bicycles in long
+// rows along both footways, a planter or a bench now and then. Its footway ribbons are 2.1 m, too narrow for the
+// generic rack pass (kit.inc gtamsBikeRacks wants 3.2 m), so the rows are walked by hand: a rack at the outer half
+// of each ribbon every 6 m, clear of the line the crowd walks and of every crossing.
+void gtamsSabFurniture(float x0, float x1, float z0, float z1) {
+  auto ok = [&](float x, float z) { return !gtamsInsideMass(x, z) && !gtamsInWater(x, z) &&
+                                          !gtamsInCarriage(x, z, -.7f) && gtamsWalkClear(x, z, .6f); };
+  int n = 0;
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.wayN && n < 60; i++) {
+      const GtamsWay &w = u.ways[i];
+      if (w.kind != 2 || !w.name || strcmp(w.name, "Sint Antoniesbreestraat")) continue;
+      const float side = w.offset >= 0 ? 1.f : -1.f;  // the outer kerb, away from the road
+      for (int k = 0; k + 1 < w.n && n < 60; k++) {
+        const vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
+        const float L = len(d);
+        if (L < 3.f) continue;
+        const vec2 t = d * (1.f / L), nn{-t.y, t.x}, c0 = a + nn * (w.offset + side * .7f);
+        const float yaw = atan2f(t.x, t.y);
+        for (float s = 3.f; s < L; s += 6.f) {
+          const vec2 c = c0 + t * s;
+          if (c.x < x0 || c.x >= x1 || c.y < z0 || c.y >= z1) continue;
+          if (!ok(c.x, c.y)) continue;
+          const int m = (n + k) % 9;
+          const int kind = m == 4 ? PR_PLANTER : m == 7 ? PR_BENCH : PR_BIKERACK;
+          prop(kind, {c.x, 0, c.y}, kind == PR_BENCH ? yaw + PI * .5f : yaw);
+          n++;
+        }
+      }
+    }
+}
 void gtamsStreetExtras(float x0, float x1, float z0, float z1) {
+  gtamsSabFurniture(x0, x1, z0, z1);  // the bike rows of Sint Antoniesbreestraat
   auto owned = [&](vec2 p) { return p.x >= x0 && p.x < x1 && p.y >= z0 && p.y < z1; };
   const vec2 mid{(x0 + x1) * .5f, (z0 + z1) * .5f};
   if (mid.x > -130 && mid.x < 110 && mid.y > -110 && mid.y < 150 && !gtamsRedLight(mid.x, mid.y)) return;
