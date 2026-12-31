@@ -156,7 +156,7 @@ void gtamsMetro(float x0, float x1, float z0, float z1, bool fine) {
   static const struct {
     int board;
     float x, z, yaw;
-  } at_[] = {{0, -64, -577, .785f}, {0, 88, -481, 0}, {1, -537, 352, 0}, {1, -497, 103, 1.571f}, {2, -607, 1214, 0}, {2, -590, 1464, 0}, {3, 94, 619, 2.094f}, {3, 123, 545, 0}, {4, -4240, -722, 0}};
+  } at_[] = {{0, -64, -577, .785f}, {0, 88, -481, 0}, {1, -537, 352, 0}, {1, -497, 103, 1.571f}, {2, -607, 1214, 0}, {2, -590, 1464, 0}, {3, 94, 619, 2.094f}, {3, 123, 545, 0}, {4, -4240, -722, 0}, {5, -4439, -4, .25f}};
   for (auto &s : at_)
     if (s.x >= x0 && s.x < x1 && s.z >= z0 && s.z < z1) gtamsMetroPavilion({s.x, s.z}, s.yaw, fine, tMetroAt[s.board]);
   for (int i = 0; i < GTAMS_BUSSTOPS_N; i++) {

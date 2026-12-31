@@ -196,7 +196,7 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 41 | YARD | Food Center | service roads, docks, building site: `tools/bake_gtams_yard.py`, `yard.inc` |
 | 42 | C-41 | [-380, 320] × [-1280, -800] | De Ruijterkade, the IJ, Buiksloterweg, A'DAM tower, EYE (`ij.inc`) |
 | 43 | C-42 | [-4720, -3920] × [-960, -480] | Kolenkitbuurt, Burgemeester de Vlugtlaan, Gerbrandypark; De Kolenkit (`west.inc`, its mass is C-40's) |
-| 44 | DYKE | x -4450 to -4100 | ring railway and metro 50 on their dyke, station De Vlugtlaan: `tools/bake_gtams_dyke.py`, `dyke.inc` |
+| 44 | DYKE | x -4550 to -4100 | ring railway and metro 50 on their dyke, stations De Vlugtlaan and Jan van Galenstraat: `tools/bake_gtams_dyke.py`, `dyke.inc` |
 | 45 | C-43 | [-5520, -4720] × [-960, -480] | Slotermeer, Plein '40-'45 with market and Vrijheidscarillon (`west.inc`) |
 | 46 | C-37 | [-3920, -3120] × [-1280, -800] | Landlust, Bosleeuw; De Boomkerk (`west_landmarks.inc`) |
 | 47 | C-44 | [-4720, -3920] × [-480, 0] | between the ring railway and the A10, south of De Vlugtlaan |
@@ -205,9 +205,11 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 50 | C-47 | [-3120, -2120] × [720, 1200] | Postjesbuurt, Admiralengracht; Het Sieraad (`west_landmarks.inc`) |
 | 51 | C-48 | [-3920, -3120] × [160, 720] | Mercatorplein with Berlage's two towers and gates (`west_landmarks.inc`) |
 | 52 | C-49 | [-3920, -3120] × [720, 1200] | Hoofdweg south, Postjesweg, edge of the Rembrandtpark |
+| 53 | C-50 | [-4720, -3920] × [0, 480] | Overtoomse Veld; metro station Jan van Galenstraat on the dyke (`dyke.inc`) |
+| 54 | C-51 | [-3120, -2440] × [1200, 1680] | Overtoom west, west end of the Vondelpark |
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-34+. The next free slot is 53; the box index holds 64.
+south-west series continues at C-34+. The next free slot is 55; the box index holds 64.
 Live bounds (2026-12-31): `MAP_X0 = -3920, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680` (C-35 moved the
 west edge from -2440). West of x = -1640 only C-33's strip is built so far: the greens baker keeps a
 green wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on

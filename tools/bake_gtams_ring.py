@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """The A10 ring road: a closed structure on its embankment (nobody can drive on it), from OSM's motorway lines. It climbs away from the
-Bos en Lommerplein, where buildings stand over it, and crosses the streets on viaducts. Output: src/gtams/ring_data.inc, drawn by ring.inc.
+Bos en Lommerplein, where buildings stand over it, dips under the Jan van Galenstraat, and crosses the streets on viaducts. Output: src/gtams/ring_data.inc, drawn by ring.inc.
 After a new strip that touches the A10: widen AREA, add its viaducts to DECKS and run again. Offline; needs shapely."""
 import glob, json, math, os, re, sys
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import bake_gtams_a01 as A01
-AREA = box(-3920, -800, -3120, -320)     # the strips built so far that the road runs through
-PLEIN = (-604, -545)                     # no road drawn between these: the square lies on top of it
-RAMP = [(-715, 5.8), (-622, 0.1), (-530, 0.1), (-345, 5.8)]  # (z, height): level outside, straight between
-DECKS = [(-762, -738)]                   # open underneath: Leeuwendalersweg
+AREA = unary_union([box(-3920, -800, -3120, -320), box(-4720, -480, -3860, 480)])  # the strips built so far that the road runs through
+PLEINS = [(-604, -545), (12, 97)]        # no road drawn between these: the square, and the Jan van Galenstraat, lie on top of it
+RAMP = [(-715, 5.8), (-622, 0.1), (-530, 0.1), (-345, 5.8), (-215, 5.8), (-70, 0.1), (165, 0.1), (318, 5.8)]  # (z, height): level outside, straight between
+DECKS = [(-762, -738), (-330, -256), (334, 404)]  # open underneath: Leeuwendalersweg, Erasmusgracht, Jan Evertsenstraat and its canal
 STEP = 20.0
 
 def height(z):
@@ -36,9 +36,9 @@ for f in sorted(glob.glob(os.path.join(ROOT, "src/gtams/*_data.inc"))):
         if p.intersects(AREA): masses.append(p)
 houses = unary_union(masses)
 road = unary_union([l.buffer(n * 1.75 + 1.4, cap_style=2) for _, n, l in ways]).buffer(4, join_style=2).buffer(-4, join_style=2)
-road = road.intersection(AREA).difference(box(-9999, PLEIN[0], 9999, PLEIN[1])).difference(houses.buffer(.35, join_style=2))
+road = road.intersection(AREA).difference(unary_union([box(-9999, a, 9999, b) for a, b in PLEINS])).difference(houses.buffer(.35, join_style=2))
 road = unary_union([Polygon(g.exterior) for g in getattr(road, "geoms", [road]) if g.area > 60]).simplify(.15)
-cuts = sorted({AREA.bounds[1], AREA.bounds[3], *PLEIN, *[z for z, _ in RAMP], *[z for d in DECKS for z in d]})
+cuts = sorted({AREA.bounds[1], AREA.bounds[3], *[z for p in PLEINS for z in p], *[z for z, _ in RAMP], *[z for d in DECKS for z in d]})
 zs = []
 for a, b in zip(cuts, cuts[1:]):
     n = max(1, math.ceil((b - a) / STEP)); zs += [a + (b - a) * i / n for i in range(n)]
@@ -61,7 +61,7 @@ for a, b in zip(zs, zs[1:]):
                 other = any(d[0] < beyond.y < d[1] for d in DECKS)
                 if other and not deck: edges.append((u, v, 2))   # the abutment beside an opening
                 continue
-            kind = 3 if houses.distance(mid) < .6 else 1 if deck else 0  # a tunnel mouth, the deck's side, a wall
+            kind = 3 if houses.distance(mid) < .6 or any(abs(mid.y - z) < .3 for z in PLEINS[1]) else 1 if deck else 0  # a tunnel mouth, the deck's side, a wall
             edges.append((u, v, kind))
 marks = []
 for _, n, l in ways:

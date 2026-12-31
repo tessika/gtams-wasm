@@ -1,5 +1,5 @@
 // ---- The ring railway and metro 50 on their dyke, west of the A10 (dyke_data.inc, tools/bake_gtams_dyke.py) ----
-// Grass slopes, tracks on top, streets underneath on a deck, and station De Vlugtlaan up there between the metro tracks.
+// Grass slopes, tracks on top, streets underneath on a deck, and stations De Vlugtlaan and Jan van Galenstraat up there between the metro tracks.
 // The slabs are unit "DYKE" (claimed by LM_RING: no windows or shops); nobody gets up, a fence runs along the foot.
 void gtamsMetroCar(vec2 a, vec2 b, int cab, bool fine, float lift) {  // an M5: white-grey, blue doors, black window band
   const vec2 d = a - b, c = (a + b) * .5f;
@@ -32,7 +32,7 @@ void gtamsMetroCar(vec2 a, vec2 b, int cab, bool fine, float lift) {  // an M5: 
   (void)fine;
 }
 void gtamsDyke(float x0, float x1, float z0, float z1, bool fine) {
-  if (x0 > -4000 || x1 < -4500) return;
+  if (x0 > -4000 || x1 < -4600) return;
   const float H = DYKE_H;
   auto in = [&](vec2 p) { return p.x >= x0 && p.x < x1 && p.y >= z0 && p.y < z1; };
   const Finish concrete = S(0xa9a79d, M_PLAIN, .9f), steel = S(0x6f7a72, M_METAL, .55f, 0, .4f), white = S(0xe9e9e4, M_PLAIN, .6f);
@@ -147,35 +147,37 @@ void gtamsDyke(float x0, float x1, float z0, float z1, bool fine) {
       if (c.metro) gtamsMetroCar(c.b, c.a, cab, fine, H + .15f);
       else gtamsRailCar(c.b, c.a, 1, cab, fine, H);
     }
-  // station De Vlugtlaan: an island platform with a long canopy
-  const vec2 a = DYKE_PLATFORM[0], d = DYKE_PLATFORM[1] - a;
-  const float L = len(d), hw = std::min(DYKE_PLATFORM_W * .5f, 4.4f);
-  const vec2 u = d * (1.f / L);
-  const int parts = (int)ceilf(L / 10.f);
-  for (int i = 0; i < parts; i++) {
-    const vec2 c = a + d * ((i + .5f) / parts);
-    if (!in(c)) continue;
-    const float hl = L / parts * .5f;
-    MB o = mb();
-    o.X = mAt({c.x, H, c.y}, atan2f(u.y, u.x));
-    o.st = S(0xb9b7ae, M_PAVER, .9f);
-    o.bbox({-hl, 0, -hw}, {hl, 1.05f, hw});
-    o.st = white;
-    for (float s : {-1.f, 1.f}) o.bbox({-hl, 1.05f, s * (hw - .5f) - .06f}, {hl, 1.07f, s * (hw - .5f) + .06f});
-    if (i < 1 || i > parts - 2) continue;
-    o.st = S(0x2f6f9f, M_METAL, .5f, 0, .4f);  // blue steel, a white roof
-    o.cyl({0, 1.05f, 0}, {0, 4.3f, 0}, .16f, .16f, 8, false);
-    o.bbox({-hl, 4.2f, -.12f}, {hl, 4.45f, .12f});
-    o.st = white;
-    o.bbox({-hl, 4.45f, -hw + .5f}, {hl, 4.62f, hw - .5f});
-    if (!fine) continue;
-    o.st = S(0xfff4d8, M_GLOW, .4f, .5f, .3f);
-    for (float s : {-2.f, 2.f}) o.bbox({-1.2f, 4.38f, s - .07f}, {1.2f, 4.44f, s + .07f});
-    o.st = steel;
-    if (i & 1) o.bbox({2.f, 1.45f, -.25f}, {4.4f, 1.52f, .25f}), o.bbox({2.1f, 1.05f, -.05f}, {2.2f, 1.45f, .05f}), o.bbox({4.2f, 1.05f, -.05f}, {4.3f, 1.45f, .05f});
-    else {
-      decal(o, {-2.6f, 3.1f, .02f}, {2.6f, 0, 0}, {0, .53f, 0}, tMetroAt[4], .15f);
-      decal(o, {0, 3.1f, -.02f}, {-2.6f, 0, 0}, {0, .53f, 0}, tMetroAt[4], .15f);
+  // the stations: an island platform with a long canopy
+  for (const GtamsDykePlatform &pl : DYKE_PLATFORMS) {
+    const vec2 a = pl.a, d = pl.b - a;
+    const float L = len(d), hw = std::min(pl.w * .5f, 4.4f);
+    const vec2 u = d * (1.f / L);
+    const int parts = (int)ceilf(L / 10.f);
+    for (int i = 0; i < parts; i++) {
+      const vec2 c = a + d * ((i + .5f) / parts);
+      if (!in(c)) continue;
+      const float hl = L / parts * .5f;
+      MB o = mb();
+      o.X = mAt({c.x, H, c.y}, atan2f(u.y, u.x));
+      o.st = S(0xb9b7ae, M_PAVER, .9f);
+      o.bbox({-hl, 0, -hw}, {hl, 1.05f, hw});
+      o.st = white;
+      for (float s : {-1.f, 1.f}) o.bbox({-hl, 1.05f, s * (hw - .5f) - .06f}, {hl, 1.07f, s * (hw - .5f) + .06f});
+      if (i < 1 || i > parts - 2) continue;
+      o.st = S(0x2f6f9f, M_METAL, .5f, 0, .4f);  // blue steel, a white roof
+      o.cyl({0, 1.05f, 0}, {0, 4.3f, 0}, .16f, .16f, 8, false);
+      o.bbox({-hl, 4.2f, -.12f}, {hl, 4.45f, .12f});
+      o.st = white;
+      o.bbox({-hl, 4.45f, -hw + .5f}, {hl, 4.62f, hw - .5f});
+      if (!fine) continue;
+      o.st = S(0xfff4d8, M_GLOW, .4f, .5f, .3f);
+      for (float s : {-2.f, 2.f}) o.bbox({-1.2f, 4.38f, s - .07f}, {1.2f, 4.44f, s + .07f});
+      o.st = steel;
+      if (i & 1) o.bbox({2.f, 1.45f, -.25f}, {4.4f, 1.52f, .25f}), o.bbox({2.1f, 1.05f, -.05f}, {2.2f, 1.45f, .05f}), o.bbox({4.2f, 1.05f, -.05f}, {4.3f, 1.45f, .05f});
+      else {
+        decal(o, {-2.6f, 3.1f, .02f}, {2.6f, 0, 0}, {0, .53f, 0}, tMetroAt[4 + pl.board], .15f);
+        decal(o, {0, 3.1f, -.02f}, {-2.6f, 0, 0}, {0, .53f, 0}, tMetroAt[4 + pl.board], .15f);
+      }
     }
   }
 }

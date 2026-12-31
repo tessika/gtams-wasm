@@ -415,6 +415,10 @@ def load_base_ids() -> tuple[set[int], set[int]]:
 def main() -> None:
     osm = fetch_osm()
     osm["elements"] = [el for el in osm["elements"] if not ("building" in (el.get("tags") or {}) and str((el.get("tags") or {}).get("layer", "0")).startswith("-"))]  # garages underground
+    for el in osm["elements"]:
+        t = el.get("tags") or {}
+        if str(t.get("highway", "")).startswith("motorway"):
+            t.pop("bridge", None)  # the A10's own viaducts: tools/bake_gtams_ring.py
     # Public routes under buildings: open them and split the buildings they cross (tools/gtams_passages.py).
     osm = relation_buildings_as_ways(osm)  # multipolygon landmarks (Koninklijk Paleis) as building outlines
     osm = apply_building_passages(osm)

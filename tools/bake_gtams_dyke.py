@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """The ring railway and metro 50 west of the A10, on their dyke: OSM tracks ((c) OpenStreetMap contributors, data/gtams/rail_west_osm.json)
 -> src/gtams/dyke_data.inc, drawn by dyke.inc. Streets of the built strips pass under it: the baker finds them and leaves a deck there.
-Re-run after every strip the line runs through (x -4450 to -4100). Offline; needs shapely."""
+Re-run after every strip the line runs through (x -4550 to -4100). Offline; needs shapely."""
 import glob, json, math, os, re, sys
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import linemerge, unary_union
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import bake_gtams_a01 as A01
 D = lambda *p: os.path.join(ROOT, *p)
-H, SLOPE, ZONE = 5.4, 6.5, box(-4460, -1700, -4100, 200)
+H, SLOPE, ZONE = 5.4, 6.5, box(-4580, -1700, -4100, 500)
+STATIONS = ["De Vlugtlaan", "Jan van Galenstraat"]  # their boards: tMetroAt[4], [5] (gtams.cpp)
 strips = []
 for f in glob.glob(D("data/gtams/*_sources.json")):
     q = json.load(open(f)).get("strip")
@@ -18,7 +19,8 @@ lines, metro, plat = [], [], []
 for e in json.load(open(D("data/gtams/rail_west_osm.json")))["elements"]:
     t, g = e["tags"], [A01.xz(p["lat"], p["lon"]) for p in e.get("geometry", [])]
     if t.get("railway") in ("rail", "subway"): (metro if t["railway"] == "subway" else lines).append(LineString(g))
-    elif t.get("railway") == "platform" and t.get("layer") == "2": plat.append(Polygon(g))
+    elif t.get("railway") == "platform" and t.get("name") in STATIONS and Polygon(g).intersects(built): plat.append((STATIONS.index(t["name"]), Polygon(g)))
+names, plat = zip(*sorted(plat, key=lambda p: p[0]))
 water, mass, ways = [], [], []
 for f in glob.glob(D("src/gtams/*_data.inc")):
     if "dyke_data" in f: continue
@@ -106,11 +108,11 @@ def track(ls, kind):
     return out
 tracks = track(lines, 0) + track(metro, 1)
 cars, used = [], []
-for kind, want in ((1, 2), (0, 2)):  # standing trains: metros at the platform, trains further on
+for kind, want, at in ((1, 2, 0), (1, 1, 1), (0, 2, 0)):  # standing trains: metros at the platform, trains further on
     for _, k, l in sorted(tracks, key=lambda t: -t[2].length):
         if k != kind or want == 0: continue
         n, C = (3, 19.5) if kind else (4, 26.4); L = n * C
-        s0 = l.project(plat[0].centroid) - L / 2 if kind else 12
+        s0 = l.project(plat[at].centroid) - L / 2 if kind else 12
         while s0 + L < l.length:
             t = [(l.interpolate(s0 + C * i), l.interpolate(s0 + C * (i + 1) - .7)) for i in range(n)]; b = LineString([p for c in t for p in c])
             if s0 > 0 and all(b.distance(u) > 4 for u in used): used.append(b); cars += [(c, i, n, kind) for i, c in enumerate(t)]; want -= 1; break
@@ -137,8 +139,11 @@ with open(D("src/gtams/dyke_data.inc"), "w") as f:
     f.write("};\nstruct GtamsDykeCar { vec2 a, b; int i, n, metro; };\nstatic const GtamsDykeCar DYKE_CARS[] = {\n")
     for (a, b), i, n, k in cars: f.write(f"    {{{V((a.x, a.y))}, {V((b.x, b.y))}, {i}, {n}, {k}}},\n")
     f.write("};\n")
-    r = max((p.minimum_rotated_rectangle for p in plat), key=lambda p: p.area); q = list(r.exterior.coords)
-    a, b = ((q[0][0] + q[3][0]) / 2, (q[0][1] + q[3][1]) / 2), ((q[1][0] + q[2][0]) / 2, (q[1][1] + q[2][1]) / 2); w = math.dist(q[0], q[3])
-    if math.dist(q[0], q[1]) < w: a, b, w = ((q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2), ((q[2][0] + q[3][0]) / 2, (q[2][1] + q[3][1]) / 2), math.dist(q[0], q[1])
-    f.write(f"static const vec2 DYKE_PLATFORM[2] = {{{V(a)}, {V(b)}}};  // its middle line\nstatic const float DYKE_PLATFORM_W = {w:.2f}f;\n")
+    f.write("struct GtamsDykePlatform { vec2 a, b; float w; int board; };  // the middle line, the width\nstatic const GtamsDykePlatform DYKE_PLATFORMS[] = {\n")
+    for k, r in zip(names, plat):
+        q = list(r.minimum_rotated_rectangle.exterior.coords)
+        a, b = ((q[0][0] + q[3][0]) / 2, (q[0][1] + q[3][1]) / 2), ((q[1][0] + q[2][0]) / 2, (q[1][1] + q[2][1]) / 2); w = math.dist(q[0], q[3])
+        if math.dist(q[0], q[1]) < w: a, b, w = ((q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2), ((q[2][0] + q[3][0]) / 2, (q[2][1] + q[3][1]) / 2), math.dist(q[0], q[1])
+        f.write(f"    {{{V(a)}, {V(b)}, {w:.2f}f, {k}}},\n")
+    f.write("};\n")
 print("dyke: decks", [[round(v) for v in d] for d in decks], f"{len(solid)} solid {len(deck)} deck slabs, {len(skirt)} edges, {len(tracks)} tracks, {len(cars)} cars, {len(piers)} piers, crown {crown.area:.0f} m2, platform width {w:.1f}")

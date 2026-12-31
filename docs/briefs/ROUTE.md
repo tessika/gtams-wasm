@@ -19,8 +19,8 @@ so the order matters, and a strip can only start when the one it leans on is mer
 | C-47 (built) | -3120 -2120 720 1200 | Postjesbuurt | Het Sieraad | Postjesweg, Admiralengracht |
 | C-48 (built) | -3920 -3120 160 720 | Mercatorplein | Berlage's towers | Hoofdweg, Jan Evertsenstraat |
 | C-49 (built) | -3920 -3120 720 1200 | Hoofdweg south | Rembrandtpark edge | Hoofdweg, Postjesweg |
-| C-50 (next) | -4720 -3920 0 480 | Overtoomse Veld | metro station Jan van Galenstraat, Starhouse, Railhouse | Jan van Galenstraat |
-| C-51 (next) | -3120 -2440 1200 1680 | Surinameplein side | Vondelpark west end | Overtoom, Amstelveenseweg |
+| C-50 (built) | -4720 -3920 0 480 | Overtoomse Veld | metro station Jan van Galenstraat, Starhouse, Railhouse | Jan van Galenstraat |
+| C-51 (built) | -3120 -2440 1200 1680 | Surinameplein side | Vondelpark west end | Overtoom, Amstelveenseweg |
 | C-37 (built) | -3920 -3120 -1280 -800 | Landlust and Bosleeuw | Bosleeuw, Landlust, Hertspieghelplantsoen, Boomkerk | Admiraal De Ruijterweg, Bos en Lommerweg |
 | C-38 | -3920 -3120 -1760 -1280 | Sloterdijk village and Molenwerf | Sloterdijk, Petruskerk | Haarlemmerweg, Molenwerf, Admiraal De Ruijterweg, Sloterdijkerweg, Changiweg, Velserweg |
 | C-39 | -4720 -3920 -2000 -1520 | Station Sloterdijk | Amsterdam Sloterdijk, Station Sloterdijk, Rhonepark | Radarweg, Kastrupstraat, Kingsfordweg, Barajasweg |
