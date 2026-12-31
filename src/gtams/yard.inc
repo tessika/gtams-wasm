@@ -275,3 +275,36 @@ void gtamsLots(float x0, float x1, float z0, float z1, bool fine) {
     for (float s : {-1.28f, 1.28f}) l.quad({-2.4f, 0, s + .05f}, {2.4f, 0, s + .05f}, {2.4f, 0, s - .05f}, {-2.4f, 0, s - .05f});
   }
 }
+
+// The open ground between it all: gardens inside the blocks, ballast between the tracks, and trees, benches and racks on the little squares.
+void gtamsPlazas(float x0, float x1, float z0, float z1, bool fine) {
+  auto ground = [&](const vec2(*t)[3], int n, float y, Finish f) {
+    MB m = mb();
+    m.st = f;
+    for (int i = 0; i < n; i++) {
+      const vec2 *q = t[i];
+      if (std::max({q[0].x, q[1].x, q[2].x}) < x0 || std::min({q[0].x, q[1].x, q[2].x}) > x1 || std::max({q[0].y, q[1].y, q[2].y}) < z0 || std::min({q[0].y, q[1].y, q[2].y}) > z1) continue;
+      lmCap(m, q, 3, y, x0, x1, z0, z1);
+    }
+  };
+  ground(PLAZA_GARDEN, PLAZA_GARDEN_N, .03f, S(0x50622f, M_GRASS, .95f));
+  ground(PLAZA_BALLAST, PLAZA_BALLAST_N, .02f, S(0x5f5a52, M_PLAIN, .98f));
+  if (!fine) return;
+  const size_t before = props.size();  // whatever stands there already comes first
+  MB m = mb();
+  for (int i = 0; i < PLAZA_PROPS_N; i++) {
+    const GtamsPlazaProp &q = PLAZA_PROPS[i];
+    if (q.x < x0 || q.x >= x1 || q.z < z0 || q.z >= z1) continue;
+    if (q.kind == 4) {
+      static const unsigned LEAF[4] = {0x46592a, 0x55652c, 0x6b7a35, 0x7a6a30};
+      const float r = .6f + (i & 7) * .07f;
+      m.crown({q.x, r * .7f, q.z}, {r, r * .8f, r}, rgb(LEAF[(i >> 3) & 3]), q.yaw);
+      continue;
+    }
+    bool free_ = true;
+    for (size_t k = 0; k < before && free_; k++) free_ = fabsf(props[k].p.x - q.x) > 2.6f || fabsf(props[k].p.z - q.z) > 2.6f;
+    if (!free_) continue;
+    static const int KIND[4] = {PR_TREE_A, PR_BENCH, PR_BIKERACK, PR_PLANTER};
+    prop(KIND[q.kind] + (q.kind ? 0 : i % 3), {q.x, 0, q.z}, q.yaw);
+  }
+}

@@ -5181,6 +5181,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/hand_data.inc"
 #include "gtams/ring_data.inc"
 #include "gtams/fill_data.inc"
+#include "gtams/plazas_data.inc"  // little squares, block gardens (tools/bake_gtams_plazas.py)
 #include "gtams/lots_data.inc"  // car parks (tools/bake_gtams_lots.py)
 #include "gtams/yard_data.inc"  // Food Center (tools/bake_gtams_yard.py)
 #include "gtams/rail_data.inc"  // tools/bake_gtams_rail.py
@@ -31697,6 +31698,7 @@ struct World {
           k.gtamsRail(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsYard(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsLots(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsPlazas(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
@@ -31757,6 +31759,7 @@ struct World {
           k.gtamsRail(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsYard(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsLots(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsPlazas(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
@@ -31855,6 +31858,7 @@ struct World {
         k.gtamsRail(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsYard(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsLots(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsPlazas(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsHouseboats(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
         k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, false);
