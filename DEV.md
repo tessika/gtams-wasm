@@ -420,6 +420,13 @@ coffeeshops, hotels and attractions per strip; expansion into West.
 **OPTIONS and online radio, 2026-12-31:** separate volumes for music and effects (`volMusic`, `volFx`, 0..10, saved). The online radio
 is silent while the game is paused and as soon as the player leaves the vehicle (our own stations keep playing in the parked car).
 
+**Radio display (user, 2026-12-31, to do):** the game radio announces a station in the big banner at the top, the online radio in a small one
+at the bottom. Make them one:
+- Top banner: only the short RADIO ON / OFF / ONLINE notice, shown briefly as it is now.
+- Footer: what is playing, for BOTH radios (online names can be long). Less intrusive, and it stays on as long as the radio is on.
+
+**Approved, not started:** #11 (Multatuli statue) and #18 (Jordaan look), user 2026-12-31, after the C-40 strip.
+
 **Open bugs / issues:**
 1. Traffic road graph (`roads.inc`): ~~ways join only at shared end points~~ (fixed: split at
    crossings/T-junctions, dead-end one-way stubs two-way; short ways between two
