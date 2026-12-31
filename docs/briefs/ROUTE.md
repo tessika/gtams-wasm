@@ -11,6 +11,9 @@ so the order matters, and a strip can only start when the one it leans on is mer
 | C-35 | -3120 -2320 -800 -320 | Admiraal de Ruijterweg | Bolwerk | Willem de Zwijgerlaan, Admiraal De Ruijterweg |
 | C-36 | -3120 -2320 -320 160 | Geuzenbuurt and De Krommert | Westerwijk, Geuzenbuurt, De Krommert | Jan van Galenstraat, Willem de Zwijgerlaan, Jan Evertsenstraat, Admiraal De Ruijterweg |
 | C-40 (built) | -3920 -3120 -800 -320 | Bos en Lommerplein | Bos en Lommerplein | Bos en Lommerweg, Hoofdweg |
+| C-42 | -4720 -3920 -800 -320 | Bos en Lommer west to Slotermeer | (post-war garden city: own facade style) | Burgemeester de Vlugtlaan, Bos en Lommerweg |
+| C-43 | -5520 -4720 -800 -320 | Slotermeer | Sloterplas east bank | Slotermeerlaan, Burgemeester de Vlugtlaan |
+| C-44 | -5920 -5520 -1040 -560 | Plein '40-'45 | the market, the shops | Slotermeerlaan, Burgemeester de Vlugtlaan |
 | C-37 | -3920 -3120 -1280 -800 | Landlust and Bosleeuw | Bosleeuw, Landlust, Hertspieghelplantsoen, Boomkerk | Admiraal De Ruijterweg, Bos en Lommerweg |
 | C-38 | -3920 -3120 -1760 -1280 | Sloterdijk village and Molenwerf | Sloterdijk, Petruskerk | Haarlemmerweg, Molenwerf, Admiraal De Ruijterweg, Sloterdijkerweg, Changiweg, Velserweg |
 | C-39 | -4720 -3920 -2000 -1520 | Station Sloterdijk | Amsterdam Sloterdijk, Station Sloterdijk, Rhonepark | Radarweg, Kastrupstraat, Kingsfordweg, Barajasweg |

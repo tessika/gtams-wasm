@@ -421,8 +421,10 @@ coffeeshops, hotels and attractions per strip; expansion into West.
 is silent while the game is paused and as soon as the player leaves the vehicle (our own stations keep playing in the parked car).
 
 **NEXT (user, 2026-12-31), in this order:**
-1. Second pass over the built map: look for gaps (empty blocks, bare or skipped areas), check each against the real place and fix it in the
-   style of ITS neighbourhood.
+1. ~~Second pass over the built map: look for gaps~~ **done 2026-12-31**: harbour water and railway round Centraal; Food Center with the Centrale
+   Markthal; C-41 behind Centraal (De Ruijterkade as the through road, AMSTERDAM on the bus station roof, A'DAM tower, EYE); woods, the
+   Vredenhof cemetery, 87 car parks, 575 little squares, 277 block gardens; the ground now reaches the horizon. Passes and order: MAP_EXTEND.md §3.0f.
+   Ideas left over: a working ferry to Buiksloterweg (the north bank can only be reached by boat now); IJdok and the Havengebouw as landmarks.
 2. Expand to Plein '40-'45, then back down to complete the area. Contiguity and density before pushing the edges: a compact city, roads
    connected, easy to get around. Reuse and adapt what exists, and build each area's LANDMARKS accurately.
 

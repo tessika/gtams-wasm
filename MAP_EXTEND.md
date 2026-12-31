@@ -76,10 +76,9 @@ Live units today (all in `src/gtams/`; box-index slot explained in §7):
 | G-01 | Parks and greens | `greens_*` | — | — |
 | M-01 | Metro pavilions, bus/tram stops | `metro_*` | — | — |
 
-Live map bounds: `MAP_X0 = -560, MAP_X1 = 320, MAP_Z0 = -800, MAP_Z1 = 360`
-(`grep -n "static const float MAP_X0" src/gtams.cpp`, the `#if GTAMS` branch).
+Live map bounds: `grep -n "static const float MAP_X0" src/gtams.cpp`, the `#if GTAMS` branch (also in §3.0b).
 
-**Next free unit id: C-11.** C-07 is taken by the Dam plaza (C-07a). Never reuse an id that
+**Next free unit id: `python3 tools/new_strip.py list`.** C-07 is taken by the Dam plaza (C-07a). Never reuse an id that
 already has files, a branch (`git branch -a | grep -i c11`) or a board row in `DEV.md` §6.
 
 ---
@@ -192,9 +191,13 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
 | 36 | C-36 | [-3120, -2320] × [-320, 160] | Jan van Galenstraat, Geuzenbuurt, De Krommert |
 | 37 | C-40 | [-3920, -3120] × [-800, -320] | Bos en Lommerplein, over the A10 |
 | 38 | RING | the A10 between the strips | the motorway in its cutting: `ring_data.inc`, `ring.inc` |
+| 39 | FILL | everywhere | buildings that fell between two strips: `tools/find_missing_buildings.py --bake` |
+| 40 | HARB | round Centraal | the IJ, Open Havenfront, Oosterdok as ONE water: `tools/bake_gtams_harbour.py` (`--list`: missing water, whole map) |
+| 41 | YARD | Food Center | service roads, docks, building site: `tools/bake_gtams_yard.py`, `yard.inc` |
+| 42 | C-41 | [-380, 320] × [-1280, -800] | De Ruijterkade, the IJ, Buiksloterweg, A'DAM tower, EYE (`ij.inc`) |
 
 C-16..C-25 are reserved for the westward route (`tmp/agent-prompt-west-sloterdijk.md`); the
-south-west series continues at C-34+. The next free slot is 40; the box index holds 64.
+south-west series continues at C-34+. The next free slot is 43; the box index holds 64.
 Live bounds (2026-12-31): `MAP_X0 = -3920, MAP_X1 = 320, MAP_Z0 = -1280, MAP_Z1 = 1680` (C-35 moved the
 west edge from -2440). West of x = -1640 only C-33's strip is built so far: the greens baker keeps a
 green wholly west of -1640 only where it reaches a built strip (`*_sources.json`), so no lawn lies on
@@ -227,6 +230,24 @@ empty land, and the map fog covers the unbuilt cells. The next strips fill that 
    1910-1940 belt (`GFD_BELT20`) has brick blocks, flat tops, one brick for some 90 m. The post-war garden city (Slotermeer) needs its own.
 8. Shops: `fetch_retail_osm.py "S,W,N,E"` adds a box (all of Nieuw-West up to 4.805 is in), set `X0..Z1` in `bake_gtams_boards.py`, run it and
    `gtams_place.py`.
+
+### 3.0f The ground between the strips' streets and houses (map-wide passes, re-run them after EVERY new strip)
+
+No strip draws what is neither street, building nor canal. These passes do, over the whole built map; the order matters:
+
+| Tool | What it adds | Drawn by |
+| --- | --- | --- |
+| `find_missing_buildings.py --bake` | houses two strips left to each other | the FILL unit |
+| `bake_gtams_harbour.py` | harbour water, and the IJ past the map's edge (`HARB_FAR`, `horizon`) | `gtamsHandMasses` |
+| `bake_gtams_rail.py` | tracks, overhead line, trains | `rail.inc` |
+| `bake_gtams_greens.py` | parks, grass, pitches; kind 5 woodland, kind 6 cemetery (`greens_more_osm.json`) | `greens_kit.inc` |
+| `bake_gtams_lots.py` | car parks: asphalt, bays, and a parking space of the traffic system in each | `gtamsLots` |
+| `bake_gtams_plazas.py` (last) | whatever is still bare: squares get trees, benches, racks; closed courtyards are gardens; ballast between tracks | `gtamsPlazas` |
+
+A square furnished by hand goes into `HAND` in the last tool, or it gets trees between its own set pieces. `ring_data.inc`, `fill_data.inc`
+and `harbour_data.inc` must be out of `src/gtams` while a strip baker runs (they would count as neighbours), then put back and re-baked.
+`primary` and `busway` roads, tunnels and viaducts are skipped by the strip template: where they are the only through road, list them
+in `FLAT` and draw hand-made pieces with `LINKS` (see `bake_gtams_c41.py`).
 
 ### 3.0e Street life that comes by itself
 
