@@ -40782,7 +40782,8 @@ enum BlipIcon {
   BI_ENEMY,
   BI_FRIEND,
   BI_SKATE,
-  BI_COFFEE
+  BI_COFFEE,
+  BI_FORK  // a restaurant: the courier's kitchens (index 16; keep iconOf in step)
 };
 struct Blip {
   vec3 p;
@@ -79078,7 +79079,8 @@ struct Chart {
   // ---- blips ----
   static int iconOf(int b) {
     static const int k[] = {IC_DOT,    IC_FLAG, IC_PHONE, IC_COP,  IC_CAR,   IC_SPRAY, IC_PISTOL, IC_CROSS,
-                            IC_SHIELD, IC_JOB,  IC_RAMP,  IC_CASH, IC_SKULL, IC_SMILE, IC_BOARD,  IC_COFFEE};
+                            IC_SHIELD, IC_JOB,  IC_RAMP,  IC_CASH, IC_SKULL, IC_SMILE, IC_BOARD,  IC_COFFEE,
+                            IC_FORK};
     return b >= 0 && b < 16 ? k[b] : (int)IC_DOT;
   }
   static bool pale(unsigned c) {
@@ -79099,6 +79101,12 @@ struct Chart {
     if (b.icon == BI_GOAL) {
       float q = fmodf(t, 1.1f) / 1.1f;
       ink.ring(x, y, sz * (.5f + .8f * q), 1.8f, Ink::C(b.col, (1 - q) * a));
+    }
+    if (b.icon == BI_FORK) {  // a restaurant icon: small and plain, no coloured box (user, 2027-01-01)
+      Ink::Fx f;
+      f.ol = 1.7f;
+      ink.icon(IC_FORK, x, y, sz * .82f, Ink::C(b.col, a), f);
+      return;
     }
     vec4 dark = Ink::C(Ink::NIGHT, a), c = Ink::C(b.col, a);
     ink.box(x - sz * .56f, y - sz * .56f, sz * 1.12f, sz * 1.12f, sz * .30f, c, {0, 0, 0, -1}, sz * .09f, dark);

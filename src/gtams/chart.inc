@@ -285,19 +285,22 @@ static void gtamsChartMarks(Chart &c) {
     c.marks.push_back({s.brand, {s.x, s.z}, 1});
   }
 #if GTAMS
-  // Restaurant fronts wear a fork and knife on the map (user, 2027-01-01): every row whose board is a
-  // restaurant or pizza trade, the delivery-story kitchens among them. The name label comes from the marks
-  // above, so the blip carries no name of its own.
-  for (int i = 0; i < GTAMS_RETAIL_N; i++) {
-    const GtamsRetail &s = GTAMS_RETAIL[i];
-    if (s.status != 0) continue;
-    if (s.x < MAP_X0 || s.x > MAP_X1 || s.z < MAP_Z0 || s.z > MAP_Z1) continue;
-    const int f = Kit::gtamsRetailFascia(s.brand);
-    if (f < 0) continue;
-    const char t = Kit::fascias()[f].trade;
-    if (t != 'r' && t != 'p') continue;
-    c.fixed.push_back({{s.x, 1.f, s.z}, 0xf5c518, IC_FORK, false, nullptr});
-  }
+  // Restaurant icons belong to the food-delivery career alone (user, 2027-01-01): at every other
+  // career they were clutter the map cannot afford — and before BI_FORK existed they drew as yellow
+  // boxes, not forks. The courier sees small plain forks in the courier's colour at the kitchens the
+  // story can collect from; the name label comes from the marks above, so a blip carries no name.
+  const bool food = !strcmp(GTAMS_CAREERS[missions.career % GTAMS_CAREER_N].id, "courier");
+  if (food)
+    for (int i = 0; i < GTAMS_RETAIL_N; i++) {
+      const GtamsRetail &s = GTAMS_RETAIL[i];
+      if (s.status != 0) continue;
+      if (s.x < MAP_X0 || s.x > MAP_X1 || s.z < MAP_Z0 || s.z > MAP_Z1) continue;
+      const int f = Kit::gtamsRetailFascia(s.brand);
+      if (f < 0) continue;
+      const char t = Kit::fascias()[f].trade;
+      if (t != 'r' && t != 'p') continue;
+      c.fixed.push_back({{s.x, 1.f, s.z}, 0xff7a3a, BI_FORK, false, nullptr});
+    }
 #endif
 }
 
