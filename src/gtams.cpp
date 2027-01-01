@@ -12378,6 +12378,34 @@ struct Kit {
     std::call_once(coffeeFlag, [&] {
       static std::vector<std::string> keep;  // the sign names outlive the fascias() vector
       keep.reserve(GTAMS_SHOPS_N);  // the boards point into it: it must never move
+      // The delivery-story kitchens (user, 2027-01-01): one board per brand in its own colours, standing
+      // before the trade boards so every existing fascia index keeps its meaning. Names are literals:
+      // they outlive the vector like the board names above.
+      static const Fascia KITCHENS[] = {
+          {'r', "Thunderbunz", "BUNS * BURGERS", 0x1a1a1a, 0xf5c518, 0xd0121a, 2, 1},
+          {'r', "Banana Burger", "BURGER * FRITES", 0xf5c518, 0x1a1a1a, 0xd0121a, 3, 0},
+          {'r', "Le Smesh", "SMASH * BURGER", 0x7a1420, 0xf4ead0, 0xc8a050, 5, 1},
+          {'r', "The Butchest", "BUTCHER * BURGER", 0x5a1420, 0xf0dcb0, 0xc8102e, 4, 3},
+          {'r', "Bonne Burger", "BURGER * SNACKS", 0x1f7a3a, 0xf5d000, 0xffffff, 1, 2},
+          {'r', "Burger Haus", "BURGER * HAUS", 0x14141c, 0xe8d7b0, 0xd0121a, 0, 5},
+          {'p', "De Pizzabakkerij", "PIZZA * BAKKERIJ", 0xb3141b, 0xf4ead0, 0x1f7a3a, 3, 0},
+          {'r', "Doner Plaza Mercado", "DONER * SATE", 0xc8a050, 0x5a1420, 0xb3141b, 5, 3},
+          {'r', "Roti Shoppe", "ROTI * SURRY", 0x7a3a14, 0xf5c518, 0x1f7a3a, 4, 2},
+          {'r', "Tandoori Expresso", "TANDOORI * NAAN", 0xd0121a, 0xf5d000, 0x1a3a8a, 2, 1},
+          {'r', "Tandoori Restaurante", "TANDOORI * RESTAURANTE", 0xb3141b, 0xf5c518, 0xffffff, 0, 4},
+          {'r', "Freddy Fryyay", "FRITES * SAUS", 0xf5d000, 0x1a1a1a, 0xd0121a, 5, 0},
+          {'r', "NA 082", "SNACKS * FRITES", 0x1a3a8a, 0xffffff, 0xd0121a, 1, 2},
+          {'r', "Maillard Smash", "SMASH * BURGER", 0x3a2418, 0xf5c518, 0xe8c070, 4, 1},
+          {'r', "Smashd.", "SMASH * BUNS", 0x14141c, 0xf5c518, 0x0d5c36, 2, 4},
+          {'p', "Azurro", "PIZZA * PASTA", 0x1c2a4a, 0xf4ead0, 0xf5c518, 0, 3},
+          {'r', "Burger Baar", "BURGER * BAR", 0x5a1420, 0xf5d000, 0xffffff, 1, 0},
+          {'r', "Kam Yum", "RISTAFEL * DIM SUM", 0xd0121a, 0xf5d000, 0x1a1a1a, 5, 2},
+          {'r', "Kibbutz Grill", "GRILL * SHISH", 0x1f7a3a, 0xf4ead0, 0xc8a050, 1, 3},
+          {'p', "New Yorker Pizza", "PIZZA * SLICES", 0xd0121a, 0xffffff, 0x1a3a8a, 3, 1},
+          {'r', "Taco Mondo", "TACO * BURRITO", 0x1f7a3a, 0xd0121a, 0xf5c518, 2, 4},
+          {'p', "Dominoo's", "PIZZA * PASTA", 0x1a3a8a, 0xd0121a, 0xffffff, 4, 0},
+      };
+      for (const Fascia &k : KITCHENS) f.push_back(k);
       gtamsFasciaTrade = (int)f.size() + GTAMS_BOARDS_NAMED;
       for (const Fascia &b : std::initializer_list<Fascia>{GTAMS_BOARDS}) f.push_back(b);
       gtamsFasciaBase = (int)f.size();
@@ -75827,6 +75855,7 @@ enum Icon {
   IC_MAP,
   IC_KEY,
   IC_COFFEE,
+  IC_FORK,  // a fork and a knife: the delivery-story kitchens and every restaurant front (user, 2027-01-01)
   IC_N
 };
 
@@ -76377,6 +76406,17 @@ struct Ink {
         bar(34, 78, 30, 92, 6);                                      // steam
         bar(46, 74, 46, 92, 6);
         bar(58, 78, 62, 92, 6);
+        break;
+      }
+      case IC_FORK: {
+        // Restaurant marker: a fork and a knife, the delivery-story kitchens on the map (user, 2027-01-01).
+        bar(30, 8, 29, 66, 7);                                  // the fork handle
+        p.poly(W_, {{20, 64}, {40, 64}, {38, 76}, {22, 76}});   // its shoulders
+        bar(22, 74, 21, 94, 5);                                 // three prongs
+        bar(30, 76, 30, 94, 5);
+        bar(38, 74, 39, 94, 5);
+        p.poly(W_, {{60, 34}, {74, 46}, {72, 92}, {60, 88}});   // the knife blade
+        bar(66, 8, 66, 40, 7);                                  // its handle
         break;
       }
       default:
