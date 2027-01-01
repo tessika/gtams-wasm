@@ -250,17 +250,28 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
   lines (console helper in `MAP_EXTEND.md` §12). The user tests every major change in the browser
   before the next one.
 - **Debug dump** (players and devs): press `*` anywhere in the game and the page downloads
-  `gtams-debug-<build>-<time>.json`. It holds:
-  - the player's exact position, heading, mode and street, and what the ground is there (water,
-    bridge, inside a building, park, carriageway, bike path);
-  - the camera, hour and weather;
-  - the get-on state (nearest vehicle, mount stage, bails and the last bail reason);
-  - every vehicle within 25 m: kind, pose, mode, driver, lock, room on each side, corners in a wall,
-    and the bike pitch state;
-  - a 360 px JPEG of the frame.
+  `gtams-debug-<build>-<time>.json`. **The dump format** (one JSON object, `version: 1`; the page
+  adds `build`, `when`, `view {w,h}` and `screenshot`):
+  - `kind`: `"gtams-debug"`, `version`: 1;
+  - `hero`: `x, y, z, yaw, mode, vx, vy, vz, groundY, street, ground, veh`;
+    `ground` is one of `water`, `bridge`, `inside-building`, `park`, `carriageway`, `bike-path`;
+  - `camera`: `ex, ey, ez, tx, ty, tz` — the eye and target of the frame (`gDumpView`);
+  - `world`: `hour, rain, cloud, wind, mapX0, mapX1, mapZ0, mapZ1`;
+  - `player`: `nearVeh, enterStage, target, bails, lastBail, lastHit`;
+  - `lanes`, `badLanes` (lane graph health);
+  - `solids` (everything a wheel or a shin can meet within 8 m): `type, prop, x, z, hx, hz, y0, y1, thin`;
+  - `vehicles` (every vehicle within 25 m): `id, kind, name, x, y, z, yaw, upY, mode, driver, speed,
+    locked, wrecked, health, cornersInWall, roomHome, roomOther, ground`, plus `bike {mode, th, thV, ln}`
+    two-wheelers;
+  - `standIns` (drawn-only vehicles within 25 m): `kind, x, z, parkedSpot`;
+  - `busy {walkers, riders}` — counts within 40 m; `buses`; `boats`.
   It is game state only, with nothing personal, so it can go straight into a GitHub issue. Replay
   one headless with `tools/shots/dump_place.sh <dump.json> [--eval "..."]`: `wasm_dev_place`
   puts the walker exactly there (no street snap) at that hour, and the shot uses the dump's camera.
+  To **extend the dump** for dev sessions, add the field to `wasm_debug_dump()`
+  (`src/gtams.cpp`) and emit it in `web/index.html`'s `debugDump()` parser; bump `version` (or add a
+  new key) so consumers can tell the shapes apart. The dump is a debug tool only: never bound to a
+  key, never shown in the game UI.
 - **From a player's report to a fix, the loop that works** (2026-12-30; it replaced guessing):
   1. The player presses `*` on the spot; the dump says exactly where, on what ground, which vehicles are
      real and which are only drawn, how busy it is and where the buses are.
