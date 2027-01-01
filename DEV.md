@@ -560,7 +560,7 @@ step 3 reforms the delivery story on those coordinates.
 | New Yorker Pizza | Overtoom | -1785.9, 1129.2 |
 | Taco Mondo | Overtoom | -1809.6, 1138.3 |
 | Dominoo's | Kinkerstraat | -1951.9, 635.1 |
-| Dominoo's | Plein '40-'45 | -5449.2, -766.3 |
+| Dominoo's | Adolphine Eduardine Kokplantsoen | -5689.5, -786.2 |
 | Dominoo's | Jan van Galenstraat | -2245.0, -307.1 |
 
 Deferred or needing a built front:
@@ -580,6 +580,19 @@ and a fork-and-knife icon on the map (`IC_FORK`, chart.inc). The story reform: t
 trade (restaurant or pizza), not a stale brand list; a pickup stands in front of the shop's SIGN on the footway
 facing it (`gtamsCareerSignFront`); `gtamsCareerDoor` steps a door point out of any mass or carriageway. Snapshots of
 all 28 fronts in `tmp/ref/kitchens/` (sheet3.jpg), waiting on the user's review before any push.
+
+**Kitchen review round 1 (user, 2027-01-01):** v_26 (Dominoo's at Plein '40-'45) melted into a residential
+balcony on a low slab block — the branch moved to Adolphine Eduardine Kokplantsoen, a taller house with the
+fascia clear of the balcony line. McDonald's (Damrak) and Burger King (Nieuwendijk) added with their proper boards.
+Halal Fried Chicken (De Vlugtlaan) waits: that street is not baked yet, so it stays on the roadmap with the
+extension. Review sheet `tmp/ref/kitchens/sheet4.jpg` (30 fronts); a few cameras still miss their front
+(01, 03, 13, 14, 30) — the fronts are in the map, the photos are the weak part.
+
+**Nieuw-West density (user, 2027-01-01): built.** The small residential streets of the quiet west (zones Z-BL,
+Z-GV, Z-SV, Z-OD) were a party: `gtamsInNieuwWest` (query.inc) now halves traffic on narrow residential lanes
+(`Traffic::density`) and cuts the residential bustle (walkers) to about a third. Main streets, squares, parks and
+everything east of the west edge keep their flow. Measured at hour 13: 11 walkers / 4 riders on a Bos en Lommer
+residential lane against 29 walkers at a centre residential spot; Mercatorplein keeps its square life (36/8).
 
 **Bloemenmarkt (user, 2026-12-31): built 2026-12-31.** `src/gtams/bloemenmarkt.inc`: about fifteen shops of two glasshouse gables each, on
 pontoons in the Singel, where the real numbers 600-630 lie (BAG has them as houseboats: `MARKET` in `bake_gtams_houseboats.py` keeps those out).
