@@ -210,8 +210,8 @@ def street_corridor(x, z, ways, grid, waters, reach=10.0):
                 best_d = d
                 direction = (-(b[1] - a[1]) / L, (b[0] - a[0]) / L)
                 best = w["width"]
-    if best_d > 14.0:
-        return 0.0
+    if best_d > 26.0:
+        return 0.0  # the engine's reach (query.inc gtamsStreetCorridor): wide streets set walls ~20 m out
 
     def blocked(px, pz):
         if grid.inside(px, pz):
@@ -234,12 +234,22 @@ def street_corridor(x, z, ways, grid, waters, reach=10.0):
     return best + extra
 
 
+def street_name_match(have, want):
+    """The engine's ways carry the official street name ("Burgemeester De Vlugtlaan"); a query or a
+    placement row may use the short one ("De Vlugtlaan"). Match exactly, by alias, or by whole words at
+    the end of either — never by a loose substring inside a word."""
+    if have == want or STREET_ALIAS.get(have, have) == want or STREET_ALIAS.get(want, want) == have:
+        return True
+    a, b = have.split(), want.split()
+    return (len(a) >= len(b) and a[-len(b):] == b) or (len(b) >= len(a) and b[-len(a):] == a)
+
+
 def nearest_street_point(x, z, ways, name):
     best = (1e9, None, None, None, None)
     for w in ways:
         if (not carriage(w["kind"]) and not shopStreet(w)) or not w["name"]:
             continue
-        if name and w["name"] != name and STREET_ALIAS.get(w["name"], w["name"]) != name:
+        if name and not street_name_match(w["name"], name):
             continue
         pts = w["pts"]
         for i in range(len(pts) - 1):
