@@ -459,6 +459,20 @@ still needs a look in game before anyone builds. Dumps and their screenshots are
   the park: a bridge over the park, plus trees of varying heights. The heights already vary (`greens_kit.inc`: trees at
   10.5 + (h & 31) * .2 m, big trees among the small), so half of this may be there already; the bridge needs the photo to say which
   crossing. Medium. Recommend: ask, and screenshot the spot before adding anything.
+  - **Investigated 2027-01-01, NOT fixed yet — decision pending with the user.** The missing bridge is OSM's Vondelbrug: five
+    `bridge=viaduct, layer=1` ways inside C-31's STRIP (tertiary centreline 58301764, busway 742226136, plus carriageway strips
+    58301783 / 322759680 / 30035554). The C31 baker drops them in both loops — the bridge loop accepts only
+    `bridge in (yes, movable)`, and the street loop classifies any `layer != 0` non-bridge way as `street-indoor` — so no unit
+    bakes the deck and the Huygens and Van Baerle ribbons stop at either end of it (reporter's dump confirms: hero on park
+    ground, street ""). Baking it through the engine bridge table was tried and reverted (never pushed): `merge_parallel_decks`
+    yields one 25.4 x 16.9 m deck (land headroom needs clear 4.40 because the engine arch is `WATER_Y + clear`), but the bridge
+    renderer is a brick arch keyed to WATER_Y for water crossings; on land it draws as a solid brick mound over the park walk
+    (`tmp/30/cam_0.png`, `tmp/30/cam_2.png`), blocking the path — worse than the gap. The photo's flat deck on piers with the
+    walk passing under is a different geometry class: hand-built deck pieces (as `dyke.inc` raises a rail deck over streets, or
+    a landmark builder) are the way, one focused round with explicit approval. The issue's tree wish is already satisfied
+    (heights vary; shots show varied canopies) — adding trees would be dressing beyond the brief.
+    Re-bake hazard logged here too: a full C31 re-bake also moves eleven mass heights (3.20 -> 14.90 etc.) unrelated to this
+    issue, like the base_data water drift in #33; generated tables are spliced section-by-section, never re-baked wholesale.
 - #31 "vondelpark lake" (-1678.4, 1403.4) on park and bike path: the lake should look like the photo. C-33 baked a pond for the
   park, so this reads as dressing rather than a new water body, though no water name sits within 90 m in the baked data. Small.
   Recommend: yes, after a screenshot of the spot.
