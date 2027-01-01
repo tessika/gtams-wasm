@@ -2,14 +2,14 @@
 
 **For:** the development team — to read, verify and consider. Nothing below is implemented;
 all of it sits on the `perf/render-optimization` branch. Full measurement log and raw
-numbers: `tmp/research/render-perf-research.md`.
+numbers: `docs/briefs/performance-research.md`.
 
 **How this was measured** (so anyone can reproduce and verify):
 profiling build (`--profiling-funcs`, emsdk 4.0.10 in a podman container, same toolchain as
 CI) served locally and driven by headless Chromium 156 with a real GPU (AMD Strix Halo,
 RADV, ANGLE→Vulkan), traced via `tools/shots/prof.mjs` (windows at fixed seconds and spots)
 plus a circle-walk stress script (teleport → walk in circles so every direction streams
-fresh tiles) and `window.__tileAudit`. Rig + scripts: `tmp/prof-env/` (Dockerfile,
+fresh tiles) and `window.__tileAudit`. Rig + scripts: `tools/shots/prof-env/` (Dockerfile,
 `run_prof.sh`, `circles.mjs`); they need nothing installed on the host.
 
 ---
@@ -69,6 +69,25 @@ scenery sets byte-identical at reference spots, `__tileAudit` and the prof windo
 acceptance numbers. Steps 1–3 are pure performance with zero intended behavioral or
 visual change and are the recommended first batch; 4–6 next; 7 last and only with full
 gates.
+
+## Addendum (2027-01-01 evening): the high-speed "gulp" — found and fixed on this branch
+
+After rebasing onto main (14 new commits), high-speed riding (nitro sportbike) showed brief
+"gulps": 33 ms double-frames while streaming tiles. Profiling named the cause — **main's own
+`de8ef34` (Sint Antoniesbreestraat second pass)**, not the perf patches:
+
+- `gtamsSabFronts` recollected the street's 512-point centreline from every way of every unit
+  **per tile**, ran a 512-point `sideOf()` loop **before** its cheap z-band test, and never
+  tested the tile: **every tile in the city stacked up to 64 copies of the street's faces into
+  its own mesh**. Near tiles: 5.8 → **20.3 ms**, 18k → **41k verts**; a streamed tile became a
+  33 ms frame at speed.
+- Fixed in `src/gtams/street_extras.inc`: centreline cached once, tile early-out, each face
+  drawn only by the tile holding its midpoint, cheap band before the scans. Result: near
+  assemble **2.8–3.1 ms/tile**, worst tile **13.4 ms**, **0 frames over 20 ms** in the
+  high-speed repro, SAB screenshots pixel-identical. `tools/audit_tile_scans.py` now flags this
+  shape statically (it catches the pre-fix function, passes the fixed tree).
+- The same pass added box pre-tests to four more per-tile loops the new scanner pointed at
+  (`gtamsStreetLife`, `gtamsQuayTrees`, `gtamsOnCycle`, `gtamsStreetName`).
 
 ## Verified non-problems (so nobody re-chases them)
 
