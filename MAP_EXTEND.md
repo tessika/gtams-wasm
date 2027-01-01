@@ -603,7 +603,11 @@ hold 16 slots; grow `GtamsBoxIndex`'s `[16]` if you ever pass that. Don't touch 
    `tools/gtams_place.py` and the `X0..Z1` in `tools/harness/fronts_diff.py` in sync, and record
    the change in `DEV.md`.
 3. **Kit include** after `kit.inc` with the other `c*_kit.inc` (the unit's own renderer:
-   `gtamsC11Near/Far`, with its unit-bounds early-out).
+   `gtamsC11Near/Far`, with its unit-bounds early-out at the top of **both** — the pattern every
+   C-unit has and the base lacked until 2027-01-01, DEV.md §7.1a). The early-out must stay a
+   plain bounds line, and a unit kit must never carry map-wide passes: the base
+   `gtamsNear`/`gtamsFar` carry the city-wide shop/retail/house-front/street-life/dressing
+   passes, so only its `gtamsBaseline` tables are bounds-guarded, never those calls.
 4. **Tile dispatch** (`grep -n "gtamsC10Near\|gtamsC10Far" src/gtams.cpp`): the `TK_GTAMS` near
    case exists **twice** (inside `#ifdef __EMSCRIPTEN__` with a timing slot: grow `ts[]`, add
    `msC11` to `struct TileAudit`, its accumulation and the `kitMsPerGtamsTile` JSON; and in the
@@ -1021,6 +1025,21 @@ come back as fix commits on the same branch (re-bake; never patch generated data
   the nearest edge that passes the corridor gate and only then checks span.
 - **Do** append fascias and inns at the end — indices (coffee base, hotel base, `% 6` inns) must
   keep their meaning.
+- **Do** keep every unit kit's bounds early-out at the top of `Near` and `Far` (DEV.md §7.1a);
+  the base's `gtamsBaseline` has one now, the map-wide passes it carries must stay unbounded.
+- **Do** route a per-point query through a cell grid (`gcMass`, `gcWater`, `gcBridge`, `gcStreet`,
+  `gcWay2`, `gtamsTravelCell`) or the box index — never a scan of `GTAMS_UNITS` per point.
+  Prove it equal (indexed vs exact) before sharing: `query_audit`, or a targeted probe over
+  furniture candidates and way-jittered points.
+- **Do** put an O(1) box pre-test first in every per-tile loop over baked tables — the entry's
+  `gi.way[gi.wOff[slot]+i]` box for ways, a precomputed box per entry for big reference tables
+  (`gGreenBox` for greens) — before any polygon-vs-tile or segment test. Every table entry is
+  paid by every near tile and by all ~20,500 far tiles.
+- **Do** measure a new tile pass with `window.__tileAudit`: near `baseTab`/`baseCity` split and
+  `far{...}` per tile. Healthy after the 2027-01-01 pass: near assemble ~5.3–6 ms (worst ~12),
+  far `msAvg` ~1.7–2.1 ms/tile, march ~20.5k tiles over a few minutes.
+- **Do** reuse tile-build buffers (`Kit::clear()` keeps capacity across far tiles; `cook()`
+  scratch is `thread_local`) instead of building fresh vectors per tile.
 - **Do** keep commits separate per action and paste measured harness output in the PR.
 
 ### Don't
@@ -1062,6 +1081,24 @@ come back as fix commits on the same branch (re-bake; never patch generated data
   the real open alley.
 - **Don't add full-table scans in per-tile/per-candidate loops, or blocking streams over 55 m**
   — that is what cost 25 ms/tile and 700–1700 ms freezes.
+- **Don't loop `GTAMS_UNITS` × ways/masses without a per-entry box pre-test** in a per-tile
+  pass — the lamp infill and park scatter did `gtamsHitsTile` over every way of every unit per
+  tile (fixed 2027-01-01). Same for polygon-vs-tile tests over a big reference table with no
+  precomputed bbox (341 greens were tested per tile). `tools/audit_tile_scans.py` flags both.
+- **Don't build a feature into a tile mesh without testing the tile first** (owner box or
+  midpoint in `[x0,x1)×[z0,z1)`) — a pass with no tile test draws the same faces into every
+  tile in the city (`gtamsSabFronts` stacked 64 faces per tile, +23k verts, 20 ms a tile, and
+  the "gulp" on fast rides). Cheap rejects (band, bbox) come before any scan (`sideOf`,
+  `atStreet`). `tools/audit_tile_scans.py` catches this shape too.
+- **Don't scan every unit's ways per point in a query function** — `gtamsWayWidthAt` /
+  `gtamsNarrowNear` did and were the hottest function in the profile until `gcWay2`.
+- **Don't add a new way kind or queried table without extending the cell grids** — `gcWay2` is
+  kind 2 only; a new kind scanned per point falls back to the full unit scan.
+- **Don't put a map-wide pass inside the base bounds early-out** (or inside a C-unit kit) —
+  the base `gtamsNear`/`gtamsFar` carry the city-wide storefront and street passes; only
+  `gtamsBaseline` (ways/waters/bridges/masses) is bounded.
+- **Don't run the whole-map `query_audit` unbounded on the dev box** — it is multi-hour at the
+  grown map; `QA_STEP=16` with a `timeout`, a targeted probe, or let CI run it on the PR.
 - **Don't commit the WASM bundle, bump `?v=`, or edit `sw.js` for caching** — `build.sh` names
   artifacts by hash and the maintainer rebuilds.
 - **Don't edit another unit's generated data or kit, or move the origin** — units would no

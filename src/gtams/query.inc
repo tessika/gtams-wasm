@@ -160,6 +160,8 @@ struct GtamsCells {
   }
 };
 static GtamsCells gcMass, gcWater, gcBridge, gcStreet;  // gcStreet: carriageways and wide shopping streets
+static GtamsCells gcWay2;                               // every footway-kind way: gtamsWayWidthAt / gtamsNarrowNear ask per furniture candidate
+static std::vector<GtamsBBox> gGreenBox;                // bounding box per green, once: gtamsGreens tests it before the polygon test
 static GtamsBBox gtamsPolyBox(const vec2 *p, int n, float pad) {
   float x0 = 1e9f, x1 = -1e9f, z0 = 1e9f, z1 = -1e9f;
   for (int i = 0; i < n; i++) {
@@ -236,7 +238,7 @@ static void gtamsBuildIndex() {
     for (int i = 0; i < u.waterN; i++)
       gi.water.push_back(u.waters[i].p ? gtamsPolyBox(u.waters[i].p, u.waters[i].n, 8.f) : GtamsBBox{0, 0, 0, 0});
   }
-  for (GtamsCells *c : {&gcMass, &gcWater, &gcBridge, &gcStreet}) c->open();
+  for (GtamsCells *c : {&gcMass, &gcWater, &gcBridge, &gcStreet, &gcWay2}) c->open();
   for (int u = 0; u < GTAMS_UNIT_N; u++) {
     const GtamsUnit &U = GTAMS_UNITS[u];
     for (int i = 0; i < U.massN; i++) gcMass.add(gi.massIn[gi.mOff[U.slot] + i], u << 16 | i);
@@ -245,6 +247,7 @@ static void gtamsBuildIndex() {
     for (int i = 0; i < U.wayN; i++) {
       const int k = U.ways[i].kind;
       if (k == 0 || k == 3 || k == 4 || (k == 2 && U.ways[i].width >= 3.2f)) gcStreet.add(gi.way[gi.wOff[U.slot] + i], u << 16 | i);
+      if (k == 2) gcWay2.add(gi.way[gi.wOff[U.slot] + i], u << 16 | i);
     }
   }
   // A bridge with no water under or beside its deck (its water is not built yet, or it spans a railway or a road) lies
@@ -252,6 +255,10 @@ static void gtamsBuildIndex() {
   for (const GtamsUnit &u : GTAMS_UNITS)
     for (int i = 0; i < u.bridgeN; i++)
       if (u.bridges[i].p && !gtamsBridgeWet(u.bridges[i])) gi.dry.insert(&u.bridges[i]);
+  // One bounding box per green: gtamsGreens rejects on it before the polygon-vs-tile test
+  // (341 greens are tested by every tile in the city).
+  gGreenBox.clear();
+  for (int i = 0; i < GREENS_N; i++) gGreenBox.push_back(gtamsPolyBox(GREENS[i].p, GREENS[i].n, 0));
 }
 static bool gtamsBridgeDry(const GtamsBridge &b) { return gi.dry.count(&b) > 0; }
 static float gtamsBridgeSpan(const GtamsBridge &b) {
@@ -436,50 +443,71 @@ static bool gtamsOnDam(float x, float z) {
 }
 // Width of the closest way of the given kind under or next to a point. 0 when no way is near.
 // Furniture uses this to stay out of narrow alleys: a 1.9 m fietsnietje does not fit a 2.3 m steeg.
+// Kind 2 (the only kind anyone asks about) goes through the gcWay2 cell grid: one 16 m cell of
+// candidates instead of every way of every unit, the same order, the same answers.
 static float gtamsWayWidthAt(float x, float z, int kind) {
   float best = 0, bestD = 3.f;
-  auto scan = [&](const GtamsWay *ways, int n, int off) {
-    for (int i = 0; i < n; i++) {
-      const GtamsWay &w = ways[i];
-      if (w.kind != kind) continue;
-      if (!gtamsBoxHit(gi.way[off + i], x, z)) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        float L = len(d), t = 0;
-        if (L < 1e-3f) continue;
-        vec2 nn{-d.y / L, d.x / L};
-        float dist = gtamsSegDist(x, z, a + nn * w.offset, b + nn * w.offset, t);
-        if (dist < bestD) {
-          bestD = dist;
-          best = w.width;
-        }
+  auto test = [&](const GtamsWay &w, int boxI) {
+    if (!gtamsBoxHit(gi.way[boxI], x, z)) return;
+    for (int k = 0; k + 1 < w.n; k++) {
+      vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
+      float L = len(d), t = 0;
+      if (L < 1e-3f) continue;
+      vec2 nn{-d.y / L, d.x / L};
+      float dist = gtamsSegDist(x, z, a + nn * w.offset, b + nn * w.offset, t);
+      if (dist < bestD) {
+        bestD = dist;
+        best = w.width;
       }
     }
   };
-  for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN, gi.wOff[u.slot]);
+  if (kind == 2)
+    if (const std::vector<int> *c = gcWay2.at(x, z)) {
+      for (int id : *c) {
+        const int u = id >> 16, i = id & 0xffff;
+        test(GTAMS_UNITS[u].ways[i], gi.wOff[GTAMS_UNITS[u].slot] + i);
+      }
+      return best;
+    }
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.wayN; i++) {
+      if (u.ways[i].kind != kind) continue;
+      test(u.ways[i], gi.wOff[u.slot] + i);
+    }
   return best;
 }
 // A fietsnietje box reaches ~1 m in any direction. True when a NARROW way (under 3.2 m — a
 // steeg or alley) runs within reach of this point, so a rack here would block the alley mouth.
+// Same cell grid as gtamsWayWidthAt, same order, same answers.
 static bool gtamsNarrowNear(float x, float z) {
-  auto scan = [&](const GtamsWay *ways, int n, int off) {
-    for (int i = 0; i < n; i++) {
-      const GtamsWay &w = ways[i];
-      if (w.kind != 2 || w.width >= 3.2f) continue;
-      if (!gtamsBoxHit(gi.way[off + i], x, z)) continue;
-      for (int k = 0; k + 1 < w.n; k++) {
-        float t = 0;
-        vec2 nn{-((w.p[k + 1].y - w.p[k].y)), (w.p[k + 1].x - w.p[k].x)};
-        float L = len(nn);
-        if (L < 1e-3f) continue;
-        nn = nn * (1.f / L) * w.offset;
-        if (gtamsSegDist(x, z, w.p[k] + nn, w.p[k + 1] + nn, t) < w.width * .5f + 1.05f) return true;
-      }
+  auto narrow = [&](const GtamsWay &w) {
+    for (int k = 0; k + 1 < w.n; k++) {
+      float t = 0;
+      vec2 nn{-((w.p[k + 1].y - w.p[k].y)), (w.p[k + 1].x - w.p[k].x)};
+      float L = len(nn);
+      if (L < 1e-3f) continue;
+      nn = nn * (1.f / L) * w.offset;
+      if (gtamsSegDist(x, z, w.p[k] + nn, w.p[k + 1] + nn, t) < w.width * .5f + 1.05f) return true;
     }
     return false;
   };
+  if (const std::vector<int> *c = gcWay2.at(x, z)) {
+    for (int id : *c) {
+      const int u = id >> 16, i = id & 0xffff;
+      const GtamsWay &w = GTAMS_UNITS[u].ways[i];
+      if (w.kind != 2 || w.width >= 3.2f) continue;
+      if (!gtamsBoxHit(gi.way[gi.wOff[GTAMS_UNITS[u].slot] + i], x, z)) continue;
+      if (narrow(w)) return true;
+    }
+    return false;
+  }
   for (const GtamsUnit &u : GTAMS_UNITS)
-    if (scan(u.ways, u.wayN, gi.wOff[u.slot])) return true;
+    for (int i = 0; i < u.wayN; i++) {
+      const GtamsWay &w = u.ways[i];
+      if (w.kind != 2 || w.width >= 3.2f) continue;
+      if (!gtamsBoxHit(gi.way[gi.wOff[u.slot] + i], x, z)) continue;
+      if (narrow(w)) return true;
+    }
   return false;
 }
 static const float GTAMS_CANAL_BED = -3.2f;
@@ -922,10 +950,11 @@ static bool gtamsFacadePark(float x, float z, float *ox, float *oz, float *yaw) 
 static const char *gtamsStreetName(float x, float z) {
   const char *best = "";
   float bestD = 14.f;
-  auto scan = [&](const GtamsWay *ways, int n) {
+  auto scan = [&](const GtamsWay *ways, int n, int off) {
     for (int i = 0; i < n; i++) {
       const GtamsWay &w = ways[i];
       if (!gtamsCarriage(w.kind) || !w.name || !w.name[0]) continue;
+      if (!gtamsBoxHit(gi.way[off + i], x, z)) continue;  // reach is 14 m, inside the box pad (18 m + width): same answers
       for (int k = 0; k + 1 < w.n; k++) {
         float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
         if (d < bestD) {
@@ -935,7 +964,7 @@ static const char *gtamsStreetName(float x, float z) {
       }
     }
   };
-  for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN);
+  for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN, gi.wOff[u.slot]);
   return best;
 }
 

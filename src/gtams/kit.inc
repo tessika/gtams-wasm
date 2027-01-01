@@ -705,10 +705,25 @@
     }
   }
   void gtamsBaseline(float x0, float x1, float z0, float z1, bool fine) {
+    // The base tables hold Nieuwmarkt only; a tile outside their bounds (half-open, the same
+    // test every C-unit kit uses) pays nothing for them. The city-wide passes that
+    // gtamsNear/gtamsFar also carry run before and after this, untouched.
+    if (x1 < GTAMS_BASE_X0 || x0 > GTAMS_BASE_X1 || z1 < GTAMS_BASE_Z0 || z0 > GTAMS_BASE_Z1) return;
+#ifdef __EMSCRIPTEN__
+    const double bt0 = emscripten_get_now();
+#endif
     gtamsWays(x0, x1, z0, z1);
     gtamsWaters(x0, x1, z0, z1);
     gtamsBridges(x0, x1, z0, z1, fine);
     gtamsMasses(x0, x1, z0, z1, fine);
+#ifdef __EMSCRIPTEN__
+    // The audit's base figure lumps every pass gtamsNear/gtamsFar carries; this separates the
+    // boundable base-table scans (ways/waters/bridges/masses over GTAMS_*) from the city-wide
+    // passes around them, so an early-out here can be judged by number, not by guess.
+    const double bt = emscripten_get_now() - bt0;
+    if (farView) gAudit.farTabMs += bt;
+    else gAudit.msBaseTab += bt;
+#endif
   }
   // Unique A-01 meshes and collision live on the tile that contains the spawn, so neighbouring tiles do not restack the Waag.
   static bool gtamsOwnerTile(float x0, float x1, float z0, float z1) {
@@ -1382,7 +1397,10 @@
       // (under 3.2 m, the engine's narrow-way line) stays clear (user: no trees in thin alleys).
       // They stand at the walkway's edge, never in its middle: the way must be 4 m wide so 3 m stays
       // clear to walk, and the street 8 m between the buildings (user: small streets unobstructed).
-      if (w.kind != 2 || w.width < 4.f || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
+      if (w.kind != 2 || w.width < 4.f) continue;
+      const GtamsBBox &wb = gi.way[gi.wOff[u.slot] + i];  // box first: a way whose box misses the tile cannot hit it
+      if (wb.x1 < x0 || wb.x0 > x1 || wb.z1 < z0 || wb.z0 > z1) continue;
+      if (!gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
       float walked = 0;
       for (int k = 0; k + 1 < w.n; k++) {
         vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
@@ -1456,7 +1474,10 @@
       if (u.slot == 0) continue;
       for (int i = 0; i < u.waterN; i++) {
         const GtamsWater &w = u.waters[i];
-        if (!w.p || !gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
+        if (!w.p) continue;
+        const GtamsBBox &wb = gi.water[gi.waOff[u.slot] + i];  // box first (8 m pad): a water that misses the tile cannot hit it
+        if (wb.x1 < x0 || wb.x0 > x1 || wb.z1 < z0 || wb.z0 > z1) continue;
+        if (!gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
         for (int e = 0; e < w.n; e++) {
           const vec2 a = w.p[e], b = w.p[(e + 1) % w.n], d = b - a;
           const float L = len(d);
@@ -1485,6 +1506,7 @@
     for (int i = 0; i < u.wayN; i++) {
       const GtamsWay &w = u.ways[i];
       if (w.kind != 1) continue;
+      if (!gtamsBoxHit(gi.way[gi.wOff[u.slot] + i], x, z)) continue;  // reach is under 4 m, inside the box pad (18 m): same answers
       for (int k = 0; k + 1 < w.n; k++) {
         vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
         float L = len(d), t = 0;
@@ -1655,6 +1677,8 @@
         for (int i = 0; i < u.wayN && lit < 10; i++) {
           const GtamsWay &w = u.ways[i];
           if (fabsf(w.offset) > .01f || !(gtamsCarriage(w.kind) || (w.kind == 2 && w.width >= 4.f))) continue;
+          const GtamsBBox &wb = gi.way[gi.wOff[u.slot] + i];  // a way whose box misses the tile cannot hit it: skip the polygon test
+          if (wb.x1 < x0 - 4 || wb.x0 > x1 + 4 || wb.z1 < z0 - 4 || wb.z0 > z1 + 4) continue;
           if (!gtamsHitsTile(w.p, w.n, x0 - 4, x1 + 4, z0 - 4, z1 + 4)) continue;
           float walked = (float)(i % 5) * 6.f;  // phase, so neighbouring streets do not line up
           int side = i & 1;

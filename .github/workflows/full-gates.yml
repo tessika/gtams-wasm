@@ -1,0 +1,41 @@
+name: Full gates
+# The heavy harness gates (query_audit, retail_audit, nav, dead end, seal, ribbons, paved water, edge).
+# Manual only: Actions -> Full gates -> Run workflow. Not part of the PR check: on a 4-core runner the
+# whole-map query_audit is hours at a dense step and ~5-15 min at qa_step 128, and the rest of the
+# gates compile ~9 wasm binaries.
+#   qa_step: query_audit grid in metres (128 = whole map smoke, 6-8 = dense whole map, 1.5 = dense with qa_box)
+#   qa_box:  optional area x0,z0,x1,z1 for a scoped dense audit, e.g. -60,-60,60,60 with qa_step 1.5
+on:
+  workflow_dispatch:
+    inputs:
+      qa_step:
+        description: "query_audit grid step in metres (128 whole-map smoke; 1.5 dense, use with qa_box)"
+        default: "128"
+      qa_box:
+        description: "optional area x0,z0,x1,z1 for a scoped dense audit (empty = whole map)"
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: full-gates-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gates:
+    name: Full gates
+    runs-on: ubuntu-latest
+    container: emscripten/emsdk:4.0.10
+    timeout-minutes: 120
+    defaults:
+      run: { shell: bash }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Harness gates
+        env:
+          QA_STEP: "${{ inputs.qa_step }}"
+          QA_BOX: "${{ inputs.qa_box }}"
+        run: |
+          tools/harness/run.sh | tee gates.txt; rc=${PIPESTATUS[0]}
+          { echo '```'; grep -v undrawn gates.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc

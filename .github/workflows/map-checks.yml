@@ -1,5 +1,8 @@
 name: Map checks
 # Pull requests from outside builders are judged here, in one pass on Linux. FAIL blocks; the job summary shows the report.
+# Fast PR-time checks only (a few minutes): strip/file rules, fake canals, the tile-cost scan, and a syntax compile.
+# The heavy harness gates (query_audit, retail_audit, nav, dead ends, seals, ...) run on demand in full-gates.yml:
+# at the grown map the whole-map query_audit cannot fit a PR job (QA_STEP=6 is ~874k points x 15 queries).
 on:
   pull_request:
     paths: ["src/**", "tools/**", "data/**", "docs/briefs/**", "MAP_EXTEND.md", ".github/workflows/map-checks.yml"]
@@ -14,7 +17,7 @@ jobs:
     name: Map checks
     runs-on: ubuntu-latest
     container: emscripten/emsdk:4.0.10
-    timeout-minutes: 40
+    timeout-minutes: 20
     defaults:
       run: { shell: bash }
     steps:
@@ -32,11 +35,10 @@ jobs:
           exit $rc
       - name: No false canals
         run: (python3 tools/audit_fake_waters.py || true) | tee fake.txt; grep -q "fake waters:" fake.txt; test "$(grep -c ' way ' fake.txt)" -le 4
+      - name: Tile-cost scan (DEV.md 7.1a)
+        run: |
+          python3 tools/audit_tile_scans.py | tee scans.txt; rc=${PIPESTATUS[0]}
+          { echo '```'; cat scans.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
       - name: Engine compiles for the web
         run: em++ -std=c++17 -fsyntax-only -Wno-deprecated-declarations src/gtams.cpp
-      - name: Queries, shops, GPS graph, dead ends, seals, paving, soft wall
-        env: { QA_STEP: "6" }
-        run: |
-          tools/harness/run.sh | tee gates.txt; rc=${PIPESTATUS[0]}
-          { echo '```'; grep -v undrawn gates.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          exit $rc

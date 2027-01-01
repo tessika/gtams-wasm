@@ -286,6 +286,13 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
   (10.5 ms a frame). Point queries now look in 16 m cells (`GtamsCells`, same answers: `query_audit`) and a
   tile draws only its own part of a canal (`offTile`): 0.8 ms, 60 fps from the first second. A new per-tile
   pass must test the tile first and must not scan `GTAMS_UNITS` per point.
+  **2027-01-01 (`perf/render-optimization`, §7.1a):** the map grew to 20,526 far tiles and the far march ran
+  2–4 min after load at ~4.3 ms/frame; `gtamsWayWidthAt` scanned every unit's ways per call and three per-tile
+  loops scanned every way without a box pre-test. After the cell grid, box pre-tests, base bounds early-out
+  and buffer reuse: far 1.7–2.1 ms/tile, near assemble ~5.3 ms (worst ~12), probe 0 differ over 238,975
+  points. The audit now splits `baseTab`/`baseCity` and reports `far{...}` — read §7.1a before adding a
+  per-tile pass or table. `prof.mjs` runs on Linux/containers too (CHROME env var, Vulkan ANGLE, `--no-sandbox`).
+  The whole-map `query_audit` is multi-hour at this map size: `QA_STEP=16` + `timeout`, or let CI run it.
 - **What people say** is `src/gtams/voices.inc` (about 85% English, ASCII only).
 - **Every release** clears `tmp/screenshots/` and scratch files in `tmp/`; open reports stay in
   `tmp/reports/`. GitHub issues are **never worked on without the user's approval**: they are
@@ -567,9 +574,12 @@ Open in row 1: ~~Concertgebouw~~ **built 2026-12-31** (build 54ffcc7c017b, DEV.m
 Openluchttheater as landmarks; Okura tower and Hilton.
 The supermarkets the game adds in gaps are never renamed or dropped by a longer map (`bake_gtams_boards.py`).
 
-**Roadmap (tooling, user 2026-12-31):** scope `query_audit` to one area with `QA_BOX=x0,z0,x1,z1` so a
-strip or an area of interest can be validated in minutes with readable output; until then the whole-map
-audit is an extreme-case tool only, and build + smoke + the user's look on 8777 is the standing gate.
+**Tooling (2027-01-01, built on `perf/render-optimization`):** `QA_BOX=x0,z0,x1,z1` scopes `query_audit`
+to one area (`QA_BOX=-60,-60,60,60 QA_STEP=1.5 tools/harness/run.sh query_audit`), and CI runs the whole
+map in the manual **Full gates** workflow (`full-gates.yml`, default `QA_STEP=128`; PRs only run the fast
+checks). `tools/audit_tile_scans.py`
+scans statically for the §7.1a tile-cost shapes; `check_map_pr.py` treats a PR that adds no new strip as
+an engine/tooling PR: the hard shared rules apply, the "a strip only adds" limits do not.
 
 **Radio display (user, 2026-12-31, to do):** the game radio announces a station in the big banner at the top, the online radio in a small one
 at the bottom. Make them one:
@@ -1080,6 +1090,94 @@ Frame tracing plus a tile-build audit (`window.__tileAudit`, published once a se
   A healthy Amsterdam tile assembles in under ~12 ms; if a new pass pushes it past that, split the
   pass or thin the density instead of shipping it.
 
+### 7.1a Tile cost after the map grew: the 2027-01-01 pass and the rules it added (branch `perf/render-optimization`)
+
+**Findings** (profiling build `--profiling-funcs` + headless Chromium on a real GPU; the audit now
+splits the base figure):
+
+1. **The far-LOD bake is a march through the whole map.** 20,526 far tiles, baked at 3 ms/frame
+   from `farBackground` (budget checked only *after* each tile, so one 10–20 ms far tile doubles
+   a frame). It ran for 2–4 minutes after every load on the reference machine, ~4.3 ms/frame of
+   CPU the whole time — it finished between the 120 s and 240 s profile windows.
+2. **`baseTab` is small; `baseCity` is the cost.** The audit split shows the base-table scans
+   (`gtamsBaseline`: the 820 ways, 63 waters, 41 bridges, 1485 masses of Nieuwmarkt) cost only
+   0.3–0.4 ms/tile, while the map-wide passes that `gtamsNear`/`gtamsFar` carry (ground, shops,
+   retail fronts, house fronts, red windows, signal poles, corner shops, street life/dressing/
+   extras) cost 4.4–4.6 ms/tile — at every spot in the city, including the Overtoom.
+3. **Point queries were still walking all units.** `gtamsWayWidthAt` (and its sibling
+   `gtamsNarrowNear`) box-tested every way of every unit per call; called per shop/front/rack
+   candidate it was the hottest single function in the render profile (~0.45 ms/frame).
+4. **Per-tile passes scanned every unit's ways.** The lamp-infill loop in `gtamsStreetDress` and
+   `gtamsParkScatter` ran `gtamsHitsTile` / segment tests over every way of all 67 units per
+   tile with no cheap pre-test; `gtamsGreens` polygon-tested all 341 greens per tile.
+5. **Allocation churn per tile.** `farBake` built a fresh `Kit` for every far tile (mesh vectors
+   grew from zero and were freed again); `cook()` allocated and freed its scratch per tile.
+6. **A per-tile pass that drew for the whole city** (found while validating the branch, on main's
+   `de8ef34` SAB second pass): `gtamsSabFronts` recollected the street's 512-point centreline
+   from every way of every unit per tile, ran its 512-point `sideOf` before the cheap z-band
+   test, and had no tile test: **every tile stacked up to 64 copies of the street's faces into
+   its own mesh**. Near tiles went 5.8 → 20.3 ms and 18k → 41k verts city-wide; at high speed a
+   streamed tile became a 33 ms "gulp" frame (reproduced with a nitro sportbike run). Fixed in
+   `street_extras.inc`: centreline cached once, tile early-out, each face drawn by the tile
+   holding its midpoint, cheap band before the scans → 2.8–3.1 ms/tile, 0 frames over 20 ms.
+
+**Changes** (`e59ac21` + the follow-up commits): `gcWay2` cell grid (kind-2 ways;
+`gtamsWayWidthAt`/`gtamsNarrowNear` look in the point's 16 m cell, fallback scan when off-grid —
+same order, same answers, proved by a 238,975-point probe and `query_audit`); per-way box
+pre-tests in the lamp-infill, park-scatter, street-life, quay-tree, cycle and street-name loops;
+one precomputed box per green (`gGreenBox`, built in `gtamsBuildIndex`); bounds early-out on
+`gtamsBaseline`; one reused `Kit` across far tiles (`Kit::clear()`, capacity kept); `cook()`
+scratch in `thread_local` vectors (safe on the native worker threads); `gtamsSabFronts` as
+above. `tools/audit_tile_scans.py` statically flags the shapes (it catches the pre-fix
+`gtamsSabFronts` and passes the tree: 0 high).
+
+**Measured** (same spots/windows, idle box): far bake 2.5–2.9 → **1.7–2.1 ms/tile** (−30%),
+march throughput +27%, 120 s decay-window CPU 10.6 → 6.7 ms (−37%), near assemble 5.8–6.1 →
+5.3–5.4 ms (and 2.8–3.1 ms after the `gtamsSabFronts` fix), worst near tile 12.3 → 11.6 ms
+(13.4 worst after SAB), circles CPU −5–6%. Retail audit clean (must-draw missing 0, overlaps 0,
+mirrored 0, facing 0); dead-end/seal/ribbon/paved-water/edge gates pass.
+
+**The audit now says more** (`window.__tileAudit`): `kitMsPerGtamsTile.base` is split into
+`baseTab` (the base-table scans) and `baseCity` (everything else `gtamsNear` carries), and
+`far{ tiles, msAvg, msWorst, baseTabMsAvg, cursor, total }` reports the far march per tile and
+its progress (published even with no near builds). Healthy on the reference machine after this
+pass: near `msAssemble` ~5.3–6 ms (worst ~12, was 12.3), far `msAvg` ~1.7–2.1, march ~20.5k
+tiles over a few minutes. `msWorst` ~1285 ms is the boot-time water tile, not a play spike.
+
+**Rules for every tile pass, table and query from now on:**
+
+- **Every entry of a per-tile table is paid by every near tile AND every far tile (−20,526
+  far tiles).** A new table or scatter pass multiplies its per-entry cost by ~21k; add one only
+  with an O(1) tile test first (a precomputed bbox — `gi.way[gi.wOff[slot]+i]`, `gGreenBox[i]`
+  — before any polygon-vs-tile test), and check `__tileAudit` before and after.
+- **A per-tile loop over `GTAMS_UNITS` × ways/masses/… needs a per-entry box pre-test.** The
+  shape `for (const GtamsUnit &u : GTAMS_UNITS) for (… u.wayN …) { gtamsHitsTile(…) }` is the
+  banned one: reject on the entry's box first (see `gtamsStreetDress`'s lamp infill and
+  `gtamsParkScatter`). `tools/audit_tile_scans.py` scans the tree for this shape and the others
+  below.
+- **Per-point queries use the cell grids or the box index, never a unit scan** (`GtamsCells`:
+  `gcMass`, `gcWater`, `gcBridge`, `gcStreet`, `gcWay2`; `gtamsTravelCell`). A new way kind or
+  table queried per point gets a cell bucket in `gtamsBuildIndex` and a fallback scan for
+  off-grid / no-index, proved equal with `query_audit` (or a targeted probe).
+- **Every unit kit keeps its bounds early-out** (C-06 onward, §7.1), and the base is no
+  exception: `gtamsBaseline` is bounded to `GTAMS_BASE_*` now. But `gtamsNear`/`gtamsFar` of the
+  base are the vehicle for the **map-wide** passes (shops, retail fronts, house fronts, red
+  windows, signal poles, corner/trade shops, street life/dressing/extras) — they must keep
+  running for every tile in the city: never fold them behind the base bounds, and never put
+  map-wide passes inside a C-unit kit.
+- **A per-tile pass draws only what belongs to its tile.** Test the tile — owner box, midpoint
+  in `[x0,x1)×[z0,z1)` — before building geometry, and put cheap rejects (a band, a bbox) before
+  any scan (`sideOf`, `atStreet`, polygon tests). A pass with no tile test draws the same feature
+  into every tile in the city (`gtamsSabFronts` stacked 64 faces per tile, +23k verts, 20 ms a
+  tile). `gtamsClubFront`-style shared helpers are fine to call; full-map scans are not.
+- **Reuse tile-build buffers.** Builders that run per tile keep their vectors: `Kit::clear()`
+  keeps capacity across far tiles, `cook()` scratch lives in `thread_local` vectors. Do not
+  create fresh large vectors inside per-tile builders.
+- **Do not run the whole-map `query_audit` on a dev box unbounded** — at the grown map it is a
+  multi-hour job (it took 16 shards and over 100 CPU-minutes each without finishing). Use
+  `QA_STEP=16` with a `timeout`, the targeted probe (furniture candidates + way-jittered
+  points), or let CI run it on the PR.
+
 ### 7.2 Box index — the invisible-objects defect (2026-12-29, branch `fix/station-front-invisible-fronts`)
 
 **Symptom.** Hotel Victoria, art'otel and dozens of other branded and generic shopfronts were
@@ -1145,8 +1243,12 @@ where it was: its only free qualifying wall is on the wrong (odd) side of Damstr
   **The whole-map query audit is for extreme cases only (user, 2026-12-31):** at the grown map it ran for
   an hour on half the cores and its output is unmanageable; agree with the user before ever running it.
   The standing gate for a change is `./build.sh wasm` plus `tools/shots/smoke.sh`, then the user looks at
-  it on 8777. Scoping the audit to one area (`QA_BOX=x0,z0,x1,z1`) is on the roadmap below; until it
-  exists, a strip is validated by smoke and the retail gate, not by the whole-map audit.
+  it on 8777. **Scoped audit (2027-01-01, built):** `QA_BOX=x0,z0,x1,z1` audits one area at a dense
+  step (`QA_BOX=-60,-60,60,60 QA_STEP=1.5 tools/harness/run.sh query_audit`). CI's PR workflow (`map-checks.yml`)
+  runs the fast checks only (file rules, fake canals, tile-cost scan, syntax); the harness gates run on
+  demand in the manual **Full gates** workflow (`full-gates.yml`, inputs `qa_step` / `qa_box`). `tools/audit_tile_scans.py`
+  statically scans for the §7.1a tile-cost shapes. A strip is still validated by smoke and the retail
+  gate first; use `QA_BOX` when a query change needs the proof.
 - `diff.sh [ref]` — rebuilds `ref` (default `main`) and the working tree, diffs every query
   answer and replays the real per-tile storefront pass; **fails on any change inside the
   pure-Nieuwmarkt zone**. Run it before every PR that touches `query.inc`, `kit.inc` or data.

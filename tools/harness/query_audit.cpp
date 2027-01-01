@@ -2,20 +2,27 @@
 // query.inc is evaluated on a 1.5 m grid over the playable map with the index live and with it
 // off (exact). Unbounded nearest-distance queries are compared up to the reach callers use.
 #include "harness_prelude.inc"
+#include <cstdio>
 #include <map>
 #include <string>
 // query_audit [i n]: only grid rows i, i+n, ... (run.sh shares the same grid out over n processes)
 int main(int argc, char **argv) {
   const int part = argc > 2 ? atoi(argv[1]) : 0, parts = argc > 2 ? atoi(argv[2]) : 1;
-  const float step = getenv("QA_STEP") ? (float)atof(getenv("QA_STEP")) : 1.5f;  // CI uses a coarser grid
+  const float step = getenv("QA_STEP") ? (float)atof(getenv("QA_STEP")) : 1.5f;  // CI and scoped runs use coarser grids
+  // QA_BOX=x0,z0,x1,z1: audit one area at a dense step in minutes (a strip or the area a PR touched).
+  float bx0 = MAP_X0, bx1 = MAP_X1, bz0 = MAP_Z0, bz1 = MAP_Z1;
+  if (const char *b = getenv("QA_BOX")) {
+    float v[4];
+    if (sscanf(b, "%f,%f,%f,%f", &v[0], &v[1], &v[2], &v[3]) == 4) bx0 = v[0], bz0 = v[1], bx1 = v[2], bz1 = v[3];
+  }
   gtamsBuildIndex();
   std::map<std::string, long> bad, total;
   auto check = [&](const char *name, auto fn) {
     // fn() returns a comparable float; evaluate indexed then exact.
     int row = 0;
-    for (float z = MAP_Z0; z <= MAP_Z1; z += step) {
+    for (float z = bz0; z <= bz1; z += step) {
       if (row++ % parts != part) continue;
-      for (float x = MAP_X0; x <= MAP_X1; x += step) {
+      for (float x = bx0; x <= bx1; x += step) {
         giReady = true;
         float a = fn(x, z);
         giReady = false;

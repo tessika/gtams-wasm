@@ -228,27 +228,44 @@ static void gtamsSabBrickFace(MB &m, float L, float H, int accent) {
 // onto the street, proud of them like every facade overlay. Nothing stands on the pavement: every slab is
 // above head height, and no people are added here - the street stays as light on load as the reporter asked.
 void gtamsSabFronts(float x0, float x1, float z0, float z1) {
-  vec2 cl[512];
-  int cln = 0;
-  for (const GtamsUnit &u : GTAMS_UNITS)
-    for (int i = 0; i < u.wayN && cln < 512; i++) {
-      const GtamsWay &w = u.ways[i];
-      if (w.kind != 4 || !w.name || strcmp(w.name, "Sint Antoniesbreestraat")) continue;
-      for (int k = 0; k + 1 < w.n && cln < 512; k++) {
-        const vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
-        const float L = len(d);
-        if (L < 1.f) continue;
-        for (float s = 0; s <= L && cln < 512; s += 2.f) cl[cln++] = a + d * (s / L);
+  // The street's centreline, collected once (it is the same for every tile; this used to walk every
+  // way of every unit per tile). Walls are dressed only between z 95 and 348, within 34 m of the
+  // line: a tile outside that box pays nothing.
+  struct SabLine {
+    vec2 pts[512];
+    int n = 0;
+    float bx0 = 1e9f, bx1 = -1e9f, bz0 = 1e9f, bz1 = -1e9f;
+  };
+  static const SabLine sab = [] {
+    SabLine s;
+    for (const GtamsUnit &u : GTAMS_UNITS)
+      for (int i = 0; i < u.wayN && s.n < 512; i++) {
+        const GtamsWay &w = u.ways[i];
+        if (w.kind != 4 || !w.name || strcmp(w.name, "Sint Antoniesbreestraat")) continue;
+        for (int k = 0; k + 1 < w.n && s.n < 512; k++) {
+          const vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
+          const float len_ = len(d);
+          if (len_ < 1.f) continue;
+          for (float t = 0; t <= len_ && s.n < 512; t += 2.f) s.pts[s.n++] = a + d * (t / len_);
+        }
       }
+    for (int i = 0; i < s.n; i++) {
+      s.bx0 = std::min(s.bx0, s.pts[i].x), s.bx1 = std::max(s.bx1, s.pts[i].x);
+      s.bz0 = std::min(s.bz0, s.pts[i].y), s.bz1 = std::max(s.bz1, s.pts[i].y);
     }
+    return s;
+  }();
+  if (!sab.n) return;
+  if (x1 <= sab.bx0 - 34.f || x0 >= sab.bx1 + 34.f || z1 <= 95.f || z0 >= 348.f) return;
+  const int cln = sab.n;
   auto atStreet = [&](vec2 p, float reach, vec2 &nd) {
     float best = 1e9f;
     nd = {};
     for (int i = 0; i < cln; i++) {
-      const float d2 = len(cl[i] - p);
+      const float d2 = len(sab.pts[i] - p);
       if (d2 < best) {
         best = d2;
-        nd = cl[i] - p;
+        nd = sab.pts[i] - p;
       }
     }
     if (len(nd) > 1e-4f) nd = nd * (1.f / len(nd));
@@ -258,13 +275,13 @@ void gtamsSabFronts(float x0, float x1, float z0, float z1) {
   auto sideOf = [&](vec2 p) -> float {
     float best = 1e9f, sgn = 1.f;
     for (int i = 0; i + 1 < cln; i++) {
-      const float d2 = len(cl[i] - p);
+      const float d2 = len(sab.pts[i] - p);
       if (d2 < best) {
         best = d2;
-        vec2 t = cl[i + 1] - cl[i];
+        vec2 t = sab.pts[i + 1] - sab.pts[i];
         if (t.y < 0) t = t * -1.f;
-        const float L = len(t);
-        if (L > 1e-4f) sgn = (t.x * (p.y - cl[i].y) - t.y * (p.x - cl[i].x)) >= 0 ? 1.f : -1.f;
+        const float Lt = len(t);
+        if (Lt > 1e-4f) sgn = (t.x * (p.y - sab.pts[i].y) - t.y * (p.x - sab.pts[i].x)) >= 0 ? 1.f : -1.f;
       }
     }
     return sgn;
@@ -279,11 +296,15 @@ void gtamsSabFronts(float x0, float x1, float z0, float z1) {
         const float L = len(d);
         if (L < 10.f) continue;
         const vec2 mid = (a + c) * .5f;
+        // One tile draws each face: the one whose half-open box holds the wall's midpoint. Without
+        // this every tile in the city stacked a copy of the street's faces into its own mesh.
+        if (mid.x < x0 || mid.x >= x1 || mid.y < z0 || mid.y >= z1) continue;
+        if (mid.y < 95 || mid.y > 348) continue;  // cheap band before the scans below
         const bool west = sideOf(mid) > 0;  // the white side; the brick side answers it
         vec2 nd;
         // The west side's blocks stand back behind the paved gap, so its walls count from further out;
         // the east side wears its front at the kerb like every other street.
-        if (mid.y < 95 || mid.y > 348 || !atStreet(mid, west ? 34.f : 16.f, nd)) continue;
+        if (!atStreet(mid, west ? 34.f : 16.f, nd)) continue;
         // Outward from the mass centroid, never by probing into the map: neighbours share wall lines here,
         // and a probe lands inside them as easily as outside. The facing gate below then refuses whatever
         // looks away from the street, so two masses on one plane still dress once, the one that faces out.
