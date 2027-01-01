@@ -13547,14 +13547,14 @@
  {
   "id": "kitchen-dominoo-s--5449--766",
   "brand": "Dominoo's",
-  "address": "Plein '40-'45, Amsterdam",
+  "address": "Adolphine Eduardine Kokplantsoen, Amsterdam",
   "sign": "Dominoo's",
-  "x": -5449.2,
-  "z": -766.3,
+  "x": -5689.5,
+  "z": -786.2,
   "inside": 1,
   "coverage": "current_slice",
   "status": 0,
-  "street": "Plein '40-'45",
+  "street": "Adolphine Eduardine Kokplantsoen",
   "keep": true,
   "src": "kitchen"
  },
@@ -13569,6 +13569,34 @@
   "coverage": "current_slice",
   "status": 0,
   "street": "Jan van Galenstraat",
+  "keep": true,
+  "src": "kitchen"
+ },
+{
+  "id": "kitchen-mcdonald-s--312--256",
+  "brand": "McDonald's",
+  "address": "Damrak, Amsterdam",
+  "sign": "McDonald's",
+  "x": -311.8,
+  "z": -255.5,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Damrak",
+  "keep": true,
+  "src": "kitchen"
+ },
+ {
+  "id": "kitchen-burger-king--511--99",
+  "brand": "Burger King",
+  "address": "Nieuwendijk, Amsterdam",
+  "sign": "Burger King",
+  "x": -511.4,
+  "z": -99.3,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "Nieuwendijk",
   "keep": true,
   "src": "kitchen"
  }
