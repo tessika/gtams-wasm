@@ -459,7 +459,17 @@ still needs a look in game before anyone builds. Dumps and their screenshots are
   the park: a bridge over the park, plus trees of varying heights. The heights already vary (`greens_kit.inc`: trees at
   10.5 + (h & 31) * .2 m, big trees among the small), so half of this may be there already; the bridge needs the photo to say which
   crossing. Medium. Recommend: ask, and screenshot the spot before adding anything.
-  - **Investigated 2027-01-01, NOT fixed yet — decision pending with the user.** The missing bridge is OSM's Vondelbrug: five
+  - **Fixed 2027-01-01, per the user's decision of the same day: an at-grade intersection, not a deck.** The user's words:
+    keep it simple, recycle compatible objects, and "turn it into an intersection and cross the street and bikelane
+    crossing". Implementation: C31's baker exempts `bridge=viaduct` from the street loop's indoor skip, so the two tertiary
+    centrelines (58301764 / 58301783) bake as ground-level ribbons with their sidewalk profiles — six way rows appended at
+    fresh indices (C31_WAY_592..597, N 598) so nothing renumbers; the viaduct stays out of the bridge table (the engine's
+    bridge renderer is a water-crossing arch and would mound the park — tried, reverted, shots in `tmp/30/cam_*.png`).
+    Verified: warp lands on the span with street "Vondelbrug", the mid-span probe reads "park carriageway bike-path"
+    (the crossing registers), smoke PASS with 8 new lanes and 0 broken, nav car/foot routes 0 failed, deadend scan
+    unchanged in kind, retail audit clean (0 missing / 0 overlaps). The issue's tree wish was already satisfied by
+    `greens_kit.inc` height variation; nothing added there.
+  - **Investigated 2027-01-01 first, before the decision.** The missing bridge is OSM's Vondelbrug: five
     `bridge=viaduct, layer=1` ways inside C-31's STRIP (tertiary centreline 58301764, busway 742226136, plus carriageway strips
     58301783 / 322759680 / 30035554). The C31 baker drops them in both loops — the bridge loop accepts only
     `bridge in (yes, movable)`, and the street loop classifies any `layer != 0` non-bridge way as `street-indoor` — so no unit
@@ -468,9 +478,8 @@ still needs a look in game before anyone builds. Dumps and their screenshots are
     yields one 25.4 x 16.9 m deck (land headroom needs clear 4.40 because the engine arch is `WATER_Y + clear`), but the bridge
     renderer is a brick arch keyed to WATER_Y for water crossings; on land it draws as a solid brick mound over the park walk
     (`tmp/30/cam_0.png`, `tmp/30/cam_2.png`), blocking the path — worse than the gap. The photo's flat deck on piers with the
-    walk passing under is a different geometry class: hand-built deck pieces (as `dyke.inc` raises a rail deck over streets, or
-    a landmark builder) are the way, one focused round with explicit approval. The issue's tree wish is already satisfied
-    (heights vary; shots show varied canopies) — adding trees would be dressing beyond the brief.
+    walk passing under is a different geometry class than anything the bridge renderer draws; the user chose the at-grade
+    intersection above instead of hand-built deck pieces.
     Re-bake hazard logged here too: a full C31 re-bake also moves eleven mass heights (3.20 -> 14.90 etc.) unrelated to this
     issue, like the base_data water drift in #33; generated tables are spliced section-by-section, never re-baked wholesale.
 - #31 "vondelpark lake" (-1678.4, 1403.4) on park and bike path: the lake should look like the photo. C-33 baked a pond for the

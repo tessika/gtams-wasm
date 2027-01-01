@@ -155,6 +155,10 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
   queries must never dereference a null polygon.
 - Masses (`GtamsMass {p, n, tri, tn, height, cx, cz, seed}`): footprint ring + earclip
   triangulation. Heights from OSM / 3DBAG, else the baker default.
+- `bridge=viaduct` over land (a road deck OSM raises over a park or a path, no water under it): NOT a bridge-table entry —
+  the engine's bridge renderer is a brick arch keyed to water level and on land it mounds what passes under. Bake the
+  centrelines as ground-level street ribbons and let the intersection machinery cross them (Vondelbrug, issue #30, user
+  decision 2027-01-01). The strip bakers' street loop exempts `bridge=viaduct` from the indoor skip for exactly this.
 - Retired footprints (footprints deliberately not baked) are id skips in `tools/bake_gtams_base.py`
   with a dated comment, next to `skip_water`. Example: 267091501, the footprint that capped the
   Huidenvettersloot footway in a dead end (issue #33, retired 2027-01-01 so the alley opens east

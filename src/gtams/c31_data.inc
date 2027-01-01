@@ -5287,6 +5287,36 @@ static const vec2 C31_WAY_591[] = {
 };
 static const int C31_WAY_591_N = 5;
 
+static const vec2 C31_WAY_592[] = {
+    {-1608.293f, 1350.092f},
+    {-1598.554f, 1373.460f}
+};
+static const int C31_WAY_592_N = 2;
+static const vec2 C31_WAY_593[] = {
+    {-1608.293f, 1350.092f},
+    {-1598.554f, 1373.460f}
+};
+static const int C31_WAY_593_N = 2;
+static const vec2 C31_WAY_594[] = {
+    {-1608.293f, 1350.092f},
+    {-1598.554f, 1373.460f}
+};
+static const int C31_WAY_594_N = 2;
+static const vec2 C31_WAY_595[] = {
+    {-1590.177f, 1370.010f},
+    {-1600.148f, 1346.820f}
+};
+static const int C31_WAY_595_N = 2;
+static const vec2 C31_WAY_596[] = {
+    {-1590.177f, 1370.010f},
+    {-1600.148f, 1346.820f}
+};
+static const int C31_WAY_596_N = 2;
+static const vec2 C31_WAY_597[] = {
+    {-1590.177f, 1370.010f},
+    {-1600.148f, 1346.820f}
+};
+static const int C31_WAY_597_N = 2;
 static const GtamsWay C31_WAYS[] = {
     {C31_WAY_0, C31_WAY_0_N, 3.40f, 0.00f, 2, "Vondelpark"},
     {C31_WAY_1, C31_WAY_1_N, 2.20f, 0.00f, 1, "Vondelpark"},
@@ -5880,8 +5910,14 @@ static const GtamsWay C31_WAYS[] = {
     {C31_WAY_589, C31_WAY_589_N, 2.30f, 0.00f, 2, ""},
     {C31_WAY_590, C31_WAY_590_N, 2.30f, 0.00f, 2, ""},
     {C31_WAY_591, C31_WAY_591_N, 2.30f, 0.00f, 2, ""},
+    {C31_WAY_592, C31_WAY_592_N, 5.20f, 0.00f, 0, "Vondelbrug"},
+    {C31_WAY_593, C31_WAY_593_N, 2.00f, -3.74f, 2, "Vondelbrug"},
+    {C31_WAY_594, C31_WAY_594_N, 2.00f, 3.74f, 2, "Vondelbrug"},
+    {C31_WAY_595, C31_WAY_595_N, 5.20f, 0.00f, 0, "Vondelbrug"},
+    {C31_WAY_596, C31_WAY_596_N, 2.00f, -3.74f, 2, "Vondelbrug"},
+    {C31_WAY_597, C31_WAY_597_N, 2.00f, 3.74f, 2, "Vondelbrug"},
 };
-static const int C31_WAYS_N = 592;
+static const int C31_WAYS_N = 598;
 
 static const vec2 C31_BRIDGE_0[] = {
     {-816.083f, 1332.410f},

@@ -477,7 +477,10 @@ def main() -> None:
             continue
         tags = el.get("tags", {}) or {}
         if tags.get("highway") in STREET_W and tags.get("area") != "yes":
-            if is_indoor_way(tags):
+            # bridge=viaduct over land (Vondelbrug, issue #30): the user's call of 2027-01-01 is an
+            # at-grade intersection where the street crosses the park's walk and bikelane, not a
+            # deck — the engine's bridge renderer is a water-crossing arch and would mound the park.
+            if is_indoor_way(tags) and tags.get("bridge") != "viaduct":
                 continue
             pts = line(el)
             if len(pts) >= 2 and overlaps_box(pts, STRIP, 30.0):
@@ -497,7 +500,9 @@ def main() -> None:
         if tags.get("area") == "yes":
             continue
         name = tags.get("name") or ""
-        if is_indoor_way(tags):
+        # bridge=viaduct over land (Vondelbrug, issue #30): emitted at grade as an intersection
+        # over the park's walk and bikelane, per the user's decision of 2027-01-01.
+        if is_indoor_way(tags) and tags.get("bridge") != "viaduct":
             skipped.append(("street-indoor", el["id"], name))
             continue
         if name in SKIP_STREET_NAMES:

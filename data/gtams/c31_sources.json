@@ -128,6 +128,8 @@
       43281364,
       43281366,
       44417482,
+      58301764,
+      58301783,
       72692985,
       72692986,
       87058309,
@@ -1208,16 +1210,6 @@
       "reason": "street-prior",
       "id": 38297095,
       "name": "Hein Donnerbrug"
-    },
-    {
-      "reason": "street-indoor",
-      "id": 58301764,
-      "name": "Vondelbrug"
-    },
-    {
-      "reason": "street-indoor",
-      "id": 58301783,
-      "name": "Vondelbrug"
     },
     {
       "reason": "street-strip",
