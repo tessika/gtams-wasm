@@ -12381,6 +12381,12 @@ struct Kit {
       // The delivery-story kitchens (user, 2027-01-01): one board per brand in its own colours, standing
       // before the trade boards so every existing fascia index keeps its meaning. Names are literals:
       // they outlive the vector like the board names above.
+      // TO ADD A RESTAURANT (for whoever extends the story next): one row here — trade 'r' restaurant or
+      // 'p' pizza, the board name exactly as the retail row spells it, its sub-line and three colours —
+      // plus one row in data/gtams/retail_placements.json (brand = the board name, keep true, src
+      // "kitchen") at a street-facing front resolved with tools/gtams_place.py's mirror, then
+      // `python3 tools/gtams_place.py`. The courier picks it up by the board's trade (careers.inc),
+      // collects in front of its sign and wears this icon on the map (chart.inc, IC_FORK).
       static const Fascia KITCHENS[] = {
           {'r', "Thunderbunz", "BUNS * BURGERS", 0x1a1a1a, 0xf5c518, 0xd0121a, 2, 1},
           {'r', "Banana Burger", "BURGER * FRITES", 0xf5c518, 0x1a1a1a, 0xd0121a, 3, 0},
@@ -12404,6 +12410,7 @@ struct Kit {
           {'p', "New Yorker Pizza", "PIZZA * SLICES", 0xd0121a, 0xffffff, 0x1a3a8a, 3, 1},
           {'r', "Taco Mondo", "TACO * BURRITO", 0x1f7a3a, 0xd0121a, 0xf5c518, 2, 4},
           {'p', "Dominoo's", "PIZZA * PASTA", 0x1a3a8a, 0xd0121a, 0xffffff, 4, 0},
+          {'r', "Halal Fried Chicken", "KIP * HALAL", 0x1f7a3a, 0xffffff, 0xd0121a, 3, 1},
       };
       for (const Fascia &k : KITCHENS) f.push_back(k);
       gtamsFasciaTrade = (int)f.size() + GTAMS_BOARDS_NAMED;

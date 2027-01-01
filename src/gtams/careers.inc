@@ -203,20 +203,32 @@ static bool gtamsCourierPlan(GtamsCareerState &S, GtamsCareerJob &q) {
     float d = len(vec2{s->x - hero.p.x, s->z - hero.p.z});
     if (d < 700 && s != q.last) pool.push_back(s);
   }
-  // The counter must open onto something reachable on foot.
+  // The counter must open onto something reachable on foot, and the collect point itself — in front of the
+  // shop's SIGN on the footway facing it (user, 2027-01-01), the door point only as a fallback — must be
+  // reachable too: a pickup the player cannot walk to is not a job. The pool is every retail row whose
+  // board is a restaurant or pizza trade, the delivery-story kitchens among them; adding a kitchen needs no
+  // code here (see the KITCHENS comment in the fascias builder, kit.inc side of gtams.cpp).
   const GtamsRetail *s = nullptr;
-  vec3 path;
+  vec3 path, pick{};
+  vec2 hit{}, inward{};
   for (int tries = 0; tries < 16 && !pool.empty() && !s; tries++) {
     const int k = S.r.i((int)pool.size());
-    if (gtamsNavStop(GTAMS_NAV_FOOT, pool[k]->x, pool[k]->z, 25, path)) s = pool[k];
-    else pool.erase(pool.begin() + k);
+    const GtamsRetail *c = pool[k];
+    if (!gtamsNavStop(GTAMS_NAV_FOOT, c->x, c->z, 25, path)) {
+      pool.erase(pool.begin() + k);
+      continue;
+    }
+    const vec3 p = gtamsCareerSignFront(*c, hit, inward) ? vec3{hit.x + inward.x * 1.8f, 1.f, hit.y + inward.y * 1.8f}
+                                                         : gtamsCareerDoor(c->x, c->z);
+    if (!gtamsNavStop(GTAMS_NAV_FOOT, p.x, p.z, 6, path)) {
+      pool.erase(pool.begin() + k);
+      continue;
+    }
+    s = c;
+    pick = p;
   }
   if (!s) return false;
-  // The order is collected in front of the shop's SIGN, on the footway facing it (user, 2027-01-01): the sign
-  // is the centre of the front, so the pickup is visible by design. The door point stays as the fallback.
-  vec2 hit, inward;
-  q.pickup = gtamsCareerSignFront(*s, hit, inward) ? vec3{hit.x + inward.x * 1.8f, 1.f, hit.y + inward.y * 1.8f}
-                                                   : gtamsCareerDoor(s->x, s->z);
+  q.pickup = pick;
   if (!gtamsCareerStreetPoint(S.r, q.pickup, 140, 600, q.pickup, 100, q.drop)) return false;  // the customer's doorstep
   q.last = s;
   float dist = len(flat(q.drop - q.pickup));

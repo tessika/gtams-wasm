@@ -998,5 +998,6 @@ static const GtamsRetail GTAMS_RETAIL[] = {
   {"kitchen-dominoo-s--2249--314", "Dominoo's", "Jan van Galenstraat, Amsterdam", "Dominoo's", -2245.0f, -307.1f, 1, 0, 0},
   {"kitchen-mcdonald-s--312--256", "McDonald's", "Damrak, Amsterdam", "McDonald's", -311.8f, -255.5f, 1, 0, 0},
   {"kitchen-burger-king--511--99", "Burger King", "Nieuwendijk, Amsterdam", "Burger King", -511.4f, -99.3f, 1, 0, 0},
+  {"kitchen-halal-fried-chicken--4675--806", "Halal Fried Chicken", "Burgemeester De Vlugtlaan, Amsterdam", "Halal Fried Chicken", -4675.1f, -806.3f, 1, 0, 0},
 };
-static const int GTAMS_RETAIL_N = 982;
+static const int GTAMS_RETAIL_N = 983;

@@ -562,6 +562,9 @@ step 3 reforms the delivery story on those coordinates.
 | Dominoo's | Kinkerstraat | -1951.9, 635.1 |
 | Dominoo's | Adolphine Eduardine Kokplantsoen | -5689.5, -786.2 |
 | Dominoo's | Jan van Galenstraat | -2245.0, -307.1 |
+| McDonald's | Damrak | -311.8, -255.5 |
+| Burger King | Nieuwendijk | -511.4, -99.3 |
+| Halal Fried Chicken | Burgemeester De Vlugtlaan | -4675.1, -806.3 |
 
 Deferred or needing a built front:
 - Il Delfino Bleu (Pieter Calandlaan): street not in the baked map: defer to the extension.
@@ -584,9 +587,25 @@ all 28 fronts in `tmp/ref/kitchens/` (sheet3.jpg), waiting on the user's review 
 **Kitchen review round 1 (user, 2027-01-01):** v_26 (Dominoo's at Plein '40-'45) melted into a residential
 balcony on a low slab block — the branch moved to Adolphine Eduardine Kokplantsoen, a taller house with the
 fascia clear of the balcony line. McDonald's (Damrak) and Burger King (Nieuwendijk) added with their proper boards.
-Halal Fried Chicken (De Vlugtlaan) waits: that street is not baked yet, so it stays on the roadmap with the
-extension. Review sheet `tmp/ref/kitchens/sheet4.jpg` (30 fronts); a few cameras still miss their front
+Review sheet `tmp/ref/kitchens/sheet4.jpg` (30 fronts); a few cameras still miss their front
 (01, 03, 13, 14, 30) — the fronts are in the map, the photos are the weak part.
+
+**Halal Fried Chicken placed 2027-01-01, at the building the user confirmed in game.** De Vlugtlaan IS baked
+(C-42): the earlier "street not baked" claim was wrong, as was the saved anchor (-5333.7, -972.9) — it sat 634 m off
+the street's centerline (the street spans x -4720..-4281). Two placer bugs caused it and are fixed in
+`tools/gtams_place.py`: whole-word street-name matching (official names like "Burgemeester De Vlugtlaan" vs the short
+name) and the corridor mirror capped at the engine's 26 m reach instead of 14 m. The shop stands on the low street
+block under the tower at -4675.1, -806.3 (user's debug dump + screenshot confirm the building): green board, OPEN
+neon, terrace on the footway (`tmp/ref/kitchens/halal2_*.jpg`, camera line in `halal_view.txt`).
+
+**Step 3, the delivery-story reform (user, 2027-01-01): built.** The courier proves every candidate kitchen twice
+before offering it (`gtamsCourierPlan`, careers.inc): the anchor must be nav-reachable on foot (25 m) AND the
+collect point itself must be nav-reachable (6 m), up to 16 tries, unreachable candidates leaving the pool — a job
+can no longer start at a spot the player cannot walk to. The collect point is the footway in front of the shop's
+SIGN, 1.8 m out from the snapped face (`gtamsCareerSignFront`), the door point only as fallback and stepped out of
+any mass or carriageway (`gtamsCareerDoor`). Extending the story is data plus one board: a row in
+`data/gtams/retail_placements.json` and one line in the `KITCHENS` array (fascias builder, gtams.cpp) under its
+TO ADD A RESTAURANT comment — trade 'r' or 'p', the brand's colours, font and look; no career code changes.
 
 **Nieuw-West density (user, 2027-01-01): built.** The small residential streets of the quiet west (zones Z-BL,
 Z-GV, Z-SV, Z-OD) were a party: `gtamsInNieuwWest` (query.inc) now halves traffic on narrow residential lanes

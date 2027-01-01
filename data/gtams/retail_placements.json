@@ -13599,5 +13599,19 @@
   "street": "Nieuwendijk",
   "keep": true,
   "src": "kitchen"
+ },
+ {
+  "id": "kitchen-halal-fried-chicken--4675--806",
+  "brand": "Halal Fried Chicken",
+  "address": "Burgemeester De Vlugtlaan, Amsterdam",
+  "sign": "Halal Fried Chicken",
+  "x": -4675.1,
+  "z": -806.3,
+  "inside": 1,
+  "coverage": "current_slice",
+  "status": 0,
+  "street": "De Vlugtlaan",
+  "keep": true,
+  "src": "kitchen"
  }
 ]
