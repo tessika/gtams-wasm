@@ -7,7 +7,7 @@ static const GtamsZone GTAMS_ZONES[] = {
     {"Z-CW", "JORDAAN / GRACHTENGORDEL WEST", -1931.0f, -1253.0f, -880.0f, 1195.0f, 2, "C-14 (external)"},
     {"Z-CE", "PLANTAGE / OOSTERDOK", 320.0f, -880.0f, 1680.0f, 1640.0f, 0, ""},
     {"Z-CS", "GRACHTENGORDEL ZUID", -1386.0f, 750.0f, 320.0f, 1680.0f, 2, "core team (C-15, C-30, C-31)"},
-    {"Z-WP", "WESTERPARK", -3089.0f, -1880.0f, -400.0f, -1253.0f, 0, ""},
+    {"Z-WP", "WESTERPARK", -3089.0f, -1880.0f, -400.0f, -1253.0f, 2, "core team (C-29)"},
     {"Z-BL", "BOS EN LOMMER / BAARSJES", -4246.0f, -1880.0f, -1931.0f, 527.0f, 2, "core team (C-34 to C-36)"},
     {"Z-OW", "OUD-WEST", -3120.0f, 527.0f, -1386.0f, 1680.0f, 2, "core team (C-15, C-30, C-31, C-33)"},
     {"Z-GV", "GEUZENVELD / SLOTERMEER", -7760.0f, -1880.0f, -4246.0f, -29.0f, 0, ""},

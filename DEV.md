@@ -1202,6 +1202,10 @@ Goal: Bos en Lommerplein (-3830, -663), then Plein '40-'45 (-5597, -774) and the
   tools/find_missing_buildings.py, noted in fill_data.inc), the walk re-centred on the opened gap at 3.2 m, and the waste
   container that stood in the square went with the street-only guard.
 - Next: the holes C-52 and C-53 in the south-west, then the Haarlemmerweg eastwards to the Westerpark (C-38, C-39).
+- Task board, claimed 2027-01-01: **C-29 Westerpark and the Westergas** (x -2320..-1520, z -1760..-1280;
+  Z-WP status 2, builder core team (C-29); it shares its whole north side with built C-23). Bake delegated to
+  an expansion builder in `../gtams-builders/c29` on `city/c29`; the session main merges, hooks, rebuilds and
+  reviews. The holes C-52/C-53 and Sloterdijk (C-38, C-39) follow.
 - Open: a ditch near (-2550, -1021) that OSM only has as a line (no water drawn); the Centrale Markt is a bare yard;
   a post-war facade style for Slotermeer.
 
