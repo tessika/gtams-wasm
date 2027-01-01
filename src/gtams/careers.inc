@@ -63,7 +63,25 @@ static bool gtamsCareerStreetPoint(Rng &r, vec3 around, float dmin, float dmax, 
 // A door's standing point: escaped to open ground with the whole arrival circle clear.
 static vec3 gtamsCareerDoor(float x, float z) {
   gtamsOpenGround(x, z);
+  // A door point inside a mass or on the road is not a door (user, 2027-01-01): step it out to the first open
+  // point around it, so no story spot is ever hidden inside a building or in the carriageway.
+  if (gtamsInsideMass(x, z) || gtamsInCarriage(x, z))
+    for (float r = .5f; r <= 6.f; r += .5f)
+      for (int k = 0; k < 8; k++) {
+        const float a = .785398f * k, nx = x + cosf(a) * r, nz = z + sinf(a) * r;
+        if (!gtamsInsideMass(nx, nz) && !gtamsInCarriage(nx, nz) && !gtamsInWater(nx, nz)) return {nx, 1.f, nz};
+      }
   return {x, 1.f, z};
+}
+// The point in front of a retail row's SIGN, on the footway facing its front (user, 2027-01-01): the sign is
+// the centre of the front, so a pickup computed from it is visible by design. False when the row has no front
+// this wide or nothing open in front of it.
+static bool gtamsCareerSignFront(const GtamsRetail &s, vec2 &hit, vec2 &inward) {
+  const GtamsMass *m = nullptr;
+  float span = 0;
+  if (!Kit::gtamsRetailSnap(s, m, hit, inward, span)) return false;
+  const vec2 p = hit + inward * 1.8f;
+  return span >= 3.f && !gtamsInCarriage(p.x, p.y) && !gtamsInsideMass(p.x, p.y);
 }
 static bool gtamsCareerInMap(float x, float z, float m = 24) {
   return x > MAP_X0 + m && x < MAP_X1 - m && z > MAP_Z0 + m && z < MAP_Z1 - m;
@@ -90,6 +108,13 @@ static bool gtamsIsFoodBrand(const char *b) {
                                "Chipsy King", "The Mexican", "Dragon City", "La Stego", "Leonidas", "Jamin", "The Stroopist"};
   for (const char *f : FOOD)
     if (!strcmp(b, f)) return true;
+  // The delivery-story kitchens and every restaurant or pizza board (user, 2027-01-01): the courier collects
+  // at a real kitchen, so the pool is the boards' trade, not a list that goes stale with the data.
+  const int f = Kit::gtamsRetailFascia(b);
+  if (f >= 0) {
+    const char t = Kit::fascias()[f].trade;
+    return t == 'r' || t == 'p';
+  }
   return false;
 }
 static bool gtamsIsHotelBrand(const char *b) { return Kit::gtamsIsHotelFascia(Kit::gtamsRetailFascia(b)); }  // any hotel board
@@ -187,7 +212,11 @@ static bool gtamsCourierPlan(GtamsCareerState &S, GtamsCareerJob &q) {
     else pool.erase(pool.begin() + k);
   }
   if (!s) return false;
-  q.pickup = gtamsCareerDoor(s->x, s->z);
+  // The order is collected in front of the shop's SIGN, on the footway facing it (user, 2027-01-01): the sign
+  // is the centre of the front, so the pickup is visible by design. The door point stays as the fallback.
+  vec2 hit, inward;
+  q.pickup = gtamsCareerSignFront(*s, hit, inward) ? vec3{hit.x + inward.x * 1.8f, 1.f, hit.y + inward.y * 1.8f}
+                                                   : gtamsCareerDoor(s->x, s->z);
   if (!gtamsCareerStreetPoint(S.r, q.pickup, 140, 600, q.pickup, 100, q.drop)) return false;  // the customer's doorstep
   q.last = s;
   float dist = len(flat(q.drop - q.pickup));
