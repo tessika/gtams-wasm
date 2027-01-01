@@ -2242,7 +2242,10 @@ static Cooked cook(const Mesh &m, float grain, bool lod = true) {
     memcpy(g.c, a.c, 4);
     memcpy(g.m, a.m, 4);
   }
-  std::vector<uint64_t> key(nt);
+  // Scratch kept across calls (thread_local: the native bake cooks on worker threads): every tile
+  // used to grow these from zero and free them again — hundreds of KB of churn per tile.
+  static thread_local std::vector<uint64_t> key, key2;
+  key.resize(nt);
   for (size_t t = 0; t < nt; t++) {
     const Vtx &a = m.v[m.i[t * 3]];
     key[t] = (uint64_t)((uint32_t)famOf(a.m[0]) << 20 | (grain > 0 ? cell(a.p.x) << 10 | cell(a.p.z) : 0)) << 32 | (uint32_t)t;
@@ -2253,9 +2256,9 @@ static Cooked cook(const Mesh &m, float grain, bool lod = true) {
     size_t at[FM_N + 1] = {};
     for (uint64_t k : key) at[(k >> 52) + 1]++;
     for (int f = 0; f < FM_N; f++) at[f + 1] += at[f];
-    std::vector<uint64_t> t(nt);
-    for (uint64_t k : key) t[at[k >> 52]++] = k;
-    key.swap(t);
+    key2.resize(nt);
+    for (uint64_t k : key) key2[at[k >> 52]++] = k;
+    key.swap(key2);
   }
   for (size_t t = 0; t < nt;) {
     size_t e = t;
@@ -2292,7 +2295,8 @@ static Cooked cook(const Mesh &m, float grain, bool lod = true) {
   }
   if (!lod || nt < 60) return o;
   auto lev = partLevels(m);
-  const std::vector<uint32_t> full = o.i;
+  static thread_local std::vector<uint32_t> full;  // the level loops read level 0's order out of it
+  full.assign(o.i.begin(), o.i.end());
   o.i.reserve(nt * 6);
   auto near_ = [&](uint32_t a, uint32_t b) {  // two house fronts share a corner but not their windows: there the texture coordinates have to agree too
     const uint8_t k = m.v[a].m[0];
@@ -2303,7 +2307,8 @@ static Cooked cook(const Mesh &m, float grain, bool lod = true) {
   };
   for (int l = 1; l < LODS; l++) {  // merge points of one material that face the same way and share a cell of this level's size
     auto cl = cellsOf(m, 1 / LOD_SIZE[l]);
-    std::vector<uint32_t> tag(m.v.size());
+    static thread_local std::vector<uint32_t> tag;
+    tag.resize(m.v.size());
     for (size_t i = 0; i < tag.size(); i++) {
       const Vtx &v = m.v[i];
       tag[i] = (uint32_t)(lrintf(v.n.x * 1.4f) + 1) | (uint32_t)(lrintf(v.n.y * 1.4f) + 1) << 2 | (uint32_t)(lrintf(v.n.z * 1.4f) + 1) << 4 |
@@ -7223,32 +7228,42 @@ static int gRetailTally[6];
 struct TileAudit {
   double builds = 0, gtamsBuilds = 0;
   double msAssemble = 0, msCook = 0;
+  double msBaseTab = 0, msFarTab = 0;  // the base-table scans alone (gtamsBaseline: ways/waters/bridges/masses), near and far
   double msBase = 0, msC01 = 0, msC02 = 0, msC03 = 0, msC05 = 0, msC06 = 0, msC04 = 0, msC08 = 0, msC09 = 0, msC10 = 0, msC11 = 0, msC12 = 0, msC30 = 0, msC15 = 0, msC31 = 0, msC13 = 0, msC32 = 0, msC33 = 0;
   long verts = 0, glassVerts = 0, solids = 0, props = 0, lights = 0;
   double worstMs = 0;
   int worstKind = -1;
+  // The far bake march: per-tile cost and progress through farOrder, so the background
+  // churn after loading can be judged from the audit without a profiler.
+  double farTiles = 0, farMs = 0, farWorst = 0, farTabMs = 0;
+  int farCursor = 0, farTotal = 0;
 };
 static TileAudit gAudit;
 static double gAuditNext = 0;
 static void auditPublish() {
-  if (gAudit.builds < 1) return;
+  if (gAudit.builds < 1 && gAudit.farTiles < 1) return;
   // The audit itself must never become the stutter it measures: publishing on every tile build
   // costs a C->JS hop per frame, so at most once a second.
   const double now = emscripten_get_now();
   if (now < gAuditNext) return;
   gAuditNext = now + 1000;
   const double gt = gAudit.gtamsBuilds ? gAudit.gtamsBuilds : 1;
-  char buf[640];
+  const double fn = gAudit.farTiles ? gAudit.farTiles : 1;
+  const double bn = gAudit.builds ? gAudit.builds : 1;
+  char buf[800];
   snprintf(buf, sizeof buf,
            "{\"builds\":%.0f,\"gtamsTiles\":%.0f,\"msAssemble\":%.1f,\"msCook\":%.1f,"
-           "\"kitMsPerGtamsTile\":{\"base\":%.1f,\"c01\":%.1f,\"c02\":%.1f,\"c03\":%.1f,\"c05\":%.1f,\"c06\":%.1f,\"c04\":%.1f,\"c08\":%.1f,\"c09\":%.1f,\"c10\":%.1f,\"c11\":%.1f,\"c12\":%.1f,\"c30\":%.1f,\"c15\":%.1f,\"c31\":%.1f,\"c13\":%.1f,\"c32\":%.1f,\"c33\":%.1f},"
+           "\"kitMsPerGtamsTile\":{\"base\":%.1f,\"baseTab\":%.1f,\"baseCity\":%.1f,\"c01\":%.1f,\"c02\":%.1f,\"c03\":%.1f,\"c05\":%.1f,\"c06\":%.1f,\"c04\":%.1f,\"c08\":%.1f,\"c09\":%.1f,\"c10\":%.1f,\"c11\":%.1f,\"c12\":%.1f,\"c30\":%.1f,\"c15\":%.1f,\"c31\":%.1f,\"c13\":%.1f,\"c32\":%.1f,\"c33\":%.1f},"
            "\"avgVerts\":%.0f,\"avgGlass\":%.0f,\"avgSolids\":%.0f,\"avgProps\":%.0f,\"avgLights\":%.1f,"
-           "\"worstMs\":%.1f,\"worstKind\":%d}",
-           gAudit.builds, gAudit.gtamsBuilds, gAudit.msAssemble / gAudit.builds, gAudit.msCook / gAudit.builds,
-           gAudit.msBase / gt, gAudit.msC01 / gt, gAudit.msC02 / gt, gAudit.msC03 / gt, gAudit.msC05 / gt, gAudit.msC06 / gt, gAudit.msC04 / gt, gAudit.msC08 / gt, gAudit.msC09 / gt, gAudit.msC10 / gt, gAudit.msC11 / gt, gAudit.msC12 / gt, gAudit.msC30 / gt, gAudit.msC15 / gt, gAudit.msC31 / gt, gAudit.msC13 / gt, gAudit.msC32 / gt, gAudit.msC33 / gt,
-           (double)gAudit.verts / gAudit.builds, (double)gAudit.glassVerts / gAudit.builds,
-           (double)gAudit.solids / gAudit.builds, (double)gAudit.props / gAudit.builds,
-           (double)gAudit.lights / gAudit.builds, gAudit.worstMs, gAudit.worstKind);
+           "\"worstMs\":%.1f,\"worstKind\":%d,"
+           "\"far\":{\"tiles\":%.0f,\"msAvg\":%.1f,\"msWorst\":%.1f,\"baseTabMsAvg\":%.1f,\"cursor\":%d,\"total\":%d}}",
+           gAudit.builds, gAudit.gtamsBuilds, gAudit.msAssemble / bn, gAudit.msCook / bn,
+           gAudit.msBase / gt, gAudit.msBaseTab / gt, (gAudit.msBase - gAudit.msBaseTab) / gt,
+           gAudit.msC01 / gt, gAudit.msC02 / gt, gAudit.msC03 / gt, gAudit.msC05 / gt, gAudit.msC06 / gt, gAudit.msC04 / gt, gAudit.msC08 / gt, gAudit.msC09 / gt, gAudit.msC10 / gt, gAudit.msC11 / gt, gAudit.msC12 / gt, gAudit.msC30 / gt, gAudit.msC15 / gt, gAudit.msC31 / gt, gAudit.msC13 / gt, gAudit.msC32 / gt, gAudit.msC33 / gt,
+           (double)gAudit.verts / bn, (double)gAudit.glassVerts / bn,
+           (double)gAudit.solids / bn, (double)gAudit.props / bn,
+           (double)gAudit.lights / bn, gAudit.worstMs, gAudit.worstKind,
+           gAudit.farTiles, gAudit.farMs / fn, gAudit.farWorst, gAudit.farTabMs / fn, gAudit.farCursor, gAudit.farTotal);
   EM_ASM({ window.__tileAudit = UTF8ToString($0); }, buf);
 }
 #endif
@@ -7263,6 +7278,20 @@ struct Kit {
   std::vector<Prop> props;
   vec3 fountain{-17, 0, 18.5f};
   float fountainR = 3.7f, fountainY = .42f;
+  void clear() {  // reuse across tile builds: the vectors keep their capacity, everything else goes back to fresh
+    mesh.clear();
+    glass.clear();
+    sol.clear();
+    rails.clear();
+    emit.clear();
+    lights.clear();
+    props.clear();
+    fountain = {-17, 0, 18.5f};
+    fountainR = 3.7f;
+    fountainY = .42f;
+    farView = false;
+    tileX0 = -1e9f, tileX1 = 1e9f, tileZ0 = -1e9f, tileZ1 = 1e9f;
+  }
 
   // ---- collision ----
   int solid(SolidType t, vec3 c, vec3 h, float yaw, float y0, float ya, float yb, int surf, bool thin = false) {
@@ -32506,9 +32535,15 @@ struct World {
     const double t0 = emscripten_get_now();
     for (int k = cursor; k < n; k++) {
       Tile &t = *tile[farOrder[k]];
-      Kit kit;
+      const double ft0 = emscripten_get_now();
+      static Kit kit;  // one kit for the whole march: the mesh buffers keep their capacity (each tile used to grow them from zero)
+      kit.clear();
       buildFar(t, kit);
       Cooked c = cook(kit.mesh, 128);
+      const double ft = emscripten_get_now() - ft0;  // the tile's whole cost, into the audit
+      gAudit.farTiles++;
+      gAudit.farMs += ft;
+      if (ft > gAudit.farWorst) gAudit.farWorst = ft;
       if (!c.i.empty()) farBlock.push_back({&t.far, std::move(c)});
       if (farEnd[k]) {
         FarPage::put(farBlock, 0, farBlock.size());
@@ -32531,7 +32566,10 @@ struct World {
   }
   void farBackground(int &cursor, double budgetMs) {
     if (gLite > 1 || farOrder.empty() || cursor >= (int)farOrder.size()) return;
+    gAudit.farCursor = cursor;
+    gAudit.farTotal = (int)farOrder.size();
     farBake(cursor, budgetMs);
+    auditPublish();  // standing still, far tiles are the only thing the audit has to say
   }
 #endif
   void init(const std::function<void(float)> &show) {  // show: told now and then how far it has come

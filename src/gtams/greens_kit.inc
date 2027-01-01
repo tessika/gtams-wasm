@@ -118,6 +118,8 @@ void gtamsParkScatter(const GtamsMass &g, float x0, float x1, float z0, float z1
   for (const GtamsUnit &u : GTAMS_UNITS)
     for (int i = 0; i < u.wayN; i++) {
       const GtamsWay &w = u.ways[i];
+      const GtamsBBox &wb = gi.way[gi.wOff[u.slot] + i];  // box first: a way whose box misses the tile (8 m reach) has no segment here
+      if (wb.x1 < x0 - 8 || wb.x0 > x1 + 8 || wb.z1 < z0 - 8 || wb.z0 > z1 + 8) continue;
       for (int k = 0; k + 1 < w.n; k++) {
         const vec2 a = w.p[k], b = w.p[k + 1];
         if (std::max(a.x, b.x) < x0 - 8 || std::min(a.x, b.x) > x1 + 8 || std::max(a.y, b.y) < z0 - 8 || std::min(a.y, b.y) > z1 + 8) continue;
@@ -315,6 +317,8 @@ void gtamsMarnixBowl(bool fine) {
 void gtamsGreens(float x0, float x1, float z0, float z1, bool fine) {
   for (int i = 0; i < GREENS_N; i++) {
     const GtamsMass &g = GREENS[i];
+    const GtamsBBox &gb = gGreenBox[i];  // box first: a green outside the tile box can own nothing here
+    if (gb.x1 < x0 || gb.x0 > x1 || gb.z1 < z0 || gb.z0 > z1) continue;
     const bool owner = g.cx >= x0 && g.cx < x1 && g.cz >= z0 && g.cz < z1;
     if (!owner && !gtamsHitsTile(g.p, g.n, x0, x1, z0, z1)) continue;
     const bool bowl = gtamsIsMarnixBowl(g);
