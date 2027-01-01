@@ -10,13 +10,17 @@ const NOTRACE = a.includes('--notrace');
 const URL_ = arg('--url', 'http://127.0.0.1:8799/index.html'), SECS = Number(arg('--secs', 30));
 const [W, H] = arg('--size', '1280x720').split('x').map(Number), OUT = arg('--out', path.join(os.tmpdir(), 'gtprof', 'out'));
 fs.mkdirSync(OUT, { recursive: true });
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME || (process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : '/usr/bin/chromium');
+const ANGLE = process.env.CHROME_ANGLE || (process.platform === 'darwin' ? 'metal' : 'vulkan');  // macOS: Metal; Linux/containers: Vulkan (Mesa/RADV)
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'gtprof-chrome-'));
-const proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, `--window-size=${W},${H}`,
-  '--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
+const chromeArgs = ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, `--window-size=${W},${H}`,
+  `--use-angle=${ANGLE}`, '--enable-gpu', '--ignore-gpu-blocklist', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
   '--mute-audio', '--autoplay-policy=no-user-gesture-required', '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
-  '--disable-backgrounding-occluded-windows', 'about:blank'], { detached: true, stdio: ['ignore', 'ignore', 'pipe'] });
+  '--disable-backgrounding-occluded-windows'];
+if (process.platform !== 'darwin') chromeArgs.push('--no-sandbox');  // inside a container there is no sandbox user
+chromeArgs.push('about:blank');
+const proc = spawn(CHROME, chromeArgs, { detached: true, stdio: ['ignore', 'ignore', 'pipe'] });
 const port = await new Promise((res, rej) => { let buf = ''; proc.stderr.on('data', d => { buf += d; const m = buf.match(/DevTools listening on ws:\/\/[^:]+:(\d+)/); if (m) res(m[1]); }); setTimeout(() => rej(new Error('no devtools')), 15000); });
 const kill = () => { try { process.kill(-proc.pid, 'SIGKILL'); } catch {} fs.rmSync(prof, { recursive: true, force: true }); };
 process.on('exit', kill);
