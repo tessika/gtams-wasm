@@ -1006,5 +1006,18 @@ static const GtamsRetail GTAMS_RETAIL[] = {
   {"brouwerij-troost-pazzanistraat-27", "BROUWERIJ TROOST", "Pazzanistraat 27, 1014DB Amsterdam", "Brouwerij Troost", -1875.0f, -1492.0f, 1, 0, 0},
   {"de-bakkerswinkel-polonceau-kade-1", "DE BAKKERSWINKEL", "Polonceau-kade 1, 1014DA Amsterdam", "De Bakkerswinkel", -1758.5f, -1460.0f, 1, 0, 0},
   {"eetcafe-de-goos-gosschalklaan-12", "EETCAFE DE GOOS", "Gosschalklaan 12, 1014DC Amsterdam", "Eetcafé de Goos", -2199.0f, -1520.0f, 1, 0, 0},
+  {"fill-albertheijn-2511-2799", "Albert Heijn", "Amsterdam", "Albert Heijn", -2511.0f, 2799.2f, 1, 0, 0},
+  {"fill-albertheijn-1640-503", "Albert Heijn", "Amsterdam", "Albert Heijn", -1640.4f, 503.1f, 1, 0, 0},
+  {"fill-albertheijn-3362-265", "Albert Heijn", "Amsterdam", "Albert Heijn", -3362.4f, 265.7f, 1, 0, 0},
+  {"fill-jumbo--111-1673", "Jumbo", "Amsterdam", "Jumbo", 111.4f, 1673.7f, 1, 0, 0},
+  {"fill-albertheijn-3629--1282", "Albert Heijn", "Amsterdam", "Albert Heijn", -3629.2f, -1282.0f, 1, 0, 0},
+  {"fill-albertheijn-1629-806", "Albert Heijn", "Amsterdam", "Albert Heijn", -1629.4f, 806.7f, 1, 0, 0},
+  {"fill-albertheijn-80-2039", "Albert Heijn", "Amsterdam", "Albert Heijn", -80.7f, 2039.4f, 1, 0, 0},
+  {"fill-jumbo-2657-976", "Jumbo", "Amsterdam", "Jumbo", -2657.0f, 976.6f, 1, 0, 0},
+  {"fill-albertheijn--184-1948", "Albert Heijn", "Amsterdam", "Albert Heijn", 184.1f, 1948.4f, 1, 0, 0},
+  {"fill-albertheijn-506-1715", "Albert Heijn", "Amsterdam", "Albert Heijn", -506.5f, 1715.5f, 1, 0, 0},
+  {"fill-albertheijn-1913--71", "Albert Heijn", "Amsterdam", "Albert Heijn", -1913.9f, -71.6f, 1, 0, 0},
+  {"fill-jumbo-1236--1136", "Jumbo", "Amsterdam", "Jumbo", -1236.4f, -1136.3f, 1, 0, 0},
+  {"fill-albertheijn-3122-357", "Albert Heijn", "Amsterdam", "Albert Heijn", -3122.3f, 357.9f, 1, 0, 0},
 };
-static const int GTAMS_RETAIL_N = 990;
+static const int GTAMS_RETAIL_N = 1003;

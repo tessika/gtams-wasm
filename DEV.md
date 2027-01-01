@@ -1206,6 +1206,16 @@ Goal: Bos en Lommerplein (-3830, -663), then Plein '40-'45 (-5597, -774) and the
   Z-WP status 2, builder core team (C-29); it shares its whole north side with built C-23). Bake delegated to
   an expansion builder in `../gtams-builders/c29` on `city/c29`; the session main merges, hooks, rebuilds and
   reviews. The holes C-52/C-53 and Sloterdijk (C-38, C-39) follow.
+  **C-29 baked and merged locally 2027-01-01, not pushed yet (approval gate).** 374 ways, 18 bridges, 22 waters,
+  340 masses, audit 0; slot 69; MAP_Z0 -1760. Real places: Ketelhuis, Fabrique des Lumieres, Brouwerij Troost,
+  De Bakkerswinkel, Eetcafé de Goos as boards; Westergas fast travel. Open: the Gashouder draws 3.2 m (OSM says
+  levels=1, no height — a landmark model or a heights source on a later pass); the Conscious Hotel Westerpark
+  row sits status 2 with its exact hotel-machinery edits in the row note; two real OSM footway stubs end at
+  facades (dead-end prints); landmarks worth modelling: Gashouder cylinder, Ketelhuis, the Zuiverings-/Machine-
+  gebouw/Regulateurshuis hall group. Map-wide passes re-run after the strip (§3.0f): Westerpark greens baked in
+  this round. The boards pass keeper was fixed the same day: it used to drop every src:"osm" row the NAMED table
+  no longer listed (18 real shops on a re-run) and clone story-owned brands onto other OSM nodes — now every row
+  survives a re-run and a hand-placed brand is never cloned (tools/bake_gtams_boards.py).
 - Open: a ditch near (-2550, -1021) that OSM only has as a line (no water drawn); the Centrale Markt is a bare yard;
   a post-war facade style for Slotermeer.
 

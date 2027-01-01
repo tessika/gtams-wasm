@@ -261,8 +261,10 @@ def main():
     # addresses
     P = D("data/gtams/retail_placements.json")
     was = json.load(open(P))
-    rows = [r for r in was if r.get("src") != "osm"]
-    rows += [r for r in was if r["id"].startswith("fill-")]  # a longer map never renames or drops an old shop
+    # Every row survives a re-run (user, 2027-01-01): keeping only non-osm rows here once deleted
+    # 18 real shops the current NAMED table no longer lists, and cloned a story-owned brand onto an
+    # unverified OSM node. A longer map never renames or drops an old shop.
+    rows = list(was)
     canon = lambda b: names.get(key(b), b)
     at = [(canon(r["brand"]), r["x"], r["z"]) for r in rows]
     trades, added = [], Counter()
@@ -274,6 +276,9 @@ def main():
         b = names.get(key(name)) or names.get(key(brand)) if key(name) or key(brand) else None
         if b and not inNM(x, z):
             if any(n == b and (px - x) ** 2 + (pz - z) ** 2 < 45**2 for n, px, pz in at): continue
+            # A story-owned brand (a hand-placed kitchen, hotel or named board) keeps its boards where
+            # they were placed: OSM must not clone the same name onto another node across the city.
+            if any(r.get("brand") == b and r.get("src") != "osm" for r in rows): continue
             at.append((b, x, z)); added[b] += 1
             if kind in FOOD: supers.append((x, z))
             rows.append({"id": f"osm-{key(b)}-{int(-x)}-{int(z)}", "brand": b, "address": ascii_(f"{street} {no}".strip()) or "Amsterdam", "sign": b, "x": x, "z": z,
