@@ -431,6 +431,23 @@ still needs a look in game before anyone builds. Dumps and their screenshots are
   plus the hand-walked bike rows, planters and benches the photos show (`gtamsSabFurniture`). The photos' white concrete frames,
   balconies and arcaded ground floors built 2027-01-01 as agreed, on the two end blocks only (commits 4777e57 + 209c356,
   bundle 50743596aada): `gtamsSabFronts` (street_extras.inc). Issues stay open until the user closes them.
+  **Second pass built 2027-01-01, user approved #28 and asked for the style of the whole street, light on people:**
+  `gtamsSabFronts` now dresses every wall that faces the corridor over its whole length, in two styles taken from the
+  photo — the white painted blocks (mullioned frames, juliet rail at every bay, glazed ground floor) on the west, brown
+  brick with white floor bands and bow balconies with plants on the east; a muted panel row (blue/green/ochre) on one
+  west stretch and one salmon block on the east, placed down-street so the spawn view stays plain. No people added;
+  the bike rows park in front of the dressed walls as in the photo. A pass of wires across the street with hanging
+  lamps was built in this round and **removed the same day at the user's word: nobody asked for them** - the photo is
+  a reference for the buildings, not a list of things to add; ask before dressing with anything the brief does not
+  name. Gates learnt the hard way: a wall's outward normal comes from the mass centroid, never from
+  probing into the map (neighbours share wall lines here and a probe lands inside them as easily as outside), the facing
+  gate (`dot(n, towards street) >= .25`) then refuses whatever looks away, so two masses on one plane dress once; and the
+  west row stands back behind the paved gap, so its walls count from 34 m out while the east keeps the kerb at 16 m.
+  **Known gap, proposed as its own round:** the photo's continuous wall at the kerb is not what the bake holds on the
+  south half and west row — those blocks sit 20-40 m back behind open paving. An infill-block pass was tried and
+  reverted in the same day: it fills only true gaps and reads patchy against the standing rows, and new buildings on
+  this street need the A-03 skeleton review like any other. Until then the street reads as a wide paved corridor with
+  dressed faces at its back, not as the photo's narrow street wall.
 - #27 "Academie for dance and art" (59.0, 360.6): the dump says Jodenbreestraat, not the named school, and no file in the tree knows
   that name. Unclear what and where: needs the address from the reporter, or a look at their photo, before it can be priced.
 - #29 "museumplein skatepark" (-1174.0, 1604.5), on Museumplein by Honthorststraat: a large park with ramps, half-pipes, bowls,

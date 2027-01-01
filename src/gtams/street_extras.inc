@@ -130,10 +130,103 @@ void gtamsSabFurniture(float x0, float x1, float z0, float z1) {
       }
     }
 }
-// ---- The end blocks of Sint Antoniesbreestraat (issues #26 / #28, the reporters' photos): the white concrete
-// frames, the balconies and the colonnaded ground floors of the blocks that look onto the street. The baked masses
-// keep their collision; this dresses only the wall faces that face the street between z 195 and 350, proud of them
-// like every facade overlay. Nothing stands on the pavement: the balcony slabs are above head height.
+// The two faces of the street, one function each so the baked walls and the infill blocks wear the same
+// cloth: m is a facade frame built by the caller (origin at the wall face, x along it, y up), L its length,
+// H the block height, accent 0 plain, 1 the coloured panel row, 2 the salmon brick.
+static void gtamsSabWhiteFace(MB &m, float L, float H, int accent) {
+  const Finish white = S(0xd9d6cd, M_PLAIN, .7f), glass = S(0x223139, M_WINDOW, .45f), rail = S(0x9aa0a4, M_METAL, .5f);
+  const Finish panel[3] = {S(0x4a7d96, M_PLAIN, .6f), S(0x5f7d4a, M_PLAIN, .65f), S(0xb99a52, M_PLAIN, .6f)};
+  const float fl[4] = {4.5f, 7.6f, 10.7f, 13.8f};
+  m.st = accent ? panel[0] : white;  // the ground floor: piers under a fascia band, dark glass behind them
+  for (float s = 0; s + 1.1f < L; s += 3.6f) m.bbox({s, 0, 0}, {s + 1.1f, 4.3f, .26f});
+  m.st = glass;
+  for (float s = 0; s + 1.1f < L; s += 3.6f) gfRect(m, s + 1.1f, .12f, s + 3.6f > L ? L : s + 3.6f, 3.9f, .05f);
+  m.st = accent ? panel[1] : white;
+  m.bbox({0, 3.9f, 0}, {L, 4.5f, .26f});
+  int bi = 0;
+  for (float s = 0; s < L; s += 3.2f, bi++) {  // the piers above
+    m.st = accent ? panel[(bi + 1) % 3] : white;
+    m.bbox({s, 4.5f, 0}, {s + .5f, H, .16f});
+  }
+  for (int f = 0; f < 4 && fl[f] + .5f < H; f++) {
+    m.st = accent ? panel[(f + 2) % 3] : white;
+    m.bbox({0, fl[f], 0}, {L, fl[f] + .5f, .14f});
+    bi = 0;
+    for (float s = 0; s < L; s += 3.2f, bi++) {  // a window and its juliet rail at every bay, all floors
+      const float y0 = fl[f] + .5f;
+      if (s + 2.6f > L) break;
+      m.st = glass;
+      gfRect(m, s + .7f, y0, s + 2.5f, y0 + 2.1f, .04f);
+      m.st = rail;
+      m.bbox({s + .7f, y0 + 1.f, .4f}, {s + 2.5f, y0 + 1.08f, .46f});
+      for (float p = s + .8f; p + .06f < s + 2.5f; p += 1.6f) m.bbox({p, y0, .4f}, {p + .06f, y0 + 1.f, .46f});
+    }
+  }
+  for (int f = 1; f < 3; f++) {  // the deeper balconies on the two middle floors, every third bay
+    const float y = fl[f] + .5f;
+    for (float s = 1.f; s + 3.2f < L; s += 9.6f) {
+      const float xa = s, xb = s + 2.7f;
+      m.st = white;
+      m.bbox({xa, y - .14f, 0}, {xb, y, .95f});
+      m.st = rail;
+      m.bbox({xa, y + .95f, .8f}, {xb, y + 1.05f, .95f});
+      m.bbox({xa, y + .5f, .8f}, {xb, y + .58f, .95f});
+      for (float p = xa + .2f; p + .07f < xb; p += 1.5f) m.bbox({p, y, .8f}, {p + .07f, y + 1.f, .95f});
+    }
+  }
+  m.st = white;
+  m.bbox({0, H, 0}, {L, H + .85f, .16f});  // the parapet
+}
+static void gtamsSabBrickFace(MB &m, float L, float H, int accent) {
+  const Finish white = S(0xd9d6cd, M_PLAIN, .7f), glass = S(0x223139, M_WINDOW, .45f), rail = S(0x9aa0a4, M_METAL, .5f);
+  const Finish brick = S(0x8d5b43, M_BRICK, .9f), salmon = S(0xb98d80, M_PLAIN, .75f), leaf = S(0x40662c, M_GRASS, .85f);
+  const float fl[4] = {4.5f, 7.6f, 10.7f, 13.8f};
+  m.st = accent == 2 ? salmon : brick;  // the ground floor: brick piers, wide glass, a white fascia
+  for (float s = 0; s + 1.f < L; s += 3.6f) m.bbox({s, 0, 0}, {s + 1.f, 4.2f, .26f});
+  m.st = glass;
+  for (float s = 0; s + 1.f < L; s += 3.6f) gfRect(m, s + 1.f, .12f, s + 3.6f > L ? L : s + 3.6f, 3.9f, .05f);
+  m.st = white;
+  m.bbox({0, 4.2f, 0}, {L, 4.8f, .26f});
+  for (int f = 0; f < 4 && fl[f] + .5f < H; f++) {
+    m.st = white;
+    m.bbox({0, fl[f], 0}, {L, fl[f] + .45f, .18f});  // the white band between floors
+    const float y0 = fl[f] + .45f;
+    int bi = 0;
+    for (float s = 0; s < L; s += 3.2f, bi++) {  // a window behind every bay
+      if (s + 2.6f > L) break;
+      m.st = glass;
+      gfRect(m, s + .6f, y0 + .2f, s + 2.6f, y0 + 2.3f, .04f);
+    }
+    if (f >= 1 && f <= 3)  // the bow balcony with its plants, every other bay
+      for (float s = 1.2f; s + 2.8f < L; s += 6.4f) {
+        const float y = fl[f] + .5f;
+        m.st = white;
+        m.bbox({s, y - .14f, 0}, {s + .7f, y, .5f});
+        m.bbox({s + .7f, y - .14f, 0}, {s + 2.1f, y, 1.f});
+        m.bbox({s + 2.1f, y - .14f, 0}, {s + 2.8f, y, .5f});
+        m.st = rail;
+        m.bbox({s, y + .9f, .42f}, {s + .7f, y + .98f, .5f});
+        m.bbox({s + .7f, y + .9f, .92f}, {s + 2.1f, y + .98f, 1.f});
+        m.bbox({s + 2.1f, y + .9f, .42f}, {s + 2.8f, y + .98f, .5f});
+        for (float p = s + .9f; p + .06f < s + 2.1f; p += 1.4f) m.bbox({p, y, .92f}, {p + .06f, y + .95f, 1.f});
+        if ((bi % 5) < 3) {
+          m.st = leaf;
+          m.bbox({s + .9f, y, .72f}, {s + 1.9f, y + .55f, 1.f});
+        }
+      }
+  }
+  m.st = white;
+  m.bbox({0, H - .7f, 0}, {L, H, .2f});
+  m.bbox({0, H, 0}, {L, H + .3f, .18f});  // brick to the top, a white coping over it
+}
+// ---- Sint Antoniesbreestraat, its whole length (issues #26 / #28, second pass on the reporters' photos):
+// the street wears two faces like its reference. The west side is the white painted blocks: white mullioned
+// frames, a juliet rail at every opening, a glazed ground floor under a fascia band; the east side is brown
+// brick with white floor bands, bow balconies with plants and the same glazed ground floor. Two stretches of
+// the white side wear coloured panels (blue, green, yellow) like the photo's far row; one stretch of the
+// brick side wears salmon. The baked masses keep their collision; this dresses only the wall faces that look
+// onto the street, proud of them like every facade overlay. Nothing stands on the pavement: every slab is
+// above head height, and no people are added here - the street stays as light on load as the reporter asked.
 void gtamsSabFronts(float x0, float x1, float z0, float z1) {
   vec2 cl[512];
   int cln = 0;
@@ -148,59 +241,69 @@ void gtamsSabFronts(float x0, float x1, float z0, float z1) {
         for (float s = 0; s <= L && cln < 512; s += 2.f) cl[cln++] = a + d * (s / L);
       }
     }
-  auto atStreet = [&](vec2 p) {
-    for (int i = 0; i < cln; i++)
-      if (len(cl[i] - p) < 13.f) return true;
-    return false;
+  auto atStreet = [&](vec2 p, float reach, vec2 &nd) {
+    float best = 1e9f;
+    nd = {};
+    for (int i = 0; i < cln; i++) {
+      const float d2 = len(cl[i] - p);
+      if (d2 < best) {
+        best = d2;
+        nd = cl[i] - p;
+      }
+    }
+    if (len(nd) > 1e-4f) nd = nd * (1.f / len(nd));
+    return best < reach;
   };
-  const Finish white = S(0xd9d6cd, M_PLAIN, .7f), glass = S(0x223139, M_WINDOW, .45f), rail = S(0x9aa0a4, M_METAL, .5f);
-  const float fl[4] = {4.5f, 7.6f, 10.7f, 13.8f};
+  // Which side of the street: the carriageway runs north, so a wall west of the line is left of it.
+  auto sideOf = [&](vec2 p) -> float {
+    float best = 1e9f, sgn = 1.f;
+    for (int i = 0; i + 1 < cln; i++) {
+      const float d2 = len(cl[i] - p);
+      if (d2 < best) {
+        best = d2;
+        vec2 t = cl[i + 1] - cl[i];
+        if (t.y < 0) t = t * -1.f;
+        const float L = len(t);
+        if (L > 1e-4f) sgn = (t.x * (p.y - cl[i].y) - t.y * (p.x - cl[i].x)) >= 0 ? 1.f : -1.f;
+      }
+    }
+    return sgn;
+  };
   int walls = 0;
   for (const GtamsUnit &u : GTAMS_UNITS)
-    for (int mi = 0; mi < u.massN && walls < 8; mi++) {
+    for (int mi = 0; mi < u.massN && walls < 64; mi++) {
       const GtamsMass &b = u.masses[mi];
-      if (b.h < 9.f || b.h > 19.f) continue;
-      for (int i = 0; i < b.n && walls < 8; i++) {
+      if (b.h < 6.f || b.h > 24.f) continue;  // street blocks run low slabs to a few tall points
+      for (int i = 0; i < b.n && walls < 64; i++) {
         const vec2 a = b.p[i], c = b.p[(i + 1) % b.n], d = c - a;
         const float L = len(d);
         if (L < 10.f) continue;
         const vec2 mid = (a + c) * .5f;
-        if (mid.y < 195 || mid.y > 350 || !atStreet(mid)) continue;
+        const bool west = sideOf(mid) > 0;  // the white side; the brick side answers it
+        vec2 nd;
+        // The west side's blocks stand back behind the paved gap, so its walls count from further out;
+        // the east side wears its front at the kerb like every other street.
+        if (mid.y < 95 || mid.y > 348 || !atStreet(mid, west ? 34.f : 16.f, nd)) continue;
+        // Outward from the mass centroid, never by probing into the map: neighbours share wall lines here,
+        // and a probe lands inside them as easily as outside. The facing gate below then refuses whatever
+        // looks away from the street, so two masses on one plane still dress once, the one that faces out.
         vec2 n{-d.y / L, d.x / L};
-        if (gtamsInsideMass(mid.x + n.x * 2.5f, mid.y + n.y * 2.5f)) n = n * -1.f;
-        if (gtamsInsideMass(mid.x + n.x * 2.5f, mid.y + n.y * 2.5f) || gtamsClubFront(mid, 4)) continue;
+        if (dot(n, mid - vec2{b.cx, b.cz}) < 0) n = n * -1.f;
+        if (gtamsClubFront(mid, 4)) continue;
+        if (dot(n, nd) < .25f) continue;  // a wall facing away from the street wears no front
         walls++;
         const vec2 t = d * (1.f / L);
         MB m = facade({a.x + n.x * GTAMS_FACADE_OUT, 0, a.y + n.y * GTAMS_FACADE_OUT}, {t.x, 0, t.y}, {n.x, 0, n.y});
         const float H = b.h;
-        m.st = white;  // the ground floor: piers under a fascia band, dark glass behind them
-        for (float s = 0; s + 1.1f < L; s += 3.6f) m.bbox({s, 0, 0}, {s + 1.1f, 4.3f, .26f});
-        m.st = glass;
-        for (float s = 0; s + 1.1f < L; s += 3.6f) gfRect(m, s + 1.1f, .12f, s + 3.6f > L ? L : s + 3.6f, 3.9f, .05f);
-        m.st = white;
-        m.bbox({0, 3.9f, 0}, {L, 4.5f, .26f});
-        for (float s = 0; s < L; s += 3.2f) m.bbox({s, 4.5f, 0}, {s + .5f, H, .16f});  // the white piers above
-        for (int f = 0; f < 4 && fl[f] + .5f < H; f++) m.bbox({0, fl[f], 0}, {L, fl[f] + .5f, .14f});
-        for (int f = 1; f < 3; f++) {  // balconies on the two middle floors, every third bay
-          const float y = fl[f] + .5f;
-          for (float s = 1.f; s + 3.2f < L; s += 9.6f) {
-            const float xa = s, xb = s + 2.7f;
-            m.st = white;
-            m.bbox({xa, y - .14f, 0}, {xb, y, .95f});
-            m.st = rail;
-            m.bbox({xa, y + .95f, .8f}, {xb, y + 1.05f, .95f});
-            m.bbox({xa, y + .5f, .8f}, {xb, y + .58f, .95f});
-            for (float p = xa + .2f; p + .07f < xb; p += 1.5f) m.bbox({p, y, .8f}, {p + .07f, y + 1.f, .95f});
-          }
-        }
-        m.st = white;
-        m.bbox({0, H, 0}, {L, H + .85f, .16f});  // the parapet
+        const int accent = west && mid.y > 250 && mid.y < 280 ? 1 : !west && mid.y > 240 && mid.y < 270 ? 2 : 0;
+        if (west) gtamsSabWhiteFace(m, L, H, accent);
+        else gtamsSabBrickFace(m, L, H, accent);
       }
     }
 }
 void gtamsStreetExtras(float x0, float x1, float z0, float z1) {
   gtamsSabFurniture(x0, x1, z0, z1);  // the bike rows of Sint Antoniesbreestraat
-  gtamsSabFronts(x0, x1, z0, z1);     // the white frames of its end blocks
+  gtamsSabFronts(x0, x1, z0, z1);     // the two faces of its whole length
   auto owned = [&](vec2 p) { return p.x >= x0 && p.x < x1 && p.y >= z0 && p.y < z1; };
   const vec2 mid{(x0 + x1) * .5f, (z0 + z1) * .5f};
   if (mid.x > -130 && mid.x < 110 && mid.y > -110 && mid.y < 150 && !gtamsRedLight(mid.x, mid.y)) return;
