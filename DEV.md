@@ -607,6 +607,21 @@ any mass or carriageway (`gtamsCareerDoor`). Extending the story is data plus on
 `data/gtams/retail_placements.json` and one line in the `KITCHENS` array (fascias builder, gtams.cpp) under its
 TO ADD A RESTAURANT comment — trade 'r' or 'p', the brand's colours, font and look; no career code changes.
 
+**Menu QUIT, radio on every ride, courier on foot (user, 2027-01-01): built.** QUIT from the in-game menu now
+saves and resets the session to the title: the live career job ends without penalty and its ride goes
+(`missions.careerPick`), the car's set is dialled back to OFF, and the internet station on the page closes at
+once — `window.gtamsRadioOff` (index.html) calls radio.js's stream-closing `stopStream`, which the menu
+mix used to keep playing behind its back. The title mix itself now zeroes radio, pan, dull and inside every
+frame it is on (`Ears::hear`'s title branch), so no stale car level can leak into the menu or into the
+page's stream level. The radio is no longer a car-only luxury: two-wheelers carry the set at full clean
+level (earpods and headphones — user, 2027-01-01), the B key cycles stations on any ride and stays the tape
+on foot, and a parked bike no longer leaks its set to the street. The courier lost its vehicle gate: pickup
+and delivery triggers care only about the player, on foot as much as on two wheels (the career ride dying in
+traffic no longer cancels a job while he is walking). The courier clock scales with distance and forgives
+accidents: only the fancy houses (`FANCY` in careers.inc, by board name) run a hard clock that cancels the
+job; pizza, fast food and every other kitchen get a loose one — past it the order goes cold and the pay drops
+by the second, but the job is never lost.
+
 **Nieuw-West density (user, 2027-01-01): built.** The small residential streets of the quiet west (zones Z-BL,
 Z-GV, Z-SV, Z-OD) were a party: `gtamsInNieuwWest` (query.inc) now halves traffic on narrow residential lanes
 (`Traffic::density`) and cuts the residential bustle (walkers) to about a third. Main streets, squares, parks and

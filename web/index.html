@@ -2163,6 +2163,9 @@
         return !!worldRadio && worldRadio.on && (mode === 2 || mode === 3) && !(st & 32);
       }
       function hushWorldRadio() { if (worldRadio) worldRadio.hush(audioMuted || asleep); }
+      // QUIT in the game (user, 2027-01-01): close the internet stream at once, and let it be
+      // opened again from the panel or the B key afterwards.
+      window.gtamsRadioOff = function () { if (worldRadio) worldRadio.stopStream(); };
 
       // Top rail & drawer actions. Every handler blurs its button afterwards:
       // a focused <button> re-fires click on Space/Enter, and the player presses

@@ -48456,7 +48456,9 @@ struct Audio : Mixer {
   }
   // The B key: the next station at the wheel, the tape on or off anywhere else.
   void button() {
-    if (hero.riding() && hero.veh >= 0 && cars.v[hero.veh].s().cls != VC_BICYCLE) {
+    // Any ride cycles the stations (user, 2027-01-01: cars, vans and two wheels with their
+    // earpods); on foot the B key is the tape, as before.
+    if (hero.riding() && hero.veh >= 0) {
       tune((station + 1) % ST_N);
       play(SX_CLICK, .25f, 0, 1.3f);
     } else
@@ -48939,6 +48941,9 @@ struct Ears {
       o.boom = 0;
       o.hum *= .6f;
       o.crowd *= .5f;
+      // The menu is not a car (user, 2027-01-01): QUIT lands here and the radio with it — the
+      // car's set goes silent from this frame on, whatever was playing when he left.
+      o.radio = o.radioPan = o.radioDull = o.inside = 0;
     }  // at the wheel the engine and the radio come first
 
     // the board, as it always sounded: speed, ground and grinding
@@ -49366,7 +49371,10 @@ struct Ears {
   // The set in the player's car: loud at the wheel, muffled through the doors when he has got out.
   void wireless(Scene &o, const Snap &s, bool own, bool rp) {
     if (!rp) {
-      const int in = own && VEH[s.veh_[s.veh].kind].cls != VC_BICYCLE ? s.veh : -1;
+      // Every vehicle carries a set (user, 2027-01-01): earpods and headphones on a bike or
+      // scooter count as much as a car's dashboard. A passing two-wheeler stays silent —
+      // earpods do not leak — so only the hero's own ride is dialled here.
+      const int in = own ? s.veh : -1;
       if (in >= 0 && in == wasIn && dialGen[in] == s.veh_[in].gen) {
         if (dial[in] != snd.station) {
           dial[in] = snd.station;
@@ -49401,14 +49409,15 @@ struct Ears {
     const float open = std::min(1.f, holes * .25f + sat(fabsf(c.door)) * .7f);
     if (own && s.veh == radioCar) {
       const bool hood = !rp && tr[radioCar].d < VEH[c.kind].half.x + .4f;  // the camera on the bonnet hears what the driver hears
-      o.radio = closed ? hood ? 1.f : .85f : .62f;
-      o.radioDull = closed ? rp ? .16f : 0 : .10f;
+      const bool two = VEH[c.kind].cls == VC_BICYCLE;  // a bike or scooter: the rider's own set, clean and close
+      o.radio = closed ? hood ? 1.f : .85f : two ? .85f : .62f;
+      o.radioDull = closed ? rp ? .16f : 0 : two ? 0.f : .10f;
       if (closed) {
         o.inside = (hood ? .72f : .24f) * (1 - .8f * open);
         o.roof = gEnv.rain * (hood ? 1.f : .5f);
       }
       if (rp) o.radio *= .45f;
-    } else if (!snd.world) {  // an internet station plays only for the one at the wheel: it stops when you get out
+    } else if (!snd.world && VEH[c.kind].cls != VC_BICYCLE) {  // an internet station plays only for the one at the wheel: it stops when you get out
       const float d = std::max(0.f, len(c.p + vec3{0, 1, 0} - eye) - 2);
       o.radio = d > 60 ? 0 : (.50f + .3f * open) * fall(d, 7) * smooth(60, 40, d);
       o.radioPan = pan(c.p) * smooth(1, 6, d);
@@ -82178,6 +82187,15 @@ static void tickFrame() {
     front.asked = false;
     game.mode = Game::TITLE;
     clearAllInput();
+    // A quit is a full reset to the menu (user, 2027-01-01): the live job ends without penalty
+    // and its ride goes, the radio stops and resets — the car's set here (the title mix stays
+    // silent from this frame on) and the internet station on the page — then the street holds
+    // its title calm and the session's threads idle out with it.
+    missions.careerPick(missions.career);
+    snd.tune(ST_OFF);
+#ifdef __EMSCRIPTEN__
+    EM_ASM({ if (window.gtamsRadioOff) window.gtamsRadioOff(); });
+#endif
   }
 
   float maxW = isMobile ? std::min(R.gfx.maxWidth(), gLite > 2 ? 720.f : gLite > 1 ? 960.f : 1280.f) : R.gfx.maxWidth();

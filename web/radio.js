@@ -414,6 +414,8 @@ window.WorldRadio = function (host) {
   draw();
   return {
     open: open, hush: hush, resume: resume,
+    // QUIT in the game calls this (index.html gtamsRadioOff): close the stream at once.
+    stopStream: quit,
     // Called inside a key or touch: Safari lets a player make sound later only after such a moment.
     unlock: function () { if (!au.getAttribute('src')) au.load(); },
     next: cycle,
