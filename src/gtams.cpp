@@ -55983,7 +55983,10 @@ struct Life {
       a = heart  ? hourly(h, .80f, .90f, .34f)
           : park ? hourly(h, .82f, .52f, .03f)
           : gtamsOnSquare(p.x, p.z) ? hourly(h, .62f, .70f, .22f)
-                                    : hourly(h, .40f, .44f, .14f);
+          // The quiet residential west (user, 2027-01-01): fewer strollers on the small streets;
+          // the squares, parks and hearts keep their own life.
+          : gtamsInNieuwWest(p.x, p.z) ? hourly(h, .24f, .28f, .09f)
+                                       : hourly(h, .40f, .44f, .14f);
     }
     return a * (1 - .28f * gEnv.rain);
 #endif
@@ -69597,6 +69600,9 @@ inline float Traffic::density(int id) const {
   if (l.spd > 16) k = std::min(k, 3.4f);
 #if GTAMS
   if (gtamsStationMouth(m.x, m.z)) k *= 1.9f;  // cyclists streaming over the station bridge
+  // The quiet residential west (user, 2027-01-01): a party in the small streets of Nieuw-West is not
+  // Amsterdam. On the narrow residential lanes the cars and bikes thin out; the main streets keep flow.
+  if (gtamsInNieuwWest(m.x, m.z) && q.kind == RK_STREET && q.hw < 6.f) k *= .55f;
   k *= 1.5f;  // Amsterdam: two thirds of the mix are bikes (kindFor), so a busier street is mostly more cyclists
 #endif
   return k * day * .01f * geo[id].ease;

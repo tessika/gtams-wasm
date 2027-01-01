@@ -1051,6 +1051,20 @@ static bool gtamsInPark(float x, float z) {
     if (x >= k.x0 && x <= k.x1 && z >= k.z0 && z <= k.z1 && gtamsPointIn(x, z, GREENS[k.i].p, GREENS[k.i].n)) return true;
   return false;
 }
+// ---- Nieuw-West (user, 2027-01-01): the quiet residential west — Bos en Lommer and De Baarsjes,
+// Geuzenveld, Slotermeer, Slotervaart and Osdorp. Traffic and walkers are toned down there, above
+// all on the small residential streets; the main streets keep their flow and nothing east changes.
+static bool gtamsInNieuwWest(float x, float z) {
+  static const char *NW[] = {"Z-BL", "Z-GV", "Z-SV", "Z-OD"};
+  for (int i = 0; i < GTAMS_ZONES_N; i++) {
+    const GtamsZone &zn = GTAMS_ZONES[i];
+    bool nw = false;
+    for (const char *id : NW)
+      if (!strcmp(zn.id, id)) nw = true;
+    if (nw && x >= zn.x0 && x <= zn.x1 && z >= zn.z0 && z <= zn.z1) return true;
+  }
+  return false;
+}
 // ---- Where a bridge deck carries a railing ----
 // e: a point on the deck's railing line, out: the way off the deck. Only where stepping over it means
 // open water within 1.8 m (OSM often cuts the water back from a bridge), and never on or across
