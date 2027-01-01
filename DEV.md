@@ -576,7 +576,8 @@ The supermarkets the game adds in gaps are never renamed or dropped by a longer 
 
 **Tooling (2027-01-01, built on `perf/render-optimization`):** `QA_BOX=x0,z0,x1,z1` scopes `query_audit`
 to one area (`QA_BOX=-60,-60,60,60 QA_STEP=1.5 tools/harness/run.sh query_audit`), and CI runs the whole
-map at `QA_STEP=128` (step 6 timed out the 40-minute job at the grown map). `tools/audit_tile_scans.py`
+map in the manual **Full gates** workflow (`full-gates.yml`, default `QA_STEP=128`; PRs only run the fast
+checks). `tools/audit_tile_scans.py`
 scans statically for the §7.1a tile-cost shapes; `check_map_pr.py` treats a PR that adds no new strip as
 an engine/tooling PR: the hard shared rules apply, the "a strip only adds" limits do not.
 
@@ -1243,8 +1244,9 @@ where it was: its only free qualifying wall is on the wrong (odd) side of Damstr
   an hour on half the cores and its output is unmanageable; agree with the user before ever running it.
   The standing gate for a change is `./build.sh wasm` plus `tools/shots/smoke.sh`, then the user looks at
   it on 8777. **Scoped audit (2027-01-01, built):** `QA_BOX=x0,z0,x1,z1` audits one area at a dense
-  step (`QA_BOX=-60,-60,60,60 QA_STEP=1.5 tools/harness/run.sh query_audit`); CI runs the whole map at
-  `QA_STEP=128` (step 6 timed out the 40-minute job at the grown map). `tools/audit_tile_scans.py`
+  step (`QA_BOX=-60,-60,60,60 QA_STEP=1.5 tools/harness/run.sh query_audit`). CI's PR workflow (`map-checks.yml`)
+  runs the fast checks only (file rules, fake canals, tile-cost scan, syntax); the harness gates run on
+  demand in the manual **Full gates** workflow (`full-gates.yml`, inputs `qa_step` / `qa_box`). `tools/audit_tile_scans.py`
   statically scans for the §7.1a tile-cost shapes. A strip is still validated by smoke and the retail
   gate first; use `QA_BOX` when a query change needs the proof.
 - `diff.sh [ref]` — rebuilds `ref` (default `main`) and the working tree, diffs every query
