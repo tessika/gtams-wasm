@@ -5110,9 +5110,9 @@ static const int AV_N = 14, ST_LO = 33, ST_HI = 60;  // avenues 12..1 (index 0..
 static const float AV_P = 176, ST_P = 76, AV_X0 = -440, CURB = .14f, WALK_AV = 5, WALK_ST = 5.5f;
 static const float WATER_Y = -2.2f, SHORE_W = -478, SHORE_E = 1908, NJ_SHORE = -1270, NJ_TOP = -1375, NJ_Y = 40, NJ_LOW = 2, RIVERBED = -9;
 #if GTAMS
-static constexpr float MAP_X0 = -6080, MAP_X1 = 760, MAP_Z0 = -1400, MAP_Z1 = 2840;  // Nieuwmarkt ring, north to Centraal, south-west through the canal ring to Leidseplein (C-30)
+static constexpr float MAP_X0 = -6080, MAP_X1 = 760, MAP_Z0 = -1760, MAP_Z1 = 2840;  // Nieuwmarkt ring, north to Centraal, south-west through the canal ring to Leidseplein (C-30)
 #else
-static constexpr float MAP_X0 = -6080, MAP_X1 = 760, MAP_Z0 = -1400, MAP_Z1 = 2840;  // the player is turned back here
+static constexpr float MAP_X0 = -6080, MAP_X1 = 760, MAP_Z0 = -1760, MAP_Z1 = 2840;  // the player is turned back here
 #endif
 // Al-Tahlia / Riyadh Saudi Drift District east of the East River, linked by 34th St & 59th St causeways.
 static const float TAHLIA_X0 = 2260, TAHLIA_X1 = 3340, TAHLIA_Z0 = -990, TAHLIA_Z1 = 1070;
@@ -5213,6 +5213,7 @@ static inline bool inPark(float x, float z) { return x > PARK_X0 && x < PARK_X1 
 #include "gtams/c65_data.inc"
 #include "gtams/c66_data.inc"
 #include "gtams/c67_data.inc"
+#include "gtams/c29_data.inc"
 #include "gtams/hand_data.inc"
 #include "gtams/dyke_data.inc"
 #include "gtams/ring_data.inc"
@@ -31487,6 +31488,7 @@ struct Kit {
 #include "gtams/c65_kit.inc"
 #include "gtams/c66_kit.inc"
 #include "gtams/c67_kit.inc"
+#include "gtams/c29_kit.inc"
 #include "gtams/greens_kit.inc"
 #include "gtams/metro_kit.inc"
 #include "gtams/a02_kit.inc"
@@ -31950,6 +31952,7 @@ struct World {
           k.gtamsC65Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC66Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsC67Near(t.x0, t.x1, t.z0, t.z1);
+          k.gtamsC29Near(t.x0, t.x1, t.z0, t.z1);
           k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, true);
@@ -32062,6 +32065,7 @@ struct World {
         k.gtamsC65Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC66Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC67Near(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC29Near(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsRing(t.x0, t.x1, t.z0, t.z1, true);
         k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, true);
@@ -32189,6 +32193,7 @@ struct World {
         k.gtamsC65Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC66Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsC67Far(t.x0, t.x1, t.z0, t.z1);
+        k.gtamsC29Far(t.x0, t.x1, t.z0, t.z1);
         k.gtamsHandMasses(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsRing(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsDyke(t.x0, t.x1, t.z0, t.z1, false);
