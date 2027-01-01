@@ -950,10 +950,11 @@ static bool gtamsFacadePark(float x, float z, float *ox, float *oz, float *yaw) 
 static const char *gtamsStreetName(float x, float z) {
   const char *best = "";
   float bestD = 14.f;
-  auto scan = [&](const GtamsWay *ways, int n) {
+  auto scan = [&](const GtamsWay *ways, int n, int off) {
     for (int i = 0; i < n; i++) {
       const GtamsWay &w = ways[i];
       if (!gtamsCarriage(w.kind) || !w.name || !w.name[0]) continue;
+      if (!gtamsBoxHit(gi.way[off + i], x, z)) continue;  // reach is 14 m, inside the box pad (18 m + width): same answers
       for (int k = 0; k + 1 < w.n; k++) {
         float t = 0, d = gtamsSegDist(x, z, w.p[k], w.p[k + 1], t);
         if (d < bestD) {
@@ -963,7 +964,7 @@ static const char *gtamsStreetName(float x, float z) {
       }
     }
   };
-  for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN);
+  for (const GtamsUnit &u : GTAMS_UNITS) scan(u.ways, u.wayN, gi.wOff[u.slot]);
   return best;
 }
 
