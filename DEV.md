@@ -534,34 +534,34 @@ step 3 reforms the delivery story on those coordinates.
 
 | Kitchen | Street | Game x, z |
 |---|---|---|
-| Thunderbunz | Mercatorplein | -3418.8, 320.6 |
+| Thunderbunz | Mercatorplein | -3425.7, 315.5 |
 | Banana Burger | Willem de Zwijgerlaan | -2687.3, -803.1 |
 | Le Smesh | De Clercqstraat | -1804.0, 97.5 |
-| The Butchest | Albert Cuypstraat | -766.9, 1993.3 |
-| Bonne Burger | Jacob van Lennepkade | -1601.2, 657.6 |
+| The Butchest | Albert Cuypstraat | -768.4, 1996.4 |
+| Bonne Burger | Jacob van Lennepkade | -1599.7, 654.2 |
 | Burger Haus | Martelaarsgracht | -240.0, -598.5 |
-| Burger Haus | Rozengracht | -1203.1, -144.2 |
+| Burger Haus | Rozengracht | -1202.5, -141.8 |
 | De Pizzabakkerij | Overtoom | -1768.7, 1119.6 |
-| Doner Plaza Mercado | Mercatorplein | -3372.4, 268.6 |
+| Doner Plaza Mercado | Mercatorplein | -3379.8, 273.3 |
 | Roti Shoppe | Kinkerstraat | -1983.3, 653.5 |
-| Tandoori Expresso | Kinkerstraat | -1962.7, 642.8 |
-| Tandoori Restaurante | Vespuccistraat | -3234.1, 76.5 |
+| Tandoori Expresso | Kinkerstraat | -1963.6, 640.5 |
+| Tandoori Restaurante | Vespuccistraat | -3232.4, 73.3 |
 | Freddy Fryyay | De Clercqstraat | -1824.9, 105.3 |
-| Freddy Fryyay | Lijnbaanssteeg | -557.3, -368.5 |
-| NA 082 | Hugo de Grootplein | -1908.4, -242.6 |
-| Maillard Smash | Rozengracht | -1488.3, -28.0 |
-| Smashd. | Nieuwendijk | -380.4, -681.9 |
-| Azurro | Zeedijk | 17.3, -188.8 |
-| Burger Baar | Kolksteeg | -356.1, -382.5 |
-| Burger Baar | Reguliersbreestraat | -367.0, 699.0 |
-| Kam Yum | Warmoesstraat | -395.3, -18.7 |
-| Kibbutz Grill | Amstelveenseweg | -3078.1, 1649.9 |
-| New Yorker Pizza | Jan Evertsenstraat | -2877.9, 169.9 |
-| New Yorker Pizza | Overtoom | -1786.4, 1126.7 |
-| Taco Mondo | Overtoom | -1806.9, 1134.7 |
-| Dominoo's | Kinkerstraat | -1948.2, 636.1 |
+| Freddy Fryyay | Lijnbaanssteeg | -550.4, -372.9 |
+| NA 082 | Hugo de Grootplein | -1910.6, -238.9 |
+| Maillard Smash | Rozengracht | -1480.7, -28.4 |
+| Smashd. | Nieuwendijk | -383.9, -678.2 |
+| Azurro | Zeedijk | 12.6, -189.1 |
+| Burger Baar | Kolksteeg | -352.8, -384.6 |
+| Burger Baar | Reguliersbreestraat | -363.2, 698.1 |
+| Kam Yum | Warmoesstraat | -398.0, -19.4 |
+| Kibbutz Grill | Amstelveenseweg | -3074.9, 1649.1 |
+| New Yorker Pizza | Jan Evertsenstraat | -2878.4, 167.5 |
+| New Yorker Pizza | Overtoom | -1785.9, 1129.2 |
+| Taco Mondo | Overtoom | -1809.6, 1138.3 |
+| Dominoo's | Kinkerstraat | -1951.9, 635.1 |
 | Dominoo's | Plein '40-'45 | -5449.2, -766.3 |
-| Dominoo's | Jan van Galenstraat | -2248.6, -314.4 |
+| Dominoo's | Jan van Galenstraat | -2245.0, -307.1 |
 
 Deferred or needing a built front:
 - Il Delfino Bleu (Pieter Calandlaan): street not in the baked map: defer to the extension.
@@ -572,6 +572,14 @@ Deferred or needing a built front:
 - Taco Mondo (Bos en Lommer): area given, no single street: pick one at build time.
 - Branches given only as areas (Bos en Lommer, Osdorp) get a street chosen when they are built; the outskirts are not a
   problem for now (user, 2027-01-01).
+
+**Step 2 done 2027-01-01, local commits not pushed yet:** every kitchen has its board (one per brand in its own
+colours, `KITCHENS` in the fascias() builder), its front at a resolved street-facing face (21 rows re-anchored onto
+that face, because the engine snaps a row to the nearest face within 34 m and some anchors sat on another street),
+and a fork-and-knife icon on the map (`IC_FORK`, chart.inc). The story reform: the courier's pool is now the boards'
+trade (restaurant or pizza), not a stale brand list; a pickup stands in front of the shop's SIGN on the footway
+facing it (`gtamsCareerSignFront`); `gtamsCareerDoor` steps a door point out of any mass or carriageway. Snapshots of
+all 28 fronts in `tmp/ref/kitchens/` (sheet3.jpg), waiting on the user's review before any push.
 
 **Bloemenmarkt (user, 2026-12-31): built 2026-12-31.** `src/gtams/bloemenmarkt.inc`: about fifteen shops of two glasshouse gables each, on
 pontoons in the Singel, where the real numbers 600-630 lie (BAG has them as houseboats: `MARKET` in `bake_gtams_houseboats.py` keeps those out).
