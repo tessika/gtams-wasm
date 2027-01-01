@@ -524,23 +524,54 @@ at the bottom. Make them one:
 invented shops. Measured on C-58 to C-67: some 14,100 fronts against 1,250 real businesses. The rule is easy (a front only within 10 m of a real
 business, `gtamsTradeNear`: 1,683 fronts left), but the houses behind then need a door and windows at street level instead of a blank wall.
 
-**FOOD COURIER STORY: real kitchens (user, 2026-12-31; to do once the city is complete).** The story's pickups come from the restaurants Amsterdam
+**FOOD COURIER STORY: real kitchens (user, 2026-12-31; started 2027-01-01: map first, then one kitchen at a time, then the story reform — user's order).** The story's pickups come from the restaurants Amsterdam
 really orders from, each at its real spot. Rules from the user:
-- Names spoofed JUST slightly, still recognisable. Real spot first; if the place does not exist in the game, build it or let it replace a nearby
-  generic shop (never a real one). One that falls outside the game area is left out. More kitchens may be added where an area has none.
-- A pickup pops up within the player's reach. MOST deliveries are nearby, some harder and crazy, none impossible (check a route on `nav`).
-  The destination can be anywhere on the map, and a person stands there waiting.
-- Draft names (street; the user's list, order counts not checked):
-  West: Il Delfino Bleu (Pieter Calandlaan) · Pizza Boi (Spaarndammerstraat) · Thunderbunz (Mercatorplein) · Banana Burger (Willem de Zwijgerlaan) ·
-  Le Smesh (De Clercqstraat) · The Butchest (Foodhallen, Albert Cuyp) · Bonne Burger (Jacob van Lennepkade) · Burger Haus (Johan Huizingalaan,
-  Martelaarsgracht, Rozengracht) · De Pizzabakkerij (Overtoom, Spaarndammerstraat) · Doner Plaza Mercado (Mercatorplein) · Roti Shoppe, Tandoori Expresso
-  (Kinkerstraat) · Tandoori Restaurante (Vespuccistraat) · Sanka Sushi (Pieter Calandlaan) · Freddy Fryyay (De Clercqstraat, Lijnbaanssteeg) ·
-  Burger 'n Shakes (Osdorp) · NA 082 (Hugo de Grootplein)
-  Centre: Maillard Smash (Rozengracht, Berenstraat) · Smashd. (Nieuwendijk) · Azurro (Zeedijk) · Burger Baar (Kolksteeg, Reguliersbreestraat) ·
-  Kam Yum (Warmoesstraat) · Fat Phil's (address missing in the list: look up)
-  South: Pizzarello (Aalsmeerweg) · Presto Italia (Kastelenstraat) · Kibbutz Grill (Amstelveenseweg). The last two look to be south of the game area: check, then leave out
-  Chains: New Yorker Pizza (Jan Evertsenstraat, Bos en Lommer, Osdorp, Overtoom) · Dominoo's (Kinkerstraat, Plein '40-'45, Osdorp, Jan van Galenstraat) ·
-  Johnnie's Burger Co. (Bos en Lommer) · Taco Mondo (Overtoom, Bos en Lommer)
+
+**The map, step 1 (2027-01-01): every kitchen placed on the baked map before any front is touched.** Each row takes a
+generic shop front on its street (never a real business's: 12 m clear, `tmp/kitchens_map.json`), corridor and span passed
+the storefront gate, fronts 15 m apart. Step 2 sets each one up (front, sign in the brand's colours, story coordinates);
+step 3 reforms the delivery story on those coordinates.
+
+| Kitchen | Street | Game x, z |
+|---|---|---|
+| Thunderbunz | Mercatorplein | -3418.8, 320.6 |
+| Banana Burger | Willem de Zwijgerlaan | -2687.3, -803.1 |
+| Le Smesh | De Clercqstraat | -1804.0, 97.5 |
+| The Butchest | Albert Cuypstraat | -766.9, 1993.3 |
+| Bonne Burger | Jacob van Lennepkade | -1601.2, 657.6 |
+| Burger Haus | Martelaarsgracht | -240.0, -598.5 |
+| Burger Haus | Rozengracht | -1203.1, -144.2 |
+| De Pizzabakkerij | Overtoom | -1768.7, 1119.6 |
+| Doner Plaza Mercado | Mercatorplein | -3372.4, 268.6 |
+| Roti Shoppe | Kinkerstraat | -1983.3, 653.5 |
+| Tandoori Expresso | Kinkerstraat | -1962.7, 642.8 |
+| Tandoori Restaurante | Vespuccistraat | -3234.1, 76.5 |
+| Freddy Fryyay | De Clercqstraat | -1824.9, 105.3 |
+| Freddy Fryyay | Lijnbaanssteeg | -557.3, -368.5 |
+| NA 082 | Hugo de Grootplein | -1908.4, -242.6 |
+| Maillard Smash | Rozengracht | -1488.3, -28.0 |
+| Smashd. | Nieuwendijk | -380.4, -681.9 |
+| Azurro | Zeedijk | 17.3, -188.8 |
+| Burger Baar | Kolksteeg | -356.1, -382.5 |
+| Burger Baar | Reguliersbreestraat | -367.0, 699.0 |
+| Kam Yum | Warmoesstraat | -395.3, -18.7 |
+| Kibbutz Grill | Amstelveenseweg | -3078.1, 1649.9 |
+| New Yorker Pizza | Jan Evertsenstraat | -2877.9, 169.9 |
+| New Yorker Pizza | Overtoom | -1786.4, 1126.7 |
+| Taco Mondo | Overtoom | -1806.9, 1134.7 |
+| Dominoo's | Kinkerstraat | -1948.2, 636.1 |
+| Dominoo's | Plein '40-'45 | -5449.2, -766.3 |
+| Dominoo's | Jan van Galenstraat | -2248.6, -314.4 |
+
+Deferred or needing a built front:
+- Il Delfino Bleu (Pieter Calandlaan): street not in the baked map: defer to the extension.
+- Pizza Boi (Spaarndammerstraat): street not in the baked map: defer to the extension.
+- Johnnie's Burger Co (Bos en Lommer): area given, no single street: pick one at build time.
+- New Yorker Pizza (Osdorp): area given, no single street: pick one at build time.
+- Dominoo's (Osdorp): area given, no single street: pick one at build time.
+- Taco Mondo (Bos en Lommer): area given, no single street: pick one at build time.
+- Branches given only as areas (Bos en Lommer, Osdorp) get a street chosen when they are built; the outskirts are not a
+  problem for now (user, 2027-01-01).
 
 **Bloemenmarkt (user, 2026-12-31): built 2026-12-31.** `src/gtams/bloemenmarkt.inc`: about fifteen shops of two glasshouse gables each, on
 pontoons in the Singel, where the real numbers 600-630 lie (BAG has them as houseboats: `MARKET` in `bake_gtams_houseboats.py` keeps those out).
