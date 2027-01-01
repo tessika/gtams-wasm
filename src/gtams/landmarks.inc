@@ -1484,7 +1484,22 @@ void lmWesterkerk(const GtamsMass &b, float x0, float x1, float z0, float z1, bo
   // The low annex of the photographs is left out: on this footprint it stands at the BACK (the OSM way's
   // protrusion is at z -216 to -226), inside the body's own depth, so there is nothing to draw. Anything
   // placed in front of the wall would stand on the sidewalk and become the next invisible wall.
-  if (fine) gtamsCollision(b.p, b.tri, b.tn, 0, H);
+  // The walls as one solid volume (user, 2027-01-01): the body is drawn as the rectangular prism it is, so its
+  // collision is that prism in two triangles, plus the two pieces that stand proud of it — the central bay with
+  // its pilasters and the tower at the east end. The footprint's own serrated polygon left sliver boxes with
+  // gaps at the walls; these boxes are the drawn volume, like any other wall (DEV.md 7.2j).
+  if (fine) {
+    const int rt[2][3] = {{0, 1, 2}, {0, 2, 3}};
+    const vec2 bp[4] = {{A.x + t.x * TS, A.y}, {A.x + t.x * WL, A.y},
+                        {A.x + t.x * WL, A.y - 46.f}, {A.x + t.x * TS, A.y - 46.f}};
+    gtamsCollision(bp, rt, 2, 0, H);
+    const float C0 = TS + 2.8f * BW - .5f, C1 = TS + 4.2f * BW + .5f;
+    const vec2 cp[4] = {{A.x + t.x * C1, A.y + .76f}, {A.x + t.x * C0, A.y + .76f},
+                        {A.x + t.x * C0, A.y}, {A.x + t.x * C1, A.y}};
+    gtamsCollision(cp, rt, 2, 0, H);
+    const vec2 tp[4] = {{-1090.5f, -179.4f}, {-1100.5f, -179.4f}, {-1100.5f, -191.4f}, {-1090.5f, -191.4f}};
+    gtamsCollision(tp, rt, 2, 0, 40.f);
+  }
 }
 
 // ---- Paradiso (Weteringschans 6) ----
