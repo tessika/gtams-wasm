@@ -1307,6 +1307,36 @@ other.
   only changes are the 15 fronts that were colliding on `main`. `fronts_diff.py` allows
   collision fixes by rule and fails on any remaining board collision.
 
+### 7.5b Storefront guards: courtyards and shared walls (2027-01-01, defects round)
+
+Two defects the user picked from the map: anonymous boards facing an enclosed courtyard garden at
+the C-23 seam, and 8 boards z-fighting near Da Costabuurt/Kinkerstraat (x -2060..-2110, z 500..620)
+that `main` still had. Both fixed in `src/gtams/kit.inc`, inside the anonymous-front pass only —
+named brands, coffeeshops and hotels keep their addresses.
+
+- **Garden guard** (`gtamsGardenGrid` / `gtamsGardenFacing`): a one-time 2 m occupancy raster of
+  every closed lawn — the plaza pass's `PLAZA_GARDEN` triangles plus the greens-pass polygons whose
+  ring touches a street less than an eighth of the time (the plaza baker's own enclosed test; parks
+  fail it and keep their fronts, park frontage is real frontage). A wall asks three points 1.2 m in
+  front of it; lawn under any third of the board refuses it. The seam courtyard (GREENS_524, 2602 m²)
+  and every yard like it map-wide now wear brick, door and garden instead of anonymous boards.
+- **Shared-wall guard** (`gtamsSpanAdd` / `gtamsSpanHits`): every placed anonymous span is
+  registered in a 12 m cell grid; a new board on the same wall plane, facing the same way, whose
+  span overlaps is refused. The 8 pre-existing collisions (4 generic-on-generic pairs the layout
+  pass never saw, because they come from different tiles) drop to 0. Spans carry the tile that
+  placed them, so a stream-in rebuild purges its own records and never a neighbour's — the first
+  version purged by a ring around the tile and deleted neighbouring walls' records, which is why
+  five pairs survived at first.
+
+Numbers (`tools/harness` fronts replay, freshly extracted slices): collisions 8 -> 0; fronts
+47555 -> 42145 (7959 anonymous courtyard-facing boards refused, 2549 placed into the tile budget
+they freed); pure-Nieuwmarkt zone 204 -> 204 fronts, unchanged. `./build.sh wasm` + smoke pass
+(bundle 615cbd2d906a); yard-level and air shots of the seam clean.
+
+Lessons learnt, twice over: a half-plane inside test needs the winding — a plain sign test calls
+the wedge outside one corner "inside" and wedged the whole map open; and a probe for "what faces
+this wall" must stand in front of it, not in a ring around a point across the street.
+
 ### 7.6 DEV NOTE — recycle the unused districts (standing guidance)
 
 The fork still contains three fully built districts we are not using: New Jersey,

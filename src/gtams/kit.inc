@@ -800,7 +800,148 @@
     int fascia;
   };
   std::vector<GtamsShopAt> gtamsShopsAt;  // every front this tile drew, for the terraces and A-boards (street_extras.inc)
+  // ---- storefront guards (defects round, user 2027-01-01) ------------------------------------
+  // A closed courtyard is a garden, not a shopfront: anonymous boards must not face the lawn inside
+  // a block (the C-23 seam had two). PLAZA_GARDEN is the grass the plazas pass bakes there; rasterise
+  // it once into a 2 m occupancy grid so a wall edge asks with one lookup and its eight neighbours.
+  static const std::vector<char> &gtamsGardenGrid() {
+    static std::once_flag once;
+    static std::vector<char> g;
+    std::call_once(once, [&] {
+      const float cs = 2.f;
+      const int nx = (int)((MAP_X1 - MAP_X0) / cs) + 2, nz = (int)((MAP_Z1 - MAP_Z0) / cs) + 2;
+      g.assign((size_t)nx * nz, 0);
+      for (int t = 0; t < PLAZA_GARDEN_N; t++) {
+        const vec2 &a = PLAZA_GARDEN[t][0], &b = PLAZA_GARDEN[t][1], &c = PLAZA_GARDEN[t][2];
+        int ix0 = std::max(0, (int)((std::min(a.x, std::min(b.x, c.x)) - MAP_X0) / cs));
+        int ix1 = std::min(nx - 1, (int)((std::max(a.x, std::max(b.x, c.x)) - MAP_X0) / cs));
+        int iz0 = std::max(0, (int)((std::min(a.y, std::min(b.y, c.y)) - MAP_Z0) / cs));
+        int iz1 = std::min(nz - 1, (int)((std::max(a.y, std::max(b.y, c.y)) - MAP_Z0) / cs));
+        for (int j = iz0; j <= iz1; j++)
+          for (int i = ix0; i <= ix1; i++) {
+            float px = MAP_X0 + (i + .5f) * cs, pz = MAP_Z0 + (j + .5f) * cs;
+            float d1 = (px - a.x) * (b.y - a.y) - (b.x - a.x) * (pz - a.y);
+            float d2 = (px - b.x) * (c.y - b.y) - (c.x - b.x) * (pz - b.y);
+            float d3 = (px - c.x) * (a.y - c.y) - (a.x - c.x) * (pz - c.y);
+            // Inside means the point is on the inner side of all three edges. The triangles wind either
+            // way, so take the winding from the cross product and ask with it: a plain sign test also
+            // calls the wedge outside one corner "inside", and that wedged the whole map open.
+            const float crs = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);
+            const float s = crs >= 0 ? -1.f : 1.f;
+            if (s * d1 >= 0 && s * d2 >= 0 && s * d3 >= 0) g[(size_t)j * nx + i] = 1;
+          }
+      }
+      // And the small greens the greens pass bakes inside a block: enclosed the way the plaza baker
+      // judges it, less than an eighth of the ring on a street. A park fails that test and keeps its
+      // fronts (park frontage is real frontage); a yard behind the houses does not.
+      for (int i = 0; i < GREENS_N; i++) {
+        const vec2 *p = GREENS[i].p;
+        const int n = GREENS[i].n;
+        float a2 = 0, bx0 = 1e9f, bx1 = -1e9f, bz0 = 1e9f, bz1 = -1e9f;
+        for (int e = 0; e < n; e++) {
+          const vec2 a = p[e], b = p[(e + 1) % n];
+          a2 += a.x * b.y - b.x * a.y;
+          bx0 = std::min(bx0, a.x);
+          bx1 = std::max(bx1, a.x);
+          bz0 = std::min(bz0, a.y);
+          bz1 = std::max(bz1, a.y);
+        }
+        if (std::fabs(a2) * .5f > 30000.f) continue;
+        int near = 0, tot = 0;
+        for (int e = 0; e < n; e++) {
+          const vec2 a = p[e], b = p[(e + 1) % n];
+          const float el = len(b - a);
+          if (el < 2.f) continue;
+          for (float d = 1.f; d < el; d += 4.f) {
+            const vec2 q = a + (b - a) * (d / el);
+            tot++;
+            if (gtamsStreetDist(q.x, q.y) < 3.5f) near++;
+          }
+        }
+        if (!tot || near * 100 >= tot * 12) continue;  // open onto a street: a square, not a yard
+        int ix0 = std::max(0, (int)((bx0 - MAP_X0) / cs));
+        int ix1 = std::min(nx - 1, (int)((bx1 - MAP_X0) / cs));
+        int iz0 = std::max(0, (int)((bz0 - MAP_Z0) / cs));
+        int iz1 = std::min((int)(g.size() / nx) - 1, (int)((bz1 - MAP_Z0) / cs));
+        for (int j = iz0; j <= iz1; j++)
+          for (int i2 = ix0; i2 <= ix1; i2++) {
+            const float px = MAP_X0 + (i2 + .5f) * cs, pz = MAP_Z0 + (j + .5f) * cs;
+            if (gtamsPointIn(px, pz, p, n)) g[(size_t)j * nx + i2] = 1;
+          }
+      }
+    });
+    return g;
+  }
+  static bool gtamsGardenFacing(float x, float z) {
+    // One cell: the lawn must be right in front of this wall. A ring would also flag a wall across
+    // the street from someone else's courtyard, which wears its front as usual.
+    const std::vector<char> &g = gtamsGardenGrid();
+    const float cs = 2.f;
+    const int nx = (int)((MAP_X1 - MAP_X0) / cs) + 2;
+    int ix = (int)((x - MAP_X0) / cs), iz = (int)((z - MAP_Z0) / cs);
+    if (ix >= 0 && iz >= 0 && ix < nx && iz < (int)g.size() / nx) return g[(size_t)iz * nx + ix] != 0;
+    return false;
+  }
+  // Two boards on one wall plane z-fight (fronts.cpp counts them, the eye sees flicker): remember
+  // every span placed, wherever the next tile is, and refuse a new one overlapping it on that plane.
+  struct Span {
+    vec2 a{}, r{};
+    float w = 0;
+    vec2 org{};  // the tile that placed it: a rebuild purges its own, never a neighbour's
+  };
+  static int gtamsSpanNx() { return (int)((MAP_X1 - MAP_X0) / 12.f) + 2; }
+  static int gtamsSpanNz() { return (int)((MAP_Z1 - MAP_Z0) / 12.f) + 3; }
+  static std::vector<std::vector<Span>> &gtamsSpanCells() {
+    static std::vector<std::vector<Span>> cells;
+    if (cells.empty()) cells.resize((size_t)gtamsSpanNx() * gtamsSpanNz());  // one integer geometry, add and ask agree
+    return cells;
+  }
+  static void gtamsSpanAdd(vec2 o, vec2 r, float w, vec2 org) {
+    auto &cells = gtamsSpanCells();
+    const int nx = gtamsSpanNx(), nz = gtamsSpanNz();
+    for (float u : {0.f, .5f, 1.f}) {
+      vec2 p = o + r * (w * u);
+      int i = (int)((p.x - MAP_X0) / 12.f), j = (int)((p.y - MAP_Z0) / 12.f);
+      if (i >= 0 && j >= 0 && i < nx && j < nz) cells[(size_t)j * nx + i].push_back({o, r, w, org});
+    }
+  }
+  static bool gtamsSpanHits(vec2 o, vec2 r, float w) {
+    const auto &cells = gtamsSpanCells();
+    const int nx = gtamsSpanNx(), nz = gtamsSpanNz();
+    vec2 m = o + r * (w * .5f);
+    int ix = (int)((m.x - MAP_X0) / 12.f), iz = (int)((m.y - MAP_Z0) / 12.f);
+    for (int j = iz - 1; j <= iz + 1; j++)
+      for (int i = ix - 1; i <= ix + 1; i++) {
+        if (i < 0 || j < 0 || i >= nx || j >= nz) continue;
+        for (const Span &s : cells[(size_t)j * nx + i]) {
+          vec2 sn{-s.r.y, s.r.x};
+          vec2 d = m - (s.a + s.r * (s.w * .5f));
+          if (fabsf(dot(d, sn)) > .5f) continue;                   // not the same wall plane
+          if (fabsf(dot(r, s.r)) < .9f) continue;                  // not facing the same way
+          if (fabsf(dot(d, r)) >= (w + s.w) * .5f - .05f) continue;  // spans do not overlap
+          return true;
+        }
+      }
+    return false;
+  }
+
   void gtamsShops(float x0, float x1, float z0, float z1) {
+    // A tile can be built again when it streams back in: purge the spans of this tile first, or the
+    // rebuild would refuse every front against its own earlier record.
+    {
+      auto &cells = gtamsSpanCells();
+      const int nx = gtamsSpanNx(), nz = gtamsSpanNz();
+      const int j0 = std::max(0, (int)((z0 - MAP_Z0) / 12.f) - 1), j1 = std::min(nz - 1, (int)((z1 - MAP_Z0) / 12.f) + 1);
+      const int i0 = std::max(0, (int)((x0 - MAP_X0) / 12.f) - 1), i1 = std::min(nx - 1, (int)((x1 - MAP_X0) / 12.f) + 1);
+      for (int j = j0; j <= j1; j++)
+        for (int i = i0; i <= i1; i++) {
+          auto &v = cells[(size_t)j * nx + i];
+          for (size_t k = 0; k < v.size();)
+            if (v[k].org.x == x0 && v[k].org.y == z0) v.erase(v.begin() + k);  // this tile's own record
+            else
+              k++;
+        }
+    }
     gtamsShopsAt.clear();
     int fasN = (int)fascias().size();
     // Named coffeeshop boards live past gtamsFasciaBase; random block fronts must never pick one,
@@ -844,6 +985,10 @@
       if (gtamsStreetDist(out.x, out.y) > (small ? std::min(streetReach, 9.f) : streetReach) && !walkStreet) return;  // no shops in a Jordaan courtyard
       if (gtamsStreetCorridor(out.x, out.y) < (walkStreet || (small && gtamsTradeBoard(mid, 0) >= 0) ? 4.6f : shopCorridorMin)) return;
       float shopW = std::min(w - .3f, small ? 5.4f : 7.2f);
+      // A closed courtyard wears its garden, not a shopfront: ask just in front of the wall, at three
+      // points along it (a board is wide; a garden under any third of it hides the board).
+      for (float u : {-0.35f, 0.f, 0.35f})
+        if (gtamsGardenFacing(mid.x + t.x * (shopW * u) - inward.x * 1.2f, mid.y + t.y * (shopW * u) - inward.y * 1.2f)) return;
       // The joinery is built facing local +z, so the facade normal must point at the street and the
       // frame must stay right-handed (r x up = n) or the lettering mirrors. The right vector comes
       // from the street normal, never from the edge direction: footprints are wound either way.
@@ -852,6 +997,7 @@
       // every accept/reject decision stays exactly what it was; only the drawn frame changed.
       vec2 key = mid + t * (shopW * .5f);
       if (spotTaken(key.x, key.y) || gtamsRetailOwnsWall(key.x, key.y) || gtamsHotelOwnsWall(b, mid, inward)) return;  // wall already has a front
+      if (gtamsSpanHits(o, r, shopW)) return;  // that wall plane already wears a board here: no z-fighting
       if (gtamsBrandSpanHits(o, r, inward, shopW)) {
         // A branded board already covers this stretch: it IS the front here. Count it like a placed
         // front (slot and tile budget) so refusing the overlap changes nothing else in the tile.
@@ -876,6 +1022,7 @@
       shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
       gtamsShopsAt.push_back({mid, inward, shopW, fascia});
       taken.push_back({key.x, key.y});
+      gtamsSpanAdd(o, r, shopW, {x0, z0});
       gtamsShopMids.push_back(mid);
       placed++;
     };
