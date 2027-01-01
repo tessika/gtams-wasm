@@ -264,7 +264,12 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
     locked, wrecked, health, cornersInWall, roomHome, roomOther, ground`, plus `bike {mode, th, thV, ln}`
     two-wheelers;
   - `standIns` (drawn-only vehicles within 25 m): `kind, x, z, parkedSpot`;
-  - `busy {walkers, riders}` — counts within 40 m; `buses`; `boats`.
+  - `busy {walkers, riders}` — counts within 40 m; `buses`; `boats`;
+  - `screenshot`: a data URL `data:image/jpeg;base64,...` — a 360 px wide JPEG (quality .7) of the
+    frame as the reporter saw it (height follows `view`'s aspect), captured right after the engine
+    drew it. It is part of every dump: decode it and look at it first — `python3
+    tools/shots/dump_img.py <dump.json>` writes `<dump>-shot.jpg` and prints the path (the same file
+    can be viewed directly).
   It is game state only, with nothing personal, so it can go straight into a GitHub issue. Replay
   one headless with `tools/shots/dump_place.sh <dump.json> [--eval "..."]`: `wasm_dev_place`
   puts the walker exactly there (no street snap) at that hour, and the shot uses the dump's camera.
@@ -273,8 +278,9 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
   new key) so consumers can tell the shapes apart. The dump is a debug tool only: never bound to a
   key, never shown in the game UI.
 - **From a player's report to a fix, the loop that works** (2026-12-30; it replaced guessing):
-  1. The player presses `*` on the spot; the dump says exactly where, on what ground, which vehicles are
-     real and which are only drawn, how busy it is and where the buses are.
+  1. The player presses `*` on the spot; the dump carries their own screenshot (decode it with
+     `tools/shots/dump_img.py` and look at it first) and says exactly where, on what ground, which
+     vehicles are real and which are only drawn, how busy it is and where the buses are.
   2. `tools/shots/dump_place.sh <dump.json>` puts the headless game at that spot, hour and camera.
   3. Measure before changing: count the thing across the whole city with a native gate or an `--eval`
      (how many, where, since when), and compare with the last build that was right (`git worktree add
