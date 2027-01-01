@@ -3378,6 +3378,42 @@
         }
       });
 
+      // ---- Chrome-only browser gate ----
+      function isSupportedChrome() {
+        const ua = navigator.userAgent;
+      
+        // Prefer browser brand information when available.
+        if (navigator.userAgentData?.brands) {
+          return navigator.userAgentData.brands.some(
+            b => b.brand === 'Google Chrome'
+          );
+        }
+      
+        // Fallback for browsers without User-Agent Client Hints.
+        return /Chrome\//.test(ua) &&
+          !/(Edg|OPR|SamsungBrowser|Vivaldi|YaBrowser|CriOS|FxiOS|Firefox|Brave)\//.test(ua) &&
+          !/\bwv\b/.test(ua);
+      }
+      
+      if (!isSupportedChrome()) {
+        document.getElementById('boot-progress-wrap').classList.add('is-hidden');
+        document.getElementById('boot-retry').classList.add('is-hidden');
+      
+        document.getElementById('boot-error-title').textContent =
+          'Unsupported browser';
+      
+        document.getElementById('boot-error-msg').textContent =
+          'A’DAM Vibecity currently supports Google Chrome only. ' +
+          'Please open this game using the latest version of Google Chrome.';
+      
+        document.getElementById('boot-error').classList.remove('is-hidden');
+        document.getElementById('boot-stage').textContent = 'BROWSER NOT SUPPORTED';
+      
+        document.getElementById('btn-reload').classList.add('is-hidden');
+      
+        return;
+      }
+
       if (handheld && run.open) {
         run.cuts += 1;
         run.light = 1;
