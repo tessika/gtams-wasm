@@ -1,16 +1,18 @@
 name: Publish the game to GitHub Pages
 
+# Always publishes a fresh build from source: the committed web/ bundle can never diverge from the
+# code on the branch. Every push to main (and merged PR) rebuilds in the CI toolchain, deploys that
+# build, and then keeps the repo's web/ in step with it (best effort; its push does not re-trigger).
 on:
   push:
     branches: [main]
-    paths: ["web/**", ".github/workflows/pages.yml"]
   pull_request:
     types: [closed]
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -22,6 +24,7 @@ jobs:
   deploy:
     if: github.event_name != 'pull_request' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
+    container: emscripten/emsdk:4.0.10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -30,9 +33,22 @@ jobs:
         with:
           # a merged PR event checks out the PR's head ref by default: deploy the merged base branch instead
           ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.ref || github.sha }}
+      - name: Build the bundle from source
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          ./build.sh wasm
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
           path: web
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: Sync web/ in the repo
+        continue-on-error: true
+        run: |
+          if ! git diff --quiet -- web; then
+            git add web
+            git -c user.name="github-actions[bot]" -c user.email="github-actions[bot]@users.noreply.github.com" \
+              commit -m "Rebuilt WASM bundle: automatic from ${GITHUB_SHA}"
+            git push
+          fi
