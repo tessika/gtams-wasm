@@ -11,11 +11,15 @@ void gtamsC31Ways(float x0, float x1, float z0, float z1) {
   for (int i = 0; i < C31_WAYS_N; i++) {
     const GtamsWay &w = C31_WAYS[i];
     if (!gtamsHitsTile(w.p, w.n, x0, x1, z0, z1)) continue;
+    // kind 5 (issue #30): a road surface that sits ON TOP of the park's walk and bikelane at its
+    // crossings — the cycle ribbon (.071) and pavement (.068) are above every carriageway kind by
+    // design, so an at-grade road is cut across by them; .078 draws the road over them and reads
+    // contiguous, the walk and bikelane passing beneath. Carriage/travel sets include it (query.inc).
     Finish fin = w.kind == 1   ? S(0xc4161c, M_ASPHALT, .58f)
                   : w.kind == 2 ? GTAMS_PAVEMENT
-                  : w.kind == 3 ? S(0x2c2e32, M_ASPHALT, .86f)
-                                : S(GTAMS_KLINKER, M_PAVER, .92f);
-    float y = w.kind == 1 ? GTAMS_CYCLE_Y : w.kind == 2 ? .068f : w.kind == 3 ? .040f : .038f;
+                  : w.kind == 3 || w.kind == 5 ? S(0x2c2e32, M_ASPHALT, .86f)
+                                               : S(GTAMS_KLINKER, M_PAVER, .92f);
+    float y = w.kind == 1 ? GTAMS_CYCLE_Y : w.kind == 2 ? .068f : w.kind == 3 ? .040f : w.kind == 5 ? .078f : .038f;
     MB m = mb();
     m.st = fin;
     for (int k = 0; k + 1 < w.n; k++) {

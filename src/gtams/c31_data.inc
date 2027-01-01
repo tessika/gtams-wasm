@@ -5910,10 +5910,10 @@ static const GtamsWay C31_WAYS[] = {
     {C31_WAY_589, C31_WAY_589_N, 2.30f, 0.00f, 2, ""},
     {C31_WAY_590, C31_WAY_590_N, 2.30f, 0.00f, 2, ""},
     {C31_WAY_591, C31_WAY_591_N, 2.30f, 0.00f, 2, ""},
-    {C31_WAY_592, C31_WAY_592_N, 5.20f, 0.00f, 0, "Vondelbrug"},
+    {C31_WAY_592, C31_WAY_592_N, 5.20f, 0.00f, 5, "Vondelbrug"},
     {C31_WAY_593, C31_WAY_593_N, 2.00f, -3.74f, 2, "Vondelbrug"},
     {C31_WAY_594, C31_WAY_594_N, 2.00f, 3.74f, 2, "Vondelbrug"},
-    {C31_WAY_595, C31_WAY_595_N, 5.20f, 0.00f, 0, "Vondelbrug"},
+    {C31_WAY_595, C31_WAY_595_N, 5.20f, 0.00f, 5, "Vondelbrug"},
     {C31_WAY_596, C31_WAY_596_N, 2.00f, -3.74f, 2, "Vondelbrug"},
     {C31_WAY_597, C31_WAY_597_N, 2.00f, 3.74f, 2, "Vondelbrug"},
 };

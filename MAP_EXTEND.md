@@ -155,6 +155,10 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
   queries must never dereference a null polygon.
 - Masses (`GtamsMass {p, n, tri, tn, height, cx, cz, seed}`): footprint ring + earclip
   triangulation. Heights from OSM / 3DBAG, else the baker default.
+- Way kind 5 = topmost road surface (.078, dark asphalt): draws OVER the cycle (.071) and pavement (.068) ribbons so a road
+  crossing them reads contiguous with the walk passing beneath. Only where a road must top a park walk or bikelane
+  (Vondelbrug, issue #30). If used in another unit, mirror the material/y ternary in that unit's kit and keep kind 5 in
+  `gtamsCarriage` + both travel filters (query.inc); it stays out of quay parking (kinds 0/4).
 - `bridge=viaduct` over land (a road deck OSM raises over a park or a path, no water under it): NOT a bridge-table entry —
   the engine's bridge renderer is a brick arch keyed to water level and on land it mounds what passes under. Bake the
   centrelines as ground-level street ribbons and let the intersection machinery cross them (Vondelbrug, issue #30, user

@@ -483,9 +483,9 @@ static bool gtamsNarrowNear(float x, float z) {
   return false;
 }
 static const float GTAMS_CANAL_BED = -3.2f;
-static bool gtamsCarriage(int kind) { return kind == 0 || kind == 3 || kind == 4; }
+static bool gtamsCarriage(int kind) { return kind == 0 || kind == 3 || kind == 4 || kind == 5; }
 static bool gtamsInsideMass(float x, float z);
-// The travel ways (kinds 0, 1, 3, 4) whose box-index box reaches into each 16 m cell, in registry
+// The travel ways (kinds 0, 1, 3, 4, 5) whose box-index box reaches into each 16 m cell, in registry
 // then way order, built once. A query walks its cell's list with the same box test, so it answers
 // exactly what the whole-city scan answered (the profile had gtamsOnTravel at a quarter of the
 // frame: every call box-tested every way of every unit). Outside the grid, or before the box index
@@ -501,7 +501,7 @@ static const std::vector<int> *gtamsTravelCell(float x, float z) {
       const GtamsUnit &U = GTAMS_UNITS[u];
       for (int i = 0; i < U.wayN; i++) {
         const int kd = U.ways[i].kind;
-        if (kd != 0 && kd != 1 && kd != 3 && kd != 4) continue;
+        if (kd != 0 && kd != 1 && kd != 3 && kd != 4 && kd != 5) continue;
         const GtamsBBox &b = gi.way[gi.wOff[U.slot] + i];
         const int i0 = std::max(0, (int)floorf((b.x0 - X0) / C)), i1 = std::min(NX - 1, (int)floorf((b.x1 - X0) / C));
         const int j0 = std::max(0, (int)floorf((b.z0 - Z0) / C)), j1 = std::min(NZ - 1, (int)floorf((b.z1 - Z0) / C));
@@ -543,7 +543,7 @@ static bool gtamsOnTravel(float x, float z, float margin) {
   auto hit = [&](const GtamsWay *ways, int n, int off) {
     for (int i = 0; i < n; i++) {
       const GtamsWay &w = ways[i];
-      if (w.kind != 0 && w.kind != 1 && w.kind != 3 && w.kind != 4) continue;
+      if (w.kind != 0 && w.kind != 1 && w.kind != 3 && w.kind != 4 && w.kind != 5) continue;
       if (!gtamsBoxHit(gi.way[off + i], x, z)) continue;
       for (int k = 0; k + 1 < w.n; k++) {
         vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
@@ -580,7 +580,7 @@ static bool gtamsAside(float *x, float *z, float margin) {
   auto scan = [&](const GtamsWay *ways, int n, int off) {
     for (int i = 0; i < n; i++) {
       const GtamsWay &w = ways[i];
-      if (w.kind != 0 && w.kind != 1 && w.kind != 3 && w.kind != 4) continue;
+      if (w.kind != 0 && w.kind != 1 && w.kind != 3 && w.kind != 4 && w.kind != 5) continue;
       if (!gtamsBoxHit(gi.way[off + i], *x, *z)) continue;
       for (int k = 0; k + 1 < w.n; k++) {
         vec2 a = w.p[k], b = w.p[k + 1], d = b - a;

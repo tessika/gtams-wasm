@@ -469,6 +469,13 @@ still needs a look in game before anyone builds. Dumps and their screenshots are
     (the crossing registers), smoke PASS with 8 new lanes and 0 broken, nav car/foot routes 0 failed, deadend scan
     unchanged in kind, retail audit clean (0 missing / 0 overlaps). The issue's tree wish was already satisfied by
     `greens_kit.inc` height variation; nothing added there.
+  - **Layering follow-up (same day, user: "the ROAD being over the bike/sidewalk … to look contiguous").** Ribbon surfaces
+    stack by kind height: cycle .071, pavement .068, both above every carriageway kind (.038/.040) — so at the crossing the
+    park's walk and bikelane drew over the road and cut it in two. Fix: way kind 5 = topmost road surface (.078, dark
+    asphalt like kind 3), used only by the two Vondelbrug carriageway rows (C31_WAY_592/595); the park's ribbons now pass
+    beneath it and the road reads contiguous (`tmp/30/top2_2.png`). Kind 5 joined the carriage set (`gtamsCarriage`) and
+    both travel filters in query.inc so lanes, nav and the box index see it like any road; quay-parking (kind 0/4) stays
+    out of it. Gates unchanged in kind: smoke 33378 lanes 0 broken, nav routes 0 failed, retail clean.
   - **Investigated 2027-01-01 first, before the decision.** The missing bridge is OSM's Vondelbrug: five
     `bridge=viaduct, layer=1` ways inside C-31's STRIP (tertiary centreline 58301764, busway 742226136, plus carriageway strips
     58301783 / 322759680 / 30035554). The C31 baker drops them in both loops — the bridge loop accepts only
