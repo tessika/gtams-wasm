@@ -79371,7 +79371,7 @@ struct Chart {
     used.clear();
     const float k = mag;
     // panels first, so that names keep clear of them
-    const float lw = 196, lx = W_ - lw - 24;
+    const float lw = 196, lx = 24;  // legend bottom-left, clear of the map's upper-right blocks
     std::vector<std::pair<int, std::string>> leg;
     std::vector<unsigned> lc;
     static const char *what[] = {"",         "Destination", "Phone job", "Police", "Vehicle", "Spray shop", "Weapons", "Hospital", "Police station",
@@ -79386,7 +79386,7 @@ struct Chart {
     if (gDash.goalOn) note({gDash.goal, 0xffc531, BI_GOAL, true, nullptr});
     for (auto &b : gDash.blips) note(b);
     for (auto &b : fixed) note(b);
-    const float lh = 62 + (leg.size() + 1) * 23.f, ly = 24;
+    const float lh = 62 + (leg.size() + 1) * 23.f, ly = H - 62 - lh - 10;  // above the key-hint band
     used.push_back({lx - 4, ly - 4, lw + 8, lh + 8});
     used.push_back({0, 0, 330, 104});
     used.push_back({0, H - 62, W_, 62});
