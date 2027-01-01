@@ -11,6 +11,7 @@ struct GtamsCareerJob {
   int bumps = 0;                   // crashes while carrying
   float bumpT = 0;                 // crash events arrive in bursts: count one per 1.5 s
   bool late = false;
+  bool loose = false;                 // a loose clock: past it the load goes cold, the job is never lost
   int fareVeh = -1;                // the vehicle the passenger got into (index, generation): the ride is lost with it
   uint32_t fareGen = 0;
   vec3 door{};                     // where the passenger walks to at the drop (the destination's door)               // past the clock with the load aboard (careers whose load never walks off)

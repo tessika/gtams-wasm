@@ -195,7 +195,10 @@ static bool gtamsTaxiPlan(GtamsCareerState &S, GtamsCareerJob &q) {
 }
 
 // ---- career: FIETSFOOD courier (collect at a real food counter, deliver to a doorstep) ----
-static const char *gtamsCourierNeeds() { return hero.mode == PM_BIKE ? nullptr : "Orders go on two wheels: grab a bike or a scooter."; }
+// A vehicle is optional (user, 2027-01-01): the courier collects and delivers on foot just as
+// well — only the player matters at a pickup or a door. A ride is offered in front of him,
+// never required.
+static const char *gtamsCourierNeeds() { return nullptr; }
 static bool gtamsCourierPlan(GtamsCareerState &S, GtamsCareerJob &q) {
   const float rep = sat(S.rep / 100);
   std::vector<const GtamsRetail *> food = gtamsRetailWhere(gtamsIsFoodBrand), pool;
@@ -233,7 +236,17 @@ static bool gtamsCourierPlan(GtamsCareerState &S, GtamsCareerJob &q) {
   q.last = s;
   float dist = len(flat(q.drop - q.pickup));
   q.pay = (long)((9 + dist * .06f + S.runs * .5f) * (.6f + .4f * rep));
-  q.left = 40 + dist * .16f + 15 * rep;
+  // The clock (user, 2027-01-01): time scales with the distance and knows there will be
+  // accidents. Only the fancy houses run a hard clock — past it dispatch cancels the job;
+  // every other kitchen (pizza, fast food, and whatever comes next) gets a loose one: past it
+  // the order goes cold and the pay drops by the second, but the job is never lost. A new
+  // fancy house joins FANCY by its board name; loose is the default for everyone else.
+  static const char *FANCY[] = {"Tandoori Expresso", "Tandoori Restaurante", "Kam Yum", "Kibbutz Grill", "Roti Shoppe"};
+  bool fancy = false;
+  for (const char *f : FANCY)
+    if (!strcmp(s->sign, f)) fancy = true;
+  q.left = fancy ? 70.f + dist * .38f + 10.f * rep : 140.f + dist * .8f;
+  q.loose = !fancy;
   q.call = fmt("New order at %s. Pick it up hot.", s->sign);
   q.what = "Order from " + gtamsCareerWhere(q.pickup, s->sign);
   q.collectGoal = fmt("Collect the order at %s", s->sign);
@@ -385,7 +398,9 @@ void Missions::careerStep(float dt) {
     // A burnt-out wreck is removed after a while: a ride that is no longer there counts as wrecked.
     const bool inWreck = hero.veh >= 0 && cars.v[hero.veh].on && cars.v[hero.veh].wrecked;
     const bool rideDead = careerRide.i >= 0 && (!careerRideOk() || cars.v[careerRide.i].wrecked);
-    const bool rideGone = C.ride >= 0 && rideDead && !(hero.riding() && hero.veh >= 0 && hero.veh != careerRide.i && !cars.v[hero.veh].wrecked);
+    // The career's ride dying ends the job only while he is actually in one: a courier on foot
+    // (user, 2027-01-01: only the player matters) does not lose it to a parked bike in traffic.
+    const bool rideGone = C.ride >= 0 && rideDead && hero.riding() && !(hero.veh >= 0 && hero.veh != careerRide.i && !cars.v[hero.veh].wrecked);
     const bool fareCarGone = q.carry && q.fareVeh >= 0 &&
                              (!cars.v[q.fareVeh].on || cars.v[q.fareVeh].gen != q.fareGen || cars.v[q.fareVeh].wrecked);
     if (q.carry && q.fareVeh >= 0 && !fareCarGone && len(flat(cars.v[q.fareVeh].p - hero.p)) > 300) {
@@ -416,8 +431,18 @@ void Missions::careerStep(float dt) {
         snd.play(SX_FAILED, .3f);
       }
     } else if (q.left <= 0) {
-      careerLose("JOB LOST", C.lostLine, 20 + (1 - sat(S.rep / 100)) * 25, 6);
-      return;
+      if (q.loose) {
+        // A loose clock (pizza, fast food — user, 2027-01-01): the order goes cold instead of
+        // being cancelled, and the pay runs out past it, the same way a fare's patience does.
+        if (!q.late) {
+          q.late = true;
+          gDash.hint("The order's going cold. They'll still take it, but the pay drops by the second.", 4);
+          snd.play(SX_FAILED, .3f);
+        }
+      } else {
+        careerLose("JOB LOST", C.lostLine, 20 + (1 - sat(S.rep / 100)) * 25, 6);
+        return;
+      }
     }
     if (!q.carry) {
       const vec3 p = onLand(q.pickup);
