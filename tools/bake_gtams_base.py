@@ -265,6 +265,11 @@ def main() -> None:
         if "building" in tags:
             if el["id"] == WAAG_WAY:
                 continue
+            # #33: this footprint capped the Huidenvettersloot footway in a dead end against a wall.
+            # Retired by the user's decision on 2027-01-01 so the alley opens east through to
+            # Nieuwmarkt street instead of ending on a facade. See DEV.md section 1.7, issue #33.
+            if el["id"] == 267091501:
+                continue
             # The Nieuwmarkt metro hall is mapped as one huge transportation footprint.
             # Extruding it would wall off the square and trap the player.
             if tags.get("building") in ("transportation", "train_station", "roof") or tags.get("name") == "Nieuwmarkt":

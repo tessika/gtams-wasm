@@ -481,6 +481,17 @@ still needs a look in game before anyone builds. Dumps and their screenshots are
 - #33 "Street connection obstructed" (-57.5, 24.0): a wall blocking the passage to Kloveniersburgwal beside Nieuwmarkt;
   dump attached (`tmp/reports/d33.json`), no bails, nothing marked under the hero. Not the Westerkerk, different district.
   Small to medium: identify what emits the solid there before pricing. Recommend: yes after a look in game.
+  - **Fixed 2027-01-01** (approved by number): the "wall" was baked mass `GTAMS_MASS_692` (OSM way 267091501, h 11.2),
+    capping the Huidenvettersloot footway in a dead end; OSM carries no street through there, so the passage the reporter
+    expected never existed and the map should not have advertised one. Per the user's instruction the footprint is retired:
+    a skip in `tools/bake_gtams_base.py` (id 267091501, next to `skip_water`) and the baked row removed from
+    `base_data.inc` (GTAMS_MASSES 1485 -> 1484). The alley now opens east through to Nieuwmarkt street and the
+    Kloveniersburgwal junction. Verified: fronts harness (the exposed M762 wall gains front S629; the flanking fronts
+    stand), solids dump (the y1 11.2 solid at -53.5, 26 gone), in-game view from the reporter's pose (`tmp/33/once_new_0`).
+    Caution kept: `base_data.inc` is not a pure re-bake of the current cache (water renumbering plus four water polygons
+    differ), so no full re-bake was run; the baker skip keeps 692 out of any future one.
+    Two pre-existing observations surfaced, NOT touched: brown dirt bands across the Nieuwmarkt plaza (same in bundle
+    b3adeba38320 and older), and the Belmondo fascia worn by three walls near (-53, 30.6) by the central-box oneFront rule.
 - #34 "layered bridge bug": bridges functional but with a double or disconnected layer preset on top of the deck, in a
   few places in one area; dump attached (GitHub attachment, build 54ffcc7c017b). The reporter is right that bridges are
   delicate: medium to large — find the cause, then scan every deck for the same signature and keep them solid for

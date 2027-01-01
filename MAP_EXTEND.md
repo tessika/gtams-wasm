@@ -155,6 +155,11 @@ Data shape (copy `c10_data.inc` or `c08_data.inc`):
   queries must never dereference a null polygon.
 - Masses (`GtamsMass {p, n, tri, tn, height, cx, cz, seed}`): footprint ring + earclip
   triangulation. Heights from OSM / 3DBAG, else the baker default.
+- Retired footprints (footprints deliberately not baked) are id skips in `tools/bake_gtams_base.py`
+  with a dated comment, next to `skip_water`. Example: 267091501, the footprint that capped the
+  Huidenvettersloot footway in a dead end (issue #33, retired 2027-01-01 so the alley opens east
+  through to Nieuwmarkt street). `base_data.inc` is not a pure re-bake of the current cache, so such
+  a cut goes into the baker AND into the baked row (registry line + `GTAMS_MASSES_N`), never only one.
 - Bounds floats, snapped so each edge coincides with the neighbour's edge (seams are half-open:
   the existing neighbour owns its edge inclusively).
 
