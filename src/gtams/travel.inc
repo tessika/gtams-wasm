@@ -33,6 +33,7 @@ static const GtamsTravel GTAMS_TRAVEL[] = {
     {"ERASMUSPARK", -3605, -80, 0},
     {"DE KOLENKIT", -3895, -575, PI * .8f},
     {"PLEIN '40-'45", -5345, -752, -2.2f},
+    {"WESTERGAS", -1834, -1504, -2.94f},
 };
 static const int GTAMS_TRAVEL_N = (int)(sizeof GTAMS_TRAVEL / sizeof GTAMS_TRAVEL[0]);
 

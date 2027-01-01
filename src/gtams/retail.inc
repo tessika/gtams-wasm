@@ -999,5 +999,12 @@ static const GtamsRetail GTAMS_RETAIL[] = {
   {"kitchen-mcdonald-s--312--256", "McDonald's", "Damrak, Amsterdam", "McDonald's", -311.8f, -255.5f, 1, 0, 0},
   {"kitchen-burger-king--511--99", "Burger King", "Nieuwendijk, Amsterdam", "Burger King", -511.4f, -99.3f, 1, 0, 0},
   {"kitchen-halal-fried-chicken--4675--806", "Halal Fried Chicken", "Burgemeester De Vlugtlaan, Amsterdam", "Halal Fried Chicken", -4675.1f, -806.3f, 1, 0, 0},
+  {"hotel-conscious-westerpark", "CONSCIOUS WESTERPARK", "Haarlemmerweg 10, 1014BE Amsterdam", "Conscious Hotel Westerpark", -1694.2f, -1543.2f, 1, 0, 2},
+  {"ketelhuis-pazzanistraat-4", "KETELHUIS", "Pazzanistraat 4, 1014DB Amsterdam", "Ketelhuis", -1834.0f, -1504.0f, 1, 0, 0},
+  {"fabrique-des-lumieres-pazzanistraat-37", "FABRIQUE DES LUMIERES", "Pazzanistraat 37, 1014DB Amsterdam", "Fabrique des Lumières", -1916.0f, -1496.5f, 1, 0, 0},
+  {"gashouder-westerplas", "GASHOUDER WESTERGAS", "Klönne plein 1, 1014DD Amsterdam", "Gashouder Westergasfabriek", -2114.0f, -1596.0f, 1, 0, 2},
+  {"brouwerij-troost-pazzanistraat-27", "BROUWERIJ TROOST", "Pazzanistraat 27, 1014DB Amsterdam", "Brouwerij Troost", -1875.0f, -1492.0f, 1, 0, 0},
+  {"de-bakkerswinkel-polonceau-kade-1", "DE BAKKERSWINKEL", "Polonceau-kade 1, 1014DA Amsterdam", "De Bakkerswinkel", -1758.5f, -1460.0f, 1, 0, 0},
+  {"eetcafe-de-goos-gosschalklaan-12", "EETCAFE DE GOOS", "Gosschalklaan 12, 1014DC Amsterdam", "Eetcafé de Goos", -2199.0f, -1520.0f, 1, 0, 0},
 };
-static const int GTAMS_RETAIL_N = 983;
+static const int GTAMS_RETAIL_N = 990;

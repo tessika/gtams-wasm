@@ -12412,6 +12412,13 @@ struct Kit {
           {'r', "Taco Mondo", "TACO * BURRITO", 0x1f7a3a, 0xd0121a, 0xf5c518, 2, 4},
           {'p', "Dominoo's", "PIZZA * PASTA", 0x1a3a8a, 0xd0121a, 0xffffff, 4, 0},
           {'r', "Halal Fried Chicken", "KIP * HALAL", 0x1f7a3a, 0xffffff, 0xd0121a, 3, 1},
+          // C-29: the Westergas venues at their real addresses (2027-01-01, OSM).
+          {'r', "KETELHUIS", "CINEMA * FESTIVAL", 0x6a1414, 0xf0e0c0, 0xd8b870, 5, 1},
+          {'r', "FABRIQUE DES LUMIERES", "LICHT * KLANK * BEELD", 0x14141c, 0xf5d000, 0x1a3a8a, 2, 4},
+          {'r', "GASHOUDER WESTERGAS", "CONCERTEN * MARKTEN", 0x2a1a14, 0xe8d0a0, 0xc8a050, 1, 3},
+          {'b', "BROUWERIJ TROOST", "BIER * BORREL", 0x16223a, 0xe8d8a0, 0xa8481f, 5, 1},
+          {'y', "DE BAKKERSWINKEL", "BROOD * TAART * KOEK", 0x3a2418, 0xf0dcb0, 0xc8a050, 3, 0},
+          {'r', "EETCAFE DE GOOS", "DAGSCHOTEL * TERRAS", 0x7a2a4a, 0xf5c518, 0xf28a30, 5, 5},
       };
       for (const Fascia &k : KITCHENS) f.push_back(k);
       gtamsFasciaTrade = (int)f.size() + GTAMS_BOARDS_NAMED;
