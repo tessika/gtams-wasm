@@ -1137,6 +1137,23 @@ march throughput +27%, 120 s decay-window CPU 10.6 → 6.7 ms (−37%), near ass
 (13.4 worst after SAB), circles CPU −5–6%. Retail audit clean (must-draw missing 0, overlaps 0,
 mirrored 0, facing 0); dead-end/seal/ribbon/paved-water/edge gates pass.
 
+**High-speed streaming smoothness (2027-01-01, `test/highspeed-stutter` merged):** a full-speed
+motorbike ride on the fixed build still showed occasional "gulps". A per-frame ring log
+(`wasm_dev_framelog`) on collision-free ghost rides (new dev probe `wasm_dev_ghost(on)`: the
+hero's bike passes through solids and vehicles — test rides only, never bound to a key) showed
+why: in the first minutes after load **the far-LOD bake ran on ~98% of frames (3–4.5 ms)** and
+~11% of frames also **built a near tile (3–6 ms)**; stacked in one frame that is 14–17 ms CPU,
+right at the 60 Hz edge, and any slower machine sees 33 ms double-frames. Rare 24–43 ms frames
+with no build were `snd.pumpPrep` jobs overshooting their budget. Fixes:
+- the far bake now runs **after the frame**, skips any frame that built a near tile, and takes
+  only the frame's leftover budget (`tickFrame`);
+- audio prep (`snd.pumpPrep`) waits for an idle frame too;
+- **preload more**: streaming lookahead 1.6 → 2.4 s and build reach 80 → 140 m (`World::stream`).
+Measured at 1080p on four full-speed ghost routes (Damrak both ways, Prins Hendrikkade both
+ways): 0 dropped frames in 3,248 frames (was 2 × 33 ms + 47 frames >14 ms CPU). New dev probes:
+`wasm_dev_ghost`, `wasm_dev_perf` (R.scale/gpuMs/lite) and `wasm_dev_framelog`/`framecount`;
+repro: `tools/shots/prof-env/highspeed2.mjs --ghost`.
+
 **The audit now says more** (`window.__tileAudit`): `kitMsPerGtamsTile.base` is split into
 `baseTab` (the base-table scans) and `baseCity` (everything else `gtamsNear` carries), and
 `far{ tiles, msAvg, msWorst, baseTabMsAvg, cursor, total }` reports the far march per tile and

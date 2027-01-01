@@ -2631,6 +2631,7 @@ struct View {
 // Dev only (tools/shots/shot.mjs): scenery screenshots. Both stay off unless wasm_dev_shot / wasm_dev_cam are called.
 static bool gDevShot = false;   // draw scenery only: no HUD, hero, people, police, riders or traffic
 static bool gDevCamOn = false;  // a fixed camera (gDevCam eye, at, fov) instead of the game's
+static bool gDevGhost = false;  // dev probe (wasm_dev_ghost): the hero's bike passes through solids and vehicles — high-speed streaming tests only
 static View gDevCam;
 static View gDumpView;
 static bool gDumpShot = false;  // set by wasm_debug_shot: grab the next frame for the dump  // the last frame's camera, for the debug dump (* key)
@@ -32649,11 +32650,11 @@ struct World {
   // everything in range before returning. blockR caps a blocking stream to a radius: a teleport blocks only the
   // ring underfoot (the rest renders from its far mesh and streams in over the next frames), so a heavy city
   // never pays one huge frame. The boot loading screen keeps the full-radius block.
-  void stream(vec3 p, vec3 v, bool block = false, float blockR = 1e9f, float buildR = 80.f) {
+  void stream(vec3 p, vec3 v, bool block = false, float blockR = 1e9f, float buildR = 140.f) {
 #ifdef __EMSCRIPTEN__
     if (gLite > 1) scenery(p, block);
     std::vector<Tile *> want;
-    vec3 q = p + v * 1.6f;
+    vec3 q = p + v * 2.4f;
     for (auto &t : tile) {
       if (t->kind == TK_WATER) continue;
       t->d = std::min(t->dist(p), t->dist(q));
@@ -32692,7 +32693,7 @@ struct World {
     for (;;) {
       std::vector<Tile *> want;
       int busy = 0;
-      vec3 q = p + v * 1.6f;
+      vec3 q = p + v * 2.4f;
       for (auto &t : tile) {
         if (t->kind == TK_WATER) continue;
         t->d = std::min(t->dist(p), t->dist(q));
@@ -51560,6 +51561,7 @@ struct BikeSim {  // one tick of one bike
     float worst = 0;
     int met = 0;
     over = -1;
+    const bool ghost = gDevGhost && me;  // dev probe: the hero's bike passes through solids and vehicles
     vec3 f = F() * cosf(b.th);
     const float rad = bmx ? .22f : .28f, step = b.mode == BM_AIR ? .40f : bmx ? .24f : .37f;
     n = {0, 0, 0};
@@ -51582,7 +51584,7 @@ struct BikeSim {  // one tick of one bike
         }  // stairs are climbed one at a time
       vec3 q1 = q;
       int who = -1;
-      if (b.mode != BM_QUARTER && W.collide(q, rad, step, 1.35f, w, -1, &who)) {
+      if (b.mode != BM_QUARTER && !ghost && W.collide(q, rad, step, 1.35f, w, -1, &who)) {
         float vn = -dot(vel, w);
         int pi = W.sol[who].prop;
         if (me && vn > 2) {
@@ -51606,6 +51608,7 @@ struct BikeSim {  // one tick of one bike
         }
       }
       for (auto &o : cars.v) {
+        if (ghost) continue;
         if (!o.on || o.id == c.id || !(fabsf(o.p.x - q0.x) <= 7 && fabsf(o.p.z - q0.z) <= 7)) continue;  // written so that a place that is no number is skipped too
         const VehSpec &e = o.s();
         vec3 l = o.local(c.p + f * x + vec3{0, .4f, 0});
@@ -82224,6 +82227,9 @@ static void bootStep() {
   }
 }
 
+static uint32_t gFrameLog[4096] = {};  // dev probe ring: per frame [cpuMs*100, nearBuilds, farTiles, farMs*10]
+static uint32_t gFrameNo = 0, gPrevBuilds = 0, gPrevFarTiles = 0;
+static double gPrevFarMs = 0;
 static void tickFrame() {
   if (!ready) {
     bootStep();
@@ -82233,17 +82239,7 @@ static void tickFrame() {
   float dt = clampf((float)((nowMs - lastT) * 0.001), 0.001f, 0.05f);
   lastT = nowMs;
 
-  if (!snd.settled()) snd.pumpPrep(4.0);
-  {
-    // The far city beyond the start ring, nearest first. One far tile is ~20 ms, so it waits
-    // while frames run late (a near tile was just built, a busy street) and goes at least every
-    // fourth frame so the far city still fills in.
-    static int farWait = 0;
-    if (dt < .022f || ++farWait >= 4) {
-      farWait = 0;
-      W.farBackground(farCursor, 3.0);
-    }
-  }
+  const bool sndPrep = !snd.settled();
 
   if (front.quit) {
     saves.put(false);
@@ -82267,7 +82263,32 @@ static void tickFrame() {
 
   float maxW = isMobile ? std::min(R.gfx.maxWidth(), gLite > 2 ? 720.f : gLite > 1 ? 960.f : 1280.f) : R.gfx.maxWidth();
   float baseScale = std::min(1.f, maxW / (float)std::max(1, pw));
+  const uint32_t buildsBefore = (uint32_t)gAudit.builds;
   game.frame(dt, 0, pw, ph, baseScale * R.scale);
+  {
+    // The far city beyond the start ring, nearest first. Streaming comes first: a frame that just
+    // built a near tile (the player's own surroundings — at speed one every few frames) gives the
+    // far bake a pass, so the two never stack into one over-budget frame; it still goes on calm
+    // frames and at least every fourth late one, so the far city fills in as before.
+    static int farWait = 0;
+    const bool streamed = (uint32_t)gAudit.builds != buildsBefore;
+    // Audio prep (one-off synthesis jobs, the tape can overshoot its budget in one piece) waits for
+    // a frame with room too: never stacked onto a streaming frame.
+    const double spent0 = emscripten_get_now() - nowMs;
+    if (sndPrep && !streamed && spent0 < 9.5) snd.pumpPrep(std::min(2.0, std::max(.5, 12.5 - spent0)));
+    const double spent = emscripten_get_now() - nowMs;  // this frame so far: the far bake only takes what is left of the budget
+    if (!streamed && spent < 10.5 && (dt < .022f || ++farWait >= 4)) {
+      farWait = 0;
+      W.farBackground(farCursor, std::min(3.0, std::max(.5, 14.5 - spent)));
+    }
+  }
+  {
+    uint32_t *e = &gFrameLog[(gFrameNo++ & 1023) * 4];
+    e[0] = (uint32_t)((emscripten_get_now() - nowMs) * 100.0);
+    e[1] = (uint32_t)(gAudit.builds - gPrevBuilds), gPrevBuilds = (uint32_t)gAudit.builds;
+    e[2] = (uint32_t)(gAudit.farTiles - gPrevFarTiles), gPrevFarTiles = (uint32_t)gAudit.farTiles;
+    e[3] = (uint32_t)((gAudit.farMs - gPrevFarMs) * 10.0), gPrevFarMs = gAudit.farMs;
+  }
 }
 }  // namespace WasmApp
 
@@ -82986,6 +83007,17 @@ EMSCRIPTEN_KEEPALIVE void wasm_audio_pull(float *L, float *R_, int n) {
 EMSCRIPTEN_KEEPALIVE int wasm_dev_mem(int what) {  // MB: 0 in use, 1 the highest the heap has reached
   return (int)((what ? (size_t)sbrk(0) : (size_t)mallinfo().uordblks) >> 20);
 }
+// Dev probe only: the adaptive-resolution state for frame-time reproductions — R.scale * 1000 in the
+// low 12 bits, R.gpuMs * 10 in the next 10, lite in bit 22.
+EMSCRIPTEN_KEEPALIVE int wasm_dev_perf() {
+  return ((int)(R.scale * 1000.f) & 0xfff) | (((int)(R.gpuMs * 10.f) & 0x3ff) << 12) | (R.lite ? 1 << 22 : 0);
+}
+// Dev probe only (high-speed streaming tests): the hero's bike passes through solids and vehicles,
+// so a test ride can hold top speed through the busy city without crashing. Never bound to a key.
+EMSCRIPTEN_KEEPALIVE void wasm_dev_ghost(int on) { gDevGhost = on != 0; }
+// Dev probe only: the per-frame ring log (frame CPU ms, near builds, far tiles, far ms).
+EMSCRIPTEN_KEEPALIVE int wasm_dev_framelog() { return (int)(size_t)WasmApp::gFrameLog; }
+EMSCRIPTEN_KEEPALIVE int wasm_dev_framecount() { return (int)WasmApp::gFrameNo; }
 EMSCRIPTEN_KEEPALIVE void wasm_set_quality(int q) {
   R.gfx.setPreset(q);
   R.envBakeValid = false;
