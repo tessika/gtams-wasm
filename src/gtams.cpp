@@ -80985,6 +80985,15 @@ void Saves::anew() {
   // old world (progress, cars, wanted level, score, hero where he stood) carried straight over.
   SaveData fresh;
   apply(fresh);
+  // apply wakes a save that holds no position at the HOME safehouse (0, 0, 220), a couple of steps
+  // clear of its door - right for a loaded game with no stored spot, wrong for a new game: the start
+  // is the spawn constant, the way boot puts him (user, 2027-01-01: that safehouse wake was the "old
+  // position" that survived every change of GTAMS_SPAWN, because anew never read the constant).
+#if GTAMS
+  const vec3 p{GTAMS_SPAWN.x, 0, GTAMS_SPAWN.z};
+  player.toFoot(Player::freeNear(onLand(p), p.y + .5f), GTAMS_SPAWN_YAW);
+  mcam.yaw = cam.yaw = hero.yaw;
+#endif
   if (front.startHour == held.hour) front.startHour = SaveData().hour;
   start(false);
 }

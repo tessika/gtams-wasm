@@ -1364,6 +1364,18 @@ and follows: the HOME and CELL refuges, the loader's ring underfoot, `player.toF
 and on quit-reset, and the respawn helpers. Nothing else hardcodes the old numbers. The first
 frame now looks across the square from the station end; smoke passes on bundle a221705d0033.
 
+**The forcing path found the same day, after the user reported the position still not changing
+("we've seen this bug before"):** `NEW GAME` runs `Saves::anew()` -> `apply(fresh save)`, and
+`apply()` ends by placing the hero - at the stored position when the save holds one, but at the
+HOME safehouse fallback (0, 0, 220) plus two steps when it does not (gtams.cpp, the `havePos`
+block). A fresh save holds none, so every new game woke in that safehouse gap west of Sint
+Antoniesbreestraat - the "old position" that survived every change of the constant, because anew
+never read it and `start(bool)` only sets save flags. Boot (`Game::init`) and CONTINUE-with-
+position never went through that wake, which is why the constant looked authoritative from every
+other direction. `anew()` now places the hero at `GTAMS_SPAWN` with the same free-near/onLand
+pattern resume uses, before `start(false)`; bundle b3adeba38320. Lesson: a placement constant is
+only as strong as every path that places - grep for the fallbacks, not just the reads.
+
 ### 7.6 DEV NOTE — recycle the unused districts (standing guidance)
 
 The fork still contains three fully built districts we are not using: New Jersey,
