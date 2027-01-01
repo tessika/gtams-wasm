@@ -345,7 +345,7 @@ python3 web/serve.py 8778          # serve a worktree's web/ on another port (bi
 - Separate branch per task, separate commits per action, no AI attribution in commits/PRs.
 - English UI, Dutch only in-world. Keep `#define GTAMS 1`. Never restore the Manhattan spawn.
 
-### 1.7 Current roadmap (user, updated 2026-12-30)
+### 1.7 Current roadmap (user, updated 2027-01-01)
 
 Work on `main`, one commit per action, no AI attribution; commit AND push after every fix or
 feature; rebuild WASM and give the user a test checkpoint. Run `tools/harness/run.sh` and
@@ -392,6 +392,13 @@ player, never two buses within 22 m at spawn); the UNEMPLOYED career (a `GTAMS_C
 between stops; boats on the larger canals and near Centraal; Museumplein set pieces ("I amsterdam");
 coffeeshops, hotels and attractions per strip; expansion into West.
 
+**Delivery story reform and expansion (user, 2027-01-01).** The food-delivery and coffeeshop pickup spots are often
+invisible or spawn inside a building. Every story pickup/delivery spot must sit ON the street, in front of its front,
+and the story itself needs a reform pass (the delivery mode in particular). The places come from `careers.inc`: roadie
+runs to `GTAMS_SHOPS` (coffeeshops), the food courier from `GTAMS_RETAIL` brand rows; a spot is only as good as the
+point in front of the front it picks. Audit every spot against the street and the masses, fix the picker, then expand.
+Next in line after the 2027-01-01 bug fixes; the user wants it before the next open issue.
+
 **Proposed from GitHub (awaiting approval)** (triage only: nobody starts one before the user approves it by number):
 - #11 "multatuli statue" (approved 2026-12-31; a second photo shows the square: benches, bikes, terrace parasols): the bronze Multatuli bust on its red block on the Torensluis (-747, -201). Debug report and photo attached.
   Small. Recommend: yes, first; a real landmark on a bridge people pass often.
@@ -422,8 +429,8 @@ still needs a look in game before anyone builds. Dumps and their screenshots are
   **Approved and first pass built 2027-01-01** (commits 20c1b63 + dcb71e0, bundle e678254): the 17 OSM businesses that pass the
   storefront gate placed at their real addresses (San Francisco Sandwich Company deferred on the corridor rule, research kept),
   plus the hand-walked bike rows, planters and benches the photos show (`gtamsSabFurniture`). The photos' white concrete frames,
-  balconies and arcaded ground floors are NOT built yet: that is a facade rebuild of the street-facing blocks, a bigger piece
-  than this pass, waiting on the user's word. Issues stay open until it is decided.
+  balconies and arcaded ground floors built 2027-01-01 as agreed, on the two end blocks only (commits 4777e57 + 209c356,
+  bundle 50743596aada): `gtamsSabFronts` (street_extras.inc). Issues stay open until the user closes them.
 - #27 "Academie for dance and art" (59.0, 360.6): the dump says Jodenbreestraat, not the named school, and no file in the tree knows
   that name. Unclear what and where: needs the address from the reporter, or a look at their photo, before it can be priced.
 - #29 "museumplein skatepark" (-1174.0, 1604.5), on Museumplein by Honthorststraat: a large park with ramps, half-pipes, bowls,
@@ -446,6 +453,21 @@ still needs a look in game before anyone builds. Dumps and their screenshots are
   and imperial crown. **Closed on GitHub 2026-12-31** with a picture (build 1b078219ab94); the user
   approved it after checking on 8777, including the invisible wall report that moved the front onto the
   footprint's south edge. The square round it is dressed by `gtamsC17Square`.
+- User report, not a GitHub issue, **fixed 2027-01-01**: the Westerkerk walk-through — the outer walls were not solid and
+  market stalls stood inside the covered space north of it. The body's collision is now one solid volume equal to the
+  drawn volume (body prism + the proud central bay + the tower box, `lmWesterkerk`), verified with `_wasm_dev_hero_at`
+  probes at all four faces and confirmed by the user on 8777 (commits 9862cc3 + 433325f, bundle a78d93ab82f8). Open lead:
+  the stalls inside baked hall `C17_MASS_89` (h 8.9, z -244.8..-219.2) — something places props at about (-1117, -239)
+  without an inside-mass guard; generated data is not hand-edited, the placer is what to find.
+
+**Triage 2027-01-01, two new issues #33 and #34: NONE approved, discussed with the user first** (same rule as before).
+- #33 "Street connection obstructed" (-57.5, 24.0): a wall blocking the passage to Kloveniersburgwal beside Nieuwmarkt;
+  dump attached (`tmp/reports/d33.json`), no bails, nothing marked under the hero. Not the Westerkerk, different district.
+  Small to medium: identify what emits the solid there before pricing. Recommend: yes after a look in game.
+- #34 "layered bridge bug": bridges functional but with a double or disconnected layer preset on top of the deck, in a
+  few places in one area; dump attached (GitHub attachment, build 54ffcc7c017b). The reporter is right that bridges are
+  delicate: medium to large — find the cause, then scan every deck for the same signature and keep them solid for
+  players, NPCs and vehicles. Recommend: yes after a look; a harness pass over the decks would catch the siblings.
 
 **Built from GitHub, 2026-12-31** (approved by the user, closed with a picture, build 541fc99f334e):
 - #13 Rijksmuseum, #14 Madame Tussauds and P&C, #21 Magna Plaza, #24 Noorderkerk: `landmarks2.inc`, one builder each (`lmRijks`,
