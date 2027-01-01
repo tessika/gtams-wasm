@@ -1354,6 +1354,16 @@ Lessons learnt, twice over: a half-plane inside test needs the winding — a pla
 the wedge outside one corner "inside" and wedged the whole map open; and a probe for "what faces
 this wall" must stand in front of it, not in a ring around a point across the street.
 
+### 7.2k The new-game spawn moved to the Nieuwmarkt station (2027-01-01, user)
+
+The old spawn (23.583, 63.571, yaw -2.415) no longer felt right after the street rounds, and the
+user asked for the new game to start at the Nieuwmarkt station looking at the plaza, with their own
+debug dump as the exact mark: `GTAMS_SPAWN` is now (22.837, 0, 63.723) and `GTAMS_SPAWN_YAW`
+-2.0166, both in `src/gtams/a01_data.inc`. Everything that starts a game reads those two constants
+and follows: the HOME and CELL refuges, the loader's ring underfoot, `player.toFoot` on new game
+and on quit-reset, and the respawn helpers. Nothing else hardcodes the old numbers. The first
+frame now looks across the square from the station end; smoke passes on bundle a221705d0033.
+
 ### 7.6 DEV NOTE — recycle the unused districts (standing guidance)
 
 The fork still contains three fully built districts we are not using: New Jersey,
