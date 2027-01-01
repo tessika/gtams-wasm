@@ -5,6 +5,10 @@
   python3 tools/check_map_pr.py --unit C32             check one built strip as if it were new
 Runs in GitHub Actions on every PR (.github/workflows/map-checks.yml). FAIL lines block the PR; WARN lines
 must be explained in it. Add a rule here for every new kind of mistake found. Needs shapely.
+
+A PR that adds no new strip (engine, tools, docs) is not a strip PR: the hard rules still apply (no
+deleted files, never the web bundle, no edits to built-zone data) but the "a strip only adds" line
+limits and the shared-file warnings are for strip PRs only.
 """
 import argparse, collections, glob, json, math, os, re, subprocess, sys
 from shapely.geometry import LineString, Point, Polygon, box
@@ -50,22 +54,30 @@ MAY_REPLACE = {"src/gtams.cpp": 2, "tools/gtams_place.py": 1, "tools/bake_gtams_
 def changed_files(base):
     mb = git("merge-base", base, "HEAD").stdout.strip()
     if not mb: sys.exit(f"check_map_pr: cannot find {base}")
-    new = []
+    ents = []
     for l in git("diff", "--name-status", "--no-renames", mb).stdout.splitlines() + ["A\t" + f for f in git("ls-files", "-o", "--exclude-standard", "src", "tools", "data", "docs").stdout.split()]:
         st, f = l.split("\t", 1)
         if f.startswith(".claude") or "/.claude/" in f: continue
+        ents.append((st, f))
+    # A strip PR is one that adds a new strip's data file. Only then do the strip bookkeeping rules
+    # ("a strip only adds", the shared-file line limits, the warnings) apply. Any other PR (engine,
+    # tools, docs) is judged by the hard rules below and by the gates that run after this script.
+    new = [os.path.basename(f)[:3].upper() for st, f in ents if st == "A" and NEW_OK.match(f) and f.endswith("_data.inc")]
+    strip = bool(new)
+    for st, f in ents:
         if st == "A" and NEW_OK.match(f):
-            if f.endswith("_data.inc"): new.append(os.path.basename(f)[:3].upper())
-        elif st == "A": WARN("files", f"new file outside the strip's own set: {f}")
+            continue
+        elif st == "A":
+            if strip: WARN("files", f"new file outside the strip's own set: {f}")
         elif st == "D": FAIL("existing files", f"{f} deleted")
         elif f.startswith("web/"): FAIL("existing files", f"{f}: never commit the bundle, the maintainer builds it")
         elif re.match(r"src/gtams/.*_data\.inc|data/gtams/c\d\d_", f) and f not in ADD_ONLY: FAIL("existing zones", f"{f} belongs to a built zone and was changed: restore it (git checkout origin/main -- {f})")
-        elif f in ADD_ONLY:
+        elif strip and f in ADD_ONLY:
             n = git("diff", "--numstat", mb, "--", f).stdout.split()
             add, rem = int(n[0]), int(n[1])
             if rem > MAY_REPLACE.get(f, 0): FAIL("existing files", f"{f}: {rem} existing lines removed or changed (at most {MAY_REPLACE.get(f, 0)}); a strip only adds")
             if add > ADD_ONLY[f]: WARN("existing files", f"{f}: {add} lines added, expected at most {ADD_ONLY[f]}")
-        else: WARN("files", f"{f} changed: a strip PR should not need this")
+        elif strip: WARN("files", f"{f} changed: a strip PR should not need this")
     if new:  # the maps, the wall and the gates are core: they follow GTAMS_UNITS by themselves, a strip never edits them
         for f in git("diff", "--name-only", mb).stdout.split():
             if f in CORE or (f.startswith("tools/harness/") and f not in ADD_ONLY): FAIL("core", f"{f} is part of the game's core: a strip PR must not change it, new strips appear on the maps by themselves")
@@ -211,5 +223,5 @@ if __name__ == "__main__":
     units = [x.upper().replace("-", "") for x in o.unit] if o.unit else changed_files(o.base)
     if len(units) > 1 and not o.unit: FAIL("scope", f"{len(units)} new strips in one PR ({', '.join(units)}): one strip per PR")
     for t in units: check(t)
-    if not units: print("no new strip in this branch: only the file rules were checked")
+    if not units: print("no new strip in this branch: engine/tooling PR, shared hard rules checked")
     print("\n".join(fails + warns)); print(f"check_map_pr: {len(fails)} failures, {len(warns)} warnings"); sys.exit(1 if fails else 0)

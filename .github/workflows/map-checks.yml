@@ -35,7 +35,10 @@ jobs:
       - name: Engine compiles for the web
         run: em++ -std=c++17 -fsyntax-only -Wno-deprecated-declarations src/gtams.cpp
       - name: Queries, shops, GPS graph, dead ends, seals, paving, soft wall
-        env: { QA_STEP: "6" }
+        # QA_STEP=128 keeps the whole-map query_audit (indexed == exact at every sampled point) inside
+        # the 40-minute job cap on the 4-core runner: the grown map at step 6 (~874k points) timed out.
+        # Dense audits of one area: QA_BOX=x0,z0,x1,z1 QA_STEP=1.5 tools/harness/run.sh query_audit
+        env: { QA_STEP: "128" }
         run: |
           tools/harness/run.sh | tee gates.txt; rc=${PIPESTATUS[0]}
           { echo '```'; grep -v undrawn gates.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

@@ -574,9 +574,11 @@ Open in row 1: ~~Concertgebouw~~ **built 2026-12-31** (build 54ffcc7c017b, DEV.m
 Openluchttheater as landmarks; Okura tower and Hilton.
 The supermarkets the game adds in gaps are never renamed or dropped by a longer map (`bake_gtams_boards.py`).
 
-**Roadmap (tooling, user 2026-12-31):** scope `query_audit` to one area with `QA_BOX=x0,z0,x1,z1` so a
-strip or an area of interest can be validated in minutes with readable output; until then the whole-map
-audit is an extreme-case tool only, and build + smoke + the user's look on 8777 is the standing gate.
+**Tooling (2027-01-01, built on `perf/render-optimization`):** `QA_BOX=x0,z0,x1,z1` scopes `query_audit`
+to one area (`QA_BOX=-60,-60,60,60 QA_STEP=1.5 tools/harness/run.sh query_audit`), and CI runs the whole
+map at `QA_STEP=128` (step 6 timed out the 40-minute job at the grown map). `tools/audit_tile_scans.py`
+scans statically for the §7.1a tile-cost shapes; `check_map_pr.py` treats a PR that adds no new strip as
+an engine/tooling PR: the hard shared rules apply, the "a strip only adds" limits do not.
 
 **Radio display (user, 2026-12-31, to do):** the game radio announces a station in the big banner at the top, the online radio in a small one
 at the bottom. Make them one:
@@ -1240,8 +1242,11 @@ where it was: its only free qualifying wall is on the wrong (odd) side of Damstr
   **The whole-map query audit is for extreme cases only (user, 2026-12-31):** at the grown map it ran for
   an hour on half the cores and its output is unmanageable; agree with the user before ever running it.
   The standing gate for a change is `./build.sh wasm` plus `tools/shots/smoke.sh`, then the user looks at
-  it on 8777. Scoping the audit to one area (`QA_BOX=x0,z0,x1,z1`) is on the roadmap below; until it
-  exists, a strip is validated by smoke and the retail gate, not by the whole-map audit.
+  it on 8777. **Scoped audit (2027-01-01, built):** `QA_BOX=x0,z0,x1,z1` audits one area at a dense
+  step (`QA_BOX=-60,-60,60,60 QA_STEP=1.5 tools/harness/run.sh query_audit`); CI runs the whole map at
+  `QA_STEP=128` (step 6 timed out the 40-minute job at the grown map). `tools/audit_tile_scans.py`
+  statically scans for the §7.1a tile-cost shapes. A strip is still validated by smoke and the retail
+  gate first; use `QA_BOX` when a query change needs the proof.
 - `diff.sh [ref]` — rebuilds `ref` (default `main`) and the working tree, diffs every query
   answer and replays the real per-tile storefront pass; **fails on any change inside the
   pure-Nieuwmarkt zone**. Run it before every PR that touches `query.inc`, `kit.inc` or data.
