@@ -35,7 +35,7 @@ import path from 'node:path';
 
 const STATE_DIR = path.join(os.tmpdir(), 'gtams-shot');
 const STATE = path.join(STATE_DIR, 'session.json');
-const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME = process.env.CHROME || (process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : '/usr/bin/chromium');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const T0 = Date.now();
 
@@ -82,8 +82,10 @@ async function launchChrome() {
   const [W, H] = opt.size.split('x').map(Number);
   fs.mkdirSync(STATE_DIR, { recursive: true });
   const prof = fs.mkdtempSync(path.join(STATE_DIR, 'prof-'));  // fresh profile: no stale service-worker cache
-  const gl = opt.swiftshader ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'];
-  const proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, `--window-size=${W},${H}`, ...gl,
+  const angle = process.platform === 'darwin' ? 'metal' : 'vulkan';  // macOS: Metal; Linux/containers: Vulkan (Mesa/RADV)
+  const gl = opt.swiftshader ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [`--use-angle=${angle}`, '--enable-gpu', '--ignore-gpu-blocklist'];
+  const ns = process.platform === 'darwin' ? [] : ['--no-sandbox'];  // inside a container there is no sandbox user
+  const proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${prof}`, `--window-size=${W},${H}`, ...gl, ...ns,
     '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--mute-audio', '--autoplay-policy=no-user-gesture-required',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', 'about:blank'],
     { stdio: 'ignore', detached: true });
