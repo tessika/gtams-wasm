@@ -2157,10 +2157,10 @@
         worldRadio.unlock();
       }
       ['keydown', 'pointerup'].forEach(function (t) { window.addEventListener(t, resumeWorldRadio); });
-      // B turns the dial at the wheel only; on foot it is the tape, as always.
+      // B turns the dial on any ride (cars, motors and bicycles alike); on foot it is the tape, as always.
       function onlineDial() {
         const st = Module._wasm_state(), mode = (st >> 2) & 7;
-        return !!worldRadio && worldRadio.on && (mode === 2 || mode === 3) && !(st & 32);
+        return !!worldRadio && worldRadio.on && (mode === 2 || mode === 3);
       }
       function hushWorldRadio() { if (worldRadio) worldRadio.hush(audioMuted || asleep); }
       // QUIT in the game (user, 2027-01-01): close the internet stream at once, and let it be
