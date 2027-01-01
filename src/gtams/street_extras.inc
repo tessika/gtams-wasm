@@ -130,8 +130,77 @@ void gtamsSabFurniture(float x0, float x1, float z0, float z1) {
       }
     }
 }
+// ---- The end blocks of Sint Antoniesbreestraat (issues #26 / #28, the reporters' photos): the white concrete
+// frames, the balconies and the colonnaded ground floors of the blocks that look onto the street. The baked masses
+// keep their collision; this dresses only the wall faces that face the street between z 195 and 350, proud of them
+// like every facade overlay. Nothing stands on the pavement: the balcony slabs are above head height.
+void gtamsSabFronts(float x0, float x1, float z0, float z1) {
+  vec2 cl[512];
+  int cln = 0;
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int i = 0; i < u.wayN && cln < 512; i++) {
+      const GtamsWay &w = u.ways[i];
+      if (w.kind != 4 || !w.name || strcmp(w.name, "Sint Antoniesbreestraat")) continue;
+      for (int k = 0; k + 1 < w.n && cln < 512; k++) {
+        const vec2 a = w.p[k], b = w.p[k + 1], d = b - a;
+        const float L = len(d);
+        if (L < 1.f) continue;
+        for (float s = 0; s <= L && cln < 512; s += 2.f) cl[cln++] = a + d * (s / L);
+      }
+    }
+  auto atStreet = [&](vec2 p) {
+    for (int i = 0; i < cln; i++)
+      if (len(cl[i] - p) < 13.f) return true;
+    return false;
+  };
+  const Finish white = S(0xd9d6cd, M_PLAIN, .7f), glass = S(0x223139, M_WINDOW, .45f), rail = S(0x9aa0a4, M_METAL, .5f);
+  const float fl[4] = {4.5f, 7.6f, 10.7f, 13.8f};
+  int walls = 0;
+  for (const GtamsUnit &u : GTAMS_UNITS)
+    for (int mi = 0; mi < u.massN && walls < 8; mi++) {
+      const GtamsMass &b = u.masses[mi];
+      if (b.h < 9.f || b.h > 19.f) continue;
+      for (int i = 0; i < b.n && walls < 8; i++) {
+        const vec2 a = b.p[i], c = b.p[(i + 1) % b.n], d = c - a;
+        const float L = len(d);
+        if (L < 10.f) continue;
+        const vec2 mid = (a + c) * .5f;
+        if (mid.y < 195 || mid.y > 350 || !atStreet(mid)) continue;
+        vec2 n{-d.y / L, d.x / L};
+        if (gtamsInsideMass(mid.x + n.x * 2.5f, mid.y + n.y * 2.5f)) n = n * -1.f;
+        if (gtamsInsideMass(mid.x + n.x * 2.5f, mid.y + n.y * 2.5f) || gtamsClubFront(mid, 4)) continue;
+        walls++;
+        const vec2 t = d * (1.f / L);
+        MB m = facade({a.x + n.x * GTAMS_FACADE_OUT, 0, a.y + n.y * GTAMS_FACADE_OUT}, {t.x, 0, t.y}, {n.x, 0, n.y});
+        const float H = b.h;
+        m.st = white;  // the ground floor: piers under a fascia band, dark glass behind them
+        for (float s = 0; s + 1.1f < L; s += 3.6f) m.bbox({s, 0, 0}, {s + 1.1f, 4.3f, .26f});
+        m.st = glass;
+        for (float s = 0; s + 1.1f < L; s += 3.6f) gfRect(m, s + 1.1f, .12f, s + 3.6f > L ? L : s + 3.6f, 3.9f, .05f);
+        m.st = white;
+        m.bbox({0, 3.9f, 0}, {L, 4.5f, .26f});
+        for (float s = 0; s < L; s += 3.2f) m.bbox({s, 4.5f, 0}, {s + .5f, H, .16f});  // the white piers above
+        for (int f = 0; f < 4 && fl[f] + .5f < H; f++) m.bbox({0, fl[f], 0}, {L, fl[f] + .5f, .14f});
+        for (int f = 1; f < 3; f++) {  // balconies on the two middle floors, every third bay
+          const float y = fl[f] + .5f;
+          for (float s = 1.f; s + 3.2f < L; s += 9.6f) {
+            const float xa = s, xb = s + 2.7f;
+            m.st = white;
+            m.bbox({xa, y - .14f, 0}, {xb, y, .95f});
+            m.st = rail;
+            m.bbox({xa, y + .95f, .8f}, {xb, y + 1.05f, .95f});
+            m.bbox({xa, y + .5f, .8f}, {xb, y + .58f, .95f});
+            for (float p = xa + .2f; p + .07f < xb; p += 1.5f) m.bbox({p, y, .8f}, {p + .07f, y + 1.f, .95f});
+          }
+        }
+        m.st = white;
+        m.bbox({0, H, 0}, {L, H + .85f, .16f});  // the parapet
+      }
+    }
+}
 void gtamsStreetExtras(float x0, float x1, float z0, float z1) {
   gtamsSabFurniture(x0, x1, z0, z1);  // the bike rows of Sint Antoniesbreestraat
+  gtamsSabFronts(x0, x1, z0, z1);     // the white frames of its end blocks
   auto owned = [&](vec2 p) { return p.x >= x0 && p.x < x1 && p.y >= z0 && p.y < z1; };
   const vec2 mid{(x0 + x1) * .5f, (z0 + z1) * .5f};
   if (mid.x > -130 && mid.x < 110 && mid.y > -110 && mid.y < 150 && !gtamsRedLight(mid.x, mid.y)) return;
