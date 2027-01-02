@@ -416,6 +416,28 @@ player, never two buses within 22 m at spawn); the UNEMPLOYED career (a `GTAMS_C
 between stops; boats on the larger canals and near Centraal; Museumplein set pieces ("I amsterdam");
 coffeeshops, hotels and attractions per strip; expansion into West.
 
+**Transit roadmap (user, 2027-01-02): the right GVB lines and the major stations, for later.** Game
+metres from §5: `x = (lon - 4.90035001) * 68105`, `z = (52.37273789 - lat) * 111278`. Real coordinates
+to be re-verified against OSM/GVB on pickup; the buses in `transit.inc` are fictionalised routes snapped
+to baked streets anyway (line 16 is the Centraal-Muntplein test line), so a new line is a `GtamsBusLine`
+with its two stops along the corridor, not a copy of a real timetable.
+
+- **Station Sloterdijk** (train + metro), real (52.3890, 4.8350) = game (-4452, -1808): just past
+  `MAP_Z0`, the upper boundary of the area. Complex station and big buildings — **its own branch, later**
+  (user 2027-01-02); already queued with C-38/C-39 in §7.2h and as a landmark to model in §1.7 above.
+- **Station Lelylaan** (train + metro), real (52.3866, 4.8466) = game (-3659, -1542): inside the bounds,
+  in the unbuilt band west of C-37/C-42. Add when that band bakes.
+- **Station Amstel** (train + metro), real (52.3480, 4.9180) = game (+1203, +2760): past `MAP_X1`, the
+  east edge — when the map grows east. Centraal is done (landmark, fast travel, metro board).
+- **Metro majors missing on the already-built map:** Bos & Lommer (line 50), real (52.3823, 4.8417) =
+  game (-3986, -1062), inside the built C-54 band (postcode 1063 complete); Van der Madeweg to verify.
+  These belong on the existing map now and are the first implementation candidates, pending the user's
+  go-ahead; they ride `tools/bake_gtams_metro.py` + `metro_kit.inc` like the seven boards that exist.
+- **GVB lines as the city expands:** (a) the west corridor Centraal - Bos en Lommerplein - Slotermeer -
+  Sloterdijk (the ring-west and Slotermeerlaan corridor); (b) Haarlemmerweg / Westerpark north-south
+  (C-38/C-39 when baked); (c) the south-west holes C-52/C-53 when baked; (d) the Amstel corridor when the
+  east grows. Each joins `transit.inc` with real line numbers verified at pickup.
+
 **Delivery story reform and expansion (user, 2027-01-01).** The food-delivery and coffeeshop pickup spots are often
 invisible or spawn inside a building. Every story pickup/delivery spot must sit ON the street, in front of its front,
 and the story itself needs a reform pass (the delivery mode in particular). The places come from `careers.inc`: roadie
