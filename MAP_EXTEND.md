@@ -1058,6 +1058,12 @@ come back as fix commits on the same branch (re-bake; never patch generated data
   from `GTAMS_INN0`, and it owns its frontage.
 - **Don't build a `facade()` frame from an edge tangent** — on clockwise footprints (about half
   the C-units) it mirrors the board; 69 boards came out backwards.
+- **Don't write world-space landmark geometry through a `facade()` mesh** — `MB::vert` transforms
+  every input by the mesh frame, so map-coord primitives (`lmRoof`, caps fed map coords, ridge
+  spires) written through a facade frame get transformed twice and land somewhere else entirely:
+  the Concertgebouw hall roof did exactly that onto Damrak (the 2027-01-02 P1 floating sheet).
+  World metres belong to an identity `mb()`; only facade-local coords (`gfRect`/`gfBand` inside a
+  facade) belong to the facade mesh.
 - **Don't hand-edit generated `*_data.inc` or `retail.inc`** — the next re-bake silently undoes
   it (`48a8aca`, `ac90e8b` undone by `910fe47`).
 - **Don't bake one crossing as parallel lane decks** — overlapping arches make false floors and

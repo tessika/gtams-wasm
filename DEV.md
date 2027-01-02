@@ -1553,6 +1553,41 @@ other direction. `anew()` now places the hero at `GTAMS_SPAWN` with the same fre
 pattern resume uses, before `start(false)`; bundle b3adeba38320. Lesson: a placement constant is
 only as strong as every path that places - grep for the fallbacks, not just the reads.
 
+### 7.2l The floating sheet over Damrak (2027-01-02, P1, user report)
+
+**Symptom.** A few seconds after load (variable), a giant dark faceted sheet with a pointed "tail"
+hangs over Damrak beside the clock tower; no collision under it (the dump's solids stay clean); it
+ruins the street view. Reproduced headless at the reporter's coordinates within 90 s.
+
+**The hunt (all temporary instrumentation, none of it committed).** A ring buffer logging every
+tile commit with the world bbox of its kit mesh (near, far, glass, post-cook) exposed through the
+debug dump; an A/B draw flag hiding the near meshes versus the far/page ones; a per-tile scan for
+stray vertices over the Damrak column in tiles baked far away from it; and a call-site trap inside
+`lmConcertgebouw`. What the data said, in order: the sheet's triangles live only in the far/page
+buffers (hiding them removes it, hiding near keeps it); every Damrak tile kit is provably clean
+(41k logged boxes, none over the probe column); and the Museumplein block tiles (org −1520..−1440
+× 1760..1840) carry a slate-coloured (0x47505a, M_ROOF) fragment at Damrak coords, y 17-26 — the
+Concertgebouw hall roof, baked into kits two kilometres from where it should be.
+
+**Root cause.** `lmConcertgebouw` builds its front through a facade-frame mesh (`facade(...)`,
+origin at the front's A corner, basis along/normal to it). Its hall block then called
+`lmRoof(m, …)` and wrote the gold ridge spire through that same facade-frame mesh with
+world-metre coordinates. `MB::vert` transforms every input by the mesh frame, so the roof was
+transformed a second time and landed over Damrak; being baked into every far kit of the block, it
+appeared exactly when the far-march streamed those tiles in — hence "a few seconds after load",
+variable per session, far-only, no collision, black backfaces from below. Every other landmark
+builder passes an identity mesh (`mb()`) to `lmRoof`; only this call site did not.
+
+**Fix.** The hall block writes through `MB r = mb()` (landmarks.inc, `lmConcertgebouw`), like
+every other builder; the facade mesh keeps only facade-local coords. Verified: the 90 s repro at
+the reporter's coordinates is clean, a distance view shows the hall roof and spire back on their
+ridge at Museumplein, smoke PASS. Recorded as a rule in MAP_EXTEND.md §15 (world-space landmark
+geometry through an identity mesh, never a facade frame).
+
+**Lesson.** A mesh frame transforms everything written through it; suspect the transform chain
+before the data when geometry shows up "somewhere else". And when a stray sheet appears, the
+commit-box ring plus an A/B near/far draw flag narrows it to one path in two builds.
+
 ### 7.6 DEV NOTE — recycle the unused districts (standing guidance)
 
 The fork still contains three fully built districts we are not using: New Jersey,
