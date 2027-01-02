@@ -992,13 +992,17 @@
       for (const GtamsCorner &q : GTAMS_CORNERS)
         if (float u = 0; gtamsSegDist(q.a.x, q.a.y, a, c, u) < .3f && gtamsSegDist(q.b.x, q.b.y, a, c, u) < .3f) return;  // that wall is spoken for
       if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) return;
+      // The Plein '40-'45 square (user 2027-01-02): a shopping square in the garden-city west, so its
+      // ring wears shopfronts on every wall that looks onto the open ground — carriageway or trade
+      // board or not. Sheds and low houses stay as they are.
+      const bool plein = b.h >= 7.f && gtamsFacesPlein4045(mid, out);
       // Wide streets set their buildings back from the ribbon (Damrak's walls sit ~20 m out);
       // the gate reaches that far so a wall facing a real street still wears a storefront.
       // A pedestrian shopping street (Kalverstraat, Nieuwendijk, the Negen Straatjes' ends) has no carriageway: there a
       // wall counts when a real business stands at it.
       const bool walkStreet = gtamsWayWidthAt(out.x, out.y, 2) >= 3.2f && gtamsTradeBoard(mid, 0) >= 0;
-      if (gtamsStreetDist(out.x, out.y) > (small ? std::min(streetReach, 9.f) : streetReach) && !walkStreet) return;  // no shops in a Jordaan courtyard
-      if (gtamsStreetCorridor(out.x, out.y) < (walkStreet || (small && gtamsTradeBoard(mid, 0) >= 0) ? 4.6f : shopCorridorMin)) return;
+      if (!plein && gtamsStreetDist(out.x, out.y) > (small ? std::min(streetReach, 9.f) : streetReach) && !walkStreet) return;  // no shops in a Jordaan courtyard
+      if (!plein && gtamsStreetCorridor(out.x, out.y) < (walkStreet || (small && gtamsTradeBoard(mid, 0) >= 0) ? 4.6f : shopCorridorMin)) return;
       float shopW = std::min(w - .3f, small ? 5.4f : 7.2f);
       // A closed courtyard wears its garden, not a shopfront: ask just in front of the wall, at three
       // points along it (a board is wide; a garden under any third of it hides the board).
@@ -1032,7 +1036,7 @@
       if (cf >= 0 && !oneFront(b, mid)) cf = -1;
       if (cf < 0 && gtamsRedLight(mid.x, mid.y) && gfHash(b.seed, e + 31u) % 100 < 72) return;  // De Wallen: red windows instead (red.inc)
       if (cf < 0 && gtamsOnHomeStreet(mid, inward)) return;
-      if (cf < 0 && gtamsGardenCity(mid.x, mid.y) && !gtamsTradeNear(mid, 16.f)) return;  // the post-war west: flats, a shop only where there is one
+      if (cf < 0 && !plein && gtamsGardenCity(mid.x, mid.y) && !gtamsTradeNear(mid, 16.f)) return;  // the post-war west: flats, a shop only where there is one
       if (cf >= 0) fascia = cf;
       shopLite(m, 0, shopW, std::min(b.h, 12.f), fascia, 0xc8b8a0, b.seed * 17 + e);
       gtamsShopsAt.push_back({mid, inward, shopW, fascia});
@@ -1049,7 +1053,7 @@
       return s >= 0 && gtamsCoffeeWall(s) == &b;
     };
     // Budget per tile: the dense corridor fills every viable front, a normal tile keeps its ten.
-    const int cap = gtamsCorridorDense((x0 + x1) * .5f, (z0 + z1) * .5f) ? 48 : gtamsJordaan((x0 + x1) * .5f, (z0 + z1) * .5f) ? 24 : 10;
+    const int cap = gtamsCorridorDense((x0 + x1) * .5f, (z0 + z1) * .5f) ? 48 : gtamsJordaan((x0 + x1) * .5f, (z0 + z1) * .5f) ? 24 : gtamsPlein4045Ring((x0 + x1) * .5f, (z0 + z1) * .5f) ? 24 : 10;
     // One pass per area, in registry order; each area's own cap and street reach (GTAMS_UNITS).
     for (const bool coffee : {true, false})
     for (const GtamsUnit &u : GTAMS_UNITS) {

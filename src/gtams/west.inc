@@ -274,6 +274,7 @@ void gtamsMarketStall(vec2 c, float yaw, int kind, bool fine) {
                                        {0xd8c08a, 0xb88a4a, 0xe8d8a8, 0xc89a5a, 0x9a6a34, 0xe0c890},   // bread, nuts, cheese
                                        {0xc8d0d4, 0xe8e8e4, 0xd89a8a, 0xb8c4c8, 0xe0b0a0, 0xa8b4ba}};  // fish on ice
   const int g = kind & 3;
+  const int role = kind >> 8;  // 1 flowers, 2 food: the square recycles its flower market and food stalls (user 2027-01-02)
   MB m = mb();
   m.X = mAt({c.x, .03f, c.y}, yaw);
   m.st = S(0x9aa0a4, M_METAL, .5f);
@@ -288,12 +289,39 @@ void gtamsMarketStall(vec2 c, float yaw, int kind, bool fine) {
   }
   m.st = S(g == 1 ? 0x35506a : 0x3f6b3c, M_CLOTH, .9f);
   m.bbox({-1.85f, 0, -.35f}, {1.85f, .82f, .95f});
-  for (int i = 0; i < 6; i++) {
-    m.st = S(goods[g][(i + kind) % 6], g == 1 ? M_CLOTH : M_PLAIN, .8f);
-    const float x = -1.55f + i * .62f, h = .08f + .05f * ((i * 7 + kind) % 3);
-    m.bbox({x - .27f, .82f, .32f}, {x + .27f, .84f + h, .9f});
-    if (fine) m.st = S(goods[g][(i + kind + 3) % 6], g == 1 ? M_CLOTH : M_PLAIN, .8f), m.bbox({x - .27f, .82f, -.3f}, {x + .27f, .92f + h, .26f});
-    if (fine && g == 1) m.bbox({x - .2f, 1.25f, -.98f}, {x + .2f, 2.2f, -.92f});  // on hangers along the back
+  if (!role) {
+    for (int i = 0; i < 6; i++) {
+      m.st = S(goods[g][(i + kind) % 6], g == 1 ? M_CLOTH : M_PLAIN, .8f);
+      const float x = -1.55f + i * .62f, h = .08f + .05f * ((i * 7 + kind) % 3);
+      m.bbox({x - .27f, .82f, .32f}, {x + .27f, .84f + h, .9f});
+      if (fine) m.st = S(goods[g][(i + kind + 3) % 6], g == 1 ? M_CLOTH : M_PLAIN, .8f), m.bbox({x - .27f, .82f, -.3f}, {x + .27f, .92f + h, .26f});
+      if (fine && g == 1) m.bbox({x - .2f, 1.25f, -.98f}, {x + .2f, 2.2f, -.92f});  // on hangers along the back
+    }
+  } else if (role == 1) {  // flowers: stepped crates of tulips, the Bloemenmarkt's show on a market stall
+    static const unsigned tulip[] = {0xf2c81e, 0xd8301f, 0xe8622a, 0xd84a8a, 0xf0ece0, 0x7a2f8a};
+    for (int j = 0; j < 3; j++) {
+      const float y = .84f + .26f * j, z = .78f - .4f * j;
+      m.st = S(0x8a6a42, M_WOOD, .85f);
+      m.bbox({-1.7f, y - .24f, z - .17f}, {1.7f, y, z + .17f});
+      for (int i = 0; i < 9; i++) {
+        const float x = -1.5f + 3.f * (i + .5f) / 9;
+        m.st = S(0xf1eee6, M_PLAIN, .85f);
+        m.cyl({x, y, z}, {x, y + .18f, z}, .07f, .12f, 6, false);
+        m.st = S(0x4f8a34, M_PLAIN, .9f);
+        m.cyl({x, y + .16f, z}, {x, y + .24f, z}, .1f, .12f, 6, false);
+        m.st = S(tulip[(i / 3 + j * 2 + kind) % 6], M_PLAIN, .7f);
+        m.ball({x, y + .29f, z}, {.13f, .1f, .13f}, 6, 4);
+      }
+    }
+  } else {  // food: a pot steaming at one end, warm loaves stacked at the other
+    m.st = S(0x9aa0a4, M_METAL, .45f, 0, .6f);
+    m.cyl({-1.25f, .82f, -.05f}, {-1.25f, 1.42f, -.05f}, .3f, .34f, 10, false);
+    m.st = S(0x6a4a32, M_WOOD, .8f);
+    m.ball({-1.25f, 1.46f, -.05f}, {.34f, .08f, .34f}, 10, 5);
+    for (int i = 0; i < 6; i++) {
+      m.st = S(i & 1 ? 0xb08a52 : 0xc89a5a, M_PLAIN, .8f);
+      m.ball({.15f + (i % 3) * .55f, .9f + (i / 3) * .18f, .45f - (i % 2) * .3f}, {.2f, .12f, .14f}, 8, 5);
+    }
   }
   if (fine) solid(SOL_BOX, {c.x, 0, c.y}, {2.f, 0, 1.05f}, yaw, 0, 2.2f, 2.2f, SF_WOOD, true);
 }
@@ -355,7 +383,10 @@ void gtamsPlein4045(float x0, float x1, float z0, float z1, bool fine) {
       if (i == 8) continue;  // the cross aisle
       const vec2 p = A + u * (10.f + i * 4.8f) + v * (7.f + row * 11.5f);
       if (!in(p) || gtamsInsideMass(p.x, p.y) || gtamsInWater(p.x, p.y) || gtamsInCarriage(p.x, p.y, -2.2f)) continue;
-      gtamsMarketStall(p, yaw + (row & 1 ? PI : 0), row * 5 + i * 3 + i / 4, fine);
+      int kind = row * 5 + i * 3 + i / 4;
+      if (i % 6 == 2) kind |= 1 << 8;       // a flower stall among them, as on the Bloemenmarkt
+      else if (i % 9 == 5) kind |= 2 << 8;  // and the food stalls the square recycles
+      gtamsMarketStall(p, yaw + (row & 1 ? PI : 0), kind, fine);
     }
   if (!fine) return;
   for (int i = 0; i < 12; i++) {  // trees and benches on both long sides

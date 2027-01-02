@@ -1126,6 +1126,22 @@ static bool gtamsBridgeRail(const GtamsBridge &self, vec2 e, vec2 out) {
 static bool gtamsStationMouth(float x, float z) { return x > -230 && x < -20 && z > -605 && z < -425; }
 // The post-war garden city west of the ring railway: its own house fronts and roofs (west.inc), hardly any shops.
 static bool gtamsGardenCity(float x, float z) { return x < -3942.f && z < 1200.f; }
+// The Plein '40-'45 shopping square (user 2027-01-02): a busy market square and shopping centre in the
+// post-war west. Its ring of blocks wears shopfronts on every wall that looks onto the open square,
+// whether or not a carriageway or a trade board stands there; the crowd there is a market's crowd.
+static bool gtamsPlein4045Ring(float x, float z) { return x > -5480.f && x < -5200.f && z > -910.f && z < -600.f; }
+// Whether a wall at `out` (2.2 m off the wall's mid) looks onto the square's open ground: nothing
+// solid between it and the square's heart. A back wall to another block is not a shop front.
+static bool gtamsFacesPlein4045(vec2 mid, vec2 out) {
+  if (!gtamsPlein4045Ring(mid.x, mid.y)) return false;
+  const vec2 c{-5345.f, -760.f}, d = c - out;
+  const float L = len(d);
+  if (L < 8.f) return true;
+  const vec2 u = d * (1.f / L);
+  for (float r = 4.f; r < L - 5.f; r += 5.f)
+    if (gtamsInsideMass(out.x + u.x * r, out.y + u.y * r)) return false;
+  return true;
+}
 // The Bloemenmarkt: a closed row of glasshouses on pontoons in the Singel, from the Koningsplein to the Muntplein. One bay is one
 // gable: a its west end on the edge of the quay, t the way east, L its width, D how far it comes onto the quay. The row counts as
 // built (gtamsInsideMass), so trees, lamps, bikes and stands keep clear of it. Drawn in bloemenmarkt.inc.
