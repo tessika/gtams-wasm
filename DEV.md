@@ -1621,9 +1621,13 @@ were still garden-city shells. Sources: the centre's own site (winkelcentrum-ple
 indoor centre with underground parking and its tenant list) and the brand pages (action.com,
 jumbo.com).
 - `gtamsPleinMall` (west.inc), on the four masses inside `gtamsPleinMallMass` (query.inc): a
-  ground-floor glazing band with a post every three metres, a fascia line at the shop head, an
-  entrance portal with canopy where an edge runs long, a high clerestory strip and a parapet with
-  coping over the flat roof. Party walls are never dressed.
+  parapet and coping over the flat roof, so the block reads as one building. Party walls are never
+  dressed. The ground floor belongs to the shop systems already there (the joinery of `gtamsShops`
+  and the branded fronts of the retail rows) — a first attempt dressed the walls itself and
+  corrupted the map: an end-anchored facade frame mirrored bands backwards past corners into
+  De Vlugtlaan, and a second band interpenetrated the joinery. Roofline-only is the safe form until
+  a reviewed mall dress pass lands (anchor any future wall band at the edge's centre, like the
+  joinery does).
 - `house_fronts.inc` skips those masses: no garden-city doors or balconies on a shopping centre.
 - Jumbo's row added to retail_placements.json (Plein '40-'45 12, keep) and re-placed; Action was
   already there at 13, with Etos, Hema, H&B and the rest on Joop van Weezelhof.
