@@ -1047,7 +1047,9 @@ come back as fix commits on the same branch (re-bake; never patch generated data
 - **Don't hoist box-index offsets out of the push loop** — every offset stayed 0 and all units
   were tested against Nieuwmarkt's boxes; fronts vanished silently.
 - **Don't widen a global gate** (reach, corridor give-up, `GTAMS_WAY_PAD`) to fix one area — it
-  treats a symptom and re-shapes every street, Nieuwmarkt included (`be16f8b`).
+  treats a symptom and re-shapes every street, Nieuwmarkt included (`be16f8b`). Scope the
+  exception instead: an area predicate checked per wall (`gtamsFacesPlein4045` for the Plein '40-'45
+  ring, 2027-01-02), so the rest of the map keeps its gates exactly as they were.
 - **Don't trust `tools/gtams_place.py` as the engine** — it skips C06/C10, has a 14 m give-up,
   no box index, and passes `keep: true` rows unchecked; "placed" is not "drawn".
 - **Don't anchor on a party wall or a short edge** — the front never draws, or draws inside the

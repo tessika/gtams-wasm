@@ -1588,6 +1588,33 @@ geometry through an identity mesh, never a facade frame).
 before the data when geometry shows up "somewhere else". And when a stray sheet appears, the
 commit-box ring plus an A/B near/far draw flag narrows it to one path in two builds.
 
+### 7.2m Plein '40-'45 is a shopping square, not a residential one (2027-01-02, user)
+
+**Report.** The square read as a residential plaza: post-war garden-city blocks with front doors,
+no shops on the ring, a quiet crowd. The user: it is a shopping mall and a busy Turkish-area square —
+shops around it, the market in front recycling flower-market and food stalls, women with headscarves
+and prams about.
+
+**What changed (branch `fix/plein-40-45`).**
+- `query.inc`: `gtamsPlein4045Ring` (the ring box x −5480..−5200, z −910..−600) and
+  `gtamsFacesPlein4045` (a wall looks onto the square when nothing solid stands between it and the
+  square's heart at −5345,−760). Back walls to another block are not shop fronts.
+- `kit.inc` `gtamsShops::place`: the plein ring bypasses the carriageway-distance and corridor
+  gates and the garden-city "a shop only where there is one" gate for walls that face the square;
+  masses under 7 m (the sheds) stay plain. The tile cap lifts to 24 inside the ring so the whole
+  ring dresses in one pass. The shop joinery and the house fronts' plain ground floor then follow
+  from the existing `gtamsShopMids` chain — no new geometry system.
+- `west.inc`: market stalls gain two roles in the high bits of `kind` — 1 flowers (stepped crates
+  of tulips, recycled from the Bloemenmarkt's `gtamsBloomShow`), 2 food (a steaming pot and warm
+  loaves); the plein field deals them a stall in six and a stall in nine.
+- `gtams.cpp`: `bustle()` gives the ring its own market crowd (day .72, evening .80); `cast()`
+  raises the pram roll inside the ring (`u > .68`) and puts headscarves on its women
+  (`hatT = 5` + `WR_SCARF`, the headcloth `riyadhLook` already wears).
+- Verified: shopfronts, fascias and A-boards on the ring at street level; flower and food stalls in
+  the field; smoke PASS. The crowd itself cannot be seen in `shot.mjs` stills — a teleported view
+  never runs `Life::poll`, and the control at Nieuwmarkt is equally empty — so the NPC mix waits
+  for a walk-through.
+
 ### 7.6 DEV NOTE — recycle the unused districts (standing guidance)
 
 The fork still contains three fully built districts we are not using: New Jersey,
