@@ -32033,6 +32033,7 @@ struct World {
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsPlein4045(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsPleinMall(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsCuypMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
@@ -32123,6 +32124,7 @@ struct World {
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsPlein4045(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsPleinMall(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsCuypMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
@@ -32251,6 +32253,7 @@ struct World {
         k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
         k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsPlein4045(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsPleinMall(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsCuypMarket(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, false);
@@ -56049,8 +56052,11 @@ struct Life {
       const bool heart = station || gtamsNearBloom(p.x, p.z) || gtamsNearCuyp(p.x, p.z) || leidseplein || rembrandtplein || gtamsOnDam(p.x, p.z) || Kit::gtamsCorridorDense(p.x, p.z);
       // The big parks fill up by day (joggers, strollers, picnics) and empty after dark.
       const bool park = !heart && gtamsInPark(p.x, p.z);
+      // The Plein '40-'45 shopping square (user 2027-01-02): a market's crowd by day and evening.
+      const bool plein = gtamsPlein4045Ring(p.x, p.z);
       if (gtamsRedLight(p.x, p.z)) return hourly(h, .66f, 1.f, .82f) * (1 - .28f * gEnv.rain);  // De Wallen is full from dusk until the small hours
       a = heart  ? hourly(h, .80f, .90f, .34f)
+          : plein ? hourly(h, .72f, .80f, .30f)
           : park ? hourly(h, .82f, .52f, .03f)
           : gtamsOnSquare(p.x, p.z) ? hourly(h, .62f, .70f, .22f)
           // The quiet residential west (user, 2027-01-01): fewer strollers on the small streets;
@@ -56309,6 +56315,7 @@ struct Life {
     const int ds = districtAt(p), kind = at(n.link).kind;
     const float h = gEnv.hour, u = r.f();
     const bool light = h > 6.2f && h < 20, times = ds == DS_THEATER && p.x > 200;
+    const bool plein = gtamsPlein4045Ring(p.x, p.z);  // the shopping square: families and their prams (user 2027-01-02)
     n.want = r.r(1.05f, 1.62f);
     n.lat = clampf(n.lat, at(n.link).lo, at(n.link).hi);
     n.look = ds == DS_TAHLIA ? riyadhLook(r) : nightLook(r, p);
@@ -56344,11 +56351,17 @@ struct Life {
       n.pet = n.p + n.dir * .8f;
       n.petYaw = n.yaw;
       n.want = r.r(.95f, 1.2f);
-    } else if (u > (green || home ? .74f : .945f) && light) {
+    } else if (u > (plein ? .68f : green || home ? .74f : .945f) && light) {
       n.kit = KT_PRAM;
       n.look = citizenLook(r);
       n.look.bag = n.look.hold = 0;
       n.want = r.r(.95f, 1.2f);
+    }
+    if (plein && n.look.fem && r.chance(.55f)) {  // headscarves on the square's women, as riyadhLook wears its headcloth
+      n.look.hatT = 5;
+      n.look.hat = rgb(r.chance(.5f) ? 0x7a4a52 : r.chance(.5f) ? 0x3a5a6a : 0x5a6a4a);
+      n.look.wear |= WR_SCARF;
+      n.look.top2 = n.look.hat;
     }
     n.guts = r.f();
     n.jay = r.chance(.42f);

@@ -54,6 +54,7 @@ void gtamsHouseFronts(float x0, float x1, float z0, float z1, bool fine) {
       const GtamsMass &b = u.masses[i];
       if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;  // the owner tile dresses it
       if (b.h < 7.f || b.h > 34.f || gtamsLandmarkOf(b) >= 0 || (base && !gtamsRedLight(b.cx, b.cz))) continue;
+      if (gtamsPleinMallMass(b.cx, b.cz)) continue;  // the shopping centre wears its retail outside (west.inc)
       const bool garden = gtamsGardenCity(b.cx, b.cz);  // the post-war west has its own fronts and roofs (west.inc)
       if (garden && b.h < 16.f) gtamsGardenRoof(b);
       const bool ccw = gtamsArea(b.p, b.n) >= 0;
