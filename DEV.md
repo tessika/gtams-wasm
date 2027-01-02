@@ -1615,6 +1615,21 @@ and prams about.
   never runs `Life::poll`, and the control at Nieuwmarkt is equally empty — so the NPC mix waits
   for a walk-through.
 
+**The mall blocks (same day, user's second report).** The plaza read right; the buildings did not.
+The row at Plein '40-'45 12-13 (Jumbo, Action, Tanger above Jumbo) and the indoor centre's block
+were still garden-city shells. Sources: the centre's own site (winkelcentrum-plein4045.nl — an
+indoor centre with underground parking and its tenant list) and the brand pages (action.com,
+jumbo.com).
+- `gtamsPleinMall` (west.inc), on the four masses inside `gtamsPleinMallMass` (query.inc): a
+  ground-floor glazing band with a post every three metres, a fascia line at the shop head, an
+  entrance portal with canopy where an edge runs long, a high clerestory strip and a parapet with
+  coping over the flat roof. Party walls are never dressed.
+- `house_fronts.inc` skips those masses: no garden-city doors or balconies on a shopping centre.
+- Jumbo's row added to retail_placements.json (Plein '40-'45 12, keep) and re-placed; Action was
+  already there at 13, with Etos, Hema, H&B and the rest on Joop van Weezelhof.
+- Open: the interior is not modelled. Standing inside the block shows the shell (the user's second
+  dump camera sits inside the footprint); an interior hall is a later project, like the metro ride.
+
 ### 7.6 DEV NOTE — recycle the unused districts (standing guidance)
 
 The fork still contains three fully built districts we are not using: New Jersey,
