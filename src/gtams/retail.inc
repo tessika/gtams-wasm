@@ -935,6 +935,7 @@ static const GtamsRetail GTAMS_RETAIL[] = {
   {"osm-tourstickets-1064-834", "Tours & Tickets", "Leidsestraat 80", "Tours & Tickets", -1064.3f, 834.9f, 1, 0, 0},
   {"osm-captaincandy-597-498", "Captain Candy", "Kalverstraat 173", "Captain Candy", -597.6f, 498.5f, 1, 0, 0},
   {"osm-vans-622-474", "VANS", "Kalverstraat 166", "VANS", -622.8f, 474.7f, 1, 0, 0},
+  {"plein4045-jumbo-12", "Jumbo", "Plein '40-'45 12", "Jumbo", -5348.0f, -897.5f, 1, 0, 0},
   {"osm-action-5336--893", "Action", "Plein '40-'45 13", "Action", -5336.5f, -893.8f, 1, 0, 0},
   {"osm-action-2905--1277", "Action", "Amsterdam", "Action", -2905.7f, -1277.8f, 1, 0, 0},
   {"osm-action-2309-772", "Action", "Kinkerstraat 214", "Action", -2309.6f, 772.3f, 1, 0, 0},
@@ -1020,4 +1021,4 @@ static const GtamsRetail GTAMS_RETAIL[] = {
   {"fill-jumbo-1236--1136", "Jumbo", "Amsterdam", "Jumbo", -1236.4f, -1136.3f, 1, 0, 0},
   {"fill-albertheijn-3122-357", "Albert Heijn", "Amsterdam", "Albert Heijn", -3122.3f, 357.9f, 1, 0, 0},
 };
-static const int GTAMS_RETAIL_N = 1003;
+static const int GTAMS_RETAIL_N = 1004;

@@ -11948,6 +11948,19 @@
    "corridor": -1.0
   },
   {
+   "id": "plein4045-jumbo-12",
+   "brand": "Jumbo",
+   "address": "Plein '40-'45 12",
+   "sign": "Jumbo",
+   "x": -5348.0,
+   "z": -897.5,
+   "inside": 1,
+   "coverage": 0,
+   "status": 0,
+   "street": "Plein '40-'45",
+   "corridor": -1.0
+  },
+  {
    "id": "osm-action-5336--893",
    "brand": "Action",
    "address": "Plein '40-'45 13",
