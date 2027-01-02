@@ -1314,12 +1314,16 @@ void lmConcertgebouw(const GtamsMass &b, float x0, float x1, float z0, float z1,
   {
     const vec2 c{at(26.5f, -31.f)};  // centre of the hall's footprint
     const GtamsLmBox o = gtamsLmBoxOf(b);
-    m.st = slate;
-    lmRoof(m, b, o, 16.8f, 26.0f, 17.f, x0, x1, z0, z1, fine);
+    // The hall's roof and ridge spire are placed in world metres, so they need the identity frame:
+    // writing them through the facade frame `m` transformed them a second time and dropped the roof
+    // over Damrak, baked into every far kit of this block (the P1 floating sheet, 2027-01-02).
+    MB r = mb();
+    r.st = slate;
+    lmRoof(r, b, o, 16.8f, 26.0f, 17.f, x0, x1, z0, z1, fine);
     if (!fine || !lmIn(c, x0, x1, z0, z1)) return;
-    m.st = gold;  // the lyre's promise: a ball and spire on the ridge, over the hall
-    m.cyl({c.x, 25.4f, c.y}, {c.x, 26.6f, c.y}, .18f, .18f, 8);
-    m.ball({c.x, 26.8f, c.y}, {.42f, .5f, .42f}, 10, 7);
+    r.st = gold;  // the lyre's promise: a ball and spire on the ridge, over the hall
+    r.cyl({c.x, 25.4f, c.y}, {c.x, 26.6f, c.y}, .18f, .18f, 8);
+    r.ball({c.x, 26.8f, c.y}, {.42f, .5f, .42f}, 10, 7);
   }
   // the collision is still the footprint prism (the kit emits it); here only the front wall's own collision
   if (fine && lmIn({b.cx, b.cz}, x0, x1, z0, z1)) gtamsCollision(b.p, b.tri, b.tn, 0, HC);
