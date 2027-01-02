@@ -1130,6 +1130,11 @@ static bool gtamsGardenCity(float x, float z) { return x < -3942.f && z < 1200.f
 // post-war west. Its ring of blocks wears shopfronts on every wall that looks onto the open square,
 // whether or not a carriageway or a trade board stands there; the crowd there is a market's crowd.
 static bool gtamsPlein4045Ring(float x, float z) { return x > -5480.f && x < -5200.f && z > -910.f && z < -600.f; }
+// The Winkelcentrum Plein '40-'45 masses (user 2027-01-02): the indoor centre's block and its
+// anchor row at Plein '40-'45 12-13. Picked by position and height, not by index: four masses of
+// 12-16 m in the box south of the square. They wear a retail outside (west.inc gtamsPleinMall),
+// never the garden-city fronts.
+static bool gtamsPleinMallMass(float x, float z) { return x > -5370.f && x < -5260.f && z > -930.f && z < -760.f; }
 // Whether a wall at `out` (2.2 m off the wall's mid) looks onto the square's open ground: nothing
 // solid between it and the square's heart. A back wall to another block is not a shop front.
 static bool gtamsFacesPlein4045(vec2 mid, vec2 out) {

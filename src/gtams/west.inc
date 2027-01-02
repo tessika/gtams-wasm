@@ -396,3 +396,66 @@ void gtamsPlein4045(float x0, float x1, float z0, float z1, bool fine) {
     }
   }
 }
+
+// ---- Winkelcentrum Plein '40-'45: the centre and its anchor row (user 2027-01-02) ----
+// The centre's own site is an indoor centre with an underground garage, and from outside the whole
+// block is one building; the row at Plein '40-'45 12-13 carries Jumbo and Action, with Tanger above
+// Jumbo. Both read as housing today: plain brick shells under garden-city fronts. This pass dresses
+// their outsides as retail — a ground-floor glazing band with entrance portals, a fascia line at the
+// shop head, light cladding over and a parapet on the flat roof — so the block reads as a shop from
+// every side. The names come from the retail rows (Jumbo at 12, Action at 13); Tanger waits for an
+// upper-band fascia. Picked by position, not by index: the four masses of the centre and its row.
+void gtamsPleinMall(float x0, float x1, float z0, float z1, bool fine) {
+  if (x1 < -5372 || x0 > -5256 || z1 < -932 || z0 > -756) return;
+  const Finish glass = S(0x2a3a44, M_WINDOW, .15f), clad = S(0xb9b5ac, M_PLAIN, .75f), band = S(0xe9e7e1, M_PLAIN, .6f),
+               steel = S(0x5a5f63, M_METAL, .45f, 0, .6f), dark = S(0x24282c, M_PLAIN, .7f);
+  for (int i = 0; i < C43_MASSES_N; i++) {
+    const GtamsMass &b = C43_MASSES[i];
+    if (!gtamsPleinMallMass(b.cx, b.cz)) continue;
+    if (!(b.cx >= x0 && b.cx < x1 && b.cz >= z0 && b.cz < z1)) continue;  // the owner tile dresses it
+    const bool ccw = gtamsArea(b.p, b.n) >= 0;
+    for (int e = 0; e < b.n; e++) {
+      vec2 a = b.p[e], c = b.p[(e + 1) % b.n], d = c - a;
+      const float w = len(d);
+      if (w < 4.f) continue;
+      vec2 t = d * (1.f / w), inward{-t.y, t.x};
+      if (!ccw) inward = inward * -1.f;
+      const vec2 mid = (a + c) * .5f, out = mid - inward * 2.2f;
+      if (gtamsInsideMass(out.x, out.y) || gtamsInWater(out.x, out.y)) continue;  // a party wall
+      const vec2 r = gtamsFrontRight(inward), o = a - inward * .06f;
+      MB m = facade({o.x, 0, o.y}, {r.x, 0, r.y}, {-inward.x, 0, -inward.y});
+      m.st = dark;  // the plinth under the glazing
+      gfRect(m, 0, 0, w, .35f, .03f);
+      {  // the glazing band, one bay every three metres, with its post; party walls never reach here
+        for (float x = .2f; x + 2.8f < w; x += 3.f) {
+          m.st = glass;
+          m.quad({x, .35f, .02f}, {x + 2.8f, .35f, .02f}, {x + 2.8f, 3.55f, .02f}, {x, 3.55f, .02f});
+          if (fine) {
+            m.st = steel;
+            m.bbox({x - .07f, .3f, 0}, {x + .07f, 3.6f, .14f});
+            m.bbox({x + 2.8f - .07f, .3f, 0}, {x + 2.8f + .07f, 3.6f, .14f});
+          }
+        }
+      }
+      m.st = band;  // the fascia line at the shop head
+      gfRect(m, 0, 3.6f, w, 4.55f, .04f);
+      m.st = steel;
+      gfRect(m, 0, 4.55f, w, 4.7f, .02f);
+      if (fine) {
+        m.st = glass;  // the high strip of the hall behind it
+        for (float x = 1.5f; x + 2.f < w; x += 4.5f) m.quad({x, 8.f, .02f}, {x + 2.f, 8.f, .02f}, {x + 2.f, 9.6f, .02f}, {x, 9.6f, .02f});
+        if (w > 12.f) {  // an entrance: a recess, a canopy and two posts
+          m.st = dark;
+          gfRect(m, w * .5f - 2.f, 0, w * .5f + 2.f, 3.2f, .2f);
+          m.st = steel;
+          m.bbox({w * .5f - 2.5f, 3.3f, 0}, {w * .5f + 2.5f, 3.52f, 1.35f});
+          for (float s : {-2.2f, 2.2f}) m.cyl({w * .5f + s, 0, 1.2f}, {w * .5f + s, 3.3f, 1.2f}, .07f, .07f, 8);
+        }
+      }
+      m.st = clad;  // the parapet on the flat roof, on every edge
+      gfRect(m, 0, b.h - .9f, w, b.h + .35f, .06f);
+      m.st = band;
+      gfRect(m, 0, b.h + .35f, w, b.h + .52f, .1f);
+    }
+  }
+}

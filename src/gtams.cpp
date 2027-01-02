@@ -32033,6 +32033,7 @@ struct World {
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsPlein4045(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsPleinMall(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsCuypMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
@@ -32123,6 +32124,7 @@ struct World {
           k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
           k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsPlein4045(t.x0, t.x1, t.z0, t.z1, true);
+          k.gtamsPleinMall(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsCuypMarket(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, true);
           k.gtamsGravenstraatArt(t.x0, t.x1, t.z0, t.z1);
@@ -32251,6 +32253,7 @@ struct World {
         k.gtamsQuayTrees(t.x0, t.x1, t.z0, t.z1);
         k.gtamsWaterloopleinMarket(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsPlein4045(t.x0, t.x1, t.z0, t.z1, false);
+        k.gtamsPleinMall(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsCuypMarket(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsMagereBrug(t.x0, t.x1, t.z0, t.z1, false);
         k.gtamsFacadeShowcase(t.x0, t.x1, t.z0, t.z1, false);
